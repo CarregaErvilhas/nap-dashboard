@@ -83,7 +83,7 @@ p {{ font-size: 30px; line-height: 1.35; color: #56627a; margin: 0; }}
   <div class="brand">Postos PT</div>
   <h1>Postos de carregamento em Portugal</h1>
   <p>Onde estão, se estão livres agora e quanto custam. Dados oficiais do NAP.</p>
-  <div class="url">nap.ocarroeletrico.com</div>
+  <div class="url">postos.ocarroeletrico.com</div>
 </div></body>"""
 
 

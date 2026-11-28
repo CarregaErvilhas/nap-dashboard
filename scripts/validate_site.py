@@ -417,7 +417,7 @@ globalThis.document = {
   querySelector: () => null, querySelectorAll: () => [], getElementById: () => null,
   addEventListener: nop,
 };
-globalThis.location = { search: '', href: 'https://nap.ocarroeletrico.com/' };
+globalThis.location = { search: '', href: 'https://postos.ocarroeletrico.com/' };
 // node >= 21 tem navigator/localStorage nativos só de leitura: a atribuição
 // direta falha em silêncio, por isso instalam-se com defineProperty.
 const stubNavigator = { language: 'pt-PT', languages: ['pt-PT', 'pt'] };

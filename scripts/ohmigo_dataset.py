@@ -13,7 +13,7 @@ OSM que só o ohmigo aplicava). O pipeline_guard.py confirma, a cada refresh,
 que o site mostra o que está aqui.
 
 O JSON (~10 MB, ~0,8 MB com gzip) é publicado no Pages em
-https://nap.ocarroeletrico.com/ohmigo/chargers.json, refeito quatro vezes por
+https://postos.ocarroeletrico.com/ohmigo/chargers.json, refeito quatro vezes por
 dia pelo refresh.yml. O ohmigo descarrega-o quando arranca e volta a vê-lo de
 hora a hora.
 

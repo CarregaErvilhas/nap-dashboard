@@ -269,7 +269,7 @@ jobs:
       # Só é publicado no fim, depois do pipeline_guard e do validate_site, para
       # nunca sair de um upstream partido: vai para um artifact (não para o
       # git: são ~10 MB por semana) e o pages.yml copia-o para
-      # https://nap.ocarroeletrico.com/ohmigo/chargers.json.
+      # https://postos.ocarroeletrico.com/ohmigo/chargers.json.
       - name: Build network model (ohmigo dataset)
         run: python scripts/ohmigo_dataset.py data data/ohmigo_chargers.json
       # A tensão DC que o NAP declara vs o equipamento instalado (errors.md

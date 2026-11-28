@@ -1,6 +1,6 @@
 nap-dashboard — EV charging network analysis (Portugal)
 Copyright (c) 2026 O Carro Elétrico / Fernando Miguel
-Source: https://nap.ocarroeletrico.com/ — Code: https://github.com/CarregaErvilhas/nap-dashboard
+Source: https://postos.ocarroeletrico.com/ — Code: https://github.com/CarregaErvilhas/nap-dashboard
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 Scope (read this first): this PolyForm-Noncommercial licence covers ONLY the
@@ -15,13 +15,13 @@ rede.html and operadores.html, and the pre-rendered panels in their HTML), the
 site is a collective work: our code is PolyForm-Noncommercial, the third-party
 portions stay under their own terms.
 
-Required Notice: Copyright O Carro Elétrico / Fernando Miguel (https://nap.ocarroeletrico.com/)
+Required Notice: Copyright O Carro Elétrico / Fernando Miguel (https://postos.ocarroeletrico.com/)
 
 Licensing summary (not a substitute for the license text below):
 - Individuals, hobbyists, researchers, charities, educators, public bodies:
   free to use, modify and share this software and the dashboard/site for any
   noncommercial purpose, provided you keep this notice and link back to
-  https://nap.ocarroeletrico.com/ where reasonable.
+  https://postos.ocarroeletrico.com/ where reasonable.
 - Any commercial use (including use by or for a business for commercial
   advantage, paid products/services, or embedding in a commercial offering)
   requires a separate commercial license, agreed case by case.

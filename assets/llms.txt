@@ -6,13 +6,13 @@ Os dados de terceiros mantêm as licenças de origem (ver THIRD-PARTY-NOTICES.md
 
 ## Site
 
-- [Procurar](https://nap.ocarroeletrico.com/): pesquisa de postos por localidade, operador ou código, filtros rápidos, «Perto de mim», estado por tomada, tarifas do operador e como chegar. Os dados são carregados por JSON no navegador, por isso a página HTML não tem texto útil para leitura por agentes; prefere os ficheiros abaixo.
-- [Rede](https://nap.ocarroeletrico.com/rede.html): estatísticas da rede (KPIs, novidades, gráficos em tabelas, concelhos sem posto rápido e crescimento por concelho, pagamento por cartão nos postos de 50 kW ou mais, histórico, hubs, factos).
-- [Explorar](https://nap.ocarroeletrico.com/explorar.html): a rede filtrada por operador, concelho, potência, ficha, estado, preço e pagamento, com estado ao vivo, mapa e evolução (tomadas e avarias por dia, ocupação por hora).
-- [Operadores](https://nap.ocarroeletrico.com/operadores.html): relatório semanal de anomalias por operador, entradas e saídas de OPC e erros reportáveis.
-- [Estados das tomadas](https://nap.ocarroeletrico.com/estados.html): o que quer dizer cada estado do NAP, as tomadas partilhadas (uma de cada vez; o operador declara a outra fora de serviço) e o `unknown` de 24 h ou mais, que conta como avariado.
-- [O grupo](https://nap.ocarroeletrico.com/grupo.html): os outros sites do grupo O Carro Elétrico (guia, ohmigo, Voltaria, Comparador CEME, AmpereArchive), com ligações para o site e o código.
-- [Privacidade](https://nap.ocarroeletrico.com/privacidade.html): o que o site não recolhe.
+- [Procurar](https://postos.ocarroeletrico.com/): pesquisa de postos por localidade, operador ou código, filtros rápidos, «Perto de mim», estado por tomada, tarifas do operador e como chegar. Os dados são carregados por JSON no navegador, por isso a página HTML não tem texto útil para leitura por agentes; prefere os ficheiros abaixo.
+- [Rede](https://postos.ocarroeletrico.com/rede.html): estatísticas da rede (KPIs, novidades, gráficos em tabelas, concelhos sem posto rápido e crescimento por concelho, pagamento por cartão nos postos de 50 kW ou mais, histórico, hubs, factos).
+- [Explorar](https://postos.ocarroeletrico.com/explorar.html): a rede filtrada por operador, concelho, potência, ficha, estado, preço e pagamento, com estado ao vivo, mapa e evolução (tomadas e avarias por dia, ocupação por hora).
+- [Operadores](https://postos.ocarroeletrico.com/operadores.html): relatório semanal de anomalias por operador, entradas e saídas de OPC e erros reportáveis.
+- [Estados das tomadas](https://postos.ocarroeletrico.com/estados.html): o que quer dizer cada estado do NAP, as tomadas partilhadas (uma de cada vez; o operador declara a outra fora de serviço) e o `unknown` de 24 h ou mais, que conta como avariado.
+- [O grupo](https://postos.ocarroeletrico.com/grupo.html): os outros sites do grupo O Carro Elétrico (guia, ohmigo, Voltaria, Comparador CEME, AmpereArchive), com ligações para o site e o código.
+- [Privacidade](https://postos.ocarroeletrico.com/privacidade.html): o que o site não recolhe.
 
 ## Resumos em texto
 
@@ -20,12 +20,12 @@ Os dados de terceiros mantêm as licenças de origem (ver THIRD-PARTY-NOTICES.md
 - [Novidades](https://github.com/CarregaErvilhas/nap-dashboard/blob/main/novidades.md): locais novos e removidos, mudanças de operador e recordes de potência desde a semana anterior.
 - [Erros reportáveis](https://github.com/CarregaErvilhas/nap-dashboard/blob/main/errors.md): erros dos dados numerados, para os donos (NAP, MOBI.E, DGEG), incluindo o cruzamento com o tracker PCVE e com a comunidade OSM.
 - [Anomalias por operador](https://github.com/CarregaErvilhas/nap-dashboard/blob/main/Agents-outputs/anomalias-results.md): anomalias dos dados estáticos do NAP, agrupadas por OPC.
-- [llms-full.txt](https://nap.ocarroeletrico.com/llms-full.txt): factos, novidades e erros num só ficheiro.
+- [llms-full.txt](https://postos.ocarroeletrico.com/llms-full.txt): factos, novidades e erros num só ficheiro.
 
 ## Dados para máquinas
 
-- [Dados do site](https://nap.ocarroeletrico.com/data/stats.json): JSON que as páginas leem, no mesmo domínio: `stats.json` (KPIs e gráficos), `sites.json` (um registo por local), `points.json` (um por tomada), `opc.json` (operadores), `panels.json` (blocos de texto PT/EN), `outline.json` e `basemap.json` (mapa). Atualizados semanalmente; o estado ao vivo vem do AmpereArchive.
-- [Dataset do ohmigo](https://nap.ocarroeletrico.com/ohmigo/chargers.json): locais, pontos, potência, tensão, corrente, tarifas OPC brutas e cruzamento OSM (~10 MB, JSON, campo `schema`; fora do rastreio de motores de busca). Alimenta o servidor MCP ohmigo (https://github.com/CarregaErvilhas/ohmigo-mcp), que responde a perguntas de custo de carregamento.
+- [Dados do site](https://postos.ocarroeletrico.com/data/stats.json): JSON que as páginas leem, no mesmo domínio: `stats.json` (KPIs e gráficos), `sites.json` (um registo por local), `points.json` (um por tomada), `opc.json` (operadores), `panels.json` (blocos de texto PT/EN), `outline.json` e `basemap.json` (mapa). Atualizados semanalmente; o estado ao vivo vem do AmpereArchive.
+- [Dataset do ohmigo](https://postos.ocarroeletrico.com/ohmigo/chargers.json): locais, pontos, potência, tensão, corrente, tarifas OPC brutas e cruzamento OSM (~10 MB, JSON, campo `schema`; fora do rastreio de motores de busca). Alimenta o servidor MCP ohmigo (https://github.com/CarregaErvilhas/ohmigo-mcp), que responde a perguntas de custo de carregamento.
 
 ## Documentação
 

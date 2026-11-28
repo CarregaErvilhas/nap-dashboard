@@ -1,6 +1,6 @@
 # Network model (`chargers.json`)
 
-The producer-side description of the file this repo publishes at `https://nap.ocarroeletrico.com/ohmigo/chargers.json`. Rules for changing it are in [AGENTS.md](../AGENTS.md).
+The producer-side description of the file this repo publishes at `https://postos.ocarroeletrico.com/ohmigo/chargers.json`. Rules for changing it are in [AGENTS.md](../AGENTS.md).
 
 ## Role
 
@@ -59,7 +59,7 @@ Overpass was tried first and timed out even on half-degree tiles. The radius out
 
 ## Publishing and guards
 
-No status and no CEME prices: ohmigo reads status live from the NAP feed and gets energy prices from ceme-v2. `refresh.yml` builds it before the site (the site reads it) and uploads it with the site's data, only after the pipeline guard, the parity check and `validate_site.py` pass, in the `network` Actions artifact (see [workflows.md](workflows.md); not committed; not a release, because the repo's releases are immutable and an asset can't be replaced); `pages.yml` publishes the newest one at `https://nap.ocarroeletrico.com/ohmigo/chargers.json`. It exits non-zero (and the refresh fails) below 5 000 sites or 10 000 tariffed points. `SCHEMA` in the script bumps on incompatible format changes.
+No status and no CEME prices: ohmigo reads status live from the NAP feed and gets energy prices from ceme-v2. `refresh.yml` builds it before the site (the site reads it) and uploads it with the site's data, only after the pipeline guard, the parity check and `validate_site.py` pass, in the `network` Actions artifact (see [workflows.md](workflows.md); not committed; not a release, because the repo's releases are immutable and an asset can't be replaced); `pages.yml` publishes the newest one at `https://postos.ocarroeletrico.com/ohmigo/chargers.json`. It exits non-zero (and the refresh fails) below 5 000 sites or 10 000 tariffed points. `SCHEMA` in the script bumps on incompatible format changes.
 
 ## Charger models
 
