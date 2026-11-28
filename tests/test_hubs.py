@@ -1,0 +1,178 @@
+"""Testes das estações e dos hubs (scripts/hubs.py).
+
+As regras estão no Architecture, Docs/hubs.md. Os dados são sintéticos: um
+centro comercial com duas áreas `amenity=charging_station` e um posto solto,
+uma área com um só posto, e uma área de serviço de cada lado de uma estrada.
+Corre com `venv/bin/python -m unittest discover -s tests`.
+"""
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
+
+import hubs  # noqa: E402
+
+
+def square(lat, lon, d):
+    """Um anel fechado [(lat, lon)] de lado 2·d graus."""
+    return [(lat - d, lon - d), (lat - d, lon + d), (lat + d, lon + d), (lat + d, lon - d), (lat - d, lon - d)]
+
+
+def site(sid, code, lat, lon, op='EDP', name=None, kw=50):
+    return {'id': sid, 'code': code, 'lat': lat, 'lon': lon, 'operator': op, 'name': name,
+            'address': 'Rua A', 'city': 'Lisboa', 'points': [{'kw': kw}, {'kw': 22}]}
+
+
+class Fixture:
+    """Escreve o dump do Overpass, os lugares e o ficheiro à mão num diretório
+    temporário, e corre hubs.build sobre eles."""
+
+    def __init__(self):
+        self.els, self.places, self.manual, self.nid = [], [], {'entries': []}, 1
+
+    def node(self, lat, lon, **tags):
+        self.nid += 1
+        self.els.append({'type': 'node', 'id': self.nid, 'lat': lat, 'lon': lon, 'tags': tags})
+        return self.nid
+
+    def area(self, wid, ring, **tags):
+        ids = [self.node(*p) for p in ring[:-1]]
+        self.els.append({'type': 'way', 'id': wid, 'nodes': ids + ids[:1],
+                         'tags': {'amenity': 'charging_station', **tags}})
+
+    def place(self, pid, kind, ring, name=None):
+        self.places.append({'id': pid, 'name': name, 'kind': kind, 'rings': [ring]})
+
+    def build(self, sites, planned=None):
+        with tempfile.TemporaryDirectory() as d:
+            paths = [os.path.join(d, n) for n in ('todos.json', 'places.json', 'manual.json')]
+            for p, data in zip(paths, ({'elements': self.els}, {'places': self.places}, self.manual)):
+                with open(p, 'w') as f:
+                    json.dump(data, f)
+            return hubs.build(sites, *paths, planned=planned)
+
+
+def mall():
+    """Centro comercial: área EDP (2 postos pelo ref), área Galp (2 postos pela
+    geometria, mais um lugar sem código) e um posto CapWatt solto."""
+    fx = Fixture()
+    fx.place('way/100', 'mall', square(38.75, -9.19, 0.002), 'Centro Comercial X')
+    fx.area(200, square(38.7495, -9.1905, 0.0002), ref='MOBI-LSB-00001;LSB-00002', level='-1')
+    fx.area(300, square(38.7505, -9.1895, 0.0002))
+    fx.node(38.7505, -9.1895, man_made='charge_point', ref='LSB-00003')
+    fx.node(38.7506, -9.1895, man_made='charge_point', ref='LSB-00004')
+    fx.node(38.7504, -9.1895, man_made='charge_point')
+    sites = [site('S1', 'LSB-00001', 38.7495, -9.1905), site('S2', 'LSB-00002', 38.7496, -9.1905),
+             site('S3', 'LSB-00003', 38.7505, -9.1895, op='Galp'),
+             site('S4', 'LSB-00004', 38.7506, -9.1895, op='Galp'),
+             site('S5', 'LSB-00005', 38.7500, -9.1890, op='CapWatt', kw=150)]
+    return fx, sites
+
+
+class StationAreas(unittest.TestCase):
+    def test_members_by_ref_and_by_geometry(self):
+        fx, sites = mall()
+        r = fx.build(sites)
+        a = {x['id']: x for x in r['stationAreas']}
+        self.assertEqual(a['EST-w200']['sites'], ['S1', 'S2'])
+        self.assertEqual(a['EST-w200']['level'], '-1')
+        self.assertEqual(a['EST-w300']['sites'], ['S3', 'S4'])
+        self.assertEqual(a['EST-w300']['stalls'], 1)
+        self.assertEqual(r['of']['S1'], {'stationArea': 'EST-w200', 'hub': 'HUB-w100'})
+
+    def test_an_area_with_one_site_is_not_a_station(self):
+        fx = Fixture()
+        fx.area(400, square(40.0, -8.0, 0.0002), ref='PRT-00001')
+        r = fx.build([site('S1', 'PRT-00001', 40.0, -8.0)])
+        self.assertEqual(r['stationAreas'], [])
+        self.assertEqual(r['of'], {})
+
+    def test_name_comes_from_the_place_then_the_nap(self):
+        fx, sites = mall()
+        r = fx.build(sites)
+        self.assertEqual({x['nameFrom'] for x in r['stationAreas']}, {'place'})
+        fx = Fixture()
+        fx.area(400, square(40.0, -8.0, 0.0002), ref='PRT-00001;PRT-00002')
+        r = fx.build([site('S1', 'PRT-00001', 40.0, -8.0, name='Posto Y'),
+                      site('S2', 'PRT-00002', 40.0, -8.0, name='Posto Y')])
+        self.assertEqual((r['stationAreas'][0]['name'], r['stationAreas'][0]['nameFrom']), ('Posto Y', 'nap'))
+
+    def test_ref_without_node_is_a_finding_only_when_nodes_have_codes(self):
+        fx = Fixture()
+        fx.area(400, square(40.0, -8.0, 0.0002), ref='PRT-00001;PRT-00002')
+        fx.node(40.0, -8.0, man_made='charge_point', ref='PRT-00001')
+        fx.node(40.0001, -8.0, man_made='charge_point', ref='PRT-00099')
+        r = fx.build([site('S1', 'PRT-00001', 40.0, -8.0), site('S2', 'PRT-00002', 40.1, -8.1)])
+        (f,) = r['findings']['areas']
+        self.assertEqual(f['missing'], ['S2'])
+        self.assertEqual(f['unknown'], ['PRT-00099'])
+
+    def test_planned_codes_are_not_findings(self):
+        fx = Fixture()
+        fx.area(400, square(40.0, -8.0, 0.0002), ref='PRT-00001;PRT-00002')
+        fx.node(40.0, -8.0, man_made='charge_point', ref='PRT-00001')
+        fx.node(40.0001, -8.0, man_made='charge_point', ref='PRT-00002')
+        fx.node(40.0001, -8.0001, man_made='charge_point', ref='MOBI-PRT-00050')
+        r = fx.build([site('S1', 'PRT-00001', 40.0, -8.0), site('S2', 'PRT-00002', 40.0, -8.0)],
+                     planned=[{'id': 'OSM-n1', 'codes': ['PRT-00050'], 'lat': 40.0001, 'lon': -8.0001}])
+        self.assertEqual(r['findings']['areas'], [])
+
+
+class Hubs(unittest.TestCase):
+    def test_a_place_with_two_units_is_a_hub(self):
+        fx, sites = mall()
+        r = fx.build(sites)
+        (h,) = r['hubs']
+        self.assertEqual(h['id'], 'HUB-w100')
+        self.assertEqual(h['stationAreas'], ['EST-w200', 'EST-w300'])
+        self.assertEqual(h['sites'], ['S1', 'S2', 'S3', 'S4', 'S5'])
+        self.assertEqual((h['npts'], h['kw']), (10, 150))
+        self.assertEqual(h['ops'][0], 'EDP')
+        self.assertEqual(r['of']['S5'], {'hub': 'HUB-w100'})
+
+    def test_one_service_area_per_side_is_no_hub(self):
+        fx = Fixture()
+        fx.place('way/10', 'services', square(39.0, -8.5, 0.001), 'Área de Serviço Z')
+        fx.place('way/11', 'services', square(39.0, -8.49, 0.001), 'Área de Serviço Z')
+        fx.area(20, square(39.0, -8.5, 0.0002), ref='GDL-00001;GDL-00002')
+        fx.area(21, square(39.0, -8.49, 0.0002), ref='GDL-00003;GDL-00004')
+        r = fx.build([site('A', 'GDL-00001', 39.0, -8.5), site('B', 'GDL-00002', 39.0, -8.5),
+                      site('C', 'GDL-00003', 39.0, -8.49), site('D', 'GDL-00004', 39.0, -8.49)])
+        self.assertEqual(r['hubs'], [])
+        self.assertEqual([a['name'] for a in r['stationAreas']], ['Área de Serviço Z'] * 2)
+
+    def test_manual_exclude_and_name(self):
+        fx, sites = mall()
+        fx.manual['entries'] = [
+            {'id': 'HUB-w100', 'name': 'Outro nome', 'source': 'teste', 'checkedAt': '2000-01-01'},
+            {'id': 'EST-w300', 'exclude': ['S4'], 'source': 'teste', 'checkedAt': '2000-01-01'},
+            {'id': 'EST-w200', 'name': 'sem fonte'},
+        ]
+        r = fx.build(sites)
+        (h,) = r['hubs']
+        self.assertEqual(h['name'], 'Outro nome')
+        # S4 fora da área Galp: a área fica com um posto, deixa de ser estação,
+        # e S3 e S4 passam a unidades soltas do hub.
+        self.assertEqual(h['stationAreas'], ['EST-w200'])
+        self.assertEqual(r['of']['S4'], {'hub': 'HUB-w100'})
+        self.assertNotEqual(r['stationAreas'][0]['name'], 'sem fonte')
+
+    def test_same_name_hubs_nearby_warn(self):
+        fx = Fixture()
+        for pid, lon in (('way/10', -8.5), ('way/11', -8.495)):
+            fx.place(pid, 'services', square(39.0, lon, 0.001), 'Área Z')
+        sites = [site(f'{lon}{i}', f'GDL-0{i}{abs(int(lon * 1000))}', 39.0 + i * 1e-4, lon)
+                 for lon in (-8.5, -8.495) for i in (1, 2)]
+        r = fx.build(sites)
+        self.assertEqual(len(r['hubs']), 2)
+        self.assertEqual(len(r['warnings']), 1)
+
+    def test_no_dump_means_no_keys(self):
+        self.assertIsNone(hubs.build([], '/nonexistent/todos.json'))
+
+
+if __name__ == '__main__':
+    unittest.main()

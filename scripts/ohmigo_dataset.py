@@ -62,6 +62,7 @@ import pandas as pd
 
 import charger_models
 import nap_static_checks
+import hubs
 import osm_places
 from opc_tariffs import Tariffs, has_ceme, regime
 import price_kinds
@@ -533,6 +534,21 @@ if planned is not None:
     n_build = sum(1 for p in planned if p['lifecycle'] == 'construction')
     print(f'{len(planned)} locais planeados ou em construção ({n_build} em construção, '
           f'{sum(1 for p in planned if p["codes"])} com código NAP)')
+# Estações e hubs (hubs.py, regras no Architecture Docs/hubs.md). Aqui, e não
+# num passo à parte, porque precisa das posições finais (as do OSM). Sem o dump
+# do Overpass as chaves ficam de fora: quem lê fica com o que tinha.
+locs = hubs.build(out['sites'], f'{DATA}/umap_cache/todos.json',
+                  f'{DATA}/umap_cache/places.json', 'assets/hubs_manual.json', planned)
+if locs is not None:
+    for s in out['sites']:
+        s.update(locs['of'].get(s['id'], {}))
+    out['stationAreas'] = locs['stationAreas']
+    out['hubs'] = locs['hubs']
+    hubs.findings_md(locs, {s['id']: s for s in out['sites']}, f'{DATA}/station_area_findings.md')
+    with open(f'{DATA}/hubs_warnings.txt', 'w', encoding='utf-8') as f:
+        f.write(''.join(w + '\n' for w in locs['warnings']))
+    print(f'{len(locs["stationAreas"])} estações, {len(locs["hubs"])} hubs, '
+          f'{len(locs["findings"]["areas"])} áreas do OSM em desacordo')
 # De onde vêm os `models`, para quem os mostra dar o crédito.
 if catalog_meta:
     out['modelsSource'] = catalog_meta

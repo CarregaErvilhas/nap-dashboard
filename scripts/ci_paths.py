@@ -56,6 +56,7 @@ DATA_FILES = [
     'ohmigo_chargers.json',
     'charger_models.txt', 'hardware_findings.csv', 'hardware_findings.md', 'photos.json',
     'site_history.json',
+    'station_area_findings.md', 'hubs_warnings.txt',
 ]
 CACHE_DIRS = ['umap_cache', 'caop_cache']
 

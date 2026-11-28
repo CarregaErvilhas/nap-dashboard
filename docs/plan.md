@@ -11,19 +11,7 @@ Sites are grouped in two levels: the **station area** (the OpenStreetMap `amenit
 
 ### Model and pipeline
 
-- **Station areas:** `scripts/hubs.py` reads the `amenity=charging_station` ways and their nodes from the `Todos.json` that `osm_umap.py` already fetches (`data/umap_cache/todos.json`). It finds each area's members two ways, by its `ref` list and by the `man_made=charge_point` nodes inside its outline. The outline test reuses `osm_places.py`'s point-in-polygon, so there is no new dependency.
-- **Disagreements:** a code in an area's `ref` with no node inside, or a node inside missing from the `ref`, goes to `data/station_area_findings.md`. That file is appended to `errors.md` like the other findings, as a new item for the OpenStreetMap community, and it needs an entry in `DATA_FILES` (`ci_paths.py`).
-- **Places:** `osm_places.py` `KINDS` gains `highway=services` and `amenity=fuel` (an area, not a node). Its cache must keep each place's outline and OSM element, not only the name.
-- **Hubs:** `scripts/hubs.py` tests each station area's centre, and each site in no station area, against the place outlines. A place with two or more of those units is a hub.
-- **Manual exceptions:** `assets/hubs_manual.json`, each entry with `source` and `checkedAt`, like ohmigo's `offers/manual.json`. It holds only name overrides and sites to `exclude`.
-- **Model:**
-  - a top-level `stationAreas` list, each `{id, name, osm: {element}, ops, sites, stalls, level, hub}`. `stalls` are the chargers inside the area with no NAP code, such as Tesla bays or a Continente charger not yet in the NAP;
-  - a top-level `hubs` list beside `planned`, each `{id, name, kind, osm: {element}, lat, lon, stationAreas, sites, ops, npts, kw}`;
-  - on each site, `stationArea` and `hub` (`sites.json` `sa` and `hub`).
-
-  Additive, so no `SCHEMA` bump. A key is left out when its input did not run, and `[]` means there are none, as with `planned`.
-- **Order:** `scripts/hubs.py` runs after `osm_umap.py` and `osm_places.py`, and before `ohmigo_dataset.py`.
-- **`pipeline_guard.py`** warns when two hubs within 1 km share a name.
+Done: `scripts/hubs.py`, imported by `ohmigo_dataset.py` (it needs the final, OSM positions), writes `stationAreas`, `hubs` and the per-site `stationArea`/`hub`; shape, findings and the manual file in [network-model.md](network-model.md#stationareas-and-hubs). `osm_places.py` `KINDS` gained `highway=services` and `amenity=fuel` (areas only), and its cache keeps unnamed places, which name a hub only by kind and address.
 
 ### Site
 
