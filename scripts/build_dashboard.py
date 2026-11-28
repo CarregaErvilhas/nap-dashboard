@@ -932,6 +932,9 @@ with open('errors.md', 'w') as fh:
     if os.path.exists('data/hardware_findings.md'):
         with open('data/hardware_findings.md') as frag:
             fh.write(frag.read())
+    if os.path.exists('data/station_area_findings.md'):
+        with open('data/station_area_findings.md') as frag:
+            fh.write(frag.read())
 print('facts.md and errors.md written')
 
 # Histórico do AmpereArchive (opcional): scripts/archive_history.py escreve o JSON.

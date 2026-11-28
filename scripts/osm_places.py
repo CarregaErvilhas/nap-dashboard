@@ -49,14 +49,19 @@ KINDS = [
     ('amenity', 'university', 'university', 60),
     ('aeroway', 'aerodrome', 'airport', 100),
     ('leisure', 'stadium', 'stadium', 60),
+    ('highway', 'services', 'services', 60),
     ('landuse', 'retail', 'retail', 40),
     ('shop', 'supermarket', 'supermarket', 40),
+    ('amenity', 'fuel', 'fuel', 20),
     ('amenity', 'parking', 'parking', 30),
     ('tourism', 'hotel', 'hotel', 30),
 ]
 RANK = {kind: i for i, (_, _, kind, _) in enumerate(KINDS)}
 RADIUS = {kind: r for _, _, kind, r in KINDS}
 MAX_PLACES = 3
+# Uma bomba mapeada como nó é só o ponto da loja: não contém nada, e há
+# milhares. Como área conta, para os hubs (hubs.py) e para `places`.
+AREA_ONLY = {'fuel'}
 
 
 
@@ -70,13 +75,18 @@ def kind_of(tags):
 def fetch(pbf, path=CACHE):
     """Lê o extrato e escreve a cache. Nós contam como um ponto; vias fechadas
     e multipolígonos como anéis exteriores (os buracos não interessam: um posto
-    no pátio de um centro comercial está no centro comercial)."""
+    no pátio de um centro comercial está no centro comercial).
+
+    Ficam também as áreas sem nome (`name` null): um parque sem nome com
+    postos de dois operadores é um hub (hubs.py), que se mostra pelo tipo e
+    pela morada. `places_for` só usa as que têm nome. Um nó sem nome não
+    serve a ninguém e fica de fora. Cada local leva `en` (name:en) quando o
+    tem."""
     import osmium  # só aqui: places_for() corre sem ele
 
     wanted = [(k, v) for k, v, _, _ in KINDS]
     fp = (osmium.FileProcessor(pbf)
           .with_areas(osmium.filter.TagFilter(*wanted))
-          .with_filter(osmium.filter.KeyFilter('name'))
           .with_filter(osmium.filter.TagFilter(*wanted)))
     places = []
     for o in fp:
@@ -84,7 +94,10 @@ def fetch(pbf, path=CACHE):
         kind = kind_of(tags)
         if not kind or o.is_way() or o.is_relation():
             continue  # vias e relações chegam como área; as abertas não servem
+        name = tags.get('name')
         if o.is_node():
+            if not name or kind in AREA_ONLY:
+                continue
             rings = [[(o.location.lat, o.location.lon)]]
             osm_id = f'node/{o.id}'
         else:
@@ -92,7 +105,10 @@ def fetch(pbf, path=CACHE):
             osm_id = f'{"way" if o.from_way() else "relation"}/{o.orig_id()}'
         rings = [[(round(a, 5), round(b, 5)) for a, b in r] for r in rings if r]
         if rings:
-            places.append({'id': osm_id, 'name': tags['name'], 'kind': kind, 'rings': rings})
+            pl = {'id': osm_id, 'name': name, 'kind': kind, 'rings': rings}
+            if tags.get('name:en'):
+                pl['en'] = tags['name:en']
+            places.append(pl)
     if len(places) < 1000:  # Portugal tem dezenas de milhares; menos é extrato errado
         sys.exit(f'FAIL: só {len(places)} locais em {pbf}; a cache não é escrita.')
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -164,6 +180,8 @@ def places_for(sites, path=CACHE):
         print('aviso: a cache de locais OSM tem mais de 3 semanas')
     grid = {}
     for pl in cache['places']:
+        if not pl.get('name'):
+            continue  # só os hubs (hubs.py) usam as áreas sem nome
         for c in _cells(pl['rings']):
             grid.setdefault(c, []).append(pl)
     out = {}
