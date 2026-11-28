@@ -169,7 +169,7 @@ def _panel(data, name):
             f'<div lang="en" data-lang="en">{en}</div>')
 
 
-SITE_URL = 'https://nap.ocarroeletrico.com'
+SITE_URL = 'https://postos.ocarroeletrico.com'
 OG_IMAGE = 'assets/og.png'  # scripts/make_og_image.py
 OG_ALT = ('Mapa de Portugal continental com um ponto por posto de carregamento, ao lado do título '
           '«Postos de carregamento em Portugal».')

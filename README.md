@@ -19,7 +19,7 @@ Análise de dados da rede de carregamento de veículos elétricos em Portugal, a
 
 ## Resultados
 
-**Demo online:** <https://nap.ocarroeletrico.com/> (domínio próprio via CNAME; publicado automaticamente por `.github/workflows/pages.yml` a cada `push` que altere o `site/`; regenerado semanalmente por `.github/workflows/refresh.yml`, segundas 06:00 UTC).
+**Demo online:** <https://postos.ocarroeletrico.com/> (domínio próprio via CNAME; publicado automaticamente por `.github/workflows/pages.yml` a cada `push` que altere o `site/`; regenerado semanalmente por `.github/workflows/refresh.yml`, segundas 06:00 UTC).
 
 - **`site/`** — site estático de três páginas, sem libs externas, com os dados em `site/data/*.json` (pré-visualização local: `python3 -m http.server --directory site`; `file://` não funciona porque as páginas pedem o JSON). **Bilingue PT/EN**: mostra português a browsers em português e inglês aos restantes (botão PT|EN no canto superior direito grava a escolha; `?lang=pt|en` força uma língua); tema automático/claro/escuro e opções de visão (daltonismo, alto contraste).
 - **Procurar** (`index.html`): para quem carrega. Pesquisa por localidade, operador ou código, «Perto de mim» (geolocalização só no dispositivo), filtros rápidos, cartão por local com uma marca de estado por tomada, detalhe com tomadas, tarifas do operador, pagamento e ligações «Como chegar» (Google Maps, OpenStreetMap), e um mapa em canvas.
@@ -133,7 +133,7 @@ O catálogo de modelos de carregadores (`charger_models.txt`, um Google Doc da c
 
 Código próprio (`scripts/`, template, docs, análise): `PolyForm-Noncommercial-1.0.0` — ver `LICENSE`.
 
-- Uso não-comercial (particulares, hobby, investigação, ensino, entidades públicas/sem fins lucrativos): livre para usar, modificar e partilhar o código e o dashboard/site, com referência a <https://nap.ocarroeletrico.com/>.
+- Uso não-comercial (particulares, hobby, investigação, ensino, entidades públicas/sem fins lucrativos): livre para usar, modificar e partilhar o código e o dashboard/site, com referência a <https://postos.ocarroeletrico.com/>.
 - Uso comercial: requer licença comercial separada, caso a caso. Contacto: [info@ocarroeletrico.com](mailto:info@ocarroeletrico.com) · [Messenger](https://m.me/OCarroEletricoDotCom).
 
 **Dados e schemas de terceiros não estão cobertos pela PolyForm** — ver `THIRD-PARTY-NOTICES.md`: NAP/MOBI.E (uso livre com menção de fonte, sem fins lucrativos; tarifário © MOBI.E), listas DGEG (idem), contorno CAOP © DGT (CC-BY 4.0), dados OSM © OpenStreetMap contributors (ODbL 1.0, share-alike) + mapas comunidade v2.1/Caça aos Postos, esquemas DATEX II © CEN. O `site/` é obra coletiva: o nosso código é PolyForm, os dados publicados mantêm as licenças originais (atribuição no footer + mapa).

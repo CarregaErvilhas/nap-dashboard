@@ -19,7 +19,7 @@ import urllib.request
 OUT = 'assets/pt_basemap.json'
 CACHE = 'data/umap_cache'
 API = 'https://overpass-api.de/api/interpreter'
-UA = 'nap-dashboard-basemap/1.0 (+https://nap.ocarroeletrico.com)'
+UA = 'nap-dashboard-basemap/1.0 (+https://postos.ocarroeletrico.com)'
 Q_PLACES = ('[out:json][timeout:120];area["ISO3166-1"="PT"]->.pt;'
             '(node(area.pt)["place"~"^(city|town|village|suburb)$"]["name"];);out;')
 Q_ROADS = ('[out:json][timeout:300];area["ISO3166-1"="PT"]->.pt;'

@@ -19,7 +19,7 @@ Analysis of Portugal's EV charging network from official public data sources. Th
 
 ## Results
 
-**Live demo:** <https://nap.ocarroeletrico.com/> (custom domain via CNAME; auto-published by `.github/workflows/pages.yml` on every `push` that touches `site/`; regenerated weekly by `.github/workflows/refresh.yml`, Mondays 06:00 UTC).
+**Live demo:** <https://postos.ocarroeletrico.com/> (custom domain via CNAME; auto-published by `.github/workflows/pages.yml` on every `push` that touches `site/`; regenerated weekly by `.github/workflows/refresh.yml`, Mondays 06:00 UTC).
 
 - **`site/`** — three-page static site, no external libraries, with the data in `site/data/*.json` (local preview: `python3 -m http.server --directory site`; `file://` does not work because the pages fetch the JSON). **Bilingual PT/EN**: Portuguese for Portuguese-language browsers, English for everyone else (PT|EN button top-right persists the choice; `?lang=pt|en` forces a language); auto/light/dark theme and vision options (colour-blind, high contrast).
 - **Find** (`index.html`): for drivers. Search by town, operator or code, "Near me" (geolocation stays on the device), quick filters, a card per site with one status mark per socket, detail with sockets, operator fees, payment and "Directions" links (Google Maps, OpenStreetMap), and a canvas map.
@@ -131,7 +131,7 @@ From the PCVE error tracker: `opc_registry_authority` (PartyId/PartyCode/name, 9
 
 Own code (`scripts/`, template, docs, analysis): `PolyForm-Noncommercial-1.0.0` — see `LICENSE`.
 
-- Noncommercial use (individuals, hobby, research, education, public/charitable bodies): free to use, modify and share the code and dashboard/site, with credit to <https://nap.ocarroeletrico.com/>.
+- Noncommercial use (individuals, hobby, research, education, public/charitable bodies): free to use, modify and share the code and dashboard/site, with credit to <https://postos.ocarroeletrico.com/>.
 - Commercial use: requires a separate commercial license, agreed case by case. Contact: [info@ocarroeletrico.com](mailto:info@ocarroeletrico.com) · [Messenger](https://m.me/OCarroEletricoDotCom).
 
 **Third-party data and schemas are NOT covered by PolyForm** — see `THIRD-PARTY-NOTICES.md`: NAP/MOBI.E (free use with attribution, no commercial use; tariff © MOBI.E), DGEG lists (same), CAOP outline © DGT (CC-BY 4.0), OSM data © OpenStreetMap contributors (ODbL 1.0, share-alike) + v2.1/Caça community maps, DATEX II schemas © CEN. `site/` is a collective work: our code is PolyForm, published data keeps its original licences (attribution in footer + map).

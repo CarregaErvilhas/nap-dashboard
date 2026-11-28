@@ -1,6 +1,6 @@
 name: Deploy dashboard to GitHub Pages
 
-# Publica o site em https://nap.ocarroeletrico.com/ (domínio próprio, ficheiro
+# Publica o site em https://postos.ocarroeletrico.com/ (domínio próprio, ficheiro
 # CNAME abaixo). Os dados vêm do artifact "network" mais recente do
 # refresh.yml (quatro corridas por dia): os do site (site/data), o modelo da
 # rede em /ohmigo/chargers.json e as miniaturas das fotos que ele refere em
@@ -91,24 +91,24 @@ jobs:
           <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
           <meta name="robots" content="noindex">
           <meta http-equiv="refresh" content="0; url=/">
-          <link rel="canonical" href="https://nap.ocarroeletrico.com/">
+          <link rel="canonical" href="https://postos.ocarroeletrico.com/">
           <title>NAP EADME</title>
           </head>
-          <body><p><a href="/">nap.ocarroeletrico.com</a></p></body>
+          <body><p><a href="/">postos.ocarroeletrico.com</a></p></body>
           </html>
           EOF
-          echo "nap.ocarroeletrico.com" > public/CNAME
+          echo "postos.ocarroeletrico.com" > public/CNAME
           # llmstxt.org: o índice curto (llms.txt) já vem no site/; llms-full.txt
           # junta os três resumos em texto (factos, novidades, erros), que o
           # refresh semanal regenera e dispara este deploy.
-          { printf '# NAP EADME — texto completo\n\n> Factos, novidades e erros reportáveis da rede de carregamento de VE em Portugal, como estavam neste deploy (%s). Índice: https://nap.ocarroeletrico.com/llms.txt\n\n' "$(date -u +%F)"
+          { printf '# NAP EADME — texto completo\n\n> Factos, novidades e erros reportáveis da rede de carregamento de VE em Portugal, como estavam neste deploy (%s). Índice: https://postos.ocarroeletrico.com/llms.txt\n\n' "$(date -u +%F)"
             for f in facts novidades errors; do printf '\n---\n\n<!-- %s.md -->\n\n' "$f"; cat "$f.md"; done
           } > public/llms-full.txt
           # Para os motores de busca: as páginas do site e a de privacidade
           # (/dashboard.html só redireciona para /). /ohmigo/ é o dataset
           # (~10 MB), para máquinas: fora do rastreio.
           echo "5162276ff8f52857dee877725610e84e" > public/5162276ff8f52857dee877725610e84e.txt   # IndexNow key (see the indexnow job)
-          printf 'User-agent: *\nAllow: /\nDisallow: /ohmigo/\n\nSitemap: https://nap.ocarroeletrico.com/sitemap.xml\n' > public/robots.txt
+          printf 'User-agent: *\nAllow: /\nDisallow: /ohmigo/\n\nSitemap: https://postos.ocarroeletrico.com/sitemap.xml\n' > public/robots.txt
           # lastmod: a data do retrato dos dados (site/data/stats.json), a única que
           # muda de facto nas páginas de dados. grupo e privacidade são texto fixo,
           # sem lastmod (um valor inventado é pior do que nenhum).
@@ -116,10 +116,10 @@ jobs:
           {
             printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             for u in / /rede.html /explorar.html /operadores.html; do
-              printf '  <url><loc>https://nap.ocarroeletrico.com%s</loc><lastmod>%s</lastmod></url>\n' "$u" "$d"
+              printf '  <url><loc>https://postos.ocarroeletrico.com%s</loc><lastmod>%s</lastmod></url>\n' "$u" "$d"
             done
             for u in /grupo.html /privacidade.html; do
-              printf '  <url><loc>https://nap.ocarroeletrico.com%s</loc></url>\n' "$u"
+              printf '  <url><loc>https://postos.ocarroeletrico.com%s</loc></url>\n' "$u"
             done
             printf '</urlset>\n'
           } > public/sitemap.xml
@@ -127,7 +127,7 @@ jobs:
           # contacto do ohmigo e do CEME). Expires é obrigatório; conta 180
           # dias a partir deste deploy, e o refresh semanal faz um por semana.
           mkdir -p public/.well-known
-          printf 'Contact: mailto:info@ocarroeletrico.com\nExpires: %s\nCanonical: https://nap.ocarroeletrico.com/.well-known/security.txt\nPreferred-Languages: pt, en\n' \
+          printf 'Contact: mailto:info@ocarroeletrico.com\nExpires: %s\nCanonical: https://postos.ocarroeletrico.com/.well-known/security.txt\nPreferred-Languages: pt, en\n' \
             "$(date -u -d '+180 days' +%Y-%m-%dT%H:%M:%SZ)" > public/.well-known/security.txt
       # A lista "Nas últimas 24 horas" da Rede: o artifact "network-24h" mais
       # recente de uma corrida do network-24h.yml na main (mesmos filtros do
@@ -214,5 +214,5 @@ jobs:
     if: github.event_name == 'push'
     uses: CarregaErvilhas/OCarroEletrico/.github/workflows/indexnow.yml@74ff022edf1f7bbaea86123d0ae6d8b3ef13cc54 # main
     with:
-      host: nap.ocarroeletrico.com
+      host: postos.ocarroeletrico.com
       key: 5162276ff8f52857dee877725610e84e

@@ -41,9 +41,9 @@ class SharePages(unittest.TestCase):
 
     def test_photo_with_credit_and_hash(self):
         page = share_pages.render(site(), self.public)
-        self.assertIn('<meta property="og:image" content="https://nap.ocarroeletrico.com/' + PHOTO + '?v=', page)
+        self.assertIn('<meta property="og:image" content="https://postos.ocarroeletrico.com/' + PHOTO + '?v=', page)
         self.assertIn('content="Foto do posto AMD-00051 · © Ana, CC BY-SA 4.0"', page)
-        self.assertIn('<meta property="og:url" content="https://nap.ocarroeletrico.com/posto-EZC-AMD-00051.html">', page)
+        self.assertIn('<meta property="og:url" content="https://postos.ocarroeletrico.com/posto-EZC-AMD-00051.html">', page)
         self.assertIn('<meta name="description" content="EZC · Amadora · 2 tomadas · até 50 kW">', page)
         self.assertIn('<title>Alfragide (AMD-00051) · Postos PT</title>', page)
         self.assertIn('<a href="/?posto=EZC-AMD-00051">', page)
@@ -53,7 +53,7 @@ class SharePages(unittest.TestCase):
         for s in (site(ph=[]), site(ph=[{'src': 'photos/ffffffffffffffff.jpg'}]),
                   site(ph=[{'src': '../etc/passwd'}])):
             page = share_pages.render(s, self.public)
-            self.assertIn('content="https://nap.ocarroeletrico.com/og.png?v=', page)
+            self.assertIn('content="https://postos.ocarroeletrico.com/og.png?v=', page)
             self.assertIn('content="image/png"', page)
 
     def test_third_party_text_is_escaped(self):
