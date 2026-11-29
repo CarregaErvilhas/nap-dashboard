@@ -73,7 +73,7 @@
     locStalls: 'mais {n} lugares de carregamento que o NAP não publica (OpenStreetMap)', locLevel: 'piso {l}', locLoose: 'Outros postos no local',
     loOps: 'Operadores no local', loOp: 'Operador', loSites: 'Postos', loFree: 'Livres', loKw: 'Até (kW)', loFee: 'Taxa do operador', loHour: '1 h a carregar',
     loDirect: 'preço único, fora da MOBI.E (ver o posto)', loNapfee: 'sem tarifa na MOBI.E (ver o posto)', loFees: '{n} taxas diferentes',
-    loHourNote: '«1 h a carregar» é só a taxa do operador, sem IVA, por uma hora ligado à potência da tomada, até {ac} kW em AC e {dc} kW em DC (é o carro que limita). A energia paga-se à parte ao teu comercializador (CEME). Com taxas diferentes entre tomadas, vai da mais barata à mais cara.',
+    loHourNote: '«1 h a carregar» é só a taxa do operador, sem IVA, por uma hora ligado à potência da tomada, até {ac} kW em AC e {dc} kW em DC (é o carro que limita). A energia paga-se à parte ao teu comercializador (CEME). Com taxas ou potências diferentes entre tomadas, vai da mais barata à mais cara.',
     loNear: 'Perto daqui', loNearLoc: '{n}: {k} postos, a {m} m', loNearSite: '{n}, a {m} m', loSee: 'Ver no OpenStreetMap'
   }, {
     findH1: 'Where to charge, and whether it is free now',
@@ -142,7 +142,7 @@
     locStalls: 'plus {n} charging bays the NAP does not publish (OpenStreetMap)', locLevel: 'level {l}', locLoose: 'Other chargers here',
     loOps: 'Operators here', loOp: 'Operator', loSites: 'Sites', loFree: 'Free', loKw: 'Up to (kW)', loFee: 'Operator fee', loHour: '1 h charging',
     loDirect: 'single price, outside MOBI.E (see the site)', loNapfee: 'no MOBI.E tariff (see the site)', loFees: '{n} different fees',
-    loHourNote: '"1 h charging" is the operator fee alone, without VAT, for an hour plugged in at the socket\'s power, up to {ac} kW on AC and {dc} kW on DC (the car is the limit). Energy is paid separately to your supplier (CEME). Where sockets have different fees, it runs from the cheapest to the dearest.',
+    loHourNote: '"1 h charging" is the operator fee alone, without VAT, for an hour plugged in at the socket\'s power, up to {ac} kW on AC and {dc} kW on DC (the car is the limit). Energy is paid separately to your supplier (CEME). Where sockets have different fees or power, it runs from the cheapest to the dearest.',
     loNear: 'Nearby', loNearLoc: '{n}: {k} sites, {m} m away', loNearSite: '{n}, {m} m away', loSee: 'View on OpenStreetMap'
   });
 
@@ -651,6 +651,7 @@
   function locOps(d, x) {
     var rows = {}, order = [];
     x.sites.forEach(function (s) {
+      if (s.lc) return;   // planned or being built: no sockets to count yet
       var list = P ? pts(s) : [];
       var add = function (cur) {
         var k = (s.op || '—') + '|' + cur;
@@ -691,7 +692,8 @@
     if (order.some(function (k) { return rows[k].hour.length; })) d.appendChild(el('p', { class: 'small muted' }, t('loHourNote', { ac: HOUR_KW.AC, dc: HOUR_KW.DC })));
   }
   // Other locations and sites of the result within a kilometre, nearest first.
-  // Picking one moves the map to it, so the list (which follows the map) has it.
+  // Picking one moves the map to it and lets the list follow the map, so its
+  // card is near the top, never thousands of cards down a country-wide list.
   var NEAR_M = 1000;
   function locNear(d, x, L) {
     var mine = {};
@@ -708,7 +710,7 @@
         : t('loNearSite', { n: [y.name && y.name !== y.ext ? y.name : y.ext, y.op].filter(Boolean).join(', '), m: N.nf(n.m) });
       return el('li', null, el('button', { class: 'linkbtn', type: 'button', onclick: function () {
         var w = (view[2] - view[0]) / 2, h = (view[3] - view[1]) / 2;
-        if (dirty) view = [n.Y.lon - w, n.Y.lat - h, n.Y.lon + w, n.Y.lat + h];
+        view = [n.Y.lon - w, n.Y.lat - h, n.Y.lon + w, n.Y.lat + h]; dirty = true;
         if (y.loc) pickLoc(y.loc); else { openLoc = null; toggle(y.ext, true); }
       } }, label));
     })));

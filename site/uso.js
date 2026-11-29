@@ -322,7 +322,7 @@
       });
       if (!doc) { box.hidden = true; return; }
       renderLoc(box, doc, tz, lists, { sites: with_, missing: members.length - with_ }, st);
-    });
+    }).catch(function () { box.hidden = true; });
     return box;
   }
 
