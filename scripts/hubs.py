@@ -15,8 +15,11 @@ Importado pelo ohmigo_dataset.py, depois de as posições dos postos serem as do
 OSM: build() devolve as `stationAreas`, os `hubs` e, por posto, o `stationArea`
 e o `hub`. Lê o dump do Overpass (data/umap_cache/todos.json, do osm_umap.py),
 os contornos dos lugares (data/umap_cache/places.json, do osm_places.py) e as
-exceções à mão (assets/hubs_manual.json). Sem o dump não há estações nem
-hubs, e build() devolve None: quem lê o modelo fica com o que tinha.
+exceções à mão (assets/hubs_manual.json). Sem o dump ou sem os lugares,
+build() devolve None e o modelo sai sem as chaves: quem lê fica com o que
+tinha. Só estações, sem hubs, seria pior do que nada: o olh'o'posto e o ohmigo
+mudariam milhares de postos de local, e voltariam a mudá-los na corrida
+seguinte (e cada mudança gasta escritas da D1 do olh'o'posto).
 
 As discordâncias entre o `ref` de uma área e os nós dentro dela vão para
 data/station_area_findings.md (item 15 do errors.md), para a comunidade do
@@ -228,7 +231,8 @@ def places_at(grid, pt):
 
 
 def build(sites, todos_path=TODOS, places_path=PLACES, manual_path=MANUAL, planned=None):
-    """{'stationAreas', 'hubs', 'of', 'findings', 'warnings'} ou None sem o dump.
+    """{'stationAreas', 'hubs', 'of', 'findings', 'warnings'}, ou None sem o
+    dump ou sem os lugares.
 
     `sites`: os postos do modelo (id, code, lat, lon, operator, name, address,
     points). `of`: {id do posto: {'stationArea': …, 'hub': …}}, só com o que
@@ -245,8 +249,8 @@ def build(sites, todos_path=TODOS, places_path=PLACES, manual_path=MANUAL, plann
         with open(places_path, encoding='utf-8') as f:
             places = json.load(f)['places']
     except (OSError, ValueError, KeyError) as e:
-        print(f'aviso: sem lugares do OSM ({places_path}: {e}); só há estações, sem hubs')
-        places = []
+        print(f'aviso: sem estações nem hubs, por faltarem os lugares do OSM ({places_path}: {e})')
+        return None
     manual = load_manual(manual_path)
     by_id = {s['id']: s for s in sites}
     lookup = Lookup(sites)
