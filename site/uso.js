@@ -26,7 +26,9 @@
     uHeatCell: '{w}, {h} h: {v} % ocupado', uHeatNa: '{w}, {h} h: sem dados',
     uSrc: 'Estados declarados pelos operadores ao NAP (IMT / MOBI.E), guardados pelo AmpereArchive: não são medições. Atualizado de hora a hora; dados até {t}.',
     uLoading: 'A carregar o histórico…', uFail: 'Sem histórico de uso para este posto.',
-    uWd0: 'Segunda', uWd1: 'Terça', uWd2: 'Quarta', uWd3: 'Quinta', uWd4: 'Sexta', uWd5: 'Sábado', uWd6: 'Domingo'
+    uWd0: 'Segunda', uWd1: 'Terça', uWd2: 'Quarta', uWd3: 'Quinta', uWd4: 'Sexta', uWd5: 'Sábado', uWd6: 'Domingo',
+    uLocTitle: 'Ocupação de todas as tomadas do local', uLocSum: '{p}, as {n} tomadas de {k} postos somadas:',
+    uLocMiss: '{n} posto(s) do local ainda sem histórico de uso: não entram nas contas.'
   }, {
     uTitle: 'Use over time', uPeriod: 'Period', uSocket: 'Socket', uAll: 'Whole site',
     u24: '24 h', u7: '7 days', u30: '30 days', uMax: 'All',
@@ -42,7 +44,9 @@
     uHeatCell: '{w}, {h}:00: {v}% busy', uHeatNa: '{w}, {h}:00: no data',
     uSrc: 'Statuses declared by the operators to the NAP (IMT / MOBI.E), kept by the AmpereArchive: not measurements. Updated every hour; data up to {t}.',
     uLoading: 'Loading the history…', uFail: 'No usage history for this site.',
-    uWd0: 'Monday', uWd1: 'Tuesday', uWd2: 'Wednesday', uWd3: 'Thursday', uWd4: 'Friday', uWd5: 'Saturday', uWd6: 'Sunday'
+    uWd0: 'Monday', uWd1: 'Tuesday', uWd2: 'Wednesday', uWd3: 'Thursday', uWd4: 'Friday', uWd5: 'Saturday', uWd6: 'Sunday',
+    uLocTitle: 'Occupancy of all the location\'s sockets', uLocSum: '{p}, the {n} sockets of {k} sites added up:',
+    uLocMiss: '{n} site(s) of this location have no usage history yet: they are left out.'
   });
 
   var SHARDS = 256, MAX_LANES = 8, SAMPLE_RES = 2;
@@ -269,5 +273,58 @@
     return box;
   }
 
-  window.NAP_USO = { section: section, shardOf: shardOf };
+  // A location's section: every socket of its sites added up, one chart and
+  // one heat map. Buckets are summed socket by socket, never keyed by point id:
+  // bare ids (19) repeat across sites.
+  function renderLoc(box, doc, tz, lists, info, st) {
+    N.clear(box);
+    var site = { tz: tz };
+    var pick = function (k) { return sumOf(lists.map(function (x) { return x[k]; }).filter(Boolean)) || []; };
+    var seg = el('div', { class: 'seg', role: 'group', 'aria-label': t('uPeriod') }, el('span', { class: 'lbl' }, t('uPeriod')),
+      [['24', t('u24')], ['7', t('u7')], ['30', t('u30')], ['max', t('uMax')]].map(function (o) {
+        return el('button', { class: 'btn sm', type: 'button', 'aria-pressed': String(st.per === o[0]), onclick: function () { st.per = o[0]; renderLoc(box, doc, tz, lists, info, st); } }, o[1]);
+      }));
+    box.appendChild(el('h4', null, t('uLocTitle')));
+    box.appendChild(el('div', { class: 'uctl' }, seg));
+    var pd = period(doc, site, st.per, pick);
+    var mfirst = doc.months.list[Math.max(0, pick('m').findIndex(function (x) { return x; }))] || doc.months.from;
+    var perTxt = st.per === 'max' ? t('uSumMax', { m: fmt('UTC', { month: 'long', year: 'numeric' }).format(new Date(mfirst + '-15T12:00:00Z')) }) : t('uSum' + st.per);
+    box.appendChild(el('p', { class: 'small' }, t('uLocSum', { p: perTxt, n: lists.length, k: info.sites }), ' ', el('b', null, summary(pd.b))));
+    box.appendChild(el('div', { class: 'ucharts' }, chart(pd, 170, true, summary(pd.b))));
+    box.appendChild(el('div', { class: 'ukey small' }, KEYS.map(function (k) { return el('span', null, el('i', { class: 'u-' + k }), t(NAME[k])); }).concat(
+      el('span', null, el('i', { class: 'una' }), t('uNa')),
+      el('a', { class: 'uinfo', href: 'estados.html' + (N.lang() === 'en' ? '?lang=en' : ''), title: t('uStates') }, el('span', { 'aria-hidden': 'true' }, 'ⓘ '), t('uStates')))));
+    if (st.per === 'max' && pd.sampled.some(Boolean)) box.appendChild(el('p', { class: 'small muted' }, t('uSampled')));
+    box.appendChild(el('h4', null, t('uHeat')));
+    heat(box, doc, pick('w'));
+    if (info.missing) box.appendChild(el('p', { class: 'small muted' }, t('uLocMiss', { n: info.missing })));
+    box.appendChild(el('p', { class: 'small muted' }, t('uSrc', { t: fmt(tz, { day: 'numeric', month: 'numeric', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).format(new Date(doc.until)) })));
+  }
+  // sites: the location's sites; ptsOf(site) -> its points.json rows.
+  function locSection(key, sites, ptsOf) {
+    var members = sites.map(function (s) {
+      var pts = ptsOf(s);
+      return s.lc || !pts.length ? null : s.oop || (pts.filter(function (p) { return p.nap_site; })[0] || {}).nap_site;
+    }).filter(Boolean);
+    if (!members.length) return null;
+    var box = el('div', { class: 'uso' }, el('p', { class: 'small muted' }, t('uLoading')));
+    var st = views.get('loc|' + key) || { per: '7' };
+    views.set('loc|' + key, st);
+    Promise.all(members.map(function (id) {
+      return shard(shardOf(id)).then(function (doc) { return [doc, doc && doc.sites && doc.sites[id]]; }, function () { return [null, null]; });
+    })).then(function (got) {
+      var doc = null, tz = null, lists = [], with_ = 0;
+      got.forEach(function (g) {
+        var site = g[1];
+        if (!site || !Object.keys(site.p || {}).length) return;
+        doc = doc || g[0]; tz = tz || site.tz; with_++;
+        Object.keys(site.p).forEach(function (pid) { lists.push(site.p[pid]); });
+      });
+      if (!doc) { box.hidden = true; return; }
+      renderLoc(box, doc, tz, lists, { sites: with_, missing: members.length - with_ }, st);
+    });
+    return box;
+  }
+
+  window.NAP_USO = { section: section, locSection: locSection, shardOf: shardOf };
 })();
