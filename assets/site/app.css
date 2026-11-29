@@ -170,6 +170,12 @@ details.ms input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
 .site.loc .detail .zh { font-size: 1rem; margin: 14px 0 6px; }
 .site.loc .detail ul.sites { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .site.loc .detail ul.near { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.detail .mates { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.detail .mates p { margin: 0; }
+.detail .mates .chips { margin: 8px 0 10px; align-items: center; }
+.btn.mate { min-height: 40px; padding: 6px 12px; font-size: var(--step--1); }
+.btn.mate small { font-weight: 400; }
+.btn.mate[aria-current="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); cursor: default; }
 .sockets { display: inline-flex; gap: 4px; flex-wrap: wrap; align-items: center; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--step--1); margin: 10px 0 0; padding: 0; list-style: none; }
 
