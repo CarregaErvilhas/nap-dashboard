@@ -1,4 +1,5 @@
-"""Write one small page per site, /posto-<id>.html, so a shared link has a preview.
+"""Write one small page per site, /posto-<id>.html, and per location,
+/local-<id>.html, so a shared link has a preview.
 
     python3 scripts/share_pages.py site public     # pages.yml, after "Stage site"
 
@@ -18,6 +19,14 @@ site under construction) get a page: it is the id `?posto=` takes and the one
 olh'o'posto uses. Pages go to the deploy folder only (like `photos/`), never to
 site/: they follow the data, and site/ is a closed, committed list. Each page is
 checked with validate_site's scanner before anything is written.
+
+A location (sites.json `locs`: a hub `HUB-…` or a station area `EST-…`) gets a
+page when two or more sites have it as their location, the same rule as
+find.js's location card: its name, the counts of sites and sockets, the top
+power and the operators, and the first own photo of one of its sites. Then
+`local.js` sends people on to `/?local=<id>`. No live status in the tags:
+social networks keep a preview for days. Data without `locs` gives no location
+pages.
 """
 import glob
 import hashlib
@@ -32,17 +41,19 @@ import build_site  # noqa: E402
 
 PREFIX = 'posto-'
 SCRIPT = '/posto.js'
+LOC_PREFIX = 'local-'
+LOC_SCRIPT = '/local.js'
 ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$')
 PHOTO = re.compile(r'^photos/[0-9a-f]{16}\.jpg$')
 CSP = "default-src 'none'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
 
 
-def page_name(oop):
-    return f'{PREFIX}{oop}.html'
+def page_name(oop, prefix=PREFIX):
+    return f'{prefix}{oop}.html'
 
 
-def page_url(oop):
-    return f'{build_site.SITE_URL}/{page_name(oop)}'
+def page_url(oop, prefix=PREFIX):
+    return f'{build_site.SITE_URL}/{page_name(oop, prefix)}'
 
 
 def licence(code):
@@ -72,6 +83,10 @@ def image(site, public):
         lic = licence(p.get('license'))
         alt = f'Foto do posto {site["ext"]} · © {who}' + (f', {lic}' if lic else '')
         return f'{build_site.SITE_URL}/{p["src"]}?v={file_hash(path)}', alt, True
+    return None
+
+
+def og_png():
     return f'{build_site.SITE_URL}/og.png?v={file_hash(build_site.OG_IMAGE)}', build_site.OG_ALT, False
 
 
@@ -88,11 +103,42 @@ def texts(site):
 
 
 def render(site, public):
-    e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
     title, desc = texts(site)
-    url = page_url(site['oop'])
-    target = '/?posto=' + site['oop']
-    img, alt, photo = image(site, public)
+    return page(title, desc, page_url(site['oop']), '/?posto=' + site['oop'],
+                image(site, public) or og_png(), SCRIPT)
+
+
+def loc_name(loc):
+    """An unnamed hub (a car park) goes by its address, as in find.js locName."""
+    return loc.get('n') or ', '.join(x for x in (loc.get('a'), loc.get('c')) if x) or 'Local de carregamento'
+
+
+def loc_texts(loc, members):
+    title = f'{loc_name(loc)} · Postos PT'
+    ops = sorted({s['op'] for s in members if s.get('op')})
+    npts = sum(s.get('npts') or 0 for s in members)
+    kw = max((s.get('kw') or 0 for s in members), default=0)
+    bits = [loc.get('c') if loc.get('n') else None, f'{len(members)} postos']
+    if npts:
+        bits.append(f'{npts} tomada' + ('s' if npts != 1 else ''))
+    if kw:
+        bits.append(f'até {kw:g} kW')
+    if ops:
+        bits.append(', '.join(ops[:3]) + (f' e mais {len(ops) - 3}' if len(ops) > 3 else ''))
+    return title, ' · '.join(str(b) for b in bits if b)
+
+
+def render_loc(key, loc, members, public):
+    title, desc = loc_texts(loc, members)
+    img = next((i for i in (image(s, public) for s in members) if i), None) or og_png()
+    if img[2]:  # say whose site the photo is of, and where
+        img = (img[0], f'{loc_name(loc)}: {img[1]}', True)
+    return page(title, desc, page_url(key, LOC_PREFIX), '/?local=' + key, img, LOC_SCRIPT)
+
+
+def page(title, desc, url, target, img, script):
+    e = lambda s: html.escape(str(s), quote=True)  # noqa: E731
+    img, alt, photo = img
     return f'''<!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -118,7 +164,7 @@ def render(site, public):
 <meta name="twitter:image" content="{e(img)}">
 <meta name="twitter:image:alt" content="{e(alt)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script src="{SCRIPT}"></script>
+<script src="{script}"></script>
 </head>
 <body>
 <p><a href="{e(target)}">{e(title)}</a></p>
@@ -143,7 +189,28 @@ def pages(sites, public):
     return out
 
 
-def check(rel, text):
+def loc_pages(sites, locs, public):
+    """{location id: html} for every location two or more sites have as theirs
+    (their hub, else their station area, when sites.json describes it)."""
+    by = {}
+    for s in sites:
+        k = s.get('hub') or s.get('sa')
+        if k and k in locs:
+            by.setdefault(k, []).append(s)
+    out, skipped = {}, 0
+    for k, members in by.items():
+        if len(members) < 2:
+            continue
+        if not ID.match(k):
+            skipped += 1
+            continue
+        out[k] = render_loc(k, locs[k], members, public)
+    if skipped:
+        print(f'::warning::share_pages: {skipped} id(s) de local inválidos, sem página')
+    return out
+
+
+def check(rel, text, script=SCRIPT):
     """The same rules as validate_site.check_pages for the site's own pages."""
     import validate_site
     s = validate_site.scan(text)
@@ -159,30 +226,34 @@ def check(rel, text):
         if any(sp < pos for _, _, sp in s.scripts):
             bad.append(f'{rel}: a CSP vem depois do primeiro <script>')
     for src, body, _ in s.scripts:
-        if body or src != SCRIPT:
-            bad.append(f'{rel}: <script> que não é só src="{SCRIPT}"')
+        if body or src != script:
+            bad.append(f'{rel}: <script> que não é só src="{script}"')
     return bad
 
 
 def write(site_dir, public):
     with open(os.path.join(site_dir, 'data', 'sites.json'), encoding='utf-8') as fh:
-        sites = json.load(fh)['sites']
-    if not os.path.isfile(os.path.join(public, SCRIPT.lstrip('/'))):
-        raise SystemExit(f'share_pages: falta {SCRIPT} em {public} (build_site.STATIC)')
-    made = pages(sites, public)
-    bad = [m for oop, text in made.items() for m in check(page_name(oop), text)]
+        data = json.load(fh)
+    sites, locs = data['sites'], data.get('locs') or {}
+    for script in (SCRIPT, LOC_SCRIPT):
+        if not os.path.isfile(os.path.join(public, script.lstrip('/'))):
+            raise SystemExit(f'share_pages: falta {script} em {public} (build_site.STATIC)')
+    kinds = [(PREFIX, SCRIPT, pages(sites, public)), (LOC_PREFIX, LOC_SCRIPT, loc_pages(sites, locs, public))]
+    bad = [m for prefix, script, made in kinds for k, text in made.items()
+           for m in check(page_name(k, prefix), text, script)]
     if bad:
         for m in bad:
             print(f'FAIL: {m}', file=sys.stderr)
         raise SystemExit(f'share_pages: {len(bad)} erro(s); nenhuma página escrita')
-    for old in glob.glob(os.path.join(public, f'{PREFIX}*.html')):  # sites that left
-        os.remove(old)
-    for oop, text in made.items():
-        with open(os.path.join(public, page_name(oop)), 'w', encoding='utf-8') as fh:
-            fh.write(text)
-    with_photo = sum(1 for text in made.values() if 'content="image/jpeg"' in text)
-    print(f'share_pages: {len(made)} páginas {PREFIX}*.html, {with_photo} com foto')
-    return made
+    for prefix, _, made in kinds:
+        for old in glob.glob(os.path.join(public, f'{prefix}*.html')):  # sites and locations that left
+            os.remove(old)
+        for k, text in made.items():
+            with open(os.path.join(public, page_name(k, prefix)), 'w', encoding='utf-8') as fh:
+                fh.write(text)
+        with_photo = sum(1 for text in made.values() if 'content="image/jpeg"' in text)
+        print(f'share_pages: {len(made)} páginas {prefix}*.html, {with_photo} com foto')
+    return kinds[0][2]
 
 
 if __name__ == '__main__':

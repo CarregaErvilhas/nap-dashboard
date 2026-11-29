@@ -81,10 +81,41 @@ class SharePages(unittest.TestCase):
         with self.assertRaises(SystemExit):  # posto.js not staged yet
             share_pages.write(sdir, self.public)
         open(os.path.join(self.public, 'posto.js'), 'w').close()
+        open(os.path.join(self.public, 'local.js'), 'w').close()
         open(os.path.join(self.public, 'posto-OLD-1.html'), 'w').close()  # a site that left
+        open(os.path.join(self.public, 'local-HUB-old.html'), 'w').close()
         share_pages.write(sdir, self.public)
         self.assertEqual(sorted(f for f in os.listdir(self.public) if f.startswith('posto')),
                          ['posto-EZC-AMD-00051.html', 'posto.js'])
+        self.assertEqual([f for f in os.listdir(self.public) if f.startswith('local-')], [])  # no locs
+
+    def test_location_pages(self):
+        locs = {'HUB-r1': {'n': 'Colombo', 'c': 'Lisboa'}, 'EST-w2': {'a': 'Rua A', 'c': 'Porto'},
+                'EST-w3': {'n': 'Só um'}, '../x': {'n': 'mau'}}
+        sites = [site(ext='A-1', hub='HUB-r1', sa='EST-w9', op='Galp', npts=4, kw=150.0, ph=[]),
+                 site(ext='A-2', hub='HUB-r1', op='EDP', npts=2, kw=22.0),
+                 site(ext='B-1', sa='EST-w2', ph=[]), site(ext='B-2', sa='EST-w2', ph=[]),
+                 site(ext='C-1', sa='EST-w3'), site(ext='D-1', sa='../x'), site(ext='D-2', sa='../x'),
+                 site(ext='E-1', sa='EST-nope'), site(ext='E-2', sa='EST-nope')]
+        made = share_pages.loc_pages(sites, locs, self.public)
+        self.assertEqual(sorted(made), ['EST-w2', 'HUB-r1'])
+        page = made['HUB-r1']
+        self.assertIn('<title>Colombo · Postos PT</title>', page)
+        self.assertIn('content="Lisboa · 2 postos · 6 tomadas · até 150 kW · EDP, Galp"', page)
+        self.assertIn('<a href="/?local=HUB-r1">', page)
+        self.assertIn('<script src="/local.js"></script>', page)
+        self.assertIn('content="Colombo: Foto do posto A-2 · © Ana, CC BY-SA 4.0"', page)
+        self.assertEqual(share_pages.check('l', page, share_pages.LOC_SCRIPT), [])
+        self.assertTrue(share_pages.check('l', page))  # not posto.js
+        self.assertIn('<title>Rua A, Porto · Postos PT</title>', made['EST-w2'])
+        self.assertIn('content="image/png"', made['EST-w2'])
+
+    def test_location_text_is_escaped(self):
+        evil = '"><script>alert(1)</script>'
+        made = share_pages.loc_pages([site(ext='A', sa='EST-1', op=evil), site(ext='B', sa='EST-1')],
+                                     {'EST-1': {'n': evil, 'c': evil}}, self.public)
+        self.assertNotIn('<script>alert', made['EST-1'])
+        self.assertEqual(share_pages.check('l', made['EST-1'], share_pages.LOC_SCRIPT), [])
 
 
 if __name__ == '__main__':
