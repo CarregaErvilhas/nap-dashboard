@@ -17,7 +17,7 @@
     dcvHelp: 'Tensão máxima dos conectores DC do posto (a do OpenStreetMap quando corrige a declarada no NAP). Acima de 500 V é onde um carro de 800 V carrega à potência máxima; um carro de 400 V carrega em qualquer um.',
     reset: 'Limpar filtros', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos',
     zIn: 'Aproximar', zOut: 'Afastar', mDetail: 'Mapa detalhado', mWide: 'Expandir mapa', mLoading: 'A carregar o mapa detalhado…', mFail: 'Não foi possível abrir o mapa detalhado. Fica o mapa simples.', inView: ' na vista do mapa', allRes: 'Mostrar todos os resultados',
-    mapDesc: 'O mapa mostra os mesmos postos da lista. Toca num ponto para o abrir na lista; a lista tem toda a informação.',
+    mapDesc: 'O mapa mostra os mesmos postos da lista. Toca num ponto para o abrir na lista; a lista tem toda a informação. Com «Juntar por local», cada local é um círculo com o número de tomadas e o estado delas à volta; aproxima para ver os postos.',
     count1: '{n} local', countN: '{n} locais', countNear: ', do mais perto para o mais longe', none: 'Nenhum posto com estes filtros. Tira um filtro ou procura outra localidade.',
     upTo: 'até', sockets: 'tomadas', freeOf: '{a} de {n} livres', km: 'a {d} km',
     geoAsk: 'A pedir a tua localização…', geoFail: 'Não foi possível obter a localização. Procura pela localidade.',
@@ -82,7 +82,7 @@
     dcvHelp: 'Maximum voltage of the site’s DC connectors (OpenStreetMap’s where it corrects the one declared on the NAP). Over 500 V is where an 800 V car charges at full power; a 400 V car charges on either.',
     reset: 'Clear filters', view: 'View', vList: 'List', vMap: 'Map', showMore: 'Show more', mapH: 'Charger map',
     zIn: 'Zoom in', zOut: 'Zoom out', mDetail: 'Detailed map', mWide: 'Expand map', mLoading: 'Loading the detailed map…', mFail: 'Could not open the detailed map. The simple map stays.', inView: ' in the map view', allRes: 'Show all results',
-    mapDesc: 'The map shows the same chargers as the list. Tap a dot to open it in the list; the list has all the information.',
+    mapDesc: 'The map shows the same chargers as the list. Tap a dot to open it in the list; the list has all the information. With "Group by location", each location is a circle with its number of sockets and their status around it; zoom in to see the chargers.',
     count1: '{n} site', countN: '{n} sites', countNear: ', nearest first', none: 'No chargers match these filters. Remove one or search another town.',
     upTo: 'up to', sockets: 'sockets', freeOf: '{a} of {n} free', km: '{d} km away',
     geoAsk: 'Asking for your location…', geoFail: 'Could not get your location. Search by town instead.',
@@ -661,6 +661,63 @@
     else g.arc(x, y, r, 0, 6.3);
     if (st === 'unknown' || st === 'planned') { g.lineWidth = 2; g.stroke(); } else g.fill();
   }
+  // Location markers ("Juntar por local"): a location with two or more sites in
+  // the result is one circle, its number the sockets and its ring their status
+  // (the legend's colours, each arc as long as its share), until zooming in sets
+  // its sites apart: LOC_SPLIT canvas px from the location's point on the simple
+  // map, LOC_Z on the detailed one (mapa.mjs). Tapping one opens its card.
+  var LOC_SPLIT = 56, marks = [];
+  function groups() { return F.group ? items(result).filter(function (x) { return x.loc; }) : []; }
+  function known(st) { return N.STATUSES.indexOf(st) >= 0 ? st : 'unknown'; }
+  function locCounts(sites) {
+    var by = {}, n = 0;
+    sites.forEach(function (s) {
+      var list = P && !s.lc ? pts(s) : [];
+      if (list.length) list.forEach(function (p) { var k = known(p.status); by[k] = (by[k] || 0) + 1; n++; });
+      else { var k = s.lc ? 'planned' : known(s.status), m = s.npts || 1; by[k] = (by[k] || 0) + m; n += m; }
+    });
+    return { n: n, by: by };
+  }
+  function locMark(g, x, y, R, cnt, c, fam) {
+    var a = -Math.PI / 2, w = Math.max(3, R * 0.3);
+    g.save();
+    g.fillStyle = c.land; g.beginPath(); g.arc(x, y, R, 0, 6.3); g.fill();
+    g.lineWidth = w;
+    N.STATUSES.forEach(function (st) {
+      var k = cnt.by[st]; if (!k) return;
+      var b = a + 2 * Math.PI * k / cnt.n;
+      g.strokeStyle = c[st] || c.unknown; g.beginPath(); g.arc(x, y, R - w / 2, a, b); g.stroke(); a = b;
+    });
+    var txt = cnt.n > 999 ? '999+' : String(cnt.n);
+    g.fillStyle = c.fg; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '800 ' + Math.round(R * (txt.length > 2 ? 0.62 : 0.85)) + 'px ' + fam;
+    g.fillText(txt, x, y + R * 0.06);
+    g.restore();
+  }
+  // The detailed map's image for a marker: its id is everything it shows.
+  function locImg(cnt) {
+    return 'loc|' + (dark() ? 'd' : 'l') + '|' + cnt.n + '|' + N.STATUSES.filter(function (st) { return cnt.by[st]; }).map(function (st) { return st + ':' + cnt.by[st]; }).join(',');
+  }
+  function locIcon(id, px) {
+    var f = id.split('|'), cnt = { n: +f[2], by: {} };
+    (f[3] || '').split(',').forEach(function (kv) { var q = kv.split(':'); if (q[1]) cnt.by[q[0]] = +q[1]; });
+    var cv = document.createElement('canvas'), g;
+    cv.width = cv.height = px; g = cv.getContext('2d');
+    var c = colors();
+    g.fillStyle = c.sel; g.beginPath(); g.arc(px / 2, px / 2, px / 2 - 1, 0, 6.3); g.fill();
+    locMark(g, px / 2, px / 2, px / 2 - 3, cnt, c, getComputedStyle(document.body).fontFamily);
+    return g.getImageData(0, 0, px, px);
+  }
+  function pickLoc(k) {
+    openExt = null; openLoc = k; setView('list');
+    var its = items(listed), i = its.findIndex(function (x) { return x.loc === k; });
+    // The list follows the view: with one of its sites left in it, that site is a plain card.
+    if (i < 0) { var one = listed.filter(function (s) { return locOf(s) === k; })[0]; if (one) toggle(one.ext, true); return; }
+    if (i >= shown) shown = i + 1;
+    render();
+    var li = document.querySelector('.site.loc[data-loc="' + (window.CSS && CSS.escape ? CSS.escape(k) : k) + '"]');
+    if (li) { li.querySelector('button').focus({ preventScroll: true }); li.scrollIntoView({ block: 'start' }); }
+  }
   // Reference layer: OSM roads and place names from site/data/basemap.json (same origin, loaded
   // only when the map is first drawn). Roads thicken in as you zoom; names are placed greedily so
   // they never overlap, most important first (cities, then towns, villages, suburbs).
@@ -723,12 +780,26 @@
     }
     if (!basemap && !baseLoading) loadBasemap();
     if (basemap) drawBase(g, c, p, cv);
-    var r = Math.max(3.5, Math.min(9, p.sc / 260));
-    var sel = null;
+    var r = Math.max(3.5, Math.min(9, p.sc / 260)), R = Math.round(Math.max(15, r * 2.4));
+    var sel = null, inLoc = {}, locs = [], fam = getComputedStyle(document.body).fontFamily;
+    marks = [];
+    groups().forEach(function (x) {
+      var L = LOCS[x.loc], lx = p.x(L.lon), ly = p.y(L.lat);
+      if (x.sites.some(function (s) { var dx = p.x(s.lon) - lx, dy = p.y(s.lat) - ly; return dx * dx + dy * dy > LOC_SPLIT * LOC_SPLIT; })) return;
+      // A marker off the view hides nothing: its sites near the edge stay dots.
+      if (L.lon < view[0] || L.lon > view[2] || L.lat < view[1] || L.lat > view[3]) return;
+      x.sites.forEach(function (s) { inLoc[s.ext] = true; });
+      locs.push({ x: lx, y: ly, loc: x.loc, R: R, cnt: locCounts(x.sites), on: openLoc === x.loc || x.sites.some(function (s) { return s.ext === openExt; }) });
+    });
     result.forEach(function (s) {
-      if (s.lon < view[0] || s.lon > view[2] || s.lat < view[1] || s.lat > view[3]) return;
+      if (inLoc[s.ext] || s.lon < view[0] || s.lon > view[2] || s.lat < view[1] || s.lat > view[3]) return;
+      marks.push({ x: p.x(s.lon), y: p.y(s.lat), ext: s.ext, R: r });
       if (s.ext === openExt) { sel = s; return; }
       mark(g, p.x(s.lon), p.y(s.lat), r, s.status, c);
+    });
+    locs.forEach(function (m) {
+      if (m.on) { g.lineWidth = 4; g.strokeStyle = c.sel; g.beginPath(); g.arc(m.x, m.y, m.R + 6, 0, 6.3); g.stroke(); }
+      locMark(g, m.x, m.y, m.R, m.cnt, c, fam); marks.push(m);
     });
     if (sel) { g.lineWidth = 4; g.strokeStyle = c.sel; g.beginPath(); g.arc(p.x(sel.lon), p.y(sel.lat), r + 7, 0, 6.3); g.stroke(); mark(g, p.x(sel.lon), p.y(sel.lat), r + 2, sel.status, c); }
     if (here) { g.fillStyle = c.sel; g.beginPath(); g.arc(p.x(here.lon), p.y(here.lat), 7, 0, 6.3); g.fill(); g.lineWidth = 3; g.strokeStyle = c.land; g.stroke(); }
@@ -751,12 +822,18 @@
   }
   function glSync() {
     // Panning re-renders the list, not the sites: only new data is sent to the map.
-    var key = [result, result.length, openExt, here && here.lat, here && here.lon, liveRes];
+    var key = [result, result.length, openExt, here && here.lat, here && here.lon, liveRes, F.group, P];
     if (!glLast || key.some(function (v, i) { return v !== glLast[i]; })) {
-      glLast = key; gl.update({ sites: result, selected: openExt, here: here });
+      glLast = key; gl.update({ sites: result, groups: glGroups(), selected: openExt, here: here });
     }
     // `view` moved by something else (a region, "Perto de mim", a reset): follow it.
     if (glView && view.join() !== glView.join()) { glView = view.slice(); gl.fit(view); }
+  }
+  function glGroups() {
+    return groups().map(function (x) {
+      var L = LOCS[x.loc];
+      return { key: x.loc, lon: L.lon, lat: L.lat, img: locImg(locCounts(x.sites)), exts: x.sites.map(function (s) { return s.ext; }) };
+    });
   }
   function glShow(on) {
     $('map').hidden = on; $('mapgl').hidden = !on;
@@ -772,8 +849,9 @@
         box: $('mapgl'), bounds: at ? undefined : view, center: at ? [at.lon, at.lat] : undefined, zoom: at ? 17 : undefined,
         lang: N.lang(), dark: dark(), ink: colors().sel, statuses: statuses, icon: glIcon,
         statusOf: function (s) { return statuses.indexOf(s.status) >= 0 ? s.status : 'unknown'; },
-        sites: result, selected: openExt, here: here,
+        sites: result, groups: glGroups(), locIcon: locIcon, selected: openExt, here: here,
         onPick: function (ext) { openExt = null; setView('list'); toggle(ext, true); },
+        onPickLoc: pickLoc,
         onMove: function (b) { view = b.slice(); glView = b.slice(); viewMoved(); }
       });
     }).then(function (ctl) {
@@ -833,9 +911,11 @@
     cv.addEventListener('pointerup', function (e) {
       var q = at(e), p = proj(cv); drag = null;
       if (moved) { viewMoved(); return; }
-      var best = null, bd = 26 * 26;
-      result.filter(inView).forEach(function (s) { var dx = p.x(s.lon) - q.x, dy = p.y(s.lat) - q.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = s; } });
-      if (best) { openExt = null; setView('list'); toggle(best.ext, true); }
+      // The nearest mark drawn: a site within 26 px, a location marker within its ring.
+      var best = null, bd = Infinity;
+      marks.forEach(function (m) { var dx = m.x - q.x, dy = m.y - q.y, d = dx * dx + dy * dy, lim = m.loc ? m.R + 8 : 26; if (d < lim * lim && d < bd) { bd = d; best = m; } });
+      if (best && best.loc) pickLoc(best.loc);
+      else if (best) { openExt = null; setView('list'); toggle(best.ext, true); }
     });
     cv.addEventListener('wheel', function (e) {
       e.preventDefault(); var q = at(e), p = proj(cv);
@@ -848,7 +928,8 @@
     $('mWide').addEventListener('click', function () { setWide($('mWide').getAttribute('aria-pressed') !== 'true'); });
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (!gl) fitCanvas(); }, 150); });
     document.querySelectorAll('[data-region]').forEach(function (b) { b.addEventListener('click', function () { view = VIEWS[b.getAttribute('data-region')].slice(); drawMap(); viewMoved(); }); });
-    var restyle = function () { if (gl) gl.theme(dark(), N.lang()); else drawMap(); };
+    // A theme switch redraws the location markers' images too: their id names the theme.
+    var restyle = function () { if (gl) { gl.theme(dark(), N.lang()); glLast = null; glSync(); } else drawMap(); };
     new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-vision'] });
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
   }

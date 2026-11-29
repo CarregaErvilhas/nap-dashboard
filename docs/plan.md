@@ -15,13 +15,12 @@ Done: `scripts/hubs.py`, imported by `ohmigo_dataset.py` (it needs the final, OS
 
 ### Site
 
-Done: the "Juntar por local" cards in Procurar, search by location name, and Rede's "Hubs" renamed "Maiores postos" ([site.md](site.md)). Still open: the map markers, the location detail and the share page below.
+Done: the "Juntar por local" cards in Procurar, search by location name, the map's location markers, and Rede's "Hubs" renamed "Maiores postos" ([site.md](site.md)). Still open: the location detail and the share page below.
 
 - **Procurar:** a "Juntar por local" filter, on by default. Each result is the site's location: its hub, else its station area, else the site.
   - A hub card has a status bar per zone. A station area card has one status bar.
   - The sites are behind "Ver os N postos".
   - Search finds a location by its name. Today, searching for the Colombo misses its two Galp sites, which are named only by their code.
-- **Map:** one marker per location until a close zoom. The number is the location's sockets and the ring is their status; zooming in opens it into its sites.
 - **Location detail:** one view for both levels:
   - a table of operators: sites, free sockets, power, the operator fee without VAT, and an hour of charging at that fee;
   - the hourly occupancy of all the location's sockets, adding up the AmpereArchive per-site files;

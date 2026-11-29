@@ -59,20 +59,37 @@ function style(bm, url, lang, dark) {
   };
 }
 
-function features(sites, statusOf) {
+// A site inside a location marker (g) shows only from LOC_Z, where the
+// marker gives way to its sites.
+const LOC_Z = 16;
+function features(sites, statusOf, groups) {
+  const inLoc = new Set();
+  groups.forEach((x) => x.exts.forEach((e) => inLoc.add(e)));
   return {
     type: 'FeatureCollection',
     features: sites.map((s) => ({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [s.lon, s.lat] },
-      properties: { ext: s.ext, st: statusOf(s) },
+      properties: { ext: s.ext, st: statusOf(s), g: inLoc.has(s.ext) ? 1 : 0 },
+    })),
+  };
+}
+function locFeatures(groups) {
+  return {
+    type: 'FeatureCollection',
+    features: groups.map((x) => ({
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [x.lon, x.lat] },
+      properties: { key: x.key, img: x.img },
     })),
   };
 }
 
 // opts: box (element), bounds [w, s, e, n] or center + zoom, lang, dark,
 // sites, statusOf(site), statuses (icon ids), icon(status, px) -> ImageData,
-// selected (ext), here ({lon, lat}), onPick(ext), onMove([w, s, e, n]).
+// groups ([{key, lon, lat, img, exts}], the location markers), locIcon(img, px)
+// -> ImageData, selected (ext), here ({lon, lat}), onPick(ext), onPickLoc(key),
+// onMove([w, s, e, n]).
 export async function open(opts) {
   const { maplibregl, bm, url } = await libs();
   const map = new maplibregl.Map({
@@ -86,27 +103,42 @@ export async function open(opts) {
   });
   map.touchZoomRotate.disableRotation();
   map.keyboard.enable();
-  let sites = opts.sites, selected = opts.selected, here = opts.here;
+  let sites = opts.sites, groups = opts.groups, selected = opts.selected, here = opts.here;
   const px = Math.max(1, Math.round(window.devicePixelRatio || 1));
 
   // The sites go on top of whatever basemap style is loaded: on the first
   // load and again after a theme switch, which replaces the whole style.
   map.on('style.load', () => {
     opts.statuses.forEach((st) => { if (!map.hasImage('st-' + st)) map.addImage('st-' + st, opts.icon(st, 22 * px), { pixelRatio: px }); });
-    map.addSource('sites', { type: 'geojson', data: features(sites, opts.statusOf) });
+    map.addSource('sites', { type: 'geojson', data: features(sites, opts.statusOf, groups) });
+    map.addSource('locs', { type: 'geojson', data: locFeatures(groups) });
     map.addSource('sel', { type: 'geojson', data: point(selectedSite()) });
     map.addSource('here', { type: 'geojson', data: point(here) });
     map.addLayer({ id: 'sel', type: 'circle', source: 'sel',
       paint: { 'circle-radius': 16, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-width': 4, 'circle-stroke-color': opts.ink } });
-    map.addLayer({ id: 'sites', type: 'symbol', source: 'sites',
-      layout: { 'icon-image': ['concat', 'st-', ['get', 'st']], 'icon-allow-overlap': true, 'icon-ignore-placement': true,
-        'icon-size': ['interpolate', ['linear'], ['zoom'], 6, 0.5, 12, 0.8, 16, 1] } });
+    const siteLayout = { 'icon-image': ['concat', 'st-', ['get', 'st']], 'icon-allow-overlap': true, 'icon-ignore-placement': true,
+      'icon-size': ['interpolate', ['linear'], ['zoom'], 6, 0.5, 12, 0.8, 16, 1] };
+    map.addLayer({ id: 'sites', type: 'symbol', source: 'sites', filter: ['==', ['get', 'g'], 0], layout: siteLayout });
+    map.addLayer({ id: 'sites-in', type: 'symbol', source: 'sites', filter: ['==', ['get', 'g'], 1], minzoom: LOC_Z, layout: siteLayout });
+    map.addLayer({ id: 'locs', type: 'symbol', source: 'locs', maxzoom: LOC_Z,
+      layout: { 'icon-image': ['get', 'img'], 'icon-allow-overlap': true, 'icon-ignore-placement': true,
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 6, 0.65, 12, 0.85, 15, 1] } });
     map.addLayer({ id: 'here', type: 'circle', source: 'here',
       paint: { 'circle-radius': 7, 'circle-color': opts.ink, 'circle-stroke-width': 3, 'circle-stroke-color': '#fff' } });
   });
-  map.on('click', 'sites', (e) => { const f = e.features && e.features[0]; if (f) opts.onPick(f.properties.ext); });
-  map.on('mouseenter', 'sites', () => { map.getCanvas().style.cursor = 'pointer'; });
-  map.on('mouseleave', 'sites', () => { map.getCanvas().style.cursor = ''; });
+  // A location marker's image is drawn the first time the map asks for it: its
+  // id carries everything it shows (find.js locImg), so a change is a new id.
+  map.on('styleimagemissing', (e) => {
+    if (e.id.startsWith('loc|') && !map.hasImage(e.id)) map.addImage(e.id, opts.locIcon(e.id, 34 * px), { pixelRatio: px });
+  });
+  ['sites', 'sites-in'].forEach((id) => {
+    map.on('click', id, (e) => { const f = e.features && e.features[0]; if (f) opts.onPick(f.properties.ext); });
+  });
+  map.on('click', 'locs', (e) => { const f = e.features && e.features[0]; if (f) opts.onPickLoc(f.properties.key); });
+  ['sites', 'sites-in', 'locs'].forEach((id) => {
+    map.on('mouseenter', id, () => { map.getCanvas().style.cursor = 'pointer'; });
+    map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; });
+  });
   map.on('moveend', () => {
     const b = map.getBounds();
     opts.onMove([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]);
@@ -120,8 +152,9 @@ export async function open(opts) {
 
   return {
     update(next) {
-      sites = next.sites; selected = next.selected; here = next.here;
-      set('sites', features(sites, opts.statusOf)); set('sel', point(selectedSite())); set('here', point(here));
+      sites = next.sites; groups = next.groups; selected = next.selected; here = next.here;
+      set('sites', features(sites, opts.statusOf, groups)); set('locs', locFeatures(groups));
+      set('sel', point(selectedSite())); set('here', point(here));
     },
     fit(bounds) { map.fitBounds(bounds, { duration: 0 }); },
     fly(center, zoom) { map.jumpTo({ center, zoom: Math.max(map.getZoom(), zoom) }); },
