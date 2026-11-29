@@ -678,7 +678,7 @@
     });
     return { n: n, by: by };
   }
-  function locMark(g, x, y, R, cnt, c) {
+  function locMark(g, x, y, R, cnt, c, fam) {
     var a = -Math.PI / 2, w = Math.max(3, R * 0.3);
     g.save();
     g.fillStyle = c.land; g.beginPath(); g.arc(x, y, R, 0, 6.3); g.fill();
@@ -690,7 +690,7 @@
     });
     var txt = cnt.n > 999 ? '999+' : String(cnt.n);
     g.fillStyle = c.fg; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '800 ' + Math.round(R * (txt.length > 2 ? 0.62 : 0.85)) + 'px ' + getComputedStyle(document.body).fontFamily;
+    g.font = '800 ' + Math.round(R * (txt.length > 2 ? 0.62 : 0.85)) + 'px ' + fam;
     g.fillText(txt, x, y + R * 0.06);
     g.restore();
   }
@@ -705,12 +705,14 @@
     cv.width = cv.height = px; g = cv.getContext('2d');
     var c = colors();
     g.fillStyle = c.sel; g.beginPath(); g.arc(px / 2, px / 2, px / 2 - 1, 0, 6.3); g.fill();
-    locMark(g, px / 2, px / 2, px / 2 - 3, cnt, c);
+    locMark(g, px / 2, px / 2, px / 2 - 3, cnt, c, getComputedStyle(document.body).fontFamily);
     return g.getImageData(0, 0, px, px);
   }
   function pickLoc(k) {
     openExt = null; openLoc = k; setView('list');
-    var i = items(listed).findIndex(function (x) { return x.loc === k; });
+    var its = items(listed), i = its.findIndex(function (x) { return x.loc === k; });
+    // The list follows the view: with one of its sites left in it, that site is a plain card.
+    if (i < 0) { var one = listed.filter(function (s) { return locOf(s) === k; })[0]; if (one) toggle(one.ext, true); return; }
     if (i >= shown) shown = i + 1;
     render();
     var li = document.querySelector('.site.loc[data-loc="' + (window.CSS && CSS.escape ? CSS.escape(k) : k) + '"]');
@@ -779,13 +781,14 @@
     if (!basemap && !baseLoading) loadBasemap();
     if (basemap) drawBase(g, c, p, cv);
     var r = Math.max(3.5, Math.min(9, p.sc / 260)), R = Math.round(Math.max(15, r * 2.4));
-    var sel = null, inLoc = {}, locs = [];
+    var sel = null, inLoc = {}, locs = [], fam = getComputedStyle(document.body).fontFamily;
     marks = [];
     groups().forEach(function (x) {
       var L = LOCS[x.loc], lx = p.x(L.lon), ly = p.y(L.lat);
       if (x.sites.some(function (s) { var dx = p.x(s.lon) - lx, dy = p.y(s.lat) - ly; return dx * dx + dy * dy > LOC_SPLIT * LOC_SPLIT; })) return;
-      x.sites.forEach(function (s) { inLoc[s.ext] = true; });
+      // A marker off the view hides nothing: its sites near the edge stay dots.
       if (L.lon < view[0] || L.lon > view[2] || L.lat < view[1] || L.lat > view[3]) return;
+      x.sites.forEach(function (s) { inLoc[s.ext] = true; });
       locs.push({ x: lx, y: ly, loc: x.loc, R: R, cnt: locCounts(x.sites), on: openLoc === x.loc || x.sites.some(function (s) { return s.ext === openExt; }) });
     });
     result.forEach(function (s) {
@@ -796,7 +799,7 @@
     });
     locs.forEach(function (m) {
       if (m.on) { g.lineWidth = 4; g.strokeStyle = c.sel; g.beginPath(); g.arc(m.x, m.y, m.R + 6, 0, 6.3); g.stroke(); }
-      locMark(g, m.x, m.y, m.R, m.cnt, c); marks.push(m);
+      locMark(g, m.x, m.y, m.R, m.cnt, c, fam); marks.push(m);
     });
     if (sel) { g.lineWidth = 4; g.strokeStyle = c.sel; g.beginPath(); g.arc(p.x(sel.lon), p.y(sel.lat), r + 7, 0, 6.3); g.stroke(); mark(g, p.x(sel.lon), p.y(sel.lat), r + 2, sel.status, c); }
     if (here) { g.fillStyle = c.sel; g.beginPath(); g.arc(p.x(here.lon), p.y(here.lat), 7, 0, 6.3); g.fill(); g.lineWidth = 3; g.strokeStyle = c.land; g.stroke(); }
