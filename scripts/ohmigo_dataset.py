@@ -536,7 +536,8 @@ if planned is not None:
           f'{sum(1 for p in planned if p["codes"])} com código NAP)')
 # Estações e hubs (hubs.py, regras no Architecture Docs/hubs.md). Aqui, e não
 # num passo à parte, porque precisa das posições finais (as do OSM). Sem o dump
-# do Overpass as chaves ficam de fora: quem lê fica com o que tinha.
+# do Overpass ou sem os lugares do Geofabrik as chaves ficam de fora: quem lê
+# fica com o que tinha (hubs.build).
 locs = hubs.build(out['sites'], f'{DATA}/umap_cache/todos.json',
                   f'{DATA}/umap_cache/places.json', 'assets/hubs_manual.json', planned)
 if locs is not None:

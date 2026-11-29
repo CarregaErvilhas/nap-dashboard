@@ -173,6 +173,15 @@ class Hubs(unittest.TestCase):
     def test_no_dump_means_no_keys(self):
         self.assertIsNone(hubs.build([], '/nonexistent/todos.json'))
 
+    def test_no_places_means_no_keys(self):
+        # Stations without hubs would move thousands of stations to another
+        # location for one run (and back on the next): keep what readers had.
+        with tempfile.TemporaryDirectory() as d:
+            todos = os.path.join(d, 'todos.json')
+            with open(todos, 'w') as f:
+                json.dump({'elements': []}, f)
+            self.assertIsNone(hubs.build([], todos, os.path.join(d, 'missing.json')))
+
 
 if __name__ == '__main__':
     unittest.main()
