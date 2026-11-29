@@ -74,7 +74,8 @@
     loOps: 'Operadores no local', loOp: 'Operador', loSites: 'Postos', loFree: 'Livres', loKw: 'Até (kW)', loFee: 'Taxa do operador', loHour: '1 h a carregar',
     loDirect: 'preço único, fora da MOBI.E (ver o posto)', loNapfee: 'sem tarifa na MOBI.E (ver o posto)', loFees: '{n} taxas diferentes',
     loHourNote: '«1 h a carregar» é só a taxa do operador, sem IVA, por uma hora ligado à potência da tomada, até {ac} kW em AC e {dc} kW em DC (é o carro que limita). A energia paga-se à parte ao teu comercializador (CEME). Com taxas ou potências diferentes entre tomadas, vai da mais barata à mais cara.',
-    loNear: 'Perto daqui', loNearLoc: '{n}: {k} postos, a {m} m', loNearSite: '{n}, a {m} m', loSee: 'Ver no OpenStreetMap'
+    loNear: 'Perto daqui', loNearLoc: '{n}: {k} postos, a {m} m', loNearSite: '{n}, a {m} m', loSee: 'Ver no OpenStreetMap',
+    mHere: 'Neste local:', mN: '{n} postos', mAll: 'Ver o local todo', mFree: '{a}/{n} livres', mMore: 'e mais {n}'
   }, {
     findH1: 'Where to charge, and whether it is free now',
     findLead: 'Every public charger in Portugal, with the status the operator declares, power, plugs and how to pay.',
@@ -143,7 +144,8 @@
     loOps: 'Operators here', loOp: 'Operator', loSites: 'Sites', loFree: 'Free', loKw: 'Up to (kW)', loFee: 'Operator fee', loHour: '1 h charging',
     loDirect: 'single price, outside MOBI.E (see the site)', loNapfee: 'no MOBI.E tariff (see the site)', loFees: '{n} different fees',
     loHourNote: '"1 h charging" is the operator fee alone, without VAT, for an hour plugged in at the socket\'s power, up to {ac} kW on AC and {dc} kW on DC (the car is the limit). Energy is paid separately to your supplier (CEME). Where sockets have different fees or power, it runs from the cheapest to the dearest.',
-    loNear: 'Nearby', loNearLoc: '{n}: {k} sites, {m} m away', loNearSite: '{n}, {m} m away', loSee: 'View on OpenStreetMap'
+    loNear: 'Nearby', loNearLoc: '{n}: {k} sites, {m} m away', loNearSite: '{n}, {m} m away', loSee: 'View on OpenStreetMap',
+    mHere: 'At this location:', mN: '{n} sites', mAll: 'See the whole location', mFree: '{a}/{n} free', mMore: 'and {n} more'
   });
 
   var PAGE = 30;
@@ -279,7 +281,7 @@
     var row = el('span', { class: 'sockets', 'aria-hidden': 'true' }, list.slice(0, 24).map(function (p) { return N.status(p.status, false); }));
     return [row, el('b', null, t('freeOf', { a: free, n: list.length }))];
   }
-  function card(s) {
+  function card(s, inLoc) {
     var open = openExt === s.ext, id = 'd-' + s.ext.replace(/[^\w-]/g, '_');
     var name = s.lc && (!s.name || s.name === s.ext) ? t('lcName', { s: t('life' + (s.lc === 'planned' ? 'Planned' : 'Construction')).toLowerCase() }) : (s.name && s.name !== s.ext ? s.name : s.ext);
     var btn = el('button', { type: 'button', 'aria-expanded': String(open), 'aria-controls': id, onclick: function () { toggle(s.ext); } },
@@ -290,7 +292,7 @@
         s.doubt ? el('span', { class: 'tag warn' }, t('dDoubt')) : null,
         s.loc_km ? el('span', { class: 'tag warn' }, t('dLoc')) : null));
     var li = el('li', { class: 'site' + (open ? ' sel' : ''), 'data-ext': s.ext }, btn);
-    if (open) li.appendChild(detail(s, id));
+    if (open) li.appendChild(detail(s, id, inLoc));
     return li;
   }
   function money(v) { return v == null || v === '' ? '—' : N.nf(v, 3); }
@@ -405,8 +407,9 @@
     var two = (m.v || []).map(function (v) { var c = (v.cars || []).filter(function (x) { return x[0] === 2; })[0]; return c ? Math.max(c[1] || 0, c[2] || 0) : null; }).filter(function (x) { return x; });
     return two.length ? Math.min.apply(null, two) : null;
   }
-  function detail(s, id) {
+  function detail(s, id, inLoc) {
     var d = el('div', { class: 'detail', id: id });
+    if (!inLoc) locMates(d, s);
     var dl = el('dl', null,
       el('dt', null, t('dOp')), el('dd', null, s.op || '—'),
       el('dt', null, t('dCode')), el('dd', null, el('code', null, s.ext)),
@@ -603,6 +606,60 @@
     return [el('span', { class: 'sockets', 'aria-hidden': 'true' }, ps.slice(0, 24).map(function (p) { return N.status(p.status, false); })),
       el('b', null, t('freeOf', { a: free, n: ps.length }))];
   }
+  function inLocCard(s) { return card(s, true); }
+  // A site opened on its own (a search by its code, ?posto=, /posto-….html)
+  // names its location and lists the location's sites as one row of buttons, to
+  // jump between them, plus the whole location's card. Built from every site,
+  // not from the result: the search that opened this site hides the others.
+  var MATES_MAX = 12;
+  function locMates(d, s) {
+    var k = locOf(s), L = k && LOCS[k];
+    if (!L) return;
+    var all = S.filter(function (y) { return locOf(y) === k; })
+      .sort(function (a, b) { return a.ext.localeCompare(b.ext, undefined, { numeric: true }); });
+    if (all.length < 2) return;
+    var at = all.indexOf(s), from = Math.max(0, Math.min(at - Math.floor(MATES_MAX / 2), all.length - MATES_MAX));
+    var some = all.slice(from, from + MATES_MAX), rest = all.length - some.length;
+    d.appendChild(el('div', { class: 'mates' },
+      el('p', null, el('b', null, t('mHere')), ' ' + locName(L) + ' (' + t('mN', { n: all.length }) + ')'),
+      el('ul', { class: 'chips' }, some.map(function (y) {
+        var list = P ? pts(y) : [], me = y === s;
+        return el('li', null, el('button', { type: 'button', class: 'btn mate', 'aria-current': me ? 'true' : null,
+          onclick: me ? null : function () { openPosto(y); } },
+          y.ext, list.length ? el('small', null, t('mFree', { a: freeCount(y), n: list.length })) : null));
+      }).concat(rest ? [el('li', { class: 'muted small' }, t('mMore', { n: rest }))] : [])),
+      el('button', { type: 'button', class: 'btn', onclick: function () {
+        F.q = ''; $('q').value = ''; filter(); showLoc(k);
+      } }, t('mAll'))));
+  }
+  // Open one site alone, as ?posto= does: its code in the search box, and its
+  // life cycle joins the filter. A filter that would still hide it (free only,
+  // fast, an operator) is cleared, or the jump would land on nothing.
+  function openPosto(hit) {
+    var lc = life(hit);
+    if (F.life.length && F.life.indexOf(lc) < 0) { F.life = F.life.concat([lc]); options(); }
+    F.q = hit.ext; $('q').value = hit.ext; filter();
+    if (result.indexOf(hit) < 0) {
+      var g = F.group; F = fresh(); F.group = g; F.q = hit.ext;
+      if (F.life.indexOf(lc) < 0) F.life.push(lc);
+      document.querySelectorAll('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!F[b.getAttribute('data-f')])); });
+      options(); filter();
+    }
+    if (!inView(hit)) dirty = false;
+    openExt = null; toggle(hit.ext, true);
+  }
+  // One location's card, as ?local= opens it: the map frames the location and
+  // the list follows it, so the card is near the top.
+  function showLoc(k) {
+    if (!F.group) { F.group = true; var gb = document.querySelector('[data-f="group"]'); if (gb) gb.setAttribute('aria-pressed', 'true'); filter(); }
+    var mem = S.filter(function (s) { return locOf(s) === k; });
+    if (mem.length) {
+      var lo = mem.map(function (s) { return s.lon; }), la = mem.map(function (s) { return s.lat; }), pad = 0.006;
+      view = [Math.min.apply(null, lo) - pad, Math.min.apply(null, la) - pad, Math.max.apply(null, lo) + pad, Math.max.apply(null, la) + pad];
+      dirty = true;
+    }
+    pickLoc(k);
+  }
   function locCard(x) {
     var L = LOCS[x.loc], open = openLoc === x.loc, id = 'l-' + x.loc.replace(/[^\w-]/g, '_'), zs = zones(x);
     var kw = Math.max.apply(null, x.sites.map(function (s) { return s.kw || 0; }));
@@ -624,11 +681,11 @@
       zs.forEach(function (z) {
         if (z[0] && typeof z[0] !== 'string') { loose.push(z[0]); return; }
         if (z[0]) d.appendChild(el('h3', { class: 'zh' }, zoneLabel(z[0], z[1], L)));
-        d.appendChild(el('ul', { class: 'sites' }, z[1].map(card)));
+        d.appendChild(el('ul', { class: 'sites' }, z[1].map(inLocCard)));
       });
       if (loose.length) {
         if (loose.length < x.sites.length) d.appendChild(el('h3', { class: 'zh' }, t('locLoose')));
-        d.appendChild(el('ul', { class: 'sites' }, loose.map(card)));
+        d.appendChild(el('ul', { class: 'sites' }, loose.map(inLocCard)));
       }
       if (L.st) d.appendChild(el('p', { class: 'small muted' }, t('locStalls', { n: L.st })));
       if (P && window.NAP_USO) { var uso = window.NAP_USO.locSection(x.loc, x.sites, pts); if (uso) d.appendChild(uso); }
@@ -1153,22 +1210,9 @@
         var key = codeKey(posto);
         var hit = S.filter(function (s) { return s.ext === posto || s.oop === posto || norm(s.ext) === bare(norm(posto)); })[0] ||
           S.filter(function (s) { return (s.codes || []).some(function (c) { return codeKey(c) === key; }); })[0];
-        if (hit) {
-          var lc = life(hit);
-          if (F.life.length && F.life.indexOf(lc) < 0) { F.life = F.life.concat([lc]); options(); }
-          F.q = hit.ext; $('q').value = hit.ext; filter(); toggle(hit.ext, true);
-        } else missing(posto, key);
-      } else if (local && LOCS[local]) {
-        if (!F.group) { F.group = true; var gb = document.querySelector('[data-f="group"]'); if (gb) gb.setAttribute('aria-pressed', 'true'); filter(); }
-        // The map frames the location and the list follows it, so the card is near the top.
-        var mem = S.filter(function (s) { return locOf(s) === local; });
-        if (mem.length) {
-          var lo = mem.map(function (s) { return s.lon; }), la = mem.map(function (s) { return s.lat; }), pad = 0.006;
-          view = [Math.min.apply(null, lo) - pad, Math.min.apply(null, la) - pad, Math.max.apply(null, lo) + pad, Math.max.apply(null, la) + pad];
-          dirty = true;
-        }
-        pickLoc(local);
-      }
+        if (hit) openPosto(hit);
+        else missing(posto, key);
+      } else if (local && LOCS[local]) showLoc(local);
       N.load('outline').then(function (o) { outline = o.outline; drawMap(); });
       return Promise.all([N.load('points'), N.load('stats')]);
     }).then(function (r) {
