@@ -356,7 +356,38 @@ for _, s in S.iterrows():
             rec['hb'] = enc(h['busy']['wd']) + enc(h['busy']['we'])
     if ext in caca_by_site:
         rec['doubt'] = '; '.join(caca_by_site[ext])
+    # The site's location (hubs.py, docs/network-model.md): `sa` its station
+    # area, `hub` its hub. Procurar groups by `hub`, else `sa`.
+    if ms.get('stationArea'):
+        rec['sa'] = ms['stationArea']
+    if ms.get('hub'):
+        rec['hub'] = ms['hub']
     sites_map.append(rec)
+
+# The locations themselves, for Procurar's cards and the /local-<id>.html pages:
+# id -> {n: name (null for an unnamed hub), a: address of an unnamed hub, c: city,
+# k: the OSM place kind (hubs), lv: level (station areas), z: a hub's station
+# areas, st: stalls the NAP does not have, osm: the OSM element}. The member
+# sites are the ones whose `sa`/`hub` says so.
+_by_model_id = {s['id']: s for s in _model_sites}
+def _loc(x, hub):
+    city = next((_by_model_id[i].get('city') for i in x['sites'] if _by_model_id.get(i, {}).get('city')), None)
+    o = {'n': x.get('name'), 'c': x.get('city') or city, 'lat': x['lat'], 'lon': x['lon'],
+         'osm': x['osm']['element']}
+    if x.get('address'):
+        o['a'] = x['address']
+    if x.get('nameEn'):
+        o['en'] = x['nameEn']
+    if hub:
+        o['k'] = x['kind']
+        o['z'] = x['stationAreas']
+    elif x.get('level'):
+        o['lv'] = x['level']
+    if x.get('stalls'):
+        o['st'] = x['stalls']
+    return o
+locs = {x['id']: _loc(x, False) for x in _model.get('stationAreas', [])}
+locs.update({x['id']: _loc(x, True) for x in _model.get('hubs', [])})
 
 # Sites OSM says are planned or under construction (scripts/osm_planned.py), from the
 # network model's `planned`, the same list olh'o'posto reads. They are not in the NAP,
@@ -805,7 +836,7 @@ try:
 except FileNotFoundError:
     ANOM_HTML = ''
 
-# Tabela "Hubs por potência total": soma por site do máximo de cada ponto.
+# Tabela "Maiores postos por potência total": soma por site do máximo de cada ponto.
 # Metodologia: por ponto distinto, potência = max dos seus conectores; total do
 # site = soma dos pontos. NÃO é potência simultânea real (desconhecida no NAP)
 # nem soma de conectores (inflaciona pontos multi-tomada).
@@ -838,7 +869,7 @@ _hrows = ''.join(
     f'<td class="l">{html_esc.escape(h["opc"])}</td>'
     f'<td>{h["npts"]}</td><td>{_kw(h["total_kw"])}</td><td>{_kw(h["max_kw"])}</td></tr>'
     for h in _hubs)
-HUBS_HTML = f"""<div class="meta">{len(_st)} hubs acima de {HUB_MIN_KW} kW (top {HUB_TOP} por potência total = soma dos máximos de cada ponto; não é potência simultânea).</div>
+HUBS_HTML = f"""<div class="meta">{len(_st)} postos acima de {HUB_MIN_KW} kW (top {HUB_TOP} por potência total = soma dos máximos de cada ponto; não é potência simultânea).</div>
 <table><tr><th class="l">Site</th><th class="l">Nome</th><th class="l">Cidade</th><th class="l">Operador</th><th>pontos</th><th>kW total</th><th>kW máx/ponto</th></tr>
 {_hrows}</table>
 """ if _hubs else ''
@@ -1048,6 +1079,7 @@ data = {
     'churn_html_en': i18n.translate_html_blob(CHURN_HTML),
     'news_html_en': i18n.translate_html_blob(NEWS_HTML),
     'sites': sites_map,
+    'locs': locs,
     'outline': outline,
     'districts': districts,
 }
