@@ -165,7 +165,7 @@ MAP = [
     ('→ Ler o relatório completo no GitHub (por OPC, com evidências)',
      '→ Read the full report on GitHub (by OPC, with evidence)'),
     # ---- hubs ----
-    (' hubs acima de ', ' hubs above '),
+    (' postos acima de ', ' sites above '),
     (' por potência total = soma dos máximos de cada ponto; não é potência simultânea).',
      ' by total power = sum of each point\u2019s maximum; not simultaneous power).'),
     ('<th class="l">Site</th><th class="l">Nome</th><th class="l">Cidade</th><th class="l">Operador</th><th>pontos</th><th>kW total</th><th>kW máx/ponto</th>',
