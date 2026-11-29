@@ -19,6 +19,7 @@ import sys
 # `data` in build_dashboard.py is never dropped silently.
 BIG = {
     'sites': 'sites.json',
+    'locs': 'sites.json',
     'points': 'points.json',
     'outline': 'outline.json',
     'districts': 'outline.json',

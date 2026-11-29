@@ -164,6 +164,11 @@ details.ms input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
 .dot[data-s="blocked"] { --c: var(--s-blocked); clip-path: polygon(0 35%, 100% 35%, 100% 65%, 0 65%); border-radius: 0; }
 .dot[data-s="planned"] { --c: transparent; border: 2.5px dashed var(--s-planned); }
 .dot[data-s="removed"] { --c: var(--s-removed); clip-path: polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%); border-radius: 0; }
+.site.loc .zone { margin-top: 2px; }
+.site.loc .zn { font-weight: 700; }
+.site.loc .more { color: var(--ink); font-weight: 700; }
+.site.loc .detail .zh { font-size: 1rem; margin: 14px 0 6px; }
+.site.loc .detail ul.sites { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .sockets { display: inline-flex; gap: 4px; flex-wrap: wrap; align-items: center; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--step--1); margin: 10px 0 0; padding: 0; list-style: none; }
 

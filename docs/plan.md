@@ -15,6 +15,8 @@ Done: `scripts/hubs.py`, imported by `ohmigo_dataset.py` (it needs the final, OS
 
 ### Site
 
+Done: the "Juntar por local" cards in Procurar, search by location name, and Rede's "Hubs" renamed "Maiores postos" ([site.md](site.md)). Still open: the map markers, the location detail and the share page below.
+
 - **Procurar:** a "Juntar por local" filter, on by default. Each result is the site's location: its hub, else its station area, else the site.
   - A hub card has a status bar per zone. A station area card has one status bar.
   - The sites are behind "Ver os N postos".
