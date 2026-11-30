@@ -356,6 +356,12 @@ table.conc { margin-top: 14px; }
 /* Fotos no detalhe do posto (find.js photos()): miniaturas de 500 px, lado a lado. */
 .detail .photos { display: flex; flex-wrap: wrap; gap: .75rem; margin: .75rem 0; }
 .detail .photos > p { flex-basis: 100%; margin: 0; }
+.detail .comments h4 { margin: 1rem 0 .4rem; }
+.detail .comment-list { list-style: none; margin: 0; padding: 0; }
+.detail .comment-list li { padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.detail .comment-list p { margin: 0; }
+.detail .comment-text { white-space: pre-line; overflow-wrap: anywhere; }
+.detail .comments > p { margin: .4rem 0 0; }
 .detail .photo { margin: 0; flex: 0 1 15rem; max-width: 100%; }
 .detail .photo img { display: block; width: 100%; height: 12rem; object-fit: cover; border-radius: .5rem; background: var(--line, #ddd); }
 .detail .photo figcaption { margin-top: .25rem; }
