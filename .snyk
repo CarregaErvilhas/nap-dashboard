@@ -1,0 +1,12 @@
+# Snyk (https://snyk.io): paths Snyk Code skips.
+# brand/ is a submodule, scanned in its own repository. site/ is a build copy
+# of assets/site/, which is still scanned. scripts/ is the data pipeline: its
+# findings were all command-line arguments (paths, DuckDB file names), which
+# only whoever runs it controls. Data read from the NAP feed is not covered
+# by this exclusion's reasoning, so review scripts/ by hand when it changes.
+version: v1.25.0
+exclude:
+  global:
+    - brand/**
+    - site/**
+    - scripts/**
