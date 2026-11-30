@@ -400,13 +400,15 @@ except (OSError, ValueError, KeyError):
 # As outras fotos do olh'o'posto (do posto e das tomadas) por posto, pela data.
 # As de um local (`location`) vão para o local, a principal primeiro, depois
 # das estações e dos hubs (mais abaixo); fica só o que quem mostra precisa.
-oop_others, loc_photos = {}, {}
+oop_others, loc_photos, loc_maps = {}, {}, {}
 PHOTO_KEYS = ('src', 'credit', 'license', 'page', 'taken', 'map', 'published')
 for r, e in sorted(photo_index.items(), key=lambda kv: (not kv[1].get('main'), kv[1].get('published') or '', kv[0])):
     if r.startswith('olhaoposto-photo:') and e.get('site'):
         ph = {k: e[k] for k in PHOTO_KEYS if e.get(k)}
-        if e.get('location'):
+        if isinstance(e.get('location'), str):
             loc_photos.setdefault(e['location'], []).append((e['site'], ph))
+            if ph.get('map'):
+                loc_maps.setdefault(e['site'], set()).add(ph['map'])
         else:
             oop_others.setdefault(e['site'], []).append(ph)
 for site in sites.values():
@@ -418,7 +420,9 @@ for site in sites.values():
     # Uma foto do olh'o'posto e um `panoramax=` do OSM podem ser a mesma foto
     # (o link «Acrescentar ao OSM» da página de crédito): a `page` de uma foto
     # do nosso Panoramax é o `map` da do olh'o'posto (charger_photos.py).
-    ours = {e['map'] for e in oop if e.get('map')}
+    # As do local tiradas aqui contam também: não vão para este posto, mas o
+    # `panoramax=` do OSM que as repete também não.
+    ours = {e['map'] for e in oop if e.get('map')} | loc_maps.get(site['id'], set())
     osm = [e for e in osm if e.get('page') not in ours]
     # Todas as do olh'o'posto (moderadas, deste posto); do OSM até 3.
     found = oop + osm[:3]

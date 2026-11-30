@@ -213,10 +213,10 @@ def olhaoposto_others():
     for p in d.get('photos', []):
         st = p.get('station') or {}
         thumb = ((p.get('sizes') or {}).get('thumb') or {}).get('url') or ''
-        loc = p.get('location')
-        # A principal de um local está no link estático do local. O photos.json
-        # deu-lhe durante algum tempo o do posto onde foi tirada (a foto
-        # principal desse posto, outra foto): não confiar nele.
+        loc = p.get('location') if isinstance(p.get('location'), str) else None
+        # A principal de um local está no link estático do local. A exportação
+        # do olh'o'posto deu-lhe durante algum tempo o do posto onde foi tirada
+        # (a foto principal desse posto, outra foto): não confiar nela.
         if loc and p.get('isMain') and re.fullmatch(r'(HUB|EST)-[nwr]\d+', loc):
             thumb = f'https://pictures.ocarroeletrico.com/{loc}.thumb.jpg'
         if p.get('origin') != 'olhaoposto' or not st.get('id') or not p.get('id') or not thumb.startswith(OOP_THUMBS):
