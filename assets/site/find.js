@@ -355,11 +355,13 @@
     if (text.indexOf('–') >= 0) text += ' ' + t('mVariants');
     return text;
   }
-  // Photos: the site's own (OSM: Panoramax, Commons; s.ph) first, then one of
-  // each model (Commons; not this charger, and the caption says so). The
-  // thumbnails are served from this site (/photos/, published with the network
-  // model), so opening a detail asks nothing of another domain. A photo the
-  // deploy lacks (a local preview) just goes away.
+  // Photos: the site's own (olh'o'posto's, then OSM's: Panoramax, Commons;
+  // s.ph) first, then one of each model (Commons; not this charger, and the
+  // caption says so). OSM's and Commons' are copies served from this site
+  // (/photos/, published with the network model): third parties get no
+  // request. olh'o'posto's are ours and never copied: its static links on
+  // pictures.* (R2) and its Panoramax thumbnails, asked again live when a
+  // detail opens (livePhotos). A photo that does not load just goes away.
   function figure(p, caption) {
     var cap = [caption, t('phBy', { who: p.credit || '?', lic: p.license || '?' })];
     if (p.taken) cap.push(t('phTaken', { d: p.taken }));
@@ -374,17 +376,20 @@
   var OOP = 'https://olhaoposto.ocarroeletrico.com';
   function ext(href, text) { return el('a', { href: href, rel: 'noopener noreferrer', target: '_blank' }, text); }
   function photos(s) {
-    var figs = [], links = [], more = [];
+    var figs = [], links = [], more = [], maps = {};
     (s.ph || []).forEach(function (p) {
       if (p.src) figs.push(figure(p, t('phSite')));
       else if (p.page) links.push(ext(p.page, t('phLink', { src: p.credit || 'Mapillary' })));
-      if (p.src && /^https:\/\/panoramax\.ocarroeletrico\.com\/viewer\?/.test(p.map || '')) {
-        more.push(ext(p.map + '&map=19/' + s.lat + '/' + s.lon, t('phMap')));
+      // One link per photo on the map (the same photo can be the station's and a socket's).
+      var pic = p.src && OOP_MAP.test(p.map || '') && (/[?&]pic=([^&]+)/.exec(p.map) || [])[1];
+      if (pic && !maps[pic]) {
+        maps[pic] = true;
+        more.push(ext(/[?&]map=/.test(p.map) ? p.map : p.map + '&map=19/' + s.lat + '/' + s.lon, t('phMap')));
       }
     });
     var oopPage = s.oop ? OOP + (N.lang() === 'en' ? '/en/stations/' : '/postos/') + encodeURIComponent(s.oop) : null;
     // No photo of the site itself: ask for one on olh'o'posto's upload page,
-    // with the site picked (?posto=); the next refresh brings the photo here.
+    // with the site picked (?posto=); once approved, it shows here at once.
     // A site under construction has a page on olh'o'posto (`oop`, its OSM id)
     // but no static links until it is in the NAP; a planned one has neither.
     var ask = !(s.ph || []).some(function (p) { return p.src; }) && (!s.lc || !!s.oop);
@@ -396,6 +401,70 @@
     if (ask) box.appendChild(el('p', { class: 'small' }, ext(OOP + (N.lang() === 'en' ? '/en/upload' : '/enviar') + (s.oop ? '?posto=' + encodeURIComponent(s.oop) : ''), t('phAdd'))));
     return box;
   }
+  // olh'o'posto's photos, live: its station and location JSON (CORS *, kept 5
+  // minutes there and purged when a photo changes), so a photo approved there
+  // shows here without waiting for the next data refresh. One request per
+  // station or location and page view; sites.json's copy shows meanwhile, and
+  // stays on any error.
+  var OOP_IMG = /^https:\/\/(pictures|panoramax)\.ocarroeletrico\.com\//;
+  var OOP_MAP = /^https:\/\/panoramax\.ocarroeletrico\.com\/viewer\?/;
+  var oopLive = {};
+  function oopJson(path) {
+    if (!oopLive[path]) oopLive[path] = N.fetchJson(OOP + '/api/v1/' + path).catch(function () { return null; });
+    return oopLive[path];
+  }
+  function lic(code) { return code === 'CC-BY-SA-4.0' ? 'CC BY-SA 4.0' : code; }
+  // Only images from our two hosts, only https links: anything else is dropped.
+  function https(u) { return typeof u === 'string' && /^https:\/\//.test(u) ? u : undefined; }
+  function ours(list) { return list.filter(function (p) { return OOP_IMG.test(p.src || ''); }); }
+  // The static link with ?v=: a new main photo is a new URL for the browser.
+  function oopMain(p) {
+    var v = String(p.photoId || '').slice(0, 8);
+    return { src: String(p.sizes.thumb.url || '') + (v ? '?v=' + encodeURIComponent(v) : ''), credit: p.credit, license: lic(p.license),
+      page: https(p.creditPage || p.page), map: https(p.panoramax) };
+  }
+  function oopOther(p) { return { src: p.thumb, credit: p.credit, license: lic(p.license), page: https(p.page) }; }
+  function stationLive(r) {
+    if (!r) return null;
+    // A socket's photo is often the station's main photo too: once.
+    var out = [], seen = {};
+    var main = function (p) {
+      var k = p.photoId || p.panoramax || p.sizes.thumb.url;
+      if (!seen[k]) { seen[k] = true; out.push(oopMain(p)); }
+    };
+    if (r.photo && r.photo.sizes) main(r.photo);
+    (r.points || []).forEach(function (pt) { if (pt.photo && pt.photo.sizes) main(pt.photo); });
+    // A rating plate is not a photo of the site: it stays on olh'o'posto.
+    (r.photos || []).forEach(function (p) { if (p.kind !== 'plate' && p.thumb) out.push(oopOther(p)); });
+    return ours(out);
+  }
+  function locationLive(r) {
+    if (!r) return null;
+    var one = function (x) { return [].concat(x.photo && x.photo.sizes ? [oopMain(x.photo)] : [], (x.photos || []).map(oopOther)); };
+    return ours([].concat(one(r), [].concat.apply([], (r.stationAreas || []).map(one))));
+  }
+  // A box drawn now from sites.json, drawn again with the live photos.
+  function liveBox(draw, path, pick) {
+    var box = el('div', null, draw(null));
+    oopJson(path).then(function (r) {
+      var live = pick(r);
+      if (!live) return;
+      while (box.firstChild) box.removeChild(box.firstChild);
+      N.add(box, [draw(live)]);
+    });
+    return box;
+  }
+  function sitePhotos(s) {
+    if (!s.oop) return photos(s);
+    return liveBox(function (live) {
+      if (!live) return photos(s);
+      // OSM's and Commons' stay; olh'o'posto's (its hosts, or a copy that
+      // points at its Panoramax map) come from the live list.
+      var rest = (s.ph || []).filter(function (p) { return !OOP_IMG.test(p.src || '') && !OOP_MAP.test(p.map || ''); });
+      return photos(Object.assign({}, s, { ph: live.concat(rest) }));
+    }, 'stations/' + encodeURIComponent(s.oop), stationLive);
+  }
+
   // Comments: written and moderated on olh'o'posto, which keeps the accounts;
   // here only the latest three (its public API, CORS *, cached 5 min there).
   // Plain text: el() makes text nodes, CSS keeps the line breaks. Any error,
@@ -422,20 +491,26 @@
     return box;
   }
   // A location's own photos (olh'o'posto's «Local»: the way in, the overview;
-  // sites.json locs[k].ph), main first. A hub also shows its station areas'.
+  // sites.json locs[k].ph, then live), main first. A hub also shows its
+  // station areas' (in the hub's JSON too).
   function locPhotos(k) {
     var L = LOCS[k];
     if (!L) return [];
     return [].concat(L.ph || [], [].concat.apply([], (L.z || []).map(function (z) { return (LOCS[z] && LOCS[z].ph) || []; })))
       .filter(function (p) { return p.src; });
   }
-  // `named`: shown in a site's detail, so the caption says which location.
+  // `named`: shown in a site's detail, so the caption says which location,
+  // and nothing at all when the location has no photo.
   function locPhotoBox(k, named) {
-    var L = LOCS[k], list = locPhotos(k), cap = named ? t('phLocOf', { n: locName(L) }) : t('phLoc');
+    var L = LOCS[k], cap = named ? t('phLocOf', { n: locName(L) }) : t('phLoc');
     var page = OOP + (N.lang() === 'en' ? '/en/locations/' : '/locais/') + encodeURIComponent(k);
-    var box = el('div', { class: 'photos' }, list.map(function (p) { return figure(p, cap); }));
-    box.appendChild(el('p', { class: 'small' }, ext(page, t(list.length ? 'phLocOop' : 'phLocAdd'))));
-    return box;
+    return liveBox(function (live) {
+      var list = live || locPhotos(k);
+      if (named && !list.length) return null;
+      var box = el('div', { class: 'photos' }, list.map(function (p) { return figure(p, cap); }));
+      box.appendChild(el('p', { class: 'small' }, ext(page, t(list.length ? 'phLocOop' : 'phLocAdd'))));
+      return box;
+    }, 'locations/' + encodeURIComponent(k), locationLive);
   }
   // Underground, checked on site, nearby, history (sites.json ug/chk/nb/hd/hn).
   function nearbyText(nb) {
@@ -484,10 +559,10 @@
     d.appendChild(dl);
     if (s.mdl) d.appendChild(el('p', { class: 'small muted' }, t('mSrc', { who: 'Alexandre Moleiro' }), ' ',
       el('a', { href: MODELS_DOC, rel: 'noopener noreferrer', target: '_blank' }, t('mSrcLink'))));
-    if (!s.lc || s.ph || s.oop) d.appendChild(photos(s));
+    if (!s.lc || s.ph || s.oop) d.appendChild(sitePhotos(s));
     // Opened alone, a site still shows its location's photos (a location with
     // one site left after the filters has no card of its own).
-    if (!inLoc && locOf(s) && locPhotos(locOf(s)).length) d.appendChild(locPhotoBox(locOf(s), true));
+    if (!inLoc && locOf(s)) d.appendChild(locPhotoBox(locOf(s), true));
     if (s.oop && !s.lc) d.appendChild(comments(s));
     if (P && !s.lc && window.NAP_USO) { var uso = window.NAP_USO.section(s, pts(s)); if (uso) d.appendChild(uso); }
     if (s.olc) d.appendChild(el('p', { class: 'muted small' }, t(liveOn(s) ? 'olcLive' : 'olcNote', { s: olcName(s) })));

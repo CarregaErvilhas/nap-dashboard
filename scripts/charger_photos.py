@@ -14,24 +14,33 @@ Dois tipos, e quem as mostra diz sempre qual é:
     chave do catálogo de charger_models.py). Ajuda a saber qual é o
     carregador rápido num parque com vários, mas não é deste posto.
 
-Este script descarrega a miniatura de cada uma (500 px de largura) para
-data/photos/<id>.jpg e escreve data/photos.json com, por referência, o
-ficheiro, o autor, a licença e a página de origem (o crédito que a licença
-pede). O ohmigo_dataset.py liga-as aos locais, e o refresh publica as
-miniaturas com o modelo da rede (o pages.yml serve-as em /photos/), por isso o
-site as mostra do próprio domínio: o browser de quem lê não pede nada a
-terceiros. Do Mapillary não se descarrega nada (a API pede uma chave): fica só
-o link.
+Escreve data/photos.json com, por referência, a miniatura (`src`), o autor, a
+licença e a página de origem (o crédito que a licença pede). O
+ohmigo_dataset.py liga-as aos locais.
 
-O que já está em data/photos/ não se volta a pedir (o refresh guarda a pasta
-em cache). Uma foto que deixa de estar no OSM sai do índice. A do olh'o'posto
-tem sempre o mesmo link (pictures.ocarroeletrico.com/<id do posto>.thumb.jpg)
-mesmo quando a comunidade escolhe outra: volta a descarregar-se quando muda a
-data de publicação. As outras vêm do /api/v1/photos.json (ref
-`olhaoposto-photo:<id da foto>`, com `site` = o id do posto). Uma foto de um
-local (categoria «Local»: um hub HUB-… ou uma estação EST-… como um todo) leva
-também `location` = o id do local, e `main` quando é a principal dele: o
-ohmigo_dataset.py põe-na no local, não no posto onde foi tirada.
+As do olh'o'posto não se copiam: `src` é o link direto. A principal de um
+posto, de uma tomada ou de um local é o link estático no R2
+(pictures.ocarroeletrico.com/<alvo>.thumb.jpg), que nunca muda mesmo quando a
+comunidade escolhe outra; leva `?v=<id da foto>`, para o browser largar a
+antiga (a cache da Cloudflare ignora a query). As outras são a miniatura do
+nosso Panoramax. O site postos pede também as fotos ao vivo ao olh'o'posto
+quando alguém abre um posto (find.js): este índice é o que vale até lá, e o
+que o ohmigo e as pré-visualizações de partilha usam.
+
+As outras (OSM: Panoramax federado, Commons; modelos: Commons) são de
+terceiros: este script descarrega a miniatura de cada uma (500 px de largura)
+para data/photos/<id>.jpg, e o refresh publica-as com o modelo da rede (o
+pages.yml serve-as em /photos/), por isso o browser de quem lê não pede nada a
+terceiros. Do Mapillary não se descarrega nada (a API pede uma chave): fica só
+o link. O que já está em data/photos/ não se volta a pedir (o refresh guarda a
+pasta em cache). Uma foto que deixa de estar no OSM sai do índice.
+
+As do olh'o'posto vêm do /api/v1/main-photos (ref `olhaoposto:<id do posto>`,
+a principal do posto) e do /api/v1/photos.json (ref `olhaoposto-photo:<id da
+foto>`, com `site` = o id do posto). Uma foto de um local (categoria «Local»:
+um hub HUB-… ou uma estação EST-… como um todo) leva também `location` = o id
+do local, e `main` quando é a principal dele: o ohmigo_dataset.py põe-na no
+local, não no posto onde foi tirada.
 
 Uso:  python scripts/charger_photos.py [dump OSM] [fotos dos modelos]
 Só stdlib.
@@ -60,8 +69,19 @@ COMMONS_API = 'https://commons.wikimedia.org/w/api.php'
 OLHAOPOSTO_API = 'https://olhaoposto.ocarroeletrico.com/api/v1/main-photos'
 OLHAOPOSTO_ALL = 'https://olhaoposto.ocarroeletrico.com/api/v1/photos.json'
 PANORAMAX_OOP = 'https://panoramax.ocarroeletrico.com'
-# Miniaturas do olh'o'posto que se descarregam: os links estáticos e o Panoramax dele.
+# As miniaturas do olh'o'posto que se aceitam (ligadas, não copiadas): os links
+# estáticos e o Panoramax dele. O ohmigo só aceita estes dois (clean.js).
 OOP_THUMBS = ('https://pictures.ocarroeletrico.com/', PANORAMAX_OOP + '/')
+
+
+def versioned(thumb, photo_id):
+    """O link estático com `?v=`: muda quando muda a foto principal por trás dele."""
+    v = re.sub(r'[^A-Za-z0-9-]', '', str(photo_id or ''))[:8]
+    return f'{thumb}?v={v}' if v else thumb
+
+
+# O que o índice guarda de cada foto.
+KEEP = ('src', 'credit', 'license', 'page', 'taken', 'map', 'published', 'site', 'location', 'main', 'thumb')
 
 
 def get(url, tries=3):
@@ -192,6 +212,7 @@ def olhaoposto():
             continue
         out[f'olhaoposto:{st["id"]}'] = {
             'thumb': p['thumb'],
+            'src': versioned(p['thumb'], p.get('photoId') or p.get('panoramax')),
             'credit': p.get('credit') or "olh'o'posto",
             'license': lic,
             'page': p.get('page'),
@@ -218,7 +239,9 @@ def olhaoposto_others():
         # do olh'o'posto deu-lhe durante algum tempo o do posto onde foi tirada
         # (a foto principal desse posto, outra foto): não confiar nela.
         if loc and p.get('isMain') and re.fullmatch(r'(HUB|EST)-[nwr]\d+', loc):
-            thumb = f'https://pictures.ocarroeletrico.com/{loc}.thumb.jpg'
+            thumb = versioned(f'https://pictures.ocarroeletrico.com/{loc}.thumb.jpg', p.get('id'))
+        elif p.get('isMain') and thumb.startswith(OOP_THUMBS[0]):
+            thumb = versioned(thumb, p.get('id'))
         if p.get('origin') != 'olhaoposto' or not st.get('id') or not p.get('id') or not thumb.startswith(OOP_THUMBS):
             continue
         if p.get('isMain') and p.get('target') == st['id'] and not loc:
@@ -230,6 +253,7 @@ def olhaoposto_others():
         lic = p.get('license')
         out[f'olhaoposto-photo:{p["id"]}'] = {
             'thumb': thumb,
+            'src': thumb,
             'credit': p.get('credit') or "olh'o'posto",
             'license': 'CC BY-SA 4.0' if lic == 'CC-BY-SA-4.0' else lic,
             'page': p.get('creditPage') or p.get('page'),
@@ -287,6 +311,14 @@ def main():
     os.makedirs(DIR, exist_ok=True)
     index, todo = {}, []
     for r in refs:
+        # As do olh'o'posto: o link direto, nada a descarregar.
+        if r in live and live[r].get('src'):
+            index[r] = {k: live[r][k] for k in KEEP if live[r].get(k)}
+            continue
+        # Com o olh'o'posto em baixo, a ligada que já tinha.
+        if r not in live and str((old.get(r) or {}).get('src', '')).startswith(OOP_THUMBS):
+            index[r] = old[r]
+            continue
         # Volta a descarregar quando a foto muda (`published`), quando passa a
         # vir de outro link (`thumb`; uma entrada antiga sem ele conta como
         # igual) ou quando passa a ser de um local.
@@ -295,7 +327,8 @@ def main():
                                or o.get('location') != n.get('location'))
         if r.startswith('mapillary:'):
             index[r] = {'page': f'https://www.mapillary.com/app/?pKey={r.split(":", 1)[1]}', 'credit': 'Mapillary'}
-        elif not stale and r in old and old[r].get('src') and os.path.exists(os.path.join(DIR, os.path.basename(old[r]['src']))):
+        elif not stale and r in old and (str(old[r].get('src', '')).startswith(OOP_THUMBS)
+                                         or old[r].get('src') and os.path.exists(os.path.join(DIR, os.path.basename(old[r]['src'])))):
             index[r] = old[r]
         else:
             todo.append(r)
@@ -313,6 +346,10 @@ def main():
         if not m:
             fails += 1
             continue
+        # Um `panoramax=` do OSM que está no nosso Panoramax: ligada, como as do olh'o'posto.
+        if m['thumb'].startswith(OOP_THUMBS):
+            index[r] = {'src': m['thumb'], **{k: m[k] for k in KEEP if k != 'src' and m.get(k)}}
+            continue
         try:
             b = get(m['thumb'])
         except Exception:  # noqa: BLE001
@@ -325,18 +362,21 @@ def main():
         name = f'{file_id(r)}.jpg'
         with open(os.path.join(DIR, name), 'wb') as f:
             f.write(b)
-        index[r] = {'src': f'photos/{name}', **{k: m[k] for k in ('credit', 'license', 'page', 'taken', 'map', 'published', 'site', 'location', 'main', 'thumb') if m.get(k)}}
+        index[r] = {'src': f'photos/{name}', **{k: m[k] for k in KEEP if k != 'src' and m.get(k)}}
         time.sleep(0.5)
-    # O que já não é referido sai da pasta: o artifact leva só o que se usa.
-    keep = {os.path.basename(v['src']) for v in index.values() if v.get('src')}
+    # O que já não é referido sai da pasta: o artifact leva só o que se usa
+    # (também as cópias antigas das do olh'o'posto, agora ligadas).
+    keep = {os.path.basename(v['src']) for v in index.values() if str(v.get('src', '')).startswith('photos/')}
     for f in os.listdir(DIR):
         if f not in keep:
             os.remove(os.path.join(DIR, f))
     index = {k: index[k] for k in sorted(index)}
     with open(INDEX, 'w', encoding='utf-8') as f:
         json.dump(index, f, ensure_ascii=False, indent=1)
-    n_src = sum(1 for v in index.values() if v.get('src'))
-    print(f'{len(refs)} fotos referidas, {n_src} miniaturas em {DIR}/, {fails} sem miniatura -> {INDEX}')
+    n_src = sum(1 for v in index.values() if str(v.get('src', '')).startswith('photos/'))
+    n_oop = sum(1 for v in index.values() if str(v.get('src', '')).startswith(OOP_THUMBS))
+    print(f"{len(refs)} fotos referidas, {n_src} miniaturas em {DIR}/, {n_oop} do olh'o'posto ligadas, "
+          f'{fails} sem miniatura -> {INDEX}')
 
 
 if __name__ == '__main__':

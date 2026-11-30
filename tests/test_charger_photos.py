@@ -60,36 +60,45 @@ class OlhaOPostoPhotosTest(unittest.TestCase):
         with open(cp.INDEX) as f:
             return json.load(f)
 
-    def test_station_main_photo_is_copied_with_credit_licence_and_map(self):
+    def test_station_main_photo_is_linked_not_copied(self):
         index = self.run_with(feed())
         self.assertEqual(list(index), ['olhaoposto:EZC-AMD-00051'])
         e = index['olhaoposto:EZC-AMD-00051']
-        self.assertTrue(os.path.exists(os.path.join(cp.DIR, os.path.basename(e['src']))))
+        # The static link on R2, with ?v= from the photo (here the Panoramax id).
+        self.assertEqual(e['src'], PIC + 'EZC-AMD-00051.thumb.jpg?v=abc-1')
         self.assertEqual(e['credit'], 'Ana')
         self.assertEqual(e['license'], 'CC BY-SA 4.0')
         self.assertEqual(e['map'], 'https://panoramax.ocarroeletrico.com/viewer?focus=map&pic=abc-1')
-        self.assertEqual(self.calls, [cp.OLHAOPOSTO_API, cp.OLHAOPOSTO_ALL, PIC + 'EZC-AMD-00051.thumb.jpg'])
-
-    def test_same_photo_is_not_downloaded_again_but_a_new_one_is(self):
-        self.run_with(feed())
-        self.calls.clear()
-        self.run_with(feed())
+        # Nothing downloaded, nothing in the folder.
         self.assertEqual(self.calls, [cp.OLHAOPOSTO_API, cp.OLHAOPOSTO_ALL])
-        self.calls.clear()
-        index = self.run_with(feed(published='2000-02-01T00:00:00Z'))
-        self.assertEqual(self.calls, [cp.OLHAOPOSTO_API, cp.OLHAOPOSTO_ALL, PIC + 'EZC-AMD-00051.thumb.jpg'])
-        self.assertEqual(index['olhaoposto:EZC-AMD-00051']['published'], '2000-02-01T00:00:00Z')
+        self.assertEqual(os.listdir(cp.DIR), [])
+
+    def test_photo_id_makes_the_version_and_changes_with_the_photo(self):
+        p = feed()['photos'][0]
+        index = self.run_with({'license': 'CC-BY-SA-4.0', 'photos': [{**p, 'photoId': 'eddfb41c-d7b2-421d'}]})
+        self.assertEqual(index['olhaoposto:EZC-AMD-00051']['src'], PIC + 'EZC-AMD-00051.thumb.jpg?v=eddfb41c')
+        index = self.run_with({'license': 'CC-BY-SA-4.0', 'photos': [{**p, 'photoId': '0b1c2d3e-0000'}]})
+        self.assertEqual(index['olhaoposto:EZC-AMD-00051']['src'], PIC + 'EZC-AMD-00051.thumb.jpg?v=0b1c2d3e')
 
     def test_olhaoposto_down_keeps_the_photos_it_had(self):
         self.run_with(feed())
         index = self.run_with(OSError('down'))
-        self.assertIn('olhaoposto:EZC-AMD-00051', index)
-        self.assertTrue(os.listdir(cp.DIR))
+        self.assertEqual(index['olhaoposto:EZC-AMD-00051']['src'], PIC + 'EZC-AMD-00051.thumb.jpg?v=abc-1')
 
     def test_a_photo_no_longer_listed_leaves_the_site(self):
         self.run_with(feed())
         index = self.run_with({'license': 'CC-BY-SA-4.0', 'photos': []})
         self.assertEqual(index, {})
+
+    def test_old_copies_of_our_photos_leave_the_folder(self):
+        # An index from before: the station's main photo copied to photos/.
+        os.makedirs(cp.DIR, exist_ok=True)
+        with open(os.path.join(cp.DIR, 'aaaaaaaaaaaaaaaa.jpg'), 'wb') as f:
+            f.write(JPEG)
+        with open(cp.INDEX, 'w') as f:
+            json.dump({'olhaoposto:EZC-AMD-00051': {'src': 'photos/aaaaaaaaaaaaaaaa.jpg', 'published': '2000-01-02T00:00:00Z'}}, f)
+        index = self.run_with(feed())
+        self.assertTrue(index['olhaoposto:EZC-AMD-00051']['src'].startswith(PIC))
         self.assertEqual(os.listdir(cp.DIR), [])
 
     def all_feed(self):
@@ -116,7 +125,7 @@ class OlhaOPostoPhotosTest(unittest.TestCase):
              'sizes': {'thumb': {'url': 'https://example.org/y.jpg'}}},
         ]}
 
-    def test_the_other_olhaoposto_photos_are_copied_with_their_site(self):
+    def test_the_other_olhaoposto_photos_are_linked_with_their_site(self):
         index = self.run_with(feed(), self.all_feed())
         self.assertEqual(sorted(index), ['olhaoposto-photo:o2', 'olhaoposto-photo:s1', 'olhaoposto:EZC-AMD-00051'])
         e = index['olhaoposto-photo:o2']
@@ -124,14 +133,16 @@ class OlhaOPostoPhotosTest(unittest.TestCase):
         self.assertEqual((e['credit'], e['license'], e['taken']), ('Rui', 'CC BY-SA 4.0', '2026-07-05'))
         self.assertEqual(e['page'], 'https://olhaoposto.ocarroeletrico.com/p/o2')
         self.assertEqual(e['map'], cp.PANORAMAX_OOP + '/viewer?focus=map&pic=u2')
-        self.assertTrue(os.path.exists(os.path.join(cp.DIR, os.path.basename(e['src']))))
+        # The Panoramax thumbnail as it is; a socket's main, its static link with ?v=.
+        self.assertEqual(e['src'], cp.PANORAMAX_OOP + '/api/pictures/u2/thumb.jpg')
+        self.assertEqual(index['olhaoposto-photo:s1']['src'], PIC + 'PTEZCEAMD000511.thumb.jpg?v=s1')
+        self.assertEqual(self.calls, [cp.OLHAOPOSTO_API, cp.OLHAOPOSTO_ALL])
 
     def test_photos_json_down_keeps_the_others_it_had(self):
         self.run_with(feed(), self.all_feed())
         index = self.run_with(feed(), OSError('down'))
         self.assertIn('olhaoposto-photo:o2', index)
         self.assertIn('olhaoposto:EZC-AMD-00051', index)
-
 
     def loc_feed(self, main_thumb):
         st = {'id': 'EZC-AMD-00051', 'code': 'AMD-00051'}
@@ -147,26 +158,10 @@ class OlhaOPostoPhotosTest(unittest.TestCase):
         index = self.run_with(feed(), self.loc_feed(PIC + 'EZC-AMD-00051.thumb.jpg'))
         m, o = index['olhaoposto-photo:lm'], index['olhaoposto-photo:lo']
         self.assertEqual((m['location'], m['main'], m['site']), ('EST-w9', True, 'EZC-AMD-00051'))
-        self.assertEqual(m['thumb'], PIC + 'EST-w9.thumb.jpg')
+        self.assertEqual(m['src'], PIC + 'EST-w9.thumb.jpg?v=lm')
         self.assertEqual(o['location'], 'EST-w9')
         self.assertNotIn('main', o)
-        self.assertIn(PIC + 'EST-w9.thumb.jpg', self.calls)
 
-    def test_an_old_entry_from_another_link_is_downloaded_again(self):
-        self.run_with(feed(), self.all_feed())
-        with open(cp.INDEX) as f:
-            index = json.load(f)
-        # Uma entrada de antes desta versão: sem `location` nem `thumb`.
-        index['olhaoposto-photo:lm'] = {'src': index['olhaoposto-photo:o2']['src'], 'site': 'EZC-AMD-00051',
-                                        'published': '2000-01-06T00:00:00Z'}
-        with open(cp.INDEX, 'w') as f:
-            json.dump(index, f)
-        self.calls.clear()
-        self.run_with(feed(), self.loc_feed(PIC + 'EST-w9.thumb.jpg'))
-        self.assertIn(PIC + 'EST-w9.thumb.jpg', self.calls)
-        self.calls.clear()
-        self.run_with(feed(), self.loc_feed(PIC + 'EST-w9.thumb.jpg'))
-        self.assertEqual(self.calls, [cp.OLHAOPOSTO_API, cp.OLHAOPOSTO_ALL])
 
 class PanoramaxFallbackTest(unittest.TestCase):
     """Um `panoramax=` que a pesquisa federada não conhece procura-se no
@@ -210,6 +205,22 @@ class PanoramaxFallbackTest(unittest.TestCase):
         out, _ = self.run_with(OSError('down'), [self.feature('oop-1', cp.PANORAMAX_OOP)])
         self.assertEqual(list(out), ['oop-1'])
         self.assertEqual(out['oop-1']['credit'], 'OlhaOPosto')
+
+    def test_ours_found_through_osm_is_linked_not_copied(self):
+        ours = self.feature('oop-1', cp.PANORAMAX_OOP)
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.multiple(cp, DUMP=os.path.join(d, 'none.json'), MODEL_PHOTOS=os.path.join(d, 'none.json'),
+                                    DIR=os.path.join(d, 'photos'), INDEX=os.path.join(d, 'photos.json')), \
+                mock.patch.object(cp, 'refs_in_dump', lambda _: ['panoramax:oop-1']), \
+                mock.patch.object(cp, 'olhaoposto', lambda: {}), mock.patch.object(cp, 'olhaoposto_others', lambda: {}), \
+                mock.patch.object(cp, 'panoramax', lambda ids: {'oop-1': cp.picture(ours, 'p')}), \
+                mock.patch.object(cp, 'get', lambda *a, **k: (_ for _ in ()).throw(AssertionError(a))), \
+                mock.patch('builtins.print'):
+            cp.main()
+            with open(cp.INDEX) as f:
+                e = json.load(f)['panoramax:oop-1']
+            self.assertEqual(e['src'], f'{cp.PANORAMAX_OOP}/api/pictures/oop-1/thumb.jpg')
+            self.assertEqual(os.listdir(cp.DIR), [])
 
     def test_a_thumb_off_our_server_is_ignored(self):
         out, _ = self.run_with([], [self.feature('oop-1', 'https://elsewhere.example')])

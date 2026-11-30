@@ -385,9 +385,11 @@ if catalog:
 
 # Fotos (charger_photos.py): a principal do olh'o'posto (primeiro: foi
 # moderada e é deste posto), as do local que a comunidade pôs no OSM, e uma
-# do modelo de carregador, escolhida à mão no Wikimedia Commons. `src` é o
-# caminho da miniatura no Pages (photos/<id>.jpg, publicada com este
-# ficheiro); sem `src` é só um link (Mapillary). Cada uma leva o autor, a
+# do modelo de carregador, escolhida à mão no Wikimedia Commons. `src` é a
+# miniatura: a do OSM e do Commons é uma cópia no Pages (photos/<id>.jpg,
+# publicada com este ficheiro); a do olh'o'posto, nosso, é o link direto (o
+# estático no pictures.*, com ?v=, ou a miniatura do Panoramax dele), nunca
+# copiada. Sem `src` é só um link (Mapillary). Cada uma leva o autor, a
 # licença e a página de origem: a licença (CC BY-SA, quase sempre) pede o crédito.
 try:
     photo_index = json.load(open(f'{DATA}/photos.json', encoding='utf-8'))
