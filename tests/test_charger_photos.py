@@ -133,6 +133,41 @@ class OlhaOPostoPhotosTest(unittest.TestCase):
         self.assertIn('olhaoposto:EZC-AMD-00051', index)
 
 
+    def loc_feed(self, main_thumb):
+        st = {'id': 'EZC-AMD-00051', 'code': 'AMD-00051'}
+        pano = cp.PANORAMAX_OOP + '/api/pictures/'
+        return {'license': 'CC-BY-SA-4.0', 'photos': [
+            {'id': 'lm', 'origin': 'olhaoposto', 'target': 'EST-w9', 'location': 'EST-w9', 'station': st, 'isMain': True,
+             'sizes': {'thumb': {'url': main_thumb}}, 'publishedAt': '2000-01-06T00:00:00Z'},
+            {'id': 'lo', 'origin': 'olhaoposto', 'target': 'EST-w9', 'location': 'EST-w9', 'station': st, 'isMain': False,
+             'sizes': {'thumb': {'url': pano + 'u9/thumb.jpg'}}, 'publishedAt': '2000-01-07T00:00:00Z'}]}
+
+    def test_location_photos_carry_the_location_and_the_main_uses_its_link(self):
+        # O photos.json chegou a dar à principal do local o link do posto.
+        index = self.run_with(feed(), self.loc_feed(PIC + 'EZC-AMD-00051.thumb.jpg'))
+        m, o = index['olhaoposto-photo:lm'], index['olhaoposto-photo:lo']
+        self.assertEqual((m['location'], m['main'], m['site']), ('EST-w9', True, 'EZC-AMD-00051'))
+        self.assertEqual(m['thumb'], PIC + 'EST-w9.thumb.jpg')
+        self.assertEqual(o['location'], 'EST-w9')
+        self.assertNotIn('main', o)
+        self.assertIn(PIC + 'EST-w9.thumb.jpg', self.calls)
+
+    def test_an_old_entry_from_another_link_is_downloaded_again(self):
+        self.run_with(feed(), self.all_feed())
+        with open(cp.INDEX) as f:
+            index = json.load(f)
+        # Uma entrada de antes desta versão: sem `location` nem `thumb`.
+        index['olhaoposto-photo:lm'] = {'src': index['olhaoposto-photo:o2']['src'], 'site': 'EZC-AMD-00051',
+                                        'published': '2000-01-06T00:00:00Z'}
+        with open(cp.INDEX, 'w') as f:
+            json.dump(index, f)
+        self.calls.clear()
+        self.run_with(feed(), self.loc_feed(PIC + 'EST-w9.thumb.jpg'))
+        self.assertIn(PIC + 'EST-w9.thumb.jpg', self.calls)
+        self.calls.clear()
+        self.run_with(feed(), self.loc_feed(PIC + 'EST-w9.thumb.jpg'))
+        self.assertEqual(self.calls, [cp.OLHAOPOSTO_API, cp.OLHAOPOSTO_ALL])
+
 class PanoramaxFallbackTest(unittest.TestCase):
     """Um `panoramax=` que a pesquisa federada não conhece procura-se no
     Panoramax do olh'o'posto (fora da federação)."""

@@ -73,15 +73,16 @@ def file_hash(path):
         return hashlib.sha256(fh.read()).hexdigest()[:10]
 
 
-def image(site, public):
+def image(site, public, what=None):
     """(url, alt, is_photo). The hash in the URL makes X re-fetch a photo that changed
-    under the same name (an olh'o'posto main photo keeps its file name)."""
+    under the same name (an olh'o'posto main photo keeps its file name). `what`
+    names the photo in the alt (a site's own photo by default)."""
     p = photo_of(site)
     path = p and os.path.join(public, p['src'])
     if p and os.path.isfile(path):
         who = p.get('credit') or '?'
         lic = licence(p.get('license'))
-        alt = f'Foto do posto {site["ext"]} · © {who}' + (f', {lic}' if lic else '')
+        alt = f'{what or "Foto do posto " + site["ext"]} · © {who}' + (f', {lic}' if lic else '')
         return f'{build_site.SITE_URL}/{p["src"]}?v={file_hash(path)}', alt, True
     return None
 
@@ -130,9 +131,13 @@ def loc_texts(loc, members):
 
 def render_loc(key, loc, members, public):
     title, desc = loc_texts(loc, members)
-    img = next((i for i in (image(s, public) for s in members) if i), None) or og_png()
-    if img[2]:  # say whose site the photo is of, and where
-        img = (img[0], f'{loc_name(loc)}: {img[1]}', True)
+    # The location's own photo (olh'o'posto's «Local», sites.json locs[k].ph)
+    # first, then the first site photo of one of its sites, saying whose.
+    img = image({'ph': loc.get('ph')}, public, f'Foto do local {loc_name(loc)}')
+    if not img:
+        img = next((i for i in (image(s, public) for s in members) if i), None) or og_png()
+        if img[2]:
+            img = (img[0], f'{loc_name(loc)}: {img[1]}', True)
     return page(title, desc, page_url(key, LOC_PREFIX), '/?local=' + key, img, LOC_SCRIPT)
 
 
