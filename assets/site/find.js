@@ -365,7 +365,10 @@
   function figure(p, caption) {
     var cap = [caption, t('phBy', { who: p.credit || '?', lic: p.license || '?' })];
     if (p.taken) cap.push(t('phTaken', { d: p.taken }));
-    var img = el('img', { src: p.src, alt: caption, loading: 'lazy', decoding: 'async',
+    // No cookies and no referrer on the image request, as the privacy page
+    // says: anonymous CORS (both olh'o'posto hosts answer it; this site's own
+    // /photos/ is same-origin).
+    var img = el('img', { src: p.src, alt: caption, loading: 'lazy', decoding: 'async', crossorigin: 'anonymous', referrerpolicy: 'no-referrer',
       onerror: function () { var f = img.parentNode; if (f && f.parentNode) f.parentNode.removeChild(f); } });
     return el('figure', { class: 'photo' }, img,
       el('figcaption', { class: 'small muted' }, cap.join(' · ') + ' ', p.page ? el('a', { href: p.page, rel: 'noopener noreferrer', target: '_blank' }, '↗') : null));
@@ -458,9 +461,16 @@
     if (!s.oop) return photos(s);
     return liveBox(function (live) {
       if (!live) return photos(s);
-      // OSM's and Commons' stay; olh'o'posto's (its hosts, or a copy that
-      // points at its Panoramax map) come from the live list.
-      var rest = (s.ph || []).filter(function (p) { return !OOP_IMG.test(p.src || '') && !OOP_MAP.test(p.map || ''); });
+      // The live list replaces what it has (same image, any ?v=); the rest
+      // stays, an OSM panoramax= on our server included. A photo removed or
+      // hidden on olh'o'posto answers 404 there and its figure goes away.
+      // An old copy of one of ours (photos/, with its Panoramax map) goes.
+      var bare = function (u) { return String(u || '').split('?')[0]; };
+      var have = {};
+      live.forEach(function (p) { have[bare(p.src)] = true; });
+      var rest = (s.ph || []).filter(function (p) {
+        return !have[bare(p.src)] && !(/^photos\//.test(p.src || '') && OOP_MAP.test(p.map || ''));
+      });
       return photos(Object.assign({}, s, { ph: live.concat(rest) }));
     }, 'stations/' + encodeURIComponent(s.oop), stationLive);
   }
