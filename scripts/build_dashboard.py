@@ -367,8 +367,9 @@ for _, s in S.iterrows():
 # The locations themselves, for Procurar's cards and the /local-<id>.html pages:
 # id -> {n: name (null for an unnamed hub), a: address of an unnamed hub, c: city,
 # k: the OSM place kind (hubs), lv: level (station areas), z: a hub's station
-# areas, st: stalls the NAP does not have, osm: the OSM element}. The member
-# sites are the ones whose `sa`/`hub` says so.
+# areas, st: stalls the NAP does not have, osm: the OSM element, ph: its own
+# photos, olh'o'posto's «Local», as a site's `ph`}. The member sites are the
+# ones whose `sa`/`hub` says so.
 _by_model_id = {s['id']: s for s in _model_sites}
 def _loc(x, hub):
     city = next((_by_model_id[i].get('city') for i in x['sites'] if _by_model_id.get(i, {}).get('city')), None)
@@ -385,6 +386,8 @@ def _loc(x, hub):
         o['lv'] = x['level']
     if x.get('stalls'):
         o['st'] = x['stalls']
+    if x.get('photos'):
+        o['ph'] = x['photos']
     return o
 locs = {x['id']: _loc(x, False) for x in _model.get('stationAreas', [])}
 locs.update({x['id']: _loc(x, True) for x in _model.get('hubs', [])})
