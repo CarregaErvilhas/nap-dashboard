@@ -115,6 +115,21 @@ class SharePages(unittest.TestCase):
         made = share_pages.loc_pages([site(ext='B-1', sa='EST-w2'), site(ext='B-2', sa='EST-w2')], locs, self.public)
         self.assertIn('content="Foto do local Fórum · © Rui, CC BY-SA 4.0"', made['EST-w2'])
 
+    def test_olhaoposto_photos_are_linked_at_1024_px(self):
+        main = 'https://pictures.ocarroeletrico.com/EST-w2.thumb.jpg?v=eddfb41c'
+        locs = {'EST-w2': {'n': 'Fórum', 'ph': [{'src': main, 'credit': 'Rui', 'license': 'CC BY-SA 4.0'}]}}
+        made = share_pages.loc_pages([site(ext='B-1', sa='EST-w2'), site(ext='B-2', sa='EST-w2')], locs, self.public)
+        self.assertIn('<meta property="og:image" content="https://pictures.ocarroeletrico.com/EST-w2.jpg?v=eddfb41c">',
+                      made['EST-w2'])
+        self.assertIn('content="image/jpeg"', made['EST-w2'])
+        self.assertEqual(share_pages.check('l', made['EST-w2'], share_pages.LOC_SCRIPT), [])
+        # Another photo of ours: the Panoramax thumbnail as it is.
+        pano = 'https://panoramax.ocarroeletrico.com/api/pictures/3d725423-0960-44ad-96a9-93547c059a87/thumb.jpg'
+        self.assertIn(f'content="{pano}"', share_pages.render(site(ph=[{'src': pano, 'credit': 'Ana'}]), self.public))
+        # Any other host is not ours: the default image.
+        other = share_pages.render(site(ph=[{'src': 'https://evil.example/x.thumb.jpg'}]), self.public)
+        self.assertIn('content="https://postos.ocarroeletrico.com/og.png?v=', other)
+
     def test_location_text_is_escaped(self):
         evil = '"><script>alert(1)</script>'
         made = share_pages.loc_pages([site(ext='A', sa='EST-1', op=evil), site(ext='B', sa='EST-1')],

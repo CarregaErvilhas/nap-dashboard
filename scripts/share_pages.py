@@ -45,6 +45,11 @@ LOC_PREFIX = 'local-'
 LOC_SCRIPT = '/local.js'
 ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$')
 PHOTO = re.compile(r'^photos/[0-9a-f]{16}\.jpg$')
+# olh'o'posto's photos are linked, not copied (charger_photos.py). A main photo's
+# static link has a 1024 px size next to the thumbnail, better for a preview;
+# its ?v= already changes with the photo. The Panoramax thumbnail stays as it is.
+OOP_MAIN = re.compile(r'^(https://pictures\.ocarroeletrico\.com/[A-Za-z0-9*._-]{1,80})\.thumb\.jpg(\?v=[A-Za-z0-9-]{1,40})?$')
+OOP_PANO = re.compile(r'^https://panoramax\.ocarroeletrico\.com/api/pictures/[0-9a-f-]{36}/thumb\.jpg$')
 CSP = "default-src 'none'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
 
 
@@ -65,7 +70,8 @@ def licence(code):
 
 
 def photo_of(site):
-    return next((p for p in site.get('ph') or [] if PHOTO.match(p.get('src') or '')), None)
+    return next((p for p in site.get('ph') or [] if PHOTO.match(p.get('src') or '')
+                 or OOP_MAIN.match(p.get('src') or '') or OOP_PANO.match(p.get('src') or '')), None)
 
 
 def file_hash(path):
@@ -78,11 +84,18 @@ def image(site, public, what=None):
     under the same name (an olh'o'posto main photo keeps its file name). `what`
     names the photo in the alt (a site's own photo by default)."""
     p = photo_of(site)
-    path = p and os.path.join(public, p['src'])
-    if p and os.path.isfile(path):
-        who = p.get('credit') or '?'
-        lic = licence(p.get('license'))
-        alt = f'{what or "Foto do posto " + site["ext"]} · © {who}' + (f', {lic}' if lic else '')
+    if not p:
+        return None
+    who = p.get('credit') or '?'
+    lic = licence(p.get('license'))
+    alt = f'{what or "Foto do posto " + site["ext"]} · © {who}' + (f', {lic}' if lic else '')
+    m = OOP_MAIN.match(p['src'])
+    if m:
+        return f'{m.group(1)}.jpg{m.group(2) or ""}', alt, True
+    if OOP_PANO.match(p['src']):
+        return p['src'], alt, True
+    path = os.path.join(public, p['src'])
+    if os.path.isfile(path):
         return f'{build_site.SITE_URL}/{p["src"]}?v={file_hash(path)}', alt, True
     return None
 
