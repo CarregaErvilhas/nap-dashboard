@@ -1,6 +1,6 @@
-# Anomalias — evidência exaustiva (2026-11-27)
+# Anomalias — evidência exaustiva (2026-11-30)
 
-5338 linhas de conector anómalas (1673 sobre-declarações com `ratio > 1.25`, 3665 sub-declarações com `ratio < 0.75`) em 48 OPCs. Gerado por `scripts/anomalias_evidence.py` a partir de `data/nap_static_sites.csv` + `data/nap_static_points.csv` (regra `V × I`, `√3 × V × I` em `mode3AC3p`).
+5351 linhas de conector anómalas (1674 sobre-declarações com `ratio > 1.25`, 3677 sub-declarações com `ratio < 0.75`) em 48 OPCs. Gerado por `scripts/anomalias_evidence.py` a partir de `data/nap_static_sites.csv` + `data/nap_static_points.csv` (regra `V × I`, `√3 × V × I` em `mode3AC3p`).
 
 [← voltar ao resumo](./anomalias-results.md) · máquina: [anomalias-evidence.csv](./anomalias-evidence.csv)
 
@@ -8,61 +8,61 @@
 
 ## Índice
 
-- [ — ? (170)](#opc-)
-- [ACCI — ACCIONA RECARGA PORTUGAL,UNIPESSOAL LDA (12)](#opc-ACCI)
+- [ — ? (172)](#opc-)
+- [ACCI — ACCIONA (12)](#opc-ACCI)
 - [ALFA — Alfa Energia (2)](#opc-ALFA)
-- [ATLA — Atlante Infra Portugal, S.A (599)](#opc-ATLA)
+- [ATLA — Atlante (599)](#opc-ATLA)
 - [BRIG — Brightcity S.A. (2)](#opc-BRIG)
-- [CEPS — Cepsa Portuguesa Petroleos (61)](#opc-CEPS)
+- [CEPS — Moeve (61)](#opc-CEPS)
 - [CIRC — Circuitos Energy Solutions, Lda. (4)](#opc-CIRC)
 - [CONT — Modelo Continente Hipermercados, S.A. (470)](#opc-CONT)
 - [DTEI — DTE, Instalacoes Especiais (44)](#opc-DTEI)
 - [ECOI — ECOINSIDE (27)](#opc-ECOI)
-- [EDPC — EDP Comercial (777)](#opc-EDPC)
+- [EDPC — EDP Comercial (784)](#opc-EDPC)
 - [EMAC — EMACOM - Telecomunicações da Madeira, Unipessoal, Lda (2)](#opc-EMAC)
 - [EMEL — EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. (32)](#opc-EMEL)
 - [ENBL — Enable Mobility Solutions, S.A. (24)](#opc-ENBL)
 - [EPKS — Telpark (404)](#opc-EPKS)
 - [EVCE — EVCE POWER, LDA. / MOBISMART (3)](#opc-EVCE)
 - [EVIO — EVIO - Electrical Mobility (8)](#opc-EVIO)
-- [FCTO — Iberdrola | bp pulse (398)](#opc-FCTO)
+- [FCTO — Iberdrola | BP Pulse (398)](#opc-FCTO)
 - [FRTR — FRONTROW, LDA (4)](#opc-FRTR)
 - [GENJ — Generation Journey Lda (3)](#opc-GENJ)
-- [GLPG — Galpgeste (73)](#opc-GLPG)
-- [GLPP — Galp Power OPC (632)](#opc-GLPP)
+- [GLPG — Galpgeste (71)](#opc-GLPG)
+- [GLPP — Galp Power OPC (635)](#opc-GLPP)
 - [HELX — Helexia II Energy Services, Lda. (168)](#opc-HELX)
 - [HEXA — HEXAGONAL OCEAN, LDA (34)](#opc-HEXA)
 - [HORZ — Powerdot, S.A (479)](#opc-HORZ)
 - [IBRD — Iberdrola Clientes Portugal, Unipessoal, Lda (15)](#opc-IBRD)
 - [IHOM — iHome Lda (4)](#opc-IHOM)
-- [KLCS — Kilometer Low Cost II Serviços, SA (1)](#opc-KLCS)
+- [KLCS — KLC (2)](#opc-KLCS)
 - [LOGI — uCharge (2)](#opc-LOGI)
 - [LOUL — Loulé Concelho Global, EM (3)](#opc-LOUL)
 - [LUSI — LUSIADAENERGIA, S.A. (2)](#opc-LUSI)
-- [MLTR — Mobiletric (24)](#opc-MLTR)
-- [MOON — Siva - Sociedade de Importação de Veículos Automóveis / (sub-CEME da Iberdola) (17)](#opc-MOON)
+- [MLTR — Galp | Mobiletric (24)](#opc-MLTR)
+- [MOON — MOON (17)](#opc-MOON)
 - [MOTA — Mota-Engil Renewing (186)](#opc-MOTA)
 - [NRGS — Original Sunenergy, Lda (4)](#opc-NRGS)
 - [PARI — Parinox Energia (2)](#opc-PARI)
 - [PRIO — Prio.E Mobility Solutions, Lda (126)](#opc-PRIO)
 - [PTER — PETROTERMICA ENERGIA, S.A. (3)](#opc-PTER)
-- [REMO — MOTA-ENGIL REMO CHARGING S.A (38)](#opc-REMO)
+- [REMO — REMO (38)](#opc-REMO)
 - [REPS — REPSOL Portuguesa Lda (212)](#opc-REPS)
 - [SFAF — Superfafe- supermercados,lda (2)](#opc-SFAF)
 - [SGMR — Superguimarães - Supermercados,lda (2)](#opc-SGMR)
-- [TRUE — WOWPLUG (56)](#opc-TRUE)
+- [TRUE — WOWPLUG (58)](#opc-TRUE)
 - [TSLA — Tesla (184)](#opc-TSLA)
 - [VEIM — Veimonte Lda (1)](#opc-VEIM)
 - [VIAV — Via Verde Transição Energética, S.A. (18)](#opc-VIAV)
 - [WENE — WENEA SERVICES SPAIN S.L. (2)](#opc-WENE)
-- [ZUND — Grupo Easycharger, SL (2)](#opc-ZUND)
+- [ZUND — Zunder (2)](#opc-ZUND)
 
 <a id="opc-"></a>
 
 <details open>
-<summary><b> — ? (170 linhas)</b></summary>
+<summary><b> — ? (172 linhas)</b></summary>
 
-##  — ? (170 linhas)
+##  — ? (172 linhas)
 
 ### sobre-declaração (ratio > 1,25): 126 linhas
 
@@ -195,7 +195,7 @@
 | `9587PL0003.01` | `9587PL0003` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW / 12,75 kW | 1,73 |
 | `9587PL0003.02` | `9587PL0003` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW / 12,75 kW | 1,73 |
 
-### sub-declaração (ratio < 0,75): 44 linhas
+### sub-declaração (ratio < 0,75): 46 linhas
 
 | ponto | site | tomada | modo | tensão / corrente / declarada / esperada | ratio |
 |---|---|---|---|---|---|
@@ -209,6 +209,8 @@
 | `6874PR0001.02` | `6874PR0001` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 90 kW / 250 kW | 0,36 |
 | `0239PR0003.01` | `0239PR0003` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 120 kW / 200 kW | 0,60 |
 | `0239PR0003.03` | `0239PR0003` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 120 kW / 200 kW | 0,60 |
+| `0269PR0002.01` | `0269PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 120 kW / 200 kW | 0,60 |
+| `0269PR0002.03` | `0269PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 120 kW / 200 kW | 0,60 |
 | `0271PR0002.01` | `0271PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 120 kW / 200 kW | 0,60 |
 | `0271PR0002.03` | `0271PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 120 kW / 200 kW | 0,60 |
 | `0278PR0002.01` | `0278PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 120 kW / 200 kW | 0,60 |
@@ -251,9 +253,9 @@
 <a id="opc-ACCI"></a>
 
 <details open>
-<summary><b>ACCI — ACCIONA RECARGA PORTUGAL,UNIPESSOAL LDA (12 linhas)</b></summary>
+<summary><b>ACCI — ACCIONA (12 linhas)</b></summary>
 
-## ACCI — ACCIONA RECARGA PORTUGAL,UNIPESSOAL LDA (12 linhas)
+## ACCI — ACCIONA (12 linhas)
 
 ### sobre-declaração (ratio > 1,25): 2 linhas
 
@@ -302,9 +304,9 @@
 <a id="opc-ATLA"></a>
 
 <details open>
-<summary><b>ATLA — Atlante Infra Portugal, S.A (599 linhas)</b></summary>
+<summary><b>ATLA — Atlante (599 linhas)</b></summary>
 
-## ATLA — Atlante Infra Portugal, S.A (599 linhas)
+## ATLA — Atlante (599 linhas)
 
 ### sobre-declaração (ratio > 1,25): 417 linhas
 
@@ -940,9 +942,9 @@
 <a id="opc-CEPS"></a>
 
 <details>
-<summary><b>CEPS — Cepsa Portuguesa Petroleos (61 linhas)</b></summary>
+<summary><b>CEPS — Moeve (61 linhas)</b></summary>
 
-## CEPS — Cepsa Portuguesa Petroleos (61 linhas)
+## CEPS — Moeve (61 linhas)
 
 ### sobre-declaração (ratio > 1,25): 4 linhas
 
@@ -1641,9 +1643,9 @@
 <a id="opc-EDPC"></a>
 
 <details>
-<summary><b>EDPC — EDP Comercial (777 linhas)</b></summary>
+<summary><b>EDPC — EDP Comercial (784 linhas)</b></summary>
 
-## EDPC — EDP Comercial (777 linhas)
+## EDPC — EDP Comercial (784 linhas)
 
 ### sobre-declaração (ratio > 1,25): 13 linhas
 
@@ -1663,7 +1665,7 @@
 | `PT-EDP-ELMG-00030-2` | `LMG-00030` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW / 12,75 kW | 1,73 |
 | `LSA-90002-01` | `LSA-90002` | iec62196T2 | mode3AC3p | 240 V / 32 A / 22 kW / 13,30 kW | 1,65 |
 
-### sub-declaração (ratio < 0,75): 764 linhas
+### sub-declaração (ratio < 0,75): 771 linhas
 
 | ponto | site | tomada | modo | tensão / corrente / declarada / esperada | ratio |
 |---|---|---|---|---|---|
@@ -2029,8 +2031,6 @@
 | `PT-EDP-EBCL-00018-1` | `BCL-00018` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-EBJA-00026-1` | `BJA-00026` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-EBRG-00105-1` | `BRG-00105` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
-| `PT-EDP-EBRR-00016-1` | `BRR-00016` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
-| `PT-EDP-ECNT-00015-1` | `CNT-00015` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-ECSC-00093-1` | `CSC-00093` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-ECSC-00099-1` | `CSC-00099` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-ECTB-00018-1` | `CTB-00018` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
@@ -2045,9 +2045,6 @@
 | `PT-EDP-ELRS-00063-1` | `LRS-00063` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-EMCN-00004-1` | `MCN-00004` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-EMDL-00012-1` | `MDL-00012` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
-| `PT-EDP-EMTS-00043-1` | `MTS-00043` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
-| `PT-EDP-EMTS-00046-1` | `MTS-00046` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
-| `PT-EDP-ENZR-00019-1` | `NZR-00019` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-EOER-00129-1` | `OER-00129` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-EOER-00136-1` | `OER-00136` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-EPLM-00052-1` | `PLM-00052` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
@@ -2075,7 +2072,6 @@
 | `PT-EDP-ESSB-00006-1` | `SSB-00006` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-ESTS-00011-1` | `STS-00011` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-ESXL-00037-1` | `SXL-00037` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
-| `PT-EDP-ETMR-00010-1` | `TMR-00010` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-ETNV-00006-1` | `TNV-00006` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-ETNV-00013-1` | `TNV-00013` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-ETRF-00011-1` | `TRF-00011` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
@@ -2085,17 +2081,30 @@
 | `PT-EDP-EVFX-00022-1` | `VFX-00022` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-EVFX-00026-1` | `VFX-00026` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-EVFX-00029-1` | `VFX-00029` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
-| `PT-EDP-EVLG-00019-1` | `VLG-00019` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-EVVD-00012-1` | `VVD-00012` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `RGR-00010-01` | `RGR-00010` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PT-EDP-EAGD-00009-1` | `AGD-00009` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
 | `PT-EDP-EAGD-00009-2` | `AGD-00009` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
+| `PT-EDP-EBRR-00016-1` | `BRR-00016` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
+| `PT-EDP-EBRR-00016-2` | `BRR-00016` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
+| `PT-EDP-ECNT-00015-1` | `CNT-00015` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
+| `PT-EDP-ECNT-00015-2` | `CNT-00015` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
 | `PT-EDP-EILH-00016-1` | `ILH-00016` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
 | `PT-EDP-EILH-00016-2` | `ILH-00016` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
 | `PT-EDP-EMGR-00004-1` | `MGR-00004` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
 | `PT-EDP-EMGR-00004-2` | `MGR-00004` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
+| `PT-EDP-EMTS-00043-1` | `MTS-00043` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
+| `PT-EDP-EMTS-00043-2` | `MTS-00043` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
+| `PT-EDP-EMTS-00046-1` | `MTS-00046` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
+| `PT-EDP-EMTS-00046-2` | `MTS-00046` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
+| `PT-EDP-ENZR-00019-1` | `NZR-00019` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
+| `PT-EDP-ENZR-00019-2` | `NZR-00019` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
+| `PT-EDP-ETMR-00010-1` | `TMR-00010` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
+| `PT-EDP-ETMR-00010-2` | `TMR-00010` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
 | `PT-EDP-EVFR-00015-1` | `VFR-00015` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
 | `PT-EDP-EVFR-00015-2` | `VFR-00015` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
+| `PT-EDP-EVLG-00019-1` | `VLG-00019` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
+| `PT-EDP-EVLG-00019-2` | `VLG-00019` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
 | `PT-EDP-EVNG-00068-1` | `VNG-00068` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
 | `PT-EDP-EVNG-00068-2` | `VNG-00068` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 120 kW / 250 kW | 0,48 |
 | `PT-EDP-ESTR-00019-2` | `STR-00019` | iec62196T2COMBO | mode4DC | 1000 V / 325 A / 160 kW / 325 kW | 0,49 |
@@ -3018,9 +3027,9 @@
 <a id="opc-FCTO"></a>
 
 <details>
-<summary><b>FCTO — Iberdrola | bp pulse (398 linhas)</b></summary>
+<summary><b>FCTO — Iberdrola | BP Pulse (398 linhas)</b></summary>
 
-## FCTO — Iberdrola | bp pulse (398 linhas)
+## FCTO — Iberdrola | BP Pulse (398 linhas)
 
 ### sub-declaração (ratio < 0,75): 398 linhas
 
@@ -3471,19 +3480,18 @@
 <a id="opc-GLPG"></a>
 
 <details>
-<summary><b>GLPG — Galpgeste (73 linhas)</b></summary>
+<summary><b>GLPG — Galpgeste (71 linhas)</b></summary>
 
-## GLPG — Galpgeste (73 linhas)
+## GLPG — Galpgeste (71 linhas)
 
-### sobre-declaração (ratio > 1,25): 3 linhas
+### sobre-declaração (ratio > 1,25): 2 linhas
 
 | ponto | site | tomada | modo | tensão / corrente / declarada / esperada | ratio |
 |---|---|---|---|---|---|
-| `AVR-00040-01` | `AVR-00040` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 120 kW / 60 kW | 2,00 |
 | `VCT-00029-01` | `VCT-00029` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 120 kW / 60 kW | 2,00 |
 | `VCT-00030-01` | `VCT-00030` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 120 kW / 60 kW | 2,00 |
 
-### sub-declaração (ratio < 0,75): 70 linhas
+### sub-declaração (ratio < 0,75): 69 linhas
 
 | ponto | site | tomada | modo | tensão / corrente / declarada / esperada | ratio |
 |---|---|---|---|---|---|
@@ -3500,7 +3508,6 @@
 | `MTS-00111-02` | `MTS-00111` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW / 190 kW | 0,47 |
 | `VNG-00115-01` | `VNG-00115` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW / 190 kW | 0,47 |
 | `VNG-00115-02` | `VNG-00115` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW / 190 kW | 0,47 |
-| `LRS-00055-03` | `LRS-00055` | iec62196T2 | mode3AC3p | 400 V / 63 A / 22 kW / 43,65 kW | 0,50 |
 | `LSB-00310-03` | `LSB-00310` | iec62196T2 | mode3AC3p | 400 V / 63 A / 22 kW / 43,65 kW | 0,50 |
 | `VCT-00024-03` | `VCT-00024` | iec62196T2 | mode3AC3p | 400 V / 63 A / 22 kW / 43,65 kW | 0,50 |
 | `MCN-00010-01` | `MCN-00010` | iec62196T2COMBO | mode4DC | 950 V / 250 A / 120 kW / 237,50 kW | 0,51 |
@@ -3565,11 +3572,11 @@
 <a id="opc-GLPP"></a>
 
 <details>
-<summary><b>GLPP — Galp Power OPC (632 linhas)</b></summary>
+<summary><b>GLPP — Galp Power OPC (635 linhas)</b></summary>
 
-## GLPP — Galp Power OPC (632 linhas)
+## GLPP — Galp Power OPC (635 linhas)
 
-### sobre-declaração (ratio > 1,25): 143 linhas
+### sobre-declaração (ratio > 1,25): 142 linhas
 
 | ponto | site | tomada | modo | tensão / corrente / declarada / esperada | ratio |
 |---|---|---|---|---|---|
@@ -3606,7 +3613,6 @@
 | `LLE-00209-01` | `LLE-00209` | iec62196T2COMBO | mode4DC | 500 V / 125 A / 120 kW / 62,50 kW | 1,92 |
 | `LLE-00210-01` | `LLE-00210` | iec62196T2COMBO | mode4DC | 500 V / 125 A / 120 kW / 62,50 kW | 1,92 |
 | `LLE-00211-01` | `LLE-00211` | iec62196T2COMBO | mode4DC | 500 V / 125 A / 120 kW / 62,50 kW | 1,92 |
-| `ALM-00100-01` | `ALM-00100` | iec62196T2 | mode2AC1p | 400 V / 32 A / 22 kW / 12,80 kW | 1,72 |
 | `ALM-00101-01` | `ALM-00101` | iec62196T2 | mode2AC1p | 400 V / 32 A / 22 kW / 12,80 kW | 1,72 |
 | `AMD-00109-01` | `AMD-00109` | iec62196T2 | mode2AC1p | 400 V / 32 A / 22 kW / 12,80 kW | 1,72 |
 | `AMD-00110-01` | `AMD-00110` | iec62196T2 | mode4DC | 400 V / 32 A / 22 kW / 12,80 kW | 1,72 |
@@ -3717,7 +3723,7 @@
 | `VLG-00056-02` | `VLG-00056` | iec62196T2COMBO | mode4DC | 500 V / 32 A / 22 kW / 16 kW | 1,38 |
 | `VVD-00023-01` | `VVD-00023` | iec62196T2 | mode2AC1p | 500 V / 32 A / 22 kW / 16 kW | 1,38 |
 
-### sub-declaração (ratio < 0,75): 489 linhas
+### sub-declaração (ratio < 0,75): 493 linhas
 
 | ponto | site | tomada | modo | tensão / corrente / declarada / esperada | ratio |
 |---|---|---|---|---|---|
@@ -3726,6 +3732,8 @@
 | `VNF-00037-02` | `VNF-00037` | iec62196T2 | mode3AC3p | 400 V / 250 A / 22 kW / 173,21 kW | 0,13 |
 | `CBR-00164-01` | `CBR-00164` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW / 500 kW | 0,20 |
 | `CBR-00164-02` | `CBR-00164` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW / 500 kW | 0,20 |
+| `GDM-00078-01` | `GDM-00078` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW / 500 kW | 0,20 |
+| `GDM-00078-02` | `GDM-00078` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW / 500 kW | 0,20 |
 | `LOU-00025-01` | `LOU-00025` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW / 500 kW | 0,20 |
 | `LOU-00025-02` | `LOU-00025` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW / 500 kW | 0,20 |
 | `LSB-01122-01` | `LSB-01122` | iec62196T2COMBO | mode4DC | 950 V / 300 A / 60 kW / 285 kW | 0,21 |
@@ -3778,8 +3786,6 @@
 | `LSB-00896-02` | `LSB-00896` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW / 150 kW | 0,33 |
 | `PRT-00337-01` | `PRT-00337` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW / 150 kW | 0,33 |
 | `PRT-00337-02` | `PRT-00337` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW / 150 kW | 0,33 |
-| `ALM-90027-01` | `ALM-90027` | iec62196T2 | mode3AC3p | 400 V / 32 A / 7,40 kW / 22,17 kW | 0,33 |
-| `ALM-90027-02` | `ALM-90027` | iec62196T2 | mode3AC3p | 400 V / 32 A / 7,40 kW / 22,17 kW | 0,33 |
 | `AMD-00057-01` | `AMD-00057` | iec62196T2 | mode3AC3p | 400 V / 32 A / 7,40 kW / 22,17 kW | 0,33 |
 | `AMD-00057-02` | `AMD-00057` | iec62196T2 | mode3AC3p | 400 V / 32 A / 7,40 kW / 22,17 kW | 0,33 |
 | `AMD-00059-01` | `AMD-00059` | iec62196T2 | mode3AC3p | 400 V / 32 A / 7,40 kW / 22,17 kW | 0,33 |
@@ -3943,7 +3949,6 @@
 | `VRS-00029-02` | `VRS-00029` | iec62196T2COMBO | mode4DC | 950 V / 300 A / 120 kW / 285 kW | 0,42 |
 | `VRS-00030-01` | `VRS-00030` | iec62196T2COMBO | mode4DC | 950 V / 300 A / 120 kW / 285 kW | 0,42 |
 | `VRS-00030-02` | `VRS-00030` | iec62196T2COMBO | mode4DC | 950 V / 300 A / 120 kW / 285 kW | 0,42 |
-| `ACB-00038-03` | `ACB-00038` | chademo | mode4DC | 400 V / 125 A / 22 kW / 50 kW | 0,44 |
 | `MMN-00015-01` | `MMN-00015` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `MMN-00015-02` | `MMN-00015` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 90 kW / 200 kW | 0,45 |
 | `PVZ-00029-01` | `PVZ-00029` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 160 kW / 350 kW | 0,46 |
@@ -4139,6 +4144,8 @@
 | `LSB-80149-01` | `LSB-80149` | iec62196T2 | mode3AC3p | 240 V / 32 A / 7,40 kW / 13,30 kW | 0,56 |
 | `LSB-80149-02` | `LSB-80149` | iec62196T2 | mode3AC3p | 240 V / 32 A / 7,40 kW / 13,30 kW | 0,56 |
 | `MOBI-OER-00220-01` | `MOBI-OER-00220` | iec62196T2 | mode3AC3p | 240 V / 32 A / 7,40 kW / 13,30 kW | 0,56 |
+| `ALM-90027-01` | `ALM-90027` | iec62196T2 | mode2AC1p | 400 V / 32 A / 7,40 kW / 12,80 kW | 0,58 |
+| `ALM-90027-02` | `ALM-90027` | iec62196T2 | mode2AC1p | 400 V / 32 A / 7,40 kW / 12,80 kW | 0,58 |
 | `AZB-00028-01` | `AZB-00028` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 300 kW / 500 kW | 0,60 |
 | `AZB-00028-02` | `AZB-00028` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 300 kW / 500 kW | 0,60 |
 | `AZB-00029-01` | `AZB-00029` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 300 kW / 500 kW | 0,60 |
@@ -4157,10 +4164,13 @@
 | `ABT-00012-02` | `ABT-00012` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 120 kW / 190 kW | 0,63 |
 | `ABT-00013-01` | `ABT-00013` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 120 kW / 190 kW | 0,63 |
 | `ABT-00013-02` | `ABT-00013` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 120 kW / 190 kW | 0,63 |
+| `ACB-00058-01` | `ACB-00058` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 120 kW / 190 kW | 0,63 |
+| `ACB-00058-02` | `ACB-00058` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 120 kW / 190 kW | 0,63 |
 | `AJZ-00008-01` | `AJZ-00008` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 120 kW / 190 kW | 0,63 |
 | `AJZ-00008-02` | `AJZ-00008` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 120 kW / 190 kW | 0,63 |
 | `ALQ-00022-01` | `ALQ-00022` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 120 kW / 190 kW | 0,63 |
 | `ALQ-00022-02` | `ALQ-00022` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 120 kW / 190 kW | 0,63 |
+| `ARV-00009-01` | `ARV-00009` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 120 kW / 190 kW | 0,63 |
 | `FIG-00044-01` | `FIG-00044` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 120 kW / 190 kW | 0,63 |
 | `FIG-00044-02` | `FIG-00044` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 120 kW / 190 kW | 0,63 |
 | `FNC-00079-01` | `FNC-00079` | iec62196T2COMBO | mode4DC | 950 V / 300 A / 180 kW / 285 kW | 0,63 |
@@ -5003,9 +5013,15 @@
 <a id="opc-KLCS"></a>
 
 <details>
-<summary><b>KLCS — Kilometer Low Cost II Serviços, SA (1 linha)</b></summary>
+<summary><b>KLCS — KLC (2 linhas)</b></summary>
 
-## KLCS — Kilometer Low Cost II Serviços, SA (1 linha)
+## KLCS — KLC (2 linhas)
+
+### sobre-declaração (ratio > 1,25): 1 linha
+
+| ponto | site | tomada | modo | tensão / corrente / declarada / esperada | ratio |
+|---|---|---|---|---|---|
+| `331` | `LSB-01565` | iec62196T2 | mode3AC3p | 230 V / 11 A / 7,40 kW / 4,38 kW | 1,69 |
 
 ### sub-declaração (ratio < 0,75): 1 linha
 
@@ -5075,9 +5091,9 @@
 <a id="opc-MLTR"></a>
 
 <details>
-<summary><b>MLTR — Mobiletric (24 linhas)</b></summary>
+<summary><b>MLTR — Galp | Mobiletric (24 linhas)</b></summary>
 
-## MLTR — Mobiletric (24 linhas)
+## MLTR — Galp | Mobiletric (24 linhas)
 
 ### sobre-declaração (ratio > 1,25): 5 linhas
 
@@ -5120,9 +5136,9 @@
 <a id="opc-MOON"></a>
 
 <details>
-<summary><b>MOON — Siva - Sociedade de Importação de Veículos Automóveis / (sub-CEME da Iberdola) (17 linhas)</b></summary>
+<summary><b>MOON — MOON (17 linhas)</b></summary>
 
-## MOON — Siva - Sociedade de Importação de Veículos Automóveis / (sub-CEME da Iberdola) (17 linhas)
+## MOON — MOON (17 linhas)
 
 ### sobre-declaração (ratio > 1,25): 8 linhas
 
@@ -5240,6 +5256,8 @@
 | `TVD-00083-02` | `TVD-00083` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 120 kW / 375 kW | 0,32 |
 | `ALM-00109-01` | `ALM-00109` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW / 150 kW | 0,33 |
 | `ALM-00109-02` | `ALM-00109` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW / 150 kW | 0,33 |
+| `ALM-00114-01` | `ALM-00114` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW / 150 kW | 0,33 |
+| `ALM-00114-02` | `ALM-00114` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW / 150 kW | 0,33 |
 | `ALM-00115-01` | `ALM-00115` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW / 150 kW | 0,33 |
 | `ALM-00115-02` | `ALM-00115` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW / 150 kW | 0,33 |
 | `ALM-00152-01` | `ALM-00152` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW / 150 kW | 0,33 |
@@ -5271,8 +5289,6 @@
 | `CHV-00032-01` | `CHV-00032` | iec62196T2COMBO | mode4DC | 1000 V / 400 A / 150 kW / 400 kW | 0,38 |
 | `ALM-00112-01` | `ALM-00112` | iec62196T2COMBO | mode4DC | 1000 V / 125 A / 50 kW / 125 kW | 0,40 |
 | `ALM-00112-02` | `ALM-00112` | iec62196T2COMBO | mode4DC | 1000 V / 125 A / 50 kW / 125 kW | 0,40 |
-| `ALM-00114-01` | `ALM-00114` | iec62196T2COMBO | mode4DC | 1000 V / 125 A / 50 kW / 125 kW | 0,40 |
-| `ALM-00114-02` | `ALM-00114` | iec62196T2COMBO | mode4DC | 1000 V / 125 A / 50 kW / 125 kW | 0,40 |
 | `ALM-00116-01` | `ALM-00116` | iec62196T2COMBO | mode4DC | 1000 V / 125 A / 50 kW / 125 kW | 0,40 |
 | `ALM-00116-02` | `ALM-00116` | iec62196T2COMBO | mode4DC | 1000 V / 125 A / 50 kW / 125 kW | 0,40 |
 | `ALM-00120-01` | `ALM-00120` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW / 375 kW | 0,40 |
@@ -5569,9 +5585,9 @@
 <a id="opc-REMO"></a>
 
 <details>
-<summary><b>REMO — MOTA-ENGIL REMO CHARGING S.A (38 linhas)</b></summary>
+<summary><b>REMO — REMO (38 linhas)</b></summary>
 
-## REMO — MOTA-ENGIL REMO CHARGING S.A (38 linhas)
+## REMO — REMO (38 linhas)
 
 ### sub-declaração (ratio < 0,75): 38 linhas
 
@@ -5892,11 +5908,11 @@
 <a id="opc-TRUE"></a>
 
 <details>
-<summary><b>TRUE — WOWPLUG (56 linhas)</b></summary>
+<summary><b>TRUE — WOWPLUG (58 linhas)</b></summary>
 
-## TRUE — WOWPLUG (56 linhas)
+## TRUE — WOWPLUG (58 linhas)
 
-### sobre-declaração (ratio > 1,25): 46 linhas
+### sobre-declaração (ratio > 1,25): 48 linhas
 
 | ponto | site | tomada | modo | tensão / corrente / declarada / esperada | ratio |
 |---|---|---|---|---|---|
@@ -5928,6 +5944,8 @@
 | `LSB-01399-02` | `LSB-01399` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW / 12,75 kW | 1,73 |
 | `LSB-01400-01` | `LSB-01400` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW / 12,75 kW | 1,73 |
 | `LSB-01400-02` | `LSB-01400` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW / 12,75 kW | 1,73 |
+| `LSB-01401-01` | `LSB-01401` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW / 12,75 kW | 1,73 |
+| `LSB-01401-02` | `LSB-01401` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW / 12,75 kW | 1,73 |
 | `LSB-01402-01` | `LSB-01402` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW / 12,75 kW | 1,73 |
 | `LSB-01402-02` | `LSB-01402` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW / 12,75 kW | 1,73 |
 | `LSB-01403-01` | `LSB-01403` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW / 12,75 kW | 1,73 |
@@ -6238,9 +6256,9 @@
 <a id="opc-ZUND"></a>
 
 <details>
-<summary><b>ZUND — Grupo Easycharger, SL (2 linhas)</b></summary>
+<summary><b>ZUND — Zunder (2 linhas)</b></summary>
 
-## ZUND — Grupo Easycharger, SL (2 linhas)
+## ZUND — Zunder (2 linhas)
 
 ### sub-declaração (ratio < 0,75): 2 linhas
 

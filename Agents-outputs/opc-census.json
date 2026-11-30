@@ -1,9 +1,9 @@
 {
-  "snapshot_date": "2026-11-27",
-  "generated_utc": "2026-11-27T07:58:59+00:00",
+  "snapshot_date": "2026-11-30",
+  "generated_utc": "2026-11-30T19:00:08+00:00",
   "opcs": {
     "ACCI": {
-      "name": "Acciona Recarga Portugal",
+      "name": "ACCIONA",
       "sites": 15,
       "points": 28
     },
@@ -13,12 +13,12 @@
       "points": 25
     },
     "ATLA": {
-      "name": "Atlante Infra Portugal, S.A",
-      "sites": 603,
-      "points": 1390
+      "name": "Atlante",
+      "sites": 604,
+      "points": 1392
     },
     "AUCH": {
-      "name": "Auchan Retail Portugal S.A",
+      "name": "Auchan",
       "sites": 3,
       "points": 3
     },
@@ -33,7 +33,7 @@
       "points": 17
     },
     "BINT": {
-      "name": "Bluint - Engenharia e Tecnologias Integradas, Unipessoal, Lda",
+      "name": "Bluint",
       "sites": 2,
       "points": 4
     },
@@ -58,12 +58,12 @@
       "points": 12
     },
     "CEPS": {
-      "name": "Cepsa Portuguesa Petroleos",
+      "name": "Moeve",
       "sites": 38,
       "points": 77
     },
     "CEVE": {
-      "name": "CEVE - Cooperativa Eléctrica do Vale D’Este C.R.L.",
+      "name": "CEVE",
       "sites": 4,
       "points": 10
     },
@@ -138,7 +138,7 @@
       "points": 5
     },
     "EVAE": {
-      "name": "EVAZ Energy, LDA",
+      "name": "EVAZ Energy",
       "sites": 4,
       "points": 9
     },
@@ -178,7 +178,7 @@
       "points": 76
     },
     "FCTO": {
-      "name": "Iberdrola | bp pulse",
+      "name": "Iberdrola | BP Pulse",
       "sites": 324,
       "points": 762
     },
@@ -204,13 +204,13 @@
     },
     "GLPG": {
       "name": "Galpgeste",
-      "sites": 121,
-      "points": 313
+      "sites": 120,
+      "points": 310
     },
     "GLPP": {
       "name": "Galp Power OPC",
-      "sites": 1632,
-      "points": 3488
+      "sites": 1637,
+      "points": 3499
     },
     "GOLD": {
       "name": "Gold Energy",
@@ -218,7 +218,7 @@
       "points": 16
     },
     "GRCA": {
-      "name": "Grcapp, Unipessoal Lda",
+      "name": "GRCAPP",
       "sites": 1,
       "points": 2
     },
@@ -244,8 +244,8 @@
     },
     "HORZ": {
       "name": "Powerdot, S.A",
-      "sites": 802,
-      "points": 2197
+      "sites": 804,
+      "points": 2201
     },
     "IBRD": {
       "name": "Iberdrola Clientes Portugal, Unipessoal, Lda",
@@ -273,9 +273,9 @@
       "points": 106
     },
     "KLCS": {
-      "name": "Kilometer Low Cost II Serviços, SA",
-      "sites": 87,
-      "points": 108
+      "name": "KLC",
+      "sites": 88,
+      "points": 109
     },
     "KPMS": {
       "name": "KPM Serviços de Engenheria, Unip Lda",
@@ -303,7 +303,7 @@
       "points": 2
     },
     "MLTR": {
-      "name": "Mobiletric",
+      "name": "Galp | Mobiletric",
       "sites": 108,
       "points": 222
     },
@@ -318,7 +318,7 @@
       "points": 11
     },
     "MOON": {
-      "name": "Siva - Sociedade de Importação de Veículos Automóveis / (sub-CEME da Iberdola)",
+      "name": "MOON",
       "sites": 26,
       "points": 48
     },
@@ -373,7 +373,7 @@
       "points": 4
     },
     "REMO": {
-      "name": "MOTA-ENGIL REMO CHARGING S.A",
+      "name": "REMO",
       "sites": 16,
       "points": 38
     },
@@ -424,8 +424,8 @@
     },
     "TRUE": {
       "name": "WOWPLUG",
-      "sites": 787,
-      "points": 1575
+      "sites": 788,
+      "points": 1577
     },
     "TSLA": {
       "name": "Tesla",
@@ -453,12 +453,12 @@
       "points": 4
     },
     "ZUND": {
-      "name": "Grupo Easycharger, SL",
+      "name": "Zunder",
       "sites": 1,
       "points": 2
     },
     "ZUNP": {
-      "name": "Grupo Easycharger, SL",
+      "name": "Zunder Portugal",
       "sites": 13,
       "points": 25
     }
