@@ -110,6 +110,11 @@ class SharePages(unittest.TestCase):
         self.assertIn('<title>Rua A, Porto · Postos PT</title>', made['EST-w2'])
         self.assertIn('content="image/png"', made['EST-w2'])
 
+    def test_location_page_prefers_its_own_photo(self):
+        locs = {'EST-w2': {'n': 'Fórum', 'ph': [{'src': PHOTO, 'credit': 'Rui', 'license': 'CC-BY-SA-4.0'}]}}
+        made = share_pages.loc_pages([site(ext='B-1', sa='EST-w2'), site(ext='B-2', sa='EST-w2')], locs, self.public)
+        self.assertIn('content="Foto do local Fórum · © Rui, CC BY-SA 4.0"', made['EST-w2'])
+
     def test_location_text_is_escaped(self):
         evil = '"><script>alert(1)</script>'
         made = share_pages.loc_pages([site(ext='A', sa='EST-1', op=evil), site(ext='B', sa='EST-1')],

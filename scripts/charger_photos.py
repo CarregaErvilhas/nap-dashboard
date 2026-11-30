@@ -28,7 +28,10 @@ em cache). Uma foto que deixa de estar no OSM sai do índice. A do olh'o'posto
 tem sempre o mesmo link (pictures.ocarroeletrico.com/<id do posto>.thumb.jpg)
 mesmo quando a comunidade escolhe outra: volta a descarregar-se quando muda a
 data de publicação. As outras vêm do /api/v1/photos.json (ref
-`olhaoposto-photo:<id da foto>`, com `site` = o id do posto).
+`olhaoposto-photo:<id da foto>`, com `site` = o id do posto). Uma foto de um
+local (categoria «Local»: um hub HUB-… ou uma estação EST-… como um todo) leva
+também `location` = o id do local, e `main` quando é a principal dele: o
+ohmigo_dataset.py põe-na no local, não no posto onde foi tirada.
 
 Uso:  python scripts/charger_photos.py [dump OSM] [fotos dos modelos]
 Só stdlib.
@@ -210,9 +213,15 @@ def olhaoposto_others():
     for p in d.get('photos', []):
         st = p.get('station') or {}
         thumb = ((p.get('sizes') or {}).get('thumb') or {}).get('url') or ''
+        loc = p.get('location')
+        # A principal de um local está no link estático do local. O photos.json
+        # deu-lhe durante algum tempo o do posto onde foi tirada (a foto
+        # principal desse posto, outra foto): não confiar nele.
+        if loc and p.get('isMain') and re.fullmatch(r'(HUB|EST)-[nwr]\d+', loc):
+            thumb = f'https://pictures.ocarroeletrico.com/{loc}.thumb.jpg'
         if p.get('origin') != 'olhaoposto' or not st.get('id') or not p.get('id') or not thumb.startswith(OOP_THUMBS):
             continue
-        if p.get('isMain') and p.get('target') == st['id']:
+        if p.get('isMain') and p.get('target') == st['id'] and not loc:
             continue
         # A chapa (placa de características de um carregador) não é foto do
         # local: fica no olh'o'posto, na galeria das chapas.
@@ -229,6 +238,8 @@ def olhaoposto_others():
             'published': p.get('publishedAt'),
             'taken': (p.get('takenAt') or '')[:10] or None,
             'site': st['id'],
+            'location': loc,
+            'main': bool(loc and p.get('isMain')) or None,
         }
     return out
 
@@ -276,7 +287,12 @@ def main():
     os.makedirs(DIR, exist_ok=True)
     index, todo = {}, []
     for r in refs:
-        stale = r in live and (old.get(r) or {}).get('published') != live[r]['published']
+        # Volta a descarregar quando a foto muda (`published`), quando passa a
+        # vir de outro link (`thumb`; uma entrada antiga sem ele conta como
+        # igual) ou quando passa a ser de um local.
+        o, n = old.get(r) or {}, live.get(r) or {}
+        stale = r in live and (o.get('published') != n['published'] or o.get('thumb', n['thumb']) != n['thumb']
+                               or o.get('location') != n.get('location'))
         if r.startswith('mapillary:'):
             index[r] = {'page': f'https://www.mapillary.com/app/?pKey={r.split(":", 1)[1]}', 'credit': 'Mapillary'}
         elif not stale and r in old and old[r].get('src') and os.path.exists(os.path.join(DIR, os.path.basename(old[r]['src']))):
@@ -309,7 +325,7 @@ def main():
         name = f'{file_id(r)}.jpg'
         with open(os.path.join(DIR, name), 'wb') as f:
             f.write(b)
-        index[r] = {'src': f'photos/{name}', **{k: m[k] for k in ('credit', 'license', 'page', 'taken', 'map', 'published', 'site') if m.get(k)}}
+        index[r] = {'src': f'photos/{name}', **{k: m[k] for k in ('credit', 'license', 'page', 'taken', 'map', 'published', 'site', 'location', 'main', 'thumb') if m.get(k)}}
         time.sleep(0.5)
     # O que já não é referido sai da pasta: o artifact leva só o que se usa.
     keep = {os.path.basename(v['src']) for v in index.values() if v.get('src')}
