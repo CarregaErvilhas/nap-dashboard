@@ -38,7 +38,7 @@
 
 <section lang="pt">
 <h1>Privacidade</h1>
-<p>Este site é uma página estática. Não tem contas, formulários, cookies nem análise de tráfego. Os dados vêm de ficheiros JSON do próprio site, pedidos ao mesmo endereço, e o mapa é desenhado no teu navegador. As exceções são o estado ao vivo dos postos e, só se carregares em «Mapa detalhado», o mapa de ruas. O tipo de letra (Nunito) também é servido por este site, sem CDN de fontes.</p>
+<p>Este site é uma página estática. Não tem contas, formulários, cookies nem análise de tráfego. Os dados vêm de ficheiros JSON do próprio site, pedidos ao mesmo endereço, e o mapa é desenhado no teu navegador. As exceções são o estado ao vivo dos postos, os comentários do olh'o'posto no detalhe de um posto e, só se carregares em «Mapa detalhado», o mapa de ruas. O tipo de letra (Nunito) também é servido por este site, sem CDN de fontes.</p>
 <h2>O que fica guardado no teu navegador</h2>
 <p>Só preferências de apresentação, no <code>localStorage</code> do teu navegador. Não são enviadas a ninguém e apagam-se limpando os dados do site:</p>
 <ul>
@@ -52,10 +52,11 @@
 <h2>O estado ao vivo</h2>
 <p>Ao abrir as páginas Procurar, Rede ou Explorar, o teu navegador pede o estado atual de cada posto (na Explorar, de novo a cada 5 minutos enquanto a página estiver à vista) a <code>ohm-age.ocarroeletrico.com</code>, o arquivo <a href="https://github.com/CarregaErvilhas/AmpereArchive" target="_blank" rel="noopener">AmpereArchive</a> (nosso, servido pela Cloudflare). O pedido não leva cookies nem a página de onde vens; a Cloudflare recebe o teu endereço IP e os dados normais do pedido e trata-os segundo a sua <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">política de privacidade</a>. Do nosso lado, a Cloudflare só mostra estatísticas agregadas (número de pedidos, por exemplo), que não permitem seguir um visitante nem uma sessão. Se o pedido falhar ou o bloqueares, o site mostra o estado da última atualização semanal.</p>
 <p>O botão «Mapa detalhado» do Procurar mostra as ruas. Só depois de carregares nele, o teu navegador pede o mapa base (OpenStreetMap, preparado pelo Protomaps) a <code>maptiles.ocarroeletrico.com</code>, nosso também, servido pela Cloudflare: os pedidos dizem que zona do mapa estás a ver, sem cookies nem a página de onde vens, e a Cloudflare trata-os como acima. A biblioteca do mapa (MapLibre) vem deste site. Sem carregares no botão, nada disto é pedido.</p>
+<p>Ao abrires o detalhe de um posto no Procurar, o teu navegador pede os comentários mais recentes desse posto a <code>olhaoposto.ocarroeletrico.com</code>, o olh'o'posto (nosso também, servido pela Cloudflare), sem cookies nem a página de onde vens, e a Cloudflare trata o pedido como acima. Os comentários escrevem-se e moderam-se no olh'o'posto, com conta do OpenStreetMap; a <a href="https://olhaoposto.ocarroeletrico.com/privacidade" target="_blank" rel="noopener">política de privacidade dele</a> diz o que guarda.</p>
 <h2>Perto de mim</h2>
 <p>O navegador só pede acesso à tua localização quando carregas em «Perto de mim», e podes recusar. As coordenadas são usadas no teu dispositivo, para ordenar os locais por distância e centrar o mapa. Não são enviadas a ninguém nem guardadas, e desaparecem ao fechar ou recarregar a página.</p>
 <h2>Fotos</h2>
-<p>As fotos dos postos e dos modelos de carregador são miniaturas guardadas neste site (copiadas do olh'o'posto, do Panoramax e do Wikimedia Commons, com o autor e a licença de cada uma): abrir um posto não faz nenhum pedido a esses sites. Só sais deste site se carregares na ligação da foto original, no Mapillary, no mapa do Panoramax, ou no olh'o'posto (também para enviar uma foto).</p>
+<p>As fotos dos postos e dos modelos de carregador são miniaturas guardadas neste site (copiadas do olh'o'posto, do Panoramax e do Wikimedia Commons, com o autor e a licença de cada uma): mostrar as fotos não faz nenhum pedido a esses sites (os comentários, acima, vêm do olh'o'posto). Só sais deste site se carregares na ligação da foto original, no Mapillary, no mapa do Panoramax, ou no olh'o'posto (também para enviar uma foto).</p>
 <h2>Os dados dos postos</h2>
 <p>Vêm de fontes públicas (NAP/MOBI.E, DGEG, OpenStreetMap) e descrevem equipamentos e operadores, não pessoas. Se encontrares aqui um dado pessoal que não devia estar, escreve-nos e removemo-lo.</p>
 <h2>Ligações externas</h2>
@@ -66,7 +67,7 @@
 
 <section lang="en">
 <h1>Privacy</h1>
-<p>This site is a static page. It has no accounts, forms, cookies or analytics. The data comes from JSON files of the site itself, requested from the same address, and the map is drawn in your browser. The exceptions are the live status of the chargers and, only if you press “Detailed map”, the street map. The typeface (Nunito) is also served by this site, with no font CDN.</p>
+<p>This site is a static page. It has no accounts, forms, cookies or analytics. The data comes from JSON files of the site itself, requested from the same address, and the map is drawn in your browser. The exceptions are the live status of the chargers, olh'o'posto's comments in a charger's detail and, only if you press “Detailed map”, the street map. The typeface (Nunito) is also served by this site, with no font CDN.</p>
 <h2>What is stored in your browser</h2>
 <p>Only display preferences, in your browser's <code>localStorage</code>. They are never sent anywhere and go away when you clear the site's data:</p>
 <ul>
@@ -80,10 +81,11 @@
 <h2>Live status</h2>
 <p>When you open the Find, Network or Explore pages, your browser asks <code>ohm-age.ocarroeletrico.com</code> for the current status of each charger (on Explore, again every 5 minutes while the page is visible). That is the <a href="https://github.com/CarregaErvilhas/AmpereArchive" target="_blank" rel="noopener">AmpereArchive</a> (ours, served by Cloudflare). The request carries no cookies and not the page you came from; Cloudflare receives your IP address and the usual request data and handles them under its <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">privacy policy</a>. On our side, Cloudflare only shows aggregate statistics (such as the number of requests), which cannot follow a visitor or a session. If it fails or you block it, the site shows the status from the last weekly refresh.</p>
 <p>The “Detailed map” button on Find shows the streets. Only after you press it does your browser ask <code>maptiles.ocarroeletrico.com</code> (also ours, served by Cloudflare) for the basemap (OpenStreetMap, prepared by Protomaps): the requests say which part of the map you are looking at, with no cookies and not the page you came from, and Cloudflare handles them as above. The map library (MapLibre) comes from this site. If you never press the button, none of this is requested.</p>
+<p>When you open a charger's detail on Find, your browser asks <code>olhaoposto.ocarroeletrico.com</code>, olh'o'posto (also ours, served by Cloudflare), for that charger's latest comments, with no cookies and not the page you came from, and Cloudflare handles the request as above. Comments are written and moderated on olh'o'posto, with an OpenStreetMap account; <a href="https://olhaoposto.ocarroeletrico.com/en/privacy" target="_blank" rel="noopener">its privacy policy</a> says what it keeps.</p>
 <h2>Near me</h2>
 <p>Your browser only asks for access to your location when you press "Near me", and you can refuse. The coordinates are used on your device, to sort the sites by distance and centre the map. They are not sent to anyone or stored, and are gone when you close or reload the page.</p>
 <h2>Photos</h2>
-<p>Photos of chargers and charger models are thumbnails stored on this site (copied from olh'o'posto, Panoramax and Wikimedia Commons, with each one's author and licence): opening a charger makes no request to those sites. You only leave this site if you click the link to the original photo, to Mapillary, to the Panoramax map, or to olh'o'posto (also to send a photo).</p>
+<p>Photos of chargers and charger models are thumbnails stored on this site (copied from olh'o'posto, Panoramax and Wikimedia Commons, with each one's author and licence): showing the photos makes no request to those sites (the comments, above, come from olh'o'posto). You only leave this site if you click the link to the original photo, to Mapillary, to the Panoramax map, or to olh'o'posto (also to send a photo).</p>
 <h2>Charger data</h2>
 <p>It comes from public sources (NAP/MOBI.E, DGEG, OpenStreetMap) and describes equipment and operators, not people. If you find personal data here that should not be, write to us and we will remove it.</p>
 <h2>External links</h2>

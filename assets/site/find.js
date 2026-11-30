@@ -48,9 +48,12 @@
     mExcl: 'só para clientes da rede', mBattery: 'com bateria de {kwh} kWh',
     mVariants: 'Conforme a versão instalada, que não sabemos qual é.',
     mSrc: 'O que cada carro recebe, segundo a lista de modelos de {who}; o modelo é o que a comunidade mapeou no OpenStreetMap. Valores do fabricante: o operador pode limitar a potência.', mSrcLink: 'Ver a lista',
-    phSite: 'Foto do local', phModel: 'Foto de um {m}, não deste posto', phBy: '{who}, {lic}', phTaken: 'tirada em {d}',
+    phSite: 'Foto do posto', phLoc: 'Foto do local', phLocOf: 'Foto do local {n}', phModel: 'Foto de um {m}, não deste posto', phBy: '{who}, {lic}', phTaken: 'tirada em {d}',
     phLink: 'Ver foto no {src}', phAdd: 'Tens uma foto deste posto? Envia-a no olh\'o\'posto',
     phMap: 'Ver a foto no mapa do Panoramax', phOop: 'Fotos e links estáticos deste posto no olh\'o\'posto',
+    cmTitle: 'Comentários', cmNone: 'Ainda não há comentários.', cmWrite: 'Comentar no olh\'o\'posto',
+    cmAll: 'Ver os {n} comentários e comentar no olh\'o\'posto', cmSrc: 'Comentários de quem usa o posto, escritos e moderados no olh\'o\'posto.',
+    phLocOop: 'Fotos e link estático deste local no olh\'o\'posto', phLocAdd: 'Tens uma foto deste local (a entrada, a vista geral)? Envia-a no olh\'o\'posto',
     dUg: 'Parque subterrâneo', ugTxt: 'Pode não haver rede móvel lá dentro: abre a app ou tem o cartão à mão antes de entrares.',
     ugOsm: '(OpenStreetMap)', ugNap: '(descrição do operador no NAP)',
     dChk: 'Verificado no local', chkTxt: 'pela comunidade do OpenStreetMap em {d}',
@@ -118,9 +121,12 @@
     mExcl: 'for the network\'s customers only', mBattery: 'with a {kwh} kWh battery',
     mVariants: 'Depending on the version installed, which we do not know.',
     mSrc: 'What each car gets, from the charger list by {who}; the model is the one the community mapped on OpenStreetMap. Manufacturer figures: the operator may cap the power.', mSrcLink: 'See the list',
-    phSite: 'Photo of this site', phModel: 'Photo of a {m}, not of this charger', phBy: '{who}, {lic}', phTaken: 'taken on {d}',
+    phSite: 'Photo of this site', phLoc: 'Photo of the location', phLocOf: 'Photo of the location {n}', phModel: 'Photo of a {m}, not of this charger', phBy: '{who}, {lic}', phTaken: 'taken on {d}',
     phLink: 'See photo on {src}', phAdd: 'Got a photo of this charger? Send it to olh\'o\'posto',
     phMap: 'See the photo on the Panoramax map', phOop: 'Photos and static links for this charger on olh\'o\'posto',
+    cmTitle: 'Comments', cmNone: 'No comments yet.', cmWrite: 'Comment on olh\'o\'posto',
+    cmAll: 'See all {n} comments and comment on olh\'o\'posto', cmSrc: 'Comments from people who use this charger, written and moderated on olh\'o\'posto.',
+    phLocOop: 'Photos and static link for this location on olh\'o\'posto', phLocAdd: 'Got a photo of this location (the way in, the overview)? Send it to olh\'o\'posto',
     dUg: 'Underground car park', ugTxt: 'There may be no mobile signal inside: open the app or have the card at hand before you drive in.',
     ugOsm: '(OpenStreetMap)', ugNap: '(operator\'s description on the NAP)',
     dChk: 'Checked on site', chkTxt: 'by the OpenStreetMap community on {d}',
@@ -390,6 +396,47 @@
     if (ask) box.appendChild(el('p', { class: 'small' }, ext(OOP + (N.lang() === 'en' ? '/en/upload' : '/enviar') + (s.oop ? '?posto=' + encodeURIComponent(s.oop) : ''), t('phAdd'))));
     return box;
   }
+  // Comments: written and moderated on olh'o'posto, which keeps the accounts;
+  // here only the latest three (its public API, CORS *, cached 5 min there).
+  // Plain text: el() makes text nodes, CSS keeps the line breaks. Any error,
+  // or olh'o'posto not knowing the site, and the section goes away.
+  var COMMENTS_SHOWN = 3;
+  function comments(s) {
+    var page = OOP + (N.lang() === 'en' ? '/en/stations/' : '/postos/') + encodeURIComponent(s.oop) + '#comentarios';
+    var box = el('div', { class: 'comments', hidden: true });
+    N.fetchJson(OOP + '/api/v1/stations/' + encodeURIComponent(s.oop) + '/comments?limit=' + COMMENTS_SHOWN).then(function (r) {
+      var list = (r && r.results) || [], n = Number(r && r.count) || 0;
+      var day = function (iso) { return new Date(iso).toLocaleDateString(N.lang() === 'pt' ? 'pt-PT' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+      N.add(box, [
+        el('h4', null, t('cmTitle') + (n ? ' (' + N.nf(n) + ')' : '')),
+        list.length ? el('ol', { class: 'comment-list' }, list.slice(0, COMMENTS_SHOWN).map(function (c) {
+          return el('li', null,
+            el('p', { class: 'small muted' }, String(c.author || '?') + ' · ' + day(c.created_at)),
+            el('p', { class: 'comment-text', lang: '' }, String(c.text || '')));
+        })) : el('p', { class: 'small muted' }, t('cmNone')),
+        el('p', { class: 'small' }, ext(page, n > COMMENTS_SHOWN ? t('cmAll', { n: N.nf(n) }) : t('cmWrite'))),
+        el('p', { class: 'small muted' }, t('cmSrc')),
+      ]);
+      box.hidden = false;
+    }).catch(function () { if (box.parentNode) box.parentNode.removeChild(box); });
+    return box;
+  }
+  // A location's own photos (olh'o'posto's «Local»: the way in, the overview;
+  // sites.json locs[k].ph), main first. A hub also shows its station areas'.
+  function locPhotos(k) {
+    var L = LOCS[k];
+    if (!L) return [];
+    return [].concat(L.ph || [], [].concat.apply([], (L.z || []).map(function (z) { return (LOCS[z] && LOCS[z].ph) || []; })))
+      .filter(function (p) { return p.src; });
+  }
+  // `named`: shown in a site's detail, so the caption says which location.
+  function locPhotoBox(k, named) {
+    var L = LOCS[k], list = locPhotos(k), cap = named ? t('phLocOf', { n: locName(L) }) : t('phLoc');
+    var page = OOP + (N.lang() === 'en' ? '/en/locations/' : '/locais/') + encodeURIComponent(k);
+    var box = el('div', { class: 'photos' }, list.map(function (p) { return figure(p, cap); }));
+    box.appendChild(el('p', { class: 'small' }, ext(page, t(list.length ? 'phLocOop' : 'phLocAdd'))));
+    return box;
+  }
   // Underground, checked on site, nearby, history (sites.json ug/chk/nb/hd/hn).
   function nearbyText(nb) {
     return nb.map(function (x) {
@@ -438,6 +485,10 @@
     if (s.mdl) d.appendChild(el('p', { class: 'small muted' }, t('mSrc', { who: 'Alexandre Moleiro' }), ' ',
       el('a', { href: MODELS_DOC, rel: 'noopener noreferrer', target: '_blank' }, t('mSrcLink'))));
     if (!s.lc || s.ph || s.oop) d.appendChild(photos(s));
+    // Opened alone, a site still shows its location's photos (a location with
+    // one site left after the filters has no card of its own).
+    if (!inLoc && locOf(s) && locPhotos(locOf(s)).length) d.appendChild(locPhotoBox(locOf(s), true));
+    if (s.oop && !s.lc) d.appendChild(comments(s));
     if (P && !s.lc && window.NAP_USO) { var uso = window.NAP_USO.section(s, pts(s)); if (uso) d.appendChild(uso); }
     if (s.olc) d.appendChild(el('p', { class: 'muted small' }, t(liveOn(s) ? 'olcLive' : 'olcNote', { s: olcName(s) })));
     if (s.lc) d.appendChild(el('p', { class: 'muted small' }, t('lcNote', { s: t('life' + (s.lc === 'planned' ? 'Planned' : 'Construction')).toLowerCase() })));
@@ -676,6 +727,7 @@
     if (open) {
       var d = el('div', { class: 'detail', id: id });
       locOps(d, x);
+      d.appendChild(locPhotoBox(x.loc, false));
       // Station areas under their label; the hub's loose sites together, last.
       var loose = [];
       zs.forEach(function (z) {
