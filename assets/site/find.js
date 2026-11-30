@@ -51,6 +51,8 @@
     phSite: 'Foto do local', phModel: 'Foto de um {m}, não deste posto', phBy: '{who}, {lic}', phTaken: 'tirada em {d}',
     phLink: 'Ver foto no {src}', phAdd: 'Tens uma foto deste posto? Envia-a no olh\'o\'posto',
     phMap: 'Ver a foto no mapa do Panoramax', phOop: 'Fotos e links estáticos deste posto no olh\'o\'posto',
+    cmTitle: 'Comentários', cmNone: 'Ainda não há comentários.', cmWrite: 'Comentar no olh\'o\'posto',
+    cmAll: 'Ver os {n} comentários e comentar no olh\'o\'posto', cmSrc: 'Comentários de quem usa o posto, escritos e moderados no olh\'o\'posto.',
     dUg: 'Parque subterrâneo', ugTxt: 'Pode não haver rede móvel lá dentro: abre a app ou tem o cartão à mão antes de entrares.',
     ugOsm: '(OpenStreetMap)', ugNap: '(descrição do operador no NAP)',
     dChk: 'Verificado no local', chkTxt: 'pela comunidade do OpenStreetMap em {d}',
@@ -121,6 +123,8 @@
     phSite: 'Photo of this site', phModel: 'Photo of a {m}, not of this charger', phBy: '{who}, {lic}', phTaken: 'taken on {d}',
     phLink: 'See photo on {src}', phAdd: 'Got a photo of this charger? Send it to olh\'o\'posto',
     phMap: 'See the photo on the Panoramax map', phOop: 'Photos and static links for this charger on olh\'o\'posto',
+    cmTitle: 'Comments', cmNone: 'No comments yet.', cmWrite: 'Comment on olh\'o\'posto',
+    cmAll: 'See all {n} comments and comment on olh\'o\'posto', cmSrc: 'Comments from people who use this charger, written and moderated on olh\'o\'posto.',
     dUg: 'Underground car park', ugTxt: 'There may be no mobile signal inside: open the app or have the card at hand before you drive in.',
     ugOsm: '(OpenStreetMap)', ugNap: '(operator\'s description on the NAP)',
     dChk: 'Checked on site', chkTxt: 'by the OpenStreetMap community on {d}',
@@ -390,6 +394,31 @@
     if (ask) box.appendChild(el('p', { class: 'small' }, ext(OOP + (N.lang() === 'en' ? '/en/upload' : '/enviar') + (s.oop ? '?posto=' + encodeURIComponent(s.oop) : ''), t('phAdd'))));
     return box;
   }
+  // Comments: written and moderated on olh'o'posto, which keeps the accounts;
+  // here only the latest three (its public API, CORS *, cached 5 min there).
+  // Plain text: el() makes text nodes, CSS keeps the line breaks. Any error,
+  // or olh'o'posto not knowing the site, and the section goes away.
+  var COMMENTS_SHOWN = 3;
+  function comments(s) {
+    var page = OOP + (N.lang() === 'en' ? '/en/stations/' : '/postos/') + encodeURIComponent(s.oop) + '#comentarios';
+    var box = el('div', { class: 'comments', hidden: true });
+    N.fetchJson(OOP + '/api/v1/stations/' + encodeURIComponent(s.oop) + '/comments?limit=' + COMMENTS_SHOWN).then(function (r) {
+      var list = (r && r.results) || [], n = Number(r && r.count) || 0;
+      var day = function (iso) { return new Date(iso).toLocaleDateString(N.lang() === 'pt' ? 'pt-PT' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+      N.add(box, [
+        el('h4', null, t('cmTitle') + (n ? ' (' + N.nf(n) + ')' : '')),
+        list.length ? el('ol', { class: 'comment-list' }, list.slice(0, COMMENTS_SHOWN).map(function (c) {
+          return el('li', null,
+            el('p', { class: 'small muted' }, String(c.author || '?') + ' · ' + day(c.created_at)),
+            el('p', { class: 'comment-text', lang: '' }, String(c.text || '')));
+        })) : el('p', { class: 'small muted' }, t('cmNone')),
+        el('p', { class: 'small' }, ext(page, n > COMMENTS_SHOWN ? t('cmAll', { n: N.nf(n) }) : t('cmWrite'))),
+        el('p', { class: 'small muted' }, t('cmSrc')),
+      ]);
+      box.hidden = false;
+    }).catch(function () { if (box.parentNode) box.parentNode.removeChild(box); });
+    return box;
+  }
   // Underground, checked on site, nearby, history (sites.json ug/chk/nb/hd/hn).
   function nearbyText(nb) {
     return nb.map(function (x) {
@@ -438,6 +467,7 @@
     if (s.mdl) d.appendChild(el('p', { class: 'small muted' }, t('mSrc', { who: 'Alexandre Moleiro' }), ' ',
       el('a', { href: MODELS_DOC, rel: 'noopener noreferrer', target: '_blank' }, t('mSrcLink'))));
     if (!s.lc || s.ph || s.oop) d.appendChild(photos(s));
+    if (s.oop && !s.lc) d.appendChild(comments(s));
     if (P && !s.lc && window.NAP_USO) { var uso = window.NAP_USO.section(s, pts(s)); if (uso) d.appendChild(uso); }
     if (s.olc) d.appendChild(el('p', { class: 'muted small' }, t(liveOn(s) ? 'olcLive' : 'olcNote', { s: olcName(s) })));
     if (s.lc) d.appendChild(el('p', { class: 'muted small' }, t('lcNote', { s: t('life' + (s.lc === 'planned' ? 'Planned' : 'Construction')).toLowerCase() })));
