@@ -194,7 +194,9 @@ def in_service_units(items, used):
     (hotels, shops, Tesla Destination) and motorcar=yes. A node is in service as
     it is; a way only with at least one man_made=charge_point in service inside
     it, because an area alone may be only the parking spaces. Elements already in
-    a planned or construction site (`used`) are left out. A node's stalls are the
+    a planned or construction site (`used`) are left out. A way needs a stall
+    inside its box; its stalls are those, plus the ones up to 20 m out of the
+    same network (same_network). A node's stalls are the
     charge_point nodes within 40 m of the same network (same_network): the NAP
     may be matched to one of them.
     """
@@ -213,10 +215,14 @@ def in_service_units(items, used):
             near = np.flatnonzero(dist_m(p['lat'], p['lon'], la, lo) <= CLUSTER_M) if len(la) else []
             inc = [stalls_o[k] for k in near if same_network(t, stalls_o[k]['tags'])]
         else:
+            # Inside the way's box; up to 20 m out only of the same network
+            # (mappers put a post on the pavement edge, beside another chain's).
             b = p['box']
-            hit = ((la >= b[0] - SITE_PAD) & (la <= b[2] + SITE_PAD) & (lo >= b[1] - SITE_PAD) & (lo <= b[3] + SITE_PAD)) if len(la) else []
-            inc = [stalls_o[k] for k in np.flatnonzero(hit)]
-            if not inc:
+            box = lambda pad: ((la >= b[0] - pad) & (la <= b[2] + pad) & (lo >= b[1] - pad) & (lo <= b[3] + pad))
+            strict, padded = (box(0), box(SITE_PAD)) if len(la) else ([], [])
+            inc = [stalls_o[k] for k in np.flatnonzero(padded)
+                   if strict[k] or same_network(t, stalls_o[k]['tags'])]
+            if not any(strict):
                 continue
         out.append(unit(p, 'operating', inc, max(capacity(t), len(inc), 1)))
     return out
@@ -247,13 +253,15 @@ def operating_findings_md(rows, path=FINDINGS_OPERATING):
     coded = sorted((r for r in rows if r['codes']), key=lambda r: r['codes'][0])
     public = sorted((r for r in rows if not r['codes'] and r.get('access') == 'yes'),
                     key=lambda r: (r.get('operator') or '', r['id']))
+    # A MOBI.E code the NAP dropped matters whatever the access: those are all in 16a.
     customers = sum(1 for r in rows if not r['codes'] and r.get('access') == 'customers')
-    cell = lambda v: str(v or '—').replace('|', '/')
+    # OSM text is the community's: no Markdown or HTML of its own in our report.
+    cell = lambda v: re.sub(r'([\\`*_\[\]<>#])', r'\\\1', str(v or '—')).replace('|', '/')
     lines = ['## 16. Postos ao serviço no OSM que o NAP não publica', '',
              'Postos que o OpenStreetMap mapeia como abertos e ao serviço (`amenity=charging_station` com '
              '`access=yes` ou `customers` e `motorcar=yes`; uma área só com um `man_made=charge_point` ao '
              'serviço lá dentro) e que nenhum local do NAP tem, nem pelo código nem pelo elemento OSM. '
-             f'Mais {customers} só para clientes (hotéis, Tesla Destination), que aqui só se contam.', '']
+             f'Mais {customers} só para clientes e sem código (hotéis, Tesla Destination), que aqui só se contam.', '']
     lines += [f'### 16a. Com código MOBI.E que o NAP não publica ({len(coded)})', '',
               'Saíram do NAP ou nunca lá entraram; ou o código no OSM está errado.', '']
     if coded:
@@ -274,6 +282,11 @@ def operating_findings_md(rows, path=FINDINGS_OPERATING):
 def main():
     if not os.path.exists(DUMP):
         print(f'{DUMP} em falta (corre scripts/osm_umap.py primeiro): sem planeados.', file=sys.stderr)
+        # Nothing from an earlier run either: the model then leaves the keys
+        # out, and errors.md item 16, instead of publishing stale rows.
+        for path in (OUT, OUT_OPERATING, FINDINGS_OPERATING):
+            if os.path.exists(path):
+                os.remove(path)
         return 0
     items = load()
     stalls_c = [i for i in items if life_of(i['tags'], 'man_made')]

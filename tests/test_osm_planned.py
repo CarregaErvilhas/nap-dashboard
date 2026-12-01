@@ -11,7 +11,8 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
-from osm_planned import codes_of, in_service_units, not_in_nap  # noqa: E402
+from osm_planned import codes_of, in_service_units, not_in_nap, operating_findings_md  # noqa: E402
+import tempfile  # noqa: E402
 
 
 class Codes(unittest.TestCase):
@@ -79,6 +80,16 @@ class InService(unittest.TestCase):
         self.assertEqual([u['src']['id'] for u in units], [10])
         self.assertEqual(units[0]['els'], ['node/12'])
 
+    def test_a_way_counts_only_stalls_inside_its_box(self):
+        box = (39.0, -9.0, 39.0005, -8.9995)
+        site = way(10, box, **OPEN, operator='Galp')
+        outside = node(11, 38.9999, -8.9998, man_made='charge_point', operator='Galp')     # ~11 m south
+        self.assertEqual(self.ids([site, outside]), [])
+        inside_ = node(12, 39.0002, -8.9998, man_made='charge_point', operator='Galp')
+        other = node(13, 38.9999, -8.9997, man_made='charge_point', operator='EDP')       # another chain's, outside
+        units = in_service_units([site, outside, inside_, other], set())
+        self.assertEqual(units[0]['els'], ['node/11', 'node/12'])
+
     def test_a_node_keeps_the_stalls_within_40_m(self):
         units = in_service_units([node(1, 39.0, -9.0, **OPEN),
                                   node(2, 39.0002, -9.0, man_made='charge_point'),     # ~22 m
@@ -109,6 +120,24 @@ class NotInNap(unittest.TestCase):
 
     def test_nothing_matched(self):
         self.assertEqual(len(not_in_nap(self.ROWS, [])), 3)
+
+
+class Findings(unittest.TestCase):
+    """errors.md item 16: OSM text cannot bring its own Markdown into the report."""
+
+    def test_community_text_is_escaped(self):
+        rows = [{'id': 'OSM-n1', 'osm': {'element': 'node/1'}, 'codes': [], 'access': 'yes',
+                 'name': '[clica](https://x) *já*', 'operator': 'A|B', 'city': None},
+                {'id': 'OSM-n2', 'osm': {'element': 'node/2'}, 'codes': ['PTL-00007'], 'access': 'customers',
+                 'name': None, 'operator': 'Powerdot', 'city': None},
+                {'id': 'OSM-n3', 'osm': {'element': 'node/3'}, 'codes': [], 'access': 'customers'}]
+        with tempfile.NamedTemporaryFile('r', suffix='.md') as fh:
+            operating_findings_md(rows, fh.name)
+            text = open(fh.name, encoding='utf-8').read()
+        self.assertIn('\\[clica\\](https://x) \\*já\\*', text)
+        self.assertIn('| A/B |', text)
+        self.assertIn('`PTL-00007`', text)        # a dropped code is listed whatever the access
+        self.assertIn('Mais 1 só para clientes e sem código', text)
 
 
 if __name__ == '__main__':
