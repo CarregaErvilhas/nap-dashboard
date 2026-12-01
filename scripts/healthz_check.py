@@ -32,12 +32,14 @@ Uso:
 import argparse
 import datetime as dt
 import gzip
+import http.client
 import json
 import re
 import sys
 import time
 import urllib.error
 import urllib.request
+import zlib
 
 ARCHIVE = 'https://ohm-age.ocarroeletrico.com/v1/PT'
 OHMIGO = 'https://ohmigo.ocarroeletrico.com/healthz'
@@ -56,9 +58,14 @@ MANIFEST_WINDOW_HOURS = 24
 HOURLY_TABLE = 'polls'
 
 USER_AGENT = 'nap-dashboard-healthz (+https://github.com/CarregaErvilhas/nap-dashboard)'
-TIMEOUT = 20
+# Pior caso por pedido: 3 × 15 s + 2 × 10 s = 65 s; seis pedidos, 6,5 min,
+# dentro dos 15 min do job, com tempo para a issue.
+TIMEOUT = 15
 ATTEMPTS = 3
-RETRY_WAIT = 20
+RETRY_WAIT = 10
+# O texto de `problems` do ohmigo vai para os logs e para a issue: limitado.
+MAX_PROBLEMS = 5
+MAX_PROBLEM_LEN = 120
 
 
 class Fetched:
@@ -79,10 +86,13 @@ def fetch(url, attempts=ATTEMPTS, wait=RETRY_WAIT):
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 return Fetched(r.status, r.read())
         except urllib.error.HTTPError as e:
-            last = Fetched(e.code, e.read())
+            # O corpo de um erro não interessa; lê-lo pode falhar ou encravar.
+            e.close()
+            last = Fetched(e.code, b'')
             if e.code < 500:
                 return last
-        except (urllib.error.URLError, TimeoutError, OSError):
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError):
+            # HTTPException apanha um IncompleteRead (resposta cortada a meio).
             last = None
     return last
 
@@ -100,7 +110,7 @@ def parse_time(value):
 def json_of(body, gz=False):
     try:
         return json.loads(gzip.decompress(body) if gz else body)
-    except (ValueError, OSError):
+    except (ValueError, OSError, EOFError, zlib.error):
         return None
 
 
@@ -151,7 +161,7 @@ def check_ohmigo(res):
         return ['/healthz: not valid JSON']
     if doc.get('status') == 'ok':
         return []
-    problems = [p for p in doc.get('problems') or [] if isinstance(p, str)]
+    problems = [p[:MAX_PROBLEM_LEN] for p in doc.get('problems') or [] if isinstance(p, str)][:MAX_PROBLEMS]
     return [f"status {doc.get('status')!r}: " + ('; '.join(problems) or 'no problems listed')]
 
 

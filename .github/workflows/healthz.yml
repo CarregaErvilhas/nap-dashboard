@@ -27,7 +27,8 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # O script demora no pior caso ~6,5 min (ver TIMEOUT em healthz_check.py).
+    timeout-minutes: 15
     permissions:
       contents: read
       issues: write
@@ -57,10 +58,15 @@ jobs:
           STATE: ${{ steps.check.outputs.state }}
         run: |
           title="Service health check failing"
+          # Marca os relatórios deste workflow: a comparação ignora comentários
+          # de pessoas, e só uma issue aberta pelo github-actions com a marca
+          # conta como a deste aviso.
+          marker="<!-- healthz-report -->"  # igual nos dois --jq em baixo
           run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           report=$(cat "$RUNNER_TEMP/report.md")
-          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" \
-                   --json number --jq '.[0].number // empty')
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --app github-actions \
+                   --search "\"$title\" in:title" --json number,body \
+                   --jq '[.[] | select(.body | contains("<!-- healthz-report -->"))][0].number // empty')
           if [ "$STATE" = ok ]; then
             if [ -n "$open" ]; then
               gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "All services ok again: $run"
@@ -69,18 +75,18 @@ jobs:
           fi
           if [ -z "$open" ]; then
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
-              --body "$(printf '%s\n\nFirst failed run: %s\n\nClosed by the first run where everything is ok. Checks: `scripts/healthz_check.py`.\n' "$report" "$run")"
+              --body "$(printf '%s\n%s\nFirst failed run: %s\n\nClosed by the first run where everything is ok. Checks: `scripts/healthz_check.py`.\n' "$marker" "$report" "$run")"
             exit 0
           fi
           # Já aberta: só comenta quando muda a lista de serviços em falha, para
           # não haver um email a cada 15 min (o detalhe, como os minutos desde
           # a última publicação ou as horas em falta, muda em cada corrida).
           last=$(gh issue view "$open" --repo "$GITHUB_REPOSITORY" --json body,comments \
-                   --jq 'if (.comments | length) > 0 then .comments[-1].body else .body end')
+                   --jq '([.comments[] | select(.body | contains("<!-- healthz-report -->"))] | last | .body) // .body')
           failing() { grep -o '^- \*\*[^*]*\*\*: FAIL' <<<"$1" || true; }
           if [ "$(failing "$last")" != "$(failing "$report")" ]; then
             gh issue comment "$open" --repo "$GITHUB_REPOSITORY" \
-              --body "$(printf '%s\n\nRun: %s\n' "$report" "$run")"
+              --body "$(printf '%s\n%s\nRun: %s\n' "$marker" "$report" "$run")"
           else
             echo "issue #$open já aberta com este resultado; esta corrida: $run"
           fi

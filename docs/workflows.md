@@ -18,8 +18,8 @@
   - **CEME**: `/healthz`, liveness only (it doesn't touch the database).
   - **Panoramax**: `/healthz` and `/api/configuration`, which reads Postgres.
   - Never olh'o'posto's sitemap or its API's photo list: each is a full read of a D1 table.
-- Each request is retried up to three times on a network error or a 5xx, so a restart doesn't raise an alert. The log prints one line per service, never the responses (the logs are public).
-- A failure opens one issue ("Service health check failing"), comments on it only when the set of failing services changes, and the first all-ok run closes it. The job itself fails only when the script breaks.
+- Each request is retried up to three times (15 s timeout, 10 s apart) on a network error, a cut response or a 5xx, so a restart doesn't raise an alert; the worst case for the whole check is about 6.5 minutes, inside the job's 15. The log prints one line per service, never the responses (the logs are public).
+- A failure opens one issue ("Service health check failing"), comments on it only when the set of failing services changes, and the first all-ok run closes it. Its reports carry a `<!-- healthz-report -->` marker: only an issue opened by `github-actions` with it counts, and people's comments on it are ignored when comparing. The job itself fails only when the script breaks.
 - It lives here, not in `Architecture`, because GitHub turns off the schedule of a public repo after 60 days without activity, and the weekly report commits here.
 
 ## Basemap on Cloudflare R2

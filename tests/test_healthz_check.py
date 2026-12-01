@@ -96,6 +96,12 @@ class Ohmigo(unittest.TestCase):
         res = hc.Fetched(200, b'{"ok":true,"status":"degraded","problems":["live: last refresh failed"]}')
         self.assertEqual(hc.check_ohmigo(res), ["status 'degraded': live: last refresh failed"])
 
+    def test_problems_are_bounded(self):
+        doc = {'status': 'degraded', 'problems': ['x' * 500] * 9}
+        (p,) = hc.check_ohmigo(hc.Fetched(200, json.dumps(doc).encode()))
+        self.assertEqual(p.count('; '), hc.MAX_PROBLEMS - 1)
+        self.assertLess(len(p), hc.MAX_PROBLEMS * (hc.MAX_PROBLEM_LEN + 2) + 20)
+
     def test_http_error_and_silence(self):
         self.assertEqual(hc.check_ohmigo(hc.Fetched(503, b'')), ['/healthz: HTTP 503'])
         self.assertEqual(hc.check_ohmigo(None), ['/healthz: no answer'])
@@ -122,12 +128,61 @@ class Run(unittest.TestCase):
         results = hc.run(NOW, fake_get({f'{hc.ARCHIVE}/status.json.gz': hc.Fetched(200, b'{}')}))
         self.assertEqual(failing(results), {'AmpereArchive': ['status.json.gz: not valid JSON']})
 
+    def test_archive_truncated_gzip(self):
+        cut = gzip.compress(b'{"publishedAt": "2026-12-01T19:38:00Z"}')[:-6]
+        results = hc.run(NOW, fake_get({f'{hc.ARCHIVE}/status.json.gz': hc.Fetched(200, cut)}))
+        self.assertEqual(failing(results), {'AmpereArchive': ['status.json.gz: not valid JSON']})
+
     def test_report_markdown(self):
         text = hc.report([('CEME', []), ('ohmigo', ['/healthz: HTTP 503'])])
         self.assertEqual(text, '- **CEME**: ok\n- **ohmigo**: FAIL: /healthz: HTTP 503\n')
 
 
 class Fetch(unittest.TestCase):
+    def patched(self, fake):
+        real = hc.urllib.request.urlopen
+        hc.urllib.request.urlopen = fake
+        self.addCleanup(setattr, hc.urllib.request, 'urlopen', real)
+
+    def test_cut_response_is_retried(self):
+        calls = []
+
+        class Cut:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def __init__(self, whole):
+                self.whole = whole
+
+            def read(self):
+                if not self.whole:
+                    raise hc.http.client.IncompleteRead(b'{"par')
+                return b'ok'
+
+        def fake(req, timeout):
+            calls.append(1)
+            return Cut(whole=len(calls) > 1)
+
+        self.patched(fake)
+        res = hc.fetch('https://example.invalid/', attempts=3, wait=0)
+        self.assertEqual((res.status, res.body, len(calls)), (200, b'ok', 2))
+
+    def test_4xx_is_not_retried(self):
+        calls = []
+
+        def fake(req, timeout):
+            calls.append(1)
+            raise hc.urllib.error.HTTPError(req.full_url, 404, 'Not Found', {}, None)
+
+        self.patched(fake)
+        self.assertEqual(hc.fetch('https://example.invalid/', attempts=3, wait=0).status, 404)
+        self.assertEqual(len(calls), 1)
+
     def test_retries_then_gives_up(self):
         calls = []
 
