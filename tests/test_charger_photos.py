@@ -164,8 +164,9 @@ class OlhaOPostoPhotosTest(unittest.TestCase):
 
 
 class PanoramaxFallbackTest(unittest.TestCase):
-    """Um `panoramax=` que a pesquisa federada não conhece procura-se no
-    Panoramax do olh'o'posto (fora da federação)."""
+    """Fotos `panoramax=` do OSM: pesquisa federada (que já inclui o nosso
+    Panoramax) e recurso ao servidor do olh'o'posto se ainda não foi recolhida
+    ou se a federação falhar."""
 
     def feature(self, uid, host, semantics=()):
         return {'id': uid, 'assets': {'thumb': {'href': f'{host}/api/pictures/{uid}/thumb.jpg'}},
@@ -187,6 +188,17 @@ class PanoramaxFallbackTest(unittest.TestCase):
             raise AssertionError(url)
         with mock.patch.object(cp, 'get', get), mock.patch('builtins.print'):
             return cp.panoramax(['fed-1', 'oop-1']), calls
+
+    def test_ours_returned_by_federation_uses_our_viewer_and_skips_fallback(self):
+        fed = self.feature('fed-1', 'https://other.example')
+        fed['providers'] = [{'name': 'mapcomplete', 'roles': ['producer']}, {'name': 'Rui', 'roles': ['producer']}]
+        ours = self.feature('oop-1', cp.PANORAMAX_OOP, [{'key': 'OlhaOPosto|author', 'value': 'Ana'}])
+        out, calls = self.run_with([fed, ours], [])
+        self.assertEqual(out['fed-1']['page'], 'https://api.panoramax.xyz/#focus=pic&pic=fed-1')
+        self.assertEqual(out['oop-1']['page'], f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=oop-1')
+        self.assertEqual(out['oop-1']['credit'], 'Ana')
+        # A federação já devolveu as duas: não chama o nosso servidor.
+        self.assertEqual(len(calls), 1)
 
     def test_missing_from_the_federation_is_asked_to_our_server(self):
         fed = self.feature('fed-1', 'https://other.example')
@@ -213,18 +225,54 @@ class PanoramaxFallbackTest(unittest.TestCase):
                                     DIR=os.path.join(d, 'photos'), INDEX=os.path.join(d, 'photos.json')), \
                 mock.patch.object(cp, 'refs_in_dump', lambda _: ['panoramax:oop-1']), \
                 mock.patch.object(cp, 'olhaoposto', lambda: {}), mock.patch.object(cp, 'olhaoposto_others', lambda: {}), \
-                mock.patch.object(cp, 'panoramax', lambda ids: {'oop-1': cp.picture(ours, 'p')}), \
+                mock.patch.object(cp, 'panoramax', lambda ids: {'oop-1': cp.picture(ours, cp.oop_viewer('oop-1'))}), \
                 mock.patch.object(cp, 'get', lambda *a, **k: (_ for _ in ()).throw(AssertionError(a))), \
                 mock.patch('builtins.print'):
             cp.main()
             with open(cp.INDEX) as f:
                 e = json.load(f)['panoramax:oop-1']
             self.assertEqual(e['src'], f'{cp.PANORAMAX_OOP}/api/pictures/oop-1/thumb.jpg')
+            self.assertEqual(e['page'], f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=oop-1')
             self.assertEqual(os.listdir(cp.DIR), [])
+
+    def test_cached_federated_page_for_our_photo_is_refreshed_to_our_viewer(self):
+        ours = self.feature('oop-1', cp.PANORAMAX_OOP)
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.multiple(cp, DUMP=os.path.join(d, 'none.json'), MODEL_PHOTOS=os.path.join(d, 'none.json'),
+                                    DIR=os.path.join(d, 'photos'), INDEX=os.path.join(d, 'photos.json')), \
+                mock.patch.object(cp, 'refs_in_dump', lambda _: ['panoramax:oop-1']), \
+                mock.patch.object(cp, 'olhaoposto', lambda: {}), mock.patch.object(cp, 'olhaoposto_others', lambda: {}), \
+                mock.patch.object(cp, 'panoramax', lambda ids: {'oop-1': cp.picture(ours, cp.oop_viewer('oop-1'))}), \
+                mock.patch('builtins.print'):
+            with open(cp.INDEX, 'w') as f:
+                json.dump({'panoramax:oop-1': {
+                    'src': f'{cp.PANORAMAX_OOP}/api/pictures/oop-1/thumb.jpg',
+                    'page': 'https://api.panoramax.xyz/#focus=pic&pic=oop-1',
+                }}, f)
+            cp.main()
+            with open(cp.INDEX) as f:
+                e = json.load(f)['panoramax:oop-1']
+            self.assertEqual(e['page'], f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=oop-1')
 
     def test_a_thumb_off_our_server_is_ignored(self):
         out, _ = self.run_with([], [self.feature('oop-1', 'https://elsewhere.example')])
         self.assertEqual(out, {})
+
+    def test_dedupe_matches_both_our_viewer_and_federated_url(self):
+        oop = [{'map': f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=abc-1'}]
+        loc = {f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=loc-2'}
+        osm = [
+            {'page': f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=abc-1'},
+            {'page': 'https://api.panoramax.xyz/#focus=pic&pic=ABC-1'},
+            {'page': 'https://api.panoramax.xyz/#focus=pic&pic=loc-2'},
+            {'page': 'https://api.panoramax.xyz/#focus=pic&pic=other-3'},
+            {'page': 'https://commons.wikimedia.org/wiki/File:Charger.jpg'},
+        ]
+        got = cp.dedupe_osm_photos(oop, osm, loc)
+        self.assertEqual([e['page'] for e in got], [
+            'https://api.panoramax.xyz/#focus=pic&pic=other-3',
+            'https://commons.wikimedia.org/wiki/File:Charger.jpg',
+        ])
 
 
 if __name__ == '__main__':

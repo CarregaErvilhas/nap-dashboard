@@ -61,6 +61,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 import charger_models
+from charger_photos import dedupe_osm_photos
 import nap_static_checks
 import hubs
 import osm_places
@@ -420,12 +421,11 @@ for site in sites.values():
     osm = [{k: v for k, v in photo_index[r].items() if k in PHOTO_KEYS}
            for r in (site.get('osm') or {}).pop('photoRefs', []) if r in photo_index]
     # Uma foto do olh'o'posto e um `panoramax=` do OSM podem ser a mesma foto
-    # (o link «Acrescentar ao OSM» da página de crédito): a `page` de uma foto
-    # do nosso Panoramax é o `map` da do olh'o'posto (charger_photos.py).
+    # (o link «Acrescentar ao OSM» da página de crédito): compara o URL e o id
+    # `pic=` (apanha tanto o nosso visualizador como `api.panoramax.xyz`).
     # As do local tiradas aqui contam também: não vão para este posto, mas o
     # `panoramax=` do OSM que as repete também não.
-    ours = {e['map'] for e in oop if e.get('map')} | loc_maps.get(site['id'], set())
-    osm = [e for e in osm if e.get('page') not in ours]
+    osm = dedupe_osm_photos(oop, osm, loc_maps.get(site['id'], ()))
     # Todas as do olh'o'posto (moderadas, deste posto); do OSM até 3.
     found = oop + osm[:3]
     if found:

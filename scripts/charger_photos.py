@@ -7,8 +7,9 @@ Dois tipos, e quem as mostra diz sempre qual é:
     comunidade põe no OpenStreetMap (`panoramax=`, `mapillary=`,
     `wikimedia_commons=`, `image=`; o tema de postos de carregamento do
     MapComplete grava as fotos no Panoramax). Um `panoramax=` procura-se na
-    pesquisa federada e, se lá não estiver, no Panoramax do olh'o'posto (fora
-    da federação, por agora). Mostra aquele posto, onde está no parque.
+    pesquisa federada (`api.panoramax.xyz`, que já inclui o Panoramax do
+    olh'o'posto) e, se ainda lá não estiver ou a federação falhar, no Panoramax
+    do olh'o'posto. Mostra aquele posto, onde está no parque.
   - foto do modelo: uma foto livre do Wikimedia Commons de um carregador do
     mesmo modelo (assets/charger_model_photos.json, escolhida à mão, por
     chave do catálogo de charger_models.py). Ajuda a saber qual é o
@@ -72,6 +73,29 @@ PANORAMAX_OOP = 'https://panoramax.ocarroeletrico.com'
 # As miniaturas do olh'o'posto que se aceitam (ligadas, não copiadas): os links
 # estáticos e o Panoramax dele. O ohmigo só aceita estes dois (clean.js).
 OOP_THUMBS = ('https://pictures.ocarroeletrico.com/', PANORAMAX_OOP + '/')
+RE_PANO_PIC = re.compile(r'^https://(?:panoramax\.ocarroeletrico\.com|api\.panoramax\.xyz)/.*[#?&]pic=([^&#]+)')
+
+
+def oop_viewer(pic_id):
+    return f'{PANORAMAX_OOP}/viewer?focus=map&pic={urllib.parse.quote(pic_id)}'
+
+
+def panoramax_pic_id(url):
+    """O id da foto num link do Panoramax (o nosso ou o catálogo federado)."""
+    m = RE_PANO_PIC.match(url or '')
+    return urllib.parse.unquote(m.group(1)).lower() if m else None
+
+
+def dedupe_osm_photos(oop, osm, extra_maps=()):
+    """Tira das fotos do OSM as que repetem uma foto do olh'o'posto.
+
+    Uma foto do olh'o'posto e um `panoramax=` do OSM podem ser a mesma foto
+    (o link «Acrescentar ao OSM» da página de crédito): compara o URL (`map` vs
+    `page`) e também o id da foto (`pic=`), para apanhar tanto o nosso
+    visualizador como o catálogo federado (`api.panoramax.xyz`)."""
+    ours = {e['map'] for e in oop if e.get('map')} | set(extra_maps)
+    ours_pics = {p for p in (panoramax_pic_id(u) for u in ours) if p}
+    return [e for e in osm if e.get('page') not in ours and panoramax_pic_id(e.get('page')) not in ours_pics]
 
 
 def versioned(thumb, photo_id):
@@ -146,15 +170,18 @@ def picture(f, page):
 
 def panoramax(ids):
     """uuid -> {thumb, credit, license, page}: pela pesquisa do catálogo federado
-    e, o que lá não está, pelo Panoramax do olh'o'posto. Esse servidor está fora
-    da federação até à conversa com a comunidade OSM, por isso um `panoramax=`
-    de uma foto do olh'o'posto não aparece na pesquisa federada. Uma fonte em
-    baixo não pára a outra."""
+    (que inclui o Panoramax do olh'o'posto, federado em api.panoramax.xyz). Uma
+    foto alojada no nosso servidor fica com a página no nosso visualizador (onde
+    tem os botões do posto e o formulário de remoção) e é ligada, não copiada.
+    O que ainda não entrou no harvester (ou se a federação falhar) procura-se
+    diretamente no Panoramax do olh'o'posto. Uma fonte em baixo não pára a outra."""
     out = {}
     try:
         for f in search(PANORAMAX_API, ids):
-            m = picture(f, f'https://api.panoramax.xyz/#focus=pic&pic={f["id"]}')
+            m = picture(f, f'https://api.panoramax.xyz/#focus=pic&pic={urllib.parse.quote(f["id"])}')
             if m:
+                if m['thumb'].startswith(PANORAMAX_OOP + '/'):
+                    m['page'] = oop_viewer(f['id'])
                 out[f['id']] = m
     except Exception as e:  # noqa: BLE001
         print(f'aviso: Panoramax federado falhou ({e})')
@@ -162,7 +189,7 @@ def panoramax(ids):
     if rest:
         try:
             for f in search(f'{PANORAMAX_OOP}/api', rest):
-                m = picture(f, f'{PANORAMAX_OOP}/viewer?focus=map&pic={urllib.parse.quote(f["id"])}')
+                m = picture(f, oop_viewer(f['id']))
                 # Só miniaturas do próprio servidor: o resto do script descarrega-as.
                 if m and m['thumb'].startswith(PANORAMAX_OOP + '/'):
                     out[f['id']] = m
@@ -216,8 +243,7 @@ def olhaoposto():
             'credit': p.get('credit') or "olh'o'posto",
             'license': lic,
             'page': p.get('page'),
-            'map': (f'{PANORAMAX_OOP}/viewer?focus=map&pic={urllib.parse.quote(p["panoramax"])}'
-                    if p.get('panoramax') else None),
+            'map': oop_viewer(p['panoramax']) if p.get('panoramax') else None,
             'published': p.get('publishedAt'),
         }
     return out
@@ -257,8 +283,7 @@ def olhaoposto_others():
             'credit': p.get('credit') or "olh'o'posto",
             'license': 'CC BY-SA 4.0' if lic == 'CC-BY-SA-4.0' else lic,
             'page': p.get('creditPage') or p.get('page'),
-            'map': (f'{PANORAMAX_OOP}/viewer?focus=map&pic={urllib.parse.quote(p["panoramaxId"])}'
-                    if p.get('panoramaxId') else None),
+            'map': oop_viewer(p['panoramaxId']) if p.get('panoramaxId') else None,
             'published': p.get('publishedAt'),
             'taken': (p.get('takenAt') or '')[:10] or None,
             'site': st['id'],
@@ -315,20 +340,25 @@ def main():
         if r in live and live[r].get('src'):
             index[r] = {k: live[r][k] for k in KEEP if live[r].get(k)}
             continue
-        # Com o olh'o'posto em baixo, a ligada que já tinha.
-        if r not in live and str((old.get(r) or {}).get('src', '')).startswith(OOP_THUMBS):
+        # Com o olh'o'posto em baixo, a ligada que já tinha. Uma referência
+        # `panoramax=` alojada no nosso servidor cuja página ficou em cache
+        # como `api.panoramax.xyz` refresca-se para o nosso visualizador.
+        o, n = old.get(r) or {}, live.get(r) or {}
+        old_src = str(o.get('src', ''))
+        stale_oop_page = (r.startswith('panoramax:') and old_src.startswith(PANORAMAX_OOP + '/')
+                          and not str(o.get('page', '')).startswith(PANORAMAX_OOP + '/'))
+        if r not in live and old_src.startswith(OOP_THUMBS) and not stale_oop_page:
             index[r] = old[r]
             continue
         # Volta a descarregar quando a foto muda (`published`), quando passa a
         # vir de outro link (`thumb`; uma entrada antiga sem ele conta como
         # igual) ou quando passa a ser de um local.
-        o, n = old.get(r) or {}, live.get(r) or {}
         stale = r in live and (o.get('published') != n['published'] or o.get('thumb', n['thumb']) != n['thumb']
                                or o.get('location') != n.get('location'))
         if r.startswith('mapillary:'):
             index[r] = {'page': f'https://www.mapillary.com/app/?pKey={r.split(":", 1)[1]}', 'credit': 'Mapillary'}
-        elif not stale and r in old and (str(old[r].get('src', '')).startswith(OOP_THUMBS)
-                                         or old[r].get('src') and os.path.exists(os.path.join(DIR, os.path.basename(old[r]['src'])))):
+        elif not stale and not stale_oop_page and r in old and (old_src.startswith(OOP_THUMBS)
+                                         or o.get('src') and os.path.exists(os.path.join(DIR, os.path.basename(o['src'])))):
             index[r] = old[r]
         else:
             todo.append(r)
