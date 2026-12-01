@@ -4,6 +4,7 @@ Usage:
     python nap_etl.py data/evChargingInfra_latest.xml data/evActualStatus_latest.xml [outdir]
 """
 import csv
+import math
 import os
 import re
 import sys
@@ -55,10 +56,13 @@ def first_pt_text(el):
 
 
 def value_of(el):
+    """The first non-empty value of a multilingualString, whitespace collapsed."""
     if el is None:
         return None
     for v in el.iter(q(C, 'value')):
-        return (v.text or '').strip() or None
+        t = ' '.join((v.text or '').split())
+        if t:
+            return t
     return None
 
 
@@ -137,7 +141,8 @@ def parse_static(path):
             continue
         n += 1
         sid = elem.get('id')
-        ext_id = text_of(elem, 'externalIdentifier', F)
+        # The site's own, not the first one inside it (a point's).
+        ext_id = first_pt_text(elem.find(q(F, 'externalIdentifier')))
         name = value_of(elem.find(q(F, 'name')))
         last_updated = text_of(elem, 'lastUpdated', F)
 
@@ -196,7 +201,8 @@ def parse_static(path):
             sid_st = st.get('id')
             station_ids.append(sid_st)
             auth_methods += all_texts(st, 'authenticationAndIdentificationMethods', EI)
-            pts = st.findall(EI_T + 'refillPoint')
+            # No id or a slash in it: SITE/POINT can't key it.
+            pts = [rp for rp in st.findall(EI_T + 'refillPoint') if rp.get('id') and '/' not in rp.get('id')]
             n_points += len(pts)
             for rp in pts:
                 rpid = rp.get('id')
@@ -244,21 +250,45 @@ def parse_static(path):
     return sites, points
 
 
+# DATEX II refillPointStatus values. Anything else (an empty or missing
+# <status> included) becomes 'other', never 'unknown': 'unknown' counts as
+# usable (tests/fixtures/datex/README.md).
+STATUSES = {'available', 'charging', 'unknown', 'outOfOrder', 'inoperative', 'blocked', 'planned'}
+
+
+def fee_number(v):
+    """The fee as a float, or None when it is empty or not a finite number.
+    An empty <minimumDeliveryFee/> is no fee, not 0 €."""
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if math.isfinite(f) else None
+
+
 def parse_dynamic(path):
     # data/archiveStatus_latest.json.gz: estado do AmpereArchive em vez do XML do
     # NAP (ver scripts/archive_status.py e NAP_STATUS_SOURCE em fetch_data.sh).
     if path.endswith(('.json', '.json.gz')):
         import archive_status
         return archive_status.parse_dynamic(path)
-    rows_status = []
-    rows_pricing = []
+    # One entry per SITE/POINT, the later one wins (a point can repeat in a site).
+    points = {}
     pub_time = None
     site_id = None
-    ctx = etree.iterparse(path, huge_tree=True, events=('end',))
+    ctx = etree.iterparse(path, huge_tree=True, events=('start', 'end'))
     n = 0
     for event, elem in ctx:
+        if event == 'start':
+            # A site with no <reference> must not inherit the previous site's id.
+            if elem.tag == EI_T + 'energyInfrastructureSiteStatus':
+                site_id = None
+            continue
         if elem.tag == q(C, 'publicationTime'):
-            pub_time = (elem.text or '').strip()
+            # Only the payload's own: a site can carry one too.
+            parent = elem.getparent()
+            if parent is not None and parent.getparent() is None:
+                pub_time = (elem.text or '').strip()
             continue
         # Point ids are only unique within a site (some OPCs publish bare "19",
         # "160"...), so carry the site: its <reference> closes before its points.
@@ -270,23 +300,31 @@ def parse_dynamic(path):
         n += 1
         ref = elem.find(q(F, 'reference'))
         pid = ref.get('id') if ref is not None else None
-        status = text_of(elem, 'status', EI)
-        rows_status.append((pid, site_id, status, pub_time))
-
-        for ov in elem.findall(EI_T + 'electricEnergyMixOverride'):
-            idx = ov.get('energyMixIndex')
-            rates = ov.find(EI_T + 'rates')
-            if rates is None:
-                continue
-            policy = text_of(rates, 'pricingPolicy', EI)
-            fee = text_of(rates, 'minimumDeliveryFee', EI)
-            cur = text_of(rates, 'applicableCurrency', F)
-            rows_pricing.append((pid, site_id, idx, policy, fee, cur, pub_time))
+        # No id, no site or a slash in the id: SITE/POINT can't key it.
+        if pid and site_id and '/' not in pid:
+            status = text_of(elem, 'status', EI)
+            if status not in STATUSES:
+                status = 'other'
+            pricing = []
+            for ov in elem.findall(EI_T + 'electricEnergyMixOverride'):
+                idx = ov.get('energyMixIndex')
+                rates = ov.find(EI_T + 'rates')
+                if rates is None:
+                    continue
+                cur = text_of(rates, 'applicableCurrency', F)
+                for pp in rates.findall(F_T + 'energyPricingPolicy') or [rates]:
+                    fee = text_of(pp, 'minimumDeliveryFee', EI)
+                    if fee_number(fee) is None:
+                        continue
+                    pricing.append((pid, site_id, idx, text_of(pp, 'pricingPolicy', EI), fee, cur))
+            points[(site_id, pid)] = (status, pricing)
         while elem.getprevious() is not None:
             del elem.getparent()[0]
         if n % 5000 == 0:
             print(f'  dynamic: {n} points', flush=True)
-    print(f'  dynamic: done, {n} point statuses, {len(rows_pricing)} pricing rows')
+    rows_status = [(pid, sid, st, pub_time) for (sid, pid), (st, _) in points.items()]
+    rows_pricing = [(*r, pub_time) for _, pr in points.values() for r in pr]
+    print(f'  dynamic: done, {len(rows_status)} point statuses, {len(rows_pricing)} pricing rows')
     return rows_status, rows_pricing, pub_time
 
 

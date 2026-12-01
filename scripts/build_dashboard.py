@@ -125,10 +125,11 @@ _st_of = dict(zip(zip(pts.site_id, pts.point_id), pts.status))
 pts['status'] = [
     'shared' if st in ('outOfOrder', 'inoperative', 'blocked') and any(_st_of.get((sid, q)) == 'charging' for q in pr) else st
     for sid, st, pr in zip(pts.site_id, pts.status, pts.pair)]
-site_map = S.set_index('external_id')
-pts['city'] = pts['site_external_id'].map(site_map['city'])
+# By site_id: a site with no externalIdentifier of its own has none (nap_etl).
+site_map = S.set_index('site_id')
+pts['city'] = pts['site_id'].map(site_map['city'])
 pts['operator_name'] = pts['operator_id'].map(S.drop_duplicates('operator_id').set_index('operator_id')['operator_name'])
-pts['region'] = pts['site_external_id'].map(site_map['region'])
+pts['region'] = pts['site_id'].map(site_map['region'])
 opc_cols = OPC[PK + ['opc_operador', 'opc_tipo_posto', 'ENERGY', 'TIME', 'FLAT', 'regime', 'NAP_UNICO']]
 pts = pts.merge(opc_cols, on=PK, how='left')
 pts['NAP_UNICO'] = pd.to_numeric(pts['NAP_UNICO'], errors='coerce')
@@ -257,7 +258,9 @@ osm_tags_by_site = osm_tags.osm_by_code({c: v for c, v in _by_code.items() if v}
                                         evse_to_code=osm_tags.evse_sites(zip(P.point_external_id, P.site_external_id)))
 # DATEX II accessibility on the NAP (almost nobody publishes it) + OSM wheelchair.
 NAP_ACCESSIBLE = {'wheelChairAccessible', 'disabilityAccessible', 'barrierFreeAccessible'}
-nap_access = (S.set_index('external_id')['accessibility'].dropna().to_dict()
+# Sites with no externalIdentifier are left out: OSM codes can't point at them.
+S_by_code = S.dropna(subset=['external_id']).set_index('external_id')
+nap_access = (S_by_code['accessibility'].dropna().to_dict()
               if 'accessibility' in S.columns else {})
 
 
@@ -700,7 +703,7 @@ n_cc_mismatch = int((_ccf.conc_real != _ccf.conc_code).sum()) if _ccf is not Non
 n_osm_cov = n_osm_adhoc = None
 if osm is not None:
     _om = osm.copy()
-    _om['_nap_auth'] = _om.code.map(S.set_index('external_id').auth_methods)
+    _om['_nap_auth'] = _om.code.map(S_by_code.auth_methods)
     _adhoc_keys = ('creditCard', 'debitCard', 'nfc', 'pinpad')
     _om['_has_card'] = _om['_nap_auth'].apply(lambda am: any(k in str(am) for k in _adhoc_keys))
     n_osm_cov = int(_om.code.nunique())

@@ -147,8 +147,10 @@ def _caca_features():
 
 def main():
     sites = pd.read_csv('data/nap_static_sites.csv', dtype=str)
-    ext = set(sites.external_id)
-    smap = sites.set_index('external_id')
+    # A site with no externalIdentifier of its own has none (nap_etl): no OSM code can match it.
+    coded = sites.dropna(subset=['external_id'])
+    ext = set(coded.external_id)
+    smap = coded.set_index('external_id')
 
     # ---- OSM raw dump ----
     rows = []

@@ -2,7 +2,7 @@
 the collector and ohmigo-mcp (tests/fixtures/datex/README.md).
 
 The copies must stay byte-identical: SHA256SUMS catches an edit made to one
-copy only. Where nap_etl differs from expected.json today, KNOWN lists it with
+copy only. Where nap_etl differs from expected.json, KNOWN lists it with
 the reason and the test for that path is an expected failure. A listed path
 must keep differing, so a fix shows up as a failure and the entry is removed.
 Fixing the behaviour is a separate decision.
@@ -23,27 +23,7 @@ DIR = os.path.join(os.path.dirname(__file__), 'fixtures', 'datex')
 with open(os.path.join(DIR, 'expected.json'), encoding='utf-8') as fh:
     EXPECTED = json.load(fh)
 
-KNOWN = {
-    'status': {
-        'publicationTime': 'any publicationTime in the payload counts, the last one wins, not only the payload\'s own',
-        'points["QA0002/4"].status': 'a status outside the known set is passed through as it is, not "other"',
-        'points["QA0002/5"].status': 'an empty <status/> becomes None, not "other"',
-        'points["QA0002/6"].status': 'a point with no <status> gets None, not "other"',
-        'points["QA0002/7"].fees': 'only the first pricing policy of a rates block is read',
-        'points["QA0002/8"].fees': 'an empty <minimumDeliveryFee/> still makes a pricing row, with no fee',
-        'points["QA0002/9"].fees': 'a fee that is not a number still makes a pricing row',
-        'points["QA0002/null"]': 'a point with no reference is kept, with no id',
-        'points["QA0002/A/B"]': 'a slash in a point id is kept, so the SITE/POINT key is ambiguous',
-        'points["QA0002/10"]': 'the same point twice gives two rows, not one',
-        'points["QA0002/Z1"]': 'a site with no reference keeps the previous site\'s id, so its point lands under the wrong site',
-    },
-    'static': {
-        'sites["QS0002"].externalId': 'with no site externalIdentifier, the first one inside the site (a point\'s) is taken',
-        'sites["QS0002"].name': 'whitespace inside a name is not collapsed',
-        'sites["QS0002"].city': 'a first value that is empty gives None instead of the next value',
-        'points["QS0003/P/9"]': 'a slash in a point id is kept, so the SITE/POINT key is ambiguous',
-    },
-}
+KNOWN = {'status': {}, 'static': {}}
 
 
 def _num(v):
