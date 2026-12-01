@@ -11,7 +11,8 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
-from osm_planned import codes_of, in_service_units, not_in_nap, operating_findings_md  # noqa: E402
+from osm_planned import codes_of, in_service_units, not_in_nap, operating_findings_md, to_rows, unit  # noqa: E402
+import pandas as pd  # noqa: E402
 import tempfile  # noqa: E402
 
 
@@ -90,6 +91,18 @@ class InService(unittest.TestCase):
         units = in_service_units([site, outside, inside_, other], set())
         self.assertEqual(units[0]['els'], ['node/11', 'node/12'])
 
+    def test_an_untagged_stall_outside_the_box_is_not_the_ways(self):
+        box = (39.0, -9.0, 39.0005, -8.9995)
+        units = in_service_units([way(10, box, **OPEN, operator='Galp'),
+                                  node(12, 39.0002, -8.9998, man_made='charge_point'),
+                                  node(13, 38.9999, -8.9997, man_made='charge_point')], set())
+        self.assertEqual(units[0]['els'], ['node/12'])
+
+    def test_a_construction_sites_stall_is_not_taken(self):
+        stall = node(2, 39.0001, -9.0, man_made='charge_point')
+        units = in_service_units([node(1, 39.0, -9.0, **OPEN), stall], {('node', 2)})
+        self.assertEqual(units[0]['els'], [])
+
     def test_a_node_keeps_the_stalls_within_40_m(self):
         units = in_service_units([node(1, 39.0, -9.0, **OPEN),
                                   node(2, 39.0002, -9.0, man_made='charge_point'),     # ~22 m
@@ -122,6 +135,33 @@ class NotInNap(unittest.TestCase):
         self.assertEqual(len(not_in_nap(self.ROWS, [])), 3)
 
 
+class ToRows(unittest.TestCase):
+    """The NAP codes that drop a site: MOBI- on either side, and old_ref expanded."""
+
+    SITES = pd.DataFrame({'site_id': ['X-1', 'X-2'], 'external_id': ['MOBI-CHV-00002', 'ALM-00155'],
+                          'latitude': ['41.0', '38.0'], 'longitude': ['-8.0', '-9.0'], 'city': ['Chaves', 'Almada']})
+
+    def rows(self, tags, stall_tags=(), stall_codes=True):
+        site = node(1, 39.5, -8.5, **tags)
+        stalls = [node(10 + i, 39.5, -8.5, man_made='charge_point', **t) for i, t in enumerate(stall_tags)]
+        return to_rows([unit(site, 'operating', stalls, 1)], self.SITES, stall_codes=stall_codes)
+
+    def test_mobi_prefix_on_the_nap_side(self):
+        df, skipped = self.rows({**OPEN, 'ref': 'CHV-00002'})
+        self.assertEqual((len(df), skipped), (0, 1))
+
+    def test_old_ref_is_expanded(self):
+        df, skipped = self.rows(OPEN, [{'old_ref': 'ALM-00114/155'}])
+        self.assertEqual((len(df), skipped), (0, 1))
+        # Construction sites read it only to be dropped, never as their own code.
+        df, skipped = self.rows({**OPEN, 'old_ref': 'ALM-00114/155'}, stall_codes=False)
+        self.assertEqual(skipped, 1)
+
+    def test_a_dropped_old_code_is_named(self):
+        df, _ = self.rows({**OPEN, 'old_ref': 'PTL-00007'})
+        self.assertEqual(df.codes.tolist(), ['PTL-00007'])
+
+
 class Findings(unittest.TestCase):
     """errors.md item 16: OSM text cannot bring its own Markdown into the report."""
 
@@ -131,13 +171,25 @@ class Findings(unittest.TestCase):
                 {'id': 'OSM-n2', 'osm': {'element': 'node/2'}, 'codes': ['PTL-00007'], 'access': 'customers',
                  'name': None, 'operator': 'Powerdot', 'city': None},
                 {'id': 'OSM-n3', 'osm': {'element': 'node/3'}, 'codes': [], 'access': 'customers'}]
-        with tempfile.NamedTemporaryFile('r', suffix='.md') as fh:
-            operating_findings_md(rows, fh.name)
-            text = open(fh.name, encoding='utf-8').read()
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'item16.md')
+            operating_findings_md(rows, path)
+            with open(path, encoding='utf-8') as fh:
+                text = fh.read()
         self.assertIn('\\[clica\\](https://x) \\*já\\*', text)
         self.assertIn('| A/B |', text)
         self.assertIn('`PTL-00007`', text)        # a dropped code is listed whatever the access
         self.assertIn('Mais 1 só para clientes e sem código', text)
+
+    def test_a_line_break_cannot_split_a_row(self):
+        rows = [{'id': 'OSM-n1', 'osm': {'element': 'node/1'}, 'codes': [], 'access': 'yes',
+                 'name': 'Linha 1\nLinha 2', 'operator': None, 'city': None}]
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'item16.md')
+            operating_findings_md(rows, path)
+            with open(path, encoding='utf-8') as fh:
+                text = fh.read()
+        self.assertIn('| Linha 1 Linha 2 |', text)
 
 
 if __name__ == '__main__':

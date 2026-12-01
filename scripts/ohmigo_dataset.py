@@ -54,6 +54,7 @@ Uso:  python scripts/ohmigo_dataset.py [pasta_de_dados] [saída.json]
       (por omissão: data  data/ohmigo_chargers.json)
 """
 import json
+import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -575,6 +576,8 @@ if planned is not None:
 # Ao serviço segundo o OSM, mas fora do NAP: o olh'o'posto abre-lhes uma
 # página, como aos em construção. O site ainda não os mostra.
 operating = operating_sites(f'{DATA}/osm_operating.csv', out['sites'])
+if operating is None and os.path.exists(f'{DATA}/osm_operating_findings.md'):
+    os.remove(f'{DATA}/osm_operating_findings.md')   # not an earlier run's item 16
 if operating is not None:
     out['operating'] = operating
     osm_planned.operating_findings_md(operating, f'{DATA}/osm_operating_findings.md')
