@@ -65,6 +65,7 @@ from charger_photos import dedupe_osm_photos
 import nap_static_checks
 import hubs
 import osm_places
+import osm_planned
 from opc_tariffs import Tariffs, has_ceme, regime
 import price_kinds
 from osm_tags import OSM_NUMBERS, evse_key, evse_sites, osm_by_code, osm_for_point, resolve, sane_osm
@@ -525,8 +526,14 @@ def planned_sites(path):
     for r in rows.itertuples():
         lat, lon = float(r.lat), float(r.lon)
         kw = fnum(r.kw)
+        osm = {'element': r.osm}
+        # The charge_point elements of the site: the NAP is often matched to one
+        # of them, not to the site, and the reader's merge needs them.
+        stalls = [e for e in getattr(r, 'stalls', '').split('|') if e]
+        if stalls:
+            osm['stalls'] = stalls
         out.append({
-            'id': r.ext, 'osm': {'element': r.osm}, 'lifecycle': r.lc,
+            'id': r.ext, 'osm': osm, 'lifecycle': r.lc,
             'codes': [c for c in r.codes.split('|') if c],
             'name': r.name or None, 'operator': r.op or None, 'city': r.city or None,
             'region': region(lat, lon), 'lat': lat, 'lon': lon,
@@ -538,7 +545,23 @@ def planned_sites(path):
         if r.nap:
             out[-1]['nap'] = r.nap
             out[-1]['napM'] = int(r.nap_m)
+        if r.lc == 'operating' and getattr(r, 'access', ''):
+            out[-1]['access'] = r.access
     return out
+
+
+def operating_sites(path, sites):
+    """The sites OSM maps as open and in service that the NAP does not publish
+    (osm_planned.in_service_units), or None when that script did not run.
+
+    osm_planned.py already dropped those with a NAP code; here go the ones a NAP
+    site is matched to by OSM element (`osm.element` in `sites`), the site's own
+    or one of its stalls: Continente and Tesla carry no code on OSM. What is left
+    works, says OSM, but has no price or live status: a charger the NAP never
+    published, or one it dropped (`codes` then names its old code).
+    """
+    rows = planned_sites(path)
+    return None if rows is None else osm_planned.not_in_nap(rows, sites)
 
 
 # Planeados e em construção (OSM, ainda fora do NAP): o olh'o'posto abre-lhes
@@ -549,6 +572,15 @@ if planned is not None:
     n_build = sum(1 for p in planned if p['lifecycle'] == 'construction')
     print(f'{len(planned)} locais planeados ou em construção ({n_build} em construção, '
           f'{sum(1 for p in planned if p["codes"])} com código NAP)')
+# Ao serviço segundo o OSM, mas fora do NAP: o olh'o'posto abre-lhes uma
+# página, como aos em construção. O site ainda não os mostra.
+operating = operating_sites(f'{DATA}/osm_operating.csv', out['sites'])
+if operating is not None:
+    out['operating'] = operating
+    osm_planned.operating_findings_md(operating, f'{DATA}/osm_operating_findings.md')
+    print(f'{len(operating)} postos ao serviço no OSM e fora do NAP '
+          f'({sum(1 for p in operating if p.get("access") == "customers")} só para clientes, '
+          f'{sum(1 for p in operating if p["codes"])} com código MOBI.E que o NAP não publica)')
 # Estações e hubs (hubs.py, regras no Architecture Docs/hubs.md). Aqui, e não
 # num passo à parte, porque precisa das posições finais (as do OSM). Sem o dump
 # do Overpass ou sem os lugares do Geofabrik as chaves ficam de fora: quem lê

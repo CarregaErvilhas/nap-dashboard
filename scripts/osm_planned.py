@@ -17,6 +17,14 @@ stale, the charger exists. A NAP site within 30 m does not drop it: it is noted 
 `nap` (the NAP site id) and `nap_m`, because a new fast charger beside an old AC one
 is common. Procurar leaves those out, as it always did; olh'o'posto decides.
 
+It also writes data/osm_operating.csv: the sites OSM maps as open and in service
+(in_service_units: access=yes|customers, motorcar=yes; a way only with a charge_point
+in service inside), minus those whose code the NAP has, with `access`. The network
+model drops the ones the NAP is matched to by OSM element and publishes the rest as
+`operating`: chargers that work but that the NAP never published or dropped.
+Every row carries `stalls`, the charge_point elements of the site, because the NAP
+is often matched to a stall rather than to the site.
+
 Each site's `codes` are the NAP codes the community wrote on it, in `ref` and in the
 name: mappers often put the future code only in the name ("ALM-00114/155"). That is
 how ?posto=ALM-00114 finds a site that is not in the NAP yet, and how olh'o'posto
@@ -35,6 +43,9 @@ import pandas as pd
 
 DUMP = 'data/umap_cache/todos.json'
 OUT = 'data/osm_planned.csv'
+OUT_OPERATING = 'data/osm_operating.csv'
+FINDINGS_OPERATING = 'data/osm_operating_findings.md'
+OPEN_ACCESS = ('yes', 'customers')
 SITE_PAD = 0.0002      # ~20 m around a site polygon
 CLUSTER_M = 40
 NAP_M = 30
@@ -153,6 +164,108 @@ def inside(box, it, pad=SITE_PAD):
     return box[0] - pad <= it['lat'] <= box[2] + pad and box[1] - pad <= it['lon'] <= box[3] + pad
 
 
+def key(i):
+    return (i['type'], i['id'])
+
+
+def element(i):
+    return f"{i['type']}/{i['id']}"
+
+
+def capacity(tags):
+    try:
+        return int(tags.get('capacity', ''))
+    except ValueError:
+        return 0
+
+
+def unit(src, st, stalls, npts):
+    """A site: its element, life cycle and stalls (tags for kW and plugs, elements
+    for the reader's merge: the NAP often matches a stall, not the site)."""
+    return {'src': src, 'st': st, 'npts': npts,
+            'stalls': [s['tags'] for s in stalls], 'els': [element(s) for s in stalls]}
+
+
+def in_service_units(items, used):
+    """Sites OSM maps as open and in service, whether or not the NAP has them.
+
+    The rule the OSM community uses (Postos de Carregamento): an
+    amenity=charging_station with access=yes (public) or access=customers
+    (hotels, shops, Tesla Destination) and motorcar=yes. A node is in service as
+    it is; a way only with at least one man_made=charge_point in service inside
+    it, because an area alone may be only the parking spaces. Elements already in
+    a planned or construction site (`used`) are left out. A node's stalls are the
+    charge_point nodes within 40 m of the same network (same_network): the NAP
+    may be matched to one of them.
+    """
+    stalls_o = [i for i in items if i['tags'].get('man_made') == 'charge_point']
+    out = []
+    for p in items:
+        t = p['tags']
+        if t.get('amenity') != 'charging_station' or key(p) in used:
+            continue
+        if t.get('access') not in OPEN_ACCESS or t.get('motorcar') != 'yes':
+            continue
+        if p['type'] == 'node':
+            inc = [s for s in stalls_o if dist_m(p['lat'], p['lon'], s['lat'], s['lon']) <= CLUSTER_M
+                   and same_network(t, s['tags'])]
+        else:
+            inc = [s for s in stalls_o if inside(p['box'], s)]
+            if not inc:
+                continue
+        out.append(unit(p, 'operating', inc, max(capacity(t), len(inc), 1)))
+    return out
+
+
+def same_network(a, b):
+    """Whether two elements may be the same charger's: no operator, brand or
+    network on one of them, or one value in common. A Prio node 30 m from a
+    Continente's charge_points is another charger."""
+    va = {a[k].strip().lower() for k in ('operator', 'brand', 'network') if a.get(k)}
+    vb = {b[k].strip().lower() for k in ('operator', 'brand', 'network') if b.get(k)}
+    return not va or not vb or bool(va & vb)
+
+
+def not_in_nap(rows, sites):
+    """`rows` (model entries, {osm: {element, stalls}}) minus those a NAP site in
+    `sites` is matched to: the site's own element or one of its stalls."""
+    taken = {(s.get('osm') or {}).get('element') for s in sites} - {None}
+    return [r for r in rows
+            if r['osm']['element'] not in taken and not taken.intersection(r['osm'].get('stalls', []))]
+
+
+def operating_findings_md(rows, path=FINDINGS_OPERATING):
+    """O item 16 do errors.md: os postos que o OSM dá como ao serviço e o NAP não
+    publica (`rows`, o `operating` do modelo). Os que têm código MOBI.E saíram do
+    NAP ou nunca lá entraram; os públicos sem código são, quase todos, redes fora
+    do MOBI.E. Os só para clientes (hotéis, Tesla Destination) ficam só contados."""
+    coded = sorted((r for r in rows if r['codes']), key=lambda r: r['codes'][0])
+    public = sorted((r for r in rows if not r['codes'] and r.get('access') == 'yes'),
+                    key=lambda r: (r.get('operator') or '', r['id']))
+    customers = sum(1 for r in rows if not r['codes'] and r.get('access') == 'customers')
+    cell = lambda v: str(v or '—').replace('|', '/')
+    lines = ['## 16. Postos ao serviço no OSM que o NAP não publica', '',
+             'Postos que o OpenStreetMap mapeia como abertos e ao serviço (`amenity=charging_station` com '
+             '`access=yes` ou `customers` e `motorcar=yes`; uma área só com um `man_made=charge_point` ao '
+             'serviço lá dentro) e que nenhum local do NAP tem, nem pelo código nem pelo elemento OSM. '
+             f'Mais {customers} só para clientes (hotéis, Tesla Destination), que aqui só se contam.', '']
+    lines += [f'### 16a. Com código MOBI.E que o NAP não publica ({len(coded)})', '',
+              'Saíram do NAP ou nunca lá entraram; ou o código no OSM está errado.', '']
+    if coded:
+        lines += ['| código | elemento OSM | operador | acesso |', '|---|---|---|---|']
+        lines += [f'| {", ".join(f"`{c}`" for c in r["codes"])} | `{r["osm"]["element"]}` | {cell(r.get("operator"))} '
+                  f'| {cell(r.get("access"))} |' for r in coded]
+        lines.append('')
+    lines += [f'### 16b. Públicos, sem código ({len(public)})', '']
+    if public:
+        lines += ['| elemento OSM | nome | operador | concelho |', '|---|---|---|---|']
+        lines += [f'| `{r["osm"]["element"]}` | {cell(r.get("name"))} | {cell(r.get("operator"))} | {cell(r.get("city"))} |'
+                  for r in public]
+        lines.append('')
+    with open(path, 'w', encoding='utf-8') as fh:
+        fh.write('\n'.join(lines))
+
+
 def main():
     if not os.path.exists(DUMP):
         print(f'{DUMP} em falta (corre scripts/osm_umap.py primeiro): sem planeados.', file=sys.stderr)
@@ -161,10 +274,7 @@ def main():
     stalls_c = [i for i in items if life_of(i['tags'], 'man_made')]
     stalls_o = [i for i in items if i['tags'].get('man_made') == 'charge_point']
     used = set()
-    units = []   # {src, st, npts, tags(list)}
-
-    def key(i):
-        return (i['type'], i['id'])
+    units = []   # unit(): {src, st, npts, stalls (tags), els (elements)}
 
     # 2. complete site polygon whose stalls are all under construction
     for p in items:
@@ -176,7 +286,7 @@ def main():
         st = 'planned' if all(life_of(s['tags'], 'man_made') == 'planned' for s in inc) else 'construction'
         used.update(key(s) for s in inc)
         used.add(key(p))
-        units.append({'src': p, 'st': st, 'npts': len(inc), 'stalls': [s['tags'] for s in inc]})
+        units.append(unit(p, st, inc, len(inc)))
 
     # 1. whole site tagged as not built yet
     for i in items:
@@ -186,11 +296,7 @@ def main():
         used.add(key(i))
         near = [s for s in stalls_c if key(s) not in used and dist_m(i['lat'], i['lon'], s['lat'], s['lon']) <= CLUSTER_M]
         used.update(key(s) for s in near)
-        try:
-            cap = int(i['tags'].get('capacity', ''))
-        except ValueError:
-            cap = 0
-        units.append({'src': i, 'st': st, 'npts': max(cap, len(near), 1), 'stalls': [s['tags'] for s in near]})
+        units.append(unit(i, st, near, max(capacity(i['tags']), len(near), 1)))
 
     # 3. loose stalls, grouped
     loose = [s for s in stalls_c if key(s) not in used]
@@ -201,24 +307,47 @@ def main():
                and dist_m(s['lat'], s['lon'], o['lat'], o['lon']) <= CLUSTER_M]
         used.update(key(o) for o in grp)
         st = 'planned' if all(life_of(o['tags'], 'man_made') == 'planned' for o in grp) else 'construction'
-        units.append({'src': s, 'st': st, 'npts': len(grp), 'stalls': [o['tags'] for o in grp]})
+        units.append(unit(s, st, grp, len(grp)))
+
+    operating = in_service_units(items, used)
 
     sites = pd.read_csv('data/nap_static_sites.csv', dtype=str)
+    os.makedirs('data', exist_ok=True)
+    df, skipped = to_rows(units, sites)
+    df.to_csv(OUT, index=False)
+    print(f'{OUT}: {len(df)} locais ({int((df.lc == "construction").sum()) if len(df) else 0} em construção, '
+          f'{int((df.lc == "planned").sum()) if len(df) else 0} planeados, '
+          f'{int((df.nap != "").sum()) if len(df) else 0} a ≤{NAP_M} m de um local do NAP); '
+          f'{skipped} ignorados por o NAP já ter o código')
+    # Os postos ao serviço que o OSM tem: o modelo (ohmigo_dataset.operating_sites)
+    # tira os que o NAP já liga a um elemento, o que aqui ainda não se sabe.
+    od, oskipped = to_rows(operating, sites, stall_codes=True)
+    od.to_csv(OUT_OPERATING, index=False)
+    print(f'{OUT_OPERATING}: {len(od)} postos ao serviço no OSM sem código no NAP '
+          f'({int((od.access == "customers").sum()) if len(od) else 0} só para clientes); '
+          f'{oskipped} ignorados por o NAP já ter o código')
+    return 0
+
+
+def to_rows(units, sites, stall_codes=False):
+    """The CSV rows of `units`, minus those with a code the NAP already has, and
+    how many were dropped for it. `stall_codes`: also read the codes on the
+    stalls (a station in service is often coded only on its charge_points)."""
     ext = set(sites.external_id)
     slat = pd.to_numeric(sites.latitude, errors='coerce').to_numpy()
     slon = pd.to_numeric(sites.longitude, errors='coerce').to_numpy()
     scity = sites.city.fillna('').to_numpy()
-
     rows, skipped = [], 0
     for u in units:
         s = u['src']
         t = s['tags']
-        refs = [x.strip() for k in ('ref', 'old_ref') for x in str(t.get(k, '')).split(';')]
+        own = [t] + (u['stalls'] if stall_codes else [])
+        refs = [x.strip() for x_t in own for k in ('ref', 'old_ref') for x in str(x_t.get(k, '')).split(';')]
         # O NAP também tem códigos com MOBI- (MOBI-CHV-00002): vale com ou sem.
         refs = [r for r in refs if CODE_RE.match(r)]
         refs += [r[5:] for r in refs if r.startswith('MOBI-')]
         name = t.get('name') or ''
-        codes = codes_of(*str(t.get('ref', '')).split(';'), name)
+        codes = codes_of(*[r for x_t in own for r in str(x_t.get('ref', '')).split(';')], name)
         d = dist_m(s['lat'], s['lon'], slat, slon)
         d = np.where(np.isnan(d), 1e12, d)
         if any(r in ext for r in refs + codes):
@@ -237,18 +366,13 @@ def main():
             'city': scity[near] if d[near] <= 3000 else '',
             'region': region(s['lon'], s['lat']), 'lat': round(s['lat'], 6), 'lon': round(s['lon'], 6),
             'lc': u['st'], 'npts': u['npts'], 'kw': kw, 'conns': '|'.join(sorted(conns)),
-            'osm': f"{s['type']}/{s['id']}", 'codes': '|'.join(codes),
+            'osm': element(s), 'stalls': '|'.join(u['els']), 'codes': '|'.join(codes),
+            'access': t.get('access', ''),
             'nap': sites.site_id.iloc[near] if close else '', 'nap_m': int(round(d[near])) if close else '',
         })
     df = pd.DataFrame(rows)
     df = df[df.region != 'OUTSIDE'] if len(df) else df
-    os.makedirs('data', exist_ok=True)
-    df.to_csv(OUT, index=False)
-    print(f'{OUT}: {len(df)} locais ({int((df.lc == "construction").sum()) if len(df) else 0} em construção, '
-          f'{int((df.lc == "planned").sum()) if len(df) else 0} planeados, '
-          f'{int((df.nap != "").sum()) if len(df) else 0} a ≤{NAP_M} m de um local do NAP); '
-          f'{skipped} ignorados por o NAP já ter o código')
-    return 0
+    return df, skipped
 
 
 if __name__ == '__main__':
