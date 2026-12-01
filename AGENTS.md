@@ -89,7 +89,7 @@ python3 -m http.server --directory site      # local preview
 - OSM tags charging sites two ways: `amenity=charging_station` (node or way) and `man_made=charge_point` (node, usually per post). A site's `ref` can be under either and no element has both, so filter by either. `charge_point` nodes usually carry the `payment:*`/`authentication:*` tags.
 
 ## Workflows and secrets
-- `refresh.yml` runs four times a day and has a weekly report; `pages.yml` deploys; `network-24h.yml` and `site-history.yml` are hourly; `agents.yml` follows the weekly report.
+- `refresh.yml` runs four times a day and has a weekly report; `pages.yml` deploys; `network-24h.yml` and `site-history.yml` are hourly; `agents.yml` follows the weekly report; `healthz.yml` checks AmpereArchive, ohmigo, CEME and Panoramax every 15 minutes and keeps one issue open while one fails.
 - A refresh publishes only after `pipeline_guard.py`, `model_parity.py` and `validate_site.py` pass.
 - `GITHUB_TOKEN` is read-only except for failure issues and the deploy; actions are pinned by SHA.
 - Full description, artifacts, secrets and PR checks: [docs/workflows.md](docs/workflows.md).

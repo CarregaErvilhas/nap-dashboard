@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Verificação externa dos serviços que alimentam e leem este repo.
+
+Cada serviço tem um /healthz, mas a plataforma (Zerops) só o lê para reiniciar
+o contentor: ninguém é avisado. O `healthz.yml` corre isto a cada 15 min e
+abre uma issue enquanto algum falhar (fecha-a quando tudo volta a ok).
+
+O que se verifica, e porquê assim:
+  - AmpereArchive: o /healthz não é público (sem subdomínio), por isso lê-se o
+    que ele publica no R2. `status.json.gz` com `publishedAt` recente = o
+    coletor está a ler o NAP. `manifest.json` com a tabela `polls` de cada hora
+    das últimas 24 h = as horas estão a fechar em Parquet. Uma hora que falha
+    fica em `raw/`, que o R2 apaga ao fim de 7 dias, por isso uma hora em falta
+    é o aviso que importa. O contador `rollOverFailures` não serviria: nunca
+    volta a zero.
+  - ohmigo: /healthz público; `status` é "ok" ou "degraded" e `problems` diz
+    porquê (público de propósito, sem o erro em bruto).
+  - CEME: /healthz é só "o processo está vivo" (não toca na BD; o /readyz de
+    fora responde `db: unknown`).
+  - Panoramax: /healthz (vivo) e /api/configuration, que lê o Postgres.
+  Nunca se pede o sitemap nem o photos.json do olh'o'posto: são leituras da
+  tabela inteira na D1.
+
+Só stdlib. Imprime uma linha por serviço (sem o JSON das respostas: os logs
+do repo são públicos) e escreve o mesmo em markdown com --report.
+
+Uso:
+    python3 scripts/healthz_check.py [--report FICHEIRO]
+        Sai com 0 se tudo estiver ok, 2 se algum serviço falhar, 1 se o
+        próprio script partir.
+"""
+import argparse
+import datetime as dt
+import gzip
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+
+ARCHIVE = 'https://ohm-age.ocarroeletrico.com/v1/PT'
+OHMIGO = 'https://ohmigo.ocarroeletrico.com/healthz'
+CEME = 'https://ceme.ocarroeletrico.com/healthz'
+PANORAMAX = 'https://panoramax.ocarroeletrico.com'
+
+# O coletor publica o estado a cada leitura (~1 min); o /healthz dele dá-se
+# por parado aos 15 min. Aqui há folga para atrasos da cache e do runner.
+STATUS_MAX_AGE = dt.timedelta(minutes=30)
+# Uma hora H fecha pouco depois de H+1:00 e só então entra no manifest. Duas
+# horas de folga cobrem uma conversão lenta ou um reinício a meio.
+MANIFEST_LAG_HOURS = 2
+MANIFEST_WINDOW_HOURS = 24
+# Tem um Parquet por hora, sempre (há uma leitura por minuto, com ou sem
+# mudanças); as outras tabelas têm horas vazias por natureza.
+HOURLY_TABLE = 'polls'
+
+USER_AGENT = 'nap-dashboard-healthz (+https://github.com/CarregaErvilhas/nap-dashboard)'
+TIMEOUT = 20
+ATTEMPTS = 3
+RETRY_WAIT = 20
+
+
+class Fetched:
+    def __init__(self, status, body):
+        self.status, self.body = status, body
+
+
+def fetch(url, attempts=ATTEMPTS, wait=RETRY_WAIT):
+    """GET com novas tentativas em erro de rede ou 5xx (um reinício na Zerops
+    ou um soluço da rede não deve abrir uma issue). Devolve o último Fetched,
+    ou None se nunca houve resposta."""
+    last = None
+    for i in range(attempts):
+        if i:
+            time.sleep(wait)
+        req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT})
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return Fetched(r.status, r.read())
+        except urllib.error.HTTPError as e:
+            last = Fetched(e.code, e.read())
+            if e.code < 500:
+                return last
+        except (urllib.error.URLError, TimeoutError, OSError):
+            last = None
+    return last
+
+
+def parse_time(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        t = dt.datetime.fromisoformat(value.replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    return t if t.tzinfo else None
+
+
+def json_of(body, gz=False):
+    try:
+        return json.loads(gzip.decompress(body) if gz else body)
+    except (ValueError, OSError):
+        return None
+
+
+def check_archive_status(doc, now):
+    """Problemas do status.json.gz do AmpereArchive ([] = ok)."""
+    if not isinstance(doc, dict):
+        return ['status.json.gz: not valid JSON']
+    published = parse_time(doc.get('publishedAt'))
+    if published is None:
+        return ['status.json.gz: no publishedAt']
+    age = now - published
+    if age > STATUS_MAX_AGE:
+        return [f'status.json.gz: last published {int(age.total_seconds() // 60)} min ago']
+    return []
+
+
+def missing_hours(files, now, table=HOURLY_TABLE):
+    """Horas (UTC) sem Parquet da `table` entre há MANIFEST_LAG_HOURS e
+    MANIFEST_WINDOW_HOURS antes disso."""
+    pat = re.compile(rf'table={re.escape(table)}/date=(\d{{4}}-\d{{2}}-\d{{2}})/part-(\d{{2}})\.parquet$')
+    have = set()
+    for key in files:
+        m = pat.search(key) if isinstance(key, str) else None
+        if m:
+            have.add(f'{m[1]}T{m[2]}')
+    top = now.replace(minute=0, second=0, microsecond=0) - dt.timedelta(hours=MANIFEST_LAG_HOURS)
+    hours = (top - dt.timedelta(hours=h) for h in range(MANIFEST_WINDOW_HOURS))
+    return sorted(h.strftime('%Y-%m-%dT%H') for h in hours if h.strftime('%Y-%m-%dT%H') not in have)
+
+
+def check_archive_manifest(doc, now):
+    if not isinstance(doc, dict) or not isinstance(doc.get('files'), list):
+        return ['manifest.json: not valid JSON or no files list']
+    gone = missing_hours(doc['files'], now)
+    if not gone:
+        return []
+    shown = ', '.join(f'{h}:00Z' for h in gone[:6]) + (' …' if len(gone) > 6 else '')
+    return [f'manifest.json: {len(gone)} hour(s) without a {HOURLY_TABLE} Parquet: {shown}']
+
+
+def check_ohmigo(res):
+    if res is None:
+        return ['/healthz: no answer']
+    if res.status != 200:
+        return [f'/healthz: HTTP {res.status}']
+    doc = json_of(res.body)
+    if not isinstance(doc, dict):
+        return ['/healthz: not valid JSON']
+    if doc.get('status') == 'ok':
+        return []
+    problems = [p for p in doc.get('problems') or [] if isinstance(p, str)]
+    return [f"status {doc.get('status')!r}: " + ('; '.join(problems) or 'no problems listed')]
+
+
+def check_alive(res, what):
+    if res is None:
+        return [f'{what}: no answer']
+    if res.status != 200:
+        return [f'{what}: HTTP {res.status}']
+    return []
+
+
+def run(now=None, get=fetch):
+    """[(serviço, [problemas])] para os quatro serviços."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    out = []
+
+    problems = []
+    res = get(f'{ARCHIVE}/status.json.gz')
+    if res is None or res.status != 200:
+        problems.append('status.json.gz: ' + ('no answer' if res is None else f'HTTP {res.status}'))
+    else:
+        problems += check_archive_status(json_of(res.body, gz=True), now)
+    res = get(f'{ARCHIVE}/manifest.json')
+    if res is None or res.status != 200:
+        problems.append('manifest.json: ' + ('no answer' if res is None else f'HTTP {res.status}'))
+    else:
+        problems += check_archive_manifest(json_of(res.body), now)
+    out.append(('AmpereArchive', problems))
+
+    out.append(('ohmigo', check_ohmigo(get(OHMIGO))))
+    out.append(('CEME', check_alive(get(CEME), '/healthz')))
+    out.append(('Panoramax', check_alive(get(f'{PANORAMAX}/healthz'), '/healthz')
+                + check_alive(get(f'{PANORAMAX}/api/configuration'), '/api/configuration')))
+    return out
+
+
+def report(results):
+    lines = []
+    for name, problems in results:
+        lines.append(f'- **{name}**: ' + ('ok' if not problems else 'FAIL: ' + '; '.join(problems)))
+    return '\n'.join(lines) + '\n'
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--report', help='escreve o resultado em markdown neste ficheiro')
+    args = ap.parse_args(argv)
+    results = run()
+    for name, problems in results:
+        print(f'{name}: ' + ('ok' if not problems else 'FAIL: ' + '; '.join(problems)))
+    if args.report:
+        with open(args.report, 'w', encoding='utf-8') as f:
+            f.write(report(results))
+    return 2 if any(p for _, p in results) else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
