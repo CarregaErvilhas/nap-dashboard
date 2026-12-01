@@ -342,13 +342,16 @@ def main():
             continue
         # Com o olh'o'posto em baixo, a ligada que já tinha. Uma referência
         # `panoramax=` alojada no nosso servidor cuja página ficou em cache
-        # como `api.panoramax.xyz` refresca-se para o nosso visualizador.
+        # como `api.panoramax.xyz` passa localmente para o nosso visualizador,
+        # sem precisar de novo pedido à API.
         o, n = old.get(r) or {}, live.get(r) or {}
         old_src = str(o.get('src', ''))
-        stale_oop_page = (r.startswith('panoramax:') and old_src.startswith(PANORAMAX_OOP + '/')
-                          and not str(o.get('page', '')).startswith(PANORAMAX_OOP + '/'))
-        if r not in live and old_src.startswith(OOP_THUMBS) and not stale_oop_page:
-            index[r] = old[r]
+        if r not in live and old_src.startswith(OOP_THUMBS):
+            if (r.startswith('panoramax:') and old_src.startswith(PANORAMAX_OOP + '/')
+                    and not str(o.get('page', '')).startswith(PANORAMAX_OOP + '/')):
+                index[r] = {**o, 'page': oop_viewer(r.split(':', 1)[1])}
+            else:
+                index[r] = o
             continue
         # Volta a descarregar quando a foto muda (`published`), quando passa a
         # vir de outro link (`thumb`; uma entrada antiga sem ele conta como
@@ -357,7 +360,7 @@ def main():
                                or o.get('location') != n.get('location'))
         if r.startswith('mapillary:'):
             index[r] = {'page': f'https://www.mapillary.com/app/?pKey={r.split(":", 1)[1]}', 'credit': 'Mapillary'}
-        elif not stale and not stale_oop_page and r in old and (old_src.startswith(OOP_THUMBS)
+        elif not stale and r in old and (old_src.startswith(OOP_THUMBS)
                                          or o.get('src') and os.path.exists(os.path.join(DIR, os.path.basename(o['src'])))):
             index[r] = old[r]
         else:

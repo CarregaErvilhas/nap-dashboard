@@ -235,24 +235,25 @@ class PanoramaxFallbackTest(unittest.TestCase):
             self.assertEqual(e['page'], f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=oop-1')
             self.assertEqual(os.listdir(cp.DIR), [])
 
-    def test_cached_federated_page_for_our_photo_is_refreshed_to_our_viewer(self):
-        ours = self.feature('oop-1', cp.PANORAMAX_OOP)
+    def test_cached_federated_page_for_our_photo_is_migrated_locally(self):
         with tempfile.TemporaryDirectory() as d, \
                 mock.patch.multiple(cp, DUMP=os.path.join(d, 'none.json'), MODEL_PHOTOS=os.path.join(d, 'none.json'),
                                     DIR=os.path.join(d, 'photos'), INDEX=os.path.join(d, 'photos.json')), \
                 mock.patch.object(cp, 'refs_in_dump', lambda _: ['panoramax:oop-1']), \
                 mock.patch.object(cp, 'olhaoposto', lambda: {}), mock.patch.object(cp, 'olhaoposto_others', lambda: {}), \
-                mock.patch.object(cp, 'panoramax', lambda ids: {'oop-1': cp.picture(ours, cp.oop_viewer('oop-1'))}), \
+                mock.patch.object(cp, 'panoramax', lambda *a, **k: (_ for _ in ()).throw(AssertionError(a))), \
                 mock.patch('builtins.print'):
             with open(cp.INDEX, 'w') as f:
                 json.dump({'panoramax:oop-1': {
                     'src': f'{cp.PANORAMAX_OOP}/api/pictures/oop-1/thumb.jpg',
                     'page': 'https://api.panoramax.xyz/#focus=pic&pic=oop-1',
+                    'credit': 'Ana',
                 }}, f)
             cp.main()
             with open(cp.INDEX) as f:
                 e = json.load(f)['panoramax:oop-1']
             self.assertEqual(e['page'], f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=oop-1')
+            self.assertEqual(e['credit'], 'Ana')
 
     def test_a_thumb_off_our_server_is_ignored(self):
         out, _ = self.run_with([], [self.feature('oop-1', 'https://elsewhere.example')])
