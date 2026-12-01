@@ -199,6 +199,9 @@ def in_service_units(items, used):
     may be matched to one of them.
     """
     stalls_o = [i for i in items if i['tags'].get('man_made') == 'charge_point']
+    # Arrays, not a loop over every stall per site: thousands of each.
+    la = np.array([s['lat'] for s in stalls_o])
+    lo = np.array([s['lon'] for s in stalls_o])
     out = []
     for p in items:
         t = p['tags']
@@ -207,10 +210,12 @@ def in_service_units(items, used):
         if t.get('access') not in OPEN_ACCESS or t.get('motorcar') != 'yes':
             continue
         if p['type'] == 'node':
-            inc = [s for s in stalls_o if dist_m(p['lat'], p['lon'], s['lat'], s['lon']) <= CLUSTER_M
-                   and same_network(t, s['tags'])]
+            near = np.flatnonzero(dist_m(p['lat'], p['lon'], la, lo) <= CLUSTER_M) if len(la) else []
+            inc = [stalls_o[k] for k in near if same_network(t, stalls_o[k]['tags'])]
         else:
-            inc = [s for s in stalls_o if inside(p['box'], s)]
+            b = p['box']
+            hit = ((la >= b[0] - SITE_PAD) & (la <= b[2] + SITE_PAD) & (lo >= b[1] - SITE_PAD) & (lo <= b[3] + SITE_PAD)) if len(la) else []
+            inc = [stalls_o[k] for k in np.flatnonzero(hit)]
             if not inc:
                 continue
         out.append(unit(p, 'operating', inc, max(capacity(t), len(inc), 1)))
