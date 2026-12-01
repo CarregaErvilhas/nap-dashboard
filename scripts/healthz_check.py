@@ -18,8 +18,8 @@ O que se verifica, e porquê assim:
   - CEME: /healthz é só "o processo está vivo" (não toca na BD; o /readyz de
     fora responde `db: unknown`).
   - Panoramax: /healthz (vivo) e /api/configuration, que lê o Postgres.
-  Nunca se pede o sitemap nem o photos.json do olh'o'posto: são leituras da
-  tabela inteira na D1.
+  Nunca se pede o sitemap nem a lista de fotos da API do olh'o'posto: são
+  leituras da tabela inteira na D1.
 
 Só stdlib. Imprime uma linha por serviço (sem o JSON das respostas: os logs
 do repo são públicos) e escreve o mesmo em markdown com --report.
