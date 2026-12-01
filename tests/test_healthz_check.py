@@ -1,0 +1,203 @@
+"""Testes do healthz_check.py, sem rede (o fetch é substituído).
+
+Corre com `python3 -m unittest discover -s tests` (só stdlib).
+"""
+import datetime as dt
+import gzip
+import json
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
+
+import healthz_check as hc  # noqa: E402
+
+NOW = dt.datetime(2026, 12, 1, 19, 40, tzinfo=dt.timezone.utc)
+
+
+def polls_keys(first, last):
+    """Chaves de manifest da tabela polls para cada hora de `first` a `last`."""
+    keys, h = [], first
+    while h <= last:
+        keys.append(f"v1/country=PT/table=polls/date={h:%Y-%m-%d}/part-{h:%H}.parquet")
+        h += dt.timedelta(hours=1)
+    return keys
+
+
+FULL = polls_keys(dt.datetime(2026, 11, 29, 0, tzinfo=dt.timezone.utc),
+                  dt.datetime(2026, 12, 1, 18, tzinfo=dt.timezone.utc))
+
+
+def fake_get(overrides=None):
+    status = {'country': 'PT', 'publishedAt': '2026-12-01T19:38:00.000Z', 'points': {}}
+    responses = {
+        f'{hc.ARCHIVE}/status.json.gz': hc.Fetched(200, gzip.compress(json.dumps(status).encode())),
+        f'{hc.ARCHIVE}/manifest.json': hc.Fetched(200, json.dumps({'files': FULL}).encode()),
+        hc.OHMIGO: hc.Fetched(200, b'{"ok":true,"status":"ok","problems":[]}'),
+        hc.CEME: hc.Fetched(200, b'{"ok":true}'),
+        f'{hc.PANORAMAX}/healthz': hc.Fetched(200, b'ok\n'),
+        f'{hc.PANORAMAX}/api/configuration': hc.Fetched(200, b'{}'),
+    }
+    responses.update(overrides or {})
+    return lambda url: responses[url]
+
+
+def failing(results):
+    return {name: problems for name, problems in results if problems}
+
+
+class ArchiveStatus(unittest.TestCase):
+    def test_fresh(self):
+        self.assertEqual(hc.check_archive_status({'publishedAt': '2026-12-01T19:20:00Z'}, NOW), [])
+
+    def test_stale(self):
+        (p,) = hc.check_archive_status({'publishedAt': '2026-12-01T19:00:00Z'}, NOW)
+        self.assertIn('40 min ago', p)
+
+    def test_missing_or_naive_time(self):
+        self.assertTrue(hc.check_archive_status({'publishedAt': None}, NOW))
+        self.assertTrue(hc.check_archive_status({'publishedAt': '2026-12-01T19:30:00'}, NOW))
+        self.assertTrue(hc.check_archive_status(None, NOW))
+
+
+class ArchiveManifest(unittest.TestCase):
+    def test_all_hours_present(self):
+        self.assertEqual(hc.check_archive_manifest({'files': FULL}, NOW), [])
+
+    def test_last_two_hours_not_required(self):
+        # Às 19:40 a hora mais recente exigida é 19:00 - 2 h = 17:00; a das
+        # 18:00 ainda pode estar a fechar.
+        files = [k for k in FULL if 'date=2026-12-01/part-18' not in k]
+        self.assertEqual(hc.check_archive_manifest({'files': files}, NOW), [])
+        files = [k for k in files if 'date=2026-12-01/part-17' not in k]
+        self.assertEqual(hc.missing_hours(files, NOW), ['2026-12-01T17'])
+
+    def test_one_stuck_hour_while_later_ones_close(self):
+        files = [k for k in FULL if 'date=2026-12-01/part-03' not in k]
+        (p,) = hc.check_archive_manifest({'files': files}, NOW)
+        self.assertIn('1 hour(s)', p)
+        self.assertIn('2026-12-01T03:00Z', p)
+
+    def test_hour_across_midnight(self):
+        files = [k for k in FULL if 'date=2026-11-30/part-23' not in k]
+        self.assertEqual(hc.missing_hours(files, NOW), ['2026-11-30T23'])
+
+    def test_other_tables_do_not_count(self):
+        other = [k.replace('table=polls', 'table=status_events') for k in FULL]
+        self.assertEqual(len(hc.missing_hours(other, NOW)), hc.MANIFEST_WINDOW_HOURS)
+
+    def test_bad_document(self):
+        self.assertTrue(hc.check_archive_manifest({'country': 'PT'}, NOW))
+
+
+class Ohmigo(unittest.TestCase):
+    def test_degraded_lists_problems(self):
+        res = hc.Fetched(200, b'{"ok":true,"status":"degraded","problems":["live: last refresh failed"]}')
+        self.assertEqual(hc.check_ohmigo(res), ["status 'degraded': live: last refresh failed"])
+
+    def test_problems_are_bounded(self):
+        doc = {'status': 'degraded', 'problems': ['x' * 500] * 9}
+        (p,) = hc.check_ohmigo(hc.Fetched(200, json.dumps(doc).encode()))
+        self.assertEqual(p.count('; '), hc.MAX_PROBLEMS - 1)
+        self.assertLess(len(p), hc.MAX_PROBLEMS * (hc.MAX_PROBLEM_LEN + 2) + 20)
+
+    def test_http_error_and_silence(self):
+        self.assertEqual(hc.check_ohmigo(hc.Fetched(503, b'')), ['/healthz: HTTP 503'])
+        self.assertEqual(hc.check_ohmigo(None), ['/healthz: no answer'])
+        self.assertEqual(hc.check_ohmigo(hc.Fetched(200, b'<html>')), ['/healthz: not valid JSON'])
+
+
+class Run(unittest.TestCase):
+    def test_all_ok(self):
+        results = hc.run(NOW, fake_get())
+        self.assertEqual([n for n, _ in results], ['AmpereArchive', 'ohmigo', 'CEME', 'Panoramax'])
+        self.assertEqual(failing(results), {})
+
+    def test_failures_are_per_service(self):
+        results = hc.run(NOW, fake_get({
+            f'{hc.PANORAMAX}/api/configuration': hc.Fetched(502, b''),
+            hc.CEME: None,
+        }))
+        self.assertEqual(failing(results), {
+            'CEME': ['/healthz: no answer'],
+            'Panoramax': ['/api/configuration: HTTP 502'],
+        })
+
+    def test_archive_not_gzip(self):
+        results = hc.run(NOW, fake_get({f'{hc.ARCHIVE}/status.json.gz': hc.Fetched(200, b'{}')}))
+        self.assertEqual(failing(results), {'AmpereArchive': ['status.json.gz: not valid JSON']})
+
+    def test_archive_truncated_gzip(self):
+        cut = gzip.compress(b'{"publishedAt": "2026-12-01T19:38:00Z"}')[:-6]
+        results = hc.run(NOW, fake_get({f'{hc.ARCHIVE}/status.json.gz': hc.Fetched(200, cut)}))
+        self.assertEqual(failing(results), {'AmpereArchive': ['status.json.gz: not valid JSON']})
+
+    def test_report_markdown(self):
+        text = hc.report([('CEME', []), ('ohmigo', ['/healthz: HTTP 503'])])
+        self.assertEqual(text, '- **CEME**: ok\n- **ohmigo**: FAIL: /healthz: HTTP 503\n')
+
+
+class Fetch(unittest.TestCase):
+    def patched(self, fake):
+        real = hc.urllib.request.urlopen
+        hc.urllib.request.urlopen = fake
+        self.addCleanup(setattr, hc.urllib.request, 'urlopen', real)
+
+    def test_cut_response_is_retried(self):
+        calls = []
+
+        class Cut:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def __init__(self, whole):
+                self.whole = whole
+
+            def read(self):
+                if not self.whole:
+                    raise hc.http.client.IncompleteRead(b'{"par')
+                return b'ok'
+
+        def fake(req, timeout):
+            calls.append(1)
+            return Cut(whole=len(calls) > 1)
+
+        self.patched(fake)
+        res = hc.fetch('https://example.invalid/', attempts=3, wait=0)
+        self.assertEqual((res.status, res.body, len(calls)), (200, b'ok', 2))
+
+    def test_4xx_is_not_retried(self):
+        calls = []
+
+        def fake(req, timeout):
+            calls.append(1)
+            raise hc.urllib.error.HTTPError(req.full_url, 404, 'Not Found', {}, None)
+
+        self.patched(fake)
+        self.assertEqual(hc.fetch('https://example.invalid/', attempts=3, wait=0).status, 404)
+        self.assertEqual(len(calls), 1)
+
+    def test_retries_then_gives_up(self):
+        calls = []
+
+        def boom(req, timeout):
+            calls.append(req.full_url)
+            raise hc.urllib.error.URLError('down')
+
+        real = hc.urllib.request.urlopen
+        hc.urllib.request.urlopen = boom
+        try:
+            self.assertIsNone(hc.fetch('https://example.invalid/', attempts=3, wait=0))
+        finally:
+            hc.urllib.request.urlopen = real
+        self.assertEqual(len(calls), 3)
+
+
+if __name__ == '__main__':
+    unittest.main()

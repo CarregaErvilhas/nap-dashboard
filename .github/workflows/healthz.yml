@@ -1,0 +1,92 @@
+name: Service health
+
+# A cada 15 min, scripts/healthz_check.py vê se os serviços de que este repo
+# depende (e que o leem) estão de pé: AmpereArchive (pelo que publica no R2),
+# ohmigo, CEME e Panoramax. A Zerops só lê os /healthz para reiniciar
+# contentores; sem isto, uma falha só se via ao olhar.
+#
+# Aviso por issue, como no refresh.yml: uma issue aberta por falha (com um
+# comentário quando o que falha muda) e fechada quando tudo volta a ok. O job
+# não falha por um serviço em baixo (seria um email a cada 15 min); só falha
+# se o próprio script partir.
+#
+# Mora aqui e não no Architecture porque o GitHub desliga os crons de um repo
+# público ao fim de 60 dias sem atividade, e este tem o commit do relatório
+# semanal. Corrida manual: Actions → Service health → Run workflow.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: healthz
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # O script demora no pior caso ~6,5 min (ver TIMEOUT em healthz_check.py).
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/healthz_check.py
+          sparse-checkout-cone-mode: false
+      # Só stdlib: o Python do runner chega (o ohm-age exige TLS 1.3, que o
+      # OpenSSL do Ubuntu tem).
+      - name: Check
+        id: check
+        run: |
+          set +e
+          python3 scripts/healthz_check.py --report "$RUNNER_TEMP/report.md"
+          code=$?
+          set -e
+          case $code in
+            0) echo "state=ok" >> "$GITHUB_OUTPUT" ;;
+            2) echo "state=failing" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$code" ;;
+          esac
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ steps.check.outputs.state }}
+        run: |
+          title="Service health check failing"
+          # Marca os relatórios deste workflow: a comparação ignora comentários
+          # de pessoas, e só uma issue aberta pelo github-actions com a marca
+          # conta como a deste aviso.
+          marker="<!-- healthz-report -->"  # igual nos dois --jq em baixo
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          report=$(cat "$RUNNER_TEMP/report.md")
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --app github-actions \
+                   --search "\"$title\" in:title" --json number,body \
+                   --jq '[.[] | select(.body | contains("<!-- healthz-report -->"))][0].number // empty')
+          if [ "$STATE" = ok ]; then
+            if [ -n "$open" ]; then
+              gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "All services ok again: $run"
+            fi
+            exit 0
+          fi
+          if [ -z "$open" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
+              --body "$(printf '%s\n%s\nFirst failed run: %s\n\nClosed by the first run where everything is ok. Checks: `scripts/healthz_check.py`.\n' "$marker" "$report" "$run")"
+            exit 0
+          fi
+          # Já aberta: só comenta quando muda a lista de serviços em falha, para
+          # não haver um email a cada 15 min (o detalhe, como os minutos desde
+          # a última publicação ou as horas em falta, muda em cada corrida).
+          last=$(gh issue view "$open" --repo "$GITHUB_REPOSITORY" --json body,comments \
+                   --jq '([.comments[] | select(.body | contains("<!-- healthz-report -->"))] | last | .body) // .body')
+          failing() { grep -o '^- \*\*[^*]*\*\*: FAIL' <<<"$1" || true; }
+          if [ "$(failing "$last")" != "$(failing "$report")" ]; then
+            gh issue comment "$open" --repo "$GITHUB_REPOSITORY" \
+              --body "$(printf '%s\n%s\nRun: %s\n' "$marker" "$report" "$run")"
+          else
+            echo "issue #$open já aberta com este resultado; esta corrida: $run"
+          fi

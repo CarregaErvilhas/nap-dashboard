@@ -10,6 +10,18 @@
 - `GITHUB_TOKEN` is read-only everywhere except `issues: write` (failure issues) and what `pages.yml` needs to deploy.
 - Actions are pinned by SHA (Dependabot bumps them).
 
+## Service health (`healthz.yml`)
+
+- Every 15 minutes `scripts/healthz_check.py` checks the services this repo feeds and reads. Zerops reads their `/healthz` only to restart a container, so without this a failure shows only when someone looks.
+  - **AmpereArchive**: its `/healthz` isn't public, so the check reads what it publishes on R2. `v1/PT/status.json.gz` must have a `publishedAt` under 30 minutes old (the collector is reading the NAP). `v1/PT/manifest.json` must list a `polls` Parquet for each of the 24 hours ending two hours ago (hours are closing). An hour that fails to convert stays in `raw/`, which R2 deletes after 7 days, so a missing hour is the alert that matters. `polls` has a file every hour; the other tables have empty hours.
+  - **ohmigo**: the public `/healthz`, which must say `status: "ok"`. Its `problems` list says why it's degraded.
+  - **CEME**: `/healthz`, liveness only (it doesn't touch the database).
+  - **Panoramax**: `/healthz` and `/api/configuration`, which reads Postgres.
+  - Never olh'o'posto's sitemap or its API's photo list: each is a full read of a D1 table.
+- Each request is retried up to three times (15 s timeout, 10 s apart) on a network error, a cut response or a 5xx, so a restart doesn't raise an alert; the worst case for the whole check is about 6.5 minutes, inside the job's 15. The log prints one line per service, never the responses (the logs are public).
+- A failure opens one issue ("Service health check failing"), comments on it only when the set of failing services changes, and the first all-ok run closes it. Its reports carry a `<!-- healthz-report -->` marker: only an issue opened by `github-actions` with it counts, and people's comments on it are ignored when comparing. The job itself fails only when the script breaks.
+- It lives here, not in `Architecture`, because GitHub turns off the schedule of a public repo after 60 days without activity, and the weekly report commits here.
+
 ## Basemap on Cloudflare R2
 
 - R2 `basemap`: location hint WEUR, no jurisdiction (public OSM data); public only through the custom domain `maptiles.ocarroeletrico.com`, minimum TLS 1.3 (as `pictures.*`: Android 9 and older can't open the detailed map and get the fallback message).
