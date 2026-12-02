@@ -130,7 +130,8 @@
     AC: { cars: [3.7, 7.4, 11], rows: [['AC slow (<22kW)', 'sessAc0'], ['AC/DC 22-50kW', 'sessAc1']] },
     DC: { cars: [25, 50, 100], rows: [['AC/DC 22-50kW', 'sessDc1'], ['DC fast 50-150kW', 'sessDc2'], ['DC ultra 150-350kW', 'sessDc3'], ['DC ultra (>=350kW)', 'sessDc4']] }
   };
-  function current(p) { return /CCS|CHAdeMO/i.test(p.connectors || '') ? 'DC' : p.connectors ? 'AC' : null; }
+  // MCS is DC too (as in find.js): without it an MCS-only socket landed in the AC rows.
+  function current(p) { return /CCS|CHAdeMO|MCS/i.test(p.connectors || '') ? 'DC' : p.connectors ? 'AC' : null; }
   function napKw(p) { return p.kw_src === 'osm' && p.nap_kw != null ? p.nap_kw : p.kw; }
   function median(xs) {
     if (!xs.length) return null;

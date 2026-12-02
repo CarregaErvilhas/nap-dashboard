@@ -67,12 +67,40 @@ jobs:
           python3 scripts/stage_network.py "$RUNNER_TEMP/network.zip" site public
       # As páginas a partir desses dados e dos assets da main, com a origem do
       # estado ao vivo da variável do repo (CSP e meta), como no refresh.
-      - name: Render and validate the site
+      - name: Render the site
         env:
           AMPERE_ARCHIVE_URL: ${{ vars.AMPERE_ARCHIVE_URL }}
+        run: python3 scripts/build_site.py
+      # A lista "Nas últimas 24 horas" da Rede: o artifact "network-24h" mais
+      # recente de uma corrida do network-24h.yml na main (mesmos filtros do
+      # network acima). Entra antes do validate_site.py para ser validada com o
+      # resto do site; sem ela fica o data/changes.json vazio de build_site.py.
+      - name: Stage last 24 h of changes
+        # Uma falha aqui (gh api, unzip) nunca trava o deploy: fica o vazio.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_ID: ${{ github.repository_id }}
         run: |
-          python3 scripts/build_site.py
-          python3 scripts/validate_site.py
+          set -euo pipefail
+          id=$(bash scripts/pick_artifact.sh network-24h network-24h.yml)
+          if [ -z "$id" ]; then echo "::warning::sem artifact network-24h"; exit 0; fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/n24.zip"
+          unzip -p "$RUNNER_TEMP/n24.zip" > "$RUNNER_TEMP/changes.json"
+          if [ "$(stat -c %s "$RUNNER_TEMP/changes.json")" -lt 2000000 ] && \
+             python3 -c '
+          import json, sys
+          def no_nan(c): raise ValueError(c)
+          d = json.load(open(sys.argv[1]), parse_constant=no_nan)
+          assert d.get("schema") == 1 and d.get("to")
+          ' "$RUNNER_TEMP/changes.json"; then
+            cp "$RUNNER_TEMP/changes.json" site/data/changes.json
+            echo "network-24h: artifact $id"
+          else
+            echo "::warning::network-24h: artifact $id inválido, fica o vazio"
+          fi
+      - name: Validate the site
+        run: python3 scripts/validate_site.py
       - name: Stage site
         run: |
           mkdir -p public
@@ -129,33 +157,6 @@ jobs:
           mkdir -p public/.well-known
           printf 'Contact: mailto:info@ocarroeletrico.com\nExpires: %s\nCanonical: https://postos.ocarroeletrico.com/.well-known/security.txt\nPreferred-Languages: pt, en\n' \
             "$(date -u -d '+180 days' +%Y-%m-%dT%H:%M:%SZ)" > public/.well-known/security.txt
-      # A lista "Nas últimas 24 horas" da Rede: o artifact "network-24h" mais
-      # recente de uma corrida do network-24h.yml na main (mesmos filtros do
-      # network acima). Só passa JSON válido com menos de 2 MB; sem ele fica o
-      # data/changes.json vazio do repo, e a página esconde a lista.
-      - name: Stage last 24 h of changes
-        # Uma falha aqui (gh api, unzip) nunca trava o deploy: fica o vazio.
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO_ID: ${{ github.repository_id }}
-        run: |
-          id=$(bash scripts/pick_artifact.sh network-24h network-24h.yml)
-          if [ -z "$id" ]; then echo "::warning::sem artifact network-24h"; exit 0; fi
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/n24.zip"
-          unzip -p "$RUNNER_TEMP/n24.zip" > "$RUNNER_TEMP/changes.json"
-          if [ "$(stat -c %s "$RUNNER_TEMP/changes.json")" -lt 2000000 ] && \
-             python3 -c '
-          import json, sys
-          def no_nan(c): raise ValueError(c)
-          d = json.load(open(sys.argv[1]), parse_constant=no_nan)
-          assert d.get("schema") == 1 and d.get("to")
-          ' "$RUNNER_TEMP/changes.json"; then
-            cp "$RUNNER_TEMP/changes.json" public/data/changes.json
-            echo "network-24h: artifact $id"
-          else
-            echo "::warning::network-24h: artifact $id inválido, fica o vazio"
-          fi
       # O histórico de uso por posto do Procurar (uso.js): o artifact "site-history"
       # mais recente de uma corrida do site-history.yml na main (mesmos filtros
       # acima). Só passa se tiver os 256 data/sites/<xx>.json.gz, cada um JSON
@@ -190,6 +191,18 @@ jobs:
           else
             echo "::warning::site-history: artifact $id inválido, fica de fora"
           fi
+      # O validate_site.py viu site/; o que veio depois (share pages, fotos,
+      # changes.json, data/sites/) passou só pelas verificações de cada step.
+      # Última barreira sobre public/ inteiro: o upload-pages-artifact segue
+      # links simbólicos (tar --dereference), por isso nenhum pode sair, nem
+      # ficheiros especiais ou enormes.
+      - name: Check the staged site
+        run: |
+          set -euo pipefail
+          bad=$(find public ! -type f ! -type d | head -5)
+          if [ -n "$bad" ]; then echo "::error::public/ tem links ou ficheiros especiais: $bad"; exit 1; fi
+          big=$(find public -type f -size +25M | head -5)
+          if [ -n "$big" ]; then echo "::error::public/ tem ficheiros acima de 25 MB: $big"; exit 1; fi
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: public

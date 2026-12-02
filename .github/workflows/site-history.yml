@@ -59,13 +59,18 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO_ID: ${{ github.repository_id }}
         run: |
-          rid=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow site-history.yml --branch main --status success \
-            --limit 1 --json databaseId --jq '.[0].databaseId // empty')
-          if [ -z "$rid" ]; then echo "sem corrida anterior"; exit 0; fi
-          gh run download "$rid" --repo "$GITHUB_REPOSITORY" -n site-history -D "$RUNNER_TEMP/prev"
+          set -euo pipefail
+          id=$(bash scripts/pick_artifact.sh site-history site-history.yml)
+          if [ -z "$id" ]; then echo "sem artifact site-history anterior"; exit 0; fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/prev.zip"
+          rm -rf "$RUNNER_TEMP/prev" && mkdir -p "$RUNNER_TEMP/prev"
+          unzip -q "$RUNNER_TEMP/prev.zip" 'state/*' -d "$RUNNER_TEMP/prev"
+          bad=$(find "$RUNNER_TEMP/prev/state" ! -type f ! -type d | head -5)
+          if [ -n "$bad" ]; then echo "::warning::site-history prev/state tem links ou ficheiros especiais: $bad"; exit 1; fi
           mkdir -p data && cp -R "$RUNNER_TEMP/prev/state" data/site_history_state
-          echo "estado da corrida $rid"
+          echo "estado do artifact $id"
       - name: Build
         env:
           AMPERE_ARCHIVE_URL: ${{ vars.AMPERE_ARCHIVE_URL }}

@@ -370,8 +370,10 @@
     // /photos/ is same-origin).
     var img = el('img', { src: p.src, alt: caption, loading: 'lazy', decoding: 'async', crossorigin: 'anonymous', referrerpolicy: 'no-referrer',
       onerror: function () { var f = img.parentNode; if (f && f.parentNode) f.parentNode.removeChild(f); } });
+    // Links come from sites.json and the live JSON: only https ones (https()).
+    var page = https(p.page);
     return el('figure', { class: 'photo' }, img,
-      el('figcaption', { class: 'small muted' }, cap.join(' · ') + ' ', p.page ? el('a', { href: p.page, rel: 'noopener noreferrer', target: '_blank' }, '↗') : null));
+      el('figcaption', { class: 'small muted' }, cap.join(' · ') + ' ', page ? el('a', { href: page, rel: 'noopener noreferrer', target: '_blank' }, '↗') : null));
   }
   // olh'o'posto (OOP) is the community photo site for these same chargers: its
   // station page has the photos and their static links, and its main photo is
@@ -382,7 +384,7 @@
     var figs = [], links = [], more = [], maps = {};
     (s.ph || []).forEach(function (p) {
       if (p.src) figs.push(figure(p, t('phSite')));
-      else if (p.page) links.push(ext(p.page, t('phLink', { src: p.credit || 'Mapillary' })));
+      else if (https(p.page)) links.push(ext(p.page, t('phLink', { src: p.credit || 'Mapillary' })));
       // One link per photo on the map (the same photo can be the station's and a socket's).
       var pic = p.src && OOP_MAP.test(p.map || '') && (/[?&]pic=([^&]+)/.exec(p.map) || [])[1];
       if (pic && !maps[pic]) {
@@ -417,7 +419,8 @@
     return oopLive[path];
   }
   function lic(code) { return code === 'CC-BY-SA-4.0' ? 'CC BY-SA 4.0' : code; }
-  // Only images from our two hosts, only https links: anything else is dropped.
+  // Only images from our two hosts, only https links: anything else is dropped
+  // (also used by figure() and photos() for sites.json's links).
   function https(u) { return typeof u === 'string' && /^https:\/\//.test(u) ? u : undefined; }
   function ours(list) { return list.filter(function (p) { return OOP_IMG.test(p.src || ''); }); }
   // The static link with ?v=: a new main photo is a new URL for the browser.
