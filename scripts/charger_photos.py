@@ -48,11 +48,14 @@ Só stdlib.
 """
 import hashlib
 import html
+import ipaddress
 import json
 import os
 import re
+import socket
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -108,16 +111,81 @@ def versioned(thumb, photo_id):
 KEEP = ('src', 'credit', 'license', 'page', 'taken', 'map', 'published', 'site', 'location', 'main', 'thumb')
 
 
+# Teto de qualquer resposta (o /api/v1/photos.json do olh'o'posto é o maior, bem abaixo).
+MAX_RESPONSE = 50_000_000
+
+
+def _global_ip(addr):
+    ip = ipaddress.ip_address(str(addr).split('%', 1)[0])
+    v4 = getattr(ip, 'ipv4_mapped', None)
+    return ip.is_global and not ip.is_multicast and (v4 is None or (v4.is_global and not v4.is_multicast))
+
+
+def safe_url(url):
+    """Só https na porta padrão, sem credenciais e só para IPs públicos: as
+    miniaturas vêm de catálogos de terceiros e não devem levar o runner a redes
+    internas nem a outros esquemas."""
+    u = urllib.parse.urlparse(str(url))
+    if u.scheme.lower() != 'https' or u.username is not None or u.password is not None or u.port not in (None, 443):
+        raise ValueError(f'URL recusado: {str(url)[:80]}')
+    host = (u.hostname or '').rstrip('.').lower()
+    if not host or host == 'localhost' or host.endswith(('.localhost', '.local', '.internal')):
+        raise ValueError(f'host recusado: {host[:80]}')
+    try:
+        if not _global_ip(host):
+            raise ValueError(f'IP privado recusado: {host}')
+        return
+    except ValueError as e:
+        if 'IP privado recusado' in str(e):
+            raise
+    for info in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM):
+        if not _global_ip(info[4][0]):
+            raise ValueError(f'host resolve para IP privado: {host}')
+
+
+class HttpsOnly(urllib.request.HTTPRedirectHandler):
+    """Só segue redirects para https público."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urllib.parse.urljoin(req.full_url, str(newurl))
+        try:
+            safe_url(target)
+        except (ValueError, OSError) as e:
+            raise urllib.error.HTTPError(req.full_url, code, f'redirect recusado: {e}', headers, fp) from e
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+OPENER = urllib.request.build_opener(HttpsOnly)
+
+
 def get(url, tries=3):
+    safe_url(url)
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-                return r.read()
+            with OPENER.open(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                b = r.read(MAX_RESPONSE + 1)
+                if len(b) > MAX_RESPONSE:
+                    raise ValueError(f'resposta acima de {MAX_RESPONSE} bytes: {url[:80]}')
+                return b
         except urllib.error.HTTPError as e:
             # O Commons responde 429 a quem pede depressa: espera e tenta outra vez.
             if e.code not in (429, 500, 502, 503) or i == tries - 1:
                 raise
             time.sleep(10 * (i + 1))
+
+
+def kept(m, src=None):
+    """Os campos de KEEP com valor, `src` primeiro. `page` e `map` vão para um
+    href no site: só ficam se forem https sem espaços nem caracteres de controlo."""
+    out = {'src': src} if src else {}
+    for k in KEEP:
+        v = m.get(k)
+        if not v or k in out:
+            continue
+        if k in ('page', 'map') and (not str(v).startswith('https://') or re.search(r'[\s\x00-\x1f]', str(v))):
+            continue
+        out[k] = v
+    return out
 
 
 def file_id(ref):
@@ -338,7 +406,7 @@ def main():
     for r in refs:
         # As do olh'o'posto: o link direto, nada a descarregar.
         if r in live and live[r].get('src'):
-            index[r] = {k: live[r][k] for k in KEEP if live[r].get(k)}
+            index[r] = kept(live[r])
             continue
         # Com o olh'o'posto em baixo, a ligada que já tinha. Uma referência
         # `panoramax=` alojada no nosso servidor cuja página ficou em cache
@@ -381,7 +449,7 @@ def main():
             continue
         # Um `panoramax=` do OSM que está no nosso Panoramax: ligada, como as do olh'o'posto.
         if m['thumb'].startswith(OOP_THUMBS):
-            index[r] = {'src': m['thumb'], **{k: m[k] for k in KEEP if k != 'src' and m.get(k)}}
+            index[r] = kept(m, m['thumb'])
             continue
         try:
             b = get(m['thumb'])
@@ -395,7 +463,7 @@ def main():
         name = f'{file_id(r)}.jpg'
         with open(os.path.join(DIR, name), 'wb') as f:
             f.write(b)
-        index[r] = {'src': f'photos/{name}', **{k: m[k] for k in KEEP if k != 'src' and m.get(k)}}
+        index[r] = kept(m, f'photos/{name}')
         time.sleep(0.5)
     # O que já não é referido sai da pasta: o artifact leva só o que se usa
     # (também as cópias antigas das do olh'o'posto, agora ligadas).

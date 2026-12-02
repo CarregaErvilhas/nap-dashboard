@@ -11,10 +11,16 @@ Limiares são folgados face aos valores saudáveis atuais (sites ~8.4k, join 90%
 DGEG OPC 154/CEME 46, match registo 97%) — pegam quedas do tipo "formato mudou",
 não flutuações legítimas.
 
+Com o painel Histórico (data/archive_stats.json, opcional), também exige
+`coverage.anchor_mismatch == 0` (docs/archive.md): um snapshot diário que não
+bate com o primeiro evento a seguir quer dizer que o instante do snapshot foi
+mal deduzido e as contas do painel saem erradas.
+
 Uso (da raiz):  python3 scripts/pipeline_guard.py
---skip=join,dgeg_opc  (ou env GUARD_SKIP) ignora checks pontuais numa corrida
-manual de recuperação. Só stdlib + pandas.
+--skip=join,dgeg_opc,anchor  (ou env GUARD_SKIP) ignora checks pontuais numa
+corrida manual de recuperação. Só stdlib + pandas.
 """
+import json
 import os
 import sys
 
@@ -100,6 +106,25 @@ def main():
     except FileNotFoundError:
         print('FAIL  data/nap_opc_registry.csv em falta', file=sys.stderr)
         ok = False
+
+    # --- AmpereArchive: o snapshot diário bate com o 1.º evento a seguir. Sem
+    # o ficheiro (arquivo em baixo ou sem AMPERE_ARCHIVE_URL) o painel sai
+    # escondido e não há nada a verificar. ---
+    if 'anchor' in skip:
+        print('SKIP  anchor')
+    else:
+        try:
+            with open('data/archive_stats.json', encoding='utf-8') as f:
+                cov = json.load(f).get('coverage') or {}
+            bad = cov.get('anchor_mismatch')
+            passed = isinstance(bad, int) and not isinstance(bad, bool) and bad == 0
+            ok = ok and passed
+            print(f'{"PASS" if passed else "FAIL"}  {"anchor":15s} = {bad}/{cov.get("anchor_checked")} (máx 0)')
+        except FileNotFoundError:
+            print('SKIP  anchor (sem data/archive_stats.json)')
+        except (ValueError, AttributeError) as e:
+            print(f'FAIL  data/archive_stats.json ilegível ({e})', file=sys.stderr)
+            ok = False
 
     # --- hubs com o mesmo nome a menos de 1 km (hubs.py): só avisa, nunca
     # falha. Resolve-se no OSM ou no assets/hubs_manual.json. As duas faixas

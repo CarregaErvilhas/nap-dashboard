@@ -469,6 +469,7 @@ jobs:
         with:
           client-id: ${{ vars.PUSH_APP_CLIENT_ID }}
           private-key: ${{ secrets.PUSH_APP_PRIVATE_KEY }}
+          repositories: nap-dashboard
           permission-contents: write
       - name: Commit refreshed deliverables
         env:

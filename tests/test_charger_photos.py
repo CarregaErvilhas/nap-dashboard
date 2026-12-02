@@ -276,5 +276,44 @@ class PanoramaxFallbackTest(unittest.TestCase):
         ])
 
 
+class SafeFetchTest(unittest.TestCase):
+    """Só https público, nos pedidos e nos links que vão para o site."""
+
+    def _dns(self, ip):
+        return lambda host, port, **kw: [(cp.socket.AF_INET, cp.socket.SOCK_STREAM, 6, '', (ip, port))]
+
+    def test_get_refuses_non_https_and_private_targets(self):
+        bad = (
+            'file:///etc/passwd', 'http://169.254.169.254/', 'ftp://x/y.jpg', 'javascript:alert(1)',
+            'https://127.0.0.1/a.jpg', 'https://169.254.169.254/latest', 'https://[::1]/a.jpg',
+            'https://localhost/a.jpg', 'https://u:p@example.org/a.jpg', 'https://example.org:8443/a.jpg',
+        )
+        for url in bad:
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                cp.get(url)
+        with mock.patch.object(cp.socket, 'getaddrinfo', self._dns('10.0.0.1')):
+            with self.assertRaises(ValueError):
+                cp.get('https://internal.example.org/a.jpg')
+
+    def test_redirect_checks_scheme_and_ip(self):
+        req = cp.urllib.request.Request('https://example.org/a.jpg')
+        with self.assertRaises(cp.urllib.error.HTTPError):
+            cp.HttpsOnly().redirect_request(req, None, 302, 'Found', {}, 'http://10.0.0.1/a.jpg')
+        with mock.patch.object(cp.socket, 'getaddrinfo', self._dns('10.0.0.1')):
+            with self.assertRaises(cp.urllib.error.HTTPError):
+                cp.HttpsOnly().redirect_request(req, None, 302, 'Found', {}, 'https://internal.example.org/a.jpg')
+        with mock.patch.object(cp.socket, 'getaddrinfo', self._dns('93.184.216.34')):
+            ok = cp.HttpsOnly().redirect_request(req, None, 302, 'Found', {}, 'https://example.org/b.jpg')
+            self.assertEqual(ok.full_url, 'https://example.org/b.jpg')
+
+    def test_kept_drops_unsafe_links(self):
+        m = {'thumb': 'https://x/t.jpg', 'credit': 'Ana', 'page': 'javascript:alert(1)', 'map': 'http://x/m', 'license': None}
+        self.assertEqual(cp.kept(m, 'photos/a.jpg'), {'src': 'photos/a.jpg', 'credit': 'Ana', 'thumb': 'https://x/t.jpg'})
+        m['page'] = 'https://example.org/a\nb'
+        self.assertNotIn('page', cp.kept(m))
+        m['page'] = 'https://commons.wikimedia.org/wiki/File:A.jpg'
+        self.assertEqual(cp.kept(m)['page'], m['page'])
+
+
 if __name__ == '__main__':
     unittest.main()
