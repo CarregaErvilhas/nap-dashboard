@@ -69,6 +69,14 @@ class ShardAndIds(unittest.TestCase):
         self.assertEqual(sh.days_to_do(meta, avail, '2026-11-20'), ['2026-11-21', '2026-11-22', '2026-11-23'])
         self.assertEqual(sh.days_to_do({'days': {}, 'closed': []}, avail, '2026-11-22'), ['2026-11-22', '2026-11-23'])
 
+    def test_check_country(self):
+        self.assertEqual(sh.check_country('PT'), 'PT')
+        for bad in ('pt', 'PT/..', '../etc', '', 'PRT', 'P1', None):
+            with self.assertRaises(ValueError):
+                sh.check_country(bad)
+        with self.assertRaises(SystemExit):
+            sh.main(['--country', '../etc', '--root', 'nope'])
+
 
 @unittest.skipUnless(HAVE_DUCKDB, 'duckdb')
 class Cells(unittest.TestCase):

@@ -81,27 +81,33 @@ jobs:
 
       - name: Extract Portugal (z0-14)
         if: steps.build.outputs.current != steps.build.outputs.out || inputs.force
+        env:
+          BUILD_KEY: ${{ steps.build.outputs.key }}
+          OUT_FILE: ${{ steps.build.outputs.out }}
         run: |
           set -euo pipefail
           python3 scripts/basemap_region.py data/basemap_region.geojson
-          "$RUNNER_TEMP/pmtiles" extract "https://build.protomaps.com/${{ steps.build.outputs.key }}" \
-            "data/${{ steps.build.outputs.out }}" --region=data/basemap_region.geojson --maxzoom=14
-          "$RUNNER_TEMP/pmtiles" verify "data/${{ steps.build.outputs.out }}"
-          size=$(stat -c %s "data/${{ steps.build.outputs.out }}")
+          "$RUNNER_TEMP/pmtiles" extract "https://build.protomaps.com/$BUILD_KEY" \
+            "data/$OUT_FILE" --region=data/basemap_region.geojson --maxzoom=14
+          "$RUNNER_TEMP/pmtiles" verify "data/$OUT_FILE"
+          size=$(stat -c %s "data/$OUT_FILE")
           echo "tamanho: $size bytes"
           [ "$size" -ge "$MIN_BYTES" ] || { echo "::error::extrato pequeno demais ($size)"; exit 1; }
           [ "$size" -le "$MAX_BYTES" ] || { echo "::error::extrato acima de $MAX_BYTES: o CDN deixa de o guardar (baixar o zoom ou apertar a região)"; exit 1; }
 
       - name: Upload and switch current.json
         if: steps.build.outputs.current != steps.build.outputs.out || inputs.force
+        env:
+          BUILD_KEY: ${{ steps.build.outputs.key }}
+          OUT_FILE: ${{ steps.build.outputs.out }}
         run: |
           set -euo pipefail
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          out="${{ steps.build.outputs.out }}"
+          out="$OUT_FILE"
           aws s3 cp "data/$out" "s3://$BUCKET/$out" --endpoint-url "$ep" \
             --content-type application/octet-stream --cache-control "public, max-age=2592000, immutable" --only-show-errors
           # O ponteiro só muda depois de o ficheiro estar inteiro no bucket.
-          printf '{"pmtiles":"%s","build":"%s"}\n' "$out" "${{ steps.build.outputs.key }}" > data/current.json
+          printf '{"pmtiles":"%s","build":"%s"}\n' "$out" "$BUILD_KEY" > data/current.json
           aws s3 cp data/current.json "s3://$BUCKET/current.json" --endpoint-url "$ep" \
             --content-type application/json --cache-control no-store --only-show-errors
           curl -fsS https://maptiles.ocarroeletrico.com/current.json

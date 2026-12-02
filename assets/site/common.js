@@ -244,18 +244,69 @@
   }
   // A JSON file, 15 s at most, no cookies, no referrer. A .json.gz may arrive
   // still gzipped (served as a file, not with Content-Encoding).
+  var MAX_JSON_BYTES = 16 * 1024 * 1024;
+  function gunzipCapped(u) {
+    if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('no DecompressionStream'));
+    var stream = new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));
+    var reader = stream.getReader();
+    var chunks = [], total = 0;
+    function step() {
+      return reader.read().then(function (res) {
+        if (res.done) {
+          var out = new Uint8Array(total), pos = 0;
+          chunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
+          return JSON.parse(new TextDecoder().decode(out));
+        }
+        total += res.value.byteLength;
+        if (total > MAX_JSON_BYTES) {
+          return reader.cancel().catch(function () {}).then(function () { throw new Error('response too large'); });
+        }
+        chunks.push(res.value);
+        return step();
+      });
+    }
+    return step();
+  }
+  function readCapped(r) {
+    var rawLen = r.headers && r.headers.get && r.headers.get('content-length');
+    var len = rawLen ? Number(rawLen) : NaN;
+    if (isFinite(len) && len > MAX_JSON_BYTES) {
+      if (r.body && typeof r.body.cancel === 'function') r.body.cancel().catch(function () {});
+      return Promise.reject(new Error('response too large'));
+    }
+    if (!r.body || typeof r.body.getReader !== 'function') {
+      return r.arrayBuffer().then(function (buf) {
+        if (buf.byteLength > MAX_JSON_BYTES) throw new Error('response too large');
+        return new Uint8Array(buf);
+      });
+    }
+    var reader = r.body.getReader();
+    var chunks = [], total = 0;
+    function step() {
+      return reader.read().then(function (res) {
+        if (res.done) {
+          var out = new Uint8Array(total), pos = 0;
+          chunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
+          return out;
+        }
+        total += res.value.byteLength;
+        if (total > MAX_JSON_BYTES) {
+          return reader.cancel().catch(function () {}).then(function () { throw new Error('response too large'); });
+        }
+        chunks.push(res.value);
+        return step();
+      });
+    }
+    return step();
+  }
   function fetchJson(url, cache) {
     if (typeof fetch !== 'function') return Promise.reject(new Error('no fetch'));
     var ctl = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = ctl && setTimeout(function () { ctl.abort(); }, 15000);
     return fetch(url, { signal: ctl ? ctl.signal : undefined, credentials: 'omit', referrerPolicy: 'no-referrer', cache: cache || 'default' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
-      .then(function (buf) {
-        var u = new Uint8Array(buf);
-        if (u[0] === 0x1f && u[1] === 0x8b) {
-          if (typeof DecompressionStream !== 'function') throw new Error('no DecompressionStream');
-          return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
-        }
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return readCapped(r); })
+      .then(function (u) {
+        if (u[0] === 0x1f && u[1] === 0x8b) return gunzipCapped(u);
         return JSON.parse(new TextDecoder().decode(u));
       })
       .finally(function () { if (timer) clearTimeout(timer); });

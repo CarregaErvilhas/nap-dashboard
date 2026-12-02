@@ -1,9 +1,13 @@
-from lxml import etree
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from xml_safe import safe_parse_xml  # noqa: E402
 
 xs = 'http://www.w3.org/2001/XMLSchema'
 
 def extract(path, names):
-    tree = etree.parse(path)
+    tree = safe_parse_xml(path)
     out = {}
     for el in tree.iter('{%s}simpleType' % xs):
         name = el.get('name')

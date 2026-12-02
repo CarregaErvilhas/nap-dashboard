@@ -18,8 +18,10 @@ Opção `--prev <path>`: censo anterior alternativo (para testes).
 """
 import csv
 import datetime
+import html as html_esc
 import json
 import os
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -73,6 +75,50 @@ def site_status(statuses):
     if not statuses:
         return 'unknown'
     return Counter(statuses).most_common(1)[0][0]
+
+
+_MD_SPECIAL = r'\\`*_\[\]<>|'
+_MD_RE = re.compile(rf'([{_MD_SPECIAL}])')
+_MD_UNESC_RE = re.compile(rf'\\([{_MD_SPECIAL}])')
+_MD_INLINE_RE = re.compile(rf'\\([{_MD_SPECIAL}])|`([^`]+)`|\*\*((?:\\.|(?!\*\*).)+?)\*\*')
+
+
+def _clean_line(s):
+    return ' '.join(re.sub(r'[\x00-\x1f\x7f]', ' ', str(s or '')).split())
+
+
+def _md_esc(s):
+    return _MD_RE.sub(r'\\\1', _clean_line(s))
+
+
+def _code_esc(s):
+    return _clean_line(s).replace('`', '')
+
+
+def md_inline(s):
+    """Render simple inline Markdown (**bold**, `code`, backslash escapes) to safe HTML."""
+    text = str(s or '')
+    out = []
+    pos = 0
+    for m in _MD_INLINE_RE.finditer(text):
+        out.append(html_esc.escape(text[pos:m.start()]))
+        if m.group(1) is not None:
+            out.append(html_esc.escape(m.group(1)))
+        elif m.group(2) is not None:
+            out.append(f'<code>{html_esc.escape(m.group(2))}</code>')
+        else:
+            inner = html_esc.escape(_MD_UNESC_RE.sub(r'\1', m.group(3)))
+            out.append(f'<b>{inner}</b>')
+        pos = m.end()
+    out.append(html_esc.escape(text[pos:]))
+    return ''.join(out)
+
+
+def _write_atomic(path, text):
+    tmp = f'{path}.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        f.write(text)
+    os.replace(tmp, path)
 
 
 def main():
@@ -152,7 +198,8 @@ def main():
     # ---- semana anterior ----
     prev = None
     if prev_path and os.path.exists(prev_path):
-        prev = json.load(open(prev_path, encoding='utf-8'))
+        with open(prev_path, encoding='utf-8') as f:
+            prev = json.load(f)
     else:
         try:
             raw = subprocess.run(['git', 'show', f'HEAD:{CENSUS}'],
@@ -176,9 +223,9 @@ def main():
     if prev is None:
         for k in census['records']:
             census['records'][k]['since'] = day
-        json.dump(census, open(CENSUS, 'w', encoding='utf-8'),
-                  ensure_ascii=False, indent=1)
-        open(NEWS, 'w', encoding='utf-8').write(
+        _write_atomic(CENSUS, json.dumps(census, ensure_ascii=False, indent=1))
+        _write_atomic(
+            NEWS,
             f'# Novidades da rede ({day})\n\n'
             f'- **Baseline:** primeiro censo da rede '
             f'({pt_int(len(cur_sites))} {_pl(len(cur_sites), "local", "locais")}, '
@@ -208,18 +255,19 @@ def main():
     opc_events = []
     for oid in sorted(set(cur_opcs) | set(p_opcs)):
         now, old = cur_opcs.get(oid), p_opcs.get(oid)
-        nm = (now or old).get('name') or oid
+        nm = _md_esc((now or old).get('name') or oid)
+        oid_c = _code_esc(oid)
         if old is None:
-            opc_events.append(f'{nm} (`{oid}`) entrou na rede '
+            opc_events.append(f'{nm} (`{oid_c}`) entrou na rede '
                           f'({pt_int(now["sites"])} {_pl(now["sites"], "local", "locais")})')
         elif now is None:
-            opc_events.append(f'{nm} (`{oid}`) saiu da rede')
+            opc_events.append(f'{nm} (`{oid_c}`) saiu da rede')
         else:
             dpts = now['points'] - old['points']
             base = old['points']
             if abs(dpts) >= OPC_MIN_PTS and base and abs(dpts) / base >= OPC_MIN_FRAC:
                 sign = '+' if dpts > 0 else ''
-                opc_events.append(f'{nm} (`{oid}`): {pt_int(old["points"])}→{pt_int(now["points"])} pontos ({sign}{dpts})')
+                opc_events.append(f'{nm} (`{oid_c}`): {pt_int(old["points"])}→{pt_int(now["points"])} pontos ({sign}{dpts})')
 
     rec_news = []
     for k, v in census['records'].items():
@@ -236,7 +284,10 @@ def main():
         bits = []
         for e in exts[:EXAMPLES]:
             d = cur_sites.get(e, p_sites.get(e, {}))
-            bits.append(f"`{e}` · {d.get('city') or '?'} · {d.get('op') or '?'} · {pt_kw(d.get('kw', 0) * 1000)} kW")
+            bits.append(
+                f"`{_code_esc(e)}` · {_md_esc(d.get('city') or '?')} · "
+                f"{_md_esc(d.get('op') or '?')} · {pt_kw(d.get('kw', 0) * 1000)} kW"
+            )
         s = '; '.join(bits)
         if len(exts) > EXAMPLES:
             s += f' (+{len(exts) - EXAMPLES} restantes)'
@@ -256,17 +307,17 @@ def main():
         bullets.append('- **OPCs:** ' + '; '.join(opc_events) + '.')
     for k, v, old in rec_news:
         if k == 'max_connector_kw':
-            bullets.append(f'- **Recorde:** nova tomada mais potente: `{v["point_id"]}` (`{v["site"]}`) com {pt_kw(v["kw"] * 1000)} kW (antes {pt_kw(old.get("kw", 0) * 1000)} kW).')
+            bullets.append(f'- **Recorde:** nova tomada mais potente: `{_code_esc(v["point_id"])}` (`{_code_esc(v["site"])}`) com {pt_kw(v["kw"] * 1000)} kW (antes {pt_kw(old.get("kw", 0) * 1000)} kW).')
         elif k == 'max_hub_kw':
-            bullets.append(f'- **Recorde:** novo hub mais potente: `{v["site"]}` com {pt_kw(v["kw"] * 1000)} kW no total (antes {pt_kw(old.get("kw", 0) * 1000)} kW).')
+            bullets.append(f'- **Recorde:** novo hub mais potente: `{_code_esc(v["site"])}` com {pt_kw(v["kw"] * 1000)} kW no total (antes {pt_kw(old.get("kw", 0) * 1000)} kW).')
         else:
-            bullets.append(f'- **Recorde:** novo máximo de tomadas por local: `{v["site"]}` com {v["n"]} {_pl(v["n"], "ponto", "pontos")} (antes {old.get("n", 0)}).')
+            bullets.append(f'- **Recorde:** novo máximo de tomadas por local: `{_code_esc(v["site"])}` com {v["n"]} {_pl(v["n"], "ponto", "pontos")} (antes {old.get("n", 0)}).')
     if fresh:
         big = max(fresh, key=lambda e: cur_sites[e]['hub_kw'])
         d = cur_sites[big]
-        bullets.append(f'- **Maior estreia:** `{big}` ({d["city"] or "?"}, {d["op"] or "?"}) com {d["npts"]} {_pl(d["npts"], "ponto", "pontos")} e {pt_kw(d["hub_kw"] * 1000)} kW no total.')
+        bullets.append(f'- **Maior estreia:** `{_code_esc(big)}` ({_md_esc(d["city"] or "?")}, {_md_esc(d["op"] or "?")}) com {d["npts"]} {_pl(d["npts"], "ponto", "pontos")} e {pt_kw(d["hub_kw"] * 1000)} kW no total.')
         cities = Counter(cur_sites[e]['city'] or '?' for e in fresh).most_common(1)[0]
-        bullets.append(f'- **Cidade em alta:** {cities[0]} com {pt_int(cities[1])} {_pl(cities[1], "estreia", "estreias")}.')
+        bullets.append(f'- **Cidade em alta:** {_md_esc(cities[0])} com {pt_int(cities[1])} {_pl(cities[1], "estreia", "estreias")}.')
     ds, dp = len(cur_sites) - p_tot.get('sites', 0), len(per_point_max) - p_tot.get('points', 0)
     if ds or dp:
         bullets.append(f'- **Balanço:** {"+" if ds >= 0 else ""}{pt_int(ds)} {_pl(abs(ds), "local", "locais")} ({pt_pct(abs(ds), p_tot.get("sites", 0))}% em módulo), '
@@ -274,10 +325,8 @@ def main():
     if not bullets:
         bullets.append('- **Semana calma:** sem estreias, saídas, movimentos de OPCs ou recordes.')
 
-    with open(NEWS, 'w', encoding='utf-8') as f:
-        f.write(f'# Novidades da rede ({prev_day} → {day})\n\n')
-        f.write('\n'.join(bullets) + '\n')
-    json.dump(census, open(CENSUS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    _write_atomic(NEWS, f'# Novidades da rede ({prev_day} → {day})\n\n' + '\n'.join(bullets) + '\n')
+    _write_atomic(CENSUS, json.dumps(census, ensure_ascii=False, indent=1))
     print(f'wrote {NEWS}: {len(bullets)} balas '
           f'({len(entered)} estreias, {len(exited)} saídas, {len(rec_news)} recordes)')
     print(f'wrote {CENSUS}: {len(cur_sites)} locais, {len(cur_opcs)} OPCs')

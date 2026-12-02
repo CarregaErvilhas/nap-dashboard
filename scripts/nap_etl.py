@@ -8,7 +8,9 @@ import math
 import os
 import re
 import sys
-from lxml import etree
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from xml_safe import safe_iterparse  # noqa: E402
 
 EI = 'http://datex2.eu/schema/3/energyInfrastructure'
 F = 'http://datex2.eu/schema/3/facilities'
@@ -134,7 +136,7 @@ def operating_hours(el):
 def parse_static(path):
     sites = []
     points = []
-    ctx = etree.iterparse(path, huge_tree=True, events=('end',))
+    ctx = safe_iterparse(path, events=('end',))
     n = 0
     for event, elem in ctx:
         if elem.tag != EI_T + 'energyInfrastructureSite':
@@ -276,7 +278,7 @@ def parse_dynamic(path):
     points = {}
     pub_time = None
     site_id = None
-    ctx = etree.iterparse(path, huge_tree=True, events=('start', 'end'))
+    ctx = safe_iterparse(path, events=('start', 'end'))
     n = 0
     for event, elem in ctx:
         if event == 'start':
