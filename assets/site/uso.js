@@ -176,7 +176,7 @@
       }
     }
     var head = el('tr', null, el('td'));
-    for (h = 0; h < 24; h++) head.appendChild(el('td', null, h % 3 ? '' : String(h)));
+    for (h = 0; h < 24; h++) head.appendChild(el('th', { scope: 'col' }, h % 3 ? el('span', { class: 'sr' }, h + ' h') : String(h)));
     var body = cells.map(function (row, wd) {
       return el('tr', null, el('th', { scope: 'row' }, t('uWd' + wd)), row.map(function (v, h) {
         if (v == null) return el('td', { class: 'na', title: t('uHeatNa', { w: t('uWd' + wd), h: h }) }, el('span', { class: 'sr' }, t('uNa')));

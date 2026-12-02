@@ -543,7 +543,7 @@
   N.load('changes').then(function (c) { C = c; renderDay(); }).catch(function () {});
   N.load('stats').then(function (d) {
     D = d; render();
-    // Live status needs the per-socket list (280 KB gzipped): fetched after the page is readable.
+    // Live status needs the per-socket list (~422 KiB gzipped / ~9.6 MiB JSON): fetched after the page is readable.
     return N.load('points').then(function (r) { PTS = r.points; return N.fetchLive(r.points).then(function (res) { liveRes = res; if (res && !res.stale) recompute(r.points); render(); }); });
   }).catch(function () { $('live').textContent = t('loadFail'); });
 })();

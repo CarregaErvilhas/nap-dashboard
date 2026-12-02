@@ -59,7 +59,7 @@ Armadilhas (verificadas):
 
 Um Google Doc, "Modelos de Carregadores usados em Portugal", que um membro da comunidade mantém a partir de fichas técnicas e fotografias das chapas: uma secção por variante de modelo, `§.Marca.Modelo_com_traços`, com a potência (`120kW total`) e a tensão e corrente máximas DC (`1000V 200A`; `125/400A` é CHAdeMO/CCS). Os modelos só AC não têm linha de tensão. Não diz que carregador está em que posto: isso vem das tags `manufacturer`/`model` do OSM.
 
-Lê-o o `scripts/hardware_checks.py` (errors.md item 14), descarregado em cada corrida por `scripts/fetch_charger_models.sh` a partir do export em texto (`…/export?format=txt`). Como o tracker, é de terceiros e sem licença de reutilização: o URL vive no segredo `CHARGER_MODELS_URL` e nada dele é versionado.
+Lê-o o `scripts/hardware_checks.py` (errors.md item 14), descarregado em cada corrida por `scripts/fetch_charger_models.sh` a partir do export público em texto (`…/export?format=txt`; o URL está no próprio script). Como o tracker, é de terceiros e sem licença de reutilização, e nunca é versionado (`data/charger_models.txt`).
 
 Armadilhas:
 

@@ -7,10 +7,6 @@ How the data is fetched, checked and turned into deliverables. The environment, 
 ```bash
 bash scripts/fetch_data.sh
 ```
-
-```bash
-bash scripts/fetch_data.sh
-```
 Downloads the live NAP XMLs, the MOBI.Data tariff/station JSON and the DGEG HTML pages from the official origins (see `scripts/fetch_data.sh` for the exact URLs), then `scripts/mobie_tariffs.py` builds `data/mobie_tarifas.csv` (the layout `mobie_join.py` and `ohmigo_dataset.py` read) from the two JSON files. mobie.pt does not serve a tariff CSV; see `references/data-sources.md` for what MOBI.Data lacks (grid level, parking time, per-socket power, some sites).
 
 Optional: read the dynamic status (`evActualStatus`, ~40 MB) from the [AmpereArchive](https://github.com/CarregaErvilhas/AmpereArchive) instead of the NAP: `NAP_STATUS_SOURCE=archive AMPERE_ARCHIVE_URL=https://ohm-age.ocarroeletrico.com bash scripts/fetch_data.sh` (country via `AMPERE_ARCHIVE_COUNTRY`, default `PT`). It downloads `v1/PT/status.json.gz` to `data/archiveStatus_latest.json.gz`, and `nap_etl.py` uses it when `data/evActualStatus_latest.xml` is absent (`scripts/archive_status.py` converts it to the same CSVs). A missing, stale (> `ARCHIVE_MAX_AGE_MIN`, 180) or truncated file falls back to the NAP. Default stays `nap`; the static feed still comes from the NAP (the archive does not keep `brandsAccepted`, NUTS or contacts).
@@ -89,7 +85,6 @@ venv/bin/python scripts/tracker_checks.py   # CSVs + NAP -> findings
 
 ## Build and preview
 
-## Build command
 ```bash
 venv/bin/python scripts/build_dashboard.py   # data + facts/errors + site/
 venv/bin/python scripts/validate_site.py
@@ -100,9 +95,9 @@ After editing `assets/site/*` or `scripts/build_dashboard.py`/`build_site.py`, *
 
 ## Deliverables
 
-- `site/` — the static site (preview: `python3 -m http.server --directory site`)
+- `site/` — the static site (preview: `python3 -m http.server --directory site`), including `site/data/{stats,panels,sites,points,outline,opc,history,years,changes}.json`
 - `facts.md` — interesting facts
 - `novidades.md` — weekly network news (new/removed sites, OPC moves, power records; panel on "Rede", EN via `dashboard_i18n.MAP`) with `network-census.json` (committed state for next week's diff)
 - `errors.md` — reportable data errors, numbered, for the data owners; the last item is the tracker cross-check, appended from `data/tracker_findings.md` when the tracker was fetched (don't hard-code the total, it changes)
 - `Agents-outputs/anomalias-results.md` — output do agente `Agents/anomalias.md` (anomalias dos dados estáticos, agrupadas por OPC)
-- `/ohmigo/chargers.json` on Pages — the ohmigo dataset (Actions artifact, see [network-model.md](network-model.md)). `pages.yml` serves `site/` as the web root plus a `/dashboard.html` redirect to `/`, and also publishes `robots.txt`, `sitemap.xml` and `/.well-known/security.txt` (RFC 9116; `Expires` 180 days from each deploy).
+- `/ohmigo/chargers.json` on Pages — the ohmigo dataset (Actions artifact, see [network-model.md](network-model.md)). `pages.yml` serves `site/` as the web root plus `/posto-*.html` and `/local-*.html` share pages, hourly `data/changes.json` (`network-24h.yml`) and `data/sites/*.json.gz` (`site-history.yml`), a `/dashboard.html` redirect to `/`, `robots.txt`, `sitemap.xml` and `/.well-known/security.txt` (RFC 9116; `Expires` 180 days from each deploy).

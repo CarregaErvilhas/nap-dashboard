@@ -351,8 +351,9 @@ jobs:
       # dados do site (o pages.yml volta a gerar as páginas com os assets da
       # main, por isso um merge de front end sai logo com os dados mais
       # recentes), o modelo da rede e as miniaturas das fotos que ele refere,
-      # tudo da mesma corrida. Artifact, não release nem commit: o repo tem
-      # releases imutáveis, e quatro commits de ~15 MB por dia incham o git.
+      # tudo da mesma corrida. Artifact 4×/dia, não release nem commit (só o
+      # relatório semanal às segundas faz commit): o repo tem releases
+      # imutáveis, e quatro commits de ~15 MB por dia inchariam o git.
       # O scripts/stage_network.py (no pages.yml) lê só estes nomes.
       - name: Stage network artifact
         run: |
@@ -417,10 +418,12 @@ jobs:
 
   # Dispara o deploy do Pages, que vai buscar o artifact network mais recente.
   # Num job à parte, sem checkout nem dados: é o único GITHUB_TOKEN que pode
-  # disparar workflows (actions: write). No relatório, o push do publish
-  # dispara outro deploy, com os mesmos dados.
+  # disparar workflows (actions: write). Só é saltado quando o job publish
+  # faz push de alterações que já disparam o pages.yml (site/**, facts.md,
+  # errors.md, novidades.md).
   deploy:
-    needs: refresh
+    needs: [refresh, publish]
+    if: ${{ !cancelled() && needs.refresh.result == 'success' && needs.publish.outputs.pushed_pages != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -449,6 +452,8 @@ jobs:
     if: github.event.schedule == '0 6 * * 1' || inputs.report == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      pushed_pages: ${{ steps.commit.outputs.pushed_pages }}
     permissions:
       contents: read
       issues: write
@@ -472,6 +477,7 @@ jobs:
           repositories: nap-dashboard
           permission-contents: write
       - name: Commit refreshed deliverables
+        id: commit
         env:
           PUSH_TOKEN: ${{ steps.push-token.outputs.token }}
         run: |
@@ -532,6 +538,10 @@ jobs:
             echo "no changes to commit"
             exit 0
           fi
+          triggers_pages=false
+          if git diff --cached --name-only | grep -Eq '^(site/|facts\.md$|errors\.md$|novidades\.md$)'; then
+            triggers_pages=true
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "Weekly report: $(date -u +%F)" \
@@ -544,7 +554,8 @@ jobs:
           export GIT_CONFIG_COUNT=1
           export GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH}"
-          git push
+          git push || exit 1
+          echo "pushed_pages=$triggers_pages" >> "$GITHUB_OUTPUT"
       - name: Notify on failure
         if: failure()
         env:

@@ -32,7 +32,7 @@
   --sev-critico: #f87171; --sev-alto: #fb923c; --sev-medio: #fbbf24; --sev-baixo: #a2adc4; }
 /* Colour-blind: Okabe-Ito pairs. */
 :root[data-vision="cb"] { --ink: #0b5cad; --ink-strong: #083b73; --ink-soft: #dcebfa;
-  --s-available: #0072b2; --s-charging: #8a7d00; --s-outOfOrder: #d55e00; --s-inoperative: #a86a00;
+  --s-available: #0072b2; --s-charging: #756a00; --s-outOfOrder: #b84f00; --s-inoperative: #945c00;
   --s-unknown: #4b5563; --s-blocked: #00755a; --s-planned: #374151; --s-removed: #a64f86; }
 @media (prefers-color-scheme: dark) { :root[data-vision="cb"]:not([data-theme="light"]) { --ink: #7cc4f0; --ink-strong: #cfe9fb; --ink-soft: #12304d; --on-ink: #06121f;
   --s-available: #56b4e9; --s-charging: #f0e442; --s-outOfOrder: #ff7a45; --s-inoperative: #e69f00;

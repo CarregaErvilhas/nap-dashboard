@@ -1,4 +1,4 @@
-# NAP EADME — EV charging network (Portugal)
+# Postos PT — EV charging network (Portugal)
 
 Analysis of Portugal's EV charging network from official public data sources. The goal:
 
@@ -19,9 +19,9 @@ Analysis of Portugal's EV charging network from official public data sources. Th
 
 ## Results
 
-**Live demo:** <https://postos.ocarroeletrico.com/> (custom domain via CNAME; auto-published by `.github/workflows/pages.yml` on every `push` that touches `site/`; regenerated weekly by `.github/workflows/refresh.yml`, Mondays 06:00 UTC).
+**Live demo:** <https://postos.ocarroeletrico.com/> (custom domain via CNAME; published by `.github/workflows/pages.yml`; network data regenerated every 6 h by `.github/workflows/refresh.yml`, last 24 h and per-site history hourly by `network-24h.yml`/`site-history.yml`, and weekly report on Mondays 06:00 UTC).
 
-- **`site/`** — three-page static site, no external libraries, with the data in `site/data/*.json` (local preview: `python3 -m http.server --directory site`; `file://` does not work because the pages fetch the JSON). **Bilingual PT/EN**: Portuguese for Portuguese-language browsers, English for everyone else (PT|EN button top-right persists the choice; `?lang=pt|en` forces a language); auto/light/dark theme and vision options (colour-blind, high contrast).
+- **`site/`** — six-page static site (`index.html`, `rede.html`, `explorar.html`, `operadores.html`, `estados.html`, `grupo.html`), plus auxiliary pages (`privacidade.html`, `404.html`) and generated share pages (`/posto-*.html`, `/local-*.html` at deploy), no external libraries (except the on-demand detailed map), with the data in `site/data/*.json` (local preview: `python3 -m http.server --directory site`; `file://` does not work because the pages fetch the JSON). **Bilingual PT/EN**: Portuguese for Portuguese-language browsers, English for everyone else (PT|EN button top-right persists the choice; `?lang=pt|en` forces a language); auto/light/dark theme and vision options (colour-blind, high contrast).
 - **Find** (`index.html`): for drivers. Search by town, operator or code, "Near me" (geolocation stays on the device), quick filters, a card per site with one status mark per socket, detail with sockets, operator fees, payment and "Directions" links (Google Maps, OpenStreetMap), and a canvas map.
 - **Network** (`rede.html`): community statistics (KPIs, news, bar charts as tables, history, hubs, facts).
 - **Explore** (`explorar.html`): cross-filters over every socket (operator, municipality, power, plug, region, price, payment, status), with live status, a map, fees and trends over time (from the AmpereArchive).
@@ -56,7 +56,7 @@ venv/bin/python scripts/make_pt_outline.py   # generate assets/pt_outline.json (
 venv/bin/python scripts/tracker_sync.py  # PCVE tracker -> OPC registry + labelled errors
 venv/bin/python scripts/tracker_checks.py # tracker + NAP -> errors.md item 13
 venv/bin/python scripts/ohmigo_dataset.py data data/ohmigo_chargers.json  # the network model (read by the site and ohmigo)
-bash scripts/fetch_charger_models.sh       # community catalogue of charger models (CHARGER_MODELS_URL, a secret)
+bash scripts/fetch_charger_models.sh       # community catalogue of charger models (public Google Doc URL in the script)
 venv/bin/python scripts/hardware_checks.py # NAP DC voltage vs installed equipment -> errors.md item 14
 venv/bin/python scripts/build_dashboard.py # generate site/, facts.md, errors.md
 python3 scripts/model_parity.py            # the site shows what the model says
@@ -102,11 +102,15 @@ python3 scripts/check_agents.py
 | `scripts/make_pt_outline.py` | Portugal outline for the SVG map (from CAOP) |
 | `scripts/check_quality.py` | Physical/schema sanity checks |
 | `scripts/build_dashboard.py` | Computes the data and generates `site/` + facts/errors |
-| `scripts/site_data.py`, `scripts/build_site.py` | Split the data into `site/data/*.json` and render the pages |
+| `scripts/site_data.py`, `scripts/build_site.py` | Split the data into `site/data/*.json` and render the pages (or re-render `site/` without CSVs) |
+| `scripts/stage_network.py`, `scripts/share_pages.py`, `scripts/pick_artifact.sh` | Stage the `network` artifact, build `/posto-*.html` and `/local-*.html` share pages, and pick trusted CI artifacts |
+| `scripts/archive_stats.py`, `scripts/explore_history.py`, `scripts/explore_years.py` | AmpereArchive stats, Explorar time series (`site/data/history.json`), and monthly aggregate (`site/data/years.json`) |
+| `scripts/network_24h.py`, `scripts/site_history.py` | Last 24 h changes (`network-24h.yml`) and per-site history in 256 shards (`site-history.yml`) |
+| `scripts/charger_photos.py`, `scripts/hubs.py` | Photo index/thumbnails and location/hub grouping |
 | `scripts/validate_site.py` | Validates `site/` (JSON, schema, JS, CSP, no `innerHTML`) |
 | `assets/site/` | Site source: pages, partials, CSS, JS |
 | `brand/` | The group's kit ([Brand](https://github.com/CarregaErvilhas/Brand) submodule): mascots, `install.js`, Nunito font and the group page's text. `git submodule update --init` |
-| `assets/pt_outline.json` | PT outline polygons + district/island labels for the map (143 KB) |
+| `assets/pt_outline.json` | PT outline polygons + district/island labels for the map (~566 KiB; ~192 KiB gzip) |
 | `assets/schemas/*.xsd` | DATEX II 3.3 schemas © CEN (enum source; see `assets/schemas/README.md`, re-fetch `scripts/fetch_schemas.sh`) |
 | `SKILL.md` | Reusable skill with all knowledge and the pipeline |
 
@@ -117,6 +121,8 @@ Everything fetched or derived lives in `data/`, which is gitignored without exce
 `sites`, `points`, `status`, `pricing` (NAP output), `nap_opc_points` (NAP +tariffs), `nap_opc_registry` (OPC code→entity), `mobie_tarifas`, `dgeg_*`.
 
 From the PCVE error tracker: `opc_registry_authority` (PartyId/PartyCode/name, 99 CPOs), `tracker_errors` (3153 labelled defects) and `tracker_meta` (date+sha256). These are always re-extracted from the source xls on each run and **never versioned** — they are third-party data with no reuse licence. If the tracker cannot be fetched, errors.md simply has no tracker item. See `THIRD-PARTY-NOTICES.md`.
+
+The charger-model catalogue (`data/charger_models.txt`, a community Google Doc) follows the same rule: fetched on every run and never versioned. Without it, item 14 falls back to socket voltages from OSM alone.
 
 ## Engineering notes / pitfalls
 
