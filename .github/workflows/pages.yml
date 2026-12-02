@@ -225,7 +225,7 @@ jobs:
   indexnow:
     needs: deploy
     if: github.event_name == 'push'
-    uses: CarregaErvilhas/OCarroEletrico/.github/workflows/indexnow.yml@74ff022edf1f7bbaea86123d0ae6d8b3ef13cc54 # main
+    uses: CarregaErvilhas/OCarroEletrico/.github/workflows/indexnow.yml@6a7baafa7d21b699c0227df0de3a1f8cb9a80923 # main
     with:
       host: postos.ocarroeletrico.com
       key: 5162276ff8f52857dee877725610e84e
