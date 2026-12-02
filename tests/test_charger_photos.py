@@ -332,7 +332,8 @@ class SafeFetchTest(unittest.TestCase):
                     r.getheader.side_effect = lambda k, d=None: r.headers.get(k, d)
                     r.read.side_effect = AssertionError('redirect body must not be read')
                 else:
-                    r.status, r.reason, r.headers = 200, 'OK', {}
+                    r.status, r.reason, r.headers, r.chunked = 200, 'OK', {}, False
+                    r.getheader.side_effect = lambda k, d=None: r.headers.get(k, d)
                     r.read.return_value = JPEG
                 return r
 
@@ -372,7 +373,8 @@ class SafeFetchTest(unittest.TestCase):
     def test_response_over_limit_raises(self):
         def make_conn(host, addrs, timeout=60):
             conn = mock.MagicMock()
-            r = mock.MagicMock(status=200, reason='OK', headers={})
+            r = mock.MagicMock(status=200, reason='OK', headers={}, chunked=False)
+            r.getheader.side_effect = lambda k, d=None: r.headers.get(k, d)
             r.read.return_value = b'a' * (cp.MAX_RESPONSE + 1)
             conn.getresponse.return_value = r
             return conn
@@ -381,6 +383,60 @@ class SafeFetchTest(unittest.TestCase):
                 mock.patch.object(cp, '_PinnedHTTPS', side_effect=make_conn):
             with self.assertRaises(ValueError):
                 cp.get('https://example.org/big.jpg')
+
+    def test_url_preserves_semicolon_params(self):
+        seen = []
+
+        def make_conn(host, addrs, timeout=60):
+            conn = mock.MagicMock()
+            conn.request.side_effect = lambda m, target, headers=None: seen.append(target)
+            r = mock.MagicMock(status=200, reason='OK', headers={}, chunked=False)
+            r.getheader.side_effect = lambda k, d=None: r.headers.get(k, d)
+            r.read.return_value = JPEG
+            conn.getresponse.return_value = r
+            return conn
+
+        with mock.patch.object(cp.socket, 'getaddrinfo', self._dns('93.184.216.34')), \
+                mock.patch.object(cp, '_PinnedHTTPS', side_effect=make_conn):
+            self.assertEqual(cp.get('https://example.org/a;b=1/photo.jpg?v=1'), JPEG)
+        self.assertEqual(seen, ['/a;b=1/photo.jpg?v=1'])
+
+    def test_truncated_fixed_length_response_raises(self):
+        def make_conn(host, addrs, timeout=60):
+            conn = mock.MagicMock()
+            r = mock.MagicMock(status=200, reason='OK', headers={'Content-Length': '1000'}, chunked=False)
+            r.getheader.side_effect = lambda k, d=None: r.headers.get(k, d)
+            r.read.return_value = JPEG
+            conn.getresponse.return_value = r
+            return conn
+
+        with mock.patch.object(cp.socket, 'getaddrinfo', self._dns('93.184.216.34')), \
+                mock.patch.object(cp, '_PinnedHTTPS', side_effect=make_conn):
+            with self.assertRaises(cp.http.client.IncompleteRead):
+                cp.get('https://example.org/partial.jpg')
+
+    def test_complete_fixed_length_and_chunked_responses_succeed(self):
+        def make_resp(headers, chunked, body=JPEG, forbid_read=False):
+            def make_conn(host, addrs, timeout=60):
+                conn = mock.MagicMock()
+                r = mock.MagicMock(status=200, reason='OK', headers=headers, chunked=chunked)
+                r.getheader.side_effect = lambda k, d=None: r.headers.get(k, d)
+                if forbid_read:
+                    r.read.side_effect = AssertionError('read must not be called')
+                else:
+                    r.read.return_value = body
+                conn.getresponse.return_value = r
+                return conn
+            return make_conn
+
+        with mock.patch.object(cp.socket, 'getaddrinfo', self._dns('93.184.216.34')):
+            with mock.patch.object(cp, '_PinnedHTTPS', side_effect=make_resp({'Content-Length': str(len(JPEG))}, False)):
+                self.assertEqual(cp.get('https://example.org/ok.jpg'), JPEG)
+            with mock.patch.object(cp, '_PinnedHTTPS', side_effect=make_resp({}, True)):
+                self.assertEqual(cp.get('https://example.org/chunked.jpg'), JPEG)
+            with mock.patch.object(cp, '_PinnedHTTPS', side_effect=make_resp({'Content-Length': str(cp.MAX_RESPONSE + 1)}, False, forbid_read=True)):
+                with self.assertRaises(ValueError):
+                    cp.get('https://example.org/toobig.jpg')
 
     def test_kept_drops_unsafe_links(self):
         m = {'thumb': 'https://x/t.jpg', 'credit': 'Ana', 'page': 'javascript:alert(1)', 'map': 'http://x/m', 'license': None}

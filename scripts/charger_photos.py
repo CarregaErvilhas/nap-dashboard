@@ -126,12 +126,12 @@ def _global_ip(addr):
 def safe_url(url):
     """Só https na porta padrão, sem credenciais e só para IPs públicos: as
     miniaturas vêm de catálogos de terceiros e não devem levar o runner a redes
-    internas nem a outros esquemas. Devolve (urlparse, host, [(af, ip), ...])
+    internas nem a outros esquemas. Devolve (urlsplit, host, [(af, ip), ...])
     para a ligação usar um IP já validado sem nova resolução DNS."""
     s = str(url)
     if re.search(r'[\r\n\x00-\x1f\x7f]', s):
         raise ValueError(f'URL recusado: {s[:80]}')
-    u = urllib.parse.urlparse(s)
+    u = urllib.parse.urlsplit(s)
     if u.scheme.lower() != 'https' or u.username is not None or u.password is not None or u.port not in (None, 443):
         raise ValueError(f'URL recusado: {s[:80]}')
     host = (u.hostname or '').rstrip('.').lower()
@@ -202,9 +202,20 @@ def _fetch_once(url, timeout=60):
                 continue
             if r.status < 200 or r.status >= 300:
                 raise urllib.error.HTTPError(url, r.status, r.reason, r.headers, None)
+            cl_raw = None if getattr(r, 'chunked', False) else r.getheader('Content-Length')
+            cl = None
+            if isinstance(cl_raw, str):
+                try:
+                    cl = int(cl_raw.strip())
+                except ValueError:
+                    cl = None
+                if cl is not None and cl > MAX_RESPONSE:
+                    raise ValueError(f'resposta acima de {MAX_RESPONSE} bytes: {url[:80]}')
             b = r.read(MAX_RESPONSE + 1)
             if len(b) > MAX_RESPONSE:
                 raise ValueError(f'resposta acima de {MAX_RESPONSE} bytes: {url[:80]}')
+            if cl is not None and len(b) < cl:
+                raise http.client.IncompleteRead(b, cl - len(b))
             return b
         finally:
             conn.close()
