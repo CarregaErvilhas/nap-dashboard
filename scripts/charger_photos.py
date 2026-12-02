@@ -48,16 +48,17 @@ Só stdlib.
 """
 import hashlib
 import html
+import http.client
 import ipaddress
 import json
 import os
 import re
 import socket
+import ssl
 import sys
 import time
 import urllib.error
 import urllib.parse
-import urllib.request
 
 from osm_tags import photo_refs
 
@@ -113,6 +114,7 @@ KEEP = ('src', 'credit', 'license', 'page', 'taken', 'map', 'published', 'site',
 
 # Teto de qualquer resposta (o /api/v1/photos.json do olh'o'posto é o maior, bem abaixo).
 MAX_RESPONSE = 50_000_000
+MAX_REDIRECTS = 5
 
 
 def _global_ip(addr):
@@ -124,49 +126,95 @@ def _global_ip(addr):
 def safe_url(url):
     """Só https na porta padrão, sem credenciais e só para IPs públicos: as
     miniaturas vêm de catálogos de terceiros e não devem levar o runner a redes
-    internas nem a outros esquemas."""
-    u = urllib.parse.urlparse(str(url))
+    internas nem a outros esquemas. Devolve (urlparse, host, [(af, ip), ...])
+    para a ligação usar um IP já validado sem nova resolução DNS."""
+    s = str(url)
+    if re.search(r'[\r\n\x00-\x1f\x7f]', s):
+        raise ValueError(f'URL recusado: {s[:80]}')
+    u = urllib.parse.urlparse(s)
     if u.scheme.lower() != 'https' or u.username is not None or u.password is not None or u.port not in (None, 443):
-        raise ValueError(f'URL recusado: {str(url)[:80]}')
+        raise ValueError(f'URL recusado: {s[:80]}')
     host = (u.hostname or '').rstrip('.').lower()
-    if not host or host == 'localhost' or host.endswith(('.localhost', '.local', '.internal')):
+    if not host or '%' in host or host == 'localhost' or host.endswith(('.localhost', '.local', '.internal')):
         raise ValueError(f'host recusado: {host[:80]}')
     try:
-        if not _global_ip(host):
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        ip = None
+    if ip is not None:
+        if not _global_ip(ip):
             raise ValueError(f'IP privado recusado: {host}')
-        return
-    except ValueError as e:
-        if 'IP privado recusado' in str(e):
-            raise
+        af = socket.AF_INET6 if ip.version == 6 else socket.AF_INET
+        return u, host, [(af, str(ip))]
+    addrs = []
     for info in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM):
-        if not _global_ip(info[4][0]):
+        addr_ip = str(info[4][0]).split('%', 1)[0]
+        if not _global_ip(addr_ip):
             raise ValueError(f'host resolve para IP privado: {host}')
+        pair = (info[0], addr_ip)
+        if pair not in addrs:
+            addrs.append(pair)
+    if not addrs:
+        raise ValueError(f'host sem endereços: {host}')
+    return u, host, addrs
 
 
-class HttpsOnly(urllib.request.HTTPRedirectHandler):
-    """Só segue redirects para https público."""
+class _PinnedHTTPS(http.client.HTTPSConnection):
+    """Liga ao IP já validado mantendo Host, SNI e validação do certificado."""
 
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        target = urllib.parse.urljoin(req.full_url, str(newurl))
+    def __init__(self, host, addrs, timeout=60, context=None):
+        super().__init__(host, 443, timeout=timeout, context=context or ssl.create_default_context())
+        self._addrs = addrs
+
+    def connect(self):
+        err = None
+        for af, ip in self._addrs:
+            sock = None
+            try:
+                sock = socket.socket(af, socket.SOCK_STREAM)
+                if self.timeout is not socket._GLOBAL_DEFAULT_TIMEOUT:
+                    sock.settimeout(self.timeout)
+                sock.connect((ip, 443))
+                self.sock = self._context.wrap_socket(sock, server_hostname=self.host)
+                return
+            except OSError as e:
+                err = e
+                if sock is not None:
+                    sock.close()
+        if err is not None:
+            raise err
+        raise OSError(f'sem endereços para {self.host}')
+
+
+def _fetch_once(url, timeout=60):
+    for _ in range(MAX_REDIRECTS + 1):
+        u, host, addrs = safe_url(url)
+        target = (u.path or '/') + (f'?{u.query}' if u.query else '')
+        conn = _PinnedHTTPS(host, addrs, timeout=timeout)
         try:
-            safe_url(target)
-        except (ValueError, OSError) as e:
-            raise urllib.error.HTTPError(req.full_url, code, f'redirect recusado: {e}', headers, fp) from e
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
-
-
-OPENER = urllib.request.build_opener(HttpsOnly)
+            conn.request('GET', target, headers=UA)
+            r = conn.getresponse()
+            if r.status in (301, 302, 303, 307, 308):
+                loc = r.getheader('Location')
+                if not loc:
+                    raise urllib.error.HTTPError(url, r.status, r.reason, r.headers, None)
+                url = urllib.parse.urljoin(url, loc)
+                continue
+            if r.status < 200 or r.status >= 300:
+                raise urllib.error.HTTPError(url, r.status, r.reason, r.headers, None)
+            b = r.read(MAX_RESPONSE + 1)
+            if len(b) > MAX_RESPONSE:
+                raise ValueError(f'resposta acima de {MAX_RESPONSE} bytes: {url[:80]}')
+            return b
+        finally:
+            conn.close()
+    raise urllib.error.HTTPError(url, 310, 'demasiados redirects', None, None)
 
 
 def get(url, tries=3):
-    safe_url(url)
     for i in range(tries):
         try:
-            with OPENER.open(urllib.request.Request(url, headers=UA), timeout=60) as r:
-                b = r.read(MAX_RESPONSE + 1)
-                if len(b) > MAX_RESPONSE:
-                    raise ValueError(f'resposta acima de {MAX_RESPONSE} bytes: {url[:80]}')
-                return b
+            return _fetch_once(url)
         except urllib.error.HTTPError as e:
             # O Commons responde 429 a quem pede depressa: espera e tenta outra vez.
             if e.code not in (429, 500, 502, 503) or i == tries - 1:
