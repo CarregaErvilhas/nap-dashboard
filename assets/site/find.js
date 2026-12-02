@@ -443,7 +443,12 @@
   }
   function locationLive(r) {
     if (!r) return null;
-    var one = function (x) { return [].concat(x.photo && x.photo.sizes ? [oopMain(x.photo)] : [], (x.photos || []).map(oopOther)); };
+    var one = function (x) {
+      return [].concat(
+        x.photo && x.photo.sizes ? [oopMain(x.photo)] : [],
+        (x.photos || []).filter(function (p) { return p.kind !== 'plate' && p.thumb; }).map(oopOther)
+      );
+    };
     return ours([].concat(one(r), [].concat.apply([], (r.stationAreas || []).map(one))));
   }
   // A box drawn now from sites.json, drawn again with the live photos.
@@ -1185,17 +1190,19 @@
     drawMap(); viewMoved();
   }
   function initMap() {
-    var cv = $('map'), drag = null, moved = false;
+    var cv = $('map'), drag = null, moved = false, raf = 0;
     var at = function (e) { var b = cv.getBoundingClientRect(); return { x: (e.clientX - b.left) * cv.width / b.width, y: (e.clientY - b.top) * cv.height / b.height }; };
     cv.addEventListener('pointerdown', function (e) { drag = at(e); moved = false; cv.setPointerCapture(e.pointerId); });
     cv.addEventListener('pointermove', function (e) {
       if (!drag) return;
       var q = at(e), p = proj(cv), dx = (q.x - drag.x) / (p.sc * p.k), dy = (q.y - drag.y) / p.sc;
       if (Math.abs(q.x - drag.x) + Math.abs(q.y - drag.y) > 6) moved = true;
-      view = [view[0] - dx, view[1] + dy, view[2] - dx, view[3] + dy]; drag = q; drawMap();
+      view = [view[0] - dx, view[1] + dy, view[2] - dx, view[3] + dy]; drag = q;
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; drawMap(); });
     });
     cv.addEventListener('pointerup', function (e) {
       var q = at(e), p = proj(cv); drag = null;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; drawMap(); }
       if (moved) { viewMoved(); return; }
       // The nearest mark drawn: a site within 26 px, a location marker within its ring.
       var best = null, bd = Infinity;

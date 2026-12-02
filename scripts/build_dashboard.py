@@ -138,7 +138,7 @@ pts['NAP_UNICO'] = pd.to_numeric(pts['NAP_UNICO'], errors='coerce')
 # The socket's power (OSM's where it corrects the NAP), the operator fees with
 # every tier, the regime and the NAP-only issues come from the same file ohmigo
 # reads (scripts/ohmigo_dataset.py), so the site and ohmigo say the same thing
-# about every charger; pipeline_guard.py checks it. The Rede statistics stay on
+# about every charger; model_parity.py checks it. The Rede statistics stay on
 # what the NAP declares (max_power_w, data/nap_opc_points.csv): they describe
 # the NAP's publication, anomalies included.
 MODEL = 'data/ohmigo_chargers.json'

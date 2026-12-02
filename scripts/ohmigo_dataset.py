@@ -9,7 +9,7 @@ tomada, o cabo, as taxas do OPC, o regime). Lêem-no os dois:
     cada posto e de cada tomada em "Procurar".
 Antes o site fazia as suas próprias contas sobre os mesmos CSVs, e os dois
 começaram a discordar (taxas por minuto, potências arredondadas, a potência do
-OSM que só o ohmigo aplicava). O pipeline_guard.py confirma, a cada refresh,
+OSM que só o ohmigo aplicava). O model_parity.py confirma, a cada refresh,
 que o site mostra o que está aqui.
 
 O JSON (~10 MB, ~0,8 MB com gzip) é publicado no Pages em
@@ -584,7 +584,7 @@ if operating is not None:
     print(f'{len(operating)} postos ao serviço no OSM e fora do NAP '
           f'({sum(1 for p in operating if p.get("access") == "customers")} só para clientes, '
           f'{sum(1 for p in operating if p["codes"])} com código MOBI.E que o NAP não publica)')
-# Estações e hubs (hubs.py, regras no Architecture Docs/hubs.md). Aqui, e não
+# Estações e hubs (scripts/hubs.py, docs/network-model.md#stationareas-and-hubs). Aqui, e não
 # num passo à parte, porque precisa das posições finais (as do OSM). Sem o dump
 # do Overpass ou sem os lugares do Geofabrik as chaves ficam de fora: quem lê
 # fica com o que tinha (hubs.build).

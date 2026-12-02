@@ -1,4 +1,4 @@
-# AGENTS.md — NAP EADME data analysis
+# AGENTS.md — Postos PT (`nap-dashboard`)
 
 Analysis of the Portuguese EV charging network. It produces CSVs, a static multi-page site (`site/`) and reports, and publishes the network model that other projects read. This file is the map and the rules; the manual is in `docs/`. Don't over-engineer.
 
@@ -43,9 +43,10 @@ The order `refresh.yml` runs ([details](docs/pipeline.md)):
 5. `fetch_tracker.sh`, `tracker_sync.py`, `tracker_checks.py` (weekly report)
 6. `archive_history.py`, `explore_history.py`, `explore_years.py` (optional)
 7. `fetch_charger_models.sh`, `charger_photos.py`, `osm_places.py`
-8. `ohmigo_dataset.py` (the network model), `hardware_checks.py`, `build_dashboard.py`
+8. `ohmigo_dataset.py` (the network model + `hubs.py`), `hardware_checks.py`, `build_dashboard.py` (renders `site/` via `build_site.py`)
 9. `pipeline_guard.py`, `model_parity.py`, `validate_site.py`
 
+In deploy/hourly workflows: `stage_network.py`, `share_pages.py`, `pick_artifact.sh` (`pages.yml`), `network_24h.py` (`network-24h.yml`), `site_history.py` (`site-history.yml`), `archive_stats.py`, `explore_history.py`, `explore_years.py`.
 `make_pt_outline.py` runs by hand, only when `assets/pt_outline.json` is missing. If this list and `refresh.yml` disagree, the workflow wins.
 
 ## Build and check

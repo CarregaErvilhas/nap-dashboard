@@ -1,6 +1,6 @@
 """Testes das estações e dos hubs (scripts/hubs.py).
 
-As regras estão no Architecture, Docs/hubs.md. Os dados são sintéticos: um
+As regras estão em scripts/hubs.py e docs/network-model.md. Os dados são sintéticos: um
 centro comercial com duas áreas `amenity=charging_station` e um posto solto,
 uma área com um só posto, e uma área de serviço de cada lado de uma estrada.
 Corre com `venv/bin/python -m unittest discover -s tests`.

@@ -351,8 +351,9 @@ jobs:
       # dados do site (o pages.yml volta a gerar as páginas com os assets da
       # main, por isso um merge de front end sai logo com os dados mais
       # recentes), o modelo da rede e as miniaturas das fotos que ele refere,
-      # tudo da mesma corrida. Artifact, não release nem commit: o repo tem
-      # releases imutáveis, e quatro commits de ~15 MB por dia incham o git.
+      # tudo da mesma corrida. Artifact 4×/dia, não release nem commit (só o
+      # relatório semanal às segundas faz commit): o repo tem releases
+      # imutáveis, e quatro commits de ~15 MB por dia inchariam o git.
       # O scripts/stage_network.py (no pages.yml) lê só estes nomes.
       - name: Stage network artifact
         run: |
@@ -417,10 +418,11 @@ jobs:
 
   # Dispara o deploy do Pages, que vai buscar o artifact network mais recente.
   # Num job à parte, sem checkout nem dados: é o único GITHUB_TOKEN que pode
-  # disparar workflows (actions: write). No relatório, o push do publish
-  # dispara outro deploy, com os mesmos dados.
+  # disparar workflows (actions: write). Saltado nas corridas semanais e de
+  # relatório porque o push do publish para site/** já dispara o pages.yml.
   deploy:
     needs: refresh
+    if: github.event.schedule != '0 6 * * 1' && inputs.report != true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

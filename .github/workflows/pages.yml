@@ -92,7 +92,7 @@ jobs:
           <meta name="robots" content="noindex">
           <meta http-equiv="refresh" content="0; url=/">
           <link rel="canonical" href="https://postos.ocarroeletrico.com/">
-          <title>NAP EADME</title>
+          <title>Postos PT</title>
           </head>
           <body><p><a href="/">postos.ocarroeletrico.com</a></p></body>
           </html>
@@ -101,7 +101,7 @@ jobs:
           # llmstxt.org: o índice curto (llms.txt) já vem no site/; llms-full.txt
           # junta os três resumos em texto (factos, novidades, erros), que o
           # refresh semanal regenera e dispara este deploy.
-          { printf '# NAP EADME — texto completo\n\n> Factos, novidades e erros reportáveis da rede de carregamento de VE em Portugal, como estavam neste deploy (%s). Índice: https://postos.ocarroeletrico.com/llms.txt\n\n' "$(date -u +%F)"
+          { printf '# Postos PT — texto completo\n\n> Factos, novidades e erros reportáveis da rede de carregamento de VE em Portugal, como estavam neste deploy (%s). Índice: https://postos.ocarroeletrico.com/llms.txt\n\n' "$(date -u +%F)"
             for f in facts novidades errors; do printf '\n---\n\n<!-- %s.md -->\n\n' "$f"; cat "$f.md"; done
           } > public/llms-full.txt
           # Para os motores de busca: as páginas do site e a de privacidade

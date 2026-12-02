@@ -20,8 +20,8 @@ the class is real and not a one-off):
   opc_sem_partyid        NAP operator_name that does not resolve to an authority
                          PartyId. The tracker is the only current OPC table, so
                          these sites cannot be tied to a CPO at all — including
-                         the Continente case, where NAP publishes 450 sites as
-                         `CONT` = "Modelo Continente Hipermercados, S.A." while
+                         the Continente case, where NAP publishes ~443 sites as
+                         `CONT` (plus ~135 with no operator_id; 450 on 2026-10-18) = "Modelo Continente Hipermercados, S.A." while
                          the CPO is `CNT` / code CONT / "Continente Plug &
                          Charge" (the acquirer, not the CPO).
   opc_usa_partycode      a NAP operator_id equal to some registry `party_code`

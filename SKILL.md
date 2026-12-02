@@ -14,7 +14,7 @@ description: >-
 
 # NAP MOBI.E — Portuguese EV charging network analysis
 
-Analyses Portugal's public EV charging infrastructure by joining official open sources. Output: a **static site in `site/`** (three pages, no external libs, data in `site/data/*.json`, preview with `python3 -m http.server --directory site`), `facts.md`, and `errors.md` (items to report to data owners).
+Analyses Portugal's public EV charging infrastructure by joining official open sources. Output: a **static site in `site/`** (six main pages plus auxiliary/share pages, no external libs except the on-demand detailed map, data in `site/data/*.json`, preview with `python3 -m http.server --directory site`), `facts.md`, and `errors.md` (items to report to data owners).
 
 The skill always pulls **fresh data from the official origins** — never rely on a stale local copy. `scripts/fetch_data.sh` downloads everything (~230 MB; the static NAP feed is reused only when the origin confirms with a 304 that it hasn't changed).
 
@@ -98,12 +98,12 @@ It checks that the JSON parses and matches the schema, `node --check` on every s
 
 `.github/workflows/pr-checks.yml` runs on every PR to `main`: ~1 s, no network, no dependencies. `scripts/ci_paths.py` asserts that (A) no data file sits in the repo root, (B) every reference to a data file is `data/`-prefixed, (C) every `scripts/*` cited in a workflow exists, (D) the tracker's derived files are NOT tracked. Plus `compileall` and `bash -n`. It also runs `scripts/validate_site.py` on the committed `site/` (the artifact `pages.yml` publishes unchecked): JSON and schema, JS syntax, no inline scripts, CSP, no `innerHTML`-style sinks.
 
-It deliberately does **not** run the full pipeline (`fetch_data.sh` is ~230 MB and `osm_umap.py` pulls an Overpass dump — don't hammer the official sources on every PR); `refresh.yml` (four runs a day) is the real integration test. When you move or rename a data file, update `DATA_FILES` in `scripts/ci_paths.py`.
+It deliberately does **not** run the full pipeline (`fetch_data.sh` is ~230 MB and `osm_umap.py` pulls an Overpass dump — don't hammer the official sources on every PR); `refresh.yml` (four runs a day) is the real integration test. A second job runs `unittest` (~2.5 s) with `duckdb`, `pandas` and `lxml` from PyPI (`requirements.txt`). When you move or rename a data file, update `DATA_FILES` in `scripts/ci_paths.py`.
 
 ## Layout
 
 - `scripts/` — the pipeline
-- `assets/` — `site/` (pages, partials, CSS, JS, fonts), `schemas/*.xsd` (DATEX II 3.3 © CEN; ver `assets/schemas/README.md`)
+- `assets/` — `site/` (pages, partials, CSS, JS), `schemas/*.xsd` (DATEX II 3.3 © CEN; ver `assets/schemas/README.md`) (`brand/` holds fonts/mascots/install.js, copied into `site/fonts/` and `site/grupo/` by `build_site.py`)
 - `references/` — `data-sources.md`, `gotchas.md`
 - `data/` — every fetched or derived file (raw XMLs, CSVs, the tracker xlsx, `umap_cache/`, `caop_cache/`), gitignored. Scripts still run from the repo root and read `data/…` relative to it.
 - Repo root = code, docs and deliverables only (`site/`, `facts.md`, `errors.md`, `novidades.md`, `network-census.json`, `assets/`, `Agents-outputs/`)

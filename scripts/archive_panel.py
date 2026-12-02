@@ -1,8 +1,8 @@
 """Painel "Histórico" do dashboard a partir de data/archive_stats.json.
 
 Gera o HTML em PT e em EN (não passa pelo dashboard_i18n: o texto é todo
-deste módulo). Os nomes de operador vêm de um feed de terceiros e o blob vai
-para innerHTML: tudo o que vem dos dados passa por html.escape.
+deste módulo). Os nomes de operador vêm de um feed de terceiros e o bloco é
+um fragmento HTML injetado em build time por scripts/build_site.py: tudo o que vem dos dados passa por html.escape.
 """
 import html
 

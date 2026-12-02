@@ -1,4 +1,4 @@
-# NAP EADME — Rede de carregamento VE (Portugal)
+# Postos PT — Rede de carregamento VE (Portugal)
 
 Análise de dados da rede de carregamento de veículos elétricos em Portugal, a partir de fontes públicas oficiais. O objetivo é:
 
@@ -19,9 +19,9 @@ Análise de dados da rede de carregamento de veículos elétricos em Portugal, a
 
 ## Resultados
 
-**Demo online:** <https://postos.ocarroeletrico.com/> (domínio próprio via CNAME; publicado automaticamente por `.github/workflows/pages.yml` a cada `push` que altere o `site/`; regenerado semanalmente por `.github/workflows/refresh.yml`, segundas 06:00 UTC).
+**Demo online:** <https://postos.ocarroeletrico.com/> (domínio próprio via CNAME; publicado por `.github/workflows/pages.yml`; dados da rede regenerados de 6 em 6 horas por `.github/workflows/refresh.yml`, últimas 24 h e histórico por posto de hora a hora em `network-24h.yml`/`site-history.yml`, e relatório semanal às segundas, 06:00 UTC).
 
-- **`site/`** — site estático de três páginas, sem libs externas, com os dados em `site/data/*.json` (pré-visualização local: `python3 -m http.server --directory site`; `file://` não funciona porque as páginas pedem o JSON). **Bilingue PT/EN**: mostra português a browsers em português e inglês aos restantes (botão PT|EN no canto superior direito grava a escolha; `?lang=pt|en` força uma língua); tema automático/claro/escuro e opções de visão (daltonismo, alto contraste).
+- **`site/`** — site estático de seis páginas principais (`index.html`, `rede.html`, `explorar.html`, `operadores.html`, `estados.html`, `grupo.html`), mais páginas auxiliares (`privacidade.html`, `404.html`) e share pages (`/posto-*.html`, `/local-*.html` geradas no deploy), sem libs externas (exceto o mapa detalhado sob pedido), com os dados em `site/data/*.json` (pré-visualização local: `python3 -m http.server --directory site`; `file://` não funciona porque as páginas pedem o JSON). **Bilingue PT/EN**: mostra português a browsers em português e inglês aos restantes (botão PT|EN no canto superior direito grava a escolha; `?lang=pt|en` força uma língua); tema automático/claro/escuro e opções de visão (daltonismo, alto contraste).
 - **Procurar** (`index.html`): para quem carrega. Pesquisa por localidade, operador ou código, «Perto de mim» (geolocalização só no dispositivo), filtros rápidos, cartão por local com uma marca de estado por tomada, detalhe com tomadas, tarifas do operador, pagamento e ligações «Como chegar» (Google Maps, OpenStreetMap), e um mapa em canvas.
 - **Rede** (`rede.html`): estatísticas da comunidade (KPIs, novidades, gráficos de barras como tabelas, histórico, hubs, factos).
 - **Explorar** (`explorar.html`): filtros cruzados sobre todas as tomadas (operador, concelho, potência, ficha, região, preço, pagamento, estado), com estado ao vivo, mapa, taxas e evolução no tempo (do AmpereArchive).
@@ -102,11 +102,15 @@ python3 scripts/check_agents.py
 | `scripts/make_pt_outline.py` | Contorno de Portugal para o mapa SVG (a partir do CAOP) |
 | `scripts/check_quality.py` | Validações de sanidade física e de schema |
 | `scripts/build_dashboard.py` | Calcula os dados e gera `site/` + factos/erros |
-| `scripts/site_data.py`, `scripts/build_site.py` | Partem os dados em `site/data/*.json` e renderizam as páginas |
+| `scripts/site_data.py`, `scripts/build_site.py` | Partem os dados em `site/data/*.json` e renderizam as páginas (ou re-renderizam `site/` sem CSVs) |
+| `scripts/stage_network.py`, `scripts/share_pages.py`, `scripts/pick_artifact.sh` | Preparam o artifact `network`, geram `/posto-*.html` e `/local-*.html` e escolhem artifacts de confiança em CI |
+| `scripts/archive_stats.py`, `scripts/explore_history.py`, `scripts/explore_years.py` | Estatísticas do AmpereArchive, séries do Explorar (`site/data/history.json`) e agregado mensal (`site/data/years.json`) |
+| `scripts/network_24h.py`, `scripts/site_history.py` | Alterações das últimas 24 h (`network-24h.yml`) e histórico por posto em 256 shards (`site-history.yml`) |
+| `scripts/charger_photos.py`, `scripts/hubs.py` | Índice/miniaturas das fotos e agrupamento de locais/hubs |
 | `scripts/validate_site.py` | Valida o `site/` (JSON, esquema, JS, CSP, sem `innerHTML`) |
 | `assets/site/` | Fonte do site: páginas, parciais, CSS, JS |
 | `brand/` | Kit do grupo (submodule [Brand](https://github.com/CarregaErvilhas/Brand)): mascotes, `install.js`, fonte Nunito e textos da página do grupo. `git submodule update --init` |
-| `assets/pt_outline.json` | Polígonos do contorno PT + etiquetas de distrito/ilha para o mapa (143 KB) |
+| `assets/pt_outline.json` | Polígonos do contorno PT + etiquetas de distrito/ilha para o mapa (~566 KiB; ~192 KiB gzip) |
 | `assets/schemas/*.xsd` | Esquemas DATEX II 3.3 © CEN (fonte de enums; ver `assets/schemas/README.md`, re-fetch `scripts/fetch_schemas.sh`) |
 | `SKILL.md` | Skill reutilizável com todo o conhecimento e o pipeline |
 
@@ -118,7 +122,7 @@ Tudo o que é descarregado ou derivado vive em `data/`, que é gitignored sem ex
 
 Do tracker de erros PCVE: `opc_registry_authority` (PartyId/PartyCode/nome, 99 CPO), `tracker_errors` (3153 defeitos rotulados) e `tracker_meta` (data+sha256). São sempre re-extraídos do xls de origem em cada corrida e **nunca versionados** — são dados de terceiros, sem licença de reutilização. Se o tracker não for buscado, o item 13 de `errors.md` simplesmente não é escrito. Ver `THIRD-PARTY-NOTICES.md`.
 
-O catálogo de modelos de carregadores (`charger_models.txt`, um Google Doc da comunidade) segue a mesma regra: descarregado em cada corrida, nunca versionado. Sem ele, o item 14 sai só com a tensão das tomadas no OSM.
+O catálogo de modelos de carregadores (`data/charger_models.txt`, um Google Doc da comunidade) segue a mesma regra: descarregado em cada corrida, nunca versionado. Sem ele, o item 14 sai só com a tensão das tomadas no OSM.
 
 ## Notas de engenharia / armadilhas
 

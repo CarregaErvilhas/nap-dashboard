@@ -86,7 +86,7 @@ Escreve `Agents-outputs/anomalias-results.md` (cria a pasta se não existir), em
   já foram gerados por `scripts/anomalias_evidence.py` — NÃO os regeneres nem
   listes todas as linhas no relatório. Quando a tabela trunca (afetados > linhas
   mostradas), termina-a com linha de elipse a linkar ambos, com a âncora do OPC:
-  `| … | … | +N restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-<OPERATOR_ID>)) |`.
+  `| … | … | +N restantes ([CSV](../Agents-outputs/anomalias-evidence.csv) · [detalhe](../Agents-outputs/anomalias-details.md#opc-<OPERATOR_ID>)) |`.
 - **Veredito:** impossível | suspeito — porquê.
 
 ## Mudanças de OPCs (desde <AAAA-MM-DD>)
