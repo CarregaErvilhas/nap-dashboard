@@ -19,6 +19,7 @@ import dashboard_i18n as i18n
 import archive_panel
 import build_site
 import nap_static_checks
+from network_news import md_inline as _md_inline
 import osm_tags
 import price_kinds
 import territory_stats
@@ -924,13 +925,6 @@ if m:
 # scripts/network_news.py, diff vs semana anterior). Ausente → escondido.
 NEWS_URL = ('https://github.com/CarregaErvilhas/nap-dashboard/blob/main/'
             'novidades.md')
-
-
-def _md_inline(s):
-    s = html_esc.escape(s)
-    s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
-    s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
-    return s
 
 
 NEWS_HTML = ''

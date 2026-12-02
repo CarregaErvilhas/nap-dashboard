@@ -18,6 +18,7 @@ Opção `--prev <path>`: censo anterior alternativo (para testes).
 """
 import csv
 import datetime
+import html as html_esc
 import json
 import os
 import re
@@ -76,7 +77,10 @@ def site_status(statuses):
     return Counter(statuses).most_common(1)[0][0]
 
 
-_MD_RE = re.compile(r'([\\`*_\[\]<>|])')
+_MD_SPECIAL = r'\\`*_\[\]<>|'
+_MD_RE = re.compile(rf'([{_MD_SPECIAL}])')
+_MD_UNESC_RE = re.compile(rf'\\([{_MD_SPECIAL}])')
+_MD_INLINE_RE = re.compile(rf'\\([{_MD_SPECIAL}])|`([^`]+)`|\*\*((?:\\.|(?!\*\*).)+?)\*\*')
 
 
 def _clean_line(s):
@@ -89,6 +93,25 @@ def _md_esc(s):
 
 def _code_esc(s):
     return _clean_line(s).replace('`', '')
+
+
+def md_inline(s):
+    """Render simple inline Markdown (**bold**, `code`, backslash escapes) to safe HTML."""
+    text = str(s or '')
+    out = []
+    pos = 0
+    for m in _MD_INLINE_RE.finditer(text):
+        out.append(html_esc.escape(text[pos:m.start()]))
+        if m.group(1) is not None:
+            out.append(html_esc.escape(m.group(1)))
+        elif m.group(2) is not None:
+            out.append(f'<code>{html_esc.escape(m.group(2))}</code>')
+        else:
+            inner = html_esc.escape(_MD_UNESC_RE.sub(r'\1', m.group(3)))
+            out.append(f'<b>{inner}</b>')
+        pos = m.end()
+    out.append(html_esc.escape(text[pos:]))
+    return ''.join(out)
 
 
 def _write_atomic(path, text):

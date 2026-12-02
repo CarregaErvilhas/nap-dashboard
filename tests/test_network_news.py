@@ -14,6 +14,19 @@ class NetworkNewsSafety(unittest.TestCase):
         self.assertEqual(nn._md_esc('a*b_c`d<e>|f'), 'a\\*b\\_c\\`d\\<e\\>\\|f')
         self.assertEqual(nn._code_esc('S1`\r\n`x'), 'S1 x')
 
+    def test_md_inline_roundtrip(self):
+        line = f'- **OPCs:** {nn._md_esc("Iberdrola | bp pulse")} (`{nn._code_esc("IBD`1")}`)'
+        rendered = nn.md_inline(line[2:])
+        self.assertEqual(rendered, '<b>OPCs:</b> Iberdrola | bp pulse (<code>IBD1</code>)')
+        self.assertEqual(
+            nn.md_inline(nn._md_esc('**<img src=x>**')),
+            '**&lt;img src=x&gt;**',
+        )
+        self.assertEqual(
+            nn.md_inline('**<img src=x>** & `a<b`'),
+            '<b>&lt;img src=x&gt;</b> &amp; <code>a&lt;b</code>',
+        )
+
     def test_write_atomic(self):
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, 'out.txt')
