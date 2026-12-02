@@ -66,8 +66,9 @@ def main(zpath, site, out):
             sys.exit('FAIL: ohmigo/chargers.json: sem schema 1 ou sem sites')
         if len(model['sites']) < MIN_SITES:
             sys.exit(f'FAIL: ohmigo/chargers.json: só {len(model["sites"])} locais')
-        if 'planned' in model and not isinstance(model['planned'], list):
-            sys.exit('FAIL: ohmigo/chargers.json: planned não é uma lista')
+        for k in ('planned', 'operating'):
+            if k in model and not isinstance(model[k], list):
+                sys.exit(f'FAIL: ohmigo/chargers.json: {k} não é uma lista')
 
         photos = {}
         for info in z.infolist():
@@ -97,7 +98,7 @@ def main(zpath, site, out):
             fh.write(body)
     snap = json.loads(data['stats']).get('snapshot')
     print(f'network: dados de {snap}; modelo de {model.get("generatedAt")}, {len(model["sites"])} locais, '
-          f'{len(model.get("planned") or [])} planeados; {len(photos)} fotos; modelo {len(model_raw) // 1024} KB')
+          f'{len(model.get("planned") or [])} planeados, {len(model.get("operating") or [])} só no OSM; {len(photos)} fotos; modelo {len(model_raw) // 1024} KB')
 
 
 if __name__ == '__main__':
