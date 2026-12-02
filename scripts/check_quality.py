@@ -3,14 +3,19 @@
 Usage: python check_quality.py
 """
 import math
+import os
+import sys
+
 import pandas as pd
-from lxml import etree
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from xml_safe import safe_parse_xml  # noqa: E402
 
 XS = 'http://www.w3.org/2001/XMLSchema'
 
 
 def enums_from(path):
-    tree = etree.parse(path)
+    tree = safe_parse_xml(path)
     out = {}
     for el in tree.iter('{%s}simpleType' % XS):
         vals = [e.get('value') for e in el.iter('{%s}enumeration' % XS)]

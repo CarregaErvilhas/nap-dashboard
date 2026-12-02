@@ -244,6 +244,29 @@
   }
   // A JSON file, 15 s at most, no cookies, no referrer. A .json.gz may arrive
   // still gzipped (served as a file, not with Content-Encoding).
+  var MAX_JSON_BYTES = 16 * 1024 * 1024;
+  function gunzipCapped(buf) {
+    if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('no DecompressionStream'));
+    var stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+    var reader = stream.getReader();
+    var chunks = [], total = 0;
+    function step() {
+      return reader.read().then(function (res) {
+        if (res.done) {
+          var out = new Uint8Array(total), pos = 0;
+          chunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
+          return JSON.parse(new TextDecoder().decode(out));
+        }
+        total += res.value.byteLength;
+        if (total > MAX_JSON_BYTES) {
+          return reader.cancel().catch(function () {}).then(function () { throw new Error('response too large'); });
+        }
+        chunks.push(res.value);
+        return step();
+      });
+    }
+    return step();
+  }
   function fetchJson(url, cache) {
     if (typeof fetch !== 'function') return Promise.reject(new Error('no fetch'));
     var ctl = typeof AbortController === 'function' ? new AbortController() : null;
@@ -251,11 +274,9 @@
     return fetch(url, { signal: ctl ? ctl.signal : undefined, credentials: 'omit', referrerPolicy: 'no-referrer', cache: cache || 'default' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
       .then(function (buf) {
+        if (buf.byteLength > MAX_JSON_BYTES) throw new Error('response too large');
         var u = new Uint8Array(buf);
-        if (u[0] === 0x1f && u[1] === 0x8b) {
-          if (typeof DecompressionStream !== 'function') throw new Error('no DecompressionStream');
-          return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
-        }
+        if (u[0] === 0x1f && u[1] === 0x8b) return gunzipCapped(buf);
         return JSON.parse(new TextDecoder().decode(u));
       })
       .finally(function () { if (timer) clearTimeout(timer); });

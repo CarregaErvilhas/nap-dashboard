@@ -8,9 +8,11 @@ skips header rows by keyword, pads rows to the expected column count, and
 CSV that then flows into the dashboard.
 """
 import csv
+import os
 import sys
 
-from lxml import html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from xml_safe import safe_parse_html  # noqa: E402
 
 HEADER_TOKENS = {'nº', 'num', 'n.', 'entidade', 'empresa', 'validade', 'morada',
                  'nif', 'nipc', 'site', 'sede', 'obs', 'observações', 'zona'}
@@ -21,7 +23,7 @@ def cell_text(cell):
 
 
 def parse_table(path, headers, label):
-    doc = html.parse(path)
+    doc = safe_parse_html(path)
     tables = doc.xpath('//table')
     if not tables:
         sys.exit(f'FAIL: {label}: sem <table> em {path} — estrutura DGEG mudou?')

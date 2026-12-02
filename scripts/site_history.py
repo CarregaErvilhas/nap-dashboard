@@ -32,9 +32,18 @@ import glob
 import gzip
 import json
 import os
+import re
 import shutil
 import sys
 from zoneinfo import ZoneInfo
+
+COUNTRY_RE = re.compile(r'^[A-Z]{2}$')
+
+
+def check_country(country):
+    if not isinstance(country, str) or not COUNTRY_RE.fullmatch(country):
+        raise ValueError(f'país inválido: {country!r} (esperado 2 letras maiúsculas, ex.: PT)')
+    return country
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from archive_history import PATH_RE, from_manifest  # noqa: E402
@@ -326,6 +335,7 @@ def days_to_do(meta, available, start=None):
 
 
 def run(con, root, state, out, country='PT', start=None, log=print):
+    check_country(country)
     days = {t: {d.split('=', 1)[1] for d in (os.listdir(f'{root}/table={t}') if os.path.isdir(f'{root}/table={t}') else [])}
             for t in TABLES}
     has = lambda t, d: d in days[t]  # noqa: E731
@@ -452,7 +462,7 @@ def sync(base, country, cache, state, all_days=False, log=print):
     ficheiros de uma hora nunca mudam depois de listados, por isso o que já está
     na cache fica. Apaga da cache os dias que já não vão ser refeitos.
     Devolve o primeiro dia a considerar."""
-    paths = from_manifest(base, country)
+    paths = from_manifest(base, check_country(country))
     if not paths:
         raise SystemExit('site_history: sem manifest')
     parsed = [(p, m.group(2), m.group(3)) for p in paths for m in [PATH_RE.fullmatch(p)] if m]
@@ -483,6 +493,10 @@ def main(argv=None):
     ap.add_argument('--country', default='PT')
     ap.add_argument('--all', action='store_true', help='sem estado: o arquivo todo, em vez dos últimos BOOT_DAYS dias')
     a = ap.parse_args(argv)
+    try:
+        check_country(a.country)
+    except ValueError as e:
+        ap.error(str(e))
     import duckdb
     if a.root:
         root, start = a.root, None
