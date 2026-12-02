@@ -60,20 +60,37 @@ tried=""
 LAST_CODE=""
 LAST_BODY=""
 
-# Uma tentativa de download anónimo. Guarda o código HTTP e o corpo da resposta
+# O que voltou, sem o conteúdo: a página de erro do Drive pode trazer o id do
+# ficheiro ou o URL (o TRACKER_URL é segredo e o log do CI é público).
+describe() {
+  local n kind="não HTML"
+  n=$(wc -c < "$1" | tr -d ' ')
+  head -c 2048 "$1" | grep -qi '<html' && kind="HTML"
+  echo "${n} bytes, ${kind}"
+}
+
+# Uma tentativa de download anónimo: $1 é o URL, o resto são opções do curl.
+# O URL vai ao curl pelo stdin (`--config -`), nunca em argv, onde qualquer
+# processo do runner o veria (ps). Guarda o código HTTP e um resumo da resposta
 # para o aviso final ser diagnosticável: sem isto, um HTTP 400 do Google parecia
 # o mesmo que "URL não configurada".
 try_anonymous() {
-  local code
-  code=$(curl -sSL --retry 2 --max-time 120 -w '%{http_code}' \
-              "$@" -o "$TMP" 2>/dev/null) || code="curl_error"
+  local url="$1" code
+  shift
+  case "$url" in
+    *$'\n'*|*$'\r'*) LAST_CODE="bad_url"; LAST_BODY=""; return 1 ;;
+  esac
+  url=${url//\\/\\\\}
+  url=${url//\"/\\\"}
+  code=$(printf 'url = "%s"\n' "$url" \
+         | curl -sSL --retry 2 --max-time 120 -w '%{http_code}' \
+                --config - "$@" -o "$TMP" 2>/dev/null) || code="curl_error"
   LAST_CODE="$code"
   if [ "$code" = "200" ]; then
     if accept "$TMP"; then return 0; fi
-    LAST_BODY="$(head -c 200 "$TMP" | tr -d '\0' | tr '\n' ' ')"
-    LAST_BODY="200 mas não é ZIP: ${LAST_BODY}"
+    LAST_BODY="200 mas não é ZIP ($(describe "$TMP"))"
   else
-    [ -s "$TMP" ] && LAST_BODY="$(head -c 200 "$TMP" | tr -d '\0' | tr '\n' ' ')"
+    [ -s "$TMP" ] && LAST_BODY="$(describe "$TMP")"
   fi
   rm -f "$TMP"
   return 1
@@ -90,12 +107,12 @@ if [ -n "${TRACKER_URL:-}" ]; then
   UA_BROWSER='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
   if try_anonymous "$TRACKER_URL"; then
     mv "$TMP" "$DEST"; fetched=1
-  elif try_anonymous -A "$UA_BROWSER" "${TRACKER_URL/&/&confirm=t&}"; then
+  elif try_anonymous "${TRACKER_URL/&/&confirm=t&}" -A "$UA_BROWSER"; then
     echo "   (o Download só passou com User-Agent de browser + confirm=t)" >&2
     mv "$TMP" "$DEST"; fetched=1
   else
     echo "       a origem respondeu HTTP ${LAST_CODE}" >&2
-    [ -n "$LAST_BODY" ] && echo "       corpo: ${LAST_BODY}" >&2
+    [ -n "$LAST_BODY" ] && echo "       resposta: ${LAST_BODY}" >&2
     # Distingue "o Drive bloqueia este IP" de "a Google está inacessível a
     # partir das runners": a API responde sem auth com 401, o que já prova que
     # o endpoint chega. Se 401, uma service account resolve; se a chamada não

@@ -54,8 +54,9 @@ MANUAL = {
     'maksu': 'Maksu Services S.A.',
     'motaengilrenewing': 'Mota – Engil Renewing, S.A.',
     'prioemobilitysolutionslda': 'Prio-E - Mobility Solutions, Lda.',
+    # The NAP has published the name both ways ("Repso1", with a digit one).
+    'repsolportuguesalda': 'Repsol Portuguesa S.A.',
     'repso1portuguesalda': 'Repsol Portuguesa S.A.',
-    'repso1portuguesalda ': 'Repsol Portuguesa S.A.',
     'iberdrolaclientesportugalunipessoallda': 'Iberdrola Clientes Portugal, Unipessoal Lda.',
     'helexiaiienergyserviceslda': 'Helexia II Energy Services, Lda.',
     'ionitygmbh': 'Ionity GmbH – Sucursal em Portugal',
@@ -73,6 +74,11 @@ MANUAL = {
 }
 
 dgeg_norms = dgeg['n'].tolist()
+# Keys are compared with norm(name): one that isn't already normalized (a
+# space, a capital, an accent) can never match.
+_bad = [k for k in MANUAL if k != norm(k)]
+assert not _bad, f'MANUAL keys must be norm()ed: {_bad}'
+
 dgeg_names = dgeg.entidade.tolist()
 
 
