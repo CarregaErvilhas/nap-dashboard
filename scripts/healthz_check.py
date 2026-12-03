@@ -158,7 +158,8 @@ def json_of(body, gz=False):
         return None
     try:
         return json.loads(gunzip(body) if gz else body)
-    except (ValueError, OSError, EOFError, zlib.error):
+    # RecursionError: um JSON muito aninhado não pode matar o check todo.
+    except (ValueError, OSError, EOFError, zlib.error, RecursionError):
         return None
 
 

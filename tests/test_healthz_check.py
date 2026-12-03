@@ -213,6 +213,11 @@ class Proxima(unittest.TestCase):
             self.assertEqual(failing(results), {} if ok else {
                 'R2 proximacentauri': ['changes.json: not valid JSON']}, body[-8:])
 
+    def test_deeply_nested_json_is_not_valid(self):
+        deep = hc.Fetched(200, b'[' * 200000 + b']' * 200000)
+        results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/changes.json': deep}))
+        self.assertEqual(failing(results), {'R2 proximacentauri': ['changes.json: not valid JSON']})
+
     def test_only_r2_asks_for_gzip(self):
         seen = {}
 
