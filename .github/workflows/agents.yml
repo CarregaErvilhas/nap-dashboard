@@ -16,7 +16,10 @@ name: Weekly anomalias agent
 #            abrir um PR.
 # Dispara quando o relatório semanal do refresh.yml ("Weekly report")
 # completa com sucesso + botão manual. As corridas de dados do mesmo workflow
-# ("Network data", quatro por dia) não o disparam.
+# ("Network data", quatro por dia) não o disparam. Um relatório que o gate do
+# refresh.yml saltou também fica verde e com o mesmo título, mas não tem o
+# artifact nap-static: o job check só deixa passar se o job publish dessa
+# corrida acabou com sucesso.
 # Custo $0 (free tier Zen via harness opencode2).
 on:
   workflow_run:
@@ -31,8 +34,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  agent:
+  # Sem checkout. Ao contrário do gate do refresh.yml, uma falha da API trava:
+  # correr o agente sem o artifact só dá vermelho.
+  check:
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.display_title == 'Weekly report') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = workflow_dispatch ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          ok=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?per_page=100" --jq \
+            'any(.jobs[]; .name == "publish" and .conclusion == "success")')
+          if [ "$ok" != true ]; then
+            echo "::notice::a corrida $RUN_ID não fez o job publish (o gate saltou-a): sem agente"
+          fi
+          echo "run=$ok" >> "$GITHUB_OUTPUT"
+
+  agent:
+    needs: check
+    if: ${{ needs.check.outputs.run == 'true' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.display_title == 'Weekly report')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     permissions:

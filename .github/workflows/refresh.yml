@@ -17,9 +17,10 @@ run-name: ${{ (github.event.schedule == '0 6 * * 1' || inputs.report) && 'Weekly
 # O caminho normal é um workflow_dispatch de fora (o cron do GitHub chega
 # horas atrasado e fica de reserva). O job gate faz um cron atrasado sair sem
 # trabalho quando já há uma corrida verde do mesmo tipo: dados há menos de
-# 3 h, relatório há menos de 6 dias. Sem ele, um relatório repetido comparava
-# com o censo acabado de commitar, reescrevia o novidades.md quase vazio e
-# voltava a disparar o agents.yml. O input force passa por cima.
+# 3 h, relatório desde segunda às 00:00 UTC desta semana. Sem ele, um
+# relatório repetido comparava com o censo acabado de commitar, reescrevia o
+# novidades.md quase vazio e voltava a disparar o agents.yml. O input force
+# passa por cima.
 on:
   schedule:
     - cron: "49 2,8,14,20 * * *"
@@ -96,23 +97,25 @@ jobs:
         run: |
           set -uo pipefail
           if [ "$FORCE" = true ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          if [ "$REPORT" = true ]; then
-            title="Weekly report"; job=publish; max=$((6 * 86400))
-          else
-            title="Network data"; job=refresh; max=$((3 * 3600))
-          fi
           now=$(date -u +%s); run=true
+          if [ "$REPORT" = true ]; then
+            # Segunda-feira 00:00 UTC desta semana.
+            title="Weekly report"; job=publish
+            since=$(( now - now % 86400 - ($(date -u -d "@$now" +%u) - 1) * 86400 ))
+          else
+            title="Network data"; job=refresh; since=$(( now - 3 * 3600 ))
+          fi
           runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/runs?branch=main&status=success&per_page=100" --jq \
             ".workflow_runs[] | select(.display_title == \"$title\"
               and (.head_repository.id | tostring) == \"$REPO_ID\") | \"\\(.id) \\(.run_started_at)\"") || runs=""
           while read -r rid t; do
             [ -n "$rid" ] || continue
-            age=$(( now - $(date -u -d "$t" +%s) ))
-            [ "$age" -lt "$max" ] || continue
+            started=$(date -u -d "$t" +%s)
+            [ "$started" -ge "$since" ] || continue
             ok=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$rid/jobs?per_page=100" --jq \
               "any(.jobs[]; .name == \"$job\" and .conclusion == \"success\")") || ok=""
             if [ "$ok" = true ]; then
-              echo "::notice::$title: a corrida $rid fez o job $job há $((age / 60)) min; esta sai sem trabalho"
+              echo "::notice::$title: a corrida $rid fez o job $job há $(( (now - started) / 60 )) min; esta sai sem trabalho"
               run=false; break
             fi
           done <<< "$runs"
