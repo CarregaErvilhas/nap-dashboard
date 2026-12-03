@@ -120,3 +120,13 @@ jobs:
             echo "::error::Há testes saltados; falta uma dependência no passo de instalação"
             exit 1
           fi
+
+      # Os testes do Worker que dispara os workflows agendados: sem
+      # dependências, só o test runner do Node. Ficam neste job para um PR não
+      # passar com eles a falhar.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Testes do workers/dispatch
+        working-directory: workers/dispatch
+        run: node --test
