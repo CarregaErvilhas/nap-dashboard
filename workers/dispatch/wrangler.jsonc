@@ -2,6 +2,9 @@
   "name": "gh-dispatch",
   "main": "src/index.js",
   "compatibility_date": "2026-11-09",
+  // DISPATCH_APP_CLIENT_ID is set in the dashboard: without this a deploy
+  // deletes it. Secrets survive deploys either way.
+  "keep_vars": true,
   // No public HTTP at all: only the Cron Trigger runs this Worker.
   "workers_dev": false,
   "preview_urls": false,

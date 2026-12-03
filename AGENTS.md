@@ -91,7 +91,7 @@ python3 -m http.server --directory site      # local preview
 - OSM tags charging sites two ways: `amenity=charging_station` (node or way) and `man_made=charge_point` (node, usually per post). A site's `ref` can be under either and no element has both, so filter by either. `charge_point` nodes usually carry the `payment:*`/`authentication:*` tags.
 
 ## Workflows and secrets
-- `refresh.yml` runs four times a day and has a weekly report; `pages.yml` deploys; `hourly.yml` makes the last-24-h list and the per-site usage shards; the `publish_r2` jobs of both send the volatile files to R2 `proximacentauri`, and are the only jobs with its secrets; `agents.yml` follows the weekly report; `healthz.yml` checks AmpereArchive, ohmigo, CEME and Panoramax every 15 minutes and keeps one issue open while one fails. GitHub delivers the crons hours late, so `workers/dispatch/` triggers these runs from outside (not the weekly report yet).
+- `refresh.yml` runs four times a day and has a weekly report; `pages.yml` deploys; `hourly.yml` makes the last-24-h list and the per-site usage shards; the `publish_r2` jobs of both send the volatile files to R2 `proximacentauri`, and are the only jobs with its secrets; `agents.yml` follows the weekly report; `healthz.yml` checks AmpereArchive, ohmigo, CEME and Panoramax every 15 minutes and keeps one issue open while one fails. GitHub delivers the crons hours late, so `workers/dispatch/` triggers these runs from outside.
 - A refresh publishes only after `pipeline_guard.py`, `model_parity.py` and `validate_site.py` pass.
 - `GITHUB_TOKEN` is read-only except for failure issues and the deploy; actions are pinned by SHA.
 - Full description, artifacts, secrets and PR checks: [docs/workflows.md](docs/workflows.md).

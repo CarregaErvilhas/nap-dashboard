@@ -7,8 +7,7 @@ import { TARGETS } from "../src/targets.js";
 
 // 2001-01-01 is a Monday.
 const at = (day, hour, minute) => Date.UTC(2001, 0, day, hour, minute);
-const due = (time, targets = TARGETS) => dueTargets(targets, time).map(describe);
-const withReport = TARGETS.map((target) => ({ ...target, enabled: true }));
+const due = (time) => dueTargets(TARGETS, time).map(describe);
 const REPORT = 'nap-dashboard/refresh.yml {"report":"true"}';
 
 test("each slot dispatches its targets", () => {
@@ -23,13 +22,9 @@ test("each slot dispatches its targets", () => {
 });
 
 test("the weekly report is Monday 06:00 only", () => {
-  assert.deepEqual(due(at(1, 6, 0), withReport), [REPORT]);
-  assert.deepEqual(due(at(2, 6, 0), withReport), []);
-  assert.deepEqual(due(at(1, 7, 0), withReport), []);
-});
-
-test("the weekly report is off", () => {
-  assert.deepEqual(due(at(1, 6, 0)), []);
+  assert.deepEqual(due(at(1, 6, 0)), [REPORT]);
+  assert.deepEqual(due(at(2, 6, 0)), []);
+  assert.deepEqual(due(at(1, 7, 0)), []);
 });
 
 test("a late start inside the slot's minute still matches", () => {
@@ -56,7 +51,7 @@ test("a week of cron slots gives the expected number of runs", () => {
   for (let day = 1; day <= 7; day++) {
     for (let hour = 0; hour < 24; hour++) {
       for (const minute of minutes) {
-        for (const name of due(at(day, hour, minute), withReport)) count[name] = (count[name] ?? 0) + 1;
+        for (const name of due(at(day, hour, minute))) count[name] = (count[name] ?? 0) + 1;
       }
     }
   }
