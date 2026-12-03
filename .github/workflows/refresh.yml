@@ -554,10 +554,17 @@ jobs:
           echo "$h" | grep -qi '^content-encoding: gzip' || { echo "::error::sem Content-Encoding gzip"; exit 1; }
           echo "$h" | grep -qi '^cache-control: public' || { echo "::error::Cache-Control"; exit 1; }
           echo "$h" | grep -qi '^access-control-allow-origin: \*' || { echo "::error::sem CORS *"; exit 1; }
-          etag=$(echo "$h" | sed -n 's/^[Ee][Tt][Aa][Gg]: //p')
-          [ -n "$etag" ] || { echo "::error::sem ETag"; exit 1; }
-          code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Accept-Encoding: gzip' -H "If-None-Match: $etag" "$url")
-          [ "$code" = 304 ] || { echo "::error::If-None-Match deu $code, não 304"; exit 1; }
+          # Logo a seguir ao upload, o CDN pode ainda ter a versão anterior
+          # numa das idas e não na outra: o ETag lido e o 304 discordam. Lê o
+          # ETag de novo e tenta outra vez antes de falhar.
+          for try in 1 2 3 4; do
+            etag=$(curl -fsS -o /dev/null -D - -H 'Accept-Encoding: gzip' "$url" | tr -d '\r' | sed -n 's/^[Ee][Tt][Aa][Gg]: //p')
+            [ -n "$etag" ] || { echo "::error::sem ETag"; exit 1; }
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Accept-Encoding: gzip' -H "If-None-Match: $etag" "$url")
+            [ "$code" = 304 ] && break
+            [ "$try" = 4 ] && { echo "::error::If-None-Match deu $code, não 304"; exit 1; }
+            sleep 15
+          done
 
   # O commit, num runner novo: aqui não corre pip nem nenhum script do repo
   # sobre dados de terceiros, e o checkout é novo. Só passam os ficheiros da
