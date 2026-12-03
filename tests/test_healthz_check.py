@@ -193,6 +193,17 @@ class Proxima(unittest.TestCase):
         results = hc.run(NOW, fake_get(changes('2026-12-01T21:40:00Z')))
         self.assertEqual(failing(results), {'R2 proximacentauri': ['changes.json: to 120 min in the future']})
 
+    def test_oversize_bodies_are_not_read_as_json(self):
+        big = json.dumps({'schema': 1, 'to': '2026-12-01T19:00:00Z', 'pad': 'x' * hc.MAX_BODY}).encode()
+        bomb = gzip.compress(b'{"pad": "' + b' ' * (hc.MAX_JSON + 1) + b'"}')
+        self.assertLess(len(bomb), hc.MAX_BODY)
+        results = hc.run(NOW, fake_get({
+            f'{hc.PROXIMA}/changes.json': hc.Fetched(200, big),
+            f'{hc.PROXIMA}/chargers.json': hc.Fetched(200, bomb),
+        }))
+        self.assertEqual(failing(results), {'R2 proximacentauri': [
+            'chargers.json: not valid JSON', 'changes.json: not valid JSON']})
+
     def test_only_r2_asks_for_gzip(self):
         seen = {}
 
@@ -205,7 +216,7 @@ class Proxima(unittest.TestCase):
             def __exit__(self, *a):
                 return False
 
-            def read(self):
+            def read(self, n=-1):
                 return b'{}'
 
         def fake(req, timeout):
@@ -241,7 +252,7 @@ class Fetch(unittest.TestCase):
             def __init__(self, whole):
                 self.whole = whole
 
-            def read(self):
+            def read(self, n=-1):
                 if not self.whole:
                     raise hc.http.client.IncompleteRead(b'{"par')
                 return b'ok'

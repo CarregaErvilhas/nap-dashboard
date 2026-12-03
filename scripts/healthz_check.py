@@ -36,7 +36,6 @@ Uso:
 """
 import argparse
 import datetime as dt
-import gzip
 import http.client
 import json
 import re
@@ -69,6 +68,11 @@ CHARGERS_MAX_AGE = dt.timedelta(hours=18)
 HOURLY_MAX_AGE = dt.timedelta(hours=6)
 # Uma hora no futuro além disto é um relógio ou um ficheiro errado, não frescura.
 MAX_FUTURE = dt.timedelta(minutes=10)
+# Tetos de memória: uma resposta enorme ou um gzip-bomba não pode matar o
+# check antes de reportar os outros serviços. O maior hoje é o chargers.json
+# (~2 MB em gzip, ~17 MB em claro).
+MAX_BODY = 16 * 1024 * 1024
+MAX_JSON = 64 * 1024 * 1024
 
 USER_AGENT = 'nap-dashboard-healthz (+https://github.com/CarregaErvilhas/nap-dashboard)'
 # Pior caso por pedido: 3 × 15 s + 2 × 10 s = 65 s; nove pedidos, ~10 min,
@@ -101,7 +105,8 @@ def fetch(url, attempts=ATTEMPTS, wait=RETRY_WAIT):
         req = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-                return Fetched(r.status, r.read())
+                # Acima do teto fica cortado e não passa como JSON.
+                return Fetched(r.status, r.read(MAX_BODY + 1))
         except urllib.error.HTTPError as e:
             # O corpo de um erro não interessa; lê-lo pode falhar ou encravar.
             e.close()
@@ -124,9 +129,20 @@ def parse_time(value):
     return t if t.tzinfo else None
 
 
+def gunzip(body):
+    """gzip.decompress com teto: acima de MAX_JSON, ou cortado, é ValueError."""
+    d = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    out = d.decompress(body, MAX_JSON + 1)
+    if len(out) > MAX_JSON or not d.eof:
+        raise ValueError('gzip over the cap or cut')
+    return out
+
+
 def json_of(body, gz=False):
+    if len(body) > MAX_BODY:
+        return None
     try:
-        return json.loads(gzip.decompress(body) if gz else body)
+        return json.loads(gunzip(body) if gz else body)
     except (ValueError, OSError, EOFError, zlib.error):
         return None
 
