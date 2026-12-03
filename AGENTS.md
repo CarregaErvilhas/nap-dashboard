@@ -46,7 +46,7 @@ The order `refresh.yml` runs ([details](docs/pipeline.md)):
 8. `ohmigo_dataset.py` (the network model + `hubs.py`), `hardware_checks.py`, `build_dashboard.py` (renders `site/` via `build_site.py`)
 9. `pipeline_guard.py`, `model_parity.py`, `validate_site.py`
 
-In deploy/hourly workflows: `stage_network.py`, `share_pages.py`, `pick_artifact.sh` (`pages.yml`), `network_24h.py` (`network-24h.yml`), `site_history.py` (`site-history.yml`), `archive_stats.py`, `explore_history.py`, `explore_years.py`.
+In deploy/hourly workflows: `stage_network.py`, `share_pages.py`, `pick_artifact.sh` (`pages.yml`), `network_24h.py` and `site_history.py` (`hourly.yml`), `archive_stats.py`, `explore_history.py`, `explore_years.py`.
 `make_pt_outline.py` runs by hand, only when `assets/pt_outline.json` is missing. If this list and `refresh.yml` disagree, the workflow wins.
 
 ## Build and check
@@ -90,7 +90,7 @@ python3 -m http.server --directory site      # local preview
 - OSM tags charging sites two ways: `amenity=charging_station` (node or way) and `man_made=charge_point` (node, usually per post). A site's `ref` can be under either and no element has both, so filter by either. `charge_point` nodes usually carry the `payment:*`/`authentication:*` tags.
 
 ## Workflows and secrets
-- `refresh.yml` runs four times a day and has a weekly report; `pages.yml` deploys; `network-24h.yml` and `site-history.yml` are hourly; `agents.yml` follows the weekly report; `healthz.yml` checks AmpereArchive, ohmigo, CEME and Panoramax every 15 minutes and keeps one issue open while one fails.
+- `refresh.yml` runs four times a day and has a weekly report; `pages.yml` deploys; `hourly.yml` makes the last-24-h list and the per-site usage shards; the `publish_r2` jobs of both send the volatile files to R2 `proximacentauri`, and are the only jobs with its secrets; `agents.yml` follows the weekly report; `healthz.yml` checks AmpereArchive, ohmigo, CEME and Panoramax every 15 minutes and keeps one issue open while one fails.
 - A refresh publishes only after `pipeline_guard.py`, `model_parity.py` and `validate_site.py` pass.
 - `GITHUB_TOKEN` is read-only except for failure issues and the deploy; actions are pinned by SHA.
 - Full description, artifacts, secrets and PR checks: [docs/workflows.md](docs/workflows.md).

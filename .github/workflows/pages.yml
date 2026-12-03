@@ -2,21 +2,19 @@ name: Deploy dashboard to GitHub Pages
 
 # Publica o site em https://postos.ocarroeletrico.com/ (domínio próprio, ficheiro
 # CNAME abaixo). Os dados vêm do artifact "network" mais recente do
-# refresh.yml (quatro corridas por dia): os do site (site/data), o modelo da
-# rede em /ohmigo/chargers.json e as miniaturas das fotos que ele refere em
-# /photos/ (scripts/stage_network.py). As páginas voltam a ser geradas aqui
+# refresh.yml (quatro corridas por dia): os do site (site/data) e o modelo da
+# rede em /ohmigo/chargers.json (scripts/stage_network.py). As páginas voltam a ser geradas aqui
 # com os assets da main (scripts/build_site.py, stdlib) e o resultado passa o
 # mesmo scripts/validate_site.py do refresh e dos PRs. Sem artifact válido, o
 # deploy falha e o site publicado fica no último bom: nunca sai sem
 # /ohmigo/chargers.json, que o ohmigo e o olh'o'posto leem.
 # Junta robots.txt, sitemap.xml, /.well-known/security.txt, llms-full.txt e um
-# /dashboard.html que redireciona para / (links antigos), as últimas 24 h
-# (network-24h.yml) e o histórico de uso por posto em /data/sites/
-# (site-history.yml). Os artifacts só são aceites de corridas de confiança
+# /dashboard.html que redireciona para / (links antigos), as últimas 24 h e o
+# histórico de uso por posto em /data/sites/ (os dois do hourly.yml). Os
+# artifacts só são aceites do job que os produz, numa corrida de confiança
 # (scripts/pick_artifact.sh).
 # Dispara quando o site, os resumos de texto (llms-full.txt) ou este workflow
-# mudam, ou à mão (as corridas do refresh.yml, do network-24h.yml e do
-# site-history.yml disparam-no assim).
+# mudam, ou à mão (o refresh.yml e o hourly.yml disparam-no assim).
 on:
   workflow_dispatch:
   push:
@@ -57,7 +55,7 @@ jobs:
           REPO_ID: ${{ github.repository_id }}
         run: |
           set -euo pipefail
-          id=$(bash scripts/pick_artifact.sh network refresh.yml)
+          id=$(bash scripts/pick_artifact.sh network refresh.yml refresh)
           if [ -z "$id" ]; then
             echo "::error::sem artifact network de uma corrida de confiança do refresh.yml; o site fica no último deploy"
             exit 1
@@ -72,7 +70,7 @@ jobs:
           AMPERE_ARCHIVE_URL: ${{ vars.AMPERE_ARCHIVE_URL }}
         run: python3 scripts/build_site.py
       # A lista "Nas últimas 24 horas" da Rede: o artifact "network-24h" mais
-      # recente de uma corrida do network-24h.yml na main (mesmos filtros do
+      # recente do job network_24h do hourly.yml na main (mesmos filtros do
       # network acima). Entra antes do validate_site.py para ser validada com o
       # resto do site; sem ela fica o data/changes.json vazio de build_site.py.
       - name: Stage last 24 h of changes
@@ -83,7 +81,7 @@ jobs:
           REPO_ID: ${{ github.repository_id }}
         run: |
           set -euo pipefail
-          id=$(bash scripts/pick_artifact.sh network-24h network-24h.yml)
+          id=$(bash scripts/pick_artifact.sh network-24h hourly.yml network_24h)
           if [ -z "$id" ]; then echo "::warning::sem artifact network-24h"; exit 0; fi
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/n24.zip"
           unzip -p "$RUNNER_TEMP/n24.zip" > "$RUNNER_TEMP/changes.json"
@@ -158,7 +156,7 @@ jobs:
           printf 'Contact: mailto:info@ocarroeletrico.com\nExpires: %s\nCanonical: https://postos.ocarroeletrico.com/.well-known/security.txt\nPreferred-Languages: pt, en\n' \
             "$(date -u -d '+180 days' +%Y-%m-%dT%H:%M:%SZ)" > public/.well-known/security.txt
       # O histórico de uso por posto do Procurar (uso.js): o artifact "site-history"
-      # mais recente de uma corrida do site-history.yml na main (mesmos filtros
+      # mais recente do job site_history do hourly.yml na main (mesmos filtros
       # acima). Só passa se tiver os 256 data/sites/<xx>.json.gz, cada um JSON
       # gzip válido com v = 1 e abaixo de 3 MB; sem ele, o detalhe esconde a secção.
       - name: Stage per-site usage history
@@ -167,7 +165,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO_ID: ${{ github.repository_id }}
         run: |
-          id=$(bash scripts/pick_artifact.sh site-history site-history.yml)
+          id=$(bash scripts/pick_artifact.sh site-history hourly.yml site_history)
           if [ -z "$id" ]; then echo "::warning::sem artifact site-history"; exit 0; fi
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/sh.zip"
           rm -rf "$RUNNER_TEMP/sh" && mkdir -p "$RUNNER_TEMP/sh"
