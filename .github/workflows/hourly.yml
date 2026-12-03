@@ -13,9 +13,10 @@ name: De hora a hora - últimas 24 h e uso por posto
 # para o site.
 #
 # 7 min depois da hora: o arquivo publica cada hora um minuto ou dois depois de
-# ela fechar. O cron do GitHub é best-effort e pode atrasar horas ou fundir
-# corridas em atraso numa só, por isso também se dispara à mão e a página
-# mostra a janela e avisa quando a lista tem mais de 6 h. Uma falha aqui não
+# ela fechar. O cron do GitHub é best-effort (nesta organização chega horas
+# atrasado e funde as corridas em atraso numa só): fica como reserva, e o
+# caminho normal é um workflow_dispatch de fora (só precisa de actions: write).
+# A página mostra a janela e avisa quando a lista tem mais de 6 h. Uma falha aqui não
 # abre issue (seria uma por hora): fica o último publicado.
 on:
   schedule:
@@ -35,9 +36,49 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Os crons atrasados chegam em lote, depois de um disparo de fora (o
+  # workflow_dispatch é o caminho normal) já ter feito a hora. Sai sem trabalho
+  # se os dois artifacts (network-24h e site-history) da main têm menos de
+  # 40 min: um job que falhou deixa o seu artifact velho e a corrida segue.
+  # "all" passa sempre. Uma falha da API não trava: corre.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_ID: ${{ github.repository_id }}
+          ALL: ${{ inputs.all && 'true' || 'false' }}
+        run: |
+          set -uo pipefail
+          if [ "$ALL" = true ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          now=$(date -u +%s); fresh=0
+          for n in network-24h site-history; do
+            t=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$n&per_page=20" --jq \
+              "[.artifacts[] | select((.expired | not) and .workflow_run.head_branch == \"main\"
+                and (.workflow_run.head_repository_id | tostring) == \"$REPO_ID\") | .created_at] | max // empty") || t=""
+            age=""
+            if [ -n "$t" ]; then age=$(( now - $(date -u -d "$t" +%s) )); fi
+            echo "$n: ${t:-nenhum}"
+            if [ -n "$age" ] && [ "$age" -lt 2400 ]; then fresh=$((fresh + 1)); fi
+          done
+          if [ "$fresh" = 2 ]; then
+            echo "::notice::os dois artifacts têm menos de 40 min: esta hora já está feita"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   # Sem "name:" neste job e no seguinte: o pages.yml procura-os pelo id no
   # scripts/pick_artifact.sh.
   network_24h:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -70,6 +111,8 @@ jobs:
   # "site-history-state" da última corrida em que este job passou. Sem nenhum
   # dos dois, recomeça nos últimos 45 dias; "all" refaz tudo desde 2021.
   site_history:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     permissions:
