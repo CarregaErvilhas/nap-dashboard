@@ -71,7 +71,8 @@ for (const [name, pem] of [
 
 test("an unusable key fails without quoting it", async () => {
   const broken = `-----BEGIN RSA PRIVATE KEY-----\n${keyLine}\n-----END RSA PRIVATE KEY-----`;
-  for (const pem of ["not a key", broken]) {
+  const unfinished = `-----BEGIN PRIVATE KEY-----\n${keyLine}`;
+  for (const pem of ["not a key", broken, unfinished]) {
     await assert.rejects(appJwt(CLIENT_ID, pem), (error) => /not a usable RSA private key/.test(error.message) && !error.message.includes(keyLine));
   }
 });

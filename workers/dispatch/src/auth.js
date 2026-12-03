@@ -18,10 +18,14 @@ function der(tag, content) {
 // PKCS#8, which is the same key inside an envelope. Line breaks may arrive as
 // pasted, as spaces or as a literal \n.
 export function pkcs8(pem) {
-  const match = /-----BEGIN (RSA )?PRIVATE KEY-----([\s\S]*?)-----END (?:RSA )?PRIVATE KEY-----/.exec(pem);
-  if (!match) throw new SyntaxError("not a PEM private key");
-  const bytes = Uint8Array.from(atob(match[2].replace(/\\[rn]|\s/g, "")), (char) => char.charCodeAt(0));
-  if (!match[1]) return bytes;
+  // The body is cut out by position: one expression spanning it backtracks badly.
+  const begin = /-----BEGIN (RSA )?PRIVATE KEY-----/.exec(pem);
+  const start = begin ? begin.index + begin[0].length : 0;
+  const end = pem.indexOf("-----END ", start);
+  if (!begin || end < 0) throw new SyntaxError("not a PEM private key");
+  const base64 = pem.slice(start, end).replace(/\\[rn]|\s/g, "");
+  const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+  if (!begin[1]) return bytes;
   return der(0x30, [0x02, 0x01, 0x00, ...RSA_IDENTIFIER, ...der(0x04, bytes)]);
 }
 
