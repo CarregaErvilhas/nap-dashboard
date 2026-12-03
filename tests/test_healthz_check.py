@@ -4,6 +4,7 @@ Corre com `python3 -m unittest discover -s tests` (só stdlib).
 """
 import datetime as dt
 import gzip
+import io
 import json
 import os
 import sys
@@ -204,6 +205,14 @@ class Proxima(unittest.TestCase):
         self.assertEqual(failing(results), {'R2 proximacentauri': [
             'chargers.json: not valid JSON', 'changes.json: not valid JSON']})
 
+    def test_gzip_members_padding_and_junk(self):
+        two = gzip.compress(b'{"schema": 1, ') + gzip.compress(b'"to": "2026-12-01T19:00:00Z"}')
+        whole = gzip.compress(b'{"schema": 1, "to": "2026-12-01T19:00:00Z"}')
+        for body, ok in ((two, True), (whole + b'\0' * 8, True), (whole + b'junk', False), (whole[:-4], False)):
+            results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/changes.json': hc.Fetched(200, body)}))
+            self.assertEqual(failing(results), {} if ok else {
+                'R2 proximacentauri': ['changes.json: not valid JSON']}, body[-8:])
+
     def test_only_r2_asks_for_gzip(self):
         seen = {}
 
@@ -238,32 +247,26 @@ class Fetch(unittest.TestCase):
         self.addCleanup(setattr, hc.urllib.request, 'urlopen', real)
 
     def test_cut_response_is_retried(self):
+        # Um HTTPResponse a sério: o corpo para antes do Content-Length.
         calls = []
 
-        class Cut:
-            status = 200
+        class Sock:
+            def __init__(self, raw):
+                self.raw = raw
 
-            def __enter__(self):
-                return self
-
-            def __exit__(self, *a):
-                return False
-
-            def __init__(self, whole):
-                self.whole = whole
-
-            def read(self, n=-1):
-                if not self.whole:
-                    raise hc.http.client.IncompleteRead(b'{"par')
-                return b'ok'
+            def makefile(self, mode):
+                return io.BytesIO(self.raw)
 
         def fake(req, timeout):
             calls.append(1)
-            return Cut(whole=len(calls) > 1)
+            body = b'{"ok": 1}' if len(calls) > 1 else b'{"par'
+            r = hc.http.client.HTTPResponse(Sock(b'HTTP/1.1 200 OK\r\nContent-Length: 9\r\n\r\n' + body))
+            r.begin()
+            return r
 
         self.patched(fake)
         res = hc.fetch('https://example.invalid/', attempts=3, wait=0)
-        self.assertEqual((res.status, res.body, len(calls)), (200, b'ok', 2))
+        self.assertEqual((res.status, res.body, len(calls)), (200, b'{"ok": 1}', 2))
 
     def test_4xx_is_not_retried(self):
         calls = []

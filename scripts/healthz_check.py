@@ -108,7 +108,12 @@ def fetch(url, attempts=ATTEMPTS, wait=RETRY_WAIT):
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 # Acima do teto fica cortado e não passa como JSON.
-                return Fetched(r.status, r.read(MAX_BODY + 1))
+                body = r.read(MAX_BODY + 1)
+                # Ao contrário do read(), um read(n) cortado antes do
+                # Content-Length devolve o que chegou sem IncompleteRead.
+                if len(body) <= MAX_BODY and getattr(r, 'length', None):
+                    raise http.client.IncompleteRead(body, r.length)
+                return Fetched(r.status, body)
         except urllib.error.HTTPError as e:
             # O corpo de um erro não interessa; lê-lo pode falhar ou encravar.
             e.close()
@@ -132,12 +137,20 @@ def parse_time(value):
 
 
 def gunzip(body):
-    """gzip.decompress com teto: acima de MAX_JSON, ou cortado, é ValueError."""
-    d = zlib.decompressobj(16 + zlib.MAX_WBITS)
-    out = d.decompress(body, MAX_JSON + 1)
-    if len(out) > MAX_JSON or not d.eof:
-        raise ValueError('gzip over the cap or cut')
-    return out
+    """gzip.decompress com teto (MAX_JSON no total): vários membros, zeros de
+    enchimento no fim; lixo no fim é zlib.error, cortado ou acima do teto é
+    ValueError."""
+    out, data = bytearray(), body
+    while True:
+        d = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        out += d.decompress(data, MAX_JSON + 1 - len(out))
+        if len(out) > MAX_JSON:
+            raise ValueError('gzip over the cap')
+        if not d.eof:
+            raise ValueError('gzip cut')
+        data = d.unused_data
+        if not data.strip(b'\0'):
+            return bytes(out)
 
 
 def json_of(body, gz=False):
