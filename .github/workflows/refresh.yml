@@ -5,7 +5,7 @@ run-name: ${{ (github.event.schedule == '0 6 * * 1' || inputs.report) && 'Weekly
 # muda às 00:49 e 12:49): saca dados frescos do NAP/MOBI.E/DGEG/OSM, corre o
 # pipeline completo com os três guardas e publica o artifact "network", que o
 # pages.yml põe no site: os dados de Procurar, Rede e Explorar, o modelo da
-# rede (/ohmigo/chargers.json, que o ohmigo e o olh'o'posto leem) e as fotos.
+# rede (/ohmigo/chargers.json, que o ohmigo e o olh'o'posto leem).
 # Estas corridas ("Network data") não fazem commit.
 #
 # À segunda às 06:00 UTC, o relatório semanal ("Weekly report"): o mesmo
@@ -222,17 +222,8 @@ jobs:
       # hardware_checks.py (errors.md item 14).
       - name: Charger model catalogue
         run: bash scripts/fetch_charger_models.sh
-      # Fotos do local (OSM: Panoramax, Commons) e do modelo (Commons), em
-      # miniatura (scripts/charger_photos.py). Ficam em cache entre corridas:
-      # só se descarregam as novas. Vão no artifact com o dataset.
-      - name: Restore charger photos cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            data/photos
-            data/photos.json
-          key: charger-photos-${{ github.run_id }}
-          restore-keys: charger-photos-
+      # Fotos do olh'o'posto (scripts/charger_photos.py): só ligações, nada se
+      # descarrega nem se guarda entre corridas.
       - name: Charger photos
         continue-on-error: true
         run: python scripts/charger_photos.py
@@ -350,8 +341,7 @@ jobs:
       # O que o pages.yml publica, já passado pelos três guardas acima: os
       # dados do site (o pages.yml volta a gerar as páginas com os assets da
       # main, por isso um merge de front end sai logo com os dados mais
-      # recentes), o modelo da rede e as miniaturas das fotos que ele refere,
-      # tudo da mesma corrida. Artifact 4×/dia, não release nem commit (só o
+      # recentes) e o modelo da rede, tudo da mesma corrida. Artifact 4×/dia, não release nem commit (só o
       # relatório semanal às segundas faz commit): o repo tem releases
       # imutáveis, e quatro commits de ~15 MB por dia inchariam o git.
       # O scripts/stage_network.py (no pages.yml) lê só estes nomes.
@@ -359,14 +349,11 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/network"
-          mkdir -p "$out/data" "$out/ohmigo" "$out/photos"
+          mkdir -p "$out/data" "$out/ohmigo"
           for n in stats panels sites points outline history years; do
             cp -- "site/data/$n.json" "$out/data/$n.json"
           done
           cp -- data/ohmigo_chargers.json "$out/ohmigo/chargers.json"
-          if [ -d data/photos ]; then
-            find data/photos -maxdepth 1 -type f -name '*.jpg' -exec cp -- {} "$out/photos/" \;
-          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: network

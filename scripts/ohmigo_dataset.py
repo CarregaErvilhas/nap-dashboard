@@ -62,7 +62,6 @@ from datetime import datetime, timezone
 import pandas as pd
 
 import charger_models
-from charger_photos import dedupe_osm_photos
 import nap_static_checks
 import hubs
 import osm_places
@@ -386,57 +385,36 @@ if catalog:
                 site['points'][j]['model'] = i
     catalog_meta = {'author': charger_models.AUTHOR, 'title': charger_models.TITLE, 'url': charger_models.SOURCE_URL}
 
-# Fotos (charger_photos.py): a principal do olh'o'posto (primeiro: foi
-# moderada e é deste posto), as do local que a comunidade pôs no OSM, e uma
-# do modelo de carregador, escolhida à mão no Wikimedia Commons. `src` é a
-# miniatura: a do OSM e do Commons é uma cópia no Pages (photos/<id>.jpg,
-# publicada com este ficheiro); a do olh'o'posto, nosso, é o link direto (o
-# estático no pictures.*, com ?v=, ou a miniatura do Panoramax dele), nunca
-# copiada. Sem `src` é só um link (Mapillary). Cada uma leva o autor, a
-# licença e a página de origem: a licença (CC BY-SA, quase sempre) pede o crédito.
+# Fotos (charger_photos.py), só as do olh'o'posto: a principal primeiro (foi
+# moderada e é deste posto), depois as outras. `src` é o link direto (o
+# estático no pictures.*, com ?v=, ou a miniatura do Panoramax dele), nunca uma
+# cópia. Cada uma leva o autor, a licença e a página de origem: a licença
+# (CC BY-SA, quase sempre) pede o crédito.
 try:
     photo_index = json.load(open(f'{DATA}/photos.json', encoding='utf-8'))
 except (OSError, ValueError):
     photo_index = {}
-try:
-    model_photo = json.load(open('assets/charger_model_photos.json', encoding='utf-8'))['models']
-except (OSError, ValueError, KeyError):
-    model_photo = {}
 # As outras fotos do olh'o'posto (do posto e das tomadas) por posto, pela data.
 # As de um local (`location`) vão para o local, a principal primeiro, depois
 # das estações e dos hubs (mais abaixo); fica só o que quem mostra precisa.
-oop_others, loc_photos, loc_maps = {}, {}, {}
+oop_others, loc_photos = {}, {}
 PHOTO_KEYS = ('src', 'credit', 'license', 'page', 'taken', 'map', 'published')
 for r, e in sorted(photo_index.items(), key=lambda kv: (not kv[1].get('main'), kv[1].get('published') or '', kv[0])):
     if r.startswith('olhaoposto-photo:') and e.get('site'):
         ph = {k: e[k] for k in PHOTO_KEYS if e.get(k)}
         if isinstance(e.get('location'), str):
             loc_photos.setdefault(e['location'], []).append((e['site'], ph))
-            if ph.get('map'):
-                loc_maps.setdefault(e['site'], set()).add(ph['map'])
         else:
             oop_others.setdefault(e['site'], []).append(ph)
 for site in sites.values():
+    # As fotos que o OSM aponta (osm_tags) são de terceiros: nem elas nem as
+    # referências vão para o modelo.
+    (site.get('osm') or {}).pop('photoRefs', None)
     main = [{k: v for k, v in photo_index[r].items() if k in PHOTO_KEYS}
             for r in ['olhaoposto:' + site['id']] if r in photo_index]
-    oop = main + oop_others.get(site['id'], [])
-    osm = [{k: v for k, v in photo_index[r].items() if k in PHOTO_KEYS}
-           for r in (site.get('osm') or {}).pop('photoRefs', []) if r in photo_index]
-    # Uma foto do olh'o'posto e um `panoramax=` do OSM podem ser a mesma foto
-    # (o link «Acrescentar ao OSM» da página de crédito): compara o URL e o id
-    # `pic=` (apanha tanto o nosso visualizador como `api.panoramax.xyz`).
-    # As do local tiradas aqui contam também: não vão para este posto, mas o
-    # `panoramax=` do OSM que as repete também não.
-    osm = dedupe_osm_photos(oop, osm, loc_maps.get(site['id'], ()))
-    # Todas as do olh'o'posto (moderadas, deste posto); do OSM até 3.
-    found = oop + osm[:3]
+    found = main + oop_others.get(site['id'], [])
     if found:
         site['photos'] = found
-    for m in site.get('models', []):
-        ph = next((photo_index.get('commons:' + model_photo[k]) for k in m['keys']
-                   if model_photo.get(k) and photo_index.get('commons:' + model_photo[k], {}).get('src')), None)
-        if ph:
-            m['photo'] = {k: v for k, v in ph.items() if k in PHOTO_KEYS}
 
 # Parque subterrâneo: muitas vezes sem rede móvel, e a app do CEME não arranca
 # a sessão. Diz-o o OSM (osm_tags.underground) ou a descrição do local no NAP
@@ -645,8 +623,7 @@ n_models = sum(1 for s in out['sites'] if 'models' in s)
 n_model_dc = sum(1 for s in out['sites'] for p in s['points'] if p.get('dc') and 'model' in p)
 print(f'{n_models} locais com modelo de carregador do catálogo; {n_model_dc}/{n_dc} tomadas DC com modelo')
 n_photo = sum(1 for s in out['sites'] if any(p.get('src') for p in s.get('photos', [])))
-n_mphoto = sum(1 for s in out['sites'] if any('photo' in m for m in s.get('models', [])))
-print(f'{n_photo} locais com foto do local, {n_mphoto} com foto do modelo')
+print(f'{n_photo} locais com foto do local')
 n_under = sum(1 for s in out['sites'] if s.get('underground'))
 n_check = sum(1 for s in out['sites'] if (s.get('osm') or {}).get('checkDate'))
 print(f'{n_under} locais em parque subterrâneo, {n_check} com data de verificação no OSM')
