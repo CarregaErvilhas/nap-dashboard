@@ -19,7 +19,7 @@ Analysis of Portugal's EV charging network from official public data sources. Th
 
 ## Results
 
-**Live demo:** <https://postos.ocarroeletrico.com/> (custom domain via CNAME; published by `.github/workflows/pages.yml`; network data regenerated every 6 h by `.github/workflows/refresh.yml`, last 24 h and per-site history hourly by `network-24h.yml`/`site-history.yml`, and weekly report on Mondays 06:00 UTC).
+**Live demo:** <https://postos.ocarroeletrico.com/> (custom domain via CNAME; published by `.github/workflows/pages.yml`; network data regenerated every 6 h by `.github/workflows/refresh.yml`, last 24 h and per-site history hourly by `hourly.yml`, and weekly report on Mondays 06:00 UTC).
 
 - **`site/`** — six-page static site (`index.html`, `rede.html`, `explorar.html`, `operadores.html`, `estados.html`, `grupo.html`), plus auxiliary pages (`privacidade.html`, `404.html`) and generated share pages (`/posto-*.html`, `/local-*.html` at deploy), no external libraries (except the on-demand detailed map), with the data in `site/data/*.json` (local preview: `python3 -m http.server --directory site`; `file://` does not work because the pages fetch the JSON). **Bilingual PT/EN**: Portuguese for Portuguese-language browsers, English for everyone else (PT|EN button top-right persists the choice; `?lang=pt|en` forces a language); auto/light/dark theme and vision options (colour-blind, high contrast).
 - **Find** (`index.html`): for drivers. Search by town, operator or code, "Near me" (geolocation stays on the device), quick filters, a card per site with one status mark per socket, detail with sockets, operator fees, payment and "Directions" links (Google Maps, OpenStreetMap), and a canvas map.
@@ -105,7 +105,7 @@ python3 scripts/check_agents.py
 | `scripts/site_data.py`, `scripts/build_site.py` | Split the data into `site/data/*.json` and render the pages (or re-render `site/` without CSVs) |
 | `scripts/stage_network.py`, `scripts/share_pages.py`, `scripts/pick_artifact.sh` | Stage the `network` artifact, build `/posto-*.html` and `/local-*.html` share pages, and pick trusted CI artifacts |
 | `scripts/archive_stats.py`, `scripts/explore_history.py`, `scripts/explore_years.py` | AmpereArchive stats, Explorar time series (`site/data/history.json`), and monthly aggregate (`site/data/years.json`) |
-| `scripts/network_24h.py`, `scripts/site_history.py` | Last 24 h changes (`network-24h.yml`) and per-site history in 256 shards (`site-history.yml`) |
+| `scripts/network_24h.py`, `scripts/site_history.py` | Last 24 h changes (`hourly.yml`) and per-site history in 256 shards (`hourly.yml`) |
 | `scripts/charger_photos.py`, `scripts/hubs.py` | Photo index/thumbnails and location/hub grouping |
 | `scripts/validate_site.py` | Validates `site/` (JSON, schema, JS, CSP, no `innerHTML`) |
 | `assets/site/` | Site source: pages, partials, CSS, JS |

@@ -4,8 +4,9 @@ run-name: ${{ (github.event.schedule == '0 6 * * 1' || inputs.report) && 'Weekly
 # Quatro vezes por dia (02:49, 08:49, 14:49 e 20:49 UTC; o Todos.json do OSM
 # muda às 00:49 e 12:49): saca dados frescos do NAP/MOBI.E/DGEG/OSM, corre o
 # pipeline completo com os três guardas e publica o artifact "network", que o
-# pages.yml põe no site: os dados de Procurar, Rede e Explorar, o modelo da
-# rede (/ohmigo/chargers.json, que o ohmigo e o olh'o'posto leem).
+# pages.yml põe no site: os dados de Procurar, Rede e Explorar. O publish_r2
+# envia o modelo da rede (chargers.json, que o ohmigo e o olh'o'posto leem)
+# para o R2.
 # Estas corridas ("Network data") não fazem commit.
 #
 # À segunda às 06:00 UTC, o relatório semanal ("Weekly report"): o mesmo
@@ -66,8 +67,7 @@ env:
     vendor/basemaps/basemaps.mjs vendor/basemaps/LICENSE.txt
     favicon.svg favicon.ico apple-touch-icon.png icon-192.png icon-512.png icon-maskable-512.png og.png llms.txt site.webmanifest
     data/stats.json data/panels.json data/sites.json data/points.json
-    data/outline.json data/opc.json data/basemap.json data/history.json data/changes.json
-    data/years.json
+    data/outline.json data/opc.json data/basemap.json data/history.json data/years.json
 
 # Um grupo por modo: o GitHub guarda no máximo uma corrida pendente por grupo
 # e uma nova cancela a pendente, por isso, com um grupo só, uma corrida de
@@ -353,8 +353,8 @@ jobs:
       # carregamento) e o build_dashboard.py, por isso corre antes do build.
       # Só é publicado no fim, depois do pipeline_guard e do validate_site, para
       # nunca sair de um upstream partido: vai para um artifact (não para o
-      # git: são ~10 MB por semana) e o pages.yml copia-o para
-      # https://postos.ocarroeletrico.com/ohmigo/chargers.json.
+      # git: são ~10 MB por semana) e o publish_r2 envia-o para
+      # https://proximacentauri.ocarroeletrico.com/chargers.json.
       - name: Build network model (ohmigo dataset)
         run: python scripts/ohmigo_dataset.py data data/ohmigo_chargers.json
       # A tensão DC que o NAP declara vs o equipamento instalado (errors.md
@@ -399,13 +399,13 @@ jobs:
             data/evChargingInfra_latest.xml
             data/evChargingInfra_latest.xml.etag
           key: ${{ steps.nap-static-key.outputs.key }}
-      # O que o pages.yml publica, já passado pelos três guardas acima: os
+      # O que o pages.yml e o publish_r2 publicam, já passado pelos três guardas acima: os
       # dados do site (o pages.yml volta a gerar as páginas com os assets da
       # main, por isso um merge de front end sai logo com os dados mais
       # recentes) e o modelo da rede, tudo da mesma corrida. Artifact 4×/dia, não release nem commit (só o
       # relatório semanal às segundas faz commit): o repo tem releases
       # imutáveis, e quatro commits de ~15 MB por dia inchariam o git.
-      # O scripts/stage_network.py (no pages.yml) lê só estes nomes.
+      # O scripts/stage_network.py (no pages.yml) lê só os de data/.
       - name: Stage network artifact
         run: |
           set -euo pipefail
@@ -461,7 +461,7 @@ jobs:
             echo "issue #$open já aberta; esta corrida: $run"
           else
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
-              --body "Fetch/pipeline failed; the site and /ohmigo/chargers.json stay on the last good run until a run passes. First failed run: $run"
+              --body "Fetch/pipeline failed; the site and chargers.json on R2 stay on the last good run until a run passes. First failed run: $run"
           fi
 
   # Dispara o deploy do Pages, que vai buscar o artifact network mais recente.

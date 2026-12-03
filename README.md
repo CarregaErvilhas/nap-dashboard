@@ -19,7 +19,7 @@ Análise de dados da rede de carregamento de veículos elétricos em Portugal, a
 
 ## Resultados
 
-**Demo online:** <https://postos.ocarroeletrico.com/> (domínio próprio via CNAME; publicado por `.github/workflows/pages.yml`; dados da rede regenerados de 6 em 6 horas por `.github/workflows/refresh.yml`, últimas 24 h e histórico por posto de hora a hora em `network-24h.yml`/`site-history.yml`, e relatório semanal às segundas, 06:00 UTC).
+**Demo online:** <https://postos.ocarroeletrico.com/> (domínio próprio via CNAME; publicado por `.github/workflows/pages.yml`; dados da rede regenerados de 6 em 6 horas por `.github/workflows/refresh.yml`, últimas 24 h e histórico por posto de hora a hora em `hourly.yml`, e relatório semanal às segundas, 06:00 UTC).
 
 - **`site/`** — site estático de seis páginas principais (`index.html`, `rede.html`, `explorar.html`, `operadores.html`, `estados.html`, `grupo.html`), mais páginas auxiliares (`privacidade.html`, `404.html`) e share pages (`/posto-*.html`, `/local-*.html` geradas no deploy), sem libs externas (exceto o mapa detalhado sob pedido), com os dados em `site/data/*.json` (pré-visualização local: `python3 -m http.server --directory site`; `file://` não funciona porque as páginas pedem o JSON). **Bilingue PT/EN**: mostra português a browsers em português e inglês aos restantes (botão PT|EN no canto superior direito grava a escolha; `?lang=pt|en` força uma língua); tema automático/claro/escuro e opções de visão (daltonismo, alto contraste).
 - **Procurar** (`index.html`): para quem carrega. Pesquisa por localidade, operador ou código, «Perto de mim» (geolocalização só no dispositivo), filtros rápidos, cartão por local com uma marca de estado por tomada, detalhe com tomadas, tarifas do operador, pagamento e ligações «Como chegar» (Google Maps, OpenStreetMap), e um mapa em canvas.
@@ -105,7 +105,7 @@ python3 scripts/check_agents.py
 | `scripts/site_data.py`, `scripts/build_site.py` | Partem os dados em `site/data/*.json` e renderizam as páginas (ou re-renderizam `site/` sem CSVs) |
 | `scripts/stage_network.py`, `scripts/share_pages.py`, `scripts/pick_artifact.sh` | Preparam o artifact `network`, geram `/posto-*.html` e `/local-*.html` e escolhem artifacts de confiança em CI |
 | `scripts/archive_stats.py`, `scripts/explore_history.py`, `scripts/explore_years.py` | Estatísticas do AmpereArchive, séries do Explorar (`site/data/history.json`) e agregado mensal (`site/data/years.json`) |
-| `scripts/network_24h.py`, `scripts/site_history.py` | Alterações das últimas 24 h (`network-24h.yml`) e histórico por posto em 256 shards (`site-history.yml`) |
+| `scripts/network_24h.py`, `scripts/site_history.py` | Alterações das últimas 24 h (`hourly.yml`) e histórico por posto em 256 shards (`hourly.yml`) |
 | `scripts/charger_photos.py`, `scripts/hubs.py` | Índice das fotos do olh'o'posto e agrupamento de locais/hubs |
 | `scripts/validate_site.py` | Valida o `site/` (JSON, esquema, JS, CSP, sem `innerHTML`) |
 | `assets/site/` | Fonte do site: páginas, parciais, CSS, JS |
