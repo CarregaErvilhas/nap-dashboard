@@ -331,10 +331,17 @@ jobs:
             else
               ! echo "$h" | grep -qi '^content-encoding:' || { echo "::error::$1: Content-Encoding inesperado"; return 1; }
             fi
-            etag=$(echo "$h" | sed -n 's/^[Ee][Tt][Aa][Gg]: //p')
-            [ -n "$etag" ] || { echo "::error::$1: sem ETag"; return 1; }
-            code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Accept-Encoding: gzip' -H "If-None-Match: $etag" "$url")
-            [ "$code" = 304 ] || { echo "::error::$1: If-None-Match deu $code, não 304"; return 1; }
+            # Logo a seguir ao upload, o CDN pode ainda ter a versão anterior
+            # numa das idas e não na outra: o ETag lido e o 304 discordam. Lê
+            # o ETag de novo e tenta outra vez antes de falhar.
+            for try in 1 2 3 4; do
+              etag=$(curl -fsS -o /dev/null -D - -H 'Accept-Encoding: gzip' "$url" | tr -d '\r' | sed -n 's/^[Ee][Tt][Aa][Gg]: //p')
+              [ -n "$etag" ] || { echo "::error::$1: sem ETag"; return 1; }
+              code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Accept-Encoding: gzip' -H "If-None-Match: $etag" "$url")
+              [ "$code" = 304 ] && break
+              [ "$try" = 4 ] && { echo "::error::$1: If-None-Match deu $code, não 304"; return 1; }
+              sleep 15
+            done
           }
           if [ -f "$RUNNER_TEMP/out/changes.json.gz" ]; then check changes.json application/json gzip; fi
           if [ -d "$RUNNER_TEMP/out/sites" ]; then check data/sites/00.json.gz application/gzip none; fi
