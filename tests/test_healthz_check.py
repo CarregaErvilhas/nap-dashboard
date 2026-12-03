@@ -180,6 +180,19 @@ class Proxima(unittest.TestCase):
             'chargers.json: schema is not 1', 'changes.json: not valid JSON',
             'data/sites/00.json.gz: no answer']})
 
+    def test_boolean_schema_is_not_1(self):
+        doc = hc.Fetched(200, json.dumps({'schema': True, 'to': '2026-12-01T19:00:00Z'}).encode())
+        results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/changes.json': doc}))
+        self.assertEqual(failing(results), {'R2 proximacentauri': ['changes.json: schema is not 1']})
+
+    def test_time_in_the_future(self):
+        def changes(to):
+            return {f'{hc.PROXIMA}/changes.json': hc.Fetched(200, json.dumps({'schema': 1, 'to': to}).encode())}
+        # 5 min à frente (relógios ligeiramente desacertados) passa; 2 h não.
+        self.assertEqual(failing(hc.run(NOW, fake_get(changes('2026-12-01T19:45:00Z')))), {})
+        results = hc.run(NOW, fake_get(changes('2026-12-01T21:40:00Z')))
+        self.assertEqual(failing(results), {'R2 proximacentauri': ['changes.json: to 120 min in the future']})
+
     def test_only_r2_asks_for_gzip(self):
         seen = {}
 

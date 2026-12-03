@@ -67,6 +67,8 @@ HOURLY_TABLE = 'polls'
 # `until` ficam na hora fechada: 6 h são cinco corridas perdidas.
 CHARGERS_MAX_AGE = dt.timedelta(hours=18)
 HOURLY_MAX_AGE = dt.timedelta(hours=6)
+# Uma hora no futuro além disto é um relógio ou um ficheiro errado, não frescura.
+MAX_FUTURE = dt.timedelta(minutes=10)
 
 USER_AGENT = 'nap-dashboard-healthz (+https://github.com/CarregaErvilhas/nap-dashboard)'
 # Pior caso por pedido: 3 × 15 s + 2 × 10 s = 65 s; nove pedidos, ~10 min,
@@ -144,12 +146,16 @@ def check_fresh(res, what, schema_key, schema, time_key, max_age, now):
     doc = json_sniff(res.body)
     if not isinstance(doc, dict):
         return [f'{what}: not valid JSON']
-    if doc.get(schema_key) != schema:
+    version = doc.get(schema_key)
+    # bool é subclasse de int: True == 1 passaria.
+    if type(version) is not int or version != schema:
         return [f'{what}: {schema_key} is not {schema}']
     t = parse_time(doc.get(time_key))
     if t is None:
         return [f'{what}: no {time_key}']
     age = now - t
+    if age < -MAX_FUTURE:
+        return [f'{what}: {time_key} {int(-age.total_seconds() // 60)} min in the future']
     if age > max_age:
         return [f'{what}: {time_key} {int(age.total_seconds() // 3600)} h old']
     return []
