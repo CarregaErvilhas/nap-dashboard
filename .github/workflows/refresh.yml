@@ -16,10 +16,10 @@ run-name: ${{ (github.event.schedule == '0 6 * * 1' || inputs.report) && 'Weekly
 #
 # O caminho normal é um workflow_dispatch de fora (o cron do GitHub chega
 # horas atrasado e fica de reserva). O job gate faz um cron atrasado sair sem
-# trabalho quando já há uma corrida verde do mesmo tipo: dados há menos de
-# 3 h, relatório desde segunda às 00:00 UTC desta semana. Sem ele, um
-# relatório repetido comparava com o censo acabado de commitar, reescrevia o
-# novidades.md quase vazio e voltava a disparar o agents.yml. O input force
+# trabalho quando uma corrida do mesmo tipo já fez o seu job verde: dados há
+# menos de 3 h, relatório desde segunda às 00:00 UTC desta semana. Sem ele,
+# um relatório repetido comparava com o censo acabado de commitar, reescrevia
+# o novidades.md quase vazio e voltava a disparar o agents.yml. O input force
 # passa por cima.
 on:
   schedule:
@@ -32,7 +32,7 @@ on:
         type: boolean
         default: false
       force:
-        description: "Correr mesmo que já haja uma corrida verde recente do mesmo tipo"
+        description: "Correr mesmo que uma corrida recente do mesmo tipo já tenha feito o job"
         type: boolean
         default: false
 
@@ -79,8 +79,12 @@ concurrency:
 
 jobs:
   # Verde conta pelo job que faz o trabalho, não pela corrida: uma corrida
-  # saltada aqui também fica verde. Dados: o job refresh; relatório: o job
-  # publish (o commit). Uma falha da API não trava: corre.
+  # saltada aqui também fica verde, e um relatório com o publish verde mas o
+  # publish_r2 ou o deploy vermelhos fica vermelho. Por isso lista as corridas
+  # acabadas (status=completed), não só as verdes. Dados: o job refresh;
+  # relatório: o job publish (o commit). A própria corrida ainda não acabou e
+  # a concorrência por grupo garante que a anterior do mesmo tipo já acabou.
+  # Uma falha da API não trava: corre.
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -105,7 +109,7 @@ jobs:
           else
             title="Network data"; job=refresh; since=$(( now - 3 * 3600 ))
           fi
-          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/runs?branch=main&status=success&per_page=100" --jq \
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/runs?branch=main&status=completed&per_page=100" --jq \
             ".workflow_runs[] | select(.display_title == \"$title\"
               and (.head_repository.id | tostring) == \"$REPO_ID\") | \"\\(.id) \\(.run_started_at)\"") || runs=""
           while read -r rid t; do
