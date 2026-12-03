@@ -13,6 +13,14 @@ run-name: ${{ (github.event.schedule == '0 6 * * 1' || inputs.report) && 'Weekly
 # (novidades.md, network-census.json), e o commit dos deliverables pelo job
 # publish. Só esta corrida dispara o agents.yml.
 # Corrida manual: Actions → Network refresh → Run workflow (report = relatório).
+#
+# O caminho normal é um workflow_dispatch de fora (o cron do GitHub chega
+# horas atrasado e fica de reserva). O job gate faz um cron atrasado sair sem
+# trabalho quando uma corrida do mesmo tipo já fez o seu job verde: dados há
+# menos de 3 h, relatório desde segunda às 00:00 UTC desta semana. Sem ele,
+# um relatório repetido comparava com o censo acabado de commitar, reescrevia
+# o novidades.md quase vazio e voltava a disparar o agents.yml. O input force
+# passa por cima.
 on:
   schedule:
     - cron: "49 2,8,14,20 * * *"
@@ -21,6 +29,10 @@ on:
     inputs:
       report:
         description: "Relatório semanal: tracker, novidades e commit dos deliverables"
+        type: boolean
+        default: false
+      force:
+        description: "Correr mesmo que uma corrida recente do mesmo tipo já tenha feito o job"
         type: boolean
         default: false
 
@@ -66,7 +78,56 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Verde conta pelo job que faz o trabalho, não pela corrida: uma corrida
+  # saltada aqui também fica verde, e um relatório com o publish verde mas o
+  # publish_r2 ou o deploy vermelhos fica vermelho. Por isso lista as corridas
+  # acabadas (status=completed), não só as verdes. Dados: o job refresh;
+  # relatório: o job publish (o commit). A própria corrida ainda não acabou e
+  # a concorrência por grupo garante que a anterior do mesmo tipo já acabou.
+  # Uma falha da API não trava: corre.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_ID: ${{ github.repository_id }}
+          FORCE: ${{ inputs.force && 'true' || 'false' }}
+        run: |
+          set -uo pipefail
+          if [ "$FORCE" = true ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          now=$(date -u +%s); run=true
+          if [ "$REPORT" = true ]; then
+            # Segunda-feira 00:00 UTC desta semana.
+            title="Weekly report"; job=publish
+            since=$(( now - now % 86400 - ($(date -u -d "@$now" +%u) - 1) * 86400 ))
+          else
+            title="Network data"; job=refresh; since=$(( now - 3 * 3600 ))
+          fi
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/runs?branch=main&status=completed&per_page=100" --jq \
+            ".workflow_runs[] | select(.display_title == \"$title\"
+              and (.head_repository.id | tostring) == \"$REPO_ID\") | \"\\(.id) \\(.run_started_at)\"") || runs=""
+          while read -r rid t; do
+            [ -n "$rid" ] || continue
+            started=$(date -u -d "$t" +%s)
+            [ "$started" -ge "$since" ] || continue
+            ok=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$rid/jobs?per_page=100" --jq \
+              "any(.jobs[]; .name == \"$job\" and .conclusion == \"success\")") || ok=""
+            if [ "$ok" = true ]; then
+              echo "::notice::$title: a corrida $rid fez o job $job há $(( (now - started) / 60 )) min; esta sai sem trabalho"
+              run=false; break
+            fi
+          done <<< "$runs"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   refresh:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     permissions:
@@ -409,8 +470,8 @@ jobs:
   # faz push de alterações que já disparam o pages.yml (site/**, facts.md,
   # errors.md, novidades.md).
   deploy:
-    needs: [refresh, publish]
-    if: ${{ !cancelled() && needs.refresh.result == 'success' && needs.publish.outputs.pushed_pages != 'true' }}
+    needs: [gate, refresh, publish]
+    if: ${{ !cancelled() && needs.gate.outputs.run == 'true' && needs.refresh.result == 'success' && needs.publish.outputs.pushed_pages != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -429,7 +490,8 @@ jobs:
   # R2, e só no step do upload. Uma falha aqui deixa no R2 o último
   # publicado e o job fica vermelho, sem issue.
   publish_r2:
-    needs: refresh
+    needs: [gate, refresh]
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: {}
@@ -509,10 +571,10 @@ jobs:
   # única via de deploy: este workflow não publica no Pages diretamente para
   # não correr dois deployments em simultâneo (400 "in progress").
   publish:
-    needs: refresh
+    needs: [gate, refresh]
     # Só o relatório semanal faz commit (a mesma condição do REPORT acima: o
     # contexto env não existe no if de um job).
-    if: github.event.schedule == '0 6 * * 1' || inputs.report == true
+    if: needs.gate.outputs.run == 'true' && (github.event.schedule == '0 6 * * 1' || inputs.report == true)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
