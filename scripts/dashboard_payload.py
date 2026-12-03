@@ -6,6 +6,9 @@ montar o URL do estado ao vivo. O `build_site.py` troca-a pela de
 `AMPERE_ARCHIVE_URL` quando definida, para o host viver num só sítio (a
 variável do repo); sem ela fica `ARCHIVE_ORIGIN_DEFAULT`.
 
+A origem dos ficheiros horários (meta `nap-data-origin` e a CSP) é fixa no
+template: esta troca não lhe toca.
+
 Os dados já não vão embutidos num `<script>`: o site lê `site/data/*.json` com
 `fetch`, por isso deixou de haver escape para o contexto `<script>` aqui.
 """

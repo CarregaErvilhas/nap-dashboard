@@ -2,7 +2,7 @@
 // the last 24 h, 7 days, 30 days and since the archive has it, plus a weekday x
 // hour map. Data: data/sites/<xx>.json.gz, 256 files of a few dozen sites each,
 // built every hour from the AmpereArchive by scripts/site_history.py
-// (site-history.yml) and published with the site; a detail fetches its file. Every
+// (hourly.yml) and served from the data origin; a detail fetches its file. Every
 // bucket is [cells, charging, available, down, shared] with the last four summed in
 // hundredths of a cell, so sockets add up; empty buckets are 0. A fifth
 // number, when present, is the time "in use by the other socket": one of a pair
@@ -63,7 +63,7 @@
   }
   function shard(k) {
     if (!shards.has(k)) {
-      var p = N.fetchJson('data/sites/' + k + '.json.gz');
+      var p = N.fetchData('data/sites/' + k + '.json.gz');
       p.catch(function () { shards.delete(k); });
       shards.set(k, p);
     }

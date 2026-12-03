@@ -189,7 +189,7 @@
   var cache = {};
   function load(name) {
     if (!cache[name]) {
-      cache[name] = fetch('data/' + name + '.json', { credentials: 'omit' }).then(function (r) {
+      cache[name] = name === 'changes' ? fetchData('changes.json') : fetch('data/' + name + '.json', { credentials: 'omit' }).then(function (r) {
         if (!r.ok) throw new Error(name + ': HTTP ' + r.status);
         return r.json();
       });
@@ -311,6 +311,12 @@
       })
       .finally(function () { if (timer) clearTimeout(timer); });
   }
+  // The files that change between deploys (the 24 h list, the usage shards)
+  // come from the data origin only: never from this site's own copies.
+  function fetchData(path) {
+    var m = document.querySelector('meta[name="nap-data-origin"]');
+    return m ? fetchJson(m.getAttribute('content') + '/' + path) : Promise.reject(new Error('no data origin'));
+  }
   function fetchLive(points) {
     var url = liveUrl();
     if (window.NAP_NO_LIVE || !url) return Promise.resolve(null);
@@ -332,5 +338,5 @@
 
   window.NAP = { t: t, sockId: sockId, addStrings: addStrings, lang: lang, nf: nf, eur: eur, prices: prices, priceText: priceText, sessionCost: sessionCost, PRICE_KINDS: PRICE_KINDS, when: when, el: el, add: add, clear: clear, md: md,
     status: status, pwLabel: pwLabel, PW: PW, STATUSES: STATUSES, onLang: onLang, initChrome: initChrome,
-    applyI18n: applyI18n, load: load, fetchLive: fetchLive, applyLive: applyLive, sharedPass: sharedPass, liveNote: liveNote, fetchJson: fetchJson };
+    applyI18n: applyI18n, load: load, fetchLive: fetchLive, applyLive: applyLive, sharedPass: sharedPass, liveNote: liveNote, fetchJson: fetchJson, fetchData: fetchData };
 })();

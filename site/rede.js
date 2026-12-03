@@ -436,7 +436,7 @@
   });
 
 
-  // ---- Novidades: the last 24 h (data/changes.json, scripts/network_24h.py) ----
+  // ---- Novidades: the last 24 h (changes.json on the data origin, scripts/network_24h.py) ----
   N.addStrings({
     dWin: 'Das {a} às {b}. Conta o saldo de cada tomada: a que avariou e voltou a funcionar no mesmo período não aparece.',
     dLate: 'Esta lista tem {h} h de atraso: a próxima atualização ainda não chegou.',

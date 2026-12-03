@@ -7,9 +7,10 @@
 <meta name="theme-color" content="#fbfaf5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1322" media="(prefers-color-scheme: dark)">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<!-- GitHub Pages não deixa definir cabeçalhos HTTP: a CSP vai em <meta>. Scripts e estilos só deste site; os pedidos a outro domínio são o estado ao vivo do AmpereArchive e, só depois de carregar em «Mapa detalhado», o mapa base em maptiles.ocarroeletrico.com (o worker do MapLibre vem deste site).  Sem style inline: o mapa de calor usa classes h0..h100 e o JS só mexe no CSSOM. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://pictures.ocarroeletrico.com https://panoramax.ocarroeletrico.com; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://ohm-age.ocarroeletrico.com https://maptiles.ocarroeletrico.com https://olhaoposto.ocarroeletrico.com; base-uri 'none'; form-action 'none'">
+<!-- GitHub Pages não deixa definir cabeçalhos HTTP: a CSP vai em <meta>. Scripts e estilos só deste site; os pedidos a outro domínio são o estado ao vivo do AmpereArchive, os ficheiros horários em proximacentauri.ocarroeletrico.com, o olh'o'posto e, só depois de carregar em «Mapa detalhado», o mapa base em maptiles.ocarroeletrico.com (o worker do MapLibre vem deste site).  Sem style inline: o mapa de calor usa classes h0..h100 e o JS só mexe no CSSOM. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://pictures.ocarroeletrico.com https://panoramax.ocarroeletrico.com; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://ohm-age.ocarroeletrico.com https://maptiles.ocarroeletrico.com https://olhaoposto.ocarroeletrico.com https://proximacentauri.ocarroeletrico.com; base-uri 'none'; form-action 'none'">
 <meta name="nap-live-origin" content="https://ohm-age.ocarroeletrico.com">
+<meta name="nap-data-origin" content="https://proximacentauri.ocarroeletrico.com">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
@@ -143,7 +144,7 @@
     </section>
   </div>
   <noscript><p class="note">Esta página precisa de JavaScript para procurar postos. / This page needs JavaScript to search chargers.</p>
-  <p class="note">Sem JavaScript, os dados estão em texto: <a href="llms-full.txt">factos, novidades e erros da rede</a>, <a href="llms.txt">índice</a> e <a href="ohmigo/chargers.json">todos os postos (JSON)</a>. / Without JavaScript the data is in text: <a href="llms-full.txt">network facts, news and errors</a>, <a href="llms.txt">index</a> and <a href="ohmigo/chargers.json">every charger (JSON)</a>.</p></noscript>
+  <p class="note">Sem JavaScript, os dados estão em texto: <a href="llms-full.txt">factos, novidades e erros da rede</a>, <a href="llms.txt">índice</a> e <a href="https://proximacentauri.ocarroeletrico.com/chargers.json">todos os postos (JSON)</a>. / Without JavaScript the data is in text: <a href="llms-full.txt">network facts, news and errors</a>, <a href="llms.txt">index</a> and <a href="https://proximacentauri.ocarroeletrico.com/chargers.json">every charger (JSON)</a>.</p></noscript>
 </main>
 <footer><div class="wrap">
   <p data-lang="pt">Retrato de 2026-11-30T18:50:04.306Z. Os estados são os que cada operador declara. Os preços são a taxa do operador (OPC), sem IVA e sem a energia do teu comercializador.</p>
