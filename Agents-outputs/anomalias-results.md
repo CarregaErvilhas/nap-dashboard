@@ -1,6 +1,6 @@
-# Anomalias — dados estáticos NAP (2026-11-30, snapshot 2026-11-30T03:00:04.185Z)
+# Anomalias — dados estáticos NAP (2026-12-03, snapshot 2026-12-03T03:00:04.274Z)
 
-Snapshot: `data/nap_static_sites.csv` e `data/nap_static_points.csv` (ETL `scripts/nap_etl.py`), com `last_updated` mais recente nos sites em 2026-11-30T03:00:04.185Z; o XML não está presente nesta corrida, por isso o `publicationTime` não foi relido. Totais: **8 928 sites**, **19 892 linhas de conector** (19 848 pontos distintos `(site_id, point_id)`), **92 OPC** com `operator_id` (mais 135 sites sem operador). Potência: **1674 linhas** com `ratio > 1,25` (CRÍTICO) e **3677 linhas** com `ratio < 0,75` (MÉDIO), em 48 grupos (47 OPC com id mais o grupo sem operador) — a evidência exaustiva está em [anomalias-evidence.csv](./anomalias-evidence.csv) e [anomalias-details.md](./anomalias-details.md).
+Snapshot: `data/nap_static_sites.csv` e `data/nap_static_points.csv` (ETL `scripts/nap_etl.py`), obtidos em 2026-12-03T17:04:50+00:00; `last_updated` mais recente nos sites em 2026-12-03T03:00:04.274Z; o XML não está presente nesta corrida, por isso o `publicationTime` não foi relido. Totais: **8 954 sites**, **19 938 linhas de conector** (19 894 pontos distintos `(site_id, point_id)`), **92 OPC** com `operator_id` (mais 135 sites sem operador). Potência: **1 678 linhas** com `ratio > 1,25` (CRÍTICO) e **3 695 linhas** com `ratio < 0,75` (MÉDIO), em 49 grupos — a evidência exaustiva está em [anomalias-evidence.csv](./anomalias-evidence.csv) e [anomalias-details.md](./anomalias-details.md).
 
 > **Agrupamento por OPC:** o tracker PCVE não foi sincronizado nesta corrida (`data/tracker_meta.json`, `data/tracker_errors.csv` e `data/opc_registry_authority.csv` ausentes), por isso o agrupamento usa o `operator_id` do NAP e não o PartyId do tracker. Os 135 sites publicados sem `operator_id` (códigos numéricos como `0001PL0002` e `0002PL0003`, sem prefixo de operador) formam o grupo «Sem OPC no NAP»; pelo tracker são `CONT`.
 
@@ -8,45 +8,52 @@ Snapshot: `data/nap_static_sites.csv` e `data/nap_static_points.csv` (ETL `scrip
 
 | OPC (id — nome) | sites | pontos | impossíveis | suspeitos | categorias |
 |---|---|---|---|---|---|
-| CONT — Modelo Continente Hipermercados, S.A. | 443 | 940 | 284 | 1126 | sobre-potência, V/I=0, fora de PT, sub-potência, CP4/cidade, brands, usage_type, city, postcode |
-| GLPP — Galp Power OPC | 1637 | 3499 | 147 | 597 | sobre-potência, modo AC/DC, conector duplicado, sub-potência, CP4/cidade, formato/modo, grafias, usage_type, CP7 |
-| ATLA — Atlante | 604 | 1392 | 417 | 203 | sobre-potência, modo AC/DC, sub-potência, teto DC, CP4/cidade, I=600, formato/modo, grafias, usage_type, CP7 |
-| EDPC — EDP Comercial | 1694 | 3567 | 14 | 857 | sobre-potência, conector duplicado, sem tipo/modo, sub-potência, CP4/cidade, I=600, usage_type |
+| ATLA — Atlante | 604 | 1392 | 417 | 797 | sobre-potência, modo AC/DC, sub-potência, I=600, teto DC, CP4/cidade, formato/modo, grafias, usage_type, CP7 |
 | EPKS — Telpark | 44 | 437 | 376 | 437 | sobre-potência, sub-potência, usage_type |
-| — (sem OPC no NAP) | 135 | 284 | 134 | 315 | sobre-potência, V/I=0, fora de PT, sub-potência, CP4/cidade, brands, usage_type, postcode, city |
-| HORZ — Powerdot, S.A | 804 | 2201 | 35 | 510 | sobre-potência, sub-potência, CP4/cidade, usage_type, auth |
-| TSLA — Tesla | 9 | 192 | 8 | 209 | teto AC, modo AC/DC, sub-potência, CP4/cidade, brands, usage_type, auth, CP7 |
-| FCTO — Iberdrola \| BP Pulse | 324 | 762 | 1 | 487 | teto AC, modo AC/DC, sub-potência, teto DC, I=600, CP4/cidade, usage_type |
-| REPS — REPSOL Portuguesa Lda | 225 | 583 | 186 | 53 | sobre-potência, teto AC, modo AC/DC, sub-potência, CP4/cidade, teto DC, sufixo eMI3, grafias, usage_type |
-| GLPG — Galpgeste | 120 | 310 | 2 | 74 | sobre-potência, sub-potência, CP4/cidade, grafias |
-| EMEL — EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. | 94 | 206 | 32 | 27 | sobre-potência, grafias, usage_type |
+| CONT — Modelo Continente Hipermercados, S.A. | 443 | 940 | 284 | 1126 | sobre-potência, V/I=0, fora de PT, sub-potência, CP4/cidade, usage_type, brands, city, postcode |
+| REPS — REPSOL Portuguesa Lda | 226 | 586 | 187 | 271 | sobre-potência, teto AC, modo AC/DC, sub-potência, CP4/cidade, teto DC, sufixo eMI3, grafias, usage_type |
+| GLPP — Galp Power OPC | 1636 | 3497 | 147 | 2198 | sobre-potência, modo AC/DC, conector duplicado, sub-potência, CP4/cidade, formato/modo, grafias, usage_type, CP7 |
+| — (sem OPC no NAP) | 135 | 284 | 134 | 419 | sobre-potência, V/I=0, fora de PT, sub-potência, CP4/cidade, usage_type, brands, operador em falta, postcode, city |
 | TRUE — WOWPLUG | 788 | 1577 | 48 | 97 | sobre-potência, CP4/cidade, sub-potência, usage_type |
-| ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda | 62 | 155 | 2 | 42 | sobre-potência, sub-potência, CP4/cidade, grafias, usage_type |
-| CEPS — Moeve | 38 | 77 | 4 | 76 | sobre-potência, sub-potência, CP4/cidade, usage_type |
-| HEXA — HEXAGONAL OCEAN, LDA | 38 | 76 | 34 | 2 | sobre-potência, CP4/cidade, grafias |
-| ACCI — ACCIONA | 15 | 28 | 2 | 27 | sobre-potência, sub-potência, usage_type, CP7 |
+| HORZ — Powerdot, S.A | 806 | 2209 | 35 | 518 | sobre-potência, sub-potência, CP4/cidade, usage_type, auth |
+| HEXA — HEXAGONAL OCEAN, LDA | 38 | 76 | 34 | 38 | sobre-potência, CP4/cidade, grafias |
+| EMEL — EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. | 94 | 206 | 32 | 120 | sobre-potência, grafias, usage_type |
+| EDPC — EDP Comercial | 1693 | 3564 | 13 | 857 | sobre-potência, sem tipo/modo, sub-potência, CP4/cidade, I=600, usage_type |
+| TSLA — Tesla | 9 | 192 | 8 | 201 | teto AC, modo AC/DC, sub-potência, CP4/cidade, usage_type, brands, CP7, auth |
+| MOON — MOON | 26 | 48 | 8 | 8 | sobre-potência, sub-potência |
 | MLTR — Galp \| Mobiletric | 108 | 222 | 5 | 21 | sobre-potência, sub-potência, CP4/cidade |
-| MOON — MOON | 26 | 48 | 8 | 9 | sobre-potência, sub-potência |
-| KLCS — KLC | 88 | 109 | 1 | 13 | sobre-potência, CP4/cidade, sub-potência, usage_type |
+| CEPS — Moeve | 38 | 77 | 4 | 76 | sobre-potência, sub-potência, CP4/cidade, usage_type |
+| ACCI — ACCIONA | 16 | 29 | 3 | 42 | sobre-potência, sub-potência, usage_type, grafias, CP7 |
+| NRGS — Original Sunenergy, Lda | 7 | 16 | 3 | 2 | sobre-potência, sub-potência, CP4/cidade |
+| ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda | 62 | 155 | 2 | 101 | sobre-potência, sub-potência, CP4/cidade, grafias, usage_type |
+| GLPG — Galpgeste | 116 | 298 | 2 | 73 | sobre-potência, sub-potência, CP4/cidade |
+| GOLD — Gold Energy | 11 | 20 | 2 | 15 | sobre-potência, grafias, usage_type |
+| FCTO — Iberdrola \| BP Pulse | 339 | 795 | 1 | 856 | teto AC, modo AC/DC, sub-potência, I=600, teto DC, CP4/cidade, grafias, usage_type |
+| KLCS — KLC | 88 | 109 | 1 | 13 | sobre-potência, sub-potência, CP4/cidade, usage_type |
 | EVIO — EVIO - Electrical Mobility | 20 | 31 | 1 | 12 | sobre-potência, sub-potência, usage_type |
-| NRGS — Original Sunenergy, Lda | 7 | 16 | 3 | 2 | sobre-potência, CP4/cidade, sub-potência |
 | ALFA — Alfa Energia | 13 | 25 | 1 | 2 | conector duplicado, sub-potência |
-| EVGR — Green Evolut, LDA | 6 | 10 | 1 | 0 | conector duplicado |
 | PARI — Parinox Energia | 7 | 8 | 1 | 1 | sobre-potência, sub-potência |
+| EVGR — Green Evolut, LDA | 6 | 10 | 1 | 0 | conector duplicado |
 | MOTA — Mota-Engil Renewing | 203 | 368 | 0 | 188 | sub-potência, usage_type |
 | HELX — Helexia II Energy Services, Lda. | 238 | 457 | 0 | 177 | sub-potência, CP4/cidade, usage_type |
 | PRIO — Prio.E Mobility Solutions, Lda | 162 | 294 | 0 | 136 | sub-potência, CP4/cidade, usage_type |
-| SEGM — SEGMA - Serviços de Engenharia Gestão e Manutenção Lda | 73 | 134 | 0 | 2 | CP4/cidade, grafias |
-| DTEI — DTE, Instalacoes Especiais | 86 | 203 | 0 | 56 | sub-potência, usage_type |
-| VIAV — Via Verde Transição Energética, S.A. | 12 | 29 | 0 | 24 | I=600, sub-potência, CP4/cidade, usage_type |
-| IBRD — Iberdrola Clientes Portugal, Unipessoal, Lda | 195 | 388 | 0 | 48 | sub-potência, CP4/cidade, usage_type |
+| SEGM — SEGMA - Serviços de Engenharia Gestão e Manutenção Lda | 73 | 134 | 0 | 73 | CP4/cidade, grafias |
+| HIGH — HighGreenPower | 47 | 49 | 0 | 71 | CP4/cidade, grafias, brands, formato do site, postcode |
+| DTEI — DTE, Instalacoes Especiais | 87 | 205 | 0 | 58 | sub-potência, usage_type |
+| IBRD — Iberdrola Clientes Portugal, Unipessoal, Lda | 197 | 392 | 0 | 52 | sub-potência, CP4/cidade, usage_type |
 | REMO — REMO | 16 | 38 | 0 | 39 | sub-potência, CP4/cidade |
-| LOUL — Loulé Concelho Global, EM | 33 | 70 | 0 | 4 | sub-potência, grafias |
+| LOUL — Loulé Concelho Global, EM | 33 | 70 | 0 | 36 | sub-potência, grafias |
 | ENBL — Enable Mobility Solutions, S.A. | 24 | 53 | 0 | 24 | sub-potência, usage_type |
-| GENJ — Generation Journey Lda | 21 | 41 | 0 | 6 | sub-potência, CP4/cidade, grafias |
-| CIRC — Circuitos Energy Solutions, Lda. | 12 | 22 | 0 | 5 | sub-potência, grafias |
+| GENJ — Generation Journey Lda | 21 | 41 | 0 | 24 | sub-potência, CP4/cidade, grafias |
+| VIAV — Via Verde Transição Energética, S.A. | 12 | 29 | 0 | 24 | sub-potência, I=600, CP4/cidade, usage_type |
+| ZUNP — Zunder Portugal | 13 | 25 | 0 | 24 | usage_type |
+| CIRC — Circuitos Energy Solutions, Lda. | 12 | 22 | 0 | 16 | sub-potência, grafias |
+| GREE — GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA | 16 | 17 | 0 | 16 | grafias |
+| CAPW — Capwatt Services | 14 | 74 | 0 | 14 | grafias |
 | LOGI — uCharge | 26 | 35 | 0 | 12 | CP4/cidade, sub-potência |
 | IONY — IONITY GmbH | 20 | 106 | 0 | 9 | CP4/cidade, CP7 |
+| CSCP — Cascais Proxima | 8 | 16 | 0 | 8 | grafias |
+| BBGE — Morenergy | 3 | 4 | 0 | 7 | brands, grafias, formato do site |
 | LUSI — LUSIADAENERGIA, S.A. | 15 | 26 | 0 | 7 | sub-potência, CP4/cidade, usage_type |
 | FRTR — FRONTROW, LDA | 5 | 8 | 0 | 5 | sub-potência, CP4/cidade |
 | EVCE — EVCE POWER, LDA. / MOBISMART | 53 | 93 | 0 | 4 | sub-potência, CP4/cidade |
@@ -55,22 +62,16 @@ Snapshot: `data/nap_static_sites.csv` e `data/nap_static_points.csv` (ETL `scrip
 | EMAC — EMACOM - Telecomunicações da Madeira, Unipessoal, Lda | 25 | 45 | 0 | 3 | sub-potência, CP4/cidade |
 | BINT — Bluint | 2 | 4 | 0 | 2 | CP4/cidade |
 | BRIG — Brightcity S.A. | 2 | 4 | 0 | 2 | sub-potência |
+| CMEL — CME | 22 | 23 | 0 | 2 | usage_type |
 | PLUG — e-Plug, Lda | 31 | 62 | 0 | 2 | CP4/cidade |
+| PQTJ — Parques Tejo, E.M. | 2 | 2 | 0 | 2 | usage_type |
 | SFAF — Superfafe- supermercados,lda | 2 | 6 | 0 | 2 | sub-potência |
 | SGMR — Superguimarães - Supermercados,lda | 2 | 6 | 0 | 2 | sub-potência |
-| VEIM — Veimonte Lda | 20 | 35 | 0 | 2 | CP4/cidade, sub-potência |
+| VEIM — Veimonte Lda | 20 | 35 | 0 | 2 | sub-potência, CP4/cidade |
 | WENE — WENEA SERVICES SPAIN S.L. | 2 | 4 | 0 | 2 | sub-potência |
 | ZUND — Zunder | 1 | 2 | 0 | 2 | sub-potência |
 | CARG — Cargga Inteligente | 6 | 12 | 0 | 1 | CP4/cidade |
 | FACT — FactorENERGIA | 38 | 76 | 0 | 1 | CP4/cidade |
-| HIGH — High Green Power, Unipessoal Lda. | 39 | 41 | 0 | 33 | grafias, brands, formato do site, postcode |
-| ZUNP — Zunder Portugal | 13 | 25 | 0 | 24 | usage_type |
-| GREE — GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA | 16 | 17 | 0 | 1 | grafias |
-| CAPW — Capwatt Services | 14 | 74 | 0 | 1 | grafias |
-| BBGE — Morenergy | 3 | 4 | 0 | 8 | brands, grafias, formato do site |
-| CSCP — Cascais Proxima | 8 | 16 | 0 | 1 | grafias |
-| CMEL — CME | 22 | 23 | 0 | 2 | usage_type |
-| PQTJ — Parques Tejo, E.M. | 2 | 2 | 0 | 2 | usage_type |
 | MOBI — MOBIE | 6 | 11 | 0 | 1 | usage_type |
 | AUCH — Auchan | 3 | 3 | 0 | 0 |  |
 | BELM — Blk Mobility, LDA | 7 | 17 | 0 | 0 |  |
@@ -85,7 +86,6 @@ Snapshot: `data/nap_static_sites.csv` e `data/nap_static_points.csv` (ETL `scrip
 | EZUR — Ezu Energia | 2 | 4 | 0 | 0 |  |
 | FRIO — Distrifrio Supermercados, Lda | 1 | 2 | 0 | 0 |  |
 | GASF — GASFOMENTO - Sistemas e Instalações de Gás, S.A. | 5 | 16 | 0 | 0 |  |
-| GOLD — Gold Energy | 9 | 16 | 0 | 0 |  |
 | GRCA — GRCAPP | 1 | 2 | 0 | 0 |  |
 | IMAG — Image4all - Eficiência Energética, Comunicação e Imagem | 5 | 9 | 0 | 0 |  |
 | INVP — Intervilapraia | 1 | 3 | 0 | 0 |  |
@@ -110,52 +110,59 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ## Índice
 
-- [Índice](#sec-ndice) · 92 MÉDIO, 64 BAIXO, 35 CRÍTICO, 3 ALTO
+- [Índice](#sec-ndice) · 93 MÉDIO, 68 BAIXO, 35 CRÍTICO, 3 ALTO
 
 <a id="sec-ndice"></a>
 
 <details open>
-<summary><b>Índice</b> · 92 MÉDIO, 64 BAIXO, 35 CRÍTICO, 3 ALTO</summary>
+<summary><b>Índice</b> · 93 MÉDIO, 68 BAIXO, 35 CRÍTICO, 3 ALTO</summary>
 
-- [CONT — Modelo Continente Hipermercados, S.A. (443 sites, 940 pontos)](#opc-CONT) · 4 BAIXO, 2 CRÍTICO, 2 MÉDIO, 1 ALTO
-- [GLPP — Galp Power OPC (1637 sites, 3499 pontos)](#opc-GLPP) · 3 CRÍTICO, 3 MÉDIO, 3 BAIXO
 - [ATLA — Atlante (604 sites, 1392 pontos)](#opc-ATLA) · 5 MÉDIO, 3 BAIXO, 2 CRÍTICO
-- [EDPC — EDP Comercial (1694 sites, 3567 pontos)](#opc-EDPC) · 3 MÉDIO, 2 CRÍTICO, 1 ALTO, 1 BAIXO
 - [EPKS — Telpark (44 sites, 437 pontos)](#opc-EPKS) · 1 CRÍTICO, 1 MÉDIO, 1 BAIXO
-- [Sem OPC no NAP (135 sites, 284 pontos)](#sec-sem-opc-no-nap-135-sites-284-pontos) · 4 BAIXO, 2 CRÍTICO, 2 MÉDIO, 1 ALTO
-- [HORZ — Powerdot, S.A (804 sites, 2201 pontos)](#opc-HORZ) · 2 MÉDIO, 2 BAIXO, 1 CRÍTICO
-- [TSLA — Tesla (9 sites, 192 pontos)](#opc-TSLA) · 4 BAIXO, 2 CRÍTICO, 2 MÉDIO
-- [FCTO — Iberdrola | BP Pulse (324 sites, 762 pontos)](#opc-FCTO) · 4 MÉDIO, 2 CRÍTICO, 1 BAIXO
-- [REPS — REPSOL Portuguesa Lda (225 sites, 583 pontos)](#opc-REPS) · 4 MÉDIO, 3 CRÍTICO, 2 BAIXO
-- [GLPG — Galpgeste (120 sites, 310 pontos)](#opc-GLPG) · 2 MÉDIO, 1 CRÍTICO, 1 BAIXO
-- [EMEL — EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. (94 sites, 206 pontos)](#opc-EMEL) · 2 BAIXO, 1 CRÍTICO
+- [CONT — Modelo Continente Hipermercados, S.A. (443 sites, 940 pontos)](#opc-CONT) · 4 BAIXO, 2 CRÍTICO, 2 MÉDIO, 1 ALTO
+- [REPS — REPSOL Portuguesa Lda (226 sites, 586 pontos)](#opc-REPS) · 4 MÉDIO, 3 CRÍTICO, 2 BAIXO
+- [GLPP — Galp Power OPC (1636 sites, 3497 pontos)](#opc-GLPP) · 3 CRÍTICO, 3 MÉDIO, 3 BAIXO
+- [Sem OPC no NAP (135 sites, 284 pontos)](#sec-sem-opc-no-nap-135-sites-284-pontos) · 5 BAIXO, 2 CRÍTICO, 2 MÉDIO, 1 ALTO
 - [TRUE — WOWPLUG (788 sites, 1577 pontos)](#opc-TRUE) · 2 MÉDIO, 1 CRÍTICO, 1 BAIXO
-- [ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (62 sites, 155 pontos)](#opc-ECOI) · 2 MÉDIO, 2 BAIXO, 1 CRÍTICO
-- [CEPS — Moeve (38 sites, 77 pontos)](#opc-CEPS) · 2 MÉDIO, 1 CRÍTICO, 1 BAIXO
+- [HORZ — Powerdot, S.A (806 sites, 2209 pontos)](#opc-HORZ) · 2 MÉDIO, 2 BAIXO, 1 CRÍTICO
 - [HEXA — HEXAGONAL OCEAN, LDA (38 sites, 76 pontos)](#opc-HEXA) · 1 CRÍTICO, 1 MÉDIO, 1 BAIXO
-- [ACCI — ACCIONA (15 sites, 28 pontos)](#opc-ACCI) · 2 BAIXO, 1 CRÍTICO, 1 MÉDIO
-- [MLTR — Galp | Mobiletric (108 sites, 222 pontos)](#opc-MLTR) · 2 MÉDIO, 1 CRÍTICO
+- [EMEL — EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. (94 sites, 206 pontos)](#opc-EMEL) · 2 BAIXO, 1 CRÍTICO
+- [EDPC — EDP Comercial (1693 sites, 3564 pontos)](#opc-EDPC) · 3 MÉDIO, 1 CRÍTICO, 1 ALTO, 1 BAIXO
+- [TSLA — Tesla (9 sites, 192 pontos)](#opc-TSLA) · 4 BAIXO, 2 CRÍTICO, 2 MÉDIO
 - [MOON — MOON (26 sites, 48 pontos)](#opc-MOON) · 1 CRÍTICO, 1 MÉDIO
+- [MLTR — Galp | Mobiletric (108 sites, 222 pontos)](#opc-MLTR) · 2 MÉDIO, 1 CRÍTICO
+- [CEPS — Moeve (38 sites, 77 pontos)](#opc-CEPS) · 2 MÉDIO, 1 CRÍTICO, 1 BAIXO
+- [ACCI — ACCIONA (16 sites, 29 pontos)](#opc-ACCI) · 3 BAIXO, 1 CRÍTICO, 1 MÉDIO
+- [NRGS — Original Sunenergy, Lda (7 sites, 16 pontos)](#opc-NRGS) · 2 MÉDIO, 1 CRÍTICO
+- [ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (62 sites, 155 pontos)](#opc-ECOI) · 2 MÉDIO, 2 BAIXO, 1 CRÍTICO
+- [GLPG — Galpgeste (116 sites, 298 pontos)](#opc-GLPG) · 2 MÉDIO, 1 CRÍTICO
+- [GOLD — Gold Energy (11 sites, 20 pontos)](#opc-GOLD) · 2 BAIXO, 1 CRÍTICO
+- [FCTO — Iberdrola | BP Pulse (339 sites, 795 pontos)](#opc-FCTO) · 4 MÉDIO, 2 CRÍTICO, 2 BAIXO
 - [KLCS — KLC (88 sites, 109 pontos)](#opc-KLCS) · 2 MÉDIO, 1 CRÍTICO, 1 BAIXO
 - [EVIO — EVIO - Electrical Mobility (20 sites, 31 pontos)](#opc-EVIO) · 1 CRÍTICO, 1 MÉDIO, 1 BAIXO
-- [NRGS — Original Sunenergy, Lda (7 sites, 16 pontos)](#opc-NRGS) · 2 MÉDIO, 1 CRÍTICO
 - [ALFA — Alfa Energia (13 sites, 25 pontos)](#opc-ALFA) · 1 CRÍTICO, 1 MÉDIO
-- [EVGR — Green Evolut, LDA (6 sites, 10 pontos)](#opc-EVGR) · 1 CRÍTICO
 - [PARI — Parinox Energia (7 sites, 8 pontos)](#opc-PARI) · 1 CRÍTICO, 1 MÉDIO
+- [EVGR — Green Evolut, LDA (6 sites, 10 pontos)](#opc-EVGR) · 1 CRÍTICO
 - [MOTA — Mota-Engil Renewing (203 sites, 368 pontos)](#opc-MOTA) · 1 MÉDIO, 1 BAIXO
 - [HELX — Helexia II Energy Services, Lda. (238 sites, 457 pontos)](#opc-HELX) · 2 MÉDIO, 1 BAIXO
 - [PRIO — Prio.E Mobility Solutions, Lda (162 sites, 294 pontos)](#opc-PRIO) · 2 MÉDIO, 1 BAIXO
 - [SEGM — SEGMA - Serviços de Engenharia Gestão e Manutenção Lda (73 sites, 134 pontos)](#opc-SEGM) · 1 MÉDIO, 1 BAIXO
-- [DTEI — DTE, Instalacoes Especiais (86 sites, 203 pontos)](#opc-DTEI) · 1 MÉDIO, 1 BAIXO
-- [VIAV — Via Verde Transição Energética, S.A. (12 sites, 29 pontos)](#opc-VIAV) · 3 MÉDIO, 1 BAIXO
-- [IBRD — Iberdrola Clientes Portugal, Unipessoal, Lda (195 sites, 388 pontos)](#opc-IBRD) · 2 MÉDIO, 1 BAIXO
+- [HIGH — HighGreenPower (47 sites, 49 pontos)](#opc-HIGH) · 4 BAIXO, 1 MÉDIO
+- [DTEI — DTE, Instalacoes Especiais (87 sites, 205 pontos)](#opc-DTEI) · 1 MÉDIO, 1 BAIXO
+- [IBRD — Iberdrola Clientes Portugal, Unipessoal, Lda (197 sites, 392 pontos)](#opc-IBRD) · 2 MÉDIO, 1 BAIXO
 - [REMO — REMO (16 sites, 38 pontos)](#opc-REMO) · 2 MÉDIO
 - [LOUL — Loulé Concelho Global, EM (33 sites, 70 pontos)](#opc-LOUL) · 1 MÉDIO, 1 BAIXO
 - [ENBL — Enable Mobility Solutions, S.A. (24 sites, 53 pontos)](#opc-ENBL) · 1 MÉDIO, 1 BAIXO
 - [GENJ — Generation Journey Lda (21 sites, 41 pontos)](#opc-GENJ) · 2 MÉDIO, 1 BAIXO
+- [VIAV — Via Verde Transição Energética, S.A. (12 sites, 29 pontos)](#opc-VIAV) · 3 MÉDIO, 1 BAIXO
+- [ZUNP — Zunder Portugal (13 sites, 25 pontos)](#opc-ZUNP) · 1 BAIXO
 - [CIRC — Circuitos Energy Solutions, Lda. (12 sites, 22 pontos)](#opc-CIRC) · 1 MÉDIO, 1 BAIXO
+- [GREE — GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA (16 sites, 17 pontos)](#opc-GREE) · 1 BAIXO
+- [CAPW — Capwatt Services (14 sites, 74 pontos)](#opc-CAPW) · 1 BAIXO
 - [LOGI — uCharge (26 sites, 35 pontos)](#opc-LOGI) · 2 MÉDIO
 - [IONY — IONITY GmbH (20 sites, 106 pontos)](#opc-IONY) · 1 MÉDIO, 1 BAIXO
+- [CSCP — Cascais Proxima (8 sites, 16 pontos)](#opc-CSCP) · 1 BAIXO
+- [BBGE — Morenergy (3 sites, 4 pontos)](#opc-BBGE) · 3 BAIXO
 - [LUSI — LUSIADAENERGIA, S.A. (15 sites, 26 pontos)](#opc-LUSI) · 2 MÉDIO, 1 BAIXO
 - [FRTR — FRONTROW, LDA (5 sites, 8 pontos)](#opc-FRTR) · 2 MÉDIO
 - [EVCE — EVCE POWER, LDA. / MOBISMART (53 sites, 93 pontos)](#opc-EVCE) · 2 MÉDIO
@@ -164,7 +171,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - [EMAC — EMACOM - Telecomunicações da Madeira, Unipessoal, Lda (25 sites, 45 pontos)](#opc-EMAC) · 2 MÉDIO
 - [BINT — Bluint (2 sites, 4 pontos)](#opc-BINT) · 1 MÉDIO
 - [BRIG — Brightcity S.A. (2 sites, 4 pontos)](#opc-BRIG) · 1 MÉDIO
+- [CMEL — CME (22 sites, 23 pontos)](#opc-CMEL) · 1 BAIXO
 - [PLUG — e-Plug, Lda (31 sites, 62 pontos)](#opc-PLUG) · 1 MÉDIO
+- [PQTJ — Parques Tejo, E.M. (2 sites, 2 pontos)](#opc-PQTJ) · 1 BAIXO
 - [SFAF — Superfafe- supermercados,lda (2 sites, 6 pontos)](#opc-SFAF) · 1 MÉDIO
 - [SGMR — Superguimarães - Supermercados,lda (2 sites, 6 pontos)](#opc-SGMR) · 1 MÉDIO
 - [VEIM — Veimonte Lda (20 sites, 35 pontos)](#opc-VEIM) · 2 MÉDIO
@@ -172,342 +181,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - [ZUND — Zunder (1 sites, 2 pontos)](#opc-ZUND) · 1 MÉDIO
 - [CARG — Cargga Inteligente (6 sites, 12 pontos)](#opc-CARG) · 1 MÉDIO
 - [FACT — FactorENERGIA (38 sites, 76 pontos)](#opc-FACT) · 1 MÉDIO
-- [HIGH — High Green Power, Unipessoal Lda. (39 sites, 41 pontos)](#opc-HIGH) · 4 BAIXO
-- [ZUNP — Zunder Portugal (13 sites, 25 pontos)](#opc-ZUNP) · 1 BAIXO
-- [GREE — GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA (16 sites, 17 pontos)](#opc-GREE) · 1 BAIXO
-- [CAPW — Capwatt Services (14 sites, 74 pontos)](#opc-CAPW) · 1 BAIXO
-- [BBGE — Morenergy (3 sites, 4 pontos)](#opc-BBGE) · 3 BAIXO
-- [CSCP — Cascais Proxima (8 sites, 16 pontos)](#opc-CSCP) · 1 BAIXO
-- [CMEL — CME (22 sites, 23 pontos)](#opc-CMEL) · 1 BAIXO
-- [PQTJ — Parques Tejo, E.M. (2 sites, 2 pontos)](#opc-PQTJ) · 1 BAIXO
 - [MOBI — MOBIE (6 sites, 11 pontos)](#opc-MOBI) · 1 BAIXO
-
-<a id="opc-CONT"></a>
-
-<details open>
-<summary><b>CONT — Modelo Continente Hipermercados, S.A. (443 sites, 940 pontos)</b> · 4 BAIXO, 2 CRÍTICO, 2 MÉDIO, 1 ALTO</summary>
-
-### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 236 de 940 linhas de conector (25,1%). Exemplos: `0002PL0007.01`, `0002PL0007`, `PT*CNT*E0002PL0007*1`, `CNT-0002PL0007`, `0002PL0007.02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `0002PL0007.01` | `0002PL0007` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0002PL0007.02` | `0002PL0007` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0002PL0008.01` | `0002PL0008` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0002PL0008.02` | `0002PL0008` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0002PL0011.01` | `0002PL0011` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0002PL0011.02` | `0002PL0011` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0002PL0012.01` | `0002PL0012` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0002PL0012.02` | `0002PL0012` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0002PL0013.01` | `0002PL0013` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| … | … | … | … | … | +227 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
-
-### [CRÍTICO] Tensão ou corrente a zero
-- **Regra:** `voltage <= 0` ou `max_current <= 0` com `max_power_w` positivo.
-- **Afetados:** 48 de 940 linhas de conector (5,1%). Exemplos: `0001PR0013.01`, `0001PR0013`, `PT*CNT*E0001PR0013*1`, `CNT-0001PR0013`, `0001PR0013.02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | V | I (A) | P |
-|---|---|---|---|---|---|---|
-| `0001PR0013.01` | `0001PR0013` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `0001PR0013.02` | `0001PR0013` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `0002PR0020.01` | `0002PR0020` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `0002PR0020.02` | `0002PR0020` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `0004PR0004.01` | `0004PR0004` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `0004PR0004.02` | `0004PR0004` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `0004PR0005.01` | `0004PR0005` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `0004PR0005.02` | `0004PR0005` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `0107PR0005.01` | `0107PR0005` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| … | … | … | … | … | … | +39 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-- **Veredito:** impossível — a tomada não debita potência com tensão e corrente a zero; é um marcador por preencher.
-
-### [ALTO] Coordenadas fora de Portugal
-- **Regra:** coordenadas fora das caixas do continente, Açores e Madeira.
-- **Afetados:** 35 de 443 sites (7,9%). Exemplos: `0107PR0005`, `CNT-0107PR0005`, `0107PR0005.01`, `0460PL0001`, `CNT-0460PL0001`.
-- **Evidência:**
-
-| site_external_id | cidade | latitude | longitude | nuts1 |
-|---|---|---|---|---|
-| `0107PR0005` | — | 18.5484 | -68.3512 | — |
-| `0460PL0001` | — | 36.8476 | 10.3375 | — |
-| `E071PL0001` | — | 32.3252 | -64.7136 | — |
-| `E071PL0002` | — | 40.1826 | -64.7136 | — |
-| `E071PL0003` | — | 40.1826 | -64.7136 | — |
-| `E071PL0004` | — | 32.3252 | -64.7136 | — |
-| `E071PL0006` | — | 32.3252 | -64.7136 | — |
-| `E071PL0007` | — | 32.3252 | -64.7136 | — |
-| `E071PL0008` | — | 32.3252 | -64.7136 | — |
-| … | … | … | … | +26 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-- **Veredito:** suspeito — coordenadas fora de Portugal; provável erro de geocodificação.
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 234 de 940 linhas de conector (24,9%). Exemplos: `1704PR0002.01`, `1704PR0002`, `PT*CNT*E1704PR0002*1`, `CNT-1704PR0002`, `1704PR0003.01`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `1704PR0002.01` | `1704PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 133 A / 40 kW | 0,30 |
-| `1704PR0003.01` | `1704PR0003` | iec62196T2COMBO | mode4DC | 1000 V / 133 A / 40 kW | 0,30 |
-| `0211PR0002.01` | `0211PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
-| `0211PR0002.02` | `0211PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
-| `0279PR0002.01` | `0279PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
-| `0279PR0002.02` | `0279PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
-| `0280PR0002.01` | `0280PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
-| `0280PR0002.02` | `0280PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
-| `0293PR0002.01` | `0293PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
-| … | … | … | … | … | +225 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
-
-### [MÉDIO] CP4 incoerente com a cidade
-- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 124 de 443 sites (28,0%). Exemplos: `1004PR0002`, `CNT-1004PR0002`, `1004PR0002.01`, `0215PR0001`, `CNT-0215PR0001`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade | cidade modal do CP4 |
-|---|---|---|---|
-| `1004PR0002` | 4465-675 | Leça do Balio | Matosinhos |
-| `0215PR0001` | 2005-181 | Santarem | Santarém |
-| `0215PR0002` | 2005-181 | Santarem | Santarém |
-| `0215PR0004` | 2005-181 | Santarem | Santarém |
-| `0255PL0001` | 2955-189 | Pinhal Novo | Palmela |
-| `0255PR0002` | 2955-189 | Pinhal Novo | Palmela |
-| `0256PL0001` | 2975-333 | Quinta do Conde | Sesimbra |
-| `0256PR0002` | 2975-333 | Quinta do Conde | Sesimbra |
-| `0256PR0003` | 2975-333 | Quinta do Conde | Sesimbra |
-| … | … | … | +115 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
-
-### [BAIXO] `brands_accepted` vazio
-- **Regra:** `brands_accepted` vazio ou nulo.
-- **Afetados:** 940 de 940 linhas de conector (100,0%). Exemplos: `1004PR0002.01`, `1004PR0002`, `PT*CNT*E1004PR0002*1`, `CNT-1004PR0002`, `1004PR0002.02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada |
-|---|---|---|
-| `1004PR0002.01` | `1004PR0002` | iec62196T2COMBO |
-| `1004PR0002.02` | `1004PR0002` | iec62196T2COMBO |
-| `0001PR0013.01` | `0001PR0013` | iec62196T2COMBO |
-| `0001PR0013.02` | `0001PR0013` | iec62196T2COMBO |
-| `0001PR0030.01` | `0001PR0030` | iec62196T2COMBO |
-| `0001PR0030.02` | `0001PR0030` | iec62196T2COMBO |
-| `0001PR0031.01` | `0001PR0031` | iec62196T2COMBO |
-| `0001PR0031.02` | `0001PR0031` | iec62196T2COMBO |
-| `0001PR0032.01` | `0001PR0032` | iec62196T2COMBO |
-| … | … | +931 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-- **Veredito:** metadado em falta — a lista é global CEME e não discrimina o operador.
-
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 940 de 940 linhas de conector (100,0%). Exemplos: `1004PR0002.01`, `1004PR0002`, `PT*CNT*E1004PR0002*1`, `CNT-1004PR0002`, `1004PR0002.02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada |
-|---|---|---|
-| `1004PR0002.01` | `1004PR0002` | iec62196T2COMBO |
-| `1004PR0002.02` | `1004PR0002` | iec62196T2COMBO |
-| `0001PR0013.01` | `0001PR0013` | iec62196T2COMBO |
-| `0001PR0013.02` | `0001PR0013` | iec62196T2COMBO |
-| `0001PR0030.01` | `0001PR0030` | iec62196T2COMBO |
-| `0001PR0030.02` | `0001PR0030` | iec62196T2COMBO |
-| `0001PR0031.01` | `0001PR0031` | iec62196T2COMBO |
-| `0001PR0031.02` | `0001PR0031` | iec62196T2COMBO |
-| `0001PR0032.01` | `0001PR0032` | iec62196T2COMBO |
-| … | … | +931 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
-
-### [BAIXO] `city` em falta
-- **Regra:** `city` vazio ou nulo.
-- **Afetados:** 53 de 443 sites (12,0%). Exemplos: `0107PR0005`, `CNT-0107PR0005`, `0107PR0005.01`, `0213PL0001`, `CNT-0213PL0001`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade |
-|---|---|---|
-| `0107PR0005` | — | — |
-| `0213PL0001` | 2350-537 | — |
-| `0232PL0001` | 2725-537 | — |
-| `0232PL0002` | 2725-537 | — |
-| `0232PR0003` | 2725-537 | — |
-| `0246PR0003` | 2710-140 | — |
-| `0250PR0002` | — | — |
-| `0261PL0001` | — | — |
-| `0261PR0002` | — | — |
-| … | … | +44 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-- **Veredito:** suspeito — metadado em falta; não impede o carregamento.
-
-### [BAIXO] `postcode` em falta
-- **Regra:** `postcode` vazio ou nulo.
-- **Afetados:** 52 de 443 sites (11,7%). Exemplos: `0107PR0005`, `CNT-0107PR0005`, `0107PR0005.01`, `0250PR0002`, `CNT-0250PR0002`.
-- **Evidência:**
-
-| site_external_id | cidade | postcode |
-|---|---|---|
-| `0107PR0005` | — | — |
-| `0250PR0002` | — | — |
-| `0261PL0001` | — | — |
-| `0261PR0002` | — | — |
-| `0375PR0002` | Leiria | — |
-| `1943PL0001` | Penafiel | — |
-| `1943PR0002` | Penafiel | — |
-| `6174PL0001` | — | — |
-| `6174PR0002` | — | — |
-| … | … | +43 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-- **Veredito:** suspeito — metadado em falta; não impede o carregamento.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-GLPP"></a>
-
-<details open>
-<summary><b>GLPP — Galp Power OPC (1637 sites, 3499 pontos)</b> · 3 CRÍTICO, 3 MÉDIO, 3 BAIXO</summary>
-
-### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 142 de 3501 linhas de conector (4,1%). Exemplos: `LGS-00013-02`, `LGS-00013`, `PT*GLP*ELGS*00013*02`, `GLP-LGS-00013`, `LGS-00014-02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `LGS-00013-02` | `LGS-00013` | iec62196T2 | mode2AC1p | 240 V / 32 A / 22 kW | 2,87 |
-| `LGS-00014-02` | `LGS-00014` | iec62196T2 | mode2AC1p | 240 V / 32 A / 22 kW | 2,87 |
-| `TVD-00028-02` | `TVD-00028` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 120 kW | 2,00 |
-| `TVD-00029-02` | `TVD-00029` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 120 kW | 2,00 |
-| `TVD-00030-02` | `TVD-00030` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 120 kW | 2,00 |
-| `LLE-00256-01` | `LLE-00256` | iec62196T2 | mode3AC3p | 400 V / 16 A / 22 kW | 1,99 |
-| `PRT-00098-03` | `PRT-00098` | iec62196T2 | mode3AC3p | 400 V / 32 A / 43 kW | 1,94 |
-| `PRT-00099-03` | `PRT-00099` | iec62196T2 | mode3AC3p | 400 V / 32 A / 43 kW | 1,94 |
-| `VFR-00075-03` | `VFR-00075` | iec62196T2 | mode3AC3p | 400 V / 32 A / 43 kW | 1,94 |
-| … | … | … | … | … | +133 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
-- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
-
-### [CRÍTICO] Conector incompatível com o modo de carga
-- **Regra:** tipos só-DC (`chademo`, `iec62196T1COMBO`, `iec62196T2COMBO`, `pantograph*`) em `mode1*`/`mode2*`/`mode3*`, ou tipos só-AC (`domestic*`, `cee*`, `iec60309x2*`, `iec62196T1`, `yazaki`, `iec62196T2`, `iec62196T3*`) em `mode4DC`/`ccs`.
-- **Afetados:** 10 de 3501 linhas de conector (0,3%). Exemplos: `STB-00035-01`, `STB-00035`, `PT*GLP*ESTB*00035*01`, `GLP-STB-00035`, `STB-00035-03`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | formato | P |
-|---|---|---|---|---|---|
-| `STB-00035-01` | `STB-00035` | chademo | mode3AC3p | cableMode3 | 50 kW |
-| `STB-00035-03` | `STB-00035` | iec62196T2 | mode4DC | cableMode3 | 22 kW |
-| `SSB-00009-01` | `SSB-00009` | chademo | mode3AC3p | cableMode3 | 50 kW |
-| `LSB-00655-01` | `LSB-00655` | chademo | mode3AC3p | cableMode3 | 50 kW |
-| `ODV-00047-01` | `ODV-00047` | iec62196T2 | mode4DC | cableMode3 | 22 kW |
-| `AMD-00110-01` | `AMD-00110` | iec62196T2 | mode4DC | cableMode3 | 22 kW |
-| `CSC-00413-01` | `CSC-00413` | chademo | mode3AC3p | cableMode3 | 50 kW |
-| `OVR-00032-01` | `OVR-00032` | iec62196T2 | mode4DC | cableMode3 | 22 kW |
-| `VNG-00199-03` | `VNG-00199` | iec62196T2 | mode4DC | cableMode3 | 22 kW |
-| `CTB-00057-01` | `CTB-00057` | iec62196T2 | mode4DC | cableMode3 | 22 kW |
-- **Veredito:** impossível — a tomada não suporta o modo declarado.
-
-### [CRÍTICO] Conector duplicado no mesmo ponto
-- **Regra:** mesma chave `(site_id, point_id, connector_type)` repetida em mais de uma linha.
-- **Afetados:** 1 chave duplicada (3 linhas) de 3499 pontos (0,1%). Exemplos: `ABF-00061-01`, `ABF-00061`, `PT*GLP*EABF*00061*01`, `GLP-ABF-00061`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | linhas |
-|---|---|---|---|---|
-| `ABF-00061-01` | `ABF-00061` | iec62196T2COMBO | mode4DC | 3 |
-- **Veredito:** impossível — chave duplicada; duas linhas para o mesmo conector.
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 493 de 3501 linhas de conector (14,1%). Exemplos: `LSB-01124-01`, `LSB-01124`, `PT*GLP*ELSB*01124*01`, `GLP-LSB-01124`, `LSB-01124-02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `LSB-01124-01` | `LSB-01124` | iec62196T2COMBO | mode4DC | 1000 V / 400 A / 50 kW | 0,12 |
-| `LSB-01124-02` | `LSB-01124` | iec62196T2COMBO | mode4DC | 1000 V / 400 A / 50 kW | 0,12 |
-| `VNF-00037-02` | `VNF-00037` | iec62196T2 | mode3AC3p | 400 V / 250 A / 22 kW | 0,13 |
-| `CBR-00164-01` | `CBR-00164` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW | 0,20 |
-| `CBR-00164-02` | `CBR-00164` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW | 0,20 |
-| `GDM-00078-01` | `GDM-00078` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW | 0,20 |
-| `GDM-00078-02` | `GDM-00078` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW | 0,20 |
-| `LOU-00025-01` | `LOU-00025` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW | 0,20 |
-| `LOU-00025-02` | `LOU-00025` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW | 0,20 |
-| … | … | … | … | … | +484 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
-- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
-
-### [MÉDIO] CP4 incoerente com a cidade
-- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 34 de 1637 sites (2,1%). Exemplos: `TVD-00026`, `GLP-TVD-00026`, `TVD-00026-01`, `VFR-00064`, `GLP-VFR-00064`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade | cidade modal do CP4 |
-|---|---|---|---|
-| `TVD-00026` | 4460-841 | Torres Vedras | Matosinhos |
-| `VFR-00064` | 3700-000 | Santa Maria da Feira | São João da Madeira |
-| `VFR-00058` | 3700-738 | Santa Maria da Feira | São João da Madeira |
-| `VFR-00065` | 3700-000 | Santa Maria da Feira | São João da Madeira |
-| `LRS-90025` | 2680-122 | Loures | Camarate |
-| `FAR-90003` | 8900-201 | Faro | Vila Real de Santo António |
-| `VCT-90005` | 3500-233 | Viana do Castelo | Viseu |
-| `TNV-00004` | 4460-841 | Torres Novas | Matosinhos |
-| `VFR-00034` | 4500-762 | Santa Maria da Feira | Espinho |
-| … | … | … | +25 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
-- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
-
-### [MÉDIO] `connector_format` sem convenção com o modo
-- **Regra:** `socket` com `mode4DC`/`ccs`: tomada sem cabo num modo que exige cabo fixo. `cableMode3` em DC é a convenção de cabo fixo do feed e não é contada.
-- **Afetados:** 2 de 3501 linhas de conector (0,1%). Exemplos: `VFX-00066-01`, `VFX-00066`, `PT*GLP*EVFX*00066*01`, `GLP-VFX-00066`, `VFX-00067-01`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | formato |
-|---|---|---|---|---|
-| `VFX-00066-01` | `VFX-00066` | chademo | mode4DC | socket |
-| `VFX-00067-01` | `VFX-00067` | chademo | mode4DC | socket |
-- **Veredito:** suspeito — formato e modo não têm convenção documentada neste cruzamento.
-
-### [BAIXO] Grafias fragmentadas do operador
-- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 1637 de 1637 sites (100,0%). Exemplos: `VNC-90001`, `VNF-90007`, `CLD-90001`, `FEUP-00001`, `LSB-00019`.
-- **Evidência:**
-
-| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
-|---|---|---|---|
-| `VNC-90001` | `GLPP` | Galp Power | Galp Power OPC |
-- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
-
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 133 de 3501 linhas de conector (3,8%). Exemplos: `LRS-00236-01`, `LRS-00236`, `PT*GLP*ELRS*00236*01`, `GLP-LRS-00236`, `LRS-00236-02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada |
-|---|---|---|
-| `LRS-00236-01` | `LRS-00236` | iec62196T2 |
-| `LRS-00236-02` | `LRS-00236` | iec62196T2 |
-| `LRS-00237-01` | `LRS-00237` | iec62196T2 |
-| `LRS-00237-02` | `LRS-00237` | iec62196T2 |
-| `LRS-00238-01` | `LRS-00238` | iec62196T2 |
-| `LRS-00238-02` | `LRS-00238` | iec62196T2 |
-| `MTJ-00128-01` | `MTJ-00128` | iec62196T2COMBO |
-| `MTJ-00128-02` | `MTJ-00128` | iec62196T2COMBO |
-| `MTJ-00129-01` | `MTJ-00129` | iec62196T2COMBO |
-| … | … | +124 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
-- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
-
-### [BAIXO] `postcode` fora do formato CP7
-- **Regra:** `postcode` não vazio que não casa `NNNN-NNN`.
-- **Afetados:** 3 de 1637 sites (0,2%). Exemplos: `OER-00064`, `GLP-OER-00064`, `OER-00064-01`, `LNH-00037`, `GLP-LNH-00037`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade |
-|---|---|---|
-| `OER-00064` | 2740 | Oeiras |
-| `LNH-00037` | 0 | Lourinhã |
-| `OVR-00054` | 380-225 | Ovar |
-- **Veredito:** suspeito — formato duvidoso; a CTT muda códigos e as grafias variam, por isso nunca CRÍTICO.
-
-[↑ índice](#indice)
-
-</details>
 
 <a id="opc-ATLA"></a>
 
@@ -515,8 +189,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>ATLA — Atlante (604 sites, 1392 pontos)</b> · 5 MÉDIO, 3 BAIXO, 2 CRÍTICO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 417 de 1392 linhas de conector (30,0%). Exemplos: `CSC-00518-01`, `CSC-00518`, `PT*ATL*ECSC*00518*1`, `ATL-CSC-00518`, `CSC-00518-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 417 de 1392 linhas de conector (30,0%). Exemplos: `CSC-00518-01`, `CSC-00518`, `CSC-00518-02`, `ALR-80001-01`, `ALR-80001`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -535,7 +209,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [CRÍTICO] Conector incompatível com o modo de carga
 - **Regra:** tipos só-DC (`chademo`, `iec62196T1COMBO`, `iec62196T2COMBO`, `pantograph*`) em `mode1*`/`mode2*`/`mode3*`, ou tipos só-AC (`domestic*`, `cee*`, `iec60309x2*`, `iec62196T1`, `yazaki`, `iec62196T2`, `iec62196T3*`) em `mode4DC`/`ccs`.
-- **Afetados:** 2 de 1392 linhas de conector (0,1%). Exemplos: `CBR-00090-03`, `CBR-00090`, `PT*ATL*ECBR*00090*3`, `ATL-CBR-00090`, `PRT-00225-03`.
+- **Afetados:** 2 de 1392 linhas de conector (0,1%). Exemplos: `CBR-00090-03`, `CBR-00090`, `PRT-00225-03`, `PRT-00225`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | formato | P |
@@ -545,8 +219,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a tomada não suporta o modo declarado.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 182 de 1392 linhas de conector (13,1%). Exemplos: `ACH-00042-01`, `ACH-00042`, `PT*ATL*EACH*00042*1`, `ATL-ACH-00042`, `ACH-00042-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 182 de 1392 linhas de conector (13,1%). Exemplos: `ACH-00042-01`, `ACH-00042`, `ACH-00042-02`, `OBD-00026-01`, `OBD-00026`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -563,9 +237,26 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | … | … | … | … | … | +173 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ATLA)) |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
 
+### [MÉDIO] Corrente de 600 A declarada
+- **Regra:** `max_current = 600 A`, valor cru já observado como placeholder em conectores DC.
+- **Afetados:** 8 de 1392 linhas de conector (0,6%). Exemplos: `PBL-00043-01`, `PBL-00043`, `PBL-00043-02`, `PBL-00044-01`, `PBL-00044`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | V | I (A) | P |
+|---|---|---|---|---|---|
+| `PBL-00043-01` | `PBL-00043` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `PBL-00043-02` | `PBL-00043` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `PBL-00044-01` | `PBL-00044` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `PBL-00044-02` | `PBL-00044` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `PBL-00045-01` | `PBL-00045` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `PBL-00045-02` | `PBL-00045` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `PBL-00046-01` | `PBL-00046` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `PBL-00046-02` | `PBL-00046` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+- **Veredito:** suspeito — 600 A é a corrente máxima teórica do padrão, não a do equipamento instalado.
+
 ### [MÉDIO] Teto de potência da tomada DC excedido
 - **Regra:** `chademo` 400 kW; `iec62196T1COMBO`/`iec62196T2COMBO`/`tesla*` 500 kW; `pantograph*` 1500 kW.
-- **Afetados:** 8 de 1392 linhas de conector (0,6%). Exemplos: `PBL-00043-01`, `PBL-00043`, `PT*ATL*EPBL*00043*1`, `ATL-PBL-00043`, `PBL-00043-02`.
+- **Afetados:** 8 de 1392 linhas de conector (0,6%). Exemplos: `PBL-00043-01`, `PBL-00043`, `PBL-00043-02`, `PBL-00044-01`, `PBL-00044`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | P | teto |
@@ -582,7 +273,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 8 de 604 sites (1,3%). Exemplos: `FIG-00024`, `ATL-FIG-00024`, `FIG-00024-01`, `VFR-00080`, `ATL-VFR-00080`.
+- **Afetados:** 8 de 604 sites (1,3%). Exemplos: `FIG-00024`, `VFR-00080`, `BRR-00130`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -597,26 +288,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `LRS-00239` | 2680-576 | Loures | Camarate |
 - **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
 
-### [MÉDIO] Corrente de 600 A declarada
-- **Regra:** `max_current = 600 A`, valor cru já observado como placeholder em conectores DC.
-- **Afetados:** 8 de 1392 linhas de conector (0,6%). Exemplos: `PBL-00043-01`, `PBL-00043`, `PT*ATL*EPBL*00043*1`, `ATL-PBL-00043`, `PBL-00043-02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | V | I (A) | P |
-|---|---|---|---|---|---|
-| `PBL-00043-01` | `PBL-00043` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `PBL-00043-02` | `PBL-00043` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `PBL-00044-01` | `PBL-00044` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `PBL-00044-02` | `PBL-00044` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `PBL-00045-01` | `PBL-00045` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `PBL-00045-02` | `PBL-00045` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `PBL-00046-01` | `PBL-00046` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `PBL-00046-02` | `PBL-00046` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-- **Veredito:** suspeito — 600 A é a corrente máxima teórica do padrão, não a do equipamento instalado.
-
 ### [MÉDIO] `connector_format` sem convenção com o modo
 - **Regra:** `socket` com `mode4DC`/`ccs`: tomada sem cabo num modo que exige cabo fixo. `cableMode3` em DC é a convenção de cabo fixo do feed e não é contada.
-- **Afetados:** 2 de 1392 linhas de conector (0,1%). Exemplos: `SNS-00014-01`, `SNS-00014`, `PT*ATL*ESNS*00014*1`, `ATL-SNS-00014`, `PRT-00228-02`.
+- **Afetados:** 2 de 1392 linhas de conector (0,1%). Exemplos: `SNS-00014-01`, `SNS-00014`, `PRT-00228-02`, `PRT-00228`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | formato |
@@ -627,17 +301,18 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [BAIXO] Grafias fragmentadas do operador
 - **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 604 de 604 sites (100,0%). Exemplos: `AVR-00049`, `LRS-00098`, `CHV-00017`, `MTJ-00038`, `NZR-00027`.
+- **Afetados:** 604 de 604 sites (100,0%). Exemplos: `AVR-00049`, `LRS-00098`, `CHV-00017`.
 - **Evidência:**
 
 | site_external_id | operator_id | operator_name | outras grafias do mesmo id |
 |---|---|---|---|
-| `AVR-00049` | `ATLA` | Atlante | Atlante Infra Portugal S.A.; Atlante Infra Portugal S.a; Atlante Infra Portugal, S.A; Atlante Portugal |
+| `AVR-00049` | ATLA | Atlante | Atlante Infra Portugal S.A.; Atlante Infra Portugal S.a; Atlante Infra Portugal S.a.; Atlante Infra Portugal, S.A; Atlante Portugal |
+| … | … | … | +603 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ATLA)) |
 - **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 49 de 1392 linhas de conector (3,5%). Exemplos: `MTS-00202-01`, `MTS-00202`, `PT*ATL*EMTS*00202*1`, `ATL-MTS-00202`, `MTS-00202-02`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 49 de 1392 linhas de conector (3,5%). Exemplos: `MTS-00202-01`, `MTS-00202`, `MTS-00202-02`, `MTS-00203-01`, `MTS-00203`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -656,7 +331,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [BAIXO] `postcode` fora do formato CP7
 - **Regra:** `postcode` não vazio que não casa `NNNN-NNN`.
-- **Afetados:** 1 de 604 sites (0,2%). Exemplos: `ALQ-00017`, `ATL-ALQ-00017`, `ALQ-00017-02`.
+- **Afetados:** 1 de 604 sites (0,2%). Exemplos: `ALQ-00017`, `AVR-00049-01`, `AVR-00049`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade |
@@ -668,147 +343,14 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 </details>
 
-<a id="opc-EDPC"></a>
-
-<details open>
-<summary><b>EDPC — EDP Comercial (1694 sites, 3567 pontos)</b> · 3 MÉDIO, 2 CRÍTICO, 1 ALTO, 1 BAIXO</summary>
-
-### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 13 de 3568 linhas de conector (0,4%). Exemplos: `PT-EDP-EALM-00165-1`, `ALM-00165`, `PT*EDP*EALM*00165*1`, `EDP-ALM-00165`, `PT-EDP-EALM-00165-2`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `PT-EDP-EALM-00165-1` | `ALM-00165` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `PT-EDP-EALM-00165-2` | `ALM-00165` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `PT-EDP-EALM-00180-1` | `ALM-00180` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `PT-EDP-EALM-00180-2` | `ALM-00180` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `PT-EDP-EALM-00186-1` | `ALM-00186` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `PT-EDP-EALM-00186-2` | `ALM-00186` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `PT-EDP-EFIG-00074-1` | `FIG-00074` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `PT-EDP-EFIG-00074-2` | `FIG-00074` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `PT-EDP-EFIG-00075-1` | `FIG-00075` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| … | … | … | … | … | +4 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
-- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
-
-### [CRÍTICO] Conector duplicado no mesmo ponto
-- **Regra:** mesma chave `(site_id, point_id, connector_type)` repetida em mais de uma linha.
-- **Afetados:** 1 chave duplicada (2 linhas) de 3567 pontos (0,1%). Exemplos: `PT-EDP-EPLM-00067-3`, `PLM-00067`, `PT*EDP*EPLM*00067*3`, `EDP-PLM-00067`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | linhas |
-|---|---|---|---|---|
-| `PT-EDP-EPLM-00067-3` | `PLM-00067` | iec62196T2 | mode3AC3p | 2 |
-- **Veredito:** impossível — chave duplicada; duas linhas para o mesmo conector.
-
-### [ALTO] Conector sem tipo, modo ou formato
-- **Regra:** `connector_type`, `charging_mode` ou `connector_format` nulos; `P`, `V` e `I` também nulos nestas linhas.
-- **Afetados:** 12 de 3568 linhas de conector (0,3%). Exemplos: `SMG-00008-01`, `SMG-00008`, `PT*EDP*E*SMG*00008*01`, `EDP-SMG-00008`, `SMG-00008-02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | formato |
-|---|---|---|---|---|
-| `SMG-00008-01` | `SMG-00008` | — | — | — |
-| `SMG-00008-02` | `SMG-00008` | — | — | — |
-| `MOBI-BRG-00047-01` | `MOBI-BRG-00047` | — | — | — |
-| `MOBI-BRG-00047-02` | `MOBI-BRG-00047` | — | — | — |
-| `ETR-00019-01` | `ETR-00019` | — | — | — |
-| `ETR-00019-02` | `ETR-00019` | — | — | — |
-| `ETR-00020-01` | `ETR-00020` | — | — | — |
-| `ETR-00020-02` | `ETR-00020` | — | — | — |
-| `PT-EDP-EPLM-00059-1` | `PLM-00059` | — | — | — |
-| … | … | … | … | +3 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
-- **Veredito:** suspeito — metadado omisso; impede validar física e compatibilidade.
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 771 de 3568 linhas de conector (21,6%). Exemplos: `PT-EDP-EBRG-00143-1`, `BRG-00143`, `PT*EDP*EBRG*00143*1`, `EDP-BRG-00143`, `PT-EDP-EBRG-00143-2`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `PT-EDP-EBRG-00143-1` | `BRG-00143` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 60 kW | 0,24 |
-| `PT-EDP-EBRG-00143-2` | `BRG-00143` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 60 kW | 0,24 |
-| `ILH-00032-01` | `ILH-00032` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 60 kW | 0,30 |
-| `ILH-00032-02` | `ILH-00032` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 60 kW | 0,30 |
-| `LRA-00129-01` | `LRA-00129` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 60 kW | 0,30 |
-| `LRA-00129-02` | `LRA-00129` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 60 kW | 0,30 |
-| `PT-EDP-EABF-00115-1` | `ABF-00115` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 60 kW | 0,30 |
-| `PT-EDP-EABF-00115-2` | `ABF-00115` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 60 kW | 0,30 |
-| `PT-EDP-EABF-00178-1` | `ABF-00178` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 60 kW | 0,30 |
-| … | … | … | … | … | +762 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
-- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
-
-### [MÉDIO] CP4 incoerente com a cidade
-- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 37 de 1694 sites (2,2%). Exemplos: `MRA-90001`, `EDP-MRA-90001`, `PT-EDP-EMRA-90001-1`, `OHP-90002`, `EDP-OHP-90002`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade | cidade modal do CP4 |
-|---|---|---|---|
-| `MRA-90001` | 1600-233 | Moura | Lisboa |
-| `OHP-90002` | 6270-497 | Oliveira do Hospital | Seia |
-| `PNC-90001` | 1600-233 | Penamacor | Lisboa |
-| `TBR-00003` | 4850-054 | Terras de Bouro | Vieira do Minho |
-| `ETR-00007` | 3800-524 | Estarreja | Aveiro |
-| `ADL-90001` | 1600-233 | Alandroal | Lisboa |
-| `STB-00051` | 2845-415 | Setúbal | Seixal |
-| `FAR-00032` | 8700-207 | Faro | Olhão |
-| `ARC-00004` | 3730-282 | Arouca | Vale de Cambra |
-| … | … | … | +28 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
-- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
-
-### [MÉDIO] Corrente de 600 A declarada
-- **Regra:** `max_current = 600 A`, valor cru já observado como placeholder em conectores DC.
-- **Afetados:** 36 de 3568 linhas de conector (1,0%). Exemplos: `PT-EDP-ELRS-00225-1`, `LRS-00225`, `PT*EDP*ELRS*00225*1`, `EDP-LRS-00225`, `PT-EDP-ELRS-00225-2`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | V | I (A) | P |
-|---|---|---|---|---|---|
-| `PT-EDP-ELRS-00225-1` | `LRS-00225` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `PT-EDP-ELRS-00225-2` | `LRS-00225` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `PT-EDP-ELRS-00226-1` | `LRS-00226` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `PT-EDP-ELRS-00226-2` | `LRS-00226` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `PT-EDP-EGDL-00066-1` | `GDL-00066` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `PT-EDP-EGDL-00066-2` | `GDL-00066` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `PT-EDP-EGDL-00068-1` | `GDL-00068` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `PT-EDP-EGDL-00068-2` | `GDL-00068` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `PT-EDP-EGDL-00069-1` | `GDL-00069` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| … | … | … | … | … | +27 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
-- **Veredito:** suspeito — 600 A é a corrente máxima teórica do padrão, não a do equipamento instalado.
-
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 111 de 3568 linhas de conector (3,1%). Exemplos: `PT-EDP-EGDL-00066-1`, `GDL-00066`, `PT*EDP*EGDL*00066*1`, `EDP-GDL-00066`, `PT-EDP-EGDL-00066-2`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada |
-|---|---|---|
-| `PT-EDP-EGDL-00066-1` | `GDL-00066` | iec62196T2COMBO |
-| `PT-EDP-EGDL-00066-2` | `GDL-00066` | iec62196T2COMBO |
-| `PT-EDP-EGDL-00068-1` | `GDL-00068` | iec62196T2COMBO |
-| `PT-EDP-EGDL-00068-2` | `GDL-00068` | iec62196T2COMBO |
-| `PT-EDP-EGDL-00069-1` | `GDL-00069` | iec62196T2COMBO |
-| `PT-EDP-EGDL-00069-2` | `GDL-00069` | iec62196T2COMBO |
-| `PT-EDP-EGDL-00070-1` | `GDL-00070` | iec62196T2COMBO |
-| `PT-EDP-EGDL-00070-2` | `GDL-00070` | iec62196T2COMBO |
-| `PT-EDP-EGDL-00071-1` | `GDL-00071` | iec62196T2COMBO |
-| … | … | +102 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
-- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
-
-[↑ índice](#indice)
-
-</details>
-
 <a id="opc-EPKS"></a>
 
 <details open>
 <summary><b>EPKS — Telpark (44 sites, 437 pontos)</b> · 1 CRÍTICO, 1 MÉDIO, 1 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 376 de 437 linhas de conector (86,0%). Exemplos: `1FD08045-720C-4C64-BC6A-334D7BC462DD`, `LSB-01482`, `PT*EPK*ELSB00920*1`, `EPK-LSB-01482`, `A9D88587-778D-47AD-873F-FE54C74B11BD`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 376 de 437 linhas de conector (86,0%). Exemplos: `1FD08045-720C-4C64-BC6A-334D7BC462DD`, `LSB-01482`, `A9D88587-778D-47AD-873F-FE54C74B11BD`, `C207ED1C-47EC-4E82-BE0A-2B8E3058973E`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -826,8 +368,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 28 de 437 linhas de conector (6,4%). Exemplos: `33D21560-9A31-4E25-95B3-06EE396C5A66`, `LSB-01470`, `PT*EPK*ELSB01149*1`, `EPK-LSB-01470`, `707D9623-DAA9-4371-B7BE-CCF03A640C2A`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 28 de 437 linhas de conector (6,4%). Exemplos: `33D21560-9A31-4E25-95B3-06EE396C5A66`, `LSB-01470`, `707D9623-DAA9-4371-B7BE-CCF03A640C2A`, `CSC-00577`, `7952E4B9-4B3F-4B8D-B16A-0DE1988520B5`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -844,9 +386,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | … | … | … | … | … | +19 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EPKS)) |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 437 de 437 linhas de conector (100,0%). Exemplos: `044BDB0B-FFBA-4C02-8F73-2504699AC85F`, `PRT-00372`, `PT*EPK*EPRT00277*1`, `EPK-PRT-00372`, `29FA5C24-A4C3-47B8-853D-196766AB06BD`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 437 de 437 linhas de conector (100,0%). Exemplos: `044BDB0B-FFBA-4C02-8F73-2504699AC85F`, `PRT-00372`, `29FA5C24-A4C3-47B8-853D-196766AB06BD`, `3464669A-1C87-4466-B359-D1C4B2DF1FB3`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -867,522 +409,181 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 </details>
 
-<a id="sec-sem-opc-no-nap-135-sites-284-pontos"></a>
+<a id="opc-CONT"></a>
 
-<details>
-<summary><b>Sem OPC no NAP (135 sites, 284 pontos)</b> · 4 BAIXO, 2 CRÍTICO, 2 MÉDIO, 1 ALTO</summary>
+<details open>
+<summary><b>CONT — Modelo Continente Hipermercados, S.A. (443 sites, 940 pontos)</b> · 4 BAIXO, 2 CRÍTICO, 2 MÉDIO, 1 ALTO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 126 de 284 linhas de conector (44,4%). Exemplos: `0001PL0002.01`, `0001PL0002`, `PT*CNT*E0001PL0002*1`, `CNT-0001PL0002`, `0001PL0002.02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 236 de 940 linhas de conector (25,1%). Exemplos: `0002PL0007.01`, `0002PL0007`, `0002PL0007.02`, `0002PL0008.01`, `0002PL0008`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
 |---|---|---|---|---|---|
-| `0001PL0002.01` | `0001PL0002` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0001PL0002.02` | `0001PL0002` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0001PL0003.01` | `0001PL0003` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0001PL0003.02` | `0001PL0003` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0001PL0004.01` | `0001PL0004` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0001PL0004.02` | `0001PL0004` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0001PL0005.01` | `0001PL0005` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0001PL0005.02` | `0001PL0005` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `0001PL0006.01` | `0001PL0006` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| … | … | … | … | … | +117 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-)) |
+| `0002PL0007.01` | `0002PL0007` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0002PL0007.02` | `0002PL0007` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0002PL0008.01` | `0002PL0008` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0002PL0008.02` | `0002PL0008` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0002PL0011.01` | `0002PL0011` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0002PL0011.02` | `0002PL0011` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0002PL0012.01` | `0002PL0012` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0002PL0012.02` | `0002PL0012` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0002PL0013.01` | `0002PL0013` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| … | … | … | … | … | +227 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [CRÍTICO] Tensão ou corrente a zero
 - **Regra:** `voltage <= 0` ou `max_current <= 0` com `max_power_w` positivo.
-- **Afetados:** 8 de 284 linhas de conector (2,8%). Exemplos: `0281PR0002.01`, `0281PR0002`, `PT*CNT*E0281PR0002*1`, `CNT-0281PR0002`, `0281PR0002.02`.
+- **Afetados:** 48 de 940 linhas de conector (5,1%). Exemplos: `0001PR0013.01`, `0001PR0013`, `0001PR0013.02`, `0002PR0020.01`, `0002PR0020`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | V | I (A) | P |
 |---|---|---|---|---|---|---|
-| `0281PR0002.01` | `0281PR0002` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `0281PR0002.02` | `0281PR0002` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `0289PR0003.01` | `0289PR0003` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `0289PR0003.02` | `0289PR0003` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `1057PR0003.01` | `1057PR0003` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `1057PR0003.02` | `1057PR0003` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `1415PR0002.01` | `1415PR0002` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
-| `1415PR0002.02` | `1415PR0002` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `0001PR0013.01` | `0001PR0013` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `0001PR0013.02` | `0001PR0013` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `0002PR0020.01` | `0002PR0020` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `0002PR0020.02` | `0002PR0020` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `0004PR0004.01` | `0004PR0004` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `0004PR0004.02` | `0004PR0004` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `0004PR0005.01` | `0004PR0005` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `0004PR0005.02` | `0004PR0005` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `0107PR0005.01` | `0107PR0005` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| … | … | … | … | … | … | +39 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
 - **Veredito:** impossível — a tomada não debita potência com tensão e corrente a zero; é um marcador por preencher.
 
 ### [ALTO] Coordenadas fora de Portugal
 - **Regra:** coordenadas fora das caixas do continente, Açores e Madeira.
-- **Afetados:** 1 de 135 sites (0,7%). Exemplos: `0001PR0009`, `CNT-0001PR0009`, `0001PR0009.01`.
+- **Afetados:** 35 de 443 sites (7,9%). Exemplos: `0107PR0005`, `0460PL0001`, `E071PL0001`.
 - **Evidência:**
 
 | site_external_id | cidade | latitude | longitude | nuts1 |
 |---|---|---|---|---|
-| `0001PR0009` | Matosinhos | 50.4077 | -24.6387 | PT1 |
+| `0107PR0005` | — | 18,55 | -68,35 | — |
+| `0460PL0001` | — | 36,85 | 10,34 | — |
+| `E071PL0001` | — | 32,33 | -64,71 | — |
+| `E071PL0002` | — | 40,18 | -64,71 | — |
+| `E071PL0003` | — | 40,18 | -64,71 | — |
+| `E071PL0004` | — | 32,33 | -64,71 | — |
+| `E071PL0006` | — | 32,33 | -64,71 | — |
+| `E071PL0007` | — | 32,33 | -64,71 | — |
+| `E071PL0008` | — | 32,33 | -64,71 | — |
+| … | … | … | … | +26 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
 - **Veredito:** suspeito — coordenadas fora de Portugal; provável erro de geocodificação.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 46 de 284 linhas de conector (16,2%). Exemplos: `0461PR0003.01`, `0461PR0003`, `PT*CNT*E0461PR0003*1`, `CNT-0461PR0003`, `0461PR0003.02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 234 de 940 linhas de conector (24,9%). Exemplos: `1704PR0002.01`, `1704PR0002`, `1704PR0003.01`, `1704PR0003`, `0211PR0002.01`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
 |---|---|---|---|---|---|
-| `0461PR0003.01` | `0461PR0003` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
-| `0461PR0003.02` | `0461PR0003` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
-| `1504PR0003.01` | `1504PR0003` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 90 kW | 0,36 |
-| `1504PR0003.02` | `1504PR0003` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 90 kW | 0,36 |
-| `1504PR0005.01` | `1504PR0005` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 90 kW | 0,36 |
-| `1504PR0005.02` | `1504PR0005` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 90 kW | 0,36 |
-| `6874PR0001.01` | `6874PR0001` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 90 kW | 0,36 |
-| `6874PR0001.02` | `6874PR0001` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 90 kW | 0,36 |
-| `0239PR0003.01` | `0239PR0003` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 120 kW | 0,60 |
-| … | … | … | … | … | +37 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-)) |
+| `1704PR0002.01` | `1704PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 133 A / 40 kW | 0,30 |
+| `1704PR0003.01` | `1704PR0003` | iec62196T2COMBO | mode4DC | 1000 V / 133 A / 40 kW | 0,30 |
+| `0211PR0002.01` | `0211PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
+| `0211PR0002.02` | `0211PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
+| `0279PR0002.01` | `0279PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
+| `0279PR0002.02` | `0279PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
+| `0280PR0002.01` | `0280PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
+| `0280PR0002.02` | `0280PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
+| `0293PR0002.01` | `0293PR0002` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
+| … | … | … | … | … | +225 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 23 de 135 sites (17,0%). Exemplos: `3466PL0001`, `CNT-3466PL0001`, `3466PL0001.01`, `6173PL0001`, `CNT-6173PL0001`.
+- **Afetados:** 124 de 443 sites (28,0%). Exemplos: `1004PR0002`, `0215PR0001`, `0215PR0002`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
 |---|---|---|---|
-| `3466PL0001` | 2815-894 | Sobreda | Almada |
-| `6173PL0001` | 2610-001 | Alfragide | Amadora |
-| `0278PL0001` | 2860-004 | Alhos Vedros | Moita |
-| `0278PR0002` | 2860-004 | Alhos Vedros | Moita |
-| `0289PL0001` | 2615-382 | Alverca | Vila Franca de Xira |
-| `0289PR0002` | 2615-382 | Alverca | Vila Franca de Xira |
-| `0289PR0003` | 2615-382 | Alverca | Vila Franca de Xira |
-| `0842PL0001` | 9050-299 | Cancela | Funchal |
-| `0842PR0002` | 9050-299 | Cancela | Funchal |
-| … | … | … | +14 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-)) |
+| `1004PR0002` | 4465-675 | Leça do Balio | Matosinhos |
+| `0215PR0001` | 2005-181 | Santarem | Santarém |
+| `0215PR0002` | 2005-181 | Santarem | Santarém |
+| `0215PR0004` | 2005-181 | Santarem | Santarém |
+| `0255PL0001` | 2955-189 | Pinhal Novo | Palmela |
+| `0255PR0002` | 2955-189 | Pinhal Novo | Palmela |
+| `0256PL0001` | 2975-333 | Quinta do Conde | Sesimbra |
+| `0256PR0002` | 2975-333 | Quinta do Conde | Sesimbra |
+| `0256PR0003` | 2975-333 | Quinta do Conde | Sesimbra |
+| … | … | … | +115 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
 - **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
+
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 940 de 940 linhas de conector (100,0%). Exemplos: `1004PR0002.01`, `1004PR0002`, `1004PR0002.02`, `0001PR0013.01`, `0001PR0013`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `1004PR0002.01` | `1004PR0002` | iec62196T2COMBO |
+| `1004PR0002.02` | `1004PR0002` | iec62196T2COMBO |
+| `0001PR0013.01` | `0001PR0013` | iec62196T2COMBO |
+| `0001PR0013.02` | `0001PR0013` | iec62196T2COMBO |
+| `0001PR0030.01` | `0001PR0030` | iec62196T2COMBO |
+| `0001PR0030.02` | `0001PR0030` | iec62196T2COMBO |
+| `0001PR0031.01` | `0001PR0031` | iec62196T2COMBO |
+| `0001PR0031.02` | `0001PR0031` | iec62196T2COMBO |
+| `0001PR0032.01` | `0001PR0032` | iec62196T2COMBO |
+| … | … | +931 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
+- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
 
 ### [BAIXO] `brands_accepted` vazio
 - **Regra:** `brands_accepted` vazio ou nulo.
-- **Afetados:** 284 de 284 linhas de conector (100,0%). Exemplos: `0001PL0002.01`, `0001PL0002`, `PT*CNT*E0001PL0002*1`, `CNT-0001PL0002`, `0001PL0002.02`.
+- **Afetados:** 940 de 940 linhas de conector (100,0%). Exemplos: `1004PR0002.01`, `1004PR0002`, `1004PR0002.02`, `0001PR0013.01`, `0001PR0013`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
 |---|---|---|
-| `0001PL0002.01` | `0001PL0002` | iec62196T2 |
-| `0001PL0002.02` | `0001PL0002` | iec62196T2 |
-| `0001PL0003.01` | `0001PL0003` | iec62196T2 |
-| `0001PL0003.02` | `0001PL0003` | iec62196T2 |
-| `0001PL0004.01` | `0001PL0004` | iec62196T2 |
-| `0001PL0004.02` | `0001PL0004` | iec62196T2 |
-| `0001PL0005.01` | `0001PL0005` | iec62196T2 |
-| `0001PL0005.02` | `0001PL0005` | iec62196T2 |
-| `0001PL0006.01` | `0001PL0006` | iec62196T2 |
-| … | … | +275 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-)) |
+| `1004PR0002.01` | `1004PR0002` | iec62196T2COMBO |
+| `1004PR0002.02` | `1004PR0002` | iec62196T2COMBO |
+| `0001PR0013.01` | `0001PR0013` | iec62196T2COMBO |
+| `0001PR0013.02` | `0001PR0013` | iec62196T2COMBO |
+| `0001PR0030.01` | `0001PR0030` | iec62196T2COMBO |
+| `0001PR0030.02` | `0001PR0030` | iec62196T2COMBO |
+| `0001PR0031.01` | `0001PR0031` | iec62196T2COMBO |
+| `0001PR0031.02` | `0001PR0031` | iec62196T2COMBO |
+| `0001PR0032.01` | `0001PR0032` | iec62196T2COMBO |
+| … | … | +931 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
 - **Veredito:** metadado em falta — a lista é global CEME e não discrimina o operador.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 284 de 284 linhas de conector (100,0%). Exemplos: `0001PL0002.01`, `0001PL0002`, `PT*CNT*E0001PL0002*1`, `CNT-0001PL0002`, `0001PL0002.02`.
+### [BAIXO] `city` em falta
+- **Regra:** `city` vazio ou nulo.
+- **Afetados:** 53 de 443 sites (12,0%). Exemplos: `0107PR0005`, `0213PL0001`, `0232PL0001`.
 - **Evidência:**
 
-| point_id | site_external_id | tomada |
+| site_external_id | postcode | cidade |
 |---|---|---|
-| `0001PL0002.01` | `0001PL0002` | iec62196T2 |
-| `0001PL0002.02` | `0001PL0002` | iec62196T2 |
-| `0001PL0003.01` | `0001PL0003` | iec62196T2 |
-| `0001PL0003.02` | `0001PL0003` | iec62196T2 |
-| `0001PL0004.01` | `0001PL0004` | iec62196T2 |
-| `0001PL0004.02` | `0001PL0004` | iec62196T2 |
-| `0001PL0005.01` | `0001PL0005` | iec62196T2 |
-| `0001PL0005.02` | `0001PL0005` | iec62196T2 |
-| `0001PL0006.01` | `0001PL0006` | iec62196T2 |
-| … | … | +275 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-)) |
-- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+| `0107PR0005` | — | — |
+| `0213PL0001` | 2350-537 | — |
+| `0232PL0001` | 2725-537 | — |
+| `0232PL0002` | 2725-537 | — |
+| `0232PR0003` | 2725-537 | — |
+| `0246PR0003` | 2710-140 | — |
+| `0250PR0002` | — | — |
+| `0261PL0001` | — | — |
+| `0261PR0002` | — | — |
+| … | … | +44 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
+- **Veredito:** suspeito — metadado em falta; não impede o carregamento.
 
 ### [BAIXO] `postcode` em falta
 - **Regra:** `postcode` vazio ou nulo.
-- **Afetados:** 6 de 135 sites (4,4%). Exemplos: `0446PR0003`, `CNT-0446PR0003`, `0446PR0003.01`, `3778PL0001`, `CNT-3778PL0001`.
+- **Afetados:** 52 de 443 sites (11,7%). Exemplos: `0107PR0005`, `0250PR0002`, `0261PL0001`.
 - **Evidência:**
 
 | site_external_id | cidade | postcode |
 |---|---|---|
-| `0446PR0003` | Loulé | — |
-| `3778PL0001` | — | — |
-| `3778PR0002` | — | — |
-| `4873PL0001` | Montemor-O-Velho | — |
-| `4873PR0002` | Montemor-O-Velho | — |
-| `0001PL0014` | — | — |
+| `0107PR0005` | — | — |
+| `0250PR0002` | — | — |
+| `0261PL0001` | — | — |
+| `0261PR0002` | — | — |
+| `0375PR0002` | Leiria | — |
+| `1943PL0001` | Penafiel | — |
+| `1943PR0002` | Penafiel | — |
+| `6174PL0001` | — | — |
+| `6174PR0002` | — | — |
+| … | … | +43 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
 - **Veredito:** suspeito — metadado em falta; não impede o carregamento.
-
-### [BAIXO] `city` em falta
-- **Regra:** `city` vazio ou nulo.
-- **Afetados:** 4 de 135 sites (3,0%). Exemplos: `3778PL0001`, `CNT-3778PL0001`, `3778PL0001.01`, `3778PR0002`, `CNT-3778PR0002`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade |
-|---|---|---|
-| `3778PL0001` | — | — |
-| `3778PR0002` | — | — |
-| `0001PL0014` | — | — |
-| `3387PL0001` | 2580-351 | — |
-- **Veredito:** suspeito — metadado em falta; não impede o carregamento.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-HORZ"></a>
-
-<details>
-<summary><b>HORZ — Powerdot, S.A (804 sites, 2201 pontos)</b> · 2 MÉDIO, 2 BAIXO, 1 CRÍTICO</summary>
-
-### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 35 de 2201 linhas de conector (1,6%). Exemplos: `PMS-00003-01`, `PMS-00003`, `PT*HRZ*E*PMS*00003*01`, `HRZ-PMS-00003`, `PMS-00003-02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `PMS-00003-01` | `PMS-00003` | iec62196T2 | mode2AC1p | 230 V / 16 A / 7,40 kW | 2,01 |
-| `PMS-00003-02` | `PMS-00003` | iec62196T2 | mode2AC1p | 230 V / 16 A / 7,40 kW | 2,01 |
-| `ALM-00062-01` | `ALM-00062` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `ALM-00062-02` | `ALM-00062` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `AMD-00092-01` | `AMD-00092` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `BRG-00104-01` | `BRG-00104` | iec62196T2 | mode3AC3p | 230 V / 16 A / 11 kW | 1,73 |
-| `BRG-00104-02` | `BRG-00104` | iec62196T2 | mode3AC3p | 230 V / 16 A / 11 kW | 1,73 |
-| `BRG-00115-01` | `BRG-00115` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `BRG-00116-01` | `BRG-00116` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| … | … | … | … | … | +26 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
-- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 444 de 2201 linhas de conector (20,2%). Exemplos: `MTA-00025-01`, `MTA-00025`, `PT*HRZ*E*MTA*00025*01`, `HRZ-MTA-00025`, `MTA-00025-03`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `MTA-00025-01` | `MTA-00025` | iec62196T2COMBO | mode4DC | 920 V / 400 A / 50 kW | 0,14 |
-| `MTA-00025-03` | `MTA-00025` | iec62196T2COMBO | mode4DC | 920 V / 400 A / 50 kW | 0,14 |
-| `OFR-00009-01` | `OFR-00009` | iec62196T2COMBO | mode4DC | 920 V / 400 A / 60 kW | 0,16 |
-| `ORM-00043-01` | `ORM-00043` | iec62196T2COMBO | mode4DC | 920 V / 400 A / 60 kW | 0,16 |
-| `ORM-00043-03` | `ORM-00043` | iec62196T2COMBO | mode4DC | 920 V / 400 A / 60 kW | 0,16 |
-| `OFR-00009-04` | `OFR-00009` | iec62196T2COMBO | mode4DC | 800 V / 400 A / 60 kW | 0,19 |
-| `VNG-00094-01` | `VNG-00094` | iec62196T2COMBO | mode4DC | 925 V / 250 A / 49 kW | 0,21 |
-| `VNG-00094-03` | `VNG-00094` | iec62196T2COMBO | mode4DC | 925 V / 250 A / 49 kW | 0,21 |
-| `CSC-00139-03` | `CSC-00139` | iec62196T2COMBO | mode4DC | 920 V / 250 A / 49 kW | 0,21 |
-| … | … | … | … | … | +435 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
-- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
-
-### [MÉDIO] CP4 incoerente com a cidade
-- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 29 de 804 sites (3,6%). Exemplos: `AGN-90001`, `HRZ-AGN-90001`, `AGN-90001-01`, `VFX-90001`, `HRZ-VFX-90001`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade | cidade modal do CP4 |
-|---|---|---|---|
-| `AGN-90001` | 3300-013 | Arganil | Coimbra |
-| `VFX-90001` | 1600-233 | Vila Franca de Xira | Lisboa |
-| `BTL-90003` | 2495-032 | Batalha | Ourém |
-| `AFE-90001` | 1600-233 | Alfândega da Fé | Lisboa |
-| `MTJ-00011` | 2005-273 | Montijo | Santarém |
-| `OER-00063` | 3840-401 | Oeiras | Vagos |
-| `CBR-00073` | 3140-563 | Coimbra | Montemor-o-Velho |
-| `TMC-90001` | 2580-234 | Torre de Moncorvo | Alenquer |
-| `LRS-90032` | 2680-332 | Loures | Camarate |
-| … | … | … | +20 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
-- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
-
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 118 de 2201 linhas de conector (5,4%). Exemplos: `MLD-00052-01`, `MLD-00052`, `PT*HRZ*E*MLD*00052*01`, `HRZ-MLD-00052`, `MLD-00052-02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada |
-|---|---|---|
-| `MLD-00052-01` | `MLD-00052` | iec62196T2COMBO |
-| `MLD-00052-02` | `MLD-00052` | iec62196T2COMBO |
-| `MLD-00052-03` | `MLD-00052` | iec62196T2 |
-| `MLD-00052-04` | `MLD-00052` | iec62196T2COMBO |
-| `MLD-00052-05` | `MLD-00052` | iec62196T2COMBO |
-| `ORM-00043-01` | `ORM-00043` | iec62196T2COMBO |
-| `ORM-00043-02` | `ORM-00043` | iec62196T2 |
-| `ORM-00043-03` | `ORM-00043` | iec62196T2COMBO |
-| `MAI-00110-01` | `MAI-00110` | iec62196T2COMBO |
-| … | … | +109 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
-- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
-
-### [BAIXO] `auth_methods` vazio
-- **Regra:** `auth_methods` vazio ou nulo no site.
-- **Afetados:** 3 de 804 sites (0,4%). Exemplos: `NLS-00005`, `HRZ-NLS-00005`, `NLS-00005-01`, `NLS-00006`, `HRZ-NLS-00006`.
-- **Evidência:**
-
-| site_external_id | auth_methods |
-|---|---|
-| `NLS-00005` | — |
-| `NLS-00006` | — |
-| `NLS-00007` | — |
-- **Veredito:** metadado em falta — pode afetar a elegibilidade de acesso.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-TSLA"></a>
-
-<details>
-<summary><b>TSLA — Tesla (9 sites, 192 pontos)</b> · 4 BAIXO, 2 CRÍTICO, 2 MÉDIO</summary>
-
-### [CRÍTICO] Teto de potência da tomada AC excedido
-- **Regra:** `max_power_w` acima do teto da família: domestic 7,4 kW; CEE/`iec60309x2*` 125 kW; `iec62196T1`/`yazaki` 20 kW; `iec62196T2` 50 kW; `iec62196T3*` 25 kW.
-- **Afetados:** 8 de 200 linhas de conector (4,0%). Exemplos: `3aaeef54-74d5-45cd-8571-5cd73bb30c74`, `fff4f058-9075-4833-96f5-e021cb263344`, `PT*TSL*EA4QKUJ`, `TSL-fff4f058-9075-4833-96f5-e021cb263344`, `3bab25ab-ac08-4895-9c94-82f2d8cc23a1`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | P | teto |
-|---|---|---|---|---|---|
-| `3aaeef54-74d5-45cd-8571-5cd73bb30c74` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
-| `3bab25ab-ac08-4895-9c94-82f2d8cc23a1` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
-| `8d4b1f08-d4e6-4e17-a608-61e12e70431d` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
-| `0856060b-4ca9-4e4a-9b8a-8c034b597041` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
-| `ff72e603-df69-4a2c-b776-9272d56fe079` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
-| `9dcda0c5-682a-4ece-9846-c2b6eab81e31` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
-| `5c93e69d-805b-449f-9366-8fd0a9b90600` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
-| `242afec9-6629-4743-b765-382073448432` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
-- **Veredito:** impossível — a tomada AC não debita acima do teto da família; o valor é, quase sempre, a potência do posto.
-
-### [CRÍTICO] Conector incompatível com o modo de carga
-- **Regra:** tipos só-DC (`chademo`, `iec62196T1COMBO`, `iec62196T2COMBO`, `pantograph*`) em `mode1*`/`mode2*`/`mode3*`, ou tipos só-AC (`domestic*`, `cee*`, `iec60309x2*`, `iec62196T1`, `yazaki`, `iec62196T2`, `iec62196T3*`) em `mode4DC`/`ccs`.
-- **Afetados:** 8 de 200 linhas de conector (4,0%). Exemplos: `3aaeef54-74d5-45cd-8571-5cd73bb30c74`, `fff4f058-9075-4833-96f5-e021cb263344`, `PT*TSL*EA4QKUJ`, `TSL-fff4f058-9075-4833-96f5-e021cb263344`, `3bab25ab-ac08-4895-9c94-82f2d8cc23a1`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | formato | P |
-|---|---|---|---|---|---|
-| `3aaeef54-74d5-45cd-8571-5cd73bb30c74` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
-| `3bab25ab-ac08-4895-9c94-82f2d8cc23a1` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
-| `8d4b1f08-d4e6-4e17-a608-61e12e70431d` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
-| `0856060b-4ca9-4e4a-9b8a-8c034b597041` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
-| `ff72e603-df69-4a2c-b776-9272d56fe079` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
-| `9dcda0c5-682a-4ece-9846-c2b6eab81e31` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
-| `5c93e69d-805b-449f-9366-8fd0a9b90600` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
-| `242afec9-6629-4743-b765-382073448432` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
-- **Veredito:** impossível — a tomada não suporta o modo declarado.
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 184 de 200 linhas de conector (92,0%). Exemplos: `38614388-c8e4-4c97-a76e-240b4e9cd850`, `0cf4786b-f469-4eab-a793-fdc5b01e45a5`, `PT*TSL*EWGFNS4`, `TSL-0cf4786b-f469-4eab-a793-fdc5b01e45a5`, `503dfb31-c794-43fa-87ee-682e83720b29`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `38614388-c8e4-4c97-a76e-240b4e9cd850` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
-| `503dfb31-c794-43fa-87ee-682e83720b29` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
-| `84a24e53-57aa-42eb-9e56-4f295238492d` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
-| `bd1f901c-9204-4af1-9724-6227213e0bd0` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
-| `cdb13be2-ad49-47d8-81ba-853cdf6dcec7` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
-| `cf6c1538-e801-4364-8181-af8ba5882b9e` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
-| `e38a0b9c-e865-418d-9ed9-17afe8544602` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
-| `ed38e3a8-1ff3-4ebb-9cd7-dbdc50fc42ee` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
-| `00711859-da1d-4a63-893b-6cc8fc274e86` | `b798e614-a4b7-45ba-9a5f-8b1dfbc009b4` | iec62196T2COMBO | mode4DC | 470 V / 1000 A / 250 kW | 0,53 |
-| … | … | … | … | … | +175 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TSLA)) |
-- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
-
-### [MÉDIO] CP4 incoerente com a cidade
-- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 3 de 9 sites (33,3%). Exemplos: `d9df0db6-7829-4f68-be57-13dbb28dbae1`, `TSL-d9df0db6-7829-4f68-be57-13dbb28dbae1`, `e7f7e126-f76e-4fba-af26-e450a019abed`, `b798e614-a4b7-45ba-9a5f-8b1dfbc009b4`, `TSL-b798e614-a4b7-45ba-9a5f-8b1dfbc009b4`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade | cidade modal do CP4 |
-|---|---|---|---|
-| `d9df0db6-7829-4f68-be57-13dbb28dbae1` | 8135 | Almancil | Loulé |
-| `b798e614-a4b7-45ba-9a5f-8b1dfbc009b4` | 7580 | Alcacer do Sal | Alcácer do Sal |
-| `381a4acf-82a3-4799-bd23-291aa7c319a6` | 2495 | Fátima | Ourém |
-- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
-
-### [BAIXO] `brands_accepted` vazio
-- **Regra:** `brands_accepted` vazio ou nulo.
-- **Afetados:** 200 de 200 linhas de conector (100,0%). Exemplos: `e7f7e126-f76e-4fba-af26-e450a019abed`, `d9df0db6-7829-4f68-be57-13dbb28dbae1`, `PT*TSL*E21460O`, `TSL-d9df0db6-7829-4f68-be57-13dbb28dbae1`, `6fc9b1f4-4320-41fd-88ad-59ec13797817`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada |
-|---|---|---|
-| `e7f7e126-f76e-4fba-af26-e450a019abed` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `6fc9b1f4-4320-41fd-88ad-59ec13797817` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `7f549948-e3f1-453f-b052-f17ae41eb5f8` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `b3b6effb-9d56-43a4-b558-537be7aaf69a` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `f453a59c-cf37-4dd6-8b69-2b9aecc65cc6` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `03f9f115-bff1-4586-b74c-1a6b6a8649c6` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `83777200-4a38-4a6f-9ef5-385e3dda24d3` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `9acd8ecc-4b18-4cb0-9bdb-e5dd4dc4bc6c` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `ba061d70-7850-46ef-96cf-74ec11ce3517` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| … | … | +191 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TSLA)) |
-- **Veredito:** metadado em falta — a lista é global CEME e não discrimina o operador.
-
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 200 de 200 linhas de conector (100,0%). Exemplos: `e7f7e126-f76e-4fba-af26-e450a019abed`, `d9df0db6-7829-4f68-be57-13dbb28dbae1`, `PT*TSL*E21460O`, `TSL-d9df0db6-7829-4f68-be57-13dbb28dbae1`, `6fc9b1f4-4320-41fd-88ad-59ec13797817`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada |
-|---|---|---|
-| `e7f7e126-f76e-4fba-af26-e450a019abed` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `6fc9b1f4-4320-41fd-88ad-59ec13797817` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `7f549948-e3f1-453f-b052-f17ae41eb5f8` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `b3b6effb-9d56-43a4-b558-537be7aaf69a` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `f453a59c-cf37-4dd6-8b69-2b9aecc65cc6` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `03f9f115-bff1-4586-b74c-1a6b6a8649c6` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `83777200-4a38-4a6f-9ef5-385e3dda24d3` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `9acd8ecc-4b18-4cb0-9bdb-e5dd4dc4bc6c` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| `ba061d70-7850-46ef-96cf-74ec11ce3517` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
-| … | … | +191 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TSLA)) |
-- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
-
-### [BAIXO] `auth_methods` vazio
-- **Regra:** `auth_methods` vazio ou nulo no site.
-- **Afetados:** 9 de 9 sites (100,0%). Exemplos: `d9df0db6-7829-4f68-be57-13dbb28dbae1`, `TSL-d9df0db6-7829-4f68-be57-13dbb28dbae1`, `e7f7e126-f76e-4fba-af26-e450a019abed`, `eddf8de0-ea2f-4d4a-90d4-f0e5639662a1`, `TSL-eddf8de0-ea2f-4d4a-90d4-f0e5639662a1`.
-- **Evidência:**
-
-| site_external_id | auth_methods |
-|---|---|
-| `d9df0db6-7829-4f68-be57-13dbb28dbae1` | — |
-| `eddf8de0-ea2f-4d4a-90d4-f0e5639662a1` | — |
-| `b798e614-a4b7-45ba-9a5f-8b1dfbc009b4` | — |
-| `85086418-c731-4784-86cc-e0d004445db5` | — |
-| `381a4acf-82a3-4799-bd23-291aa7c319a6` | — |
-| `24a78962-ea22-4aa2-ad71-7413f8a68166` | — |
-| `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | — |
-| `fe9fc57f-14eb-42a4-aa2e-14e270053cab` | — |
-| `fff4f058-9075-4833-96f5-e021cb263344` | — |
-- **Veredito:** metadado em falta — pode afetar a elegibilidade de acesso.
-
-### [BAIXO] `postcode` fora do formato CP7
-- **Regra:** `postcode` não vazio que não casa `NNNN-NNN`.
-- **Afetados:** 9 de 9 sites (100,0%). Exemplos: `d9df0db6-7829-4f68-be57-13dbb28dbae1`, `TSL-d9df0db6-7829-4f68-be57-13dbb28dbae1`, `e7f7e126-f76e-4fba-af26-e450a019abed`, `eddf8de0-ea2f-4d4a-90d4-f0e5639662a1`, `TSL-eddf8de0-ea2f-4d4a-90d4-f0e5639662a1`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade |
-|---|---|---|
-| `d9df0db6-7829-4f68-be57-13dbb28dbae1` | 8135 | Almancil |
-| `eddf8de0-ea2f-4d4a-90d4-f0e5639662a1` | 3050 | Mealhada |
-| `b798e614-a4b7-45ba-9a5f-8b1dfbc009b4` | 7580 | Alcacer do Sal |
-| `85086418-c731-4784-86cc-e0d004445db5` | 4870 | Ribeira de Pena |
-| `381a4acf-82a3-4799-bd23-291aa7c319a6` | 2495 | Fátima |
-| `24a78962-ea22-4aa2-ad71-7413f8a68166` | 6000 | Castelo Branco |
-| `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | 6300 | Guarda |
-| `fe9fc57f-14eb-42a4-aa2e-14e270053cab` | 4450 | Matosinhos |
-| `fff4f058-9075-4833-96f5-e021cb263344` | 7050 | Montemor-o-Novo |
-- **Veredito:** suspeito — formato duvidoso; a CTT muda códigos e as grafias variam, por isso nunca CRÍTICO.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-FCTO"></a>
-
-<details>
-<summary><b>FCTO — Iberdrola | BP Pulse (324 sites, 762 pontos)</b> · 4 MÉDIO, 2 CRÍTICO, 1 BAIXO</summary>
-
-### [CRÍTICO] Teto de potência da tomada AC excedido
-- **Regra:** `max_power_w` acima do teto da família: domestic 7,4 kW; CEE/`iec60309x2*` 125 kW; `iec62196T1`/`yazaki` 20 kW; `iec62196T2` 50 kW; `iec62196T3*` 25 kW.
-- **Afetados:** 1 de 762 linhas de conector (0,1%). Exemplos: `752`, `VFX-00152`, `PT*FCT*E*VFX*00152*02`, `FCT-VFX-00152`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | P | teto |
-|---|---|---|---|---|---|
-| `752` | `VFX-00152` | domesticG | mode4DC | 1000 kW | 7.4 kW |
-- **Veredito:** impossível — a tomada AC não debita acima do teto da família; o valor é, quase sempre, a potência do posto.
-
-### [CRÍTICO] Conector incompatível com o modo de carga
-- **Regra:** tipos só-DC (`chademo`, `iec62196T1COMBO`, `iec62196T2COMBO`, `pantograph*`) em `mode1*`/`mode2*`/`mode3*`, ou tipos só-AC (`domestic*`, `cee*`, `iec60309x2*`, `iec62196T1`, `yazaki`, `iec62196T2`, `iec62196T3*`) em `mode4DC`/`ccs`.
-- **Afetados:** 1 de 762 linhas de conector (0,1%). Exemplos: `752`, `VFX-00152`, `PT*FCT*E*VFX*00152*02`, `FCT-VFX-00152`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | formato | P |
-|---|---|---|---|---|---|
-| `752` | `VFX-00152` | domesticG | mode4DC | cableMode3 | 1000 kW |
-- **Veredito:** impossível — a tomada não suporta o modo declarado.
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 398 de 762 linhas de conector (52,2%). Exemplos: `445`, `STS-00026`, `PT*FCT*E*STS*00026*01`, `FCT-STS-00026`, `447`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `445` | `STS-00026` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 130 kW | 0,26 |
-| `447` | `STS-00026` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 130 kW | 0,26 |
-| `101` | `ACB-00033` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
-| `102` | `ACB-00034` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
-| `104` | `ACB-00034` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
-| `105` | `ACB-00046` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
-| `107` | `ACB-00046` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
-| `108` | `ACB-00047` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
-| `110` | `ACB-00047` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
-| … | … | … | … | … | +389 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
-- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
-
-### [MÉDIO] Teto de potência da tomada DC excedido
-- **Regra:** `chademo` 400 kW; `iec62196T1COMBO`/`iec62196T2COMBO`/`tesla*` 500 kW; `pantograph*` 1500 kW.
-- **Afetados:** 26 de 762 linhas de conector (3,4%). Exemplos: `465`, `SXL-00076`, `PT*FCT*E*SXL*00076*01`, `FCT-SXL-00076`, `466`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | P | teto |
-|---|---|---|---|---|---|
-| `465` | `SXL-00076` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
-| `466` | `SXL-00076` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
-| `467` | `SXL-00077` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
-| `468` | `SXL-00077` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
-| `751` | `VFX-00152` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
-| `754` | `VFX-00153` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
-| `755` | `VFX-00154` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
-| `756` | `VFX-00154` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
-| `757` | `VFX-00155` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
-| … | … | … | … | … | +17 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
-- **Veredito:** suspeito — acima do que a tomada DC debita em Portugal; pode ser a potência do posto ou um erro de introdução.
-
-### [MÉDIO] Corrente de 600 A declarada
-- **Regra:** `max_current = 600 A`, valor cru já observado como placeholder em conectores DC.
-- **Afetados:** 26 de 762 linhas de conector (3,4%). Exemplos: `465`, `SXL-00076`, `PT*FCT*E*SXL*00076*01`, `FCT-SXL-00076`, `466`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | V | I (A) | P |
-|---|---|---|---|---|---|
-| `465` | `SXL-00076` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `466` | `SXL-00076` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `467` | `SXL-00077` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `468` | `SXL-00077` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `751` | `VFX-00152` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `754` | `VFX-00153` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `755` | `VFX-00154` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `756` | `VFX-00154` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| `757` | `VFX-00155` | iec62196T2COMBO | 1000 | 600 | 600 kW |
-| … | … | … | … | … | +17 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
-- **Veredito:** suspeito — 600 A é a corrente máxima teórica do padrão, não a do equipamento instalado.
-
-### [MÉDIO] CP4 incoerente com a cidade
-- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 3 de 324 sites (0,9%). Exemplos: `LRA-00127`, `FCT-LRA-00127`, `242`, `BRR-00150`, `FCT-BRR-00150`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade | cidade modal do CP4 |
-|---|---|---|---|
-| `LRA-00127` | 2495-183 | Leiria | Ourém |
-| `BRR-00150` | 2835-315 | Barreiro | Moita |
-| `BRR-00151` | 2835-315 | Barreiro | Moita |
-- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
-
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 104 de 762 linhas de conector (13,6%). Exemplos: `629`, `CTB-00081`, `PT*FCT*E*CTB*00081*01`, `FCT-CTB-00081`, `630`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada |
-|---|---|---|
-| `629` | `CTB-00081` | iec62196T2COMBO |
-| `630` | `CTB-00081` | iec62196T2COMBO |
-| `673` | `STB-00124` | iec62196T2COMBO |
-| `674` | `STB-00124` | iec62196T2COMBO |
-| `675` | `STB-00125` | iec62196T2COMBO |
-| `676` | `STB-00125` | iec62196T2COMBO |
-| `677` | `STB-00126` | iec62196T2COMBO |
-| `678` | `STB-00126` | iec62196T2COMBO |
-| `679` | `MTJ-00136` | iec62196T2COMBO |
-| … | … | +95 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
-- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
 
 [↑ índice](#indice)
 
@@ -1390,12 +591,12 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 <a id="opc-REPS"></a>
 
-<details>
-<summary><b>REPS — REPSOL Portuguesa Lda (225 sites, 583 pontos)</b> · 4 MÉDIO, 3 CRÍTICO, 2 BAIXO</summary>
+<details open>
+<summary><b>REPS — REPSOL Portuguesa Lda (226 sites, 586 pontos)</b> · 4 MÉDIO, 3 CRÍTICO, 2 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 186 de 583 linhas de conector (31,9%). Exemplos: `AVR-00038-03`, `AVR-00038`, `PT*REP*E*AVR*00038*03`, `REP-AVR-00038`, `AVR-00038-01`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 187 de 586 linhas de conector (31,9%). Exemplos: `AVR-00038-03`, `AVR-00038`, `AVR-00038-01`, `AVR-00038-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -1409,12 +610,12 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `MCV-00011-01` | `MCV-00011` | iec62196T2 | mode2AC1p | 230 V / 32 A / 22 kW | 2,99 |
 | `MCV-00011-02` | `MCV-00011` | iec62196T2 | mode2AC1p | 230 V / 32 A / 22 kW | 2,99 |
 | `MTS-00195-03` | `MTS-00195` | iec62196T2 | mode2AC1p | 230 V / 32 A / 22 kW | 2,99 |
-| … | … | … | … | … | +177 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REPS)) |
+| … | … | … | … | … | +178 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REPS)) |
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [CRÍTICO] Teto de potência da tomada AC excedido
 - **Regra:** `max_power_w` acima do teto da família: domestic 7,4 kW; CEE/`iec60309x2*` 125 kW; `iec62196T1`/`yazaki` 20 kW; `iec62196T2` 50 kW; `iec62196T3*` 25 kW.
-- **Afetados:** 1 de 583 linhas de conector (0,2%). Exemplos: `AVR-00038-03`, `AVR-00038`, `PT*REP*E*AVR*00038*03`, `REP-AVR-00038`.
+- **Afetados:** 1 de 586 linhas de conector (0,2%). Exemplos: `AVR-00038-03`, `AVR-00038`, `AVR-00038-01`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | P | teto |
@@ -1424,7 +625,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [CRÍTICO] Conector incompatível com o modo de carga
 - **Regra:** tipos só-DC (`chademo`, `iec62196T1COMBO`, `iec62196T2COMBO`, `pantograph*`) em `mode1*`/`mode2*`/`mode3*`, ou tipos só-AC (`domestic*`, `cee*`, `iec60309x2*`, `iec62196T1`, `yazaki`, `iec62196T2`, `iec62196T3*`) em `mode4DC`/`ccs`.
-- **Afetados:** 1 de 583 linhas de conector (0,2%). Exemplos: `VRL-00066-02`, `VRL-00066`, `PT*REP*E18366*2`, `REP-VRL-00066`.
+- **Afetados:** 1 de 586 linhas de conector (0,2%). Exemplos: `VRL-00066-02`, `VRL-00066`, `VRL-00066-01`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | formato | P |
@@ -1433,8 +634,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a tomada não suporta o modo declarado.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 26 de 583 linhas de conector (4,5%). Exemplos: `GMR-00164-02`, `GMR-00164`, `PT*REP*E17436*2`, `REP-GMR-00164`, `PRT-00140-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 26 de 586 linhas de conector (4,4%). Exemplos: `GMR-00164-02`, `GMR-00164`, `PRT-00140-02`, `PRT-00140`, `SNT-00073-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -1453,7 +654,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 7 de 225 sites (3,1%). Exemplos: `TNV-00003`, `REP-TNV-00003`, `TNV-00003-01`, `CBR-00084`, `REP-CBR-00084`.
+- **Afetados:** 7 de 226 sites (3,1%). Exemplos: `TNV-00003`, `CBR-00084`, `VIS-00085`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -1469,7 +670,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] Teto de potência da tomada DC excedido
 - **Regra:** `chademo` 400 kW; `iec62196T1COMBO`/`iec62196T2COMBO`/`tesla*` 500 kW; `pantograph*` 1500 kW.
-- **Afetados:** 2 de 583 linhas de conector (0,3%). Exemplos: `AVR-00038-01`, `AVR-00038`, `PT*REP*E*AVR*00038*01`, `REP-AVR-00038`, `AVR-00038-02`.
+- **Afetados:** 2 de 586 linhas de conector (0,3%). Exemplos: `AVR-00038-01`, `AVR-00038`, `AVR-00038-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | P | teto |
@@ -1479,29 +680,30 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** suspeito — acima do que a tomada DC debita em Portugal; pode ser a potência do posto ou um erro de introdução.
 
 ### [MÉDIO] Sufixo eMI3 diferente do `point_id`
-- **Regra:** último segmento do `point_external_id` não coincide, int-normalizado, com o sufixo de tomada do `point_id` (`…-01`/`….01`); ids nus e UUID ficam de fora.
-- **Afetados:** 2 de 583 linhas de conector (0,3%). Exemplos: `OER-00279-01`, `OER-00279`, `PT*REP*E17563*2`, `REP-OER-00279`, `OER-00279-02`.
+- **Regra:** último segmento do `point_external_id` não coincide, int-normalizado, com o sufixo de tomada do `point_id` (`…-01`/`….01`); ids nus, UUID e sufixos com mais de dois dígitos (tomada MOBI.E) ficam de fora.
+- **Afetados:** 2 de 586 linhas de conector (0,3%). Exemplos: `OER-00279-01`, `OER-00279`, `OER-00279-02`.
 - **Evidência:**
 
 | point_id | point_external_id | site_external_id | sufixos |
 |---|---|---|---|
-| `OER-00279-01` | `PT*REP*E17563*2` | `OER-00279` | 2 ≠ 01 |
-| `OER-00279-02` | `PT*REP*E17563*1` | `OER-00279` | 1 ≠ 02 |
+| `OER-00279-01` | `PT*REP*E17563*2` | `OER-00279` | 2 ≠ 1 |
+| `OER-00279-02` | `PT*REP*E17563*1` | `OER-00279` | 1 ≠ 2 |
 - **Veredito:** suspeito — sufixo de tomada trocado; não impede o carregamento.
 
 ### [BAIXO] Grafias fragmentadas do operador
 - **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 225 de 225 sites (100,0%). Exemplos: `PRT-00097`, `LSB-00408`, `LSB-00552`, `CSC-00070`, `MTS-00044`.
+- **Afetados:** 226 de 226 sites (100,0%). Exemplos: `PRT-00097`, `LSB-00408`, `LSB-00552`.
 - **Evidência:**
 
 | site_external_id | operator_id | operator_name | outras grafias do mesmo id |
 |---|---|---|---|
-| `PRT-00097` | `REPS` | REPSOL PORTUGUESA LDA | REPSOL Portuguesa Lda |
+| `PRT-00097` | REPS | REPSOL PORTUGUESA LDA | REPSOL Portuguesa Lda |
+| … | … | … | +225 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REPS)) |
 - **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 18 de 583 linhas de conector (3,1%). Exemplos: `STR-00078-01`, `STR-00078`, `PT*REP*E18337*1`, `REP-STR-00078`, `STR-00078-02`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 18 de 586 linhas de conector (3,1%). Exemplos: `STR-00078-01`, `STR-00078`, `STR-00078-02`, `STR-00078-03`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -1522,120 +724,327 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 </details>
 
-<a id="opc-GLPG"></a>
+<a id="opc-GLPP"></a>
 
-<details>
-<summary><b>GLPG — Galpgeste (120 sites, 310 pontos)</b> · 2 MÉDIO, 1 CRÍTICO, 1 BAIXO</summary>
+<details open>
+<summary><b>GLPP — Galp Power OPC (1636 sites, 3497 pontos)</b> · 3 CRÍTICO, 3 MÉDIO, 3 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 2 de 310 linhas de conector (0,6%). Exemplos: `VCT-00029-01`, `VCT-00029`, `PT*GLG*EVCT*00029*01`, `GLG-VCT-00029`, `VCT-00030-01`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 142 de 3499 linhas de conector (4,1%). Exemplos: `LGS-00013-02`, `LGS-00013`, `LGS-00014-02`, `LGS-00014`, `TVD-00028-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
 |---|---|---|---|---|---|
-| `VCT-00029-01` | `VCT-00029` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 120 kW | 2,00 |
-| `VCT-00030-01` | `VCT-00030` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 120 kW | 2,00 |
+| `LGS-00013-02` | `LGS-00013` | iec62196T2 | mode2AC1p | 240 V / 32 A / 22 kW | 2,87 |
+| `LGS-00014-02` | `LGS-00014` | iec62196T2 | mode2AC1p | 240 V / 32 A / 22 kW | 2,87 |
+| `TVD-00028-02` | `TVD-00028` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 120 kW | 2,00 |
+| `TVD-00029-02` | `TVD-00029` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 120 kW | 2,00 |
+| `TVD-00030-02` | `TVD-00030` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 120 kW | 2,00 |
+| `LLE-00256-01` | `LLE-00256` | iec62196T2 | mode3AC3p | 400 V / 16 A / 22 kW | 1,99 |
+| `PRT-00098-03` | `PRT-00098` | iec62196T2 | mode3AC3p | 400 V / 32 A / 43 kW | 1,94 |
+| `PRT-00099-03` | `PRT-00099` | iec62196T2 | mode3AC3p | 400 V / 32 A / 43 kW | 1,94 |
+| `VFR-00075-03` | `VFR-00075` | iec62196T2 | mode3AC3p | 400 V / 32 A / 43 kW | 1,94 |
+| … | … | … | … | … | +133 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
+### [CRÍTICO] Conector incompatível com o modo de carga
+- **Regra:** tipos só-DC (`chademo`, `iec62196T1COMBO`, `iec62196T2COMBO`, `pantograph*`) em `mode1*`/`mode2*`/`mode3*`, ou tipos só-AC (`domestic*`, `cee*`, `iec60309x2*`, `iec62196T1`, `yazaki`, `iec62196T2`, `iec62196T3*`) em `mode4DC`/`ccs`.
+- **Afetados:** 10 de 3499 linhas de conector (0,3%). Exemplos: `STB-00035-01`, `STB-00035`, `STB-00035-03`, `SSB-00009-01`, `SSB-00009`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | formato | P |
+|---|---|---|---|---|---|
+| `STB-00035-01` | `STB-00035` | chademo | mode3AC3p | cableMode3 | 50 kW |
+| `STB-00035-03` | `STB-00035` | iec62196T2 | mode4DC | cableMode3 | 22 kW |
+| `SSB-00009-01` | `SSB-00009` | chademo | mode3AC3p | cableMode3 | 50 kW |
+| `LSB-00655-01` | `LSB-00655` | chademo | mode3AC3p | cableMode3 | 50 kW |
+| `ODV-00047-01` | `ODV-00047` | iec62196T2 | mode4DC | cableMode3 | 22 kW |
+| `AMD-00110-01` | `AMD-00110` | iec62196T2 | mode4DC | cableMode3 | 22 kW |
+| `CSC-00413-01` | `CSC-00413` | chademo | mode3AC3p | cableMode3 | 50 kW |
+| `OVR-00032-01` | `OVR-00032` | iec62196T2 | mode4DC | cableMode3 | 22 kW |
+| `VNG-00199-03` | `VNG-00199` | iec62196T2 | mode4DC | cableMode3 | 22 kW |
+| `CTB-00057-01` | `CTB-00057` | iec62196T2 | mode4DC | cableMode3 | 22 kW |
+- **Veredito:** impossível — a tomada não suporta o modo declarado.
+
+### [CRÍTICO] Conector duplicado no mesmo ponto
+- **Regra:** mesma chave `(site_id, point_id, connector_type)` repetida em mais de uma linha.
+- **Afetados:** 1 de 3497 pontos (0,0%). Exemplos: `ABF-00061-01`, `ABF-00061`, `ABF-00061-02`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | linhas |
+|---|---|---|---|---|
+| `ABF-00061-01` | `ABF-00061` | iec62196T2COMBO | mode4DC | 3 |
+- **Veredito:** impossível — chave duplicada; duas linhas para o mesmo conector.
+
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 69 de 310 linhas de conector (22,3%). Exemplos: `MTS-00092-01`, `MTS-00092`, `PT*GLG*EMTS*00092*01`, `GLG-MTS-00092`, `MAI-00034-01`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 492 de 3499 linhas de conector (14,1%). Exemplos: `LSB-01124-01`, `LSB-01124`, `LSB-01124-02`, `CBR-00164-01`, `CBR-00164`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
 |---|---|---|---|---|---|
-| `MTS-00092-01` | `MTS-00092` | iec62196T2COMBO | mode4DC | 950 V / 250 A / 90 kW | 0,38 |
-| `MAI-00034-01` | `MAI-00034` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
-| `MAI-00034-02` | `MAI-00034` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
-| `MTS-00047-01` | `MTS-00047` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
-| `MTS-00047-02` | `MTS-00047` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
-| `MTS-00048-01` | `MTS-00048` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
-| `MTS-00048-02` | `MTS-00048` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
-| `MTS-00092-02` | `MTS-00092` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
-| `MTS-00093-02` | `MTS-00093` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
-| … | … | … | … | … | +60 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPG)) |
+| `LSB-01124-01` | `LSB-01124` | iec62196T2COMBO | mode4DC | 1000 V / 400 A / 50 kW | 0,12 |
+| `LSB-01124-02` | `LSB-01124` | iec62196T2COMBO | mode4DC | 1000 V / 400 A / 50 kW | 0,12 |
+| `CBR-00164-01` | `CBR-00164` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW | 0,20 |
+| `CBR-00164-02` | `CBR-00164` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW | 0,20 |
+| `GDM-00078-01` | `GDM-00078` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW | 0,20 |
+| `GDM-00078-02` | `GDM-00078` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW | 0,20 |
+| `LOU-00025-01` | `LOU-00025` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW | 0,20 |
+| `LOU-00025-02` | `LOU-00025` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 100 kW | 0,20 |
+| `LSB-01122-01` | `LSB-01122` | iec62196T2COMBO | mode4DC | 950 V / 300 A / 60 kW | 0,21 |
+| … | … | … | … | … | +483 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 4 de 120 sites (3,3%). Exemplos: `MAI-00036`, `GLG-MAI-00036`, `MAI-00036-01`, `SNT-00046`, `GLG-SNT-00046`.
+- **Afetados:** 34 de 1636 sites (2,1%). Exemplos: `TVD-00026`, `VFR-00064`, `VFR-00058`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
 |---|---|---|---|
-| `MAI-00036` | 4445-000 | Maia | Valongo |
-| `SNT-00046` | 4250-152 | Sintra | Porto |
-| `LRA-00016` | 4250-152 | Leiria | Porto |
-| `TRF-00012` | 4910-430 | Trofa | Caminha |
+| `TVD-00026` | 4460-841 | Torres Vedras | Matosinhos |
+| `VFR-00064` | 3700-000 | Santa Maria da Feira | São João da Madeira |
+| `VFR-00058` | 3700-738 | Santa Maria da Feira | São João da Madeira |
+| `VFR-00065` | 3700-000 | Santa Maria da Feira | São João da Madeira |
+| `LRS-90025` | 2680-122 | Loures | Camarate |
+| `FAR-90003` | 8900-201 | Faro | Vila Real de Santo António |
+| `VCT-90005` | 3500-233 | Viana do Castelo | Viseu |
+| `TNV-00004` | 4460-841 | Torres Novas | Matosinhos |
+| `VFR-00034` | 4500-762 | Santa Maria da Feira | Espinho |
+| … | … | … | +25 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
 - **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
+
+### [MÉDIO] `connector_format` sem convenção com o modo
+- **Regra:** `socket` com `mode4DC`/`ccs`: tomada sem cabo num modo que exige cabo fixo. `cableMode3` em DC é a convenção de cabo fixo do feed e não é contada.
+- **Afetados:** 2 de 3499 linhas de conector (0,1%). Exemplos: `VFX-00066-01`, `VFX-00066`, `VFX-00067-01`, `VFX-00067`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | formato |
+|---|---|---|---|---|
+| `VFX-00066-01` | `VFX-00066` | chademo | mode4DC | socket |
+| `VFX-00067-01` | `VFX-00067` | chademo | mode4DC | socket |
+- **Veredito:** suspeito — formato e modo não têm convenção documentada neste cruzamento.
 
 ### [BAIXO] Grafias fragmentadas do operador
 - **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 120 de 120 sites (100,0%). Exemplos: `LSB-00310`, `ODV-00006`, `MAI-00036`, `LLE-00003`, `MTS-00047`.
+- **Afetados:** 1636 de 1636 sites (100,0%). Exemplos: `VNC-90001`, `VNF-90007`, `CLD-90001`.
 - **Evidência:**
 
 | site_external_id | operator_id | operator_name | outras grafias do mesmo id |
 |---|---|---|---|
-| `LSB-00310` | `GLPG` | Galp Gest | Galpgeste |
+| `VNC-90001` | GLPP | Galp Power | Galp Power OPC |
+| … | … | … | +1635 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
 - **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
+
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 137 de 3499 linhas de conector (3,9%). Exemplos: `LRS-00236-01`, `LRS-00236`, `LRS-00236-02`, `LRS-00237-01`, `LRS-00237`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `LRS-00236-01` | `LRS-00236` | iec62196T2 |
+| `LRS-00236-02` | `LRS-00236` | iec62196T2 |
+| `LRS-00237-01` | `LRS-00237` | iec62196T2 |
+| `LRS-00237-02` | `LRS-00237` | iec62196T2 |
+| `LRS-00238-01` | `LRS-00238` | iec62196T2 |
+| `LRS-00238-02` | `LRS-00238` | iec62196T2 |
+| `MTJ-00128-01` | `MTJ-00128` | iec62196T2COMBO |
+| `MTJ-00128-02` | `MTJ-00128` | iec62196T2COMBO |
+| `MTJ-00129-01` | `MTJ-00129` | iec62196T2COMBO |
+| … | … | +128 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
+- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+
+### [BAIXO] `postcode` fora do formato CP7
+- **Regra:** `postcode` não vazio que não casa `NNNN-NNN`.
+- **Afetados:** 3 de 1636 sites (0,2%). Exemplos: `OER-00064`, `LNH-00037`, `OVR-00054`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade |
+|---|---|---|
+| `OER-00064` | 2740 | Oeiras |
+| `LNH-00037` | 0 | Lourinhã |
+| `OVR-00054` | 380-225 | Ovar |
+- **Veredito:** suspeito — formato duvidoso; a CTT muda códigos e as grafias variam, por isso nunca CRÍTICO.
 
 [↑ índice](#indice)
 
 </details>
 
-<a id="opc-EMEL"></a>
+<a id="sec-sem-opc-no-nap-135-sites-284-pontos"></a>
 
 <details>
-<summary><b>EMEL — EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. (94 sites, 206 pontos)</b> · 2 BAIXO, 1 CRÍTICO</summary>
+<summary><b>Sem OPC no NAP (135 sites, 284 pontos)</b> · 5 BAIXO, 2 CRÍTICO, 2 MÉDIO, 1 ALTO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 32 de 206 linhas de conector (15,5%). Exemplos: `LSB-00938-01`, `LSB-00938`, `PT*EML*E*LSB*00938*01`, `EML-LSB-00938`, `LSB-00938-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 126 de 284 linhas de conector (44,4%). Exemplos: `0001PL0002.01`, `0001PL0002`, `0001PL0002.02`, `0001PL0003.01`, `0001PL0003`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
 |---|---|---|---|---|---|
-| `LSB-00938-01` | `LSB-00938` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `LSB-00938-02` | `LSB-00938` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `LSB-01021-01` | `LSB-01021` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `LSB-01021-02` | `LSB-01021` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `LSB-01022-01` | `LSB-01022` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `LSB-01022-02` | `LSB-01022` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `LSB-01023-01` | `LSB-01023` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `LSB-01023-02` | `LSB-01023` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `LSB-01032-01` | `LSB-01032` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| … | … | … | … | … | +23 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EMEL)) |
+| `0001PL0002.01` | `0001PL0002` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0001PL0002.02` | `0001PL0002` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0001PL0003.01` | `0001PL0003` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0001PL0003.02` | `0001PL0003` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0001PL0004.01` | `0001PL0004` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0001PL0004.02` | `0001PL0004` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0001PL0005.01` | `0001PL0005` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0001PL0005.02` | `0001PL0005` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `0001PL0006.01` | `0001PL0006` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| … | … | … | … | … | +117 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-)) |
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
-### [BAIXO] Grafias fragmentadas do operador
-- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 94 de 94 sites (100,0%). Exemplos: `LSB-00360`, `LSB-00361`, `LSB-00104`, `LSB-00353`, `LSB-00397`.
+### [CRÍTICO] Tensão ou corrente a zero
+- **Regra:** `voltage <= 0` ou `max_current <= 0` com `max_power_w` positivo.
+- **Afetados:** 8 de 284 linhas de conector (2,8%). Exemplos: `0281PR0002.01`, `0281PR0002`, `0281PR0002.02`, `0289PR0003.01`, `0289PR0003`.
 - **Evidência:**
 
-| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
-|---|---|---|---|
-| `LSB-00360` | `EMEL` | EMEL | EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. |
-- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
+| point_id | site_external_id | tomada | modo | V | I (A) | P |
+|---|---|---|---|---|---|---|
+| `0281PR0002.01` | `0281PR0002` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `0281PR0002.02` | `0281PR0002` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `0289PR0003.01` | `0289PR0003` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `0289PR0003.02` | `0289PR0003` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `1057PR0003.01` | `1057PR0003` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `1057PR0003.02` | `1057PR0003` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `1415PR0002.01` | `1415PR0002` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+| `1415PR0002.02` | `1415PR0002` | iec62196T2COMBO | mode4DC | 0 | 0 | 120 kW |
+- **Veredito:** impossível — a tomada não debita potência com tensão e corrente a zero; é um marcador por preencher.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 26 de 206 linhas de conector (12,6%). Exemplos: `LSB-01446-01`, `LSB-01446`, `PT*EML*E*LSB*01446*01`, `EML-LSB-01446`, `LSB-01446-02`.
+### [ALTO] Coordenadas fora de Portugal
+- **Regra:** coordenadas fora das caixas do continente, Açores e Madeira.
+- **Afetados:** 1 de 135 sites (0,7%). Exemplos: `0001PR0009`, `0001PL0002.01`, `0001PL0002`.
+- **Evidência:**
+
+| site_external_id | cidade | latitude | longitude | nuts1 |
+|---|---|---|---|---|
+| `0001PR0009` | Matosinhos | 50,41 | -24,64 | PT1 |
+- **Veredito:** suspeito — coordenadas fora de Portugal; provável erro de geocodificação.
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 46 de 284 linhas de conector (16,2%). Exemplos: `0461PR0003.01`, `0461PR0003`, `0461PR0003.02`, `1504PR0003.01`, `1504PR0003`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `0461PR0003.01` | `0461PR0003` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
+| `0461PR0003.02` | `0461PR0003` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 120 kW | 0,34 |
+| `1504PR0003.01` | `1504PR0003` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 90 kW | 0,36 |
+| `1504PR0003.02` | `1504PR0003` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 90 kW | 0,36 |
+| `1504PR0005.01` | `1504PR0005` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 90 kW | 0,36 |
+| `1504PR0005.02` | `1504PR0005` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 90 kW | 0,36 |
+| `6874PR0001.01` | `6874PR0001` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 90 kW | 0,36 |
+| `6874PR0001.02` | `6874PR0001` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 90 kW | 0,36 |
+| `0239PR0003.01` | `0239PR0003` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 120 kW | 0,60 |
+| … | … | … | … | … | +37 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-)) |
+- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+### [MÉDIO] CP4 incoerente com a cidade
+- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
+- **Afetados:** 23 de 135 sites (17,0%). Exemplos: `3466PL0001`, `6173PL0001`, `0278PL0001`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade | cidade modal do CP4 |
+|---|---|---|---|
+| `3466PL0001` | 2815-894 | Sobreda | Almada |
+| `6173PL0001` | 2610-001 | Alfragide | Amadora |
+| `0278PL0001` | 2860-004 | Alhos Vedros | Moita |
+| `0278PR0002` | 2860-004 | Alhos Vedros | Moita |
+| `0289PL0001` | 2615-382 | Alverca | Vila Franca de Xira |
+| `0289PR0002` | 2615-382 | Alverca | Vila Franca de Xira |
+| `0289PR0003` | 2615-382 | Alverca | Vila Franca de Xira |
+| `0842PL0001` | 9050-299 | Cancela | Funchal |
+| `0842PR0002` | 9050-299 | Cancela | Funchal |
+| … | … | … | +14 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-)) |
+- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
+
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 284 de 284 linhas de conector (100,0%). Exemplos: `0001PL0002.01`, `0001PL0002`, `0001PL0002.02`, `0001PL0003.01`, `0001PL0003`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
 |---|---|---|
-| `LSB-01446-01` | `LSB-01446` | iec62196T2 |
-| `LSB-01446-02` | `LSB-01446` | iec62196T2 |
-| `LSB-01452-01` | `LSB-01452` | iec62196T2 |
-| `LSB-01452-02` | `LSB-01452` | iec62196T2 |
-| `LSB-01453-01` | `LSB-01453` | iec62196T2 |
-| `LSB-01453-02` | `LSB-01453` | iec62196T2 |
-| `LSB-01495-01` | `LSB-01495` | iec62196T2 |
-| `LSB-01495-02` | `LSB-01495` | iec62196T2 |
-| `LSB-01496-01` | `LSB-01496` | iec62196T2 |
-| … | … | +17 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EMEL)) |
+| `0001PL0002.01` | `0001PL0002` | iec62196T2 |
+| `0001PL0002.02` | `0001PL0002` | iec62196T2 |
+| `0001PL0003.01` | `0001PL0003` | iec62196T2 |
+| `0001PL0003.02` | `0001PL0003` | iec62196T2 |
+| `0001PL0004.01` | `0001PL0004` | iec62196T2 |
+| `0001PL0004.02` | `0001PL0004` | iec62196T2 |
+| `0001PL0005.01` | `0001PL0005` | iec62196T2 |
+| `0001PL0005.02` | `0001PL0005` | iec62196T2 |
+| `0001PL0006.01` | `0001PL0006` | iec62196T2 |
+| … | … | +275 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-)) |
 - **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+
+### [BAIXO] `brands_accepted` vazio
+- **Regra:** `brands_accepted` vazio ou nulo.
+- **Afetados:** 284 de 284 linhas de conector (100,0%). Exemplos: `0001PL0002.01`, `0001PL0002`, `0001PL0002.02`, `0001PL0003.01`, `0001PL0003`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `0001PL0002.01` | `0001PL0002` | iec62196T2 |
+| `0001PL0002.02` | `0001PL0002` | iec62196T2 |
+| `0001PL0003.01` | `0001PL0003` | iec62196T2 |
+| `0001PL0003.02` | `0001PL0003` | iec62196T2 |
+| `0001PL0004.01` | `0001PL0004` | iec62196T2 |
+| `0001PL0004.02` | `0001PL0004` | iec62196T2 |
+| `0001PL0005.01` | `0001PL0005` | iec62196T2 |
+| `0001PL0005.02` | `0001PL0005` | iec62196T2 |
+| `0001PL0006.01` | `0001PL0006` | iec62196T2 |
+| … | … | +275 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-)) |
+- **Veredito:** metadado em falta — a lista é global CEME e não discrimina o operador.
+
+### [BAIXO] Operador em falta no NAP
+- **Regra:** `operator_id` e `operator_name` nulos no site e nos pontos.
+- **Afetados:** 135 de 135 sites (100,0%). Exemplos: `0001PL0002`, `0001PL0003`, `0001PL0004`.
+- **Evidência:**
+
+| site_external_id | cidade |
+|---|---|
+| `0001PL0002` | Matosinhos |
+| `0001PL0003` | Matosinhos |
+| `0001PL0004` | Matosinhos |
+| `0001PL0005` | Matosinhos |
+| `0001PL0006` | Matosinhos |
+| `0001PL0007` | Matosinhos |
+| `0001PL0008` | Matosinhos |
+| `0001PR0009` | Matosinhos |
+| `0001PR0010` | Matosinhos |
+| … | +126 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-)) |
+- **Veredito:** metadado em falta — o site não é atribuível a um OPC no NAP.
+
+### [BAIXO] `postcode` em falta
+- **Regra:** `postcode` vazio ou nulo.
+- **Afetados:** 6 de 135 sites (4,4%). Exemplos: `0446PR0003`, `3778PL0001`, `3778PR0002`.
+- **Evidência:**
+
+| site_external_id | cidade | postcode |
+|---|---|---|
+| `0446PR0003` | Loulé | — |
+| `3778PL0001` | — | — |
+| `3778PR0002` | — | — |
+| `4873PL0001` | Montemor-O-Velho | — |
+| `4873PR0002` | Montemor-O-Velho | — |
+| `0001PL0014` | — | — |
+- **Veredito:** suspeito — metadado em falta; não impede o carregamento.
+
+### [BAIXO] `city` em falta
+- **Regra:** `city` vazio ou nulo.
+- **Afetados:** 4 de 135 sites (3,0%). Exemplos: `3778PL0001`, `3778PR0002`, `0001PL0014`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade |
+|---|---|---|
+| `3778PL0001` | — | — |
+| `3778PR0002` | — | — |
+| `0001PL0014` | — | — |
+| `3387PL0001` | 2580-351 | — |
+- **Veredito:** suspeito — metadado em falta; não impede o carregamento.
 
 [↑ índice](#indice)
 
@@ -1647,8 +1056,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>TRUE — WOWPLUG (788 sites, 1577 pontos)</b> · 2 MÉDIO, 1 CRÍTICO, 1 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 48 de 1578 linhas de conector (3,0%). Exemplos: `CSC-00552-01`, `CSC-00552`, `PT*TRK*E*CSC*00552*01`, `TRK-CSC-00552`, `CSC-00552-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 48 de 1578 linhas de conector (3,0%). Exemplos: `CSC-00552-01`, `CSC-00552`, `CSC-00552-02`, `CSC-00557-01`, `CSC-00557`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -1667,7 +1076,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 25 de 788 sites (3,2%). Exemplos: `BRR-00021`, `TRK-BRR-00021`, `BRR-00021-01`, `BRR-00022`, `TRK-BRR-00022`.
+- **Afetados:** 25 de 788 sites (3,2%). Exemplos: `BRR-00021`, `BRR-00022`, `BRR-00030`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -1685,8 +1094,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 10 de 1578 linhas de conector (0,6%). Exemplos: `OFR-00008-01`, `OFR-00008`, `PT*TRK*E*OFR*00008*01`, `TRK-OFR-00008`, `OFR-00008-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 10 de 1578 linhas de conector (0,6%). Exemplos: `OFR-00008-01`, `OFR-00008`, `OFR-00008-02`, `PCV-00006-01`, `PCV-00006`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -1703,9 +1112,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `CSC-00339-02` | `CSC-00339` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 150 kW | 0,60 |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 62 de 1578 linhas de conector (3,9%). Exemplos: `CSC-00573-01`, `CSC-00573`, `PT*TRK*E*CSC*00573*01`, `TRK-CSC-00573`, `CSC-00573-02`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 62 de 1578 linhas de conector (3,9%). Exemplos: `CSC-00573-01`, `CSC-00573`, `CSC-00573-02`, `LSB-01382-01`, `LSB-01382`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -1726,80 +1135,573 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 </details>
 
-<a id="opc-ECOI"></a>
+<a id="opc-HORZ"></a>
 
 <details>
-<summary><b>ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (62 sites, 155 pontos)</b> · 2 MÉDIO, 2 BAIXO, 1 CRÍTICO</summary>
+<summary><b>HORZ — Powerdot, S.A (806 sites, 2209 pontos)</b> · 2 MÉDIO, 2 BAIXO, 1 CRÍTICO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 2 de 155 linhas de conector (1,3%). Exemplos: `ORM-00046-01`, `ORM-00046`, `PT*ECI*E*ORM*00046*01`, `ECI-ORM-00046`, `ORM-00046-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 35 de 2209 linhas de conector (1,6%). Exemplos: `PMS-00003-01`, `PMS-00003`, `PMS-00003-02`, `ALM-00062-01`, `ALM-00062`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
 |---|---|---|---|---|---|
-| `ORM-00046-01` | `ORM-00046` | iec62196T2COMBO | mode4DC | 400 V / 193 A / 120 kW | 1,55 |
-| `ORM-00046-02` | `ORM-00046` | iec62196T2COMBO | mode4DC | 400 V / 193 A / 120 kW | 1,55 |
+| `PMS-00003-01` | `PMS-00003` | iec62196T2 | mode2AC1p | 230 V / 16 A / 7,40 kW | 2,01 |
+| `PMS-00003-02` | `PMS-00003` | iec62196T2 | mode2AC1p | 230 V / 16 A / 7,40 kW | 2,01 |
+| `ALM-00062-01` | `ALM-00062` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `ALM-00062-02` | `ALM-00062` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `AMD-00092-01` | `AMD-00092` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `BRG-00104-01` | `BRG-00104` | iec62196T2 | mode3AC3p | 230 V / 16 A / 11 kW | 1,73 |
+| `BRG-00104-02` | `BRG-00104` | iec62196T2 | mode3AC3p | 230 V / 16 A / 11 kW | 1,73 |
+| `BRG-00115-01` | `BRG-00115` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `BRG-00116-01` | `BRG-00116` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| … | … | … | … | … | +26 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 25 de 155 linhas de conector (16,1%). Exemplos: `ACN-00013-01`, `ACN-00013`, `PT*ECI*E*ACN*00013*01`, `ECI-ACN-00013`, `ACN-00013-03`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 445 de 2209 linhas de conector (20,1%). Exemplos: `ASL-00037-01`, `ASL-00037`, `MTA-00025-01`, `MTA-00025`, `MTA-00025-03`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
 |---|---|---|---|---|---|
-| `ACN-00013-01` | `ACN-00013` | iec62196T2COMBO | mode4DC | 920 V / 250 A / 60 kW | 0,26 |
-| `ACN-00013-03` | `ACN-00013` | iec62196T2COMBO | mode4DC | 920 V / 250 A / 60 kW | 0,26 |
-| `MGR-00025-01` | `MGR-00025` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 100 kW | 0,40 |
-| `MGR-00025-02` | `MGR-00025` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 100 kW | 0,40 |
-| `RMZ-00003-01` | `RMZ-00003` | iec62196T2COMBO | mode4DC | 920 V / 150 A / 60 kW | 0,43 |
-| `RMZ-00003-02` | `RMZ-00003` | iec62196T2COMBO | mode4DC | 920 V / 150 A / 60 kW | 0,43 |
-| `CLD-00025-01` | `CLD-00025` | iec62196T2COMBO | mode4DC | 920 V / 125 A / 60 kW | 0,52 |
-| `CLD-00025-02` | `CLD-00025` | iec62196T2COMBO | mode4DC | 920 V / 125 A / 60 kW | 0,52 |
-| `STB-00059-01` | `STB-00059` | iec62196T2COMBO | mode4DC | 920 V / 125 A / 60 kW | 0,52 |
-| … | … | … | … | … | +16 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ECOI)) |
+| `ASL-00037-01` | `ASL-00037` | iec62196T2COMBO | mode4DC | 800250 V / 250 A / 200 kW | 0,00 |
+| `MTA-00025-01` | `MTA-00025` | iec62196T2COMBO | mode4DC | 920 V / 400 A / 50 kW | 0,14 |
+| `MTA-00025-03` | `MTA-00025` | iec62196T2COMBO | mode4DC | 920 V / 400 A / 50 kW | 0,14 |
+| `OFR-00009-01` | `OFR-00009` | iec62196T2COMBO | mode4DC | 920 V / 400 A / 60 kW | 0,16 |
+| `ORM-00043-01` | `ORM-00043` | iec62196T2COMBO | mode4DC | 920 V / 400 A / 60 kW | 0,16 |
+| `ORM-00043-03` | `ORM-00043` | iec62196T2COMBO | mode4DC | 920 V / 400 A / 60 kW | 0,16 |
+| `OFR-00009-04` | `OFR-00009` | iec62196T2COMBO | mode4DC | 800 V / 400 A / 60 kW | 0,19 |
+| `VNG-00094-01` | `VNG-00094` | iec62196T2COMBO | mode4DC | 925 V / 250 A / 49 kW | 0,21 |
+| `VNG-00094-03` | `VNG-00094` | iec62196T2COMBO | mode4DC | 925 V / 250 A / 49 kW | 0,21 |
+| … | … | … | … | … | +436 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 2 de 62 sites (3,2%). Exemplos: `BRG-00090`, `ECI-BRG-00090`, `BRG-00090-01`, `BRG-00093`, `ECI-BRG-00093`.
+- **Afetados:** 29 de 806 sites (3,6%). Exemplos: `AGN-90001`, `VFX-90001`, `BTL-90003`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
 |---|---|---|---|
-| `BRG-00090` | 4820-121 | Braga | Fafe |
-| `BRG-00093` | 4820-121 | Braga | Fafe |
+| `AGN-90001` | 3300-013 | Arganil | Coimbra |
+| `VFX-90001` | 1600-233 | Vila Franca de Xira | Lisboa |
+| `BTL-90003` | 2495-032 | Batalha | Ourém |
+| `AFE-90001` | 1600-233 | Alfândega da Fé | Lisboa |
+| `MTJ-00011` | 2005-273 | Montijo | Santarém |
+| `OER-00063` | 3840-401 | Oeiras | Vagos |
+| `CBR-00073` | 3140-563 | Coimbra | Montemor-o-Velho |
+| `TMC-90001` | 2580-234 | Torre de Moncorvo | Alenquer |
+| `LRS-90032` | 2680-332 | Loures | Camarate |
+| … | … | … | +20 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
 - **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
 
-### [BAIXO] Grafias fragmentadas do operador
-- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 62 de 62 sites (100,0%). Exemplos: `RMZ-00003`, `RMZ-00004`, `MTS-00045`, `VLR-00002`, `PVZ-00030`.
-- **Evidência:**
-
-| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
-|---|---|---|---|
-| `RMZ-00003` | `ECOI` | ECOINSIDE | Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda |
-- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
-
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 14 de 155 linhas de conector (9,0%). Exemplos: `ACN-00016-01`, `ACN-00016`, `PT*ECI*E*ACN*00016*01`, `ECI-ACN-00016`, `ACN-00016-02`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 126 de 2209 linhas de conector (5,7%). Exemplos: `MLD-00052-01`, `MLD-00052`, `MLD-00052-02`, `MLD-00052-03`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
 |---|---|---|
-| `ACN-00016-01` | `ACN-00016` | iec62196T2 |
-| `ACN-00016-02` | `ACN-00016` | iec62196T2 |
-| `ACN-00017-01` | `ACN-00017` | iec62196T2 |
-| `ACN-00017-02` | `ACN-00017` | iec62196T2 |
-| `ACN-00018-01` | `ACN-00018` | iec62196T2 |
-| `ACN-00018-02` | `ACN-00018` | iec62196T2 |
-| `ORM-00046-01` | `ORM-00046` | iec62196T2COMBO |
-| `ORM-00046-02` | `ORM-00046` | iec62196T2COMBO |
-| `ORM-00047-01` | `ORM-00047` | iec62196T2 |
-| … | … | +5 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ECOI)) |
+| `MLD-00052-01` | `MLD-00052` | iec62196T2COMBO |
+| `MLD-00052-02` | `MLD-00052` | iec62196T2COMBO |
+| `MLD-00052-03` | `MLD-00052` | iec62196T2 |
+| `MLD-00052-04` | `MLD-00052` | iec62196T2COMBO |
+| `MLD-00052-05` | `MLD-00052` | iec62196T2COMBO |
+| `ORM-00043-01` | `ORM-00043` | iec62196T2COMBO |
+| `ORM-00043-02` | `ORM-00043` | iec62196T2 |
+| `ORM-00043-03` | `ORM-00043` | iec62196T2COMBO |
+| `MAI-00110-01` | `MAI-00110` | iec62196T2COMBO |
+| … | … | +117 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
 - **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+
+### [BAIXO] `auth_methods` vazio
+- **Regra:** `auth_methods` vazio ou nulo.
+- **Afetados:** 3 de 806 sites (0,4%). Exemplos: `NLS-00005`, `NLS-00006`, `NLS-00007`.
+- **Evidência:**
+
+| site_external_id | operator_id |
+|---|---|
+| `NLS-00005` | HORZ |
+| `NLS-00006` | HORZ |
+| `NLS-00007` | HORZ |
+- **Veredito:** metadado em falta — pode afetar a elegibilidade de acesso.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-HEXA"></a>
+
+<details>
+<summary><b>HEXA — HEXAGONAL OCEAN, LDA (38 sites, 76 pontos)</b> · 1 CRÍTICO, 1 MÉDIO, 1 BAIXO</summary>
+
+### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 34 de 76 linhas de conector (44,7%). Exemplos: `CSC-00074-01`, `CSC-00074`, `CSC-00074-02`, `CSC-00075-01`, `CSC-00075`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `CSC-00074-01` | `CSC-00074` | iec62196T2 | mode2AC1p | 240 V / 32 A / 20 kW | 2,60 |
+| `CSC-00074-02` | `CSC-00074` | iec62196T2 | mode2AC1p | 240 V / 32 A / 20 kW | 2,60 |
+| `CSC-00075-01` | `CSC-00075` | iec62196T2 | mode2AC1p | 240 V / 32 A / 20 kW | 2,60 |
+| `CSC-00075-02` | `CSC-00075` | iec62196T2 | mode2AC1p | 240 V / 32 A / 20 kW | 2,60 |
+| `LSB-00820-01` | `LSB-00820` | iec62196T2 | mode3AC3p | 240 V / 16 A / 11 kW | 1,65 |
+| `LSB-00820-02` | `LSB-00820` | iec62196T2 | mode3AC3p | 240 V / 16 A / 11 kW | 1,65 |
+| `LSB-00821-01` | `LSB-00821` | iec62196T2 | mode3AC3p | 240 V / 16 A / 11 kW | 1,65 |
+| `LSB-00821-02` | `LSB-00821` | iec62196T2 | mode3AC3p | 240 V / 16 A / 11 kW | 1,65 |
+| `LSB-00822-01` | `LSB-00822` | iec62196T2 | mode3AC3p | 240 V / 16 A / 11 kW | 1,65 |
+| … | … | … | … | … | +25 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HEXA)) |
+- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
+
+### [MÉDIO] CP4 incoerente com a cidade
+- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
+- **Afetados:** 1 de 38 sites (2,6%). Exemplos: `GMR-00088`, `CSC-00074-01`, `CSC-00074`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade | cidade modal do CP4 |
+|---|---|---|---|
+| `GMR-00088` | 4815-131 | Guimarães | Vizela |
+- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
+
+### [BAIXO] Grafias fragmentadas do operador
+- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
+- **Afetados:** 38 de 38 sites (100,0%). Exemplos: `CSC-00074`, `GMR-00066`, `GMR-00057`.
+- **Evidência:**
+
+| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
+|---|---|---|---|
+| `CSC-00074` | HEXA | HEXAGONAL OCEAN, LDA | Hexagonal Ocean |
+| … | … | … | +37 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HEXA)) |
+- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-EMEL"></a>
+
+<details>
+<summary><b>EMEL — EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. (94 sites, 206 pontos)</b> · 2 BAIXO, 1 CRÍTICO</summary>
+
+### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 32 de 206 linhas de conector (15,5%). Exemplos: `LSB-00938-01`, `LSB-00938`, `LSB-00938-02`, `LSB-01021-01`, `LSB-01021`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `LSB-00938-01` | `LSB-00938` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `LSB-00938-02` | `LSB-00938` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `LSB-01021-01` | `LSB-01021` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `LSB-01021-02` | `LSB-01021` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `LSB-01022-01` | `LSB-01022` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `LSB-01022-02` | `LSB-01022` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `LSB-01023-01` | `LSB-01023` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `LSB-01023-02` | `LSB-01023` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `LSB-01032-01` | `LSB-01032` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| … | … | … | … | … | +23 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EMEL)) |
+- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
+
+### [BAIXO] Grafias fragmentadas do operador
+- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
+- **Afetados:** 94 de 94 sites (100,0%). Exemplos: `LSB-00360`, `LSB-00361`, `LSB-00104`.
+- **Evidência:**
+
+| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
+|---|---|---|---|
+| `LSB-00360` | EMEL | EMEL | EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. |
+| … | … | … | +93 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EMEL)) |
+- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
+
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 26 de 206 linhas de conector (12,6%). Exemplos: `LSB-01446-01`, `LSB-01446`, `LSB-01446-02`, `LSB-01452-01`, `LSB-01452`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `LSB-01446-01` | `LSB-01446` | iec62196T2 |
+| `LSB-01446-02` | `LSB-01446` | iec62196T2 |
+| `LSB-01452-01` | `LSB-01452` | iec62196T2 |
+| `LSB-01452-02` | `LSB-01452` | iec62196T2 |
+| `LSB-01453-01` | `LSB-01453` | iec62196T2 |
+| `LSB-01453-02` | `LSB-01453` | iec62196T2 |
+| `LSB-01495-01` | `LSB-01495` | iec62196T2 |
+| `LSB-01495-02` | `LSB-01495` | iec62196T2 |
+| `LSB-01496-01` | `LSB-01496` | iec62196T2 |
+| … | … | +17 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EMEL)) |
+- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-EDPC"></a>
+
+<details>
+<summary><b>EDPC — EDP Comercial (1693 sites, 3564 pontos)</b> · 3 MÉDIO, 1 CRÍTICO, 1 ALTO, 1 BAIXO</summary>
+
+### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 13 de 3564 linhas de conector (0,4%). Exemplos: `PT-EDP-EALM-00165-1`, `ALM-00165`, `PT-EDP-EALM-00165-2`, `PT-EDP-EALM-00180-1`, `ALM-00180`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `PT-EDP-EALM-00165-1` | `ALM-00165` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `PT-EDP-EALM-00165-2` | `ALM-00165` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `PT-EDP-EALM-00180-1` | `ALM-00180` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `PT-EDP-EALM-00180-2` | `ALM-00180` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `PT-EDP-EALM-00186-1` | `ALM-00186` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `PT-EDP-EALM-00186-2` | `ALM-00186` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `PT-EDP-EFIG-00074-1` | `FIG-00074` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `PT-EDP-EFIG-00074-2` | `FIG-00074` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `PT-EDP-EFIG-00075-1` | `FIG-00075` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| … | … | … | … | … | +4 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
+- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
+
+### [ALTO] Conector sem tipo, modo ou formato
+- **Regra:** `connector_type`, `charging_mode` ou `connector_format` nulos ou fora do enum do schema; `P`, `V` e `I` também nulos nestas linhas.
+- **Afetados:** 12 de 3564 linhas de conector (0,3%). Exemplos: `SMG-00008-01`, `SMG-00008`, `SMG-00008-02`, `MOBI-BRG-00047-01`, `MOBI-BRG-00047`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | formato |
+|---|---|---|---|---|
+| `SMG-00008-01` | `SMG-00008` | — | — | — |
+| `SMG-00008-02` | `SMG-00008` | — | — | — |
+| `MOBI-BRG-00047-01` | `MOBI-BRG-00047` | — | — | — |
+| `MOBI-BRG-00047-02` | `MOBI-BRG-00047` | — | — | — |
+| `ETR-00019-01` | `ETR-00019` | — | — | — |
+| `ETR-00019-02` | `ETR-00019` | — | — | — |
+| `ETR-00020-01` | `ETR-00020` | — | — | — |
+| `ETR-00020-02` | `ETR-00020` | — | — | — |
+| `PT-EDP-EPLM-00059-1` | `PLM-00059` | — | — | — |
+| … | … | … | … | +3 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
+- **Veredito:** suspeito — metadado omisso; impede validar física e compatibilidade.
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 771 de 3564 linhas de conector (21,6%). Exemplos: `PT-EDP-EBRG-00143-1`, `BRG-00143`, `PT-EDP-EBRG-00143-2`, `ILH-00032-01`, `ILH-00032`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `PT-EDP-EBRG-00143-1` | `BRG-00143` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 60 kW | 0,24 |
+| `PT-EDP-EBRG-00143-2` | `BRG-00143` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 60 kW | 0,24 |
+| `ILH-00032-01` | `ILH-00032` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 60 kW | 0,30 |
+| `ILH-00032-02` | `ILH-00032` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 60 kW | 0,30 |
+| `LRA-00129-01` | `LRA-00129` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 60 kW | 0,30 |
+| `LRA-00129-02` | `LRA-00129` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 60 kW | 0,30 |
+| `PT-EDP-EABF-00115-1` | `ABF-00115` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 60 kW | 0,30 |
+| `PT-EDP-EABF-00115-2` | `ABF-00115` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 60 kW | 0,30 |
+| `PT-EDP-EABF-00178-1` | `ABF-00178` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 60 kW | 0,30 |
+| … | … | … | … | … | +762 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
+- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+### [MÉDIO] CP4 incoerente com a cidade
+- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
+- **Afetados:** 37 de 1693 sites (2,2%). Exemplos: `MRA-90001`, `OHP-90002`, `PNC-90001`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade | cidade modal do CP4 |
+|---|---|---|---|
+| `MRA-90001` | 1600-233 | Moura | Lisboa |
+| `OHP-90002` | 6270-497 | Oliveira do Hospital | Seia |
+| `PNC-90001` | 1600-233 | Penamacor | Lisboa |
+| `TBR-00003` | 4850-054 | Terras de Bouro | Vieira do Minho |
+| `ETR-00007` | 3800-524 | Estarreja | Aveiro |
+| `ADL-90001` | 1600-233 | Alandroal | Lisboa |
+| `STB-00051` | 2845-415 | Setúbal | Seixal |
+| `FAR-00032` | 8700-207 | Faro | Olhão |
+| `ARC-00004` | 3730-282 | Arouca | Vale de Cambra |
+| … | … | … | +28 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
+- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
+
+### [MÉDIO] Corrente de 600 A declarada
+- **Regra:** `max_current = 600 A`, valor cru já observado como placeholder em conectores DC.
+- **Afetados:** 36 de 3564 linhas de conector (1,0%). Exemplos: `PT-EDP-ELRS-00225-1`, `LRS-00225`, `PT-EDP-ELRS-00225-2`, `PT-EDP-ELRS-00226-1`, `LRS-00226`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | V | I (A) | P |
+|---|---|---|---|---|---|
+| `PT-EDP-ELRS-00225-1` | `LRS-00225` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `PT-EDP-ELRS-00225-2` | `LRS-00225` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `PT-EDP-ELRS-00226-1` | `LRS-00226` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `PT-EDP-ELRS-00226-2` | `LRS-00226` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `PT-EDP-EGDL-00066-1` | `GDL-00066` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `PT-EDP-EGDL-00066-2` | `GDL-00066` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `PT-EDP-EGDL-00068-1` | `GDL-00068` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `PT-EDP-EGDL-00068-2` | `GDL-00068` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `PT-EDP-EGDL-00069-1` | `GDL-00069` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| … | … | … | … | … | +27 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
+- **Veredito:** suspeito — 600 A é a corrente máxima teórica do padrão, não a do equipamento instalado.
+
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 111 de 3564 linhas de conector (3,1%). Exemplos: `PT-EDP-EGDL-00066-1`, `GDL-00066`, `PT-EDP-EGDL-00066-2`, `PT-EDP-EGDL-00068-1`, `GDL-00068`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `PT-EDP-EGDL-00066-1` | `GDL-00066` | iec62196T2COMBO |
+| `PT-EDP-EGDL-00066-2` | `GDL-00066` | iec62196T2COMBO |
+| `PT-EDP-EGDL-00068-1` | `GDL-00068` | iec62196T2COMBO |
+| `PT-EDP-EGDL-00068-2` | `GDL-00068` | iec62196T2COMBO |
+| `PT-EDP-EGDL-00069-1` | `GDL-00069` | iec62196T2COMBO |
+| `PT-EDP-EGDL-00069-2` | `GDL-00069` | iec62196T2COMBO |
+| `PT-EDP-EGDL-00070-1` | `GDL-00070` | iec62196T2COMBO |
+| `PT-EDP-EGDL-00070-2` | `GDL-00070` | iec62196T2COMBO |
+| `PT-EDP-EGDL-00071-1` | `GDL-00071` | iec62196T2COMBO |
+| … | … | +102 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
+- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-TSLA"></a>
+
+<details>
+<summary><b>TSLA — Tesla (9 sites, 192 pontos)</b> · 4 BAIXO, 2 CRÍTICO, 2 MÉDIO</summary>
+
+### [CRÍTICO] Teto de potência da tomada AC excedido
+- **Regra:** `max_power_w` acima do teto da família: domestic 7,4 kW; CEE/`iec60309x2*` 125 kW; `iec62196T1`/`yazaki` 20 kW; `iec62196T2` 50 kW; `iec62196T3*` 25 kW.
+- **Afetados:** 8 de 200 linhas de conector (4,0%). Exemplos: `3aaeef54-74d5-45cd-8571-5cd73bb30c74`, `fff4f058-9075-4833-96f5-e021cb263344`, `3bab25ab-ac08-4895-9c94-82f2d8cc23a1`, `8d4b1f08-d4e6-4e17-a608-61e12e70431d`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | P | teto |
+|---|---|---|---|---|---|
+| `3aaeef54-74d5-45cd-8571-5cd73bb30c74` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
+| `3bab25ab-ac08-4895-9c94-82f2d8cc23a1` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
+| `8d4b1f08-d4e6-4e17-a608-61e12e70431d` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
+| `0856060b-4ca9-4e4a-9b8a-8c034b597041` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
+| `ff72e603-df69-4a2c-b776-9272d56fe079` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
+| `9dcda0c5-682a-4ece-9846-c2b6eab81e31` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
+| `5c93e69d-805b-449f-9366-8fd0a9b90600` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
+| `242afec9-6629-4743-b765-382073448432` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | 150 kW | 50 kW |
+- **Veredito:** impossível — a tomada AC não debita acima do teto da família; o valor é, quase sempre, a potência do posto.
+
+### [CRÍTICO] Conector incompatível com o modo de carga
+- **Regra:** tipos só-DC (`chademo`, `iec62196T1COMBO`, `iec62196T2COMBO`, `pantograph*`) em `mode1*`/`mode2*`/`mode3*`, ou tipos só-AC (`domestic*`, `cee*`, `iec60309x2*`, `iec62196T1`, `yazaki`, `iec62196T2`, `iec62196T3*`) em `mode4DC`/`ccs`.
+- **Afetados:** 8 de 200 linhas de conector (4,0%). Exemplos: `3aaeef54-74d5-45cd-8571-5cd73bb30c74`, `fff4f058-9075-4833-96f5-e021cb263344`, `3bab25ab-ac08-4895-9c94-82f2d8cc23a1`, `8d4b1f08-d4e6-4e17-a608-61e12e70431d`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | formato | P |
+|---|---|---|---|---|---|
+| `3aaeef54-74d5-45cd-8571-5cd73bb30c74` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
+| `3bab25ab-ac08-4895-9c94-82f2d8cc23a1` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
+| `8d4b1f08-d4e6-4e17-a608-61e12e70431d` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
+| `0856060b-4ca9-4e4a-9b8a-8c034b597041` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
+| `ff72e603-df69-4a2c-b776-9272d56fe079` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
+| `9dcda0c5-682a-4ece-9846-c2b6eab81e31` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
+| `5c93e69d-805b-449f-9366-8fd0a9b90600` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
+| `242afec9-6629-4743-b765-382073448432` | `fff4f058-9075-4833-96f5-e021cb263344` | iec62196T2 | mode4DC | cableMode3 | 150 kW |
+- **Veredito:** impossível — a tomada não suporta o modo declarado.
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 184 de 200 linhas de conector (92,0%). Exemplos: `38614388-c8e4-4c97-a76e-240b4e9cd850`, `0cf4786b-f469-4eab-a793-fdc5b01e45a5`, `503dfb31-c794-43fa-87ee-682e83720b29`, `84a24e53-57aa-42eb-9e56-4f295238492d`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `38614388-c8e4-4c97-a76e-240b4e9cd850` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
+| `503dfb31-c794-43fa-87ee-682e83720b29` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
+| `84a24e53-57aa-42eb-9e56-4f295238492d` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
+| `bd1f901c-9204-4af1-9724-6227213e0bd0` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
+| `cdb13be2-ad49-47d8-81ba-853cdf6dcec7` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
+| `cf6c1538-e801-4364-8181-af8ba5882b9e` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
+| `e38a0b9c-e865-418d-9ed9-17afe8544602` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
+| `ed38e3a8-1ff3-4ebb-9cd7-dbdc50fc42ee` | `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | iec62196T2COMBO | mode4DC | 1000 V / 1000 A / 500 kW | 0,50 |
+| `00711859-da1d-4a63-893b-6cc8fc274e86` | `b798e614-a4b7-45ba-9a5f-8b1dfbc009b4` | iec62196T2COMBO | mode4DC | 470 V / 1000 A / 250 kW | 0,53 |
+| … | … | … | … | … | +175 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TSLA)) |
+- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+### [MÉDIO] CP4 incoerente com a cidade
+- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
+- **Afetados:** 3 de 9 sites (33,3%). Exemplos: `d9df0db6-7829-4f68-be57-13dbb28dbae1`, `b798e614-a4b7-45ba-9a5f-8b1dfbc009b4`, `381a4acf-82a3-4799-bd23-291aa7c319a6`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade | cidade modal do CP4 |
+|---|---|---|---|
+| `d9df0db6-7829-4f68-be57-13dbb28dbae1` | 8135 | Almancil | Loulé |
+| `b798e614-a4b7-45ba-9a5f-8b1dfbc009b4` | 7580 | Alcacer do Sal | Alcácer do Sal |
+| `381a4acf-82a3-4799-bd23-291aa7c319a6` | 2495 | Fátima | Ourém |
+- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
+
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 200 de 200 linhas de conector (100,0%). Exemplos: `e7f7e126-f76e-4fba-af26-e450a019abed`, `d9df0db6-7829-4f68-be57-13dbb28dbae1`, `6fc9b1f4-4320-41fd-88ad-59ec13797817`, `7f549948-e3f1-453f-b052-f17ae41eb5f8`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `e7f7e126-f76e-4fba-af26-e450a019abed` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `6fc9b1f4-4320-41fd-88ad-59ec13797817` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `7f549948-e3f1-453f-b052-f17ae41eb5f8` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `b3b6effb-9d56-43a4-b558-537be7aaf69a` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `f453a59c-cf37-4dd6-8b69-2b9aecc65cc6` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `03f9f115-bff1-4586-b74c-1a6b6a8649c6` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `83777200-4a38-4a6f-9ef5-385e3dda24d3` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `9acd8ecc-4b18-4cb0-9bdb-e5dd4dc4bc6c` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `ba061d70-7850-46ef-96cf-74ec11ce3517` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| … | … | +191 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TSLA)) |
+- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+
+### [BAIXO] `brands_accepted` vazio
+- **Regra:** `brands_accepted` vazio ou nulo.
+- **Afetados:** 200 de 200 linhas de conector (100,0%). Exemplos: `e7f7e126-f76e-4fba-af26-e450a019abed`, `d9df0db6-7829-4f68-be57-13dbb28dbae1`, `6fc9b1f4-4320-41fd-88ad-59ec13797817`, `7f549948-e3f1-453f-b052-f17ae41eb5f8`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `e7f7e126-f76e-4fba-af26-e450a019abed` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `6fc9b1f4-4320-41fd-88ad-59ec13797817` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `7f549948-e3f1-453f-b052-f17ae41eb5f8` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `b3b6effb-9d56-43a4-b558-537be7aaf69a` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `f453a59c-cf37-4dd6-8b69-2b9aecc65cc6` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `03f9f115-bff1-4586-b74c-1a6b6a8649c6` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `83777200-4a38-4a6f-9ef5-385e3dda24d3` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `9acd8ecc-4b18-4cb0-9bdb-e5dd4dc4bc6c` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| `ba061d70-7850-46ef-96cf-74ec11ce3517` | `d9df0db6-7829-4f68-be57-13dbb28dbae1` | iec62196T2COMBO |
+| … | … | +191 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TSLA)) |
+- **Veredito:** metadado em falta — a lista é global CEME e não discrimina o operador.
+
+### [BAIXO] `postcode` fora do formato CP7
+- **Regra:** `postcode` não vazio que não casa `NNNN-NNN`.
+- **Afetados:** 9 de 9 sites (100,0%). Exemplos: `d9df0db6-7829-4f68-be57-13dbb28dbae1`, `eddf8de0-ea2f-4d4a-90d4-f0e5639662a1`, `b798e614-a4b7-45ba-9a5f-8b1dfbc009b4`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade |
+|---|---|---|
+| `d9df0db6-7829-4f68-be57-13dbb28dbae1` | 8135 | Almancil |
+| `eddf8de0-ea2f-4d4a-90d4-f0e5639662a1` | 3050 | Mealhada |
+| `b798e614-a4b7-45ba-9a5f-8b1dfbc009b4` | 7580 | Alcacer do Sal |
+| `85086418-c731-4784-86cc-e0d004445db5` | 4870 | Ribeira de Pena |
+| `381a4acf-82a3-4799-bd23-291aa7c319a6` | 2495 | Fátima |
+| `24a78962-ea22-4aa2-ad71-7413f8a68166` | 6000 | Castelo Branco |
+| `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | 6300 | Guarda |
+| `fe9fc57f-14eb-42a4-aa2e-14e270053cab` | 4450 | Matosinhos |
+| `fff4f058-9075-4833-96f5-e021cb263344` | 7050 | Montemor-o-Novo |
+- **Veredito:** suspeito — formato duvidoso; a CTT muda códigos e as grafias variam, por isso nunca CRÍTICO.
+
+### [BAIXO] `auth_methods` vazio
+- **Regra:** `auth_methods` vazio ou nulo.
+- **Afetados:** 9 de 9 sites (100,0%). Exemplos: `d9df0db6-7829-4f68-be57-13dbb28dbae1`, `eddf8de0-ea2f-4d4a-90d4-f0e5639662a1`, `b798e614-a4b7-45ba-9a5f-8b1dfbc009b4`.
+- **Evidência:**
+
+| site_external_id | operator_id |
+|---|---|
+| `d9df0db6-7829-4f68-be57-13dbb28dbae1` | TSLA |
+| `eddf8de0-ea2f-4d4a-90d4-f0e5639662a1` | TSLA |
+| `b798e614-a4b7-45ba-9a5f-8b1dfbc009b4` | TSLA |
+| `85086418-c731-4784-86cc-e0d004445db5` | TSLA |
+| `381a4acf-82a3-4799-bd23-291aa7c319a6` | TSLA |
+| `24a78962-ea22-4aa2-ad71-7413f8a68166` | TSLA |
+| `0cf4786b-f469-4eab-a793-fdc5b01e45a5` | TSLA |
+| `fe9fc57f-14eb-42a4-aa2e-14e270053cab` | TSLA |
+| `fff4f058-9075-4833-96f5-e021cb263344` | TSLA |
+- **Veredito:** metadado em falta — pode afetar a elegibilidade de acesso.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-MOON"></a>
+
+<details>
+<summary><b>MOON — MOON (26 sites, 48 pontos)</b> · 1 CRÍTICO, 1 MÉDIO</summary>
+
+### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 8 de 51 linhas de conector (15,7%). Exemplos: `AZB-00016-26510829`, `AZB-00016`, `AZB-00021-27398580`, `AZB-00021`, `AMT-00007-1`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `AZB-00016-26510829` | `AZB-00016` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22,08 kW | 1,73 |
+| `AZB-00021-27398580` | `AZB-00021` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22,08 kW | 1,73 |
+| `AMT-00007-1` | `AMT-00007` | iec62196T2COMBO | mode4DC | 400 V / 32 A / 22 kW | 1,72 |
+| `MOBI-CTB-00004-01` | `MOBI-CTB-00004` | iec62196T2COMBO | mode4DC | 400 V / 40 A / 24 kW | 1,50 |
+| `MOBI-PRT-00089-01` | `MOBI-PRT-00089` | iec62196T2COMBO | mode4DC | 400 V / 125 A / 75 kW | 1,50 |
+| `MOBI-PRT-00089-02` | `MOBI-PRT-00089` | chademo | mode4DC | 400 V / 125 A / 75 kW | 1,50 |
+| `PRT-00160-01` | `PRT-00160` | iec62196T2COMBO | mode4DC | 500 V / 250 A / 180 kW | 1,44 |
+| `STC-00007-1` | `STC-00007` | iec62196T2COMBO | mode4DC | 500 V / 32 A / 22 kW | 1,38 |
+- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 9 de 51 linhas de conector (17,6%). Exemplos: `LSB-00704-01`, `LSB-00704`, `LRS-00152-02`, `LRS-00152`, `LRA-00047-01`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `LSB-00704-01` | `LSB-00704` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 75 kW | 0,15 |
+| `LRS-00152-02` | `LRS-00152` | iec62196T2 | mode3AC3p | 400 V / 64 A / 22 kW | 0,50 |
+| `LRA-00047-01` | `LRA-00047` | iec62196T2COMBO | mode4DC | 800 V / 250 A / 100 kW | 0,50 |
+| `LRA-00047-02` | `LRA-00047` | iec62196T2COMBO | mode4DC | 800 V / 250 A / 100 kW | 0,50 |
+| `PNF-00017-03` | `PNF-00017` | iec62196T2 | mode3AC3p | 400 V / 63 A / 22 kW | 0,50 |
+| `LSB-00703-01` | `LSB-00703` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 180 kW | 0,51 |
+| `PNF-00017-02` | `PNF-00017` | chademo | mode4DC | 500 V / 250 A / 75 kW | 0,60 |
+| `LSB-00704-01` | `LSB-00704` | chademo | mode4DC | 500 V / 200 A / 63 kW | 0,63 |
+| `SEI-00010-01` | `SEI-00010` | iec62196T2 | mode3AC3p | 400 V / 64 A / 30 kW | 0,68 |
+- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-MLTR"></a>
+
+<details>
+<summary><b>MLTR — Galp | Mobiletric (108 sites, 222 pontos)</b> · 2 MÉDIO, 1 CRÍTICO</summary>
+
+### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 5 de 222 linhas de conector (2,3%). Exemplos: `CSC-00086-01`, `CSC-00086`, `TVD-00017-01`, `TVD-00017`, `TVD-00018-01`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `CSC-00086-01` | `CSC-00086` | iec62196T2 | mode2AC1p | 240 V / 16 A / 11 kW | 2,87 |
+| `TVD-00017-01` | `TVD-00017` | iec62196T2 | mode2AC1p | 240 V / 32 A / 22 kW | 2,87 |
+| `TVD-00018-01` | `TVD-00018` | iec62196T2 | mode2AC1p | 240 V / 32 A / 22 kW | 2,87 |
+| `LSB-00296-02` | `LSB-00296` | iec62196T2 | mode3AC3p | 400 V / 16 A / 22 kW | 1,99 |
+| `OER-00088-01` | `OER-00088` | iec62196T2COMBO | mode4DC | 500 V / 200 A / 180 kW | 1,80 |
+- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 19 de 222 linhas de conector (8,6%). Exemplos: `OER-00088-02`, `OER-00088`, `OER-00099-01`, `OER-00099`, `OER-00099-02`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `OER-00088-02` | `OER-00088` | chademo | mode4DC | 920 V / 200 A / 50 kW | 0,27 |
+| `OER-00099-01` | `OER-00099` | iec62196T2COMBO | mode4DC | 950 V / 195 A / 60 kW | 0,32 |
+| `OER-00099-02` | `OER-00099` | iec62196T2COMBO | mode4DC | 950 V / 195 A / 60 kW | 0,32 |
+| `MTA-00004-01` | `MTA-00004` | iec62196T2COMBO | mode4DC | 950 V / 195 A / 90 kW | 0,49 |
+| `MTA-00004-02` | `MTA-00004` | iec62196T2COMBO | mode4DC | 950 V / 195 A / 90 kW | 0,49 |
+| `MTA-00005-02` | `MTA-00005` | iec62196T2COMBO | mode4DC | 950 V / 195 A / 90 kW | 0,49 |
+| `OER-00037-02` | `OER-00037` | iec62196T2COMBO | mode4DC | 920 V / 350 A / 160 kW | 0,50 |
+| `OER-00038-02` | `OER-00038` | iec62196T2COMBO | mode4DC | 920 V / 350 A / 160 kW | 0,50 |
+| `OER-00057-02` | `OER-00057` | iec62196T2COMBO | mode4DC | 920 V / 350 A / 160 kW | 0,50 |
+| … | … | … | … | … | +10 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-MLTR)) |
+- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+### [MÉDIO] CP4 incoerente com a cidade
+- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
+- **Afetados:** 2 de 108 sites (1,9%). Exemplos: `MFR-00012`, `MFR-00011`, `PRT-00001-01`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade | cidade modal do CP4 |
+|---|---|---|---|
+| `MFR-00012` | 4460-841 | Mafra | Matosinhos |
+| `MFR-00011` | 4460-841 | Mafra | Matosinhos |
+- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
 
 [↑ índice](#indice)
 
@@ -1811,8 +1713,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>CEPS — Moeve (38 sites, 77 pontos)</b> · 2 MÉDIO, 1 CRÍTICO, 1 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 4 de 77 linhas de conector (5,2%). Exemplos: `MTJ-00139-01`, `MTJ-00139`, `PT*CPS*E*MTJ*00139*01`, `CPS-MTJ-00139`, `MTJ-00139-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 4 de 77 linhas de conector (5,2%). Exemplos: `MTJ-00139-01`, `MTJ-00139`, `MTJ-00139-02`, `VLG-00063-01`, `VLG-00063`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -1824,8 +1726,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 57 de 77 linhas de conector (74,0%). Exemplos: `VCT-00079-01`, `VCT-00079`, `PT*CPS*E*VCT*00079*01`, `CPS-VCT-00079`, `VCT-00079-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 57 de 77 linhas de conector (74,0%). Exemplos: `VCT-00079-01`, `VCT-00079`, `VCT-00079-02`, `ABT-00017-01`, `ABT-00017`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -1844,7 +1746,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 3 de 38 sites (7,9%). Exemplos: `FAR-00063`, `CPS-FAR-00063`, `FAR-00063-01`, `LSB-01077`, `CPS-LSB-01077`.
+- **Afetados:** 3 de 38 sites (7,9%). Exemplos: `FAR-00063`, `LSB-01077`, `SPS-00010`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -1854,9 +1756,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `SPS-00010` | 4510-429 | São Pedro do Sul | Gondomar |
 - **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 20 de 77 linhas de conector (26,0%). Exemplos: `ADV-00019-01`, `ADV-00019`, `PT*CPS*E*ADV*00019*01`, `CPS-ADV-00019`, `ADV-00019-02`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 20 de 77 linhas de conector (26,0%). Exemplos: `ADV-00019-01`, `ADV-00019`, `ADV-00019-02`, `ADV-00019-03`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -1877,73 +1779,26 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 </details>
 
-<a id="opc-HEXA"></a>
-
-<details>
-<summary><b>HEXA — HEXAGONAL OCEAN, LDA (38 sites, 76 pontos)</b> · 1 CRÍTICO, 1 MÉDIO, 1 BAIXO</summary>
-
-### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 34 de 76 linhas de conector (44,7%). Exemplos: `CSC-00074-01`, `CSC-00074`, `PT*HEX*E*CSC*00074*01`, `HEX-CSC-00074`, `CSC-00074-02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `CSC-00074-01` | `CSC-00074` | iec62196T2 | mode2AC1p | 240 V / 32 A / 20 kW | 2,60 |
-| `CSC-00074-02` | `CSC-00074` | iec62196T2 | mode2AC1p | 240 V / 32 A / 20 kW | 2,60 |
-| `CSC-00075-01` | `CSC-00075` | iec62196T2 | mode2AC1p | 240 V / 32 A / 20 kW | 2,60 |
-| `CSC-00075-02` | `CSC-00075` | iec62196T2 | mode2AC1p | 240 V / 32 A / 20 kW | 2,60 |
-| `LSB-00820-01` | `LSB-00820` | iec62196T2 | mode3AC3p | 240 V / 16 A / 11 kW | 1,65 |
-| `LSB-00820-02` | `LSB-00820` | iec62196T2 | mode3AC3p | 240 V / 16 A / 11 kW | 1,65 |
-| `LSB-00821-01` | `LSB-00821` | iec62196T2 | mode3AC3p | 240 V / 16 A / 11 kW | 1,65 |
-| `LSB-00821-02` | `LSB-00821` | iec62196T2 | mode3AC3p | 240 V / 16 A / 11 kW | 1,65 |
-| `LSB-00822-01` | `LSB-00822` | iec62196T2 | mode3AC3p | 240 V / 16 A / 11 kW | 1,65 |
-| … | … | … | … | … | +25 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HEXA)) |
-- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
-
-### [MÉDIO] CP4 incoerente com a cidade
-- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 1 de 38 sites (2,6%). Exemplos: `GMR-00088`, `HEX-GMR-00088`, `GMR-00088-01`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade | cidade modal do CP4 |
-|---|---|---|---|
-| `GMR-00088` | 4815-131 | Guimarães | Vizela |
-- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
-
-### [BAIXO] Grafias fragmentadas do operador
-- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 38 de 38 sites (100,0%). Exemplos: `CSC-00074`, `GMR-00066`, `GMR-00057`, `GMR-00069`, `GMR-00070`.
-- **Evidência:**
-
-| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
-|---|---|---|---|
-| `CSC-00074` | `HEXA` | HEXAGONAL OCEAN, LDA | Hexagonal Ocean |
-- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
-
-[↑ índice](#indice)
-
-</details>
-
 <a id="opc-ACCI"></a>
 
 <details>
-<summary><b>ACCI — ACCIONA (15 sites, 28 pontos)</b> · 2 BAIXO, 1 CRÍTICO, 1 MÉDIO</summary>
+<summary><b>ACCI — ACCIONA (16 sites, 29 pontos)</b> · 3 BAIXO, 1 CRÍTICO, 1 MÉDIO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 2 de 28 linhas de conector (7,1%). Exemplos: `57`, `VLG-00064`, `PT*ACC*E2551`, `ACC-VLG-00064`, `58`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 3 de 29 linhas de conector (10,3%). Exemplos: `57`, `VLG-00064`, `58`, `CBR-00175`, `59`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
 |---|---|---|---|---|---|
 | `57` | `VLG-00064` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
 | `58` | `CBR-00175` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `59` | `CBR-00176` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 10 de 28 linhas de conector (35,7%). Exemplos: `40`, `VRL-00064`, `PT*ACC*E8585`, `ACC-VRL-00064`, `41`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 10 de 29 linhas de conector (34,5%). Exemplos: `40`, `VRL-00064`, `41`, `19`, `PRT-00361`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -1960,9 +1815,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `30` | `VRL-00061` | iec62196T2COMBO | mode4DC | 1000 V / 215 A / 150 kW | 0,70 |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 15 de 28 linhas de conector (53,6%). Exemplos: `48`, `CRS-00005`, `PT*ACC*E3486`, `ACC-CRS-00005`, `49`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 16 de 29 linhas de conector (55,2%). Exemplos: `48`, `CRS-00005`, `49`, `46`, `SJP-00004`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -1976,12 +1831,23 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `43` | `CRS-00006` | iec62196T2 |
 | `52` | `TBU-00011` | iec62196T2 |
 | `53` | `TBU-00011` | iec62196T2 |
-| … | … | +6 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ACCI)) |
+| … | … | +7 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ACCI)) |
 - **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+
+### [BAIXO] Grafias fragmentadas do operador
+- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
+- **Afetados:** 16 de 16 sites (100,0%). Exemplos: `GRD-00044`, `PRT-00361`, `LSB-01319`.
+- **Evidência:**
+
+| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
+|---|---|---|---|
+| `GRD-00044` | ACCI | ACCIONA | Acciona Recarga Portugal |
+| … | … | … | +15 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ACCI)) |
+- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
 
 ### [BAIXO] `postcode` fora do formato CP7
 - **Regra:** `postcode` não vazio que não casa `NNNN-NNN`.
-- **Afetados:** 2 de 15 sites (13,3%). Exemplos: `CRS-00005`, `ACC-CRS-00005`, `48`, `CRS-00006`, `ACC-CRS-00006`.
+- **Afetados:** 2 de 16 sites (12,5%). Exemplos: `CRS-00005`, `CRS-00006`, `10`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade |
@@ -1994,98 +1860,346 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 </details>
 
-<a id="opc-MLTR"></a>
+<a id="opc-NRGS"></a>
 
 <details>
-<summary><b>MLTR — Galp | Mobiletric (108 sites, 222 pontos)</b> · 2 MÉDIO, 1 CRÍTICO</summary>
+<summary><b>NRGS — Original Sunenergy, Lda (7 sites, 16 pontos)</b> · 2 MÉDIO, 1 CRÍTICO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 5 de 222 linhas de conector (2,3%). Exemplos: `CSC-00086-01`, `CSC-00086`, `PT*MLT*ECSC*00086*01`, `MLT-CSC-00086`, `TVD-00017-01`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 3 de 16 linhas de conector (18,8%). Exemplos: `MDB-00004-03`, `MDB-00004`, `MDB-00004-04`, `GRD-00021-02`, `GRD-00021`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
 |---|---|---|---|---|---|
-| `CSC-00086-01` | `CSC-00086` | iec62196T2 | mode2AC1p | 240 V / 16 A / 11 kW | 2,87 |
-| `TVD-00017-01` | `TVD-00017` | iec62196T2 | mode2AC1p | 240 V / 32 A / 22 kW | 2,87 |
-| `TVD-00018-01` | `TVD-00018` | iec62196T2 | mode2AC1p | 240 V / 32 A / 22 kW | 2,87 |
-| `LSB-00296-02` | `LSB-00296` | iec62196T2 | mode3AC3p | 400 V / 16 A / 22 kW | 1,99 |
-| `OER-00088-01` | `OER-00088` | iec62196T2COMBO | mode4DC | 500 V / 200 A / 180 kW | 1,80 |
+| `MDB-00004-03` | `MDB-00004` | iec60309x2single16 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `MDB-00004-04` | `MDB-00004` | iec60309x2single16 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `GRD-00021-02` | `GRD-00021` | chademo | mode4DC | 500 V / 150 A / 100 kW | 1,33 |
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 19 de 222 linhas de conector (8,6%). Exemplos: `OER-00088-02`, `OER-00088`, `PT*MLT*EOER*00088*02`, `MLT-OER-00088`, `OER-00099-01`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 1 de 16 linhas de conector (6,2%). Exemplos: `PLM-00025-02`, `PLM-00025`, `PLM-00025-01`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
 |---|---|---|---|---|---|
-| `OER-00088-02` | `OER-00088` | chademo | mode4DC | 920 V / 200 A / 50 kW | 0,27 |
-| `OER-00099-01` | `OER-00099` | iec62196T2COMBO | mode4DC | 950 V / 195 A / 60 kW | 0,32 |
-| `OER-00099-02` | `OER-00099` | iec62196T2COMBO | mode4DC | 950 V / 195 A / 60 kW | 0,32 |
-| `MTA-00004-01` | `MTA-00004` | iec62196T2COMBO | mode4DC | 950 V / 195 A / 90 kW | 0,49 |
-| `MTA-00004-02` | `MTA-00004` | iec62196T2COMBO | mode4DC | 950 V / 195 A / 90 kW | 0,49 |
-| `MTA-00005-02` | `MTA-00005` | iec62196T2COMBO | mode4DC | 950 V / 195 A / 90 kW | 0,49 |
-| `OER-00037-02` | `OER-00037` | iec62196T2COMBO | mode4DC | 920 V / 350 A / 160 kW | 0,50 |
-| `OER-00038-02` | `OER-00038` | iec62196T2COMBO | mode4DC | 920 V / 350 A / 160 kW | 0,50 |
-| `OER-00057-02` | `OER-00057` | iec62196T2COMBO | mode4DC | 920 V / 350 A / 160 kW | 0,50 |
-| … | … | … | … | … | +10 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-MLTR)) |
+| `PLM-00025-02` | `PLM-00025` | chademo | mode4DC | 920 V / 200 A / 120 kW | 0,65 |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 2 de 108 sites (1,9%). Exemplos: `MFR-00012`, `MLT-MFR-00012`, `MFR-00012-01`, `MFR-00011`, `MLT-MFR-00011`.
+- **Afetados:** 1 de 7 sites (14,3%). Exemplos: `VRL-00016`, `PLM-00025-01`, `PLM-00025`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
 |---|---|---|---|
-| `MFR-00012` | 4460-841 | Mafra | Matosinhos |
-| `MFR-00011` | 4460-841 | Mafra | Matosinhos |
+| `VRL-00016` | 2965-557 | Vila Real | Palmela |
 - **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
 
 [↑ índice](#indice)
 
 </details>
 
-<a id="opc-MOON"></a>
+<a id="opc-ECOI"></a>
 
 <details>
-<summary><b>MOON — MOON (26 sites, 48 pontos)</b> · 1 CRÍTICO, 1 MÉDIO</summary>
+<summary><b>ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (62 sites, 155 pontos)</b> · 2 MÉDIO, 2 BAIXO, 1 CRÍTICO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 8 de 51 linhas de conector (15,7%). Exemplos: `AZB-00016-26510829`, `AZB-00016`, `PT*MOO*E0008*006*2`, `MOO-AZB-00016`, `AZB-00021-27398580`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 2 de 155 linhas de conector (1,3%). Exemplos: `ORM-00046-01`, `ORM-00046`, `ORM-00046-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
 |---|---|---|---|---|---|
-| `AZB-00016-26510829` | `AZB-00016` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22,08 kW | 1,73 |
-| `AZB-00021-27398580` | `AZB-00021` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22,08 kW | 1,73 |
-| `AMT-00007-1` | `AMT-00007` | iec62196T2COMBO | mode4DC | 400 V / 32 A / 22 kW | 1,72 |
-| `MOBI-CTB-00004-01` | `MOBI-CTB-00004` | iec62196T2COMBO | mode4DC | 400 V / 40 A / 24 kW | 1,50 |
-| `MOBI-PRT-00089-01` | `MOBI-PRT-00089` | iec62196T2COMBO | mode4DC | 400 V / 125 A / 75 kW | 1,50 |
-| `MOBI-PRT-00089-02` | `MOBI-PRT-00089` | chademo | mode4DC | 400 V / 125 A / 75 kW | 1,50 |
-| `PRT-00160-01` | `PRT-00160` | iec62196T2COMBO | mode4DC | 500 V / 250 A / 180 kW | 1,44 |
-| `STC-00007-1` | `STC-00007` | iec62196T2COMBO | mode4DC | 500 V / 32 A / 22 kW | 1,38 |
+| `ORM-00046-01` | `ORM-00046` | iec62196T2COMBO | mode4DC | 400 V / 193 A / 120 kW | 1,55 |
+| `ORM-00046-02` | `ORM-00046` | iec62196T2COMBO | mode4DC | 400 V / 193 A / 120 kW | 1,55 |
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 9 de 51 linhas de conector (17,6%). Exemplos: `LSB-00704-01`, `LSB-00704`, `PT*MOO*E*LSB*00704*01`, `MOO-LSB-00704`, `LRS-00152-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 25 de 155 linhas de conector (16,1%). Exemplos: `ACN-00013-01`, `ACN-00013`, `ACN-00013-03`, `MGR-00025-01`, `MGR-00025`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
 |---|---|---|---|---|---|
-| `LSB-00704-01` | `LSB-00704` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 75 kW | 0,15 |
-| `LRS-00152-02` | `LRS-00152` | iec62196T2 | mode3AC3p | 400 V / 64 A / 22 kW | 0,50 |
-| `LRA-00047-01` | `LRA-00047` | iec62196T2COMBO | mode4DC | 800 V / 250 A / 100 kW | 0,50 |
-| `LRA-00047-02` | `LRA-00047` | iec62196T2COMBO | mode4DC | 800 V / 250 A / 100 kW | 0,50 |
-| `PNF-00017-03` | `PNF-00017` | iec62196T2 | mode3AC3p | 400 V / 63 A / 22 kW | 0,50 |
-| `LSB-00703-01` | `LSB-00703` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 180 kW | 0,51 |
-| `PNF-00017-02` | `PNF-00017` | chademo | mode4DC | 500 V / 250 A / 75 kW | 0,60 |
-| `LSB-00704-01` | `LSB-00704` | chademo | mode4DC | 500 V / 200 A / 63 kW | 0,63 |
-| `SEI-00010-01` | `SEI-00010` | iec62196T2 | mode3AC3p | 400 V / 64 A / 30 kW | 0,68 |
+| `ACN-00013-01` | `ACN-00013` | iec62196T2COMBO | mode4DC | 920 V / 250 A / 60 kW | 0,26 |
+| `ACN-00013-03` | `ACN-00013` | iec62196T2COMBO | mode4DC | 920 V / 250 A / 60 kW | 0,26 |
+| `MGR-00025-01` | `MGR-00025` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 100 kW | 0,40 |
+| `MGR-00025-02` | `MGR-00025` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 100 kW | 0,40 |
+| `RMZ-00003-01` | `RMZ-00003` | iec62196T2COMBO | mode4DC | 920 V / 150 A / 60 kW | 0,43 |
+| `RMZ-00003-02` | `RMZ-00003` | iec62196T2COMBO | mode4DC | 920 V / 150 A / 60 kW | 0,43 |
+| `CLD-00025-01` | `CLD-00025` | iec62196T2COMBO | mode4DC | 920 V / 125 A / 60 kW | 0,52 |
+| `CLD-00025-02` | `CLD-00025` | iec62196T2COMBO | mode4DC | 920 V / 125 A / 60 kW | 0,52 |
+| `STB-00059-01` | `STB-00059` | iec62196T2COMBO | mode4DC | 920 V / 125 A / 60 kW | 0,52 |
+| … | … | … | … | … | +16 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ECOI)) |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+### [MÉDIO] CP4 incoerente com a cidade
+- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
+- **Afetados:** 2 de 62 sites (3,2%). Exemplos: `BRG-00090`, `BRG-00093`, `RMZ-00003-01`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade | cidade modal do CP4 |
+|---|---|---|---|
+| `BRG-00090` | 4820-121 | Braga | Fafe |
+| `BRG-00093` | 4820-121 | Braga | Fafe |
+- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
+
+### [BAIXO] Grafias fragmentadas do operador
+- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
+- **Afetados:** 62 de 62 sites (100,0%). Exemplos: `RMZ-00003`, `RMZ-00004`, `MTS-00045`.
+- **Evidência:**
+
+| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
+|---|---|---|---|
+| `RMZ-00003` | ECOI | ECOINSIDE | Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda |
+| … | … | … | +61 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ECOI)) |
+- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
+
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 14 de 155 linhas de conector (9,0%). Exemplos: `ACN-00016-01`, `ACN-00016`, `ACN-00016-02`, `ACN-00017-01`, `ACN-00017`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `ACN-00016-01` | `ACN-00016` | iec62196T2 |
+| `ACN-00016-02` | `ACN-00016` | iec62196T2 |
+| `ACN-00017-01` | `ACN-00017` | iec62196T2 |
+| `ACN-00017-02` | `ACN-00017` | iec62196T2 |
+| `ACN-00018-01` | `ACN-00018` | iec62196T2 |
+| `ACN-00018-02` | `ACN-00018` | iec62196T2 |
+| `ORM-00046-01` | `ORM-00046` | iec62196T2COMBO |
+| `ORM-00046-02` | `ORM-00046` | iec62196T2COMBO |
+| `ORM-00047-01` | `ORM-00047` | iec62196T2 |
+| … | … | +5 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ECOI)) |
+- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-GLPG"></a>
+
+<details>
+<summary><b>GLPG — Galpgeste (116 sites, 298 pontos)</b> · 2 MÉDIO, 1 CRÍTICO</summary>
+
+### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 2 de 298 linhas de conector (0,7%). Exemplos: `VCT-00029-01`, `VCT-00029`, `VCT-00030-01`, `VCT-00030`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `VCT-00029-01` | `VCT-00029` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 120 kW | 2,00 |
+| `VCT-00030-01` | `VCT-00030` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 120 kW | 2,00 |
+- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 69 de 298 linhas de conector (23,2%). Exemplos: `MTS-00092-01`, `MTS-00092`, `MAI-00034-01`, `MAI-00034`, `MAI-00034-02`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `MTS-00092-01` | `MTS-00092` | iec62196T2COMBO | mode4DC | 950 V / 250 A / 90 kW | 0,38 |
+| `MAI-00034-01` | `MAI-00034` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
+| `MAI-00034-02` | `MAI-00034` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
+| `MTS-00047-01` | `MTS-00047` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
+| `MTS-00047-02` | `MTS-00047` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
+| `MTS-00048-01` | `MTS-00048` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
+| `MTS-00048-02` | `MTS-00048` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
+| `MTS-00092-02` | `MTS-00092` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
+| `MTS-00093-02` | `MTS-00093` | iec62196T2COMBO | mode4DC | 950 V / 200 A / 90 kW | 0,47 |
+| … | … | … | … | … | +60 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPG)) |
+- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+### [MÉDIO] CP4 incoerente com a cidade
+- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
+- **Afetados:** 4 de 116 sites (3,4%). Exemplos: `MAI-00036`, `SNT-00046`, `LRA-00016`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade | cidade modal do CP4 |
+|---|---|---|---|
+| `MAI-00036` | 4445-000 | Maia | Valongo |
+| `SNT-00046` | 4250-152 | Sintra | Porto |
+| `LRA-00016` | 4250-152 | Leiria | Porto |
+| `TRF-00012` | 4910-430 | Trofa | Caminha |
+- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-GOLD"></a>
+
+<details>
+<summary><b>GOLD — Gold Energy (11 sites, 20 pontos)</b> · 2 BAIXO, 1 CRÍTICO</summary>
+
+### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 2 de 20 linhas de conector (10,0%). Exemplos: `01a22cfe-3f3b-711c-ba7a-b431198ec860`, `VRL-00073`, `01a22cfe-3f6b-7318-a434-dfd21dfa70b2`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `01a22cfe-3f3b-711c-ba7a-b431198ec860` | `VRL-00073` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+| `01a22cfe-3f6b-7318-a434-dfd21dfa70b2` | `VRL-00073` | iec62196T2 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
+- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
+
+### [BAIXO] Grafias fragmentadas do operador
+- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
+- **Afetados:** 11 de 11 sites (100,0%). Exemplos: `VRL-00014`, `BCL-00023`, `VRL-00050`.
+- **Evidência:**
+
+| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
+|---|---|---|---|
+| `VRL-00014` | GOLD | Gold Energy | Goldenergy |
+| … | … | … | +10 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GOLD)) |
+- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
+
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 4 de 20 linhas de conector (20,0%). Exemplos: `01a22cc4-24f9-705d-815e-107315549c06`, `VRL-00072`, `01a22cc4-253d-72e4-b121-d9e7d38a6a0b`, `01a22cfe-3f3b-711c-ba7a-b431198ec860`, `VRL-00073`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `01a22cc4-24f9-705d-815e-107315549c06` | `VRL-00072` | iec62196T2COMBO |
+| `01a22cc4-253d-72e4-b121-d9e7d38a6a0b` | `VRL-00072` | iec62196T2COMBO |
+| `01a22cfe-3f3b-711c-ba7a-b431198ec860` | `VRL-00073` | iec62196T2 |
+| `01a22cfe-3f6b-7318-a434-dfd21dfa70b2` | `VRL-00073` | iec62196T2 |
+- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-FCTO"></a>
+
+<details>
+<summary><b>FCTO — Iberdrola | BP Pulse (339 sites, 795 pontos)</b> · 4 MÉDIO, 2 CRÍTICO, 2 BAIXO</summary>
+
+### [CRÍTICO] Teto de potência da tomada AC excedido
+- **Regra:** `max_power_w` acima do teto da família: domestic 7,4 kW; CEE/`iec60309x2*` 125 kW; `iec62196T1`/`yazaki` 20 kW; `iec62196T2` 50 kW; `iec62196T3*` 25 kW.
+- **Afetados:** 1 de 795 linhas de conector (0,1%). Exemplos: `752`, `VFX-00152`, `751`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | P | teto |
+|---|---|---|---|---|---|
+| `752` | `VFX-00152` | domesticG | mode4DC | 1000 kW | 7,40 kW |
+- **Veredito:** impossível — a tomada AC não debita acima do teto da família; o valor é, quase sempre, a potência do posto.
+
+### [CRÍTICO] Conector incompatível com o modo de carga
+- **Regra:** tipos só-DC (`chademo`, `iec62196T1COMBO`, `iec62196T2COMBO`, `pantograph*`) em `mode1*`/`mode2*`/`mode3*`, ou tipos só-AC (`domestic*`, `cee*`, `iec60309x2*`, `iec62196T1`, `yazaki`, `iec62196T2`, `iec62196T3*`) em `mode4DC`/`ccs`.
+- **Afetados:** 1 de 795 linhas de conector (0,1%). Exemplos: `752`, `VFX-00152`, `751`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | formato | P |
+|---|---|---|---|---|---|
+| `752` | `VFX-00152` | domesticG | mode4DC | cableMode3 | 1000 kW |
+- **Veredito:** impossível — a tomada não suporta o modo declarado.
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 414 de 795 linhas de conector (52,1%). Exemplos: `445`, `STS-00026`, `447`, `101`, `ACB-00033`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `445` | `STS-00026` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 130 kW | 0,26 |
+| `447` | `STS-00026` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 130 kW | 0,26 |
+| `101` | `ACB-00033` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
+| `102` | `ACB-00034` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
+| `104` | `ACB-00034` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
+| `105` | `ACB-00046` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
+| `107` | `ACB-00046` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
+| `108` | `ACB-00047` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
+| `110` | `ACB-00047` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
+| … | … | … | … | … | +405 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
+- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+### [MÉDIO] Corrente de 600 A declarada
+- **Regra:** `max_current = 600 A`, valor cru já observado como placeholder em conectores DC.
+- **Afetados:** 26 de 795 linhas de conector (3,3%). Exemplos: `465`, `SXL-00076`, `466`, `467`, `SXL-00077`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | V | I (A) | P |
+|---|---|---|---|---|---|
+| `465` | `SXL-00076` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `466` | `SXL-00076` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `467` | `SXL-00077` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `468` | `SXL-00077` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `751` | `VFX-00152` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `754` | `VFX-00153` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `755` | `VFX-00154` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `756` | `VFX-00154` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| `757` | `VFX-00155` | iec62196T2COMBO | 1000 | 600 | 600 kW |
+| … | … | … | … | … | +17 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
+- **Veredito:** suspeito — 600 A é a corrente máxima teórica do padrão, não a do equipamento instalado.
+
+### [MÉDIO] Teto de potência da tomada DC excedido
+- **Regra:** `chademo` 400 kW; `iec62196T1COMBO`/`iec62196T2COMBO`/`tesla*` 500 kW; `pantograph*` 1500 kW.
+- **Afetados:** 26 de 795 linhas de conector (3,3%). Exemplos: `465`, `SXL-00076`, `466`, `467`, `SXL-00077`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | P | teto |
+|---|---|---|---|---|---|
+| `465` | `SXL-00076` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
+| `466` | `SXL-00076` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
+| `467` | `SXL-00077` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
+| `468` | `SXL-00077` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
+| `751` | `VFX-00152` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
+| `754` | `VFX-00153` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
+| `755` | `VFX-00154` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
+| `756` | `VFX-00154` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
+| `757` | `VFX-00155` | iec62196T2COMBO | mode4DC | 600 kW | 500 kW |
+| … | … | … | … | … | +17 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
+- **Veredito:** suspeito — acima do que a tomada DC debita em Portugal; pode ser a potência do posto ou um erro de introdução.
+
+### [MÉDIO] CP4 incoerente com a cidade
+- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
+- **Afetados:** 3 de 339 sites (0,9%). Exemplos: `LRA-00127`, `BRR-00150`, `BRR-00151`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade | cidade modal do CP4 |
+|---|---|---|---|
+| `LRA-00127` | 2495-183 | Leiria | Ourém |
+| `BRR-00150` | 2835-315 | Barreiro | Moita |
+| `BRR-00151` | 2835-315 | Barreiro | Moita |
+- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
+
+### [BAIXO] Grafias fragmentadas do operador
+- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
+- **Afetados:** 339 de 339 sites (100,0%). Exemplos: `GDL-00017`, `LRA-00117`, `BJA-00031`.
+- **Evidência:**
+
+| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
+|---|---|---|---|
+| `GDL-00017` | FCTO | Iberdrola \| BP Pulse | Iberdrola \| bp pulse |
+| … | … | … | +338 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
+- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
+
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 137 de 795 linhas de conector (17,2%). Exemplos: `629`, `CTB-00081`, `630`, `673`, `STB-00124`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `629` | `CTB-00081` | iec62196T2COMBO |
+| `630` | `CTB-00081` | iec62196T2COMBO |
+| `673` | `STB-00124` | iec62196T2COMBO |
+| `674` | `STB-00124` | iec62196T2COMBO |
+| `675` | `STB-00125` | iec62196T2COMBO |
+| `676` | `STB-00125` | iec62196T2COMBO |
+| `677` | `STB-00126` | iec62196T2COMBO |
+| `678` | `STB-00126` | iec62196T2COMBO |
+| `679` | `MTJ-00136` | iec62196T2COMBO |
+| … | … | +128 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
+- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
 
 [↑ índice](#indice)
 
@@ -2097,8 +2211,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>KLCS — KLC (88 sites, 109 pontos)</b> · 2 MÉDIO, 1 CRÍTICO, 1 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 1 de 109 linhas de conector (0,9%). Exemplos: `331`, `LSB-01565`, `PT*KLS*E281*1`, `KLS-LSB-01565`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 1 de 109 linhas de conector (0,9%). Exemplos: `331`, `LSB-01565`, `KLS-LSB-01565`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -2106,19 +2220,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `331` | `LSB-01565` | iec62196T2 | mode3AC3p | 230 V / 11 A / 7,40 kW | 1,69 |
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
-### [MÉDIO] CP4 incoerente com a cidade
-- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 1 de 88 sites (1,1%). Exemplos: `FAR-00100`, `KLS-FAR-00100`, `FAR-00100-01`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade | cidade modal do CP4 |
-|---|---|---|---|
-| `FAR-00100` | 8950-191 | Faro | Castro Marim |
-- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
-
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 1 de 109 linhas de conector (0,9%). Exemplos: `CLB-00010-01`, `CLB-00010`, `PT*KLS*E*CLB*00010*01`, `KLS-CLB-00010`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 1 de 109 linhas de conector (0,9%). Exemplos: `CLB-00010-01`, `CLB-00010`, `KLS-CLB-00010`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -2126,9 +2230,19 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `CLB-00010-01` | `CLB-00010` | iec62196T2 | mode3AC3p | 400 V / 32 A / 7,40 kW | 0,33 |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 11 de 109 linhas de conector (10,1%). Exemplos: `SRP-00009-01`, `SRP-00009`, `PT*KLS*E*SRP*00009*01`, `KLS-SRP-00009`, `SRP-00010-01`.
+### [MÉDIO] CP4 incoerente com a cidade
+- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
+- **Afetados:** 1 de 88 sites (1,1%). Exemplos: `FAR-00100`, `OER-00150-1`, `OER-00150`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade | cidade modal do CP4 |
+|---|---|---|---|
+| `FAR-00100` | 8950-191 | Faro | Castro Marim |
+- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
+
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 11 de 109 linhas de conector (10,1%). Exemplos: `SRP-00009-01`, `SRP-00009`, `SRP-00010-01`, `SRP-00010`, `FAR-00100-01`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -2155,8 +2269,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>EVIO — EVIO - Electrical Mobility (20 sites, 31 pontos)</b> · 1 CRÍTICO, 1 MÉDIO, 1 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 1 de 31 linhas de conector (3,2%). Exemplos: `TNV-00029-01`, `TNV-00029`, `PT*EVI*E*TNV*00029*01`, `EVI-TNV-00029`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 1 de 31 linhas de conector (3,2%). Exemplos: `TNV-00029-01`, `TNV-00029`, `EVI-TNV-00029`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -2165,8 +2279,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 7 de 31 linhas de conector (22,6%). Exemplos: `ETZ-00029-01`, `ETZ-00029`, `PT*EVI*E*ETZ*00029*01`, `EVI-ETZ-00029`, `ETZ-00029-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 7 de 31 linhas de conector (22,6%). Exemplos: `ETZ-00029-01`, `ETZ-00029`, `ETZ-00029-02`, `ETZ-00030-01`, `ETZ-00030`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -2180,9 +2294,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `PRT-00365-1` | `PRT-00365` | iec62196T2 | mode3AC3p | 230 V / 32 A / 7,40 kW | 0,58 |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 5 de 31 linhas de conector (16,1%). Exemplos: `OER-00298-1`, `OER-00298`, `PT*EVI*EOER*00298*1`, `EVI-OER-00298`, `OER-00299-1`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 5 de 31 linhas de conector (16,1%). Exemplos: `OER-00298-1`, `OER-00298`, `OER-00299-1`, `OER-00299`, `MTS-00211-1`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -2198,47 +2312,6 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 </details>
 
-<a id="opc-NRGS"></a>
-
-<details>
-<summary><b>NRGS — Original Sunenergy, Lda (7 sites, 16 pontos)</b> · 2 MÉDIO, 1 CRÍTICO</summary>
-
-### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 3 de 16 linhas de conector (18,8%). Exemplos: `MDB-00004-03`, `MDB-00004`, `PT*NRG*E*MDB*00004*03`, `NRG-MDB-00004`, `MDB-00004-04`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `MDB-00004-03` | `MDB-00004` | iec60309x2single16 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `MDB-00004-04` | `MDB-00004` | iec60309x2single16 | mode3AC3p | 230 V / 32 A / 22 kW | 1,73 |
-| `GRD-00021-02` | `GRD-00021` | chademo | mode4DC | 500 V / 150 A / 100 kW | 1,33 |
-- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
-
-### [MÉDIO] CP4 incoerente com a cidade
-- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 1 de 7 sites (14,3%). Exemplos: `VRL-00016`, `NRG-VRL-00016`, `VRL-00016-01`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade | cidade modal do CP4 |
-|---|---|---|---|
-| `VRL-00016` | 2965-557 | Vila Real | Palmela |
-- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 1 de 16 linhas de conector (6,2%). Exemplos: `PLM-00025-02`, `PLM-00025`, `PT*NRG*E*PLM*00025*02`, `NRG-PLM-00025`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `PLM-00025-02` | `PLM-00025` | chademo | mode4DC | 920 V / 200 A / 120 kW | 0,65 |
-- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
-
-[↑ índice](#indice)
-
-</details>
-
 <a id="opc-ALFA"></a>
 
 <details>
@@ -2246,7 +2319,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [CRÍTICO] Conector duplicado no mesmo ponto
 - **Regra:** mesma chave `(site_id, point_id, connector_type)` repetida em mais de uma linha.
-- **Afetados:** 1 chave duplicada (2 linhas) de 25 pontos (8,0%). Exemplos: `FLG-00022-01`, `FLG-00022`, `PT*ALF*E*FLG*00022*01`, `ALF-FLG-00022`.
+- **Afetados:** 1 de 25 pontos (4,0%). Exemplos: `FLG-00022-01`, `FLG-00022`, `ALF-FLG-00022`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | linhas |
@@ -2255,14 +2328,43 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — chave duplicada; duas linhas para o mesmo conector.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 2 de 26 linhas de conector (7,7%). Exemplos: `AND-00014-01`, `AND-00014`, `PT*ALF*E*AND*00014*01`, `ALF-AND-00014`, `AND-00014-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 2 de 26 linhas de conector (7,7%). Exemplos: `AND-00014-01`, `AND-00014`, `AND-00014-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
 |---|---|---|---|---|---|
 | `AND-00014-01` | `AND-00014` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 40 kW | 0,20 |
 | `AND-00014-02` | `AND-00014` | iec62196T2COMBO | mode4DC | 1000 V / 200 A / 40 kW | 0,20 |
+- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-PARI"></a>
+
+<details>
+<summary><b>PARI — Parinox Energia (7 sites, 8 pontos)</b> · 1 CRÍTICO, 1 MÉDIO</summary>
+
+### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 1 de 8 linhas de conector (12,5%). Exemplos: `VFX-00165-01`, `VFX-00165`, `PAR-VFX-00165`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `VFX-00165-01` | `VFX-00165` | iec62196T2COMBO | mode4DC | 400 V / 50 A / 30 kW | 1,50 |
+- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 1 de 8 linhas de conector (12,5%). Exemplos: `AGD-00040-01`, `AGD-00040`, `PAR-AGD-00040`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `AGD-00040-01` | `AGD-00040` | iec62196T2COMBO | mode4DC | 1000 V / 50 A / 30 kW | 0,60 |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
 
 [↑ índice](#indice)
@@ -2276,7 +2378,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [CRÍTICO] Conector duplicado no mesmo ponto
 - **Regra:** mesma chave `(site_id, point_id, connector_type)` repetida em mais de uma linha.
-- **Afetados:** 1 chave duplicada (2 linhas) de 10 pontos (20,0%). Exemplos: `TVR-00024-01`, `TVR-00024`, `PT*EGR*E*TVR*00024*01`, `EGR-TVR-00024`.
+- **Afetados:** 1 de 10 pontos (10,0%). Exemplos: `TVR-00024-01`, `TVR-00024`, `EGR-TVR-00024`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | linhas |
@@ -2288,43 +2390,14 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 </details>
 
-<a id="opc-PARI"></a>
-
-<details>
-<summary><b>PARI — Parinox Energia (7 sites, 8 pontos)</b> · 1 CRÍTICO, 1 MÉDIO</summary>
-
-### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25`.
-- **Afetados:** 1 de 8 linhas de conector (12,5%). Exemplos: `VFX-00165-01`, `VFX-00165`, `PT*PAR*E*VFX*00165*01`, `PAR-VFX-00165`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `VFX-00165-01` | `VFX-00165` | iec62196T2COMBO | mode4DC | 400 V / 50 A / 30 kW | 1,50 |
-- **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 1 de 8 linhas de conector (12,5%). Exemplos: `AGD-00040-01`, `AGD-00040`, `PT*PAR*E*AGD*00040*01`, `PAR-AGD-00040`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `AGD-00040-01` | `AGD-00040` | iec62196T2COMBO | mode4DC | 1000 V / 50 A / 30 kW | 0,60 |
-- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
-
-[↑ índice](#indice)
-
-</details>
-
 <a id="opc-MOTA"></a>
 
 <details>
 <summary><b>MOTA — Mota-Engil Renewing (203 sites, 368 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 186 de 368 linhas de conector (50,5%). Exemplos: `CBC-00021-02`, `CBC-00021`, `PT*MOT*E*CBC*00021*02`, `MOT-CBC-00021`, `GDM-00054-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 186 de 368 linhas de conector (50,5%). Exemplos: `CBC-00021-02`, `CBC-00021`, `GDM-00054-02`, `GDM-00054`, `GMR-00142-01`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -2341,9 +2414,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | … | … | … | … | … | +177 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-MOTA)) |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 25 de 368 linhas de conector (6,8%). Exemplos: `VNG-00257-01`, `VNG-00257`, `PT*MOT*E*VNG*00257*01`, `MOT-VNG-00257`, `VNG-00258-01`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 25 de 368 linhas de conector (6,8%). Exemplos: `VNG-00257-01`, `VNG-00257`, `VNG-00258-01`, `VNG-00258`, `VNG-00258-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -2370,8 +2443,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>HELX — Helexia II Energy Services, Lda. (238 sites, 457 pontos)</b> · 2 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 168 de 457 linhas de conector (36,8%). Exemplos: `OBD-00010-01`, `OBD-00010`, `PT*HLX*E*OBD*00010*01`, `HLX-OBD-00010`, `STR-00046-01`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 168 de 457 linhas de conector (36,8%). Exemplos: `OBD-00010-01`, `OBD-00010`, `STR-00046-01`, `STR-00046`, `OBD-00013-01`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -2390,7 +2463,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 5 de 238 sites (2,1%). Exemplos: `ALB-00003`, `HLX-ALB-00003`, `ALB-00003-01`, `STB-00076`, `HLX-STB-00076`.
+- **Afetados:** 5 de 238 sites (2,1%). Exemplos: `ALB-00003`, `STB-00076`, `STB-00078`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -2402,9 +2475,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `BRG-00146` | 4400-625 | Braga | Vila Nova de Gaia |
 - **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 17 de 457 linhas de conector (3,7%). Exemplos: `NLS-00012-01`, `NLS-00012`, `PT*HLX*E*NLS*00012*01`, `HLX-NLS-00012`, `NLS-00012-02`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 17 de 457 linhas de conector (3,7%). Exemplos: `NLS-00012-01`, `NLS-00012`, `NLS-00012-02`, `CHV-00035-01`, `CHV-00035`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -2431,8 +2504,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>PRIO — Prio.E Mobility Solutions, Lda (162 sites, 294 pontos)</b> · 2 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 126 de 321 linhas de conector (39,3%). Exemplos: `BRR-00159-01`, `BRR-00159`, `PT*PRI*E*BRR*00159*01`, `PRI-BRR-00159`, `BRR-00159-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 126 de 321 linhas de conector (39,3%). Exemplos: `BRR-00159-01`, `BRR-00159`, `BRR-00159-02`, `GMR-00168-01`, `GMR-00168`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -2451,7 +2524,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 10 de 162 sites (6,2%). Exemplos: `OBD-00019`, `PRI-OBD-00019`, `OBD-00019-01`, `OBD-00020`, `PRI-OBD-00020`.
+- **Afetados:** 10 de 162 sites (6,2%). Exemplos: `OBD-00019`, `OBD-00020`, `STB-00032`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -2468,9 +2541,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `VCT-00075` | 4990-075 | Viana do Castelo | Ponte de Lima |
 - **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 2 de 321 linhas de conector (0,6%). Exemplos: `VIS-00136-01`, `VIS-00136`, `PT*PRI*E*VIS*00136*01`, `PRI-VIS-00136`, `VIS-00136-02`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 2 de 321 linhas de conector (0,6%). Exemplos: `VIS-00136-01`, `VIS-00136`, `VIS-00136-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -2490,7 +2563,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 1 de 73 sites (1,4%). Exemplos: `RGR-00003`, `SEG-RGR-00003`, `RGR-00003-01`.
+- **Afetados:** 1 de 73 sites (1,4%). Exemplos: `RGR-00003`, `AGH-00003-01`, `AGH-00003`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -2500,13 +2573,92 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [BAIXO] Grafias fragmentadas do operador
 - **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 73 de 73 sites (100,0%). Exemplos: `AGH-00003`, `PDL-00007`, `VFC-00001`, `VPT-00004`, `SCG-00002`.
+- **Afetados:** 73 de 73 sites (100,0%). Exemplos: `AGH-00003`, `PDL-00007`, `VFC-00001`.
 - **Evidência:**
 
 | site_external_id | operator_id | operator_name | outras grafias do mesmo id |
 |---|---|---|---|
-| `AGH-00003` | `SEGM` | SEGMA - Serviços de Engenharia Gestão e Manutenção Lda | SEGMA – Serviços de Engenharia Gestão e Manutenção Lda; Segma |
+| `AGH-00003` | SEGM | SEGMA - Serviços de Engenharia Gestão e Manutenção Lda | SEGMA – Serviços de Engenharia Gestão e Manutenção Lda; Segma |
+| … | … | … | +72 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md)) |
 - **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-HIGH"></a>
+
+<details>
+<summary><b>HIGH — HighGreenPower (47 sites, 49 pontos)</b> · 4 BAIXO, 1 MÉDIO</summary>
+
+### [MÉDIO] CP4 incoerente com a cidade
+- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
+- **Afetados:** 1 de 47 sites (2,1%). Exemplos: `VNG-HOTEL-REBELLO-00131`, `LRA-00036-01`, `LRA-00036`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade | cidade modal do CP4 |
+|---|---|---|---|
+| `VNG-HOTEL-REBELLO-00131` | 4400-245 | Vila Nova de Gais | Vila Nova de Gaia |
+- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
+
+### [BAIXO] Grafias fragmentadas do operador
+- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
+- **Afetados:** 47 de 47 sites (100,0%). Exemplos: `LRA-00036`, `VLG-00030`, `VLG-00031`.
+- **Evidência:**
+
+| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
+|---|---|---|---|
+| `LRA-00036` | HIGH | High Green Power, Unipessoal Lda. | HighGreenPower |
+| … | … | … | +46 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md)) |
+- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
+
+### [BAIXO] `brands_accepted` vazio
+- **Regra:** `brands_accepted` vazio ou nulo.
+- **Afetados:** 25 de 50 linhas de conector (50,0%). Exemplos: `254`, `LRA-HOTEL-EUROSOL-C01`, `162`, `VRS-HOTEL-ROBINSON-C01`, `160`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `254` | `LRA-HOTEL-EUROSOL-C01` | iec62196T2 |
+| `162` | `VRS-HOTEL-ROBINSON-C01` | iec62196T2 |
+| `160` | `VRS-HOTEL-ROBINSON-C02` | iec62196T2 |
+| `175` | `VRS-HOTEL-MONTE-REI-C01` | iec62196T2 |
+| `183` | `PTM-OCEANO-ATLANTICO-APT-C01` | iec62196T2 |
+| `184` | `PTM-OCEANO-ATLANTICO-APT-C02` | iec62196T2 |
+| `189` | `MCN-HOTEL-CASAL_SILVA-C01` | iec62196T2 |
+| `190` | `MCN-HOTEL-CASAL_SILVA-C02` | iec62196T2 |
+| `202` | `FAR-HOTEL-OCCIDENTAL-FARO-C01` | iec62196T2 |
+| … | … | +16 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md)) |
+- **Veredito:** metadado em falta — a lista é global CEME e não discrimina o operador.
+
+### [BAIXO] `site_external_id` fora do padrão operador-código-número
+- **Regra:** `site_external_id` que não casa `^[A-Z]{2,5}-[A-Z0-9]+-?\d+$`; exclui os ids numéricos/sem prefixo do CONT, que são a limitação documentada.
+- **Afetados:** 24 de 47 sites (51,1%). Exemplos: `LRA-HOTEL-EUROSOL-C01`, `VRS-HOTEL-ROBINSON-C01`, `VRS-HOTEL-ROBINSON-C02`.
+- **Evidência:**
+
+| site_external_id | operator_id | formato |
+|---|---|---|
+| `LRA-HOTEL-EUROSOL-C01` | HIGH | fora do padrão |
+| `VRS-HOTEL-ROBINSON-C01` | HIGH | fora do padrão |
+| `VRS-HOTEL-ROBINSON-C02` | HIGH | fora do padrão |
+| `VRS-HOTEL-MONTE-REI-C01` | HIGH | fora do padrão |
+| `PTM-OCEANO-ATLANTICO-APT-C01` | HIGH | fora do padrão |
+| `PTM-OCEANO-ATLANTICO-APT-C02` | HIGH | fora do padrão |
+| `MCN-HOTEL-CASAL_SILVA-C01` | HIGH | fora do padrão |
+| `MCN-HOTEL-CASAL_SILVA-C02` | HIGH | fora do padrão |
+| `FAR-HOTEL-OCCIDENTAL-FARO-C01` | HIGH | fora do padrão |
+| … | … | +15 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md)) |
+- **Veredito:** metadado duvidoso — formato fora do padrão; não impede o carregamento.
+
+### [BAIXO] `postcode` em falta
+- **Regra:** `postcode` vazio ou nulo.
+- **Afetados:** 1 de 47 sites (2,1%). Exemplos: `VRS-HOTEL-MONTE-REI-C02`, `LRA-00036-01`, `LRA-00036`.
+- **Evidência:**
+
+| site_external_id | cidade | postcode |
+|---|---|---|
+| `VRS-HOTEL-MONTE-REI-C02` | Vila Real de Santo António | — |
+- **Veredito:** suspeito — metadado em falta; não impede o carregamento.
 
 [↑ índice](#indice)
 
@@ -2515,11 +2667,11 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <a id="opc-DTEI"></a>
 
 <details>
-<summary><b>DTEI — DTE, Instalacoes Especiais (86 sites, 203 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
+<summary><b>DTEI — DTE, Instalacoes Especiais (87 sites, 205 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 44 de 203 linhas de conector (21,7%). Exemplos: `AGD-00020-01`, `AGD-00020`, `PT*DTE*E*AGD*00020*01`, `DTE-AGD-00020`, `AGD-00020-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 46 de 205 linhas de conector (22,4%). Exemplos: `AGD-00020-01`, `AGD-00020`, `AGD-00020-02`, `AGD-00021-01`, `AGD-00021`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -2533,12 +2685,12 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `AGD-00023-02` | `AGD-00023` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 60 kW | 0,40 |
 | `AGD-00026-01` | `AGD-00026` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 60 kW | 0,40 |
 | `AGD-00026-02` | `AGD-00026` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 60 kW | 0,40 |
-| … | … | … | … | … | +35 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-DTEI)) |
+| … | … | … | … | … | +37 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-DTEI)) |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 16 de 203 linhas de conector (7,9%). Exemplos: `CVL-00059-01`, `CVL-00059`, `PT*DTE*E*CVL*00059*01`, `DTE-CVL-00059`, `CVL-00059-02`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 18 de 205 linhas de conector (8,8%). Exemplos: `CVL-00059-01`, `CVL-00059`, `CVL-00059-02`, `CVL-00059-03`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -2552,8 +2704,221 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `BMT-00006-01` | `BMT-00006` | iec62196T2 |
 | `BMT-00006-02` | `BMT-00006` | iec62196T2 |
 | `BMT-00007-01` | `BMT-00007` | iec62196T2 |
-| … | … | +7 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-DTEI)) |
+| … | … | +9 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-DTEI)) |
 - **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-IBRD"></a>
+
+<details>
+<summary><b>IBRD — Iberdrola Clientes Portugal, Unipessoal, Lda (197 sites, 392 pontos)</b> · 2 MÉDIO, 1 BAIXO</summary>
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 15 de 392 linhas de conector (3,8%). Exemplos: `LMG-00027-01`, `LMG-00027`, `LMG-00027-02`, `MTS-00037-01`, `MTS-00037`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `LMG-00027-01` | `LMG-00027` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW | 0,33 |
+| `LMG-00027-02` | `LMG-00027` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW | 0,33 |
+| `MTS-00037-01` | `MTS-00037` | chademo | mode4DC | 500 V / 120 A / 20 kW | 0,33 |
+| `MTS-00037-02` | `MTS-00037` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 20 kW | 0,33 |
+| `VNG-00207-01` | `VNG-00207` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW | 0,33 |
+| `VNG-00207-02` | `VNG-00207` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW | 0,33 |
+| `VPA-00005-01` | `VPA-00005` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW | 0,33 |
+| `VPA-00005-02` | `VPA-00005` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW | 0,33 |
+| `GDL-00077-01` | `GDL-00077` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 100 kW | 0,40 |
+| … | … | … | … | … | +6 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-IBRD)) |
+- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+### [MÉDIO] CP4 incoerente com a cidade
+- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
+- **Afetados:** 5 de 197 sites (2,5%). Exemplos: `GMR-00019`, `OER-00132`, `FLG-00004`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade | cidade modal do CP4 |
+|---|---|---|---|
+| `GMR-00019` | 8500-308 | Guimarães | Portimão |
+| `OER-00132` | 2735-521 | Oeiras | Sintra |
+| `FLG-00004` | 4440-452 | Felgueiras | Valongo |
+| `GDM-00037` | 4850-403 | Gondomar | Vieira do Minho |
+| `OER-00257` | 2735-521 | Oeiras | Sintra |
+- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
+
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 36 de 392 linhas de conector (9,2%). Exemplos: `BRG-00171-01`, `BRG-00171`, `BRG-00171-02`, `MTA-00102-01`, `MTA-00102`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `BRG-00171-01` | `BRG-00171` | iec62196T2 |
+| `BRG-00171-02` | `BRG-00171` | iec62196T2 |
+| `MTA-00102-01` | `MTA-00102` | iec62196T2 |
+| `MTA-00102-02` | `MTA-00102` | iec62196T2 |
+| `PNF-00065-01` | `PNF-00065` | iec62196T2 |
+| `PNF-00065-02` | `PNF-00065` | iec62196T2 |
+| `BCL-00051-01` | `BCL-00051` | iec62196T2 |
+| `BCL-00051-02` | `BCL-00051` | iec62196T2 |
+| `VRL-00065-01` | `VRL-00065` | iec62196T2 |
+| … | … | +27 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-IBRD)) |
+- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-REMO"></a>
+
+<details>
+<summary><b>REMO — REMO (16 sites, 38 pontos)</b> · 2 MÉDIO</summary>
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 38 de 38 linhas de conector (100,0%). Exemplos: `BCL-00050-01`, `BCL-00050`, `CNF-00009-01`, `CNF-00009`, `CNF-00009-02`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `BCL-00050-01` | `BCL-00050` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 120 kW | 0,24 |
+| `CNF-00009-01` | `CNF-00009` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 60 kW | 0,24 |
+| `CNF-00009-02` | `CNF-00009` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 60 kW | 0,24 |
+| `CNF-00010-01` | `CNF-00010` | iec62196T2COMBO | mode4DC | 1000 V / 400 A / 120 kW | 0,30 |
+| `CNF-00010-02` | `CNF-00010` | iec62196T2COMBO | mode4DC | 1000 V / 400 A / 120 kW | 0,30 |
+| `GMR-00167-01` | `GMR-00167` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
+| `GMR-00167-02` | `GMR-00167` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
+| `MNC-00015-01` | `MNC-00015` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
+| `MNC-00015-02` | `MNC-00015` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
+| … | … | … | … | … | +29 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REMO)) |
+- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+### [MÉDIO] CP4 incoerente com a cidade
+- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
+- **Afetados:** 1 de 16 sites (6,2%). Exemplos: `AMT-00043`, `FLG-00030-01`, `FLG-00030`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade | cidade modal do CP4 |
+|---|---|---|---|
+| `AMT-00043` | 4615-669 | Amarante | Felgueiras |
+- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-LOUL"></a>
+
+<details>
+<summary><b>LOUL — Loulé Concelho Global, EM (33 sites, 70 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 3 de 70 linhas de conector (4,3%). Exemplos: `LLE-00196-01`, `LLE-00196`, `LLE-00058-03`, `LLE-00058`, `LLE-00196-02`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `LLE-00196-01` | `LLE-00196` | iec62196T2COMBO | mode4DC | 900 V / 250 A / 100 kW | 0,44 |
+| `LLE-00058-03` | `LLE-00058` | iec62196T2 | mode3AC3p | 400 V / 125 A / 43 kW | 0,50 |
+| `LLE-00196-02` | `LLE-00196` | chademo | mode4DC | 500 V / 200 A / 50 kW | 0,50 |
+- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+### [BAIXO] Grafias fragmentadas do operador
+- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
+- **Afetados:** 33 de 33 sites (100,0%). Exemplos: `LLE-00068`, `LLE-00043`, `LLE-00022`.
+- **Evidência:**
+
+| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
+|---|---|---|---|
+| `LLE-00068` | LOUL | Loulé Concelho Global | Loulé Concelho Global, EM |
+| … | … | … | +32 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-LOUL)) |
+- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-ENBL"></a>
+
+<details>
+<summary><b>ENBL — Enable Mobility Solutions, S.A. (24 sites, 53 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 24 de 53 linhas de conector (45,3%). Exemplos: `AVR-00101-01`, `AVR-00101`, `AVR-00101-02`, `AVR-00102-01`, `AVR-00102`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `AVR-00101-01` | `AVR-00101` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
+| `AVR-00101-02` | `AVR-00101` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
+| `AVR-00102-01` | `AVR-00102` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
+| `AVR-00102-02` | `AVR-00102` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
+| `AVR-00103-01` | `AVR-00103` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
+| `AVR-00103-02` | `AVR-00103` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
+| `AVR-00104-01` | `AVR-00104` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
+| `AVR-00104-02` | `AVR-00104` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
+| `ODV-00054-01` | `ODV-00054` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 150 kW | 0,43 |
+| … | … | … | … | … | +15 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ENBL)) |
+- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 2 de 53 linhas de conector (3,8%). Exemplos: `SNT-00237-01`, `SNT-00237`, `SNT-00237-02`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `SNT-00237-01` | `SNT-00237` | iec62196T2COMBO |
+| `SNT-00237-02` | `SNT-00237` | iec62196T2COMBO |
+- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-GENJ"></a>
+
+<details>
+<summary><b>GENJ — Generation Journey Lda (21 sites, 41 pontos)</b> · 2 MÉDIO, 1 BAIXO</summary>
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 3 de 41 linhas de conector (7,3%). Exemplos: `GMR-00103-01`, `GMR-00103`, `GMR-00103-02`, `GMR-00104-1`, `GMR-00104`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
+|---|---|---|---|---|---|
+| `GMR-00103-01` | `GMR-00103` | iec62196T2 | mode2AC1p | 240 V / 50 A / 7,40 kW | 0,62 |
+| `GMR-00103-02` | `GMR-00103` | iec62196T2 | mode2AC1p | 240 V / 50 A / 7,40 kW | 0,62 |
+| `GMR-00104-1` | `GMR-00104` | iec62196T2 | mode2AC1p | 240 V / 50 A / 7,40 kW | 0,62 |
+- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+### [MÉDIO] CP4 incoerente com a cidade
+- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
+- **Afetados:** 2 de 21 sites (9,5%). Exemplos: `GMR-00078`, `GMR-00098`, `GMR-00075-01`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade | cidade modal do CP4 |
+|---|---|---|---|
+| `GMR-00078` | 4815-137 | Guimarães | Vizela |
+| `GMR-00098` | 4765-527 | Guimarães | Vila Nova de Famalicão |
+- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
+
+### [BAIXO] Grafias fragmentadas do operador
+- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
+- **Afetados:** 21 de 21 sites (100,0%). Exemplos: `GMR-00075`, `GMR-00077`, `GMR-00085`.
+- **Evidência:**
+
+| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
+|---|---|---|---|
+| `GMR-00075` | GENJ | Generation Journey | Generation Journey Lda |
+| … | … | … | +20 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GENJ)) |
+- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
 
 [↑ índice](#indice)
 
@@ -2564,28 +2929,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <details>
 <summary><b>VIAV — Via Verde Transição Energética, S.A. (12 sites, 29 pontos)</b> · 3 MÉDIO, 1 BAIXO</summary>
 
-### [MÉDIO] Corrente de 600 A declarada
-- **Regra:** `max_current = 600 A`, valor cru já observado como placeholder em conectores DC.
-- **Afetados:** 18 de 29 linhas de conector (62,1%). Exemplos: `615`, `OER-00285`, `PT*VIA*EOER-00285-615`, `VIA-OER-00285`, `616`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | V | I (A) | P |
-|---|---|---|---|---|---|
-| `615` | `OER-00285` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `616` | `OER-00285` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `617` | `OER-00286` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `618` | `OER-00286` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `619` | `OER-00287` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `620` | `OER-00287` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `651` | `TRF-00023` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `653` | `TRF-00023` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| `654` | `TRF-00024` | iec62196T2COMBO | 1000 | 600 | 400 kW |
-| … | … | … | … | … | +9 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-VIAV)) |
-- **Veredito:** suspeito — 600 A é a corrente máxima teórica do padrão, não a do equipamento instalado.
-
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 18 de 29 linhas de conector (62,1%). Exemplos: `615`, `OER-00285`, `PT*VIA*EOER-00285-615`, `VIA-OER-00285`, `616`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 18 de 29 linhas de conector (62,1%). Exemplos: `615`, `OER-00285`, `616`, `617`, `OER-00286`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -2602,9 +2948,28 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | … | … | … | … | … | +9 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-VIAV)) |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
 
+### [MÉDIO] Corrente de 600 A declarada
+- **Regra:** `max_current = 600 A`, valor cru já observado como placeholder em conectores DC.
+- **Afetados:** 18 de 29 linhas de conector (62,1%). Exemplos: `615`, `OER-00285`, `616`, `617`, `OER-00286`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada | V | I (A) | P |
+|---|---|---|---|---|---|
+| `615` | `OER-00285` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `616` | `OER-00285` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `617` | `OER-00286` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `618` | `OER-00286` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `619` | `OER-00287` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `620` | `OER-00287` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `651` | `TRF-00023` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `653` | `TRF-00023` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| `654` | `TRF-00024` | iec62196T2COMBO | 1000 | 600 | 400 kW |
+| … | … | … | … | … | +9 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-VIAV)) |
+- **Veredito:** suspeito — 600 A é a corrente máxima teórica do padrão, não a do equipamento instalado.
+
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 4 de 12 sites (33,3%). Exemplos: `OER-00285`, `VIA-OER-00285`, `615`, `OER-00286`, `VIA-OER-00286`.
+- **Afetados:** 4 de 12 sites (33,3%). Exemplos: `OER-00285`, `OER-00286`, `OER-00287`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -2615,9 +2980,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `OER-00288` | 2870-000 | Oeiras | Montijo |
 - **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 14 de 29 linhas de conector (48,3%). Exemplos: `651`, `TRF-00023`, `PT*VIA*ETRF-00023-651`, `VIA-TRF-00023`, `652`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 14 de 29 linhas de conector (48,3%). Exemplos: `651`, `TRF-00023`, `652`, `653`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -2638,212 +3003,29 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 </details>
 
-<a id="opc-IBRD"></a>
+<a id="opc-ZUNP"></a>
 
 <details>
-<summary><b>IBRD — Iberdrola Clientes Portugal, Unipessoal, Lda (195 sites, 388 pontos)</b> · 2 MÉDIO, 1 BAIXO</summary>
+<summary><b>ZUNP — Zunder Portugal (13 sites, 25 pontos)</b> · 1 BAIXO</summary>
 
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 15 de 388 linhas de conector (3,9%). Exemplos: `LMG-00027-01`, `LMG-00027`, `PT*IBD*E*LMG*00027*01`, `IBD-LMG-00027`, `LMG-00027-02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `LMG-00027-01` | `LMG-00027` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW | 0,33 |
-| `LMG-00027-02` | `LMG-00027` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW | 0,33 |
-| `MTS-00037-01` | `MTS-00037` | chademo | mode4DC | 500 V / 120 A / 20 kW | 0,33 |
-| `MTS-00037-02` | `MTS-00037` | iec62196T2COMBO | mode4DC | 500 V / 120 A / 20 kW | 0,33 |
-| `VNG-00207-01` | `VNG-00207` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW | 0,33 |
-| `VNG-00207-02` | `VNG-00207` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW | 0,33 |
-| `VPA-00005-01` | `VPA-00005` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW | 0,33 |
-| `VPA-00005-02` | `VPA-00005` | iec62196T2COMBO | mode4DC | 1000 V / 150 A / 50 kW | 0,33 |
-| `GDL-00077-01` | `GDL-00077` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 100 kW | 0,40 |
-| … | … | … | … | … | +6 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-IBRD)) |
-- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
-
-### [MÉDIO] CP4 incoerente com a cidade
-- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 5 de 195 sites (2,6%). Exemplos: `GMR-00019`, `IBD-GMR-00019`, `GMR-00019-01`, `OER-00132`, `IBD-OER-00132`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade | cidade modal do CP4 |
-|---|---|---|---|
-| `GMR-00019` | 8500-308 | Guimarães | Portimão |
-| `OER-00132` | 2735-521 | Oeiras | Sintra |
-| `FLG-00004` | 4440-452 | Felgueiras | Valongo |
-| `GDM-00037` | 4850-403 | Gondomar | Vieira do Minho |
-| `OER-00257` | 2735-521 | Oeiras | Sintra |
-- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
-
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 32 de 388 linhas de conector (8,2%). Exemplos: `BRG-00171-01`, `BRG-00171`, `PT*IBD*E*BRG*00171*01`, `IBD-BRG-00171`, `BRG-00171-02`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 24 de 25 linhas de conector (96,0%). Exemplos: `EPS-00041-01`, `EPS-00041`, `EPS-00041-02`, `EPS-00042-01`, `EPS-00042`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
 |---|---|---|
-| `BRG-00171-01` | `BRG-00171` | iec62196T2 |
-| `BRG-00171-02` | `BRG-00171` | iec62196T2 |
-| `MTA-00102-01` | `MTA-00102` | iec62196T2 |
-| `MTA-00102-02` | `MTA-00102` | iec62196T2 |
-| `PNF-00065-01` | `PNF-00065` | iec62196T2 |
-| `PNF-00065-02` | `PNF-00065` | iec62196T2 |
-| `BCL-00051-01` | `BCL-00051` | iec62196T2 |
-| `BCL-00051-02` | `BCL-00051` | iec62196T2 |
-| `VRL-00065-01` | `VRL-00065` | iec62196T2 |
-| … | … | +23 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-IBRD)) |
+| `EPS-00041-01` | `EPS-00041` | iec62196T2COMBO |
+| `EPS-00041-02` | `EPS-00041` | iec62196T2COMBO |
+| `EPS-00042-01` | `EPS-00042` | iec62196T2COMBO |
+| `EPS-00042-02` | `EPS-00042` | iec62196T2COMBO |
+| `MTS-00207-01` | `MTS-00207` | iec62196T2COMBO |
+| `MTS-00207-02` | `MTS-00207` | iec62196T2COMBO |
+| `MTS-00208-01` | `MTS-00208` | iec62196T2COMBO |
+| `MTS-00208-02` | `MTS-00208` | iec62196T2COMBO |
+| `MTS-00209-01` | `MTS-00209` | iec62196T2COMBO |
+| … | … | +15 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md)) |
 - **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-REMO"></a>
-
-<details>
-<summary><b>REMO — REMO (16 sites, 38 pontos)</b> · 2 MÉDIO</summary>
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 38 de 38 linhas de conector (100,0%). Exemplos: `BCL-00050-01`, `BCL-00050`, `PT*REM*E*BCL*00050*01`, `REM-BCL-00050`, `CNF-00009-01`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `BCL-00050-01` | `BCL-00050` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 120 kW | 0,24 |
-| `CNF-00009-01` | `CNF-00009` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 60 kW | 0,24 |
-| `CNF-00009-02` | `CNF-00009` | iec62196T2COMBO | mode4DC | 1000 V / 250 A / 60 kW | 0,24 |
-| `CNF-00010-01` | `CNF-00010` | iec62196T2COMBO | mode4DC | 1000 V / 400 A / 120 kW | 0,30 |
-| `CNF-00010-02` | `CNF-00010` | iec62196T2COMBO | mode4DC | 1000 V / 400 A / 120 kW | 0,30 |
-| `GMR-00167-01` | `GMR-00167` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
-| `GMR-00167-02` | `GMR-00167` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
-| `MNC-00015-01` | `MNC-00015` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
-| `MNC-00015-02` | `MNC-00015` | iec62196T2COMBO | mode4DC | 1000 V / 500 A / 150 kW | 0,30 |
-| … | … | … | … | … | +29 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REMO)) |
-- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
-
-### [MÉDIO] CP4 incoerente com a cidade
-- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 1 de 16 sites (6,2%). Exemplos: `AMT-00043`, `REM-AMT-00043`, `AMT-00043-01`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade | cidade modal do CP4 |
-|---|---|---|---|
-| `AMT-00043` | 4615-669 | Amarante | Felgueiras |
-- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-LOUL"></a>
-
-<details>
-<summary><b>LOUL — Loulé Concelho Global, EM (33 sites, 70 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 3 de 70 linhas de conector (4,3%). Exemplos: `LLE-00196-01`, `LLE-00196`, `PT*LCG*E*LLE*00196*01`, `LCG-LLE-00196`, `LLE-00058-03`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `LLE-00196-01` | `LLE-00196` | iec62196T2COMBO | mode4DC | 900 V / 250 A / 100 kW | 0,44 |
-| `LLE-00058-03` | `LLE-00058` | iec62196T2 | mode3AC3p | 400 V / 125 A / 43 kW | 0,50 |
-| `LLE-00196-02` | `LLE-00196` | chademo | mode4DC | 500 V / 200 A / 50 kW | 0,50 |
-- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
-
-### [BAIXO] Grafias fragmentadas do operador
-- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 33 de 33 sites (100,0%). Exemplos: `LLE-00068`, `LLE-00043`, `LLE-00022`, `LLE-00085`, `LLE-00057`.
-- **Evidência:**
-
-| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
-|---|---|---|---|
-| `LLE-00068` | `LOUL` | Loulé Concelho Global | Loulé Concelho Global, EM |
-- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-ENBL"></a>
-
-<details>
-<summary><b>ENBL — Enable Mobility Solutions, S.A. (24 sites, 53 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 24 de 53 linhas de conector (45,3%). Exemplos: `AVR-00101-01`, `AVR-00101`, `PT*ENB*E*AVR*00101*01`, `ENB-AVR-00101`, `AVR-00101-02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `AVR-00101-01` | `AVR-00101` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
-| `AVR-00101-02` | `AVR-00101` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
-| `AVR-00102-01` | `AVR-00102` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
-| `AVR-00102-02` | `AVR-00102` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
-| `AVR-00103-01` | `AVR-00103` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
-| `AVR-00103-02` | `AVR-00103` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
-| `AVR-00104-01` | `AVR-00104` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
-| `AVR-00104-02` | `AVR-00104` | iec62196T2COMBO | mode4DC | 1000 V / 375 A / 150 kW | 0,40 |
-| `ODV-00054-01` | `ODV-00054` | iec62196T2COMBO | mode4DC | 1000 V / 350 A / 150 kW | 0,43 |
-| … | … | … | … | … | +15 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ENBL)) |
-- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
-
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 2 de 53 linhas de conector (3,8%). Exemplos: `SNT-00237-01`, `SNT-00237`, `PT*ENB*E*SNT*00237*01`, `ENB-SNT-00237`, `SNT-00237-02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada |
-|---|---|---|
-| `SNT-00237-01` | `SNT-00237` | iec62196T2COMBO |
-| `SNT-00237-02` | `SNT-00237` | iec62196T2COMBO |
-- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-GENJ"></a>
-
-<details>
-<summary><b>GENJ — Generation Journey Lda (21 sites, 41 pontos)</b> · 2 MÉDIO, 1 BAIXO</summary>
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 3 de 41 linhas de conector (7,3%). Exemplos: `GMR-00103-01`, `GMR-00103`, `PT*GEN*E*GMR*00103*01`, `GEN-GMR-00103`, `GMR-00103-02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
-|---|---|---|---|---|---|
-| `GMR-00103-01` | `GMR-00103` | iec62196T2 | mode2AC1p | 240 V / 50 A / 7,40 kW | 0,62 |
-| `GMR-00103-02` | `GMR-00103` | iec62196T2 | mode2AC1p | 240 V / 50 A / 7,40 kW | 0,62 |
-| `GMR-00104-1` | `GMR-00104` | iec62196T2 | mode2AC1p | 240 V / 50 A / 7,40 kW | 0,62 |
-- **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
-
-### [MÉDIO] CP4 incoerente com a cidade
-- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 2 de 21 sites (9,5%). Exemplos: `GMR-00078`, `GEN-GMR-00078`, `GMR-00078-01`, `GMR-00098`, `GEN-GMR-00098`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade | cidade modal do CP4 |
-|---|---|---|---|
-| `GMR-00078` | 4815-137 | Guimarães | Vizela |
-| `GMR-00098` | 4765-527 | Guimarães | Vila Nova de Famalicão |
-- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
-
-### [BAIXO] Grafias fragmentadas do operador
-- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 21 de 21 sites (100,0%). Exemplos: `GMR-00075`, `GMR-00077`, `GMR-00085`, `GMR-00080`, `GMR-00074`.
-- **Evidência:**
-
-| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
-|---|---|---|---|
-| `GMR-00075` | `GENJ` | Generation Journey | Generation Journey Lda |
-- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
 
 [↑ índice](#indice)
 
@@ -2855,8 +3037,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>CIRC — Circuitos Energy Solutions, Lda. (12 sites, 22 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 4 de 22 linhas de conector (18,2%). Exemplos: `PRD-00007-01`, `PRD-00007`, `PT*CIR*E*PRD*00007*01`, `CIR-PRD-00007`, `MDB-00003-1`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 4 de 22 linhas de conector (18,2%). Exemplos: `PRD-00007-01`, `PRD-00007`, `MDB-00003-1`, `MDB-00003`, `PRD-00007-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -2869,12 +3051,53 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [BAIXO] Grafias fragmentadas do operador
 - **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 12 de 12 sites (100,0%). Exemplos: `LSB-00276`, `PRD-00005`, `PRD-00016`, `LSB-00275`, `MDB-00003`.
+- **Afetados:** 12 de 12 sites (100,0%). Exemplos: `LSB-00276`, `PRD-00005`, `PRD-00016`.
 - **Evidência:**
 
 | site_external_id | operator_id | operator_name | outras grafias do mesmo id |
 |---|---|---|---|
-| `LSB-00276` | `CIRC` | Circuitos Energy Solutions, Lda. | Circuitos de Inovação |
+| `LSB-00276` | CIRC | Circuitos Energy Solutions, Lda. | Circuitos de Inovação |
+| … | … | … | +11 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CIRC)) |
+- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-GREE"></a>
+
+<details>
+<summary><b>GREE — GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA (16 sites, 17 pontos)</b> · 1 BAIXO</summary>
+
+### [BAIXO] Grafias fragmentadas do operador
+- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
+- **Afetados:** 16 de 16 sites (100,0%). Exemplos: `OER-00153`, `OER-00154`, `OER-00146`.
+- **Evidência:**
+
+| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
+|---|---|---|---|
+| `OER-00153` | GREE | GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA | Green Charge - Mobilidade Eletrica |
+| … | … | … | +15 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md)) |
+- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-CAPW"></a>
+
+<details>
+<summary><b>CAPW — Capwatt Services (14 sites, 74 pontos)</b> · 1 BAIXO</summary>
+
+### [BAIXO] Grafias fragmentadas do operador
+- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
+- **Afetados:** 14 de 14 sites (100,0%). Exemplos: `LSB-00380`, `PRT-00161`, `LSB-00379`.
+- **Evidência:**
+
+| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
+|---|---|---|---|
+| `LSB-00380` | CAPW | Capwatt Services | Capwatt Services, S.A. |
+| … | … | … | +13 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md)) |
 - **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
 
 [↑ índice](#indice)
@@ -2888,7 +3111,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 10 de 26 sites (38,5%). Exemplos: `MTS-00126`, `LOG-MTS-00126`, `MTS-00126-01`, `MTS-00125`, `LOG-MTS-00125`.
+- **Afetados:** 10 de 26 sites (38,5%). Exemplos: `MTS-00126`, `MTS-00125`, `LSB-00613`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -2906,8 +3129,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 2 de 35 linhas de conector (5,7%). Exemplos: `CSC-00126-01`, `CSC-00126`, `PT*LOG*E*CSC*00126*01`, `LOG-CSC-00126`, `CSC-00126-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 2 de 35 linhas de conector (5,7%). Exemplos: `CSC-00126-01`, `CSC-00126`, `CSC-00126-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -2927,7 +3150,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 1 de 20 sites (5,0%). Exemplos: `OBD-00025`, `IOY-OBD-00025`, `OBD-00025-01`.
+- **Afetados:** 1 de 20 sites (5,0%). Exemplos: `OBD-00025`, `ALB-00019-01`, `ALB-00019`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -2937,7 +3160,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [BAIXO] `postcode` fora do formato CP7
 - **Regra:** `postcode` não vazio que não casa `NNNN-NNN`.
-- **Afetados:** 9 de 20 sites (45,0%). Exemplos: `ADV-00017`, `IOY-ADV-00017`, `ADV-00017-01`, `ADV-00018`, `IOY-ADV-00018`.
+- **Afetados:** 9 de 20 sites (45,0%). Exemplos: `ADV-00017`, `ADV-00018`, `BCL-00027`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade |
@@ -2957,14 +3180,79 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 </details>
 
+<a id="opc-CSCP"></a>
+
+<details>
+<summary><b>CSCP — Cascais Proxima (8 sites, 16 pontos)</b> · 1 BAIXO</summary>
+
+### [BAIXO] Grafias fragmentadas do operador
+- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
+- **Afetados:** 8 de 8 sites (100,0%). Exemplos: `CSC-00109`, `CSC-00106`, `CSC-00108`.
+- **Evidência:**
+
+| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
+|---|---|---|---|
+| `CSC-00109` | CSCP | Cascais Proxima | Cascais Próxima |
+| … | … | … | +7 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md)) |
+- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-BBGE"></a>
+
+<details>
+<summary><b>BBGE — Morenergy (3 sites, 4 pontos)</b> · 3 BAIXO</summary>
+
+### [BAIXO] `brands_accepted` vazio
+- **Regra:** `brands_accepted` vazio ou nulo.
+- **Afetados:** 4 de 4 linhas de conector (100,0%). Exemplos: `VVRPUB11`, `VVRPUB1`, `VVRPUB12`, `CBRPUB11`, `CBRPUB1`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `VVRPUB11` | `VVRPUB1` | iec62196T2 |
+| `VVRPUB12` | `VVRPUB1` | iec62196T2 |
+| `CBRPUB11` | `CBRPUB1` | iec62196T2 |
+| `PTLPUB51` | `PTLPUB5` | iec62196T2 |
+- **Veredito:** metadado em falta — a lista é global CEME e não discrimina o operador.
+
+### [BAIXO] Grafias fragmentadas do operador
+- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
+- **Afetados:** 3 de 3 sites (100,0%). Exemplos: `VVRPUB1`, `CBRPUB1`, `PTLPUB5`.
+- **Evidência:**
+
+| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
+|---|---|---|---|
+| `VVRPUB1` | BBGE | BBG Energia Unipessoal, Lda | Morenergy |
+| … | … | … | +2 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md)) |
+- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
+
+### [BAIXO] `site_external_id` fora do padrão operador-código-número
+- **Regra:** `site_external_id` que não casa `^[A-Z]{2,5}-[A-Z0-9]+-?\d+$`; exclui os ids numéricos/sem prefixo do CONT, que são a limitação documentada.
+- **Afetados:** 3 de 3 sites (100,0%). Exemplos: `VVRPUB1`, `CBRPUB1`, `PTLPUB5`.
+- **Evidência:**
+
+| site_external_id | operator_id | formato |
+|---|---|---|
+| `VVRPUB1` | BBGE | fora do padrão |
+| `CBRPUB1` | BBGE | fora do padrão |
+| `PTLPUB5` | BBGE | fora do padrão |
+- **Veredito:** metadado duvidoso — formato fora do padrão; não impede o carregamento.
+
+[↑ índice](#indice)
+
+</details>
+
 <a id="opc-LUSI"></a>
 
 <details>
 <summary><b>LUSI — LUSIADAENERGIA, S.A. (15 sites, 26 pontos)</b> · 2 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 2 de 26 linhas de conector (7,7%). Exemplos: `LGA-00047-01`, `LGA-00047`, `PT*LUZ*E*LGA*00047*01`, `LUZ-LGA-00047`, `LGA-00047-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 2 de 26 linhas de conector (7,7%). Exemplos: `LGA-00047-01`, `LGA-00047`, `LGA-00047-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -2975,7 +3263,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 1 de 15 sites (6,7%). Exemplos: `LGA-00049`, `LUZ-LGA-00049`, `LGA-00049-01`.
+- **Afetados:** 1 de 15 sites (6,7%). Exemplos: `LGA-00049`, `LLE-00072-01`, `LLE-00072`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -2983,9 +3271,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 | `LGA-00049` | 8200-428 | Lagoa, Faro | Albufeira |
 - **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 4 de 26 linhas de conector (15,4%). Exemplos: `ABF-00193-01`, `ABF-00193`, `PT*LUZ*E*ABF*00193*01`, `LUZ-ABF-00193`, `ABF-00194-01`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 4 de 26 linhas de conector (15,4%). Exemplos: `ABF-00193-01`, `ABF-00193`, `ABF-00194-01`, `ABF-00194`, `LGA-00049-01`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -3006,8 +3294,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>FRTR — FRONTROW, LDA (5 sites, 8 pontos)</b> · 2 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 4 de 8 linhas de conector (50,0%). Exemplos: `BJA-00065-01`, `BJA-00065`, `PT*FRR*E*BJA*00065*01`, `FRR-BJA-00065`, `BJA-00065-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 4 de 8 linhas de conector (50,0%). Exemplos: `BJA-00065-01`, `BJA-00065`, `BJA-00065-02`, `CNT-00038-01`, `CNT-00038`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -3020,7 +3308,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 1 de 5 sites (20,0%). Exemplos: `AVR-00068`, `FRR-AVR-00068`, `AVR-00068-01`.
+- **Afetados:** 1 de 5 sites (20,0%). Exemplos: `AVR-00068`, `LOU-00006-01`, `LOU-00006`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -3038,8 +3326,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>EVCE — EVCE POWER, LDA. / MOBISMART (53 sites, 93 pontos)</b> · 2 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 3 de 93 linhas de conector (3,2%). Exemplos: `PVL-00005-1`, `PVL-00005`, `PT*EVC*E*PVL*00005*1`, `EVC-PVL-00005`, `GMR-00114-01`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 3 de 93 linhas de conector (3,2%). Exemplos: `PVL-00005-1`, `PVL-00005`, `GMR-00114-01`, `GMR-00114`, `GMR-00114-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -3051,7 +3339,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 1 de 53 sites (1,9%). Exemplos: `ORQ-00002`, `EVC-ORQ-00002`, `ORQ-00002-1`.
+- **Afetados:** 1 de 53 sites (1,9%). Exemplos: `ORQ-00002`, `BRG-00052-01`, `BRG-00052`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -3069,8 +3357,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>IHOM — iHome Lda (6 sites, 10 pontos)</b> · 1 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 4 de 10 linhas de conector (40,0%). Exemplos: `ABF-00050-01`, `ABF-00050`, `PT*IHM*E*ABF*00050*01`, `IHM-ABF-00050`, `ABF-00051-01`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 4 de 10 linhas de conector (40,0%). Exemplos: `ABF-00050-01`, `ABF-00050`, `ABF-00051-01`, `ABF-00051`, `ABF-00050-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -3091,8 +3379,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>PTER — PETROTERMICA ENERGIA, S.A. (2 sites, 4 pontos)</b> · 2 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 3 de 4 linhas de conector (75,0%). Exemplos: `EPS-00040-01`, `EPS-00040`, `PT*PTE*E*EPS*00040*01`, `PTE-EPS-00040`, `EPS-00040-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 3 de 4 linhas de conector (75,0%). Exemplos: `EPS-00040-01`, `EPS-00040`, `EPS-00040-02`, `VFR-00078-02`, `VFR-00078`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -3104,7 +3392,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 1 de 2 sites (50,0%). Exemplos: `VFR-00078`, `PTE-VFR-00078`, `VFR-00078-01`.
+- **Afetados:** 1 de 2 sites (50,0%). Exemplos: `VFR-00078`, `VFR-00078-01`, `VFR-00078-02`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -3122,8 +3410,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>EMAC — EMACOM - Telecomunicações da Madeira, Unipessoal, Lda (25 sites, 45 pontos)</b> · 2 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 2 de 45 linhas de conector (4,4%). Exemplos: `SCR-00023-03`, `SCR-00023`, `PT*EMA*E*SCR*00023*03`, `EMA-SCR-00023`, `MCH-00002-03`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 2 de 45 linhas de conector (4,4%). Exemplos: `SCR-00023-03`, `SCR-00023`, `MCH-00002-03`, `MCH-00002`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -3134,7 +3422,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 1 de 25 sites (4,0%). Exemplos: `PST-00008`, `EMA-PST-00008`, `PST-00008-01`.
+- **Afetados:** 1 de 25 sites (4,0%). Exemplos: `PST-00008`, `RAM-CML-00001-01`, `RAM-CML-00001`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -3153,7 +3441,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 2 de 2 sites (100,0%). Exemplos: `VCT-00051`, `INT-VCT-00051`, `VCT-00051-01`, `MOBI-VCT-00010`, `INT-MOBI-VCT-00010`.
+- **Afetados:** 2 de 2 sites (100,0%). Exemplos: `VCT-00051`, `MOBI-VCT-00010`, `VCT-00051-01`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -3172,8 +3460,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>BRIG — Brightcity S.A. (2 sites, 4 pontos)</b> · 1 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 2 de 4 linhas de conector (50,0%). Exemplos: `MTS-00192-01`, `MTS-00192`, `PT*BRI*E*MTS*00192*01`, `BRI-MTS-00192`, `MTS-00192-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 2 de 4 linhas de conector (50,0%). Exemplos: `MTS-00192-01`, `MTS-00192`, `MTS-00192-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -3186,6 +3474,26 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 </details>
 
+<a id="opc-CMEL"></a>
+
+<details>
+<summary><b>CMEL — CME (22 sites, 23 pontos)</b> · 1 BAIXO</summary>
+
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 2 de 23 linhas de conector (8,7%). Exemplos: `OER-00300-01`, `OER-00300`, `OER-00301-01`, `OER-00301`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `OER-00300-01` | `OER-00300` | iec62196T2 |
+| `OER-00301-01` | `OER-00301` | iec62196T2 |
+- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+
+[↑ índice](#indice)
+
+</details>
+
 <a id="opc-PLUG"></a>
 
 <details>
@@ -3193,7 +3501,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 2 de 31 sites (6,5%). Exemplos: `LLE-00053`, `PLG-LLE-00053`, `LLE-00053-01`, `MTJ-00012`, `PLG-MTJ-00012`.
+- **Afetados:** 2 de 31 sites (6,5%). Exemplos: `LLE-00053`, `MTJ-00012`, `TMR-00009-01`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -3206,14 +3514,34 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 </details>
 
+<a id="opc-PQTJ"></a>
+
+<details>
+<summary><b>PQTJ — Parques Tejo, E.M. (2 sites, 2 pontos)</b> · 1 BAIXO</summary>
+
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 2 de 2 linhas de conector (100,0%). Exemplos: `OER-00296-01`, `OER-00296`, `OER-00297-01`, `OER-00297`.
+- **Evidência:**
+
+| point_id | site_external_id | tomada |
+|---|---|---|
+| `OER-00296-01` | `OER-00296` | iec62196T2 |
+| `OER-00297-01` | `OER-00297` | iec62196T2 |
+- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
+
+[↑ índice](#indice)
+
+</details>
+
 <a id="opc-SFAF"></a>
 
 <details>
 <summary><b>SFAF — Superfafe- supermercados,lda (2 sites, 6 pontos)</b> · 1 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 2 de 6 linhas de conector (33,3%). Exemplos: `FAF-00004-01`, `FAF-00004`, `PT*SFF*E*FAF*00004*01`, `SFF-FAF-00004`, `FAF-00004-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 2 de 6 linhas de conector (33,3%). Exemplos: `FAF-00004-01`, `FAF-00004`, `FAF-00004-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -3232,8 +3560,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>SGMR — Superguimarães - Supermercados,lda (2 sites, 6 pontos)</b> · 1 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 2 de 6 linhas de conector (33,3%). Exemplos: `GMR-00022-01`, `GMR-00022`, `PT*SGM*E*GMR*00022*01`, `SGM-GMR-00022`, `GMR-00022-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 2 de 6 linhas de conector (33,3%). Exemplos: `GMR-00022-01`, `GMR-00022`, `GMR-00022-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -3251,25 +3579,25 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <details>
 <summary><b>VEIM — Veimonte Lda (20 sites, 35 pontos)</b> · 2 MÉDIO</summary>
 
-### [MÉDIO] CP4 incoerente com a cidade
-- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 1 de 20 sites (5,0%). Exemplos: `VND-00005`, `VEI-VND-00005`, `VND-00005-01`.
-- **Evidência:**
-
-| site_external_id | postcode | cidade | cidade modal do CP4 |
-|---|---|---|---|
-| `VND-00005` | 7090-031 | Vendas Novas | Viana do Alentejo |
-- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
-
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 1 de 35 linhas de conector (2,9%). Exemplos: `MMN-00004-03`, `MMN-00004`, `PT*VEI*E*MMN*00004*03`, `VEI-MMN-00004`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 1 de 35 linhas de conector (2,9%). Exemplos: `MMN-00004-03`, `MMN-00004`, `MMN-00004-01`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
 |---|---|---|---|---|---|
 | `MMN-00004-03` | `MMN-00004` | iec62196T2 | mode3AC3p | 400 V / 125 A / 43 kW | 0,50 |
 - **Veredito:** suspeito — derating superior a 25% ou potência do posto declarada no conector em vez da potência da tomada.
+
+### [MÉDIO] CP4 incoerente com a cidade
+- **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
+- **Afetados:** 1 de 20 sites (5,0%). Exemplos: `VND-00005`, `EVR-00023-01`, `EVR-00023`.
+- **Evidência:**
+
+| site_external_id | postcode | cidade | cidade modal do CP4 |
+|---|---|---|---|
+| `VND-00005` | 7090-031 | Vendas Novas | Viana do Alentejo |
+- **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
 
 [↑ índice](#indice)
 
@@ -3281,8 +3609,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>WENE — WENEA SERVICES SPAIN S.L. (2 sites, 4 pontos)</b> · 1 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 2 de 4 linhas de conector (50,0%). Exemplos: `LSB-00611-01`, `LSB-00611`, `PT*WEN*E*LSB*00611*01`, `WEN-LSB-00611`, `LSB-00611-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 2 de 4 linhas de conector (50,0%). Exemplos: `LSB-00611-01`, `LSB-00611`, `LSB-00611-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -3301,8 +3629,8 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>ZUND — Zunder (1 sites, 2 pontos)</b> · 1 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** mesma regra `ratio = declarada / esperada`; `ratio < 0,75`.
-- **Afetados:** 2 de 2 linhas de conector (100,0%). Exemplos: `BRG-00085-01`, `BRG-00085`, `PT*ZND*E*BRG*00085*01`, `ZUN-BRG-00085`, `BRG-00085-02`.
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Afetados:** 2 de 2 linhas de conector (100,0%). Exemplos: `BRG-00085-01`, `BRG-00085`, `BRG-00085-02`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada | modo | tensão / corrente / declarada | ratio |
@@ -3322,7 +3650,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 1 de 6 sites (16,7%). Exemplos: `PTL-00006`, `CGG-PTL-00006`, `PTL-00006-01`.
+- **Afetados:** 1 de 6 sites (16,7%). Exemplos: `PTL-00006`, `VCT-00018-01`, `VCT-00018`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -3341,7 +3669,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 ### [MÉDIO] CP4 incoerente com a cidade
 - **Regra:** agrupa sites pelo CP4 (primeiros 4 dígitos) e toma a `city` modal dos CP4 com ≥5 sites; pares (CP4 → city) diferentes da moda.
-- **Afetados:** 1 de 38 sites (2,6%). Exemplos: `PTS-00001`, `FAC-PTS-00001`, `PTS-00001-01`.
+- **Afetados:** 1 de 38 sites (2,6%). Exemplos: `PTS-00001`, `STN-00002-01`, `STN-00002`.
 - **Evidência:**
 
 | site_external_id | postcode | cidade | cidade modal do CP4 |
@@ -3353,250 +3681,14 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 </details>
 
-<a id="opc-HIGH"></a>
-
-<details>
-<summary><b>HIGH — High Green Power, Unipessoal Lda. (39 sites, 41 pontos)</b> · 4 BAIXO</summary>
-
-### [BAIXO] Grafias fragmentadas do operador
-- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 39 de 39 sites (100,0%). Exemplos: `LRA-00036`, `VLG-00030`, `VLG-00031`, `VNG-00129`, `VNG-00130`.
-- **Evidência:**
-
-| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
-|---|---|---|---|
-| `LRA-00036` | `HIGH` | High Green Power, Unipessoal Lda. | HighGreenPower |
-- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
-
-### [BAIXO] `brands_accepted` vazio
-- **Regra:** `brands_accepted` vazio ou nulo.
-- **Afetados:** 16 de 41 linhas de conector (39,0%). Exemplos: `254`, `LRA-HOTEL-EUROSOL-C01`, `PT*HGP*E254`, `HGP-LRA-HOTEL-EUROSOL-C01`, `162`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada |
-|---|---|---|
-| `254` | `LRA-HOTEL-EUROSOL-C01` | iec62196T2 |
-| `162` | `VRS-HOTEL-ROBINSON-C01` | iec62196T2 |
-| `160` | `VRS-HOTEL-ROBINSON-C02` | iec62196T2 |
-| `175` | `VRS-HOTEL-MONTE-REI-C01` | iec62196T2 |
-| `183` | `PTM-OCEANO-ATLANTICO-APT-C01` | iec62196T2 |
-| `184` | `PTM-OCEANO-ATLANTICO-APT-C02` | iec62196T2 |
-| `189` | `MCN-HOTEL-CASAL_SILVA-C01` | iec62196T2 |
-| `190` | `MCN-HOTEL-CASAL_SILVA-C02` | iec62196T2 |
-| `202` | `FAR-HOTEL-OCCIDENTAL-FARO-C01` | iec62196T2 |
-| … | … | +7 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HIGH)) |
-- **Veredito:** metadado em falta — a lista é global CEME e não discrimina o operador.
-
-### [BAIXO] `site_external_id` fora do padrão operador-código-número
-- **Regra:** `site_external_id` que não casa `^[A-Z]{2,5}-[A-Z0-9]+-?\d+$`; exclui os ids numéricos/sem prefixo do CONT, que são a limitação documentada.
-- **Afetados:** 16 de 39 sites (41,0%). Exemplos: `LRA-HOTEL-EUROSOL-C01`, `HGP-LRA-HOTEL-EUROSOL-C01`, `254`, `VRS-HOTEL-ROBINSON-C01`, `HGP-VRS-HOTEL-ROBINSON-C01`.
-- **Evidência:**
-
-| site_external_id | operator_id | formato |
-|---|---|---|
-| `LRA-HOTEL-EUROSOL-C01` | `HIGH` | fora do padrão |
-| `VRS-HOTEL-ROBINSON-C01` | `HIGH` | fora do padrão |
-| `VRS-HOTEL-ROBINSON-C02` | `HIGH` | fora do padrão |
-| `VRS-HOTEL-MONTE-REI-C01` | `HIGH` | fora do padrão |
-| `PTM-OCEANO-ATLANTICO-APT-C01` | `HIGH` | fora do padrão |
-| `PTM-OCEANO-ATLANTICO-APT-C02` | `HIGH` | fora do padrão |
-| `MCN-HOTEL-CASAL_SILVA-C01` | `HIGH` | fora do padrão |
-| `MCN-HOTEL-CASAL_SILVA-C02` | `HIGH` | fora do padrão |
-| `FAR-HOTEL-OCCIDENTAL-FARO-C01` | `HIGH` | fora do padrão |
-| … | … | +7 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HIGH)) |
-- **Veredito:** metadado duvidoso — formato fora do padrão; não impede o carregamento.
-
-### [BAIXO] `postcode` em falta
-- **Regra:** `postcode` vazio ou nulo.
-- **Afetados:** 1 de 39 sites (2,6%). Exemplos: `VRS-HOTEL-MONTE-REI-C02`, `HGP-VRS-HOTEL-MONTE-REI-C02`, `176`.
-- **Evidência:**
-
-| site_external_id | cidade | postcode |
-|---|---|---|
-| `VRS-HOTEL-MONTE-REI-C02` | Vila Real de Santo António | — |
-- **Veredito:** suspeito — metadado em falta; não impede o carregamento.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-ZUNP"></a>
-
-<details>
-<summary><b>ZUNP — Zunder Portugal (13 sites, 25 pontos)</b> · 1 BAIXO</summary>
-
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 24 de 25 linhas de conector (96,0%). Exemplos: `EPS-00041-01`, `EPS-00041`, `PT*ZUP*E*EPS*00041*01`, `ZUP-EPS-00041`, `EPS-00041-02`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada |
-|---|---|---|
-| `EPS-00041-01` | `EPS-00041` | iec62196T2COMBO |
-| `EPS-00041-02` | `EPS-00041` | iec62196T2COMBO |
-| `EPS-00042-01` | `EPS-00042` | iec62196T2COMBO |
-| `EPS-00042-02` | `EPS-00042` | iec62196T2COMBO |
-| `MTS-00207-01` | `MTS-00207` | iec62196T2COMBO |
-| `MTS-00207-02` | `MTS-00207` | iec62196T2COMBO |
-| `MTS-00208-01` | `MTS-00208` | iec62196T2COMBO |
-| `MTS-00208-02` | `MTS-00208` | iec62196T2COMBO |
-| `MTS-00209-01` | `MTS-00209` | iec62196T2COMBO |
-| … | … | +15 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ZUNP)) |
-- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-GREE"></a>
-
-<details>
-<summary><b>GREE — GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA (16 sites, 17 pontos)</b> · 1 BAIXO</summary>
-
-### [BAIXO] Grafias fragmentadas do operador
-- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 16 de 16 sites (100,0%). Exemplos: `OER-00153`, `OER-00154`, `OER-00146`, `OER-00160`, `OER-00158`.
-- **Evidência:**
-
-| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
-|---|---|---|---|
-| `OER-00153` | `GREE` | GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA | Green Charge - Mobilidade Eletrica |
-- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-CAPW"></a>
-
-<details>
-<summary><b>CAPW — Capwatt Services (14 sites, 74 pontos)</b> · 1 BAIXO</summary>
-
-### [BAIXO] Grafias fragmentadas do operador
-- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 14 de 14 sites (100,0%). Exemplos: `LSB-00380`, `PRT-00161`, `LSB-00379`, `MAI-00029`, `VCT-00032`.
-- **Evidência:**
-
-| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
-|---|---|---|---|
-| `LSB-00380` | `CAPW` | Capwatt Services | Capwatt Services, S.A. |
-- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-BBGE"></a>
-
-<details>
-<summary><b>BBGE — Morenergy (3 sites, 4 pontos)</b> · 3 BAIXO</summary>
-
-### [BAIXO] `brands_accepted` vazio
-- **Regra:** `brands_accepted` vazio ou nulo.
-- **Afetados:** 4 de 4 linhas de conector (100,0%). Exemplos: `VVRPUB11`, `VVRPUB1`, `PT*BBG*EVVRPUB00101`, `BBG-VVRPUB1`, `VVRPUB12`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada |
-|---|---|---|
-| `VVRPUB11` | `VVRPUB1` | iec62196T2 |
-| `VVRPUB12` | `VVRPUB1` | iec62196T2 |
-| `CBRPUB11` | `CBRPUB1` | iec62196T2 |
-| `PTLPUB51` | `PTLPUB5` | iec62196T2 |
-- **Veredito:** metadado em falta — a lista é global CEME e não discrimina o operador.
-
-### [BAIXO] Grafias fragmentadas do operador
-- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 3 de 3 sites (100,0%). Exemplos: `VVRPUB1`, `CBRPUB1`, `PTLPUB5`.
-- **Evidência:**
-
-| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
-|---|---|---|---|
-| `VVRPUB1` | `BBGE` | BBG Energia Unipessoal, Lda | Morenergy |
-- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
-
-### [BAIXO] `site_external_id` fora do padrão operador-código-número
-- **Regra:** `site_external_id` que não casa `^[A-Z]{2,5}-[A-Z0-9]+-?\d+$`; exclui os ids numéricos/sem prefixo do CONT, que são a limitação documentada.
-- **Afetados:** 3 de 3 sites (100,0%). Exemplos: `VVRPUB1`, `BBG-VVRPUB1`, `VVRPUB11`, `CBRPUB1`, `BBG-CBRPUB1`.
-- **Evidência:**
-
-| site_external_id | operator_id | formato |
-|---|---|---|
-| `VVRPUB1` | `BBGE` | fora do padrão |
-| `CBRPUB1` | `BBGE` | fora do padrão |
-| `PTLPUB5` | `BBGE` | fora do padrão |
-- **Veredito:** metadado duvidoso — formato fora do padrão; não impede o carregamento.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-CSCP"></a>
-
-<details>
-<summary><b>CSCP — Cascais Proxima (8 sites, 16 pontos)</b> · 1 BAIXO</summary>
-
-### [BAIXO] Grafias fragmentadas do operador
-- **Regra:** mesmo `operator_id` com mais de um `operator_name` no snapshot.
-- **Afetados:** 8 de 8 sites (100,0%). Exemplos: `CSC-00109`, `CSC-00106`, `CSC-00108`, `CSC-00104`, `CSC-00110`.
-- **Evidência:**
-
-| site_external_id | operator_id | operator_name | outras grafias do mesmo id |
-|---|---|---|---|
-| `CSC-00109` | `CSCP` | Cascais Proxima | Cascais Próxima |
-- **Veredito:** metadado duvidoso — parte a identidade do OPC em relatórios e junções por nome.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-CMEL"></a>
-
-<details>
-<summary><b>CMEL — CME (22 sites, 23 pontos)</b> · 1 BAIXO</summary>
-
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 2 de 23 linhas de conector (8,7%). Exemplos: `OER-00300-01`, `OER-00300`, `PT*CME*E*OER*00300*01`, `CME-OER-00300`, `OER-00301-01`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada |
-|---|---|---|
-| `OER-00300-01` | `OER-00300` | iec62196T2 |
-| `OER-00301-01` | `OER-00301` | iec62196T2 |
-- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-PQTJ"></a>
-
-<details>
-<summary><b>PQTJ — Parques Tejo, E.M. (2 sites, 2 pontos)</b> · 1 BAIXO</summary>
-
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 2 de 2 linhas de conector (100,0%). Exemplos: `OER-00296-01`, `OER-00296`, `PT*PQT*E*OER*00296*01`, `PQT-OER-00296`, `OER-00297-01`.
-- **Evidência:**
-
-| point_id | site_external_id | tomada |
-|---|---|---|
-| `OER-00296-01` | `OER-00296` | iec62196T2 |
-| `OER-00297-01` | `OER-00297` | iec62196T2 |
-- **Veredito:** metadado em falta — não impede o carregamento, mas empobrece os filtros de uso.
-
-[↑ índice](#indice)
-
-</details>
-
 <a id="opc-MOBI"></a>
 
 <details>
 <summary><b>MOBI — MOBIE (6 sites, 11 pontos)</b> · 1 BAIXO</summary>
 
-### [BAIXO] `usage_type` em falta
-- **Regra:** `usage_type` nulo (enum `ChargingPointUsageTypeEnum`).
-- **Afetados:** 1 de 11 linhas de conector (9,1%). Exemplos: `MOBI-LSB-02327-01`, `MOBI-LSB-02327`, `PT*MOB*E*MOBI*LSB*02327*01`, `MOB-MOBI-LSB-02327`.
+### [BAIXO] `usage_type` em falta ou fora do enum
+- **Regra:** `usage_type` nulo ou fora de `ChargingPointUsageTypeEnum`.
+- **Afetados:** 1 de 11 linhas de conector (9,1%). Exemplos: `MOBI-LSB-02327-01`, `MOBI-LSB-02327`, `MOB-MOBI-LSB-02327`.
 - **Evidência:**
 
 | point_id | site_external_id | tomada |
@@ -3612,9 +3704,9 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 
 </details>
 
-## Mudanças de OPCs (desde 2026-11-27)
+## Mudanças de OPCs (desde 2026-11-30)
 
-Nada mudou entre o censo de 2026-11-27 e o de 2026-11-30: os mesmos 92 OPC, sem OPCs novos ou saídos e sem variações de pontos de pelo menos 20 e 20% em simultâneo. O maior movimento foi a GLPP (3 488 → 3 499 pontos, +11, 0,3%), abaixo do limiar. O censo só segue sites com `operator_id` (8 793 sites, 19 564 pontos); o snapshot tem 8 928 sites e 19 892 linhas de conector (19 848 pontos distintos), e o resto é o grupo sem `operator_id` (135 sites e 284 pontos), que o censo não acompanha.
+Nada mudou entre o censo anterior e o de 2026-12-03: os mesmos 92 OPC, sem OPCs novos ou saídos e sem variações de pontos de pelo menos 20 e 20% em simultâneo.
 
 ## Metodologia
 
@@ -3622,25 +3714,21 @@ Nada mudou entre o censo de 2026-11-27 e o de 2026-11-30: os mesmos 92 OPC, sem 
 - Script deste relatório: `scripts/anomalias_report.py` (regras, contagens e tabelas por OPC); validação: `scripts/anomalias_check.py`.
 - Potência: `esperada = V × I` (monofásico AC e DC), `√3 × V × I` em `mode3AC3p`; `ratio = declarada / esperada`; `> 1,25` = sobre-declaração CRÍTICO, `< 0,75` = sub-declaração MÉDIO. As contagens por OPC batem com `anomalias-evidence.csv`.
 - Tetos por tomada: domestic 7,4 kW; CEE/`iec60309x2*` 125 kW; `iec62196T1`/`yazaki` 20 kW; `iec62196T2` 50 kW; `iec62196T3A`/`T3C` 25 kW; `chademo` 400 kW; CCS/`tesla*` 500 kW; `pantograph*` 1500 kW. Teto global: 1500 kW. Acima do teto de uma tomada AC o veredito é CRÍTICO; acima do de uma DC, MÉDIO.
-- Os valores de `charging_mode`, `connector_format` e as famílias de tomada seguem o schema `assets/schemas/energyInfrastructure.xsd` (DATEX II 3.3). Duplicados pela chave `(site_id, point_id, connector_type)`; eMI3 pelo sufixo de tomada `…-01`/`….01` (uuid e id nu fora); CP7 pelo formato `NNNN-NNN`; CP4 pela cidade modal do CP4 (grupos ≥5 sites); coordenadas pelas caixas de Portugal.
+- Os valores de `charging_mode`, `connector_format` e as famílias de tomada seguem o schema `assets/schemas/energyInfrastructure.xsd` (DATEX II 3.3). Duplicados pela chave `(site_id, point_id, connector_type)`; eMI3 pelo sufixo de tomada `…-01`/`….01` (uuid, id nu e sufixos com mais de dois dígitos fora); CP7 pelo formato `NNNN-NNN`; CP4 pela cidade modal do CP4 (grupos ≥5 sites); coordenadas pelas caixas de Portugal.
 - Agrupamento por `operator_id` do NAP (o tracker PCVE não foi sincronizado nesta corrida, por isso não há PartyId); os sites sem `operator_id` formam o grupo «Sem OPC no NAP».
-- Cada tabela de Evidência mostra no máximo 10 linhas; quando trunca, a última linha diz quantas faltam e liga o CSV exaustivo e o detalhe por OPC. As contagens de **Afetados** são linhas de conector (ou sites, nas categorias de site), não somas de categorias.
-- Quando uma categoria afeta menos de três objetos, a linha `Exemplos` cita ainda o `point_external_id`/`site_id` do mesmo objeto e tomadas vizinhas do mesmo local: são todos ids reais dos CSVs, não há três ids das duas formas para um objeto único.
+- Cada tabela de Evidência mostra no máximo 10 linhas; quando trunca, a última linha diz quantas faltam e liga o CSV exaustivo e o detalhe (com a âncora do OPC quando ela existe). As contagens de **Afetados** são linhas de conector (ou sites, nas categorias de site), não somas de categorias.
+- Quando uma categoria afeta menos de três objetos, a linha `Exemplos` cita ainda um ponto vizinho do mesmo site ou o `site_id` do objeto: são todos ids reais dos CSVs, não há três ids das duas formas para um objeto único.
 
 ## Não-anomalias verificadas
 
-- Sites com `n_points = 0`: 0; `n_points` declarado ≠ pontos reais: 0; sites sem linhas de ponto: 0. A cauda é 40 tomadas num hub Tesla (`eddf8de0-ea2f-4d4a-90d4-f0e5639662a1`), plausível.
-- Tomadas por ponto: o máximo é 3 (CCS + CHAdeMO + Type2); não há ponto com lista de conectores extremo.
-- Teto global de 1500 kW: 0 linhas. O máximo observado é 1 000 kW (FCTO, `VFX-00152`, `domesticG` em `mode4DC`), já contado no teto da tomada e no modo AC/DC.
-- `voltage` 1200/3600 V: 0 linhas; potência ≤0 ou <1 kW: 0; tensão ou corrente negativas: 0 (as 56 linhas a zero estão na categoria V/I=0); `available_charging_power` acima de 1500 kW: 0.
-- `nuts1` em desacordo com as coordenadas dentro de Portugal: 0. `country` ≠ PT: 0; `last_updated` em falta/no futuro/antes de 2020: 0; `is_green_energy` nulo: 0 pontos (15 185 `true`, 4 707 `false`).
-- Enums limpos: `charging_mode` só tem `mode2AC1p` (1 818), `mode3AC3p` (9 547) e `mode4DC` (8 515), mais os 12 pontos sem conector; `connector_type` só tem `iec62196T2` (11 338), `iec62196T2COMBO` (6 644), `chademo` (1 859), `iec60309x2single16` (38) e `domesticG` (1), mais 12 nulos; `usage_type` só `electricVehicle` (17 204) ou vazio; `is_green_energy` só `true`/`false`. Nenhum valor fora do schema.
-- `operator_id` do ponto diferente do site: 0. `operator_name` nulo: 135 (os mesmos sites sem `operator_id`). Nomes com vários ids: 0. Prefixo eMI3 fora de `PT*…`: 0. O 2.º segmento do EVSE ID é o código eMI3 (`GLP`, `CPS`), não o PartyId (`GLPP`, `CEPS`), e cada `operator_id` usa um único código eMI3, por isso a igualdade direta não é aplicável.
-- `point_external_id` em sites diferentes: 0. `point_id` repetido em sites diferentes é a colisão documentada (ids nus como `19`, `160`, `331`; a chave é `(site_id, point_id)`) e não é tratada como erro.
-- `station_ids` nunca está vazio: é sempre o `site_id` do próprio site, um só por site, por isso não há lista de postos a comparar com `n_points`.
+- Sites com `n_points = 0`: 0; `n_points` declarado ≠ pontos reais: 0; sites sem linhas de ponto: 0. A cauda é 40 tomadas num único site (`eddf8de0-ea2f-4d4a-90d4-f0e5639662a1`, TSLA), plausível.
+- Tomadas por ponto: o máximo é 3 (`iec62196T2COMBO`) no ponto `ABF-00061-01`; não há ponto com lista de conectores extremo.
+- Teto global de 1500 kW: 0 linhas. O máximo observado é 1000 kW; `available_charging_power` acima de 1500 kW: 0 (máximo 400 kW). `voltage` 1200/3600 V: 0/0; potência nula: 12 (as mesmas 12 linhas sem conector); potência ≤0: 0.
+- `voltage`/`max_current` a zero estão na categoria V/I=0; `country` ≠ PT: 0; `last_updated` em falta/no futuro/antes de 2020: 0/0/0; `is_green_energy` nulo: 0.
+- `auth_methods` vazio: 12 sites; `applicable_vehicles` vazio: 8954 sites (lacuna do feed, não um erro por OPC); `usage_type` nulo: 2744 linhas (categoria BAIXO por OPC). `station_ids` nunca está vazio.
+- `available_charging_power` aparece em 338 linhas (337 pontos), com valores de 7 a 400 000: 319 abaixo de 1000 (7–400, só plausíveis como kW) e 18 entre 1250 e 400 000, misturando W e kW num campo tipado `Watt`; como a unidade e o âmbito (ponto vs. posto) variam, a comparação com `max_power_w` não é conclusiva e só o teto global de 1500 kW é aplicado (0 casos).
+- O 2.º segmento do EVSE ID é o código eMI3 (`GLP`, `CPS`), não o PartyId (`GLPP`, `CEPS`), e cada `operator_id` usa um único código eMI3, por isso a igualdade direta não é aplicável. `point_id` repetido em sites diferentes é a colisão documentada (ids nus como `19`, `160`, `331`; a chave é `(site_id, point_id)`) e não é tratada como erro.
+- `connector_format` só tem dois valores no feed: `socket` e `cableMode3`; `otherCable` e `cableMode2` nunca aparecem. `cableMode3` em `mode4DC`, `mode3AC3p` e `mode2AC1p` é a convenção de cabo fixo do feed e não é contada; só `socket` + `mode4DC` fica na categoria de formato.
+- O 3.º segmento do EVSE ID não é um código de local estável: o `E` vem colado ao código (`PT*EDP*ECRT*00002*1`) ou como segmento próprio (`PT*FCT*E*GDL*00017*01`), e varia por tomada. Reportá-lo como código de local trocado encheria o relatório de ruído, por isso só o sufixo de tomada é testado.
 - `site_external_id` não tem padrão único (`AMD-00051`, `0002PL0007`, `MOBI-…`, UUID nos 9 sites TSLA); os ids numéricos ou sem prefixo do CONT (`0001PL0002`, `A0098PL0001`) são a limitação documentada e não são contados como erro. Só os formatos descritivos do HIGH e do BBGE ficam na categoria BAIXO.
-- `available_charging_power` existe em 329 pontos e comporta-se como valor do posto (partilha): 2 acima de 1,25× e 317 abaixo de 0,75× o máximo do conector; não é tratado como anomalia.
-- `connector_format` só tem dois valores no feed: `socket` (9 733 linhas) e `cableMode3` (10 147); `otherCable` e `cableMode2` nunca aparecem. `cableMode3` em `mode4DC` (8 511), `mode3AC3p` (1 464) e `mode2AC1p` (172) é a convenção de cabo fixo; `socket` em `mode2AC1p` (1 646) e `mode3AC3p` (8 083) é a tomada sem cabo. Só `socket` + `mode4DC` (4 linhas) fica na categoria de formato.
-- O 3.º segmento do EVSE ID não é um código de local estável: o `E` vem colado ao código (`PT*EDP*EAMD00044*01`) ou como segmento próprio (`PT*FCT*E*GDL*00017*01`), e varia por tomada. Reportá-lo como código de local trocado encheria o relatório de ruído, por isso só o sufixo de tomada é testado.
-- `applicable_vehicles` vazio nos 8 928 sites: lacuna do feed, não um erro por OPC.
 - Preços (`min_fee`, `pricePerDeliveryUnit`) ficam fora deste âmbito (feed dinâmico/tarifários); `min_fee = 0` não é anomalia.
