@@ -15,11 +15,12 @@ name: Weekly anomalias agent
 #            assim: fica no artifact agent-outputs, para alguém o rever e
 #            abrir um PR.
 # Dispara quando o relatório semanal do refresh.yml ("Weekly report")
-# completa com sucesso + botão manual. As corridas de dados do mesmo workflow
-# ("Network data", quatro por dia) não o disparam. Um relatório que o gate do
-# refresh.yml saltou também fica verde e com o mesmo título, mas não tem o
-# artifact nap-static: o job check só deixa passar se o job publish dessa
-# corrida acabou com sucesso.
+# acaba + botão manual. As corridas de dados do mesmo workflow ("Network
+# data", quatro por dia) não o disparam. Quem decide é o job check, não a
+# conclusão da corrida: só deixa passar se o job publish dessa corrida acabou
+# com sucesso. Um relatório que o gate do refresh.yml saltou fica verde mas
+# sem o artifact nap-static; um com o publish verde e o publish_r2 ou o
+# deploy vermelhos fica vermelho mas tem o relatório.
 # Custo $0 (free tier Zen via harness opencode2).
 on:
   workflow_run:
@@ -37,7 +38,7 @@ jobs:
   # Sem checkout. Ao contrário do gate do refresh.yml, uma falha da API trava:
   # correr o agente sem o artifact só dá vermelho.
   check:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.display_title == 'Weekly report') }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.display_title == 'Weekly report' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -62,7 +63,7 @@ jobs:
 
   agent:
     needs: check
-    if: ${{ needs.check.outputs.run == 'true' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.display_title == 'Weekly report')) }}
+    if: ${{ needs.check.outputs.run == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.display_title == 'Weekly report') }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     permissions:

@@ -17,7 +17,7 @@ run-name: ${{ (github.event.schedule == '0 6 * * 1' || inputs.report) && 'Weekly
 # O caminho normal é um workflow_dispatch de fora (o cron do GitHub chega
 # horas atrasado e fica de reserva). O job gate faz um cron atrasado sair sem
 # trabalho quando uma corrida do mesmo tipo já fez o seu job verde: dados há
-# menos de 3 h, relatório desde segunda às 00:00 UTC desta semana. Sem ele,
+# menos de 5 h, relatório desde segunda às 00:00 UTC desta semana. Sem ele,
 # um relatório repetido comparava com o censo acabado de commitar, reescrevia
 # o novidades.md quase vazio e voltava a disparar o agents.yml. O input force
 # passa por cima.
@@ -107,7 +107,7 @@ jobs:
             title="Weekly report"; job=publish
             since=$(( now - now % 86400 - ($(date -u -d "@$now" +%u) - 1) * 86400 ))
           else
-            title="Network data"; job=refresh; since=$(( now - 3 * 3600 ))
+            title="Network data"; job=refresh; since=$(( now - 5 * 3600 ))
           fi
           runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/runs?branch=main&status=completed&per_page=100" --jq \
             ".workflow_runs[] | select(.display_title == \"$title\"
