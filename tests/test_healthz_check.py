@@ -38,6 +38,13 @@ def fake_get(overrides=None):
         hc.CEME: hc.Fetched(200, b'{"ok":true}'),
         f'{hc.PANORAMAX}/healthz': hc.Fetched(200, b'ok\n'),
         f'{hc.PANORAMAX}/api/configuration': hc.Fetched(200, b'{}'),
+        # Como o R2 os serve: os JSON em gzip (Accept-Encoding), o shard sempre.
+        f'{hc.PROXIMA}/chargers.json': hc.Fetched(200, gzip.compress(json.dumps(
+            {'schema': 1, 'generatedAt': '2026-12-01T14:55:00+00:00', 'sites': []}).encode())),
+        f'{hc.PROXIMA}/changes.json': hc.Fetched(200, gzip.compress(json.dumps(
+            {'schema': 1, 'from': '2026-11-30T19:00:00Z', 'to': '2026-12-01T19:00:00Z'}).encode())),
+        f'{hc.PROXIMA}/data/sites/00.json.gz': hc.Fetched(200, gzip.compress(json.dumps(
+            {'v': 1, 'until': '2026-12-01T19:00:00Z', 'sites': {}}).encode())),
     }
     responses.update(overrides or {})
     return lambda url: responses[url]
@@ -111,7 +118,7 @@ class Ohmigo(unittest.TestCase):
 class Run(unittest.TestCase):
     def test_all_ok(self):
         results = hc.run(NOW, fake_get())
-        self.assertEqual([n for n, _ in results], ['AmpereArchive', 'ohmigo', 'CEME', 'Panoramax'])
+        self.assertEqual([n for n, _ in results], ['AmpereArchive', 'ohmigo', 'CEME', 'Panoramax', 'R2 proximacentauri'])
         self.assertEqual(failing(results), {})
 
     def test_failures_are_per_service(self):
@@ -136,6 +143,68 @@ class Run(unittest.TestCase):
     def test_report_markdown(self):
         text = hc.report([('CEME', []), ('ohmigo', ['/healthz: HTTP 503'])])
         self.assertEqual(text, '- **CEME**: ok\n- **ohmigo**: FAIL: /healthz: HTTP 503\n')
+
+
+class Proxima(unittest.TestCase):
+    def test_fresh_files_pass(self):
+        self.assertEqual(failing(hc.run(NOW, fake_get())), {})
+
+    def test_plain_json_also_reads(self):
+        plain = hc.Fetched(200, json.dumps({'schema': 1, 'to': '2026-12-01T19:00:00Z'}).encode())
+        results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/changes.json': plain}))
+        self.assertEqual(failing(results), {})
+
+    def test_stale_model(self):
+        old = hc.Fetched(200, gzip.compress(json.dumps(
+            {'schema': 1, 'generatedAt': '2026-11-30T20:49:00Z'}).encode()))
+        results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/chargers.json': old}))
+        self.assertEqual(failing(results), {'R2 proximacentauri': ['chargers.json: generatedAt 22 h old']})
+
+    def test_stale_shard_and_missing_list(self):
+        old = hc.Fetched(200, gzip.compress(json.dumps(
+            {'v': 1, 'until': '2026-12-01T12:00:00Z', 'sites': {}}).encode()))
+        results = hc.run(NOW, fake_get({
+            f'{hc.PROXIMA}/data/sites/00.json.gz': old,
+            f'{hc.PROXIMA}/changes.json': hc.Fetched(404, b''),
+        }))
+        self.assertEqual(failing(results), {'R2 proximacentauri': [
+            'changes.json: HTTP 404', 'data/sites/00.json.gz: until 7 h old']})
+
+    def test_wrong_schema_and_bad_body(self):
+        results = hc.run(NOW, fake_get({
+            f'{hc.PROXIMA}/chargers.json': hc.Fetched(200, b'{"schema": 2}'),
+            f'{hc.PROXIMA}/changes.json': hc.Fetched(200, b'\x1f\x8bnot gzip'),
+            f'{hc.PROXIMA}/data/sites/00.json.gz': None,
+        }))
+        self.assertEqual(failing(results), {'R2 proximacentauri': [
+            'chargers.json: schema is not 1', 'changes.json: not valid JSON',
+            'data/sites/00.json.gz: no answer']})
+
+    def test_only_r2_asks_for_gzip(self):
+        seen = {}
+
+        class Ok:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return b'{}'
+
+        def fake(req, timeout):
+            seen[req.full_url] = req.get_header('Accept-encoding')
+            return Ok()
+
+        real = hc.urllib.request.urlopen
+        hc.urllib.request.urlopen = fake
+        self.addCleanup(setattr, hc.urllib.request, 'urlopen', real)
+        hc.fetch(f'{hc.PROXIMA}/chargers.json', attempts=1, wait=0)
+        hc.fetch(hc.OHMIGO, attempts=1, wait=0)
+        self.assertEqual(seen, {f'{hc.PROXIMA}/chargers.json': 'gzip', hc.OHMIGO: None})
 
 
 class Fetch(unittest.TestCase):
