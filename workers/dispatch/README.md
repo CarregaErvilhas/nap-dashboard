@@ -22,7 +22,7 @@ By merge, through Workers Builds. Settings of the Worker (Settings → Builds):
 | Root directory | `/workers/dispatch` |
 | Build command | empty |
 | Deploy command | `npx wrangler@4.162.0 deploy` |
-| Build watch paths | `workers/dispatch/*` |
+| Build watch paths | `*`: redeploying on an unrelated merge is harmless, and the docs don't say what a narrower path is relative to |
 | Non-production branch builds | off |
 
 The Cloudflare GitHub app needs access to this repository. The wrangler version is pinned in the deploy command, not in `package.json`: raise it there.
