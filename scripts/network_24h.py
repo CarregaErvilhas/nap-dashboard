@@ -22,8 +22,8 @@ das 24 h não é notícia, nem um local que saiu do feed e voltou.
 - Cobertura: leituras boas do estado (`polls`) separadas por mais de 15 min
   contam como lacuna; a página diz-o.
 
-Corre de hora a hora no `network-24h.yml` (artifact `network-24h`, que o
-`pages.yml` publica em `data/changes.json`). Uso (da raiz; precisa de duckdb):
+Corre de hora a hora no `hourly.yml` (artifact `network-24h`, que o
+`publish_r2` envia para o R2 como `/changes.json`). Uso (da raiz; precisa de duckdb):
     python3 scripts/network_24h.py [--url URL] [--output data/network_24h.json]
 
 Dados NAP (IMT / MOBI.E) via AmpereArchive (não oficial): sem fins lucrativos.

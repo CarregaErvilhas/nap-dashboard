@@ -357,17 +357,14 @@
   }
   // Photos: the site's own (olh'o'posto's, then OSM's: Panoramax, Commons;
   // s.ph) first, then one of each model (Commons; not this charger, and the
-  // caption says so). OSM's and Commons' are copies served from this site
-  // (/photos/, published with the network model): third parties get no
-  // request. olh'o'posto's are ours and never copied: its static links on
-  // pictures.* (R2) and its Panoramax thumbnails, asked again live when a
+  // caption says so). olh'o'posto's are ours and never copied: its static links
+  // on pictures.* (R2) and its Panoramax thumbnails, asked again live when a
   // detail opens (livePhotos). A photo that does not load just goes away.
   function figure(p, caption) {
     var cap = [caption, t('phBy', { who: p.credit || '?', lic: p.license || '?' })];
     if (p.taken) cap.push(t('phTaken', { d: p.taken }));
     // No cookies and no referrer on the image request, as the privacy page
-    // says: anonymous CORS (both olh'o'posto hosts answer it; this site's own
-    // /photos/ is same-origin).
+    // says: anonymous CORS (both olh'o'posto hosts answer it).
     var img = el('img', { src: p.src, alt: caption, loading: 'lazy', decoding: 'async', crossorigin: 'anonymous', referrerpolicy: 'no-referrer',
       onerror: function () { var f = img.parentNode; if (f && f.parentNode) f.parentNode.removeChild(f); } });
     // Links come from sites.json and the live JSON: only https ones (https()).
@@ -472,13 +469,10 @@
       // The live list replaces what it has (same image, any ?v=); the rest
       // stays, an OSM panoramax= on our server included. A photo removed or
       // hidden on olh'o'posto answers 404 there and its figure goes away.
-      // An old copy of one of ours (photos/, with its Panoramax map) goes.
       var bare = function (u) { return String(u || '').split('?')[0]; };
       var have = {};
       live.forEach(function (p) { have[bare(p.src)] = true; });
-      var rest = (s.ph || []).filter(function (p) {
-        return !have[bare(p.src)] && !(/^photos\//.test(p.src || '') && OOP_MAP.test(p.map || ''));
-      });
+      var rest = (s.ph || []).filter(function (p) { return !have[bare(p.src)]; });
       return photos(Object.assign({}, s, { ph: live.concat(rest) }));
     }, 'stations/' + encodeURIComponent(s.oop), stationLive);
   }

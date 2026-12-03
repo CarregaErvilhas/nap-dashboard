@@ -9,8 +9,7 @@ name: De hora a hora - últimas 24 h e uso por posto
 #   sites/<xx>.json.gz. Artifact "site-history".
 # Nada faz commit. O publish_r2 envia os dois para o R2 "proximacentauri"
 # (https://proximacentauri.ocarroeletrico.com: /changes.json e
-# /data/sites/<xx>.json.gz) e o deploy dispara o pages.yml, que ainda os copia
-# para o site.
+# /data/sites/<xx>.json.gz), a única cópia pública: o Pages não os leva.
 #
 # 7 min depois da hora: o arquivo publica cada hora um minuto ou dois depois de
 # ela fechar. O cron do GitHub é best-effort (nesta organização chega horas
@@ -41,7 +40,7 @@ jobs:
   # se os dois artifacts (network-24h e site-history) da main têm menos de
   # 40 min e vêm de um job verde: o site_history sobe o artifact antes do
   # estado, por isso um job vermelho pode deixar um artifact novo que o
-  # pick_artifact.sh e o publish_r2 recusam; aí a corrida segue.
+  # pick_artifact.sh recusa; aí a corrida segue.
   # "all" passa sempre. Uma falha da API não trava: corre.
   gate:
     runs-on: ubuntu-latest
@@ -82,8 +81,8 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
-  # Sem "name:" neste job e no seguinte: o pages.yml procura-os pelo id no
-  # scripts/pick_artifact.sh.
+  # Sem "name:" neste job e no seguinte: o gate e o scripts/pick_artifact.sh
+  # procuram-nos pelo id.
   network_24h:
     needs: gate
     if: needs.gate.outputs.run == 'true'
@@ -172,8 +171,8 @@ jobs:
         env:
           AMPERE_ARCHIVE_URL: ${{ vars.AMPERE_ARCHIVE_URL }}
         run: python3 scripts/site_history.py ${{ inputs.all && '--all' || '' }}
-      # data/site_history só tem sites/: é o que o pages.yml descomprime
-      # ('sites/*'). O estado vai noutro artifact, abaixo.
+      # data/site_history só tem sites/: é o que o publish_r2 envia. O estado
+      # vai noutro artifact, abaixo.
       - name: Publish (artifact)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -226,7 +225,7 @@ jobs:
         with:
           name: site-history
           path: ${{ runner.temp }}/sh
-      # Os mesmos critérios do pages.yml. Escreve em $RUNNER_TEMP/out só o que
+      # Escreve em $RUNNER_TEMP/out só o que
       # passa: changes.json.gz e sites/<xx>.json.gz (os 256 ou nenhum).
       - name: Validate
         run: |
@@ -339,19 +338,3 @@ jobs:
           }
           if [ -f "$RUNNER_TEMP/out/changes.json.gz" ]; then check changes.json application/json gzip; fi
           if [ -d "$RUNNER_TEMP/out/sites" ]; then check data/sites/00.json.gz application/gzip none; fi
-
-  # Dispara o deploy do Pages, que vai buscar os artifacts mais recentes. Um
-  # só por corrida (eram dois por hora, um de cada workflow antigo), num job à
-  # parte, sem checkout nem dados: é o único com actions: write.
-  deploy:
-    needs: [network_24h, site_history]
-    if: ${{ !cancelled() && (needs.network_24h.result == 'success' || needs.site_history.result == 'success') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: write
-    steps:
-      - name: Trigger Pages deploy
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY"

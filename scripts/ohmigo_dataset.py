@@ -12,8 +12,8 @@ começaram a discordar (taxas por minuto, potências arredondadas, a potência d
 OSM que só o ohmigo aplicava). O model_parity.py confirma, a cada refresh,
 que o site mostra o que está aqui.
 
-O JSON (~10 MB, ~0,8 MB com gzip) é publicado no Pages em
-https://postos.ocarroeletrico.com/ohmigo/chargers.json, refeito quatro vezes por
+O JSON (~10 MB, ~0,8 MB com gzip) é publicado no R2 em
+https://proximacentauri.ocarroeletrico.com/chargers.json, refeito quatro vezes por
 dia pelo refresh.yml. O ohmigo descarrega-o quando arranca e volta a vê-lo de
 hora a hora.
 

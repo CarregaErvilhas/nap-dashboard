@@ -2,8 +2,8 @@
 
 Lê o Parquet do AmpereArchive pelo endereço público e escreve
 `<out>/sites/<xx>.json.gz`, 256 ficheiros com umas dezenas de postos cada, que o
-`pages.yml` publica em `data/sites/` e o `uso.js` lê ao abrir um posto. Corre de
-hora a hora no `site-history.yml`, com o estado no cache do Actions.
+`hourly.yml` publica no R2 em `data/sites/` e o `uso.js` lê ao abrir um posto.
+Corre de hora a hora, com o estado no cache do Actions.
 
 A unidade é a célula: uma tomada numa hora UTC. Cada leitura de estado do
 arquivo é a rede inteira num instante; fica no máximo uma por SAMPLE_MIN, o
