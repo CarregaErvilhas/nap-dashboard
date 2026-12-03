@@ -4,6 +4,7 @@ Corre com `python3 -m unittest discover -s tests` (só stdlib).
 """
 import datetime as dt
 import gzip
+import io
 import json
 import os
 import sys
@@ -38,6 +39,13 @@ def fake_get(overrides=None):
         hc.CEME: hc.Fetched(200, b'{"ok":true}'),
         f'{hc.PANORAMAX}/healthz': hc.Fetched(200, b'ok\n'),
         f'{hc.PANORAMAX}/api/configuration': hc.Fetched(200, b'{}'),
+        # Como o R2 os serve: os JSON em gzip (Accept-Encoding), o shard sempre.
+        f'{hc.PROXIMA}/chargers.json': hc.Fetched(200, gzip.compress(json.dumps(
+            {'schema': 1, 'generatedAt': '2026-12-01T14:55:00+00:00', 'sites': []}).encode())),
+        f'{hc.PROXIMA}/changes.json': hc.Fetched(200, gzip.compress(json.dumps(
+            {'schema': 1, 'from': '2026-11-30T19:00:00Z', 'to': '2026-12-01T19:00:00Z'}).encode())),
+        f'{hc.PROXIMA}/data/sites/00.json.gz': hc.Fetched(200, gzip.compress(json.dumps(
+            {'v': 1, 'until': '2026-12-01T19:00:00Z', 'sites': {}}).encode())),
     }
     responses.update(overrides or {})
     return lambda url: responses[url]
@@ -111,7 +119,7 @@ class Ohmigo(unittest.TestCase):
 class Run(unittest.TestCase):
     def test_all_ok(self):
         results = hc.run(NOW, fake_get())
-        self.assertEqual([n for n, _ in results], ['AmpereArchive', 'ohmigo', 'CEME', 'Panoramax'])
+        self.assertEqual([n for n, _ in results], ['AmpereArchive', 'ohmigo', 'CEME', 'Panoramax', 'R2 proximacentauri'])
         self.assertEqual(failing(results), {})
 
     def test_failures_are_per_service(self):
@@ -138,16 +146,82 @@ class Run(unittest.TestCase):
         self.assertEqual(text, '- **CEME**: ok\n- **ohmigo**: FAIL: /healthz: HTTP 503\n')
 
 
-class Fetch(unittest.TestCase):
-    def patched(self, fake):
-        real = hc.urllib.request.urlopen
-        hc.urllib.request.urlopen = fake
-        self.addCleanup(setattr, hc.urllib.request, 'urlopen', real)
+class Proxima(unittest.TestCase):
+    def test_fresh_files_pass(self):
+        self.assertEqual(failing(hc.run(NOW, fake_get())), {})
 
-    def test_cut_response_is_retried(self):
-        calls = []
+    def test_plain_json_also_reads(self):
+        plain = hc.Fetched(200, json.dumps({'schema': 1, 'to': '2026-12-01T19:00:00Z'}).encode())
+        results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/changes.json': plain}))
+        self.assertEqual(failing(results), {})
 
-        class Cut:
+    def test_stale_model(self):
+        old = hc.Fetched(200, gzip.compress(json.dumps(
+            {'schema': 1, 'generatedAt': '2026-11-30T20:49:00Z'}).encode()))
+        results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/chargers.json': old}))
+        self.assertEqual(failing(results), {'R2 proximacentauri': ['chargers.json: generatedAt 22 h old']})
+
+    def test_stale_shard_and_missing_list(self):
+        old = hc.Fetched(200, gzip.compress(json.dumps(
+            {'v': 1, 'until': '2026-12-01T12:00:00Z', 'sites': {}}).encode()))
+        results = hc.run(NOW, fake_get({
+            f'{hc.PROXIMA}/data/sites/00.json.gz': old,
+            f'{hc.PROXIMA}/changes.json': hc.Fetched(404, b''),
+        }))
+        self.assertEqual(failing(results), {'R2 proximacentauri': [
+            'changes.json: HTTP 404', 'data/sites/00.json.gz: until 7 h old']})
+
+    def test_wrong_schema_and_bad_body(self):
+        results = hc.run(NOW, fake_get({
+            f'{hc.PROXIMA}/chargers.json': hc.Fetched(200, b'{"schema": 2}'),
+            f'{hc.PROXIMA}/changes.json': hc.Fetched(200, b'\x1f\x8bnot gzip'),
+            f'{hc.PROXIMA}/data/sites/00.json.gz': None,
+        }))
+        self.assertEqual(failing(results), {'R2 proximacentauri': [
+            'chargers.json: schema is not 1', 'changes.json: not valid JSON',
+            'data/sites/00.json.gz: no answer']})
+
+    def test_boolean_schema_is_not_1(self):
+        doc = hc.Fetched(200, json.dumps({'schema': True, 'to': '2026-12-01T19:00:00Z'}).encode())
+        results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/changes.json': doc}))
+        self.assertEqual(failing(results), {'R2 proximacentauri': ['changes.json: schema is not 1']})
+
+    def test_time_in_the_future(self):
+        def changes(to):
+            return {f'{hc.PROXIMA}/changes.json': hc.Fetched(200, json.dumps({'schema': 1, 'to': to}).encode())}
+        # 5 min à frente (relógios ligeiramente desacertados) passa; 2 h não.
+        self.assertEqual(failing(hc.run(NOW, fake_get(changes('2026-12-01T19:45:00Z')))), {})
+        results = hc.run(NOW, fake_get(changes('2026-12-01T21:40:00Z')))
+        self.assertEqual(failing(results), {'R2 proximacentauri': ['changes.json: to 120 min in the future']})
+
+    def test_oversize_bodies_are_not_read_as_json(self):
+        big = json.dumps({'schema': 1, 'to': '2026-12-01T19:00:00Z', 'pad': 'x' * hc.MAX_BODY}).encode()
+        bomb = gzip.compress(b'{"pad": "' + b' ' * (hc.MAX_JSON + 1) + b'"}')
+        self.assertLess(len(bomb), hc.MAX_BODY)
+        results = hc.run(NOW, fake_get({
+            f'{hc.PROXIMA}/changes.json': hc.Fetched(200, big),
+            f'{hc.PROXIMA}/chargers.json': hc.Fetched(200, bomb),
+        }))
+        self.assertEqual(failing(results), {'R2 proximacentauri': [
+            'chargers.json: not valid JSON', 'changes.json: not valid JSON']})
+
+    def test_gzip_members_padding_and_junk(self):
+        two = gzip.compress(b'{"schema": 1, ') + gzip.compress(b'"to": "2026-12-01T19:00:00Z"}')
+        whole = gzip.compress(b'{"schema": 1, "to": "2026-12-01T19:00:00Z"}')
+        for body, ok in ((two, True), (whole + b'\0' * 8, True), (whole + b'junk', False), (whole[:-4], False)):
+            results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/changes.json': hc.Fetched(200, body)}))
+            self.assertEqual(failing(results), {} if ok else {
+                'R2 proximacentauri': ['changes.json: not valid JSON']}, body[-8:])
+
+    def test_deeply_nested_json_is_not_valid(self):
+        deep = hc.Fetched(200, b'[' * 200000 + b']' * 200000)
+        results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/changes.json': deep}))
+        self.assertEqual(failing(results), {'R2 proximacentauri': ['changes.json: not valid JSON']})
+
+    def test_only_r2_asks_for_gzip(self):
+        seen = {}
+
+        class Ok:
             status = 200
 
             def __enter__(self):
@@ -156,21 +230,48 @@ class Fetch(unittest.TestCase):
             def __exit__(self, *a):
                 return False
 
-            def __init__(self, whole):
-                self.whole = whole
+            def read(self, n=-1):
+                return b'{}'
 
-            def read(self):
-                if not self.whole:
-                    raise hc.http.client.IncompleteRead(b'{"par')
-                return b'ok'
+        def fake(req, timeout):
+            seen[req.full_url] = req.get_header('Accept-encoding')
+            return Ok()
+
+        real = hc.urllib.request.urlopen
+        hc.urllib.request.urlopen = fake
+        self.addCleanup(setattr, hc.urllib.request, 'urlopen', real)
+        hc.fetch(f'{hc.PROXIMA}/chargers.json', attempts=1, wait=0)
+        hc.fetch(hc.OHMIGO, attempts=1, wait=0)
+        self.assertEqual(seen, {f'{hc.PROXIMA}/chargers.json': 'gzip', hc.OHMIGO: None})
+
+
+class Fetch(unittest.TestCase):
+    def patched(self, fake):
+        real = hc.urllib.request.urlopen
+        hc.urllib.request.urlopen = fake
+        self.addCleanup(setattr, hc.urllib.request, 'urlopen', real)
+
+    def test_cut_response_is_retried(self):
+        # Um HTTPResponse a sério: o corpo para antes do Content-Length.
+        calls = []
+
+        class Sock:
+            def __init__(self, raw):
+                self.raw = raw
+
+            def makefile(self, mode):
+                return io.BytesIO(self.raw)
 
         def fake(req, timeout):
             calls.append(1)
-            return Cut(whole=len(calls) > 1)
+            body = b'{"ok": 1}' if len(calls) > 1 else b'{"par'
+            r = hc.http.client.HTTPResponse(Sock(b'HTTP/1.1 200 OK\r\nContent-Length: 9\r\n\r\n' + body))
+            r.begin()
+            return r
 
         self.patched(fake)
         res = hc.fetch('https://example.invalid/', attempts=3, wait=0)
-        self.assertEqual((res.status, res.body, len(calls)), (200, b'ok', 2))
+        self.assertEqual((res.status, res.body, len(calls)), (200, b'{"ok": 1}', 2))
 
     def test_4xx_is_not_retried(self):
         calls = []

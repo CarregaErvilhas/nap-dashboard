@@ -18,6 +18,11 @@ O que se verifica, e porquê assim:
   - CEME: /healthz é só "o processo está vivo" (não toca na BD; o /readyz de
     fora responde `db: unknown`).
   - Panoramax: /healthz (vivo) e /api/configuration, que lê o Postgres.
+  - R2 proximacentauri: os ficheiros voláteis que este repo publica
+    (refresh.yml e hourly.yml, jobs publish_r2) e que o site, o ohmigo e o
+    olh'o'posto leem. `chargers.json` com `generatedAt` recente,
+    `changes.json` com `to` recente e o shard `data/sites/00.json.gz` com
+    `until` recente. Pede-se gzip: o modelo tem ~17 MB em claro.
   Nunca se pede o sitemap nem a lista de fotos da API do olh'o'posto: são
   leituras da tabela inteira na D1.
 
@@ -31,7 +36,6 @@ Uso:
 """
 import argparse
 import datetime as dt
-import gzip
 import http.client
 import json
 import re
@@ -45,6 +49,7 @@ ARCHIVE = 'https://ohm-age.ocarroeletrico.com/v1/PT'
 OHMIGO = 'https://ohmigo.ocarroeletrico.com/healthz'
 CEME = 'https://ceme.ocarroeletrico.com/healthz'
 PANORAMAX = 'https://panoramax.ocarroeletrico.com'
+PROXIMA = 'https://proximacentauri.ocarroeletrico.com'
 
 # O coletor publica o estado a cada leitura (~1 min); o /healthz dele dá-se
 # por parado aos 15 min. Aqui há folga para atrasos da cache e do runner.
@@ -56,9 +61,23 @@ MANIFEST_WINDOW_HOURS = 24
 # Tem um Parquet por hora, sempre (há uma leitura por minuto, com ou sem
 # mudanças); as outras tabelas têm horas vazias por natureza.
 HOURLY_TABLE = 'polls'
+# refresh.yml publica o modelo 4×/dia (6 h entre corridas): 18 h são três
+# corridas seguidas perdidas. O hourly.yml publica de hora a hora, e o `to` e o
+# `until` ficam na hora fechada: 6 h são cinco corridas perdidas.
+CHARGERS_MAX_AGE = dt.timedelta(hours=18)
+HOURLY_MAX_AGE = dt.timedelta(hours=6)
+# Uma hora no futuro além disto é um relógio ou um ficheiro errado, não frescura.
+MAX_FUTURE = dt.timedelta(minutes=10)
+# Tetos de memória: uma resposta enorme ou um gzip-bomba não pode matar o
+# check antes de reportar os outros serviços. O maior hoje é o chargers.json
+# (~2 MB em gzip, ~17 MB em claro). O R2 recebe sempre Accept-Encoding:
+# gzip e o urllib não descomprime, mas o CDN pode mandá-lo em claro: o teto
+# da leitura é o mesmo do gzip.
+MAX_BODY = 64 * 1024 * 1024
+MAX_JSON = 64 * 1024 * 1024
 
 USER_AGENT = 'nap-dashboard-healthz (+https://github.com/CarregaErvilhas/nap-dashboard)'
-# Pior caso por pedido: 3 × 15 s + 2 × 10 s = 65 s; seis pedidos, 6,5 min,
+# Pior caso por pedido: 3 × 15 s + 2 × 10 s = 65 s; nove pedidos, ~10 min,
 # dentro dos 15 min do job, com tempo para a issue.
 TIMEOUT = 15
 ATTEMPTS = 3
@@ -81,10 +100,20 @@ def fetch(url, attempts=ATTEMPTS, wait=RETRY_WAIT):
     for i in range(attempts):
         if i:
             time.sleep(wait)
-        req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT})
+        headers = {'User-Agent': USER_AGENT}
+        if url.startswith(PROXIMA + '/'):
+            # O R2 guarda os JSON em gzip; sem isto o CDN manda-os em claro.
+            headers['Accept-Encoding'] = 'gzip'
+        req = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-                return Fetched(r.status, r.read())
+                # Acima do teto fica cortado e não passa como JSON.
+                body = r.read(MAX_BODY + 1)
+                # Ao contrário do read(), um read(n) cortado antes do
+                # Content-Length devolve o que chegou sem IncompleteRead.
+                if len(body) <= MAX_BODY and getattr(r, 'length', None):
+                    raise http.client.IncompleteRead(body, r.length)
+                return Fetched(r.status, body)
         except urllib.error.HTTPError as e:
             # O corpo de um erro não interessa; lê-lo pode falhar ou encravar.
             e.close()
@@ -107,11 +136,61 @@ def parse_time(value):
     return t if t.tzinfo else None
 
 
+def gunzip(body):
+    """gzip.decompress com teto (MAX_JSON no total): vários membros, zeros de
+    enchimento no fim; lixo no fim é zlib.error, cortado ou acima do teto é
+    ValueError."""
+    out, data = bytearray(), body
+    while True:
+        d = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        out += d.decompress(data, MAX_JSON + 1 - len(out))
+        if len(out) > MAX_JSON:
+            raise ValueError('gzip over the cap')
+        if not d.eof:
+            raise ValueError('gzip cut')
+        data = d.unused_data
+        if not data.strip(b'\0'):
+            return bytes(out)
+
+
 def json_of(body, gz=False):
-    try:
-        return json.loads(gzip.decompress(body) if gz else body)
-    except (ValueError, OSError, EOFError, zlib.error):
+    if len(body) > MAX_BODY:
         return None
+    try:
+        return json.loads(gunzip(body) if gz else body)
+    # RecursionError: um JSON muito aninhado não pode matar o check todo.
+    except (ValueError, OSError, EOFError, zlib.error, RecursionError):
+        return None
+
+
+def json_sniff(body):
+    """JSON em claro ou em gzip (pelos dois bytes mágicos): o CDN pode mandar
+    os JSON do R2 de uma forma ou da outra."""
+    return json_of(body, gz=body[:2] == b'\x1f\x8b')
+
+
+def check_fresh(res, what, schema_key, schema, time_key, max_age, now):
+    """Problemas de um ficheiro do R2 proximacentauri ([] = ok)."""
+    if res is None:
+        return [f'{what}: no answer']
+    if res.status != 200:
+        return [f'{what}: HTTP {res.status}']
+    doc = json_sniff(res.body)
+    if not isinstance(doc, dict):
+        return [f'{what}: not valid JSON']
+    version = doc.get(schema_key)
+    # bool é subclasse de int: True == 1 passaria.
+    if type(version) is not int or version != schema:
+        return [f'{what}: {schema_key} is not {schema}']
+    t = parse_time(doc.get(time_key))
+    if t is None:
+        return [f'{what}: no {time_key}']
+    age = now - t
+    if age < -MAX_FUTURE:
+        return [f'{what}: {time_key} {int(-age.total_seconds() // 60)} min in the future']
+    if age > max_age:
+        return [f'{what}: {time_key} {int(age.total_seconds() // 3600)} h old']
+    return []
 
 
 def check_archive_status(doc, now):
@@ -174,7 +253,7 @@ def check_alive(res, what):
 
 
 def run(now=None, get=fetch):
-    """[(serviço, [problemas])] para os quatro serviços."""
+    """[(serviço, [problemas])] para os cinco serviços."""
     now = now or dt.datetime.now(dt.timezone.utc)
     out = []
 
@@ -195,6 +274,13 @@ def run(now=None, get=fetch):
     out.append(('CEME', check_alive(get(CEME), '/healthz')))
     out.append(('Panoramax', check_alive(get(f'{PANORAMAX}/healthz'), '/healthz')
                 + check_alive(get(f'{PANORAMAX}/api/configuration'), '/api/configuration')))
+    out.append(('R2 proximacentauri',
+                check_fresh(get(f'{PROXIMA}/chargers.json'), 'chargers.json',
+                            'schema', 1, 'generatedAt', CHARGERS_MAX_AGE, now)
+                + check_fresh(get(f'{PROXIMA}/changes.json'), 'changes.json',
+                              'schema', 1, 'to', HOURLY_MAX_AGE, now)
+                + check_fresh(get(f'{PROXIMA}/data/sites/00.json.gz'), 'data/sites/00.json.gz',
+                              'v', 1, 'until', HOURLY_MAX_AGE, now)))
     return out
 
 
