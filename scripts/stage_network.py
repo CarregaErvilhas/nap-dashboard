@@ -4,13 +4,13 @@
     python3 scripts/stage_network.py <artifact.zip> <site dir> <out dir>
 
 The artifact is what one refresh run built and checked (pipeline_guard,
-model_parity, validate_site): the site's data, the network model and the photo
-thumbnails it refers to. This puts each piece where the deploy wants it:
+model_parity, validate_site): the site's data and the network model. This puts
+each piece where the deploy wants it:
 
   data/<name>.json   -> <site dir>/data/<name>.json   (then build_site.py
                         re-renders the pages from them, with main's assets)
   ohmigo/chargers.json -> <out dir>/ohmigo/chargers.json
-  photos/<16 hex>.jpg  -> <out dir>/photos/
+  photos/<16 hex>.jpg  -> <out dir>/photos/  (transitional, older artifacts only)
 
 Only the names below are read from the zip; nothing else in it is ever
 written. Exits non-zero, writing nothing, when a data file or the model is
@@ -27,6 +27,9 @@ DATA = ('stats', 'panels', 'sites', 'points', 'outline', 'history', 'years')
 MAX_DATA = 20_000_000
 MAX_MODEL = 40_000_000
 MIN_SITES = 5000          # ohmigo_dataset.py refuses to write fewer
+# Transitional, to be removed in phase 3 (nap-cut): refresh.yml no longer makes
+# photo copies, but a deploy may still pick an artifact from before that, whose
+# model refers to photos/*.jpg. Without them those thumbnails would be 404.
 PHOTO = re.compile(r'^photos/([0-9a-f]{16}\.jpg)$')
 MAX_PHOTO = 400_000
 MAX_PHOTOS = 2000
@@ -92,13 +95,15 @@ def main(zpath, site, out):
     os.makedirs(os.path.join(out, 'ohmigo'), exist_ok=True)
     with open(os.path.join(out, 'ohmigo', 'chargers.json'), 'wb') as fh:
         fh.write(model_raw)
-    os.makedirs(os.path.join(out, 'photos'), exist_ok=True)
-    for name, body in photos.items():
-        with open(os.path.join(out, 'photos', name), 'wb') as fh:
-            fh.write(body)
+    if photos:
+        os.makedirs(os.path.join(out, 'photos'), exist_ok=True)
+        for name, body in photos.items():
+            with open(os.path.join(out, 'photos', name), 'wb') as fh:
+                fh.write(body)
     snap = json.loads(data['stats']).get('snapshot')
     print(f'network: dados de {snap}; modelo de {model.get("generatedAt")}, {len(model["sites"])} locais, '
-          f'{len(model.get("planned") or [])} planeados, {len(model.get("operating") or [])} só no OSM; {len(photos)} fotos; modelo {len(model_raw) // 1024} KB')
+          f'{len(model.get("planned") or [])} planeados, {len(model.get("operating") or [])} só no OSM; '
+          f'{len(photos)} fotos de um artifact antigo; modelo {len(model_raw) // 1024} KB')
 
 
 if __name__ == '__main__':

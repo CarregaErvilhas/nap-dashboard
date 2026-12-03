@@ -6,8 +6,8 @@
 Social networks read a link's Open Graph tags without running JavaScript, and
 the site opens a charger with `/?posto=<id>` in find.js, so every such link got
 the home page's tags. Each page here carries the site's own title, description
-and photo (its first own photo, the one the detail shows first; `og.png` when it
-has none), then `posto.js` sends people on to `/?posto=<id>`. Crawlers don't run
+and photo (its first olh'o'posto photo, the one the detail shows first, linked
+from pictures.* or panoramax.*; `og.png` when it has none), then `posto.js` sends people on to `/?posto=<id>`. Crawlers don't run
 the script and stay on the tags. Not a <meta refresh>: some crawlers follow it
 and would read the home page's tags instead. find.js puts the same address in
 the address bar while a site is open, so copying it or the browser's own share
@@ -16,7 +16,7 @@ app's paths are relative, and from /posto/<id>/ they would all break.
 
 Only sites with an olh'o'posto id (`oop`, the NAP site id or the OSM id of a
 site under construction) get a page: it is the id `?posto=` takes and the one
-olh'o'posto uses. Pages go to the deploy folder only (like `photos/`), never to
+olh'o'posto uses. Pages go to the deploy folder only, never to
 site/: they follow the data, and site/ is a closed, committed list. Each page is
 checked with validate_site's scanner before anything is written.
 
@@ -44,7 +44,6 @@ SCRIPT = '/posto.js'
 LOC_PREFIX = 'local-'
 LOC_SCRIPT = '/local.js'
 ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$')
-PHOTO = re.compile(r'^photos/[0-9a-f]{16}\.jpg$')
 # olh'o'posto's photos are linked, not copied (charger_photos.py). A main photo's
 # static link has a 1024 px size next to the thumbnail, better for a preview;
 # its ?v= already changes with the photo. The Panoramax thumbnail stays as it is.
@@ -70,8 +69,8 @@ def licence(code):
 
 
 def photo_of(site):
-    return next((p for p in site.get('ph') or [] if PHOTO.match(p.get('src') or '')
-                 or OOP_MAIN.match(p.get('src') or '') or OOP_PANO.match(p.get('src') or '')), None)
+    return next((p for p in site.get('ph') or []
+                 if OOP_MAIN.match(p.get('src') or '') or OOP_PANO.match(p.get('src') or '')), None)
 
 
 def file_hash(path):
@@ -79,9 +78,8 @@ def file_hash(path):
         return hashlib.sha256(fh.read()).hexdigest()[:10]
 
 
-def image(site, public, what=None):
-    """(url, alt, is_photo). The hash in the URL makes X re-fetch a photo that changed
-    under the same name (an olh'o'posto main photo keeps its file name). `what`
+def image(site, what=None):
+    """(url, alt, is_photo), or None when the site has no photo of ours. `what`
     names the photo in the alt (a site's own photo by default)."""
     p = photo_of(site)
     if not p:
@@ -90,14 +88,7 @@ def image(site, public, what=None):
     lic = licence(p.get('license'))
     alt = f'{what or "Foto do posto " + site["ext"]} · © {who}' + (f', {lic}' if lic else '')
     m = OOP_MAIN.match(p['src'])
-    if m:
-        return f'{m.group(1)}.jpg{m.group(2) or ""}', alt, True
-    if OOP_PANO.match(p['src']):
-        return p['src'], alt, True
-    path = os.path.join(public, p['src'])
-    if os.path.isfile(path):
-        return f'{build_site.SITE_URL}/{p["src"]}?v={file_hash(path)}', alt, True
-    return None
+    return (f'{m.group(1)}.jpg{m.group(2) or ""}' if m else p['src']), alt, True
 
 
 def og_png():
@@ -116,10 +107,10 @@ def texts(site):
     return f'{title} · Postos PT', desc or 'Posto de carregamento em Portugal'
 
 
-def render(site, public):
+def render(site):
     title, desc = texts(site)
     return page(title, desc, page_url(site['oop']), '/?posto=' + site['oop'],
-                image(site, public) or og_png(), SCRIPT)
+                image(site) or og_png(), SCRIPT)
 
 
 def loc_name(loc):
@@ -142,13 +133,13 @@ def loc_texts(loc, members):
     return title, ' · '.join(str(b) for b in bits if b)
 
 
-def render_loc(key, loc, members, public):
+def render_loc(key, loc, members):
     title, desc = loc_texts(loc, members)
     # The location's own photo (olh'o'posto's «Local», sites.json locs[k].ph)
     # first, then the first site photo of one of its sites, saying whose.
-    img = image({'ph': loc.get('ph')}, public, f'Foto do local {loc_name(loc)}')
+    img = image({'ph': loc.get('ph')}, f'Foto do local {loc_name(loc)}')
     if not img:
-        img = next((i for i in (image(s, public) for s in members) if i), None) or og_png()
+        img = next((i for i in (image(s) for s in members) if i), None) or og_png()
         if img[2]:
             img = (img[0], f'{loc_name(loc)}: {img[1]}', True)
     return page(title, desc, page_url(key, LOC_PREFIX), '/?local=' + key, img, LOC_SCRIPT)
@@ -191,7 +182,7 @@ def page(title, desc, url, target, img, script):
 '''
 
 
-def pages(sites, public):
+def pages(sites):
     """{oop: html} for every site with a usable, unique olh'o'posto id."""
     out, skipped = {}, 0
     for s in sites:
@@ -201,13 +192,13 @@ def pages(sites, public):
         if not ID.match(oop) or oop in out:
             skipped += 1
             continue
-        out[oop] = render(s, public)
+        out[oop] = render(s)
     if skipped:
         print(f'::warning::share_pages: {skipped} id(s) de posto inválidos ou repetidos, sem página')
     return out
 
 
-def loc_pages(sites, locs, public):
+def loc_pages(sites, locs):
     """{location id: html} for every location two or more sites have as theirs
     (their hub, else their station area, when sites.json describes it)."""
     by = {}
@@ -222,7 +213,7 @@ def loc_pages(sites, locs, public):
         if not ID.match(k):
             skipped += 1
             continue
-        out[k] = render_loc(k, locs[k], members, public)
+        out[k] = render_loc(k, locs[k], members)
     if skipped:
         print(f'::warning::share_pages: {skipped} id(s) de local inválidos, sem página')
     return out
@@ -256,7 +247,7 @@ def write(site_dir, public):
     for script in (SCRIPT, LOC_SCRIPT):
         if not os.path.isfile(os.path.join(public, script.lstrip('/'))):
             raise SystemExit(f'share_pages: falta {script} em {public} (build_site.STATIC)')
-    kinds = [(PREFIX, SCRIPT, pages(sites, public)), (LOC_PREFIX, LOC_SCRIPT, loc_pages(sites, locs, public))]
+    kinds = [(PREFIX, SCRIPT, pages(sites)), (LOC_PREFIX, LOC_SCRIPT, loc_pages(sites, locs))]
     bad = [m for prefix, script, made in kinds for k, text in made.items()
            for m in check(page_name(k, prefix), text, script)]
     if bad:

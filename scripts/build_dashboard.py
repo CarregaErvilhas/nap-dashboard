@@ -150,8 +150,8 @@ _model_sites = _model['sites']
 model_pts = {(s['id'], p['id']): p for s in _model_sites for p in s['points']}
 # Per site, from the same model: the charger models from the catalogue
 # (charger_models.py: what a 400 V or 800 V car gets, alone or sharing) and
-# the photos (charger_photos.py: the site's own, from OSM; the model's, from
-# Commons). Keyed by the MOBI.E code, as sites_map is.
+# the site's photos (charger_photos.py: olh'o'posto's only). Keyed by the
+# MOBI.E code, as sites_map is.
 model_by_code = {s['code']: s for s in _model_sites}
 _m = [model_pts.get(k, {}) for k in zip(pts.site_id, pts.point_id)]
 pts['kw'] = pd.to_numeric(pd.Series([m.get('kw') for m in _m], dtype=object), errors='coerce').values
@@ -330,8 +330,8 @@ for _, s in S.iterrows():
     ms = model_by_code.get(ext) or {}
     if ms.get('models'):
         # n: name, v: the versions that fit the sockets (cars = [[n, kW at 400 V,
-        # kW at 800 V], ...]), ph: a photo of the model (not of this site).
-        rec['mdl'] = [{k: v for k, v in (('n', m['name']), ('v', m['variants']), ('ph', m.get('photo'))) if v}
+        # kW at 800 V], ...]).
+        rec['mdl'] = [{k: v for k, v in (('n', m['name']), ('v', m['variants'])) if v}
                       for m in ms['models']]
     if ms.get('photos'):
         rec['ph'] = ms['photos']

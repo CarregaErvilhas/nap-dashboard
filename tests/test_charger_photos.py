@@ -1,4 +1,4 @@
-"""As fotos principais do olh'o'posto em scripts/charger_photos.py."""
+"""As fotos do olh'o'posto em scripts/charger_photos.py."""
 import json
 import os
 import sys
@@ -22,7 +22,7 @@ def feed(published='2000-01-02T00:00:00Z', extra=()):
         # Foto de uma tomada: fica no olh'o'posto.
         {'target': 'PTEZCEAMD000511', 'station': {'id': 'EZC-AMD-00051', 'code': 'AMD-00051'},
          'thumb': PIC + 'PTEZCEAMD000511.thumb.jpg', 'publishedAt': published},
-        # Miniatura fora do pictures.*: não se descarrega.
+        # Miniatura fora do pictures.*: fica de fora.
         {'target': 'X-1', 'station': {'id': 'X-1'}, 'thumb': 'https://example.org/x.jpg', 'publishedAt': published},
         *extra]}
 
@@ -31,8 +31,7 @@ class OlhaOPostoPhotosTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         d = self.tmp.name
-        self.patches = [mock.patch.multiple(cp, DUMP=os.path.join(d, 'none.json'), MODEL_PHOTOS=os.path.join(d, 'none.json'),
-                                            DIR=os.path.join(d, 'photos'), INDEX=os.path.join(d, 'photos.json')),
+        self.patches = [mock.patch.object(cp, 'INDEX', os.path.join(d, 'photos.json')),
                         mock.patch.object(cp.time, 'sleep')]
         for p in self.patches:
             p.start()
@@ -54,7 +53,7 @@ class OlhaOPostoPhotosTest(unittest.TestCase):
                 if all_photos is None or isinstance(all_photos, Exception):
                     raise all_photos or OSError('no photos.json in this test')
                 return json.dumps(all_photos).encode()
-            return JPEG
+            raise AssertionError(url)
         with mock.patch.object(cp, 'get', get), mock.patch('builtins.print'):
             cp.main()
         with open(cp.INDEX) as f:
@@ -69,9 +68,9 @@ class OlhaOPostoPhotosTest(unittest.TestCase):
         self.assertEqual(e['credit'], 'Ana')
         self.assertEqual(e['license'], 'CC BY-SA 4.0')
         self.assertEqual(e['map'], 'https://panoramax.ocarroeletrico.com/viewer?focus=map&pic=abc-1')
-        # Nothing downloaded, nothing in the folder.
+        # Only the two olh'o'posto requests: nothing downloaded, nothing else written.
         self.assertEqual(self.calls, [cp.OLHAOPOSTO_API, cp.OLHAOPOSTO_ALL])
-        self.assertEqual(os.listdir(cp.DIR), [])
+        self.assertEqual(os.listdir(self.tmp.name), ['photos.json'])
 
     def test_photo_id_makes_the_version_and_changes_with_the_photo(self):
         p = feed()['photos'][0]
@@ -90,16 +89,16 @@ class OlhaOPostoPhotosTest(unittest.TestCase):
         index = self.run_with({'license': 'CC-BY-SA-4.0', 'photos': []})
         self.assertEqual(index, {})
 
-    def test_old_copies_of_our_photos_leave_the_folder(self):
-        # An index from before: the station's main photo copied to photos/.
-        os.makedirs(cp.DIR, exist_ok=True)
-        with open(os.path.join(cp.DIR, 'aaaaaaaaaaaaaaaa.jpg'), 'wb') as f:
-            f.write(JPEG)
+    def test_old_third_party_entries_never_survive_an_outage(self):
+        kept = {'src': PIC + 'EZC-AMD-00051.thumb.jpg?v=abc-1', 'credit': 'Ana'}
         with open(cp.INDEX, 'w') as f:
-            json.dump({'olhaoposto:EZC-AMD-00051': {'src': 'photos/aaaaaaaaaaaaaaaa.jpg', 'published': '2000-01-02T00:00:00Z'}}, f)
-        index = self.run_with(feed())
-        self.assertTrue(index['olhaoposto:EZC-AMD-00051']['src'].startswith(PIC))
-        self.assertEqual(os.listdir(cp.DIR), [])
+            json.dump({'olhaoposto:EZC-AMD-00051': kept,
+                       'olhaoposto:EZC-AMD-00052': {'src': 'photos/aaaaaaaaaaaaaaaa.jpg'},
+                       'panoramax:u1': {'src': cp.PANORAMAX_OOP + '/api/pictures/u1/thumb.jpg'},
+                       'commons:File:A.jpg': {'src': 'photos/bbbbbbbbbbbbbbbb.jpg'},
+                       'mapillary:123456': {'page': 'https://www.mapillary.com/app/?pKey=123456'}}, f)
+        index = self.run_with(OSError('down'), OSError('down'))
+        self.assertEqual(index, {'olhaoposto:EZC-AMD-00051': kept})
 
     def all_feed(self):
         st = {'id': 'EZC-AMD-00051', 'code': 'AMD-00051'}
@@ -118,7 +117,7 @@ class OlhaOPostoPhotosTest(unittest.TestCase):
             # Uma chapa não é foto do local.
             {'id': 'pl', 'origin': 'olhaoposto', 'kind': 'plate', 'target': st['id'], 'station': st, 'isMain': False,
              'sizes': {'thumb': {'url': pano + 'up/thumb.jpg'}}, 'publishedAt': '2000-01-05T00:00:00Z'},
-            # Externas (vêm pelo OSM) e miniaturas de outro sítio ficam de fora.
+            # Externas e miniaturas de outro sítio ficam de fora.
             {'id': 'x', 'origin': 'commons', 'target': st['id'], 'station': st,
              'sizes': {'thumb': {'url': 'https://upload.wikimedia.org/x.jpg'}}},
             {'id': 'y', 'origin': 'olhaoposto', 'target': st['id'], 'station': st,
@@ -161,119 +160,6 @@ class OlhaOPostoPhotosTest(unittest.TestCase):
         self.assertEqual(m['src'], PIC + 'EST-w9.thumb.jpg?v=lm')
         self.assertEqual(o['location'], 'EST-w9')
         self.assertNotIn('main', o)
-
-
-class PanoramaxFallbackTest(unittest.TestCase):
-    """Fotos `panoramax=` do OSM: pesquisa federada (que já inclui o nosso
-    Panoramax) e recurso ao servidor do olh'o'posto se ainda não foi recolhida
-    ou se a federação falhar."""
-
-    def feature(self, uid, host, semantics=()):
-        return {'id': uid, 'assets': {'thumb': {'href': f'{host}/api/pictures/{uid}/thumb.jpg'}},
-                'providers': [{'name': 'OlhaOPosto', 'roles': ['producer']}],
-                'properties': {'license': 'CC-BY-SA-4.0', 'datetime': '2026-11-20T10:00:00Z',
-                               'semantics': list(semantics)}}
-
-    def run_with(self, federated, ours):
-        calls = []
-
-        def get(url, tries=3):
-            calls.append(url)
-            if url.startswith(cp.PANORAMAX_API):
-                if isinstance(federated, Exception):
-                    raise federated
-                return json.dumps({'features': federated}).encode()
-            if url.startswith(cp.PANORAMAX_OOP + '/api/search?'):
-                return json.dumps({'features': ours}).encode()
-            raise AssertionError(url)
-        with mock.patch.object(cp, 'get', get), mock.patch('builtins.print'):
-            return cp.panoramax(['fed-1', 'oop-1']), calls
-
-    def test_ours_returned_by_federation_uses_our_viewer_and_skips_fallback(self):
-        fed = self.feature('fed-1', 'https://other.example')
-        fed['providers'] = [{'name': 'mapcomplete', 'roles': ['producer']}, {'name': 'Rui', 'roles': ['producer']}]
-        ours = self.feature('oop-1', cp.PANORAMAX_OOP, [{'key': 'OlhaOPosto|author', 'value': 'Ana'}])
-        out, calls = self.run_with([fed, ours], [])
-        self.assertEqual(out['fed-1']['page'], 'https://api.panoramax.xyz/#focus=pic&pic=fed-1')
-        self.assertEqual(out['oop-1']['page'], f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=oop-1')
-        self.assertEqual(out['oop-1']['credit'], 'Ana')
-        # A federação já devolveu as duas: não chama o nosso servidor.
-        self.assertEqual(len(calls), 1)
-
-    def test_missing_from_the_federation_is_asked_to_our_server(self):
-        fed = self.feature('fed-1', 'https://other.example')
-        fed['providers'] = [{'name': 'mapcomplete', 'roles': ['producer']}, {'name': 'Rui', 'roles': ['producer']}]
-        ours = self.feature('oop-1', cp.PANORAMAX_OOP, [{'key': 'OlhaOPosto|author', 'value': 'Ana'}])
-        out, calls = self.run_with([fed], [ours])
-        self.assertEqual(out['fed-1']['credit'], 'Rui')
-        self.assertEqual(out['oop-1']['credit'], 'Ana')
-        self.assertEqual(out['oop-1']['page'], f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=oop-1')
-        self.assertEqual(out['oop-1']['taken'], '2026-11-20')
-        # Só o que faltou vai ao nosso servidor.
-        self.assertIn('ids=oop-1&', calls[1])
-        self.assertEqual(len(calls), 2)
-
-    def test_federation_down_still_asks_our_server(self):
-        out, _ = self.run_with(OSError('down'), [self.feature('oop-1', cp.PANORAMAX_OOP)])
-        self.assertEqual(list(out), ['oop-1'])
-        self.assertEqual(out['oop-1']['credit'], 'OlhaOPosto')
-
-    def test_ours_found_through_osm_is_linked_not_copied(self):
-        ours = self.feature('oop-1', cp.PANORAMAX_OOP)
-        with tempfile.TemporaryDirectory() as d, \
-                mock.patch.multiple(cp, DUMP=os.path.join(d, 'none.json'), MODEL_PHOTOS=os.path.join(d, 'none.json'),
-                                    DIR=os.path.join(d, 'photos'), INDEX=os.path.join(d, 'photos.json')), \
-                mock.patch.object(cp, 'refs_in_dump', lambda _: ['panoramax:oop-1']), \
-                mock.patch.object(cp, 'olhaoposto', lambda: {}), mock.patch.object(cp, 'olhaoposto_others', lambda: {}), \
-                mock.patch.object(cp, 'panoramax', lambda ids: {'oop-1': cp.picture(ours, cp.oop_viewer('oop-1'))}), \
-                mock.patch.object(cp, 'get', lambda *a, **k: (_ for _ in ()).throw(AssertionError(a))), \
-                mock.patch('builtins.print'):
-            cp.main()
-            with open(cp.INDEX) as f:
-                e = json.load(f)['panoramax:oop-1']
-            self.assertEqual(e['src'], f'{cp.PANORAMAX_OOP}/api/pictures/oop-1/thumb.jpg')
-            self.assertEqual(e['page'], f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=oop-1')
-            self.assertEqual(os.listdir(cp.DIR), [])
-
-    def test_cached_federated_page_for_our_photo_is_migrated_locally(self):
-        with tempfile.TemporaryDirectory() as d, \
-                mock.patch.multiple(cp, DUMP=os.path.join(d, 'none.json'), MODEL_PHOTOS=os.path.join(d, 'none.json'),
-                                    DIR=os.path.join(d, 'photos'), INDEX=os.path.join(d, 'photos.json')), \
-                mock.patch.object(cp, 'refs_in_dump', lambda _: ['panoramax:oop-1']), \
-                mock.patch.object(cp, 'olhaoposto', lambda: {}), mock.patch.object(cp, 'olhaoposto_others', lambda: {}), \
-                mock.patch.object(cp, 'panoramax', lambda *a, **k: (_ for _ in ()).throw(AssertionError(a))), \
-                mock.patch('builtins.print'):
-            with open(cp.INDEX, 'w') as f:
-                json.dump({'panoramax:oop-1': {
-                    'src': f'{cp.PANORAMAX_OOP}/api/pictures/oop-1/thumb.jpg',
-                    'page': 'https://api.panoramax.xyz/#focus=pic&pic=oop-1',
-                    'credit': 'Ana',
-                }}, f)
-            cp.main()
-            with open(cp.INDEX) as f:
-                e = json.load(f)['panoramax:oop-1']
-            self.assertEqual(e['page'], f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=oop-1')
-            self.assertEqual(e['credit'], 'Ana')
-
-    def test_a_thumb_off_our_server_is_ignored(self):
-        out, _ = self.run_with([], [self.feature('oop-1', 'https://elsewhere.example')])
-        self.assertEqual(out, {})
-
-    def test_dedupe_matches_both_our_viewer_and_federated_url(self):
-        oop = [{'map': f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=abc-1'}]
-        loc = {f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=loc-2'}
-        osm = [
-            {'page': f'{cp.PANORAMAX_OOP}/viewer?focus=map&pic=abc-1'},
-            {'page': 'https://api.panoramax.xyz/#focus=pic&pic=ABC-1'},
-            {'page': 'https://api.panoramax.xyz/#focus=pic&pic=loc-2'},
-            {'page': 'https://api.panoramax.xyz/#focus=pic&pic=other-3'},
-            {'page': 'https://commons.wikimedia.org/wiki/File:Charger.jpg'},
-        ]
-        got = cp.dedupe_osm_photos(oop, osm, loc)
-        self.assertEqual([e['page'] for e in got], [
-            'https://api.panoramax.xyz/#focus=pic&pic=other-3',
-            'https://commons.wikimedia.org/wiki/File:Charger.jpg',
-        ])
 
 
 class SafeFetchTest(unittest.TestCase):
@@ -440,7 +326,7 @@ class SafeFetchTest(unittest.TestCase):
 
     def test_kept_drops_unsafe_links(self):
         m = {'thumb': 'https://x/t.jpg', 'credit': 'Ana', 'page': 'javascript:alert(1)', 'map': 'http://x/m', 'license': None}
-        self.assertEqual(cp.kept(m, 'photos/a.jpg'), {'src': 'photos/a.jpg', 'credit': 'Ana', 'thumb': 'https://x/t.jpg'})
+        self.assertEqual(cp.kept({**m, 'src': 'https://x/t.jpg'}), {'src': 'https://x/t.jpg', 'credit': 'Ana'})
         m['page'] = 'https://example.org/a\nb'
         self.assertNotIn('page', cp.kept(m))
         m['page'] = 'https://commons.wikimedia.org/wiki/File:A.jpg'
