@@ -70,8 +70,10 @@ HOURLY_MAX_AGE = dt.timedelta(hours=6)
 MAX_FUTURE = dt.timedelta(minutes=10)
 # Tetos de memória: uma resposta enorme ou um gzip-bomba não pode matar o
 # check antes de reportar os outros serviços. O maior hoje é o chargers.json
-# (~2 MB em gzip, ~17 MB em claro).
-MAX_BODY = 16 * 1024 * 1024
+# (~2 MB em gzip, ~17 MB em claro). O R2 recebe sempre Accept-Encoding:
+# gzip e o urllib não descomprime, mas o CDN pode mandá-lo em claro: o teto
+# da leitura é o mesmo do gzip.
+MAX_BODY = 64 * 1024 * 1024
 MAX_JSON = 64 * 1024 * 1024
 
 USER_AGENT = 'nap-dashboard-healthz (+https://github.com/CarregaErvilhas/nap-dashboard)'
