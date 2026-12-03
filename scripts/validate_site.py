@@ -542,6 +542,10 @@ def uso_probe():
     var got = NAP_USO.shardOf(id);
     if (got !== want[id]) throw new Error('uso.js shardOf(' + id + ') = ' + got + ', site_history.py escreve em ' + want[id]);
   });
+  var ref = { hours: { from: '2026-01-01T02:00:00Z', n: 3 }, days: { from: '2026-01-01', n: 2 }, months: { list: ['2025-12', '2026-01'] } };
+  var old = { hours: { from: '2026-01-01T00:00:00Z', n: 3 }, days: { from: '2025-12-31', n: 2 }, months: { list: ['2025-12'] } };
+  var a = JSON.stringify(NAP_USO.align(ref, old, { h: [[1], [2], [3]], d: [[4], [5]], m: [[6]] }));
+  if (a !== '{"h":[[3],0,0],"d":[[5],0],"m":[[6],0]}') throw new Error('uso.js align: ' + a);
   console.log('uso.js shardOf = site_history.shard_of em ' + Object.keys(want).length + ' casos');
 })();
 ''' % json.dumps(want)

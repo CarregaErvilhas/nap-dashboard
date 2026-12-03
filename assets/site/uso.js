@@ -83,6 +83,24 @@
   function sumOf(lists) {   // lists of buckets -> one list, bucket by bucket
     return lists.reduce(function (acc, l) { return acc ? acc.map(function (b, i) { return add(b, l[i] || 0); }) : l.map(function (b) { return add(0, b); }); }, null);
   }
+  // Shards are separate objects, uploaded and cached one by one, so two of them
+  // can be from different hourly runs. A site's buckets move onto `ref`'s
+  // slots by time; a slot its shard does not cover is empty. The weekday x hour
+  // map has fixed slots and stays as it is.
+  function align(ref, doc, x) {
+    if (doc === ref) return x;
+    function shift(list, off, n) {
+      if (!list) return list;
+      var out = [];
+      for (var i = 0; i < n; i++) out.push(list[i + off] || 0);
+      return out;
+    }
+    return Object.assign({}, x, {
+      h: shift(x.h, Math.round((Date.parse(ref.hours.from) - Date.parse(doc.hours.from)) / 3600e3), ref.hours.n),
+      d: shift(x.d, Math.round((Date.parse(ref.days.from) - Date.parse(doc.days.from)) / 864e5), ref.days.n),
+      m: x.m && ref.months.list.map(function (m) { return x.m[doc.months.list.indexOf(m)] || 0; })
+    });
+  }
   function parts(b) {   // bucket -> percentages per KEYS, or null
     if (!b || !b[0]) return null;
     var s = b[4] || 0, tot = 100 * b[0], u = Math.max(0, tot - b[1] - b[2] - b[3] - s);
@@ -313,18 +331,18 @@
     Promise.all(members.map(function (id) {
       return shard(shardOf(id)).then(function (doc) { return [doc, doc && doc.sites && doc.sites[id]]; }, function () { return [null, null]; });
     })).then(function (got) {
-      var doc = null, tz = null, lists = [], with_ = 0;
-      got.forEach(function (g) {
-        var site = g[1];
-        if (!site || !Object.keys(site.p || {}).length) return;
-        doc = doc || g[0]; tz = tz || site.tz; with_++;
-        Object.keys(site.p).forEach(function (pid) { lists.push(site.p[pid]); });
+      var have = got.filter(function (g) { return g[1] && Object.keys(g[1].p || {}).length; });
+      if (!have.length) { box.hidden = true; return; }
+      // The newest run sets the time slots.
+      var doc = have.reduce(function (a, g) { return Date.parse(g[0].until) > Date.parse(a.until) ? g[0] : a; }, have[0][0]);
+      var lists = [];
+      have.forEach(function (g) {
+        Object.keys(g[1].p).forEach(function (pid) { lists.push(align(doc, g[0], g[1].p[pid])); });
       });
-      if (!doc) { box.hidden = true; return; }
-      renderLoc(box, doc, tz, lists, { sites: with_, missing: members.length - with_ }, st);
+      renderLoc(box, doc, have[0][1].tz, lists, { sites: have.length, missing: members.length - have.length }, st);
     }).catch(function () { box.hidden = true; });
     return box;
   }
 
-  window.NAP_USO = { section: section, locSection: locSection, shardOf: shardOf };
+  window.NAP_USO = { section: section, locSection: locSection, shardOf: shardOf, align: align };
 })();
