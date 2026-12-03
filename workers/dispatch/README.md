@@ -2,7 +2,7 @@
 
 A Cloudflare Worker that starts the group's scheduled workflows with `workflow_dispatch`. GitHub's own scheduler delivers this organisation's crons hours late and folds the missed runs into one. The `schedule` in each workflow stays as a fallback.
 
-The table is [`src/targets.js`](src/targets.js): hourly data, service health, the olh'o'posto station import, the four daily network refreshes and the weekly report. The `gate` job in `refresh.yml` makes a late cron exit when the dispatched run already did the work. To add a target, add an entry, put any new minute into the cron in `wrangler.jsonc` and install the GitHub App on any new repository.
+The table is [`src/targets.js`](src/targets.js): hourly data, service health, the olh'o'posto station import, the four daily network refreshes and the weekly report. The `gate` job in `refresh.yml` makes a late cron exit when the dispatched run already did the work. To add a target, add an entry, put any new minute into the cron in `wrangler.jsonc`, update the expected slots and weekly counts in `test/schedule.test.js` and install the GitHub App on any new repository.
 
 One Cron Trigger, no routes, no `workers.dev`, no `fetch` handler, no dependencies and no build.
 
