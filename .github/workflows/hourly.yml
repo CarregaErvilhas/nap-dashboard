@@ -39,7 +39,9 @@ jobs:
   # Os crons atrasados chegam em lote, depois de um disparo de fora (o
   # workflow_dispatch é o caminho normal) já ter feito a hora. Sai sem trabalho
   # se os dois artifacts (network-24h e site-history) da main têm menos de
-  # 40 min: um job que falhou deixa o seu artifact velho e a corrida segue.
+  # 40 min e vêm de um job verde: o site_history sobe o artifact antes do
+  # estado, por isso um job vermelho pode deixar um artifact novo que o
+  # pick_artifact.sh e o publish_r2 recusam; aí a corrida segue.
   # "all" passa sempre. Uma falha da API não trava: corre.
   gate:
     runs-on: ubuntu-latest
@@ -58,13 +60,19 @@ jobs:
           set -uo pipefail
           if [ "$ALL" = true ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           now=$(date -u +%s); fresh=0
-          for n in network-24h site-history; do
-            t=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$n&per_page=20" --jq \
+          for nj in network-24h:network_24h site-history:site_history; do
+            n=${nj%%:*}; job=${nj#*:}
+            # O mais recente: "<created_at> <run id>".
+            a=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$n&per_page=20" --jq \
               "[.artifacts[] | select((.expired | not) and .workflow_run.head_branch == \"main\"
-                and (.workflow_run.head_repository_id | tostring) == \"$REPO_ID\") | .created_at] | max // empty") || t=""
-            age=""
-            if [ -n "$t" ]; then age=$(( now - $(date -u -d "$t" +%s) )); fi
-            echo "$n: ${t:-nenhum}"
+                and (.workflow_run.head_repository_id | tostring) == \"$REPO_ID\")]
+                | max_by(.created_at) // empty | \"\\(.created_at) \\(.workflow_run.id)\"") || a=""
+            t=${a%% *}; rid=${a#* }; age=""
+            if [ -n "$a" ] && [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$rid/jobs?per_page=100" --jq \
+                "any(.jobs[]; .name == \"$job\" and .conclusion == \"success\")")" = true ]; then
+              age=$(( now - $(date -u -d "$t" +%s) ))
+            fi
+            echo "$n: ${a:-nenhum} (idade ${age:-não conta})"
             if [ -n "$age" ] && [ "$age" -lt 2400 ]; then fresh=$((fresh + 1)); fi
           done
           if [ "$fresh" = 2 ]; then
