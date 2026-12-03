@@ -1,0 +1,306 @@
+name: De hora a hora - últimas 24 h e uso por posto
+
+# Os dois produtos horários a partir do Parquet do AmpereArchive (endereço
+# público), num só workflow:
+# - network_24h: a lista "Nas últimas 24 horas" do separador Novidades
+#   (rede.html), via scripts/network_24h.py (~2 MB). Artifact "network-24h".
+# - site_history: o histórico de uso de cada posto ("Uso ao longo do tempo" no
+#   detalhe do Procurar, uso.js), via scripts/site_history.py: 256 ficheiros
+#   sites/<xx>.json.gz. Artifact "site-history".
+# Nada faz commit. O publish_r2 envia os dois para o R2 "proximacentauri"
+# (https://proximacentauri.ocarroeletrico.com: /changes.json e
+# /data/sites/<xx>.json.gz) e o deploy dispara o pages.yml, que ainda os copia
+# para o site.
+#
+# 7 min depois da hora: o arquivo publica cada hora um minuto ou dois depois de
+# ela fechar. O cron do GitHub é best-effort e pode atrasar horas ou fundir
+# corridas em atraso numa só, por isso também se dispara à mão e a página
+# mostra a janela e avisa quando a lista tem mais de 6 h. Uma falha aqui não
+# abre issue (seria uma por hora): fica o último publicado.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Refazer o histórico de uso todo, desde o início do arquivo"
+        type: boolean
+        default: false
+
+permissions: {}
+
+# Nunca cancela: uma corrida "all" pode demorar mais do que uma hora.
+concurrency:
+  group: "hourly"
+  cancel-in-progress: false
+
+jobs:
+  # Sem "name:" neste job e no seguinte: o pages.yml procura-os pelo id no
+  # scripts/pick_artifact.sh.
+  network_24h:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+      - name: Install deps
+        run: pip install "$(grep -E '^duckdb==' requirements.txt)"
+      - name: Last 24 h of changes
+        env:
+          AMPERE_ARCHIVE_URL: ${{ vars.AMPERE_ARCHIVE_URL }}
+        run: python3 scripts/network_24h.py --output data/network_24h.json
+      - name: Publish (artifact)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: network-24h
+          path: data/network_24h.json
+          retention-days: 2
+          if-no-files-found: error
+
+  # O estado (células horárias dos últimos dias, um ficheiro por mês fechado)
+  # fica no cache do Actions; se o cache sumir, vem do artifact
+  # "site-history-state" da última corrida em que este job passou. Sem nenhum
+  # dos dois, recomeça nos últimos 45 dias; "all" refaz tudo desde 2021.
+  site_history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: read
+      # Só para ler o artifact de estado anterior (scripts/pick_artifact.sh).
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+      - name: Install deps
+        run: pip install "$(grep -E '^duckdb==' requirements.txt)"
+      # A chave, o prefixo e a lista de caminhos são os do antigo
+      # site-history.yml: o cache entra na versão pela lista de caminhos, e
+      # mudá-la (ou a ordem) perdia o estado guardado.
+      - name: Restore state (cache)
+        id: cache
+        if: ${{ !inputs.all }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            data/site_history_state
+            data/archive_sites
+          key: site-history-${{ github.run_id }}
+          restore-keys: site-history-
+      - name: Restore state (last artifact)
+        if: ${{ !inputs.all && steps.cache.outputs.cache-matched-key == '' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_ID: ${{ github.repository_id }}
+        run: |
+          set -euo pipefail
+          id=$(bash scripts/pick_artifact.sh site-history-state hourly.yml site_history)
+          if [ -z "$id" ]; then echo "sem artifact site-history-state anterior"; exit 0; fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/prev.zip"
+          rm -rf "$RUNNER_TEMP/prev" && mkdir -p "$RUNNER_TEMP/prev"
+          unzip -q "$RUNNER_TEMP/prev.zip" 'state/*' -d "$RUNNER_TEMP/prev"
+          bad=$(find "$RUNNER_TEMP/prev/state" ! -type f ! -type d | head -5)
+          if [ -n "$bad" ]; then echo "::warning::site-history-state tem links ou ficheiros especiais: $bad"; exit 1; fi
+          mkdir -p data && cp -R "$RUNNER_TEMP/prev/state" data/site_history_state
+          echo "estado do artifact $id"
+      - name: Build
+        env:
+          AMPERE_ARCHIVE_URL: ${{ vars.AMPERE_ARCHIVE_URL }}
+        run: python3 scripts/site_history.py ${{ inputs.all && '--all' || '' }}
+      # data/site_history só tem sites/: é o que o pages.yml descomprime
+      # ('sites/*'). O estado vai noutro artifact, abaixo.
+      - name: Publish (artifact)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-history
+          path: data/site_history
+          retention-days: 2
+          if-no-files-found: error
+      - name: Save state (cache)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            data/site_history_state
+            data/archive_sites
+          key: site-history-${{ github.run_id }}
+      # Com um só diretório, o upload-artifact põe o conteúdo na raiz do zip:
+      # copia-se para state/ para o restore acima encontrar 'state/*'.
+      - name: Stage state (artifact)
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/state-artifact"
+          mkdir -p "$RUNNER_TEMP/state-artifact"
+          cp -R data/site_history_state "$RUNNER_TEMP/state-artifact/state"
+      - name: Save state (artifact)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-history-state
+          path: ${{ runner.temp }}/state-artifact
+          retention-days: 2
+          if-no-files-found: error
+
+  # Envia para o R2 o que os jobs acima produziram, num runner novo: sem
+  # checkout, sem pip, sem parsers nem DuckDB, só o python3 do runner (stdlib)
+  # a revalidar os artifacts. É o único job com os segredos do R2, e só no
+  # step do upload. Um artifact que falhe a validação não sai; o outro sai na
+  # mesma.
+  publish_r2:
+    needs: [network_24h, site_history]
+    if: ${{ !cancelled() && (needs.network_24h.result == 'success' || needs.site_history.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.network_24h.result == 'success'
+        with:
+          name: network-24h
+          path: ${{ runner.temp }}/n24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.site_history.result == 'success'
+        with:
+          name: site-history
+          path: ${{ runner.temp }}/sh
+      # Os mesmos critérios do pages.yml. Escreve em $RUNNER_TEMP/out só o que
+      # passa: changes.json.gz e sites/<xx>.json.gz (os 256 ou nenhum).
+      - name: Validate
+        run: |
+          set -euo pipefail
+          python3 -I - "$RUNNER_TEMP/n24/network_24h.json" "$RUNNER_TEMP/sh/sites" "$RUNNER_TEMP/out" <<'PY'
+          import gzip, json, os, shutil, stat, sys
+
+          changes, sites, out = sys.argv[1:4]
+          os.makedirs(out)
+
+          def no_nan(c):
+              raise ValueError(c)
+
+          def regular(p):
+              st = os.lstat(p)
+              return stat.S_ISREG(st.st_mode)
+
+          ok = 0
+          if os.path.lexists(changes):
+              try:
+                  assert regular(changes), 'não é um ficheiro normal'
+                  raw = open(changes, 'rb').read()
+                  assert len(raw) < 2_000_000, f'{len(raw)} bytes'
+                  d = json.loads(raw, parse_constant=no_nan)
+                  assert isinstance(d, dict) and d.get('schema') == 1 and d.get('to'), 'schema/to'
+                  with open(os.path.join(out, 'changes.json.gz'), 'wb') as fh:
+                      fh.write(gzip.compress(raw, compresslevel=9, mtime=0))
+                  print(f'changes.json: ok, to={d["to"]}')
+                  ok += 1
+              except Exception as e:
+                  print(f'::warning::changes.json inválido, não sai: {e}')
+
+          if os.path.lexists(sites):
+              try:
+                  assert os.path.isdir(sites) and not os.path.islink(sites), 'sites/ não é um diretório'
+                  names = sorted(os.listdir(sites))
+                  assert names == [f'{i:02x}.json.gz' for i in range(256)], 'faltam ou sobram ficheiros'
+                  until = set()
+                  for n in names:
+                      p = os.path.join(sites, n)
+                      assert regular(p) and os.path.getsize(p) < 3_000_000, n
+                      doc = json.loads(gzip.decompress(open(p, 'rb').read()), parse_constant=no_nan)
+                      assert isinstance(doc, dict) and doc.get('v') == 1 and doc.get('until') \
+                          and isinstance(doc.get('sites'), dict), n
+                      until.add(doc['until'])
+                  os.makedirs(os.path.join(out, 'sites'))
+                  for n in names:
+                      shutil.copyfile(os.path.join(sites, n), os.path.join(out, 'sites', n))
+                  print(f'sites: ok, 256 ficheiros, until={sorted(until)}')
+                  ok += 1
+              except Exception as e:
+                  print(f'::warning::sites inválido, não sai: {e}')
+
+          if not ok:
+              sys.exit('::error::nada válido para publicar')
+          PY
+      - name: Upload to R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.PROXIMACENTAURI_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.PROXIMACENTAURI_R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          # O R2 não precisa das somas de verificação que o aws CLI manda por omissão.
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$R2_ACCOUNT_ID" && test -n "$AWS_ACCESS_KEY_ID" || { echo "::error::faltam R2_ACCOUNT_ID / PROXIMACENTAURI_R2_*"; exit 1; }
+          ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          out="$RUNNER_TEMP/out"
+          # Os shards já vêm em gzip: application/gzip SEM Content-Encoding (o
+          # browser descomprime com DecompressionStream, o ohmigo com gunzip).
+          if [ -d "$out/sites" ]; then
+            for i in $(seq 0 255); do
+              n=$(printf '%02x.json.gz' "$i")
+              aws s3 cp "$out/sites/$n" "s3://proximacentauri/data/sites/$n" --endpoint-url "$ep" \
+                --content-type application/gzip --cache-control "public, max-age=600, s-maxage=1800" --only-show-errors
+            done
+            echo "data/sites: 256 enviados"
+          fi
+          if [ -f "$out/changes.json.gz" ]; then
+            aws s3 cp "$out/changes.json.gz" s3://proximacentauri/changes.json --endpoint-url "$ep" \
+              --content-encoding gzip --content-type application/json \
+              --cache-control "public, max-age=300, s-maxage=600" --only-show-errors
+            echo "changes.json enviado"
+          fi
+      # Pelo CDN, como os consumidores o leem. Não confirma a frescura (a query
+      # string está fora da chave da cache, por isso não se fura): só os
+      # cabeçalhos, o CORS e o 304 do ETag.
+      - name: Check the public endpoints
+        run: |
+          set -euo pipefail
+          check() {
+            url="https://proximacentauri.ocarroeletrico.com/$1"
+            h=$(curl -fsS -o /dev/null -D - -H 'Accept-Encoding: gzip' -H 'Origin: https://postos.ocarroeletrico.com' "$url" | tr -d '\r')
+            echo "$1:"; echo "$h" | grep -iE '^(HTTP/|content-type|content-encoding|cache-control|etag|access-control-allow-origin)'
+            echo "$h" | grep -qE '^HTTP/[0-9.]+ 200' || { echo "::error::$1: sem 200"; return 1; }
+            echo "$h" | grep -qi "^content-type: $2" || { echo "::error::$1: Content-Type"; return 1; }
+            echo "$h" | grep -qi '^access-control-allow-origin: \*' || { echo "::error::$1: sem CORS *"; return 1; }
+            echo "$h" | grep -qi '^cache-control: public' || { echo "::error::$1: Cache-Control"; return 1; }
+            if [ "$3" = gzip ]; then
+              echo "$h" | grep -qi '^content-encoding: gzip' || { echo "::error::$1: sem Content-Encoding gzip"; return 1; }
+            else
+              ! echo "$h" | grep -qi '^content-encoding:' || { echo "::error::$1: Content-Encoding inesperado"; return 1; }
+            fi
+            etag=$(echo "$h" | sed -n 's/^[Ee][Tt][Aa][Gg]: //p')
+            [ -n "$etag" ] || { echo "::error::$1: sem ETag"; return 1; }
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Accept-Encoding: gzip' -H "If-None-Match: $etag" "$url")
+            [ "$code" = 304 ] || { echo "::error::$1: If-None-Match deu $code, não 304"; return 1; }
+          }
+          if [ -f "$RUNNER_TEMP/out/changes.json.gz" ]; then check changes.json application/json gzip; fi
+          if [ -d "$RUNNER_TEMP/out/sites" ]; then check data/sites/00.json.gz application/gzip none; fi
+
+  # Dispara o deploy do Pages, que vai buscar os artifacts mais recentes. Um
+  # só por corrida (eram dois por hora, um de cada workflow antigo), num job à
+  # parte, sem checkout nem dados: é o único com actions: write.
+  deploy:
+    needs: [network_24h, site_history]
+    if: ${{ !cancelled() && (needs.network_24h.result == 'success' || needs.site_history.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Trigger Pages deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY"
