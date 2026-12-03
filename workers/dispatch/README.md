@@ -31,6 +31,8 @@ The Cloudflare GitHub app needs access to this repository. The wrangler version 
 
 `GH_DISPATCH_TOKEN`, a Worker secret: a fine-grained personal access token owned by the organisation, limited to the repositories in the table, with the repository permission **Actions: Read and write** and no other chosen permission. Set it in the dashboard (Settings → Variables and Secrets), never in a file or a command line.
 
+GitHub grants that permission per repository, not per workflow. The table limits what this Worker does, not what the token can do: whoever holds it, or can merge code into the Worker, can start any dispatchable workflow there (including the weekly report and `agents.yml`, which commit through their own credentials), cancel, re-run or disable workflows, and delete runs, artifacts and caches.
+
 The token expires. From then on every dispatch fails with HTTP 401 and only GitHub's late crons are left, so renew it before the date GitHub emails about.
 
 ## Failures
