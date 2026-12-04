@@ -37,6 +37,9 @@ class OpcReportTest(unittest.TestCase):
         by = {o['id']: [f['title'] for f in o['findings']] for o in out['opcs']}
         self.assertEqual(by['GLPP'], ['Potência declarada acima da física'])
         self.assertEqual(by['— (sem OPC no NAP)'], ['Operador em falta no NAP'])
+        anchors = {o['id']: o['anchor'] for o in out['opcs']}
+        self.assertEqual(anchors, {'GLPP': 'opc-GLPP',
+                                   '— (sem OPC no NAP)': 'sec-sem-opc-no-nap-3-sites-4-pontos'})
 
 
 if __name__ == '__main__':

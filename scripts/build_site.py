@@ -125,7 +125,7 @@ def parse_opc_report(path=REPORT):
             head = ' | '.join(cells[:-5])
             oid, _, name = head.partition(' — ')
             o = {'id': oid.strip(), 'name': name.strip(), 'sites': sites, 'points': points,
-                 'imp': imp, 'sus': sus, 'findings': []}
+                 'imp': imp, 'sus': sus, 'anchor': None, 'findings': []}
             by_id[o['id']] = o
             out['opcs'].append(o)
     # format_anomalias.py anchors a code-led header as opc-<ID> and anything
@@ -139,6 +139,8 @@ def parse_opc_report(path=REPORT):
             o = loose[0] if len(loose) == 1 else None
         if o is None:
             continue
+        # The page links the report section by this, not by the id.
+        o['anchor'] = f'{kind}-' + block.split('"', 1)[0]
         for sec in re.split(r'\n### ', block)[1:]:
             head = sec.split('\n', 1)[0]
             hm = re.match(r'\[([^\]]+)\]\s*(.*)', head)

@@ -63,7 +63,7 @@
           x.affected ? el('p', null, el('b', null, t('affected') + ': '), N.md(x.affected)) : null);
       }) : el('p', { class: 'muted' }, t('none')),
       el('div', { class: 'actions' },
-        el('a', { class: 'btn primary', href: R.url + '#opc-' + encodeURIComponent(o.id), rel: 'noopener', target: '_blank' }, t('evidence')),
+        el('a', { class: 'btn primary', href: R.url + '#' + (o.anchor || 'opc-' + encodeURIComponent(o.id)), rel: 'noopener', target: '_blank' }, t('evidence')),
         el('button', { class: 'btn', type: 'button', onclick: function () { pick('', true); } }, t('back'))));
   }
   function view() {
