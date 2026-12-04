@@ -42,8 +42,8 @@ def main():
     print(f'linhas Exemplos: {len(ex_lines)}')
     for ln in ex_lines:
         # Só contam tokens que são ids dos CSVs: `230 V` não é exemplo.
-        ids = [t for t in re.findall(r'`([^`]+)`', ln.split('Exemplos:', 1)[1])
-               if t in pool]
+        ids = {t for t in re.findall(r'`([^`]+)`', ln.split('Exemplos:', 1)[1])
+               if t in pool}
         n = re.search(r'Afetados:\*\*\s*([\d.]+)\s+de', ln)
         need = min(3, int(n.group(1).replace('.', ''))) if n else 3
         if len(ids) < need:
