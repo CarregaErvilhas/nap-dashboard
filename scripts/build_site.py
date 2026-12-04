@@ -128,9 +128,15 @@ def parse_opc_report(path=REPORT):
                  'imp': imp, 'sus': sus, 'findings': []}
             by_id[o['id']] = o
             out['opcs'].append(o)
-    for block in re.split(r'<a id="opc-', rep)[1:]:
-        oid = block.split('"', 1)[0]
-        o = by_id.get(oid)
+    # format_anomalias.py anchors a code-led header as opc-<ID> and anything
+    # else (the "sem OPC no NAP" section) as sec-<slug>. Split on both, or the
+    # sec- section's findings land in the OPC block before it.
+    loose = [o for o in out['opcs'] if not re.fullmatch(r'[A-Za-z0-9_]+', o['id'])]
+    for kind, block in re.findall(r'<a id="(opc|sec)-(.*?)(?=<a id="(?:opc|sec)-|\Z)', rep, re.S):
+        if kind == 'opc':
+            o = by_id.get(block.split('"', 1)[0])
+        else:
+            o = loose[0] if len(loose) == 1 else None
         if o is None:
             continue
         for sec in re.split(r'\n### ', block)[1:]:

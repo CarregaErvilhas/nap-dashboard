@@ -78,7 +78,9 @@ Escreve `Agents-outputs/anomalias-results.md` (cria a pasta se não existir), em
 
 ## <OPERATOR_ID> — <operator_name> (N sites, M pontos)
 ### [CRÍTICO|ALTO|MÉDIO|BAIXO] <categoria curta>
-- **Regra:** o que foi testado e limiar (ex. `ratio > 1.25`).
+- **Regra:** o que foi testado e limiar (ex. `ratio > 1.25`). Na física, escreve o rácio
+  inteiro nos dois casos: `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou
+  `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p` — `√3 × V × I` sozinho é a potência, não o rácio.
 - **Afetados:** N de M pontos (X%). Exemplos: `point_id`, `site_external_id`, valores `V/I/P`.
 - **Evidência:** tabela curta (≤10 linhas) com ids e valores. Os ficheiros
   exaustivos `Agents-outputs/anomalias-evidence.csv` (máquina, uma linha por
