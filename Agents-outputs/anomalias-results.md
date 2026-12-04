@@ -189,7 +189,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>ATLA — Atlante (604 sites, 1392 pontos)</b> · 5 MÉDIO, 3 BAIXO, 2 CRÍTICO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 417 de 1392 linhas de conector (30,0%). Exemplos: `CSC-00518-01`, `CSC-00518`, `CSC-00518-02`, `ALR-80001-01`, `ALR-80001`.
 - **Evidência:**
 
@@ -219,7 +219,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a tomada não suporta o modo declarado.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 182 de 1392 linhas de conector (13,1%). Exemplos: `ACH-00042-01`, `ACH-00042`, `ACH-00042-02`, `OBD-00026-01`, `OBD-00026`.
 - **Evidência:**
 
@@ -349,7 +349,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>EPKS — Telpark (44 sites, 437 pontos)</b> · 1 CRÍTICO, 1 MÉDIO, 1 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 376 de 437 linhas de conector (86,0%). Exemplos: `1FD08045-720C-4C64-BC6A-334D7BC462DD`, `LSB-01482`, `A9D88587-778D-47AD-873F-FE54C74B11BD`, `C207ED1C-47EC-4E82-BE0A-2B8E3058973E`.
 - **Evidência:**
 
@@ -368,7 +368,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 28 de 437 linhas de conector (6,4%). Exemplos: `33D21560-9A31-4E25-95B3-06EE396C5A66`, `LSB-01470`, `707D9623-DAA9-4371-B7BE-CCF03A640C2A`, `CSC-00577`, `7952E4B9-4B3F-4B8D-B16A-0DE1988520B5`.
 - **Evidência:**
 
@@ -415,7 +415,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>CONT — Modelo Continente Hipermercados, S.A. (443 sites, 940 pontos)</b> · 4 BAIXO, 2 CRÍTICO, 2 MÉDIO, 1 ALTO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 236 de 940 linhas de conector (25,1%). Exemplos: `0002PL0007.01`, `0002PL0007`, `0002PL0007.02`, `0002PL0008.01`, `0002PL0008`.
 - **Evidência:**
 
@@ -472,7 +472,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** suspeito — coordenadas fora de Portugal; provável erro de geocodificação.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 234 de 940 linhas de conector (24,9%). Exemplos: `1704PR0002.01`, `1704PR0002`, `1704PR0003.01`, `1704PR0003`, `0211PR0002.01`.
 - **Evidência:**
 
@@ -595,7 +595,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>REPS — REPSOL Portuguesa Lda (226 sites, 586 pontos)</b> · 4 MÉDIO, 3 CRÍTICO, 2 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 187 de 586 linhas de conector (31,9%). Exemplos: `AVR-00038-03`, `AVR-00038`, `AVR-00038-01`, `AVR-00038-02`.
 - **Evidência:**
 
@@ -634,7 +634,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a tomada não suporta o modo declarado.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 26 de 586 linhas de conector (4,4%). Exemplos: `GMR-00164-02`, `GMR-00164`, `PRT-00140-02`, `PRT-00140`, `SNT-00073-02`.
 - **Evidência:**
 
@@ -730,7 +730,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>GLPP — Galp Power OPC (1636 sites, 3497 pontos)</b> · 3 CRÍTICO, 3 MÉDIO, 3 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 142 de 3499 linhas de conector (4,1%). Exemplos: `LGS-00013-02`, `LGS-00013`, `LGS-00014-02`, `LGS-00014`, `TVD-00028-02`.
 - **Evidência:**
 
@@ -778,7 +778,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — chave duplicada; duas linhas para o mesmo conector.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 492 de 3499 linhas de conector (14,1%). Exemplos: `LSB-01124-01`, `LSB-01124`, `LSB-01124-02`, `CBR-00164-01`, `CBR-00164`.
 - **Evidência:**
 
@@ -878,7 +878,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>Sem OPC no NAP (135 sites, 284 pontos)</b> · 5 BAIXO, 2 CRÍTICO, 2 MÉDIO, 1 ALTO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 126 de 284 linhas de conector (44,4%). Exemplos: `0001PL0002.01`, `0001PL0002`, `0001PL0002.02`, `0001PL0003.01`, `0001PL0003`.
 - **Evidência:**
 
@@ -924,7 +924,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** suspeito — coordenadas fora de Portugal; provável erro de geocodificação.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 46 de 284 linhas de conector (16,2%). Exemplos: `0461PR0003.01`, `0461PR0003`, `0461PR0003.02`, `1504PR0003.01`, `1504PR0003`.
 - **Evidência:**
 
@@ -1056,7 +1056,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>TRUE — WOWPLUG (788 sites, 1577 pontos)</b> · 2 MÉDIO, 1 CRÍTICO, 1 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 48 de 1578 linhas de conector (3,0%). Exemplos: `CSC-00552-01`, `CSC-00552`, `CSC-00552-02`, `CSC-00557-01`, `CSC-00557`.
 - **Evidência:**
 
@@ -1094,7 +1094,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 10 de 1578 linhas de conector (0,6%). Exemplos: `OFR-00008-01`, `OFR-00008`, `OFR-00008-02`, `PCV-00006-01`, `PCV-00006`.
 - **Evidência:**
 
@@ -1141,7 +1141,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>HORZ — Powerdot, S.A (806 sites, 2209 pontos)</b> · 2 MÉDIO, 2 BAIXO, 1 CRÍTICO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 35 de 2209 linhas de conector (1,6%). Exemplos: `PMS-00003-01`, `PMS-00003`, `PMS-00003-02`, `ALM-00062-01`, `ALM-00062`.
 - **Evidência:**
 
@@ -1160,7 +1160,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 445 de 2209 linhas de conector (20,1%). Exemplos: `ASL-00037-01`, `ASL-00037`, `MTA-00025-01`, `MTA-00025`, `MTA-00025-03`.
 - **Evidência:**
 
@@ -1238,7 +1238,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>HEXA — HEXAGONAL OCEAN, LDA (38 sites, 76 pontos)</b> · 1 CRÍTICO, 1 MÉDIO, 1 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 34 de 76 linhas de conector (44,7%). Exemplos: `CSC-00074-01`, `CSC-00074`, `CSC-00074-02`, `CSC-00075-01`, `CSC-00075`.
 - **Evidência:**
 
@@ -1287,7 +1287,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>EMEL — EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. (94 sites, 206 pontos)</b> · 2 BAIXO, 1 CRÍTICO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 32 de 206 linhas de conector (15,5%). Exemplos: `LSB-00938-01`, `LSB-00938`, `LSB-00938-02`, `LSB-01021-01`, `LSB-01021`.
 - **Evidência:**
 
@@ -1345,7 +1345,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>EDPC — EDP Comercial (1693 sites, 3564 pontos)</b> · 3 MÉDIO, 1 CRÍTICO, 1 ALTO, 1 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 13 de 3564 linhas de conector (0,4%). Exemplos: `PT-EDP-EALM-00165-1`, `ALM-00165`, `PT-EDP-EALM-00165-2`, `PT-EDP-EALM-00180-1`, `ALM-00180`.
 - **Evidência:**
 
@@ -1383,7 +1383,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** suspeito — metadado omisso; impede validar física e compatibilidade.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 771 de 3564 linhas de conector (21,6%). Exemplos: `PT-EDP-EBRG-00143-1`, `BRG-00143`, `PT-EDP-EBRG-00143-2`, `ILH-00032-01`, `ILH-00032`.
 - **Evidência:**
 
@@ -1502,7 +1502,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a tomada não suporta o modo declarado.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 184 de 200 linhas de conector (92,0%). Exemplos: `38614388-c8e4-4c97-a76e-240b4e9cd850`, `0cf4786b-f469-4eab-a793-fdc5b01e45a5`, `503dfb31-c794-43fa-87ee-682e83720b29`, `84a24e53-57aa-42eb-9e56-4f295238492d`.
 - **Evidência:**
 
@@ -1616,7 +1616,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>MOON — MOON (26 sites, 48 pontos)</b> · 1 CRÍTICO, 1 MÉDIO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 8 de 51 linhas de conector (15,7%). Exemplos: `AZB-00016-26510829`, `AZB-00016`, `AZB-00021-27398580`, `AZB-00021`, `AMT-00007-1`.
 - **Evidência:**
 
@@ -1633,7 +1633,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 9 de 51 linhas de conector (17,6%). Exemplos: `LSB-00704-01`, `LSB-00704`, `LRS-00152-02`, `LRS-00152`, `LRA-00047-01`.
 - **Evidência:**
 
@@ -1660,7 +1660,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>MLTR — Galp | Mobiletric (108 sites, 222 pontos)</b> · 2 MÉDIO, 1 CRÍTICO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 5 de 222 linhas de conector (2,3%). Exemplos: `CSC-00086-01`, `CSC-00086`, `TVD-00017-01`, `TVD-00017`, `TVD-00018-01`.
 - **Evidência:**
 
@@ -1674,7 +1674,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 19 de 222 linhas de conector (8,6%). Exemplos: `OER-00088-02`, `OER-00088`, `OER-00099-01`, `OER-00099`, `OER-00099-02`.
 - **Evidência:**
 
@@ -1713,7 +1713,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>CEPS — Moeve (38 sites, 77 pontos)</b> · 2 MÉDIO, 1 CRÍTICO, 1 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 4 de 77 linhas de conector (5,2%). Exemplos: `MTJ-00139-01`, `MTJ-00139`, `MTJ-00139-02`, `VLG-00063-01`, `VLG-00063`.
 - **Evidência:**
 
@@ -1726,7 +1726,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 57 de 77 linhas de conector (74,0%). Exemplos: `VCT-00079-01`, `VCT-00079`, `VCT-00079-02`, `ABT-00017-01`, `ABT-00017`.
 - **Evidência:**
 
@@ -1785,7 +1785,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>ACCI — ACCIONA (16 sites, 29 pontos)</b> · 3 BAIXO, 1 CRÍTICO, 1 MÉDIO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 3 de 29 linhas de conector (10,3%). Exemplos: `57`, `VLG-00064`, `58`, `CBR-00175`, `59`.
 - **Evidência:**
 
@@ -1797,7 +1797,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 10 de 29 linhas de conector (34,5%). Exemplos: `40`, `VRL-00064`, `41`, `19`, `PRT-00361`.
 - **Evidência:**
 
@@ -1866,7 +1866,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>NRGS — Original Sunenergy, Lda (7 sites, 16 pontos)</b> · 2 MÉDIO, 1 CRÍTICO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 3 de 16 linhas de conector (18,8%). Exemplos: `MDB-00004-03`, `MDB-00004`, `MDB-00004-04`, `GRD-00021-02`, `GRD-00021`.
 - **Evidência:**
 
@@ -1878,7 +1878,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 1 de 16 linhas de conector (6,2%). Exemplos: `PLM-00025-02`, `PLM-00025`, `PLM-00025-01`.
 - **Evidência:**
 
@@ -1907,7 +1907,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (62 sites, 155 pontos)</b> · 2 MÉDIO, 2 BAIXO, 1 CRÍTICO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 2 de 155 linhas de conector (1,3%). Exemplos: `ORM-00046-01`, `ORM-00046`, `ORM-00046-02`.
 - **Evidência:**
 
@@ -1918,7 +1918,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 25 de 155 linhas de conector (16,1%). Exemplos: `ACN-00013-01`, `ACN-00013`, `ACN-00013-03`, `MGR-00025-01`, `MGR-00025`.
 - **Evidência:**
 
@@ -1987,7 +1987,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>GLPG — Galpgeste (116 sites, 298 pontos)</b> · 2 MÉDIO, 1 CRÍTICO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 2 de 298 linhas de conector (0,7%). Exemplos: `VCT-00029-01`, `VCT-00029`, `VCT-00030-01`, `VCT-00030`.
 - **Evidência:**
 
@@ -1998,7 +1998,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 69 de 298 linhas de conector (23,2%). Exemplos: `MTS-00092-01`, `MTS-00092`, `MAI-00034-01`, `MAI-00034`, `MAI-00034-02`.
 - **Evidência:**
 
@@ -2039,7 +2039,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>GOLD — Gold Energy (11 sites, 20 pontos)</b> · 2 BAIXO, 1 CRÍTICO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 2 de 20 linhas de conector (10,0%). Exemplos: `01a22cfe-3f3b-711c-ba7a-b431198ec860`, `VRL-00073`, `01a22cfe-3f6b-7318-a434-dfd21dfa70b2`.
 - **Evidência:**
 
@@ -2103,7 +2103,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a tomada não suporta o modo declarado.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 414 de 795 linhas de conector (52,1%). Exemplos: `445`, `STS-00026`, `447`, `101`, `ACB-00033`.
 - **Evidência:**
 
@@ -2211,7 +2211,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>KLCS — KLC (88 sites, 109 pontos)</b> · 2 MÉDIO, 1 CRÍTICO, 1 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 1 de 109 linhas de conector (0,9%). Exemplos: `331`, `LSB-01565`, `KLS-LSB-01565`.
 - **Evidência:**
 
@@ -2221,7 +2221,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 1 de 109 linhas de conector (0,9%). Exemplos: `CLB-00010-01`, `CLB-00010`, `KLS-CLB-00010`.
 - **Evidência:**
 
@@ -2269,7 +2269,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>EVIO — EVIO - Electrical Mobility (20 sites, 31 pontos)</b> · 1 CRÍTICO, 1 MÉDIO, 1 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 1 de 31 linhas de conector (3,2%). Exemplos: `TNV-00029-01`, `TNV-00029`, `EVI-TNV-00029`.
 - **Evidência:**
 
@@ -2279,7 +2279,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 7 de 31 linhas de conector (22,6%). Exemplos: `ETZ-00029-01`, `ETZ-00029`, `ETZ-00029-02`, `ETZ-00030-01`, `ETZ-00030`.
 - **Evidência:**
 
@@ -2328,7 +2328,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — chave duplicada; duas linhas para o mesmo conector.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 2 de 26 linhas de conector (7,7%). Exemplos: `AND-00014-01`, `AND-00014`, `AND-00014-02`.
 - **Evidência:**
 
@@ -2348,7 +2348,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>PARI — Parinox Energia (7 sites, 8 pontos)</b> · 1 CRÍTICO, 1 MÉDIO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 1 de 8 linhas de conector (12,5%). Exemplos: `VFX-00165-01`, `VFX-00165`, `PAR-VFX-00165`.
 - **Evidência:**
 
@@ -2358,7 +2358,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** impossível — a potência declarada excede V × I; pode ser a potência do posto herdada pelo conector ou um erro de introdução.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 1 de 8 linhas de conector (12,5%). Exemplos: `AGD-00040-01`, `AGD-00040`, `PAR-AGD-00040`.
 - **Evidência:**
 
@@ -2396,7 +2396,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>MOTA — Mota-Engil Renewing (203 sites, 368 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 186 de 368 linhas de conector (50,5%). Exemplos: `CBC-00021-02`, `CBC-00021`, `GDM-00054-02`, `GDM-00054`, `GMR-00142-01`.
 - **Evidência:**
 
@@ -2443,7 +2443,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>HELX — Helexia II Energy Services, Lda. (238 sites, 457 pontos)</b> · 2 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 168 de 457 linhas de conector (36,8%). Exemplos: `OBD-00010-01`, `OBD-00010`, `STR-00046-01`, `STR-00046`, `OBD-00013-01`.
 - **Evidência:**
 
@@ -2504,7 +2504,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>PRIO — Prio.E Mobility Solutions, Lda (162 sites, 294 pontos)</b> · 2 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 126 de 321 linhas de conector (39,3%). Exemplos: `BRR-00159-01`, `BRR-00159`, `BRR-00159-02`, `GMR-00168-01`, `GMR-00168`.
 - **Evidência:**
 
@@ -2670,7 +2670,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>DTEI — DTE, Instalacoes Especiais (87 sites, 205 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 46 de 205 linhas de conector (22,4%). Exemplos: `AGD-00020-01`, `AGD-00020`, `AGD-00020-02`, `AGD-00021-01`, `AGD-00021`.
 - **Evidência:**
 
@@ -2717,7 +2717,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>IBRD — Iberdrola Clientes Portugal, Unipessoal, Lda (197 sites, 392 pontos)</b> · 2 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 15 de 392 linhas de conector (3,8%). Exemplos: `LMG-00027-01`, `LMG-00027`, `LMG-00027-02`, `MTS-00037-01`, `MTS-00037`.
 - **Evidência:**
 
@@ -2778,7 +2778,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>REMO — REMO (16 sites, 38 pontos)</b> · 2 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 38 de 38 linhas de conector (100,0%). Exemplos: `BCL-00050-01`, `BCL-00050`, `CNF-00009-01`, `CNF-00009`, `CNF-00009-02`.
 - **Evidência:**
 
@@ -2816,7 +2816,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>LOUL — Loulé Concelho Global, EM (33 sites, 70 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 3 de 70 linhas de conector (4,3%). Exemplos: `LLE-00196-01`, `LLE-00196`, `LLE-00058-03`, `LLE-00058`, `LLE-00196-02`.
 - **Evidência:**
 
@@ -2848,7 +2848,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>ENBL — Enable Mobility Solutions, S.A. (24 sites, 53 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 24 de 53 linhas de conector (45,3%). Exemplos: `AVR-00101-01`, `AVR-00101`, `AVR-00101-02`, `AVR-00102-01`, `AVR-00102`.
 - **Evidência:**
 
@@ -2887,7 +2887,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>GENJ — Generation Journey Lda (21 sites, 41 pontos)</b> · 2 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 3 de 41 linhas de conector (7,3%). Exemplos: `GMR-00103-01`, `GMR-00103`, `GMR-00103-02`, `GMR-00104-1`, `GMR-00104`.
 - **Evidência:**
 
@@ -2930,7 +2930,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>VIAV — Via Verde Transição Energética, S.A. (12 sites, 29 pontos)</b> · 3 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 18 de 29 linhas de conector (62,1%). Exemplos: `615`, `OER-00285`, `616`, `617`, `OER-00286`.
 - **Evidência:**
 
@@ -3037,7 +3037,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>CIRC — Circuitos Energy Solutions, Lda. (12 sites, 22 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 4 de 22 linhas de conector (18,2%). Exemplos: `PRD-00007-01`, `PRD-00007`, `MDB-00003-1`, `MDB-00003`, `PRD-00007-02`.
 - **Evidência:**
 
@@ -3129,7 +3129,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 - **Veredito:** suspeito — código postal trocado ou localidade errada; nunca CRÍTICO porque a CTT muda códigos e as grafias variam.
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 2 de 35 linhas de conector (5,7%). Exemplos: `CSC-00126-01`, `CSC-00126`, `CSC-00126-02`.
 - **Evidência:**
 
@@ -3251,7 +3251,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>LUSI — LUSIADAENERGIA, S.A. (15 sites, 26 pontos)</b> · 2 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 2 de 26 linhas de conector (7,7%). Exemplos: `LGA-00047-01`, `LGA-00047`, `LGA-00047-02`.
 - **Evidência:**
 
@@ -3294,7 +3294,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>FRTR — FRONTROW, LDA (5 sites, 8 pontos)</b> · 2 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 4 de 8 linhas de conector (50,0%). Exemplos: `BJA-00065-01`, `BJA-00065`, `BJA-00065-02`, `CNT-00038-01`, `CNT-00038`.
 - **Evidência:**
 
@@ -3326,7 +3326,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>EVCE — EVCE POWER, LDA. / MOBISMART (53 sites, 93 pontos)</b> · 2 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 3 de 93 linhas de conector (3,2%). Exemplos: `PVL-00005-1`, `PVL-00005`, `GMR-00114-01`, `GMR-00114`, `GMR-00114-02`.
 - **Evidência:**
 
@@ -3357,7 +3357,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>IHOM — iHome Lda (6 sites, 10 pontos)</b> · 1 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 4 de 10 linhas de conector (40,0%). Exemplos: `ABF-00050-01`, `ABF-00050`, `ABF-00051-01`, `ABF-00051`, `ABF-00050-02`.
 - **Evidência:**
 
@@ -3379,7 +3379,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>PTER — PETROTERMICA ENERGIA, S.A. (2 sites, 4 pontos)</b> · 2 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 3 de 4 linhas de conector (75,0%). Exemplos: `EPS-00040-01`, `EPS-00040`, `EPS-00040-02`, `VFR-00078-02`, `VFR-00078`.
 - **Evidência:**
 
@@ -3410,7 +3410,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>EMAC — EMACOM - Telecomunicações da Madeira, Unipessoal, Lda (25 sites, 45 pontos)</b> · 2 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 2 de 45 linhas de conector (4,4%). Exemplos: `SCR-00023-03`, `SCR-00023`, `MCH-00002-03`, `MCH-00002`.
 - **Evidência:**
 
@@ -3460,7 +3460,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>BRIG — Brightcity S.A. (2 sites, 4 pontos)</b> · 1 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 2 de 4 linhas de conector (50,0%). Exemplos: `MTS-00192-01`, `MTS-00192`, `MTS-00192-02`.
 - **Evidência:**
 
@@ -3540,7 +3540,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>SFAF — Superfafe- supermercados,lda (2 sites, 6 pontos)</b> · 1 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 2 de 6 linhas de conector (33,3%). Exemplos: `FAF-00004-01`, `FAF-00004`, `FAF-00004-02`.
 - **Evidência:**
 
@@ -3560,7 +3560,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>SGMR — Superguimarães - Supermercados,lda (2 sites, 6 pontos)</b> · 1 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 2 de 6 linhas de conector (33,3%). Exemplos: `GMR-00022-01`, `GMR-00022`, `GMR-00022-02`.
 - **Evidência:**
 
@@ -3580,7 +3580,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>VEIM — Veimonte Lda (20 sites, 35 pontos)</b> · 2 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 1 de 35 linhas de conector (2,9%). Exemplos: `MMN-00004-03`, `MMN-00004`, `MMN-00004-01`.
 - **Evidência:**
 
@@ -3609,7 +3609,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>WENE — WENEA SERVICES SPAIN S.L. (2 sites, 4 pontos)</b> · 1 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 2 de 4 linhas de conector (50,0%). Exemplos: `LSB-00611-01`, `LSB-00611`, `LSB-00611-02`.
 - **Evidência:**
 
@@ -3629,7 +3629,7 @@ Legenda: *impossíveis* = objetos distintos afetados por categorias CRÍTICO (li
 <summary><b>ZUND — Zunder (1 sites, 2 pontos)</b> · 1 MÉDIO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
+- **Regra:** `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou `√3 × V × I` em `mode3AC3p`; `ratio > 1,25` (sobre) ou `ratio < 0,75` (sub).
 - **Afetados:** 2 de 2 linhas de conector (100,0%). Exemplos: `BRG-00085-01`, `BRG-00085`, `BRG-00085-02`.
 - **Evidência:**
 

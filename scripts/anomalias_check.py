@@ -4,7 +4,7 @@ Uso (da raiz do repo): venv/bin/python scripts/anomalias_check.py
 Lê Agents-outputs/anomalias-results.md, extrai todos os ids em backticks e
 confirma que cada um existe em data/nap_static_sites.csv / data/nap_static_points.csv
 (point_id, site_external_id, point_external_id, site_id, external_id).
-Exige >=3 ids por linha "Exemplos:" e reproduz os totais do snapshot.
+Exige min(3, afetados) ids por linha "Exemplos:" e reproduz os totais do snapshot.
 Cruza ainda com a evidência exaustiva (`scripts/anomalias_evidence.py`):
 contagens sobre/sub por OPC e cobertura dos ids.
 Sem rede. Exit 0 = tudo verificado, 1 = falhas (lista-as).
@@ -35,13 +35,17 @@ def main():
     text = open(REPORT, encoding='utf-8').read()
     errors = []
 
-    # 1. Todas as linhas Exemplos têm >=3 ids em backticks
+    # 1. Linhas Exemplos têm min(3, afetados) ids em backticks. Exigir 3 num
+    #    achado com 1 site afetado levava o agente a encher a linha com ids de
+    #    pontos ou de outros sites.
     ex_lines = [ln for ln in text.splitlines() if 'Exemplos:' in ln]
     print(f'linhas Exemplos: {len(ex_lines)}')
     for ln in ex_lines:
-        ids = re.findall(r'`([^`]+)`', ln)
-        if len(ids) < 3:
-            errors.append(f'Exemplos com <3 ids: {ln.strip()[:160]}')
+        ids = re.findall(r'`([^`]+)`', ln.split('Exemplos:', 1)[1])
+        n = re.search(r'Afetados:\*\*\s*([\d.]+)\s+de', ln)
+        need = min(3, int(n.group(1).replace('.', ''))) if n else 3
+        if len(ids) < need:
+            errors.append(f'Exemplos com <{need} ids: {ln.strip()[:160]}')
 
     # 2. Cada id (forma de id) em backticks existe nos CSVs. Expressões como
     #    `ratio > 1.25` ou enums (`mode3AC3p`) não têm forma de id.
@@ -145,7 +149,7 @@ def main():
             print(' -', e)
         sys.exit(1)
     print('\nOK: todos os ids verificados nos CSVs; '
-          f'{len(ex_lines)} linhas Exemplos com >=3 ids.')
+          f'{len(ex_lines)} linhas Exemplos com ids suficientes.')
 
 
 if __name__ == '__main__':

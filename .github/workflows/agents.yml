@@ -174,9 +174,12 @@ jobs:
                     "em Agents-outputs/anomalias-results.md no formato exato da prompt. "
                     "Não uses a rede; não inventes ids — cita apenas ids presentes "
                     "nos CSVs; verifica o teu output antes de terminar. Cada categoria "
-                    "TEM de incluir pelo menos 3 point_id e/ou site_external_id reais "
-                    "dos CSVs, em backticks, na linha Exemplos — confirma cada id nos "
-                    "CSVs antes de escrever; relatório sem ids é rejeitado.")
+                    "TEM de incluir min(3, afetados) ids reais dos CSVs, em backticks, "
+                    "na linha Exemplos, todos de objetos afetados por essa categoria "
+                    "e da sua unidade (site_external_id se conta sites, point_id se "
+                    "conta linhas/pontos); nunca enchas com ids de outros objetos. "
+                    "Confirma cada id nos CSVs antes de escrever; relatório sem ids "
+                    "é rejeitado.")
           REPORT = 'Agents-outputs/anomalias-results.md'
           EVIDENCE = ['Agents-outputs/anomalias-evidence.csv',
                       'Agents-outputs/anomalias-details.md']

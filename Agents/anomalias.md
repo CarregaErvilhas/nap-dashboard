@@ -82,6 +82,9 @@ Escreve `Agents-outputs/anomalias-results.md` (cria a pasta se não existir), em
   inteiro nos dois casos: `ratio = max_power_w / (V × I)` (monofásico AC e DC) ou
   `ratio = max_power_w / (√3 × V × I)` em `mode3AC3p` — `√3 × V × I` sozinho é a potência, não o rácio.
 - **Afetados:** N de M pontos (X%). Exemplos: `point_id`, `site_external_id`, valores `V/I/P`.
+  Até 3 exemplos, todos afetados por esta categoria e na unidade que contas (sites →
+  `site_external_id`; linhas/pontos → `point_id`). Com N < 3, só N exemplos: nunca
+  completes com ids de pontos do mesmo site ou de outros sites.
 - **Evidência:** tabela curta (≤10 linhas) com ids e valores. Os ficheiros
   exaustivos `Agents-outputs/anomalias-evidence.csv` (máquina, uma linha por
   conector) e `Agents-outputs/anomalias-details.md` (leitura no GitHub, por OPC)
