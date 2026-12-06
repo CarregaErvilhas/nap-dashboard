@@ -156,7 +156,7 @@ jobs:
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
           # Fica o publicado agora e o que estava antes (um mapa já aberto ainda o
           # usa); um upload que nunca passou a ponteiro não conta. Nada a apagar é sucesso.
-          if [ -z "$PREV_FILE$CDN_FILE" ]; then
+          if ! printf '%s\n' "$PREV_FILE" "$CDN_FILE" | grep -qE '^portugal-[0-9]{8}\.pmtiles$'; then
             echo "::notice::ficheiro anterior desconhecido (primeira vez ou ponteiro perdido): nada se apaga"
             exit 0
           fi
@@ -301,7 +301,7 @@ jobs:
           # Fica o que acabou de ser publicado e o que estava antes (um mapa já
           # aberto ainda o usa); um upload que nunca passou a ponteiro não conta.
           # Nada a apagar é sucesso.
-          if [ -z "$PREV_FILE$CDN_FILE" ]; then
+          if ! printf '%s\n' "$PREV_FILE" "$CDN_FILE" | grep -qE '^power-[0-9]{8}(-[0-9]+-[0-9]+)?\.pmtiles$'; then
             echo "::notice::ficheiro anterior desconhecido (primeira vez ou ponteiro perdido): nada se apaga"
             exit 0
           fi
