@@ -23,7 +23,7 @@ import sys
 PATTERNS = {
     'pmtiles': re.compile(r'^portugal-\d{8}\.pmtiles$'),
     'build': re.compile(r'^\d{8}\.pmtiles$'),
-    'power': re.compile(r'^power-\d{8}\.pmtiles$'),
+    'power': re.compile(r'^power-\d{8}(-\d+)?\.pmtiles$'),
 }
 
 

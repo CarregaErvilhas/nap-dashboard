@@ -197,6 +197,8 @@ jobs:
 
       - name: Download the Portugal extract
         id: pbf
+        env:
+          FORCE: ${{ inputs.force }}
         run: |
           set -euo pipefail
           test -n "$R2_ACCOUNT_ID" && test -n "$AWS_ACCESS_KEY_ID" || { echo "::error::faltam R2_ACCOUNT_ID / R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY"; exit 1; }
@@ -206,13 +208,20 @@ jobs:
           md5sum -c portugal-latest.osm.pbf.md5
           ts=$(osmium fileinfo -g header.option.osmosis_replication_timestamp portugal-latest.osm.pbf || true)
           day=$(date -u -d "${ts:-now}" +%Y%m%d)
-          echo "out=power-$day.pmtiles" >> "$GITHUB_OUTPUT"
           cur=$(curl -fsS https://maptiles.ocarroeletrico.com/current.json | python3 -c 'import json,sys; print(json.load(sys.stdin).get("power",""))' || true)
           echo "current=$cur" >> "$GITHUB_OUTPUT"
           echo "extrato de ${ts:-?}; publicado: ${cur:-nenhum}"
+          # Uma chave publicada nunca muda de bytes (o CDN guarda-a 30 dias): um
+          # force sobre o mesmo extrato leva o número da run no nome.
+          out="power-$day.pmtiles"
+          case "$cur" in
+            "power-$day.pmtiles"|"power-$day-"*)
+              if [ "$FORCE" = true ]; then out="power-$day-$GITHUB_RUN_ID.pmtiles"; else echo "build=false" >> "$GITHUB_OUTPUT"; fi ;;
+          esac
+          echo "out=$out" >> "$GITHUB_OUTPUT"
 
       - name: Build the power tiles (z5-14)
-        if: steps.pbf.outputs.current != steps.pbf.outputs.out || inputs.force
+        if: steps.pbf.outputs.build != 'false'
         env:
           OUT_FILE: ${{ steps.pbf.outputs.out }}
         run: |
@@ -233,7 +242,7 @@ jobs:
           [ "$size" -le "$POWER_MAX_BYTES" ] || { echo "::error::rede elétrica acima de $POWER_MAX_BYTES"; exit 1; }
 
       - name: Upload and point current.json at it
-        if: steps.pbf.outputs.current != steps.pbf.outputs.out || inputs.force
+        if: steps.pbf.outputs.build != 'false'
         env:
           OUT_FILE: ${{ steps.pbf.outputs.out }}
         run: |
@@ -256,14 +265,19 @@ jobs:
             --content-type application/json --cache-control no-store --only-show-errors
           curl -fsS https://maptiles.ocarroeletrico.com/current.json
 
-      - name: Keep the two newest
-        if: steps.pbf.outputs.current != steps.pbf.outputs.out || inputs.force
+      - name: Keep the live and the previous archive
+        if: steps.pbf.outputs.build != 'false'
+        env:
+          OUT_FILE: ${{ steps.pbf.outputs.out }}
+          PREV_FILE: ${{ steps.pbf.outputs.current }}
         run: |
           set -euo pipefail
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          # Fica o que acabou de ser publicado e o que estava antes (um mapa já
+          # aberto ainda o usa); um upload que nunca passou a ponteiro não conta.
           aws s3api list-objects-v2 --bucket "$BUCKET" --prefix power- --endpoint-url "$ep" \
-            --query 'Contents[].Key' --output text | tr '\t' '\n' | grep -E '^power-[0-9]{8}\.pmtiles$' \
-            | sort -r | tail -n +3 | while read -r k; do
+            --query 'Contents[].Key' --output text | tr '\t' '\n' | grep -E '^power-[0-9]{8}(-[0-9]+)?\.pmtiles$' \
+            | grep -vxF -e "$OUT_FILE" -e "${PREV_FILE:-$OUT_FILE}" | while read -r k; do
               echo "apagar $k"
               aws s3 rm "s3://$BUCKET/$k" --endpoint-url "$ep" --only-show-errors
             done

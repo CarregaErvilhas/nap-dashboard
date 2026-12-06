@@ -45,7 +45,7 @@ function libs() {
       const protocol = new window.pmtiles.Protocol();
       maplibregl.addProtocol('pmtiles', protocol.tile);
       // No `power` yet (before its first build): the map works, the overlay says it is missing.
-      const power = /^power-\d{8}\.pmtiles$/.test(cur.power || '') ? 'pmtiles://' + BASE + '/' + cur.power : null;
+      const power = /^power-\d{8}(-\d+)?\.pmtiles$/.test(cur.power || '') ? 'pmtiles://' + BASE + '/' + cur.power : null;
       return { maplibregl, bm, url: 'pmtiles://' + BASE + '/' + cur.pmtiles, power };
     });
     ready.catch(() => { ready = null; });  // a failed load can be retried

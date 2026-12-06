@@ -144,6 +144,10 @@ class Pointer(unittest.TestCase):
         self.assertEqual(out['power'], 'power-20261206.pmtiles')
         self.assertEqual(out['pmtiles'], 'portugal-20270109.pmtiles')
 
+    def test_a_forced_rebuild_gets_its_own_key(self):
+        out = merge(dict(self.CUR, power='power-20261206.pmtiles'), ['power=power-20261206-123456.pmtiles'])
+        self.assertEqual(out['power'], 'power-20261206-123456.pmtiles')
+
     def test_refuses_bad_values_and_a_pointer_without_basemap(self):
         with self.assertRaises(ValueError):
             merge(self.CUR, ['power=../x.pmtiles'])
