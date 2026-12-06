@@ -227,8 +227,8 @@ jobs:
           cp Agents-outputs/insights-results.md "$out/Agents-outputs/insights-results.md"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -f data/insights-brief.json ]; then
             cp data/insights-brief.json "$out/data/insights-brief.json"
-            for f in nap_static_sites.csv nap_static_points.csv; do
-              if [ -f "data/$f" ]; then cp "data/$f" "$out/data/$f"; fi
+            for f in data/nap_static_sites.csv data/nap_static_points.csv; do
+              if [ -f "$f" ]; then cp "$f" "$out/$f"; fi
             done
           fi
           cp agent-commit-meta.json "$out/"
