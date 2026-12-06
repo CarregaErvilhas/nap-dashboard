@@ -176,6 +176,19 @@ def _dump_capped(base, dst, max_bytes=None):
             for f in o.get('findings') or []:
                 f['samples'] = (f.get('samples') or [])[:keep]
         text = dump(base)
+    # Samples alone may not be enough: drop the findings, then the OPC list. The file
+    # stays valid JSON (validate_site needs it) and always fits, so it never blocks staging.
+    for step in ('findings', 'opcs'):
+        if len(text.encode('utf-8')) <= limit:
+            break
+        print(f'::warning::opc.json still over {limit} bytes: dropping {step}', file=sys.stderr)
+        if step == 'findings':
+            for o in base.get('opcs') or []:
+                o['findings'] = []
+        else:
+            base['opcs'] = []
+        base['truncated'] = True
+        text = dump(base)
     with open(dst, 'w', encoding='utf-8') as fh:
         fh.write(text)
 
