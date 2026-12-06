@@ -76,5 +76,21 @@ class OpcReportTest(unittest.TestCase):
         self.assertEqual(out['insights']['summary_pt'], 'Velho')
 
 
+    def test_new_report_without_insights_keeps_published_block(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        outdir = os.path.join(tmp.name, 'site')
+        os.makedirs(os.path.join(outdir, 'data'), exist_ok=True)
+        with open(os.path.join(outdir, 'data', 'opc.json'), 'w', encoding='utf-8') as fh:
+            json.dump({'schema': 2, 'opcs': [], 'insights': {'summary_pt': 'Velho'}}, fh)
+        rep = os.path.join(tmp.name, 'rep.json')
+        with open(rep, 'w', encoding='utf-8') as fh:
+            json.dump({'schema': 2, 'date': '2026-12-06', 'opcs': [{'id': 'ATLA'}]}, fh)
+        out = build_site.write_opc_json(
+            outdir, report_path=rep, insights_path=os.path.join(tmp.name, 'missing.json'))
+        self.assertEqual(out['opcs'][0]['id'], 'ATLA')
+        self.assertEqual(out['insights']['summary_pt'], 'Velho')
+
+
 if __name__ == '__main__':
     unittest.main()

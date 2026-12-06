@@ -89,12 +89,22 @@ DETAILS_URL = f'{REPO_BLOB}/Agents-outputs/anomalias-details.md'
 def write_opc_json(outdir='site', report_path=OPC_REPORT, insights_path=INSIGHTS_REPORT):
     """Build `site/data/opc.json` from deterministic report + weekly insights.
 
-    When `data/opc_report.json` is absent (e.g. `python3 scripts/build_site.py`
-    running without CSVs), preserves any existing `site/data/opc.json`, including its
-    `insights` block. A valid `Agents-outputs/insights-results.json` replaces that block;
-    an absent, unreadable or empty one leaves it untouched (never withdraws it).
+    The published `insights` block in `site/data/opc.json` is carried forward on every
+    rebuild, with or without a fresh report. When `data/opc_report.json` is absent (e.g.
+    `python3 scripts/build_site.py` running without CSVs) the whole existing file is kept.
+    A valid `Agents-outputs/insights-results.json` replaces the block; an absent,
+    unreadable or empty one leaves it untouched (never withdraws it).
     """
     dst = os.path.join(outdir, 'data', 'opc.json')
+    prior_insights = None
+    if os.path.exists(dst):
+        try:
+            with open(dst, encoding='utf-8') as fh:
+                prior = json.load(fh)
+            if isinstance(prior, dict):
+                prior_insights = prior.get('insights')
+        except (OSError, ValueError):
+            prior_insights = None
     base = None
     if os.path.exists(report_path):
         with open(report_path, encoding='utf-8') as fh:
@@ -117,6 +127,9 @@ def write_opc_json(outdir='site', report_path=OPC_REPORT, insights_path=INSIGHTS
             'churn': {'since': None, 'items': []},
             'opcs': [],
         }
+
+    if prior_insights:
+        base['insights'] = prior_insights
 
     # A missing, unreadable or empty insights file means "no update": whatever the page
     # already carries stays. Only a valid insights file replaces the block.
