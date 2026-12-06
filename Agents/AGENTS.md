@@ -4,9 +4,7 @@ Esta pasta guarda as system prompts dos agentes automáticos do projeto `nap-das
 
 ## Conteúdo atual
 
-- `anomalias.md` — deteção automática de anomalias e divergências nos dados **estáticos** do NAP (lei de Ohm aproximada `P vs V×I`, teto global 1500 kW, tetos de potência por tipo de tomada, compatibilidade modo↔tomada AC/DC, enums fora do schema DATEX II, duplicados, chaves eMI3 e coerência CP7↔localidade, coordenadas, metadados) mais rotatividade de OPCs (novos, saídos, grandes variações de pontos). Lê `data/nap_static_sites.csv` / `data/nap_static_points.csv` e escreve `Agents-outputs/anomalias-results.md`, agrupado por OPC.
-- **Agrupar por OPC pelo `PartyId` do tracker** (`data/opc_registry_authority.csv`), não pelo `operator_id` do NAP: 21 ids têm várias grafias (3448 sites) e 3 operadores publicam com o `PartyCode` em vez do `PartyId`. Ver `references/gotchas.md`.
-- O cross-check com o tracker de erros PCVE **não** é deste agente: corre em `scripts/tracker_checks.py` e escreve `data/tracker_findings.md` (errors.md item 13); as regras só-NAP (tensões placeholder, falso trifásico) correm em `scripts/nap_static_checks.py` (errors.md item 8). Não as reimplementes. A evidência exaustiva de potência (uma linha por conector) é gerada deterministicamente por `scripts/anomalias_evidence.py` em `Agents-outputs/anomalias-evidence.csv` (máquina) + `Agents-outputs/anomalias-details.md` (leitura no GitHub); o relatório resume (≤10 linhas por tabela) e linka ambos na linha de elipse.
+- `insights.md` — analista editorial semanal do **Postos PT**. As contagens determinísticas por OPC, a evidência exaustiva e a rotatividade de OPCs são calculadas por `scripts/opc_anomalies.py` (dentro de `refresh.yml`), e o briefing multi-fonte é montado por `scripts/insights_brief.py` em `data/insights-brief.json`. Este agente lê o briefing e produz 3 a 6 destaques bilingues (PT/EN) em `Agents-outputs/insights-results.json` + `Agents-outputs/insights-results.md`, validados por `scripts/validate_insights.py` (grounding estrito contra `known_opcs` / `known_sites`).
 
 ## Convenções
 
@@ -20,8 +18,6 @@ Esta pasta guarda as system prompts dos agentes automáticos do projeto `nap-das
   ```
 `description` tem de ser não-vazia (é o que o modelo vê ao escolher o agente); `mode` tem de ser `primary`, `subagent` ou `all` (neste projeto: `subagent`).
 - A prompt deve declarar: âmbito estrito (que ficheiros pode tocar), ambiente (`venv/bin/python`, correr da raiz, não ler os XMLs de ~190 MB com `cat`/`Read`), regras de verificação por execução e o formato exato do output.
-- Código de análise reutilizável criado pelos agentes vai para `scripts/` (ex. `scripts/anomalias_check.py`), nunca fica só no terminal ou em `/tmp`. No CI não entra no `main` sozinho: fica no artifact `agent-outputs` da run, para alguém o rever e abrir um PR.
-- Futuros agentes (ex. dinâmico, tarifários, geografia) seguem o mesmo padrão: `Agents/<nome>.md` + relatório `Agents-outputs/<nome>-results.md`.
 - Prosa dos relatórios em PT-PT técnico: **tensão**, nunca "voltagem" (`voltage` só para identificadores de código/colunas).
 
 ## Como executar
@@ -29,16 +25,17 @@ Esta pasta guarda as system prompts dos agentes automáticos do projeto `nap-das
 Com cwd na raiz do repo (`nap-dashboard/`), colar numa nova sessão:
 
 ```text
-Segue estritamente a system prompt em Agents/anomalias.md e executa-a
-sobre os dados atuais. Escreve o relatório em
-Agents-outputs/anomalias-results.md no formato exato definido na prompt.
+Segue estritamente a system prompt em Agents/insights.md sobre
+data/insights-brief.json. Escreve Agents-outputs/insights-results.json e
+corre python3 scripts/validate_insights.py para gerar
+Agents-outputs/insights-results.md.
 ```
 
-Pré-requisito: os CSVs do ETL (`bash scripts/fetch_data.sh`, depois `venv/bin/python scripts/nap_etl.py data/evChargingInfra_latest.xml data/evActualStatus_latest.xml data`). A prompt já manda o agente tratar disso se faltarem.
+Pré-requisito: `data/insights-brief.json` (gerado por `scripts/opc_anomalies.py` seguido de `scripts/insights_brief.py`).
 
 ## Automático (CI)
 
-`.github/workflows/agents.yml` corre o agente semanalmente sem intervenção: dispara quando o relatório semanal do `refresh.yml` (a corrida "Weekly report", segunda às 06:00 UTC) completa com sucesso; as corridas de dados do mesmo workflow ("Network data", quatro por dia) não o disparam (mais botão manual `workflow_dispatch`), gera CSVs frescos, corre o eval (`scripts/check_agents.py`), a pré-agregação (`scripts/anomalias_summary.py` → `data/agents-summary.json`, gitignored), a evidência exaustiva (`scripts/anomalias_evidence.py` → `Agents-outputs/anomalias-evidence.csv` + `Agents-outputs/anomalias-details.md`) e o `opencode2 run` com a prompt desta pasta. Cadeia de fallback pela variable `OPENCODE_MODEL` (lista por prioridade), validação do markdown (formato, secções por OPC, ids reais citados, evidência existente e não-vazia) e auto-commit de `Agents-outputs/anomalias-results.md` para `main` (mais `Agents-outputs/opc-census.json`, o censo rolante que alimenta a secção de rotatividade de OPCs no run seguinte, e os dois ficheiros de evidência). O commit é feito por outro job (`publish`), num runner novo, que só copia esses quatro ficheiros: o agente nunca partilha a máquina com o token de escrita. Cada modelo que falha abre uma Issue; custo $0 (free tier Zen via harness).
+`.github/workflows/agents.yml` corre o agente semanalmente sem intervenção: dispara quando o relatório semanal do `refresh.yml` (a corrida "Weekly report", segunda às 06:00 UTC) completa com sucesso e o seu job `publish` passou. Descarrega o artifact `nap-static` (incluindo `data/insights-brief.json`), corre `scripts/check_agents.py` e `opencode2 run` sobre `Agents/insights.md`, valida com `scripts/validate_insights.py` (grounding + renderização de `Agents-outputs/insights-results.md`) e faz auto-commit dos dois ficheiros em `Agents-outputs/` num job `publish` separado.
 
 ## Eval
 

@@ -176,30 +176,6 @@ jobs:
       - name: Network news (weekly diff)
         if: env.REPORT == 'true'
         run: python3 scripts/network_news.py
-      # Fonte única de verdade: o agents.yml consome este artifact em vez de
-      # voltar a sacar ~230 MB e re-correr o ETL (menos carga nas fontes oficiais).
-      - name: Publish static data for agent
-        if: env.REPORT == 'true'
-        run: |
-          python3 -c "
-          import datetime, hashlib, json, os
-          files = ['data/nap_static_sites.csv', 'data/nap_static_points.csv']
-          prov = {'refresh_run_id': os.environ.get('GITHUB_RUN_ID', ''),
-                  'fetched_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
-                  'sha256': {f: hashlib.sha256(open(f, 'rb').read()).hexdigest()[:16] for f in files}}
-          json.dump(prov, open('data/data-provenance.json', 'w'))
-          print(prov)
-          "
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: env.REPORT == 'true'
-        with:
-          name: nap-static
-          path: |
-            data/nap_static_sites.csv
-            data/nap_static_points.csv
-            data/data-provenance.json
-          retention-days: 7
-          if-no-files-found: error
       - name: Quality + summary
         run: |
           python scripts/check_quality.py
@@ -363,6 +339,44 @@ jobs:
       # Sem ele o item sai só com o OSM.
       - name: Equipment cross-check (NAP voltage vs installed chargers)
         run: python scripts/hardware_checks.py
+      # Anomalias determinísticas por OPC (NAP + 800 V + CAOP + dinâmico + arquivo).
+      # Em corridas semanais também gera os resumos de referência em Agents-outputs/.
+      - name: Deterministic per-OPC anomalies
+        run: |
+          if [ "${REPORT:-false}" = "true" ]; then
+            python3 scripts/opc_anomalies.py --write-reports
+          else
+            python3 scripts/opc_anomalies.py
+          fi
+      # Briefing multi-fonte para o agente de insights semanais (agents.yml).
+      - name: Weekly insights briefing
+        if: env.REPORT == 'true'
+        run: python3 scripts/insights_brief.py
+      # Fonte única de verdade: o agents.yml consome este artifact em vez de
+      # voltar a sacar ~230 MB e re-correr o ETL (menos carga nas fontes oficiais).
+      - name: Publish static data for agent
+        if: env.REPORT == 'true'
+        run: |
+          python3 -c "
+          import datetime, hashlib, json, os
+          files = ['data/nap_static_sites.csv', 'data/nap_static_points.csv', 'data/insights-brief.json']
+          prov = {'refresh_run_id': os.environ.get('GITHUB_RUN_ID', ''),
+                  'fetched_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
+                  'sha256': {f: hashlib.sha256(open(f, 'rb').read()).hexdigest()[:16] for f in files}}
+          json.dump(prov, open('data/data-provenance.json', 'w'))
+          print(prov)
+          "
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: env.REPORT == 'true'
+        with:
+          name: nap-static
+          path: |
+            data/nap_static_sites.csv
+            data/nap_static_points.csv
+            data/insights-brief.json
+            data/data-provenance.json
+          retention-days: 7
+          if-no-files-found: error
       # Gera facts.md, errors.md e o site (site/: páginas + site/data/*.json).
       - name: Build dashboard
         env:
@@ -411,7 +425,7 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/network"
           mkdir -p "$out/data" "$out/ohmigo"
-          for n in stats panels sites points outline history years; do
+          for n in stats panels sites points outline history years opc; do
             cp -- "site/data/$n.json" "$out/data/$n.json"
           done
           cp -- data/ohmigo_chargers.json "$out/ohmigo/chargers.json"
@@ -430,8 +444,12 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/publish"
-          mkdir -p "$out"
+          mkdir -p "$out/Agents-outputs"
           for f in facts.md errors.md novidades.md network-census.json; do
+            cp -- "$f" "$out/$f"
+          done
+          for f in Agents-outputs/anomalias-results.md Agents-outputs/anomalias-evidence.csv \
+                   Agents-outputs/anomalias-details.md Agents-outputs/opc-anomalies-snapshot.json; do
             cp -- "$f" "$out/$f"
           done
           for f in $SITE_FILES; do
@@ -620,11 +638,11 @@ jobs:
           fi
           src="$RUNNER_TEMP/refresh"
           root_files="facts.md errors.md novidades.md network-census.json"
-          # Lista fechada: os ficheiros da raiz, site/<SITE_FILES> e as pastas
-          # que os contêm. Comparação exata de strings (array associativo), sem
-          # padrões: um nome com /, .., espaços ou mudanças de linha não passa.
-          declare -A allowed=() dirs=([site]=1)
-          for f in $root_files; do allowed[$f]=1; done
+          report_files="Agents-outputs/anomalias-results.md Agents-outputs/anomalias-evidence.csv Agents-outputs/anomalias-details.md Agents-outputs/opc-anomalies-snapshot.json"
+          # Lista fechada: os ficheiros da raiz, os relatórios determinísticos em
+          # Agents-outputs/, site/<SITE_FILES> e as pastas que os contêm.
+          declare -A allowed=() dirs=([site]=1 [Agents-outputs]=1)
+          for f in $root_files $report_files; do allowed[$f]=1; done
           for f in $SITE_FILES; do
             allowed[site/$f]=1
             d=$(dirname -- "site/$f")
@@ -666,6 +684,7 @@ jobs:
             cp -- "$src/$f" "$f"
           done
           git add -A -- site $root_files || { echo "FAIL: git add" >&2; exit 1; }
+          git add -- $report_files || { echo "FAIL: git add reports" >&2; exit 1; }
           if git diff --cached --quiet; then
             echo "no changes to commit"
             exit 0

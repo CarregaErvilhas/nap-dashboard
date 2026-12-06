@@ -21,6 +21,7 @@ import sys
 import zipfile
 
 DATA = ('stats', 'panels', 'sites', 'points', 'outline', 'history', 'years')
+OPTIONAL_DATA = ('opc',)
 MAX_DATA = 20_000_000
 
 
@@ -47,6 +48,20 @@ def main(zpath, site):
                 json.loads(raw, parse_constant=no_nan)
             except ValueError as e:
                 sys.exit(f'FAIL: data/{n}.json: {e}')
+            data[n] = raw
+        for n in OPTIONAL_DATA:
+            name = f'data/{n}.json'
+            try:
+                info = z.getinfo(name)
+            except KeyError:
+                continue
+            if info.is_dir() or info.file_size > MAX_DATA:
+                sys.exit(f'FAIL: {name}: não é um ficheiro ou passa de {MAX_DATA} bytes')
+            raw = z.read(info)
+            try:
+                json.loads(raw, parse_constant=no_nan)
+            except ValueError as e:
+                sys.exit(f'FAIL: {name}: {e}')
             data[n] = raw
 
     # Everything checked: only now write.

@@ -19,6 +19,7 @@ import dashboard_i18n as i18n
 import archive_panel
 import build_site
 import nap_static_checks
+from opc_anomalies import expected_power as _ohm_expected
 from network_news import md_inline as _md_inline
 import osm_tags
 import price_kinds
@@ -608,17 +609,10 @@ n_both = len(brands_all & opc_codes)
 _ceme = _fsafe('data/dgeg_ceme.csv', dtype=str)
 n_dgeg_ceme = len(_ceme) if _ceme is not None else None
 
-# física (lei de Ohm) — mesmo cálculo do check_quality.py / anomalias_check.py
+# física (lei de Ohm) — mesma fórmula do opc_anomalies.py / check_quality.py
 _Pc = P.dropna(subset=['voltage', 'max_current', 'max_power_w']).copy()
-_exp = []
-for _r in _Pc.itertuples(index=False):
-    try:
-        _v, _i = float(_r.voltage), float(_r.max_current)
-    except (TypeError, ValueError):
-        _exp.append(float('nan'))
-        continue
-    _exp.append(math.sqrt(3) * _v * _i if _r.charging_mode == 'mode3AC3p' else _v * _i)
-_Pc['_expected'] = _exp
+_Pc['_expected'] = [_ohm_expected(_r.voltage, _r.max_current, _r.charging_mode)
+                    for _r in _Pc.itertuples(index=False)]
 _Pc = _Pc[_Pc['_expected'].notna() & (_Pc['_expected'] > 0)]
 _Pc['_ratio'] = _Pc.max_power_w.astype(float) / _Pc['_expected']
 n_vi_rows = len(_Pc)
@@ -797,52 +791,6 @@ ERRS_HTML = f"""
 </li>
 """
 
-REPORT_URL = ('https://github.com/CarregaErvilhas/nap-dashboard/blob/main/'
-              'Agents-outputs/anomalias-results.md')
-
-# Painel "Anomalias (agente semanal)": top 5 OPCs por pontos impossíveis +
-# link explícito para o relatório completo. Fonte: o .md commitado pelo
-# agents.yml (lag de uma semana, rotulado com a data). Ausente → painel escondido.
-ANOM_HTML = ''
-try:
-    with open('Agents-outputs/anomalias-results.md', encoding='utf-8') as fh:
-        rep = fh.read()
-    m = re.search(r'# Anomalias[^\n]*\((\d{4}-\d{2}-\d{2})', rep)
-    rep_date = m.group(1) if m else '?'
-    rows = []
-    in_table = False
-    for line in rep.splitlines():
-        if line.startswith('| OPC'):
-            in_table = True
-            continue
-        if in_table:
-            if not line.startswith('|') or re.match(r'^\|[\s:|-]+\|$', line):
-                if line.startswith('|'):
-                    continue
-                break
-            cells = [c.strip() for c in line.strip().strip('|').split('|')]
-            if len(cells) < 6:
-                continue
-            try:
-                nums = [int(x.replace(' ', '')) for x in cells[-5:-1]]
-            except ValueError:
-                continue
-            rows.append((cells[0], nums[1], nums[2], nums[3]))  # opc, pontos, imp, sus
-    if rows:
-        tot_imp = sum(r[2] for r in rows)
-        tot_sus = sum(r[3] for r in rows)
-        trs = ''.join(
-            f'<tr><td class="l">{html_esc.escape(o)}</td><td>{p}</td>'
-            f'<td>{i}</td><td>{s}</td></tr>'
-            for o, p, i, s in sorted(rows, key=lambda r: -r[2])[:5])
-        ANOM_HTML = f"""<div class="meta">Relatório do agente semanal de anomalias — <b>{rep_date}</b> (lag de uma semana face ao snapshot acima): <b>{tot_imp}</b> pontos fisicamente impossíveis e <b>{tot_sus}</b> suspeitos (somas por OPC). Top 5 OPCs por impossíveis:</div>
-<table><tr><th class="l">OPC</th><th>pontos</th><th>impossíveis</th><th>suspeitos</th></tr>
-{trs}</table>
-<div class="biglink"><a href="{REPORT_URL}">→ Ler o relatório completo no GitHub (por OPC, com evidências)</a></div>
-"""
-except FileNotFoundError:
-    ANOM_HTML = ''
-
 # Tabela "Maiores postos por potência total": soma por site do máximo de cada ponto.
 # Metodologia: por ponto distinto, potência = max dos seus conectores; total do
 # site = soma dos pontos. NÃO é potência simultânea real (desconhecida no NAP)
@@ -880,46 +828,6 @@ HUBS_HTML = f"""<div class="meta">{len(_st)} postos acima de {HUB_MIN_KW} kW (to
 <table><tr><th class="l">Site</th><th class="l">Nome</th><th class="l">Cidade</th><th class="l">Operador</th><th>pontos</th><th>kW total</th><th>kW máx/ponto</th></tr>
 {_hrows}</table>
 """ if _hubs else ''
-
-# Painel "Mudanças de OPCs": tabela da secção homónima do relatório do agente
-# (desde a data indicada). Ausente (baseline ainda não correu) → escondido.
-CHURN_HTML = ''
-try:
-    with open('Agents-outputs/anomalias-results.md', encoding='utf-8') as fh:
-        rep_c = fh.read()
-except FileNotFoundError:
-    rep_c = ''
-m = re.search(r'## Mudanças de OPCs \(desde ([^)]+)\)', rep_c) if rep_c else None
-if m:
-        since = m.group(1)
-        rows = []
-        in_table = False
-        for line in rep_c[m.start():].splitlines()[1:]:
-            if line.startswith('| OPC'):
-                in_table = True
-                continue
-            if in_table:
-                if not line.startswith('|'):
-                    break
-                if re.match(r'^\|[\s:|-]+\|$', line):
-                    continue
-                cells = [c.strip() for c in line.strip().strip('|').split('|')]
-                if len(cells) < 5:
-                    continue
-                rows.append((cells[0], cells[1], cells[2], cells[3],
-                             cells[4] if len(cells) > 4 else ''))
-        if rows:
-            shown = rows[:15]
-            extra = f' (top 15 de {len(rows)})' if len(rows) > 15 else ''
-            trs = ''.join(
-                f'<tr><td class="l">{html_esc.escape(o)}</td><td>{html_esc.escape(e)}</td>'
-                f'<td>{html_esc.escape(s)}</td><td>{html_esc.escape(p)}</td>'
-                f'<td class="l">{html_esc.escape(n)}</td></tr>'
-                for o, e, s, p, n in shown)
-            CHURN_HTML = f"""<div class="meta">Rotatividade de OPCs desde <b>{html_esc.escape(since)}</b> ({len(rows)} OPCs{extra}).<br>Limiares: entrada/saída sempre; variação só se |Δpontos| ≥ 20 e ≥ 20%.</div>
-<table><tr><th class="l">OPC</th><th>estado</th><th>sites</th><th>pontos</th><th class="l">nota</th></tr>
-{trs}</table>
-"""
 
 # Painel "Novidades da semana": balas de novidades.md (gerado por
 # scripts/network_news.py, diff vs semana anterior). Ausente → escondido.
@@ -1068,18 +976,14 @@ data = {
                          'model_regime': 'regime', 'nap_price': 'nap'}).to_dict('records'),
     'facts_html': FACTS_HTML,
     'errs_html': ERRS_HTML,
-    'anom_html': ANOM_HTML,
     'hubs_html': HUBS_HTML,
-    'churn_html': CHURN_HTML,
     'news_html': NEWS_HTML,
     'hist_html': HIST_HTML,
     'hist_html_en': HIST_HTML_EN,
     # EN mirrors (dashboard_i18n.MAP); template picks per browser language.
     'facts_html_en': i18n.translate_html_blob(FACTS_HTML),
     'errs_html_en': i18n.translate_html_blob(ERRS_HTML),
-    'anom_html_en': i18n.translate_html_blob(ANOM_HTML),
     'hubs_html_en': i18n.translate_html_blob(HUBS_HTML),
-    'churn_html_en': i18n.translate_html_blob(CHURN_HTML),
     'news_html_en': i18n.translate_html_blob(NEWS_HTML),
     'sites': sites_map,
     'locs': locs,
