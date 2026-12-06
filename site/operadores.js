@@ -224,7 +224,7 @@
   }
 
   function siteHref(site, oop) {
-    return oop ? './?posto=' + encodeURIComponent(oop) : './?q=' + encodeURIComponent(site);
+    return './?posto=' + encodeURIComponent(oop || site);
   }
 
   function renderInsights() {
@@ -246,7 +246,7 @@
         chips.push(el('button', { type: 'button', class: 'chip', onclick: function () { pick(oid, true); } }, oid));
       });
       (x.sites || []).forEach(function (sid) {
-        chips.push(el('a', { class: 'chip', href: './?q=' + encodeURIComponent(sid) }, sid));
+        chips.push(el('a', { class: 'chip', href: './?posto=' + encodeURIComponent(sid) }, sid));
       });
       return el('article', { class: 'insight' },
         el('div', { class: 'insight-head' },
@@ -371,6 +371,10 @@
     if (srcSel.options.length < 2) {
       var srcs = (R.sources && R.sources.length) ? R.sources : ['nap', 'hardware', 'caop', 'dynamic', 'archive'];
       srcs.forEach(function (s) { srcSel.appendChild(el('option', { value: s }, t('src_' + s))); });
+    } else {
+      for (var i = 1; i < srcSel.options.length; i++) {
+        srcSel.options[i].textContent = t('src_' + srcSel.options[i].value);
+      }
     }
     srcSel.value = curSrc;
 

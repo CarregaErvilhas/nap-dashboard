@@ -48,7 +48,8 @@ class OpcReportTest(unittest.TestCase):
         outdir = os.path.join(tmp.name, 'site')
         os.makedirs(os.path.join(outdir, 'data'), exist_ok=True)
         with open(os.path.join(outdir, 'data', 'opc.json'), 'w', encoding='utf-8') as fh:
-            json.dump({'schema': 2, 'date': '2026-12-01', 'opcs': [{'id': 'GLPP'}]}, fh)
+            json.dump({'schema': 2, 'date': '2026-12-01', 'opcs': [{'id': 'GLPP'}],
+                       'insights': {'summary_pt': 'Velho'}}, fh)
 
         out = build_site.write_opc_json(
             outdir,
@@ -57,6 +58,7 @@ class OpcReportTest(unittest.TestCase):
         )
         self.assertEqual(out['date'], '2026-12-01')
         self.assertEqual(out['opcs'][0]['id'], 'GLPP')
+        self.assertNotIn('insights', out)
 
 
 if __name__ == '__main__':

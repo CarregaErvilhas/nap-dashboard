@@ -25,11 +25,15 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from opc_anomalies import RULE_META  # noqa: E402
+
 REPORT_JSON = 'data/opc_report.json'
 PREV_SNAPSHOT = 'Agents-outputs/opc-anomalies-snapshot.json'
 NOVIDADES_MD = 'novidades.md'
 ARCHIVE_JSON = 'data/archive_stats.json'
 HARDWARE_CSV = 'data/hardware_findings.csv'
+MODEL_JSON = 'data/ohmigo_chargers.json'
 OSM_OP_CSV = 'data/osm_operating.csv'
 SITES_CSV = 'data/nap_static_sites.csv'
 POINTS_CSV = 'data/nap_static_points.csv'
@@ -77,9 +81,30 @@ def _load_prev_snapshot(prev_path=None):
 
 
 def compute_wow_deltas(report, prev_snap):
-    """Compare current OPC anomalies against previous week's snapshot."""
+    """Compare current OPC anomalies against previous week's snapshot.
+
+    Only rules whose source was observed in BOTH snapshots are compared, so a
+    temporarily unavailable feed (e.g. archive) never masquerades as a fix.
+    """
     if not prev_snap or not isinstance(prev_snap.get('opcs'), dict):
-        return {'prev_date': None, 'biggest_fixes': [], 'biggest_regressions': [], 'rule_deltas': []}
+        return {
+            'prev_date': None,
+            'prev_snapshot': None,
+            'comparable_sources': report.get('sources') or ['nap'],
+            'unavailable_sources': [],
+            'biggest_fixes': [],
+            'biggest_regressions': [],
+            'rule_deltas': [],
+        }
+
+    cur_sources = set(report.get('sources') or ['nap'])
+    prev_sources = set(prev_snap.get('sources') or [])
+    if prev_sources:
+        common_sources = cur_sources & prev_sources
+        unavailable_sources = sorted(cur_sources ^ prev_sources)
+    else:
+        common_sources = {'nap'}
+        unavailable_sources = sorted(cur_sources - {'nap'})
 
     prev_opcs = prev_snap['opcs']
     cur_opcs = {o['id']: o for o in report.get('opcs') or []}
@@ -88,21 +113,38 @@ def compute_wow_deltas(report, prev_snap):
     cur_rule_tot = Counter()
     prev_rule_tot = Counter()
 
+    def _rule_src(code):
+        return (RULE_META.get(code) or {}).get('src')
+
+    def _rule_kind(code):
+        return (RULE_META.get(code) or {}).get('kind', 'sus')
+
     for oid, cur in cur_opcs.items():
-        for f in cur.get('findings') or []:
-            cur_rule_tot[f['code']] += f['n']
+        cur_r = {
+            f['code']: f['n']
+            for f in cur.get('findings') or []
+            if _rule_src(f['code']) in common_sources
+        }
+        for code, n in cur_r.items():
+            cur_rule_tot[code] += n
+
         prev = prev_opcs.get(oid)
         if not prev:
             continue
-        d_imp = cur['imp'] - int(prev.get('imp') or 0)
-        d_sus = cur['sus'] - int(prev.get('sus') or 0)
+        prev_r = {
+            code: int(n or 0)
+            for code, n in (prev.get('by_rule') or {}).items()
+            if _rule_src(code) in common_sources
+        }
+
+        d_imp = sum(cur_r.get(c, 0) - prev_r.get(c, 0) for c in set(cur_r) | set(prev_r) if _rule_kind(c) == 'imp')
+        d_sus = sum(cur_r.get(c, 0) - prev_r.get(c, 0) for c in set(cur_r) | set(prev_r) if _rule_kind(c) != 'imp')
         if d_imp == 0 and d_sus == 0:
             continue
-        cur_r = {f['code']: f['n'] for f in cur.get('findings') or []}
-        prev_r = prev.get('by_rule') or {}
+
         rule_changes = []
         for code in sorted(set(cur_r) | set(prev_r)):
-            dr = cur_r.get(code, 0) - int(prev_r.get(code, 0))
+            dr = cur_r.get(code, 0) - prev_r.get(code, 0)
             if dr != 0:
                 rule_changes.append({'rule': code, 'delta': dr, 'now': cur_r.get(code, 0)})
         rule_changes.sort(key=lambda x: -abs(x['delta']))
@@ -111,14 +153,15 @@ def compute_wow_deltas(report, prev_snap):
             'name': cur['name'],
             'delta_imp': d_imp,
             'delta_sus': d_sus,
-            'imp_now': cur['imp'],
-            'sus_now': cur['sus'],
+            'imp_now': sum(n for c, n in cur_r.items() if _rule_kind(c) == 'imp'),
+            'sus_now': sum(n for c, n in cur_r.items() if _rule_kind(c) != 'imp'),
             'top_rule_changes': rule_changes[:4],
         })
 
     for prev in prev_opcs.values():
         for code, n in (prev.get('by_rule') or {}).items():
-            prev_rule_tot[code] += int(n or 0)
+            if _rule_src(code) in common_sources:
+                prev_rule_tot[code] += int(n or 0)
 
     fixes = sorted(
         [d for d in opc_deltas if d['delta_imp'] < 0 or (d['delta_imp'] == 0 and d['delta_sus'] < -5)],
@@ -144,6 +187,8 @@ def compute_wow_deltas(report, prev_snap):
     return {
         'prev_date': prev_snap.get('date'),
         'prev_snapshot': prev_snap.get('snapshot'),
+        'comparable_sources': sorted(common_sources),
+        'unavailable_sources': unavailable_sources,
         'biggest_fixes': fixes,
         'biggest_regressions': regressions,
         'rule_deltas': rule_deltas[:12],
@@ -264,18 +309,41 @@ def extract_hardware_summary(hw_rows):
     }
 
 
-def extract_osm_operating(rows):
-    if not rows:
+def extract_osm_operating(model_doc=None, csv_rows=None):
+    """Summarize OSM operating sites missing from NAP.
+
+    Prefers the filtered `operating` list in data/ohmigo_chargers.json (which
+    already excludes NAP sites matched by OSM element), falling back to
+    data/osm_operating.csv (`op` / `codes`) if the model is absent.
+    """
+    if isinstance(model_doc, dict) and isinstance(model_doc.get('operating'), list):
+        items = model_doc['operating']
+        if not items:
+            return None
+        by_op = Counter()
+        with_code = 0
+        for item in items:
+            op = (item.get('operator') or 'desconhecido').strip() or 'desconhecido'
+            by_op[op] += 1
+            if item.get('codes'):
+                with_code += 1
+        return {
+            'total_missing_from_nap': len(items),
+            'with_mobie_ref': with_code,
+            'top_operators': [{'operator': k, 'n': v} for k, v in by_op.most_common(8)],
+        }
+
+    if not csv_rows:
         return None
     by_op = Counter()
     with_code = 0
-    for r in rows:
-        op = (r.get('operator') or r.get('brand') or 'desconhecido').strip() or 'desconhecido'
+    for r in csv_rows:
+        op = (r.get('op') or r.get('operator') or 'desconhecido').strip() or 'desconhecido'
         by_op[op] += 1
-        if (r.get('ref') or '').strip():
+        if (r.get('codes') or r.get('ref') or '').strip():
             with_code += 1
     return {
-        'total_missing_from_nap': len(rows),
+        'total_missing_from_nap': len(csv_rows),
         'with_mobie_ref': with_code,
         'top_operators': [{'operator': k, 'n': v} for k, v in by_op.most_common(8)],
     }
@@ -286,7 +354,19 @@ def extract_archive_summary(arch):
         return None
     rel = arch.get('reliability') or []
     susp = (arch.get('suspicious') or {}).get('operators') or []
-    rep = arch.get('repair') or {}
+    rep = arch.get('repair') if isinstance(arch.get('repair'), list) else []
+    slowest_repair = [
+        {
+            'operator': r.get('operator'),
+            'median_min': r.get('median_min'),
+            'p75_min': r.get('p75_min'),
+            'closed': r.get('closed'),
+        }
+        for r in sorted(
+            (x for x in rep if isinstance(x, dict) and x.get('median_min') is not None),
+            key=lambda x: -x['median_min'],
+        )[:6]
+    ]
     return {
         'coverage': arch.get('coverage'),
         'worst_reliability': [
@@ -302,7 +382,7 @@ def extract_archive_summary(arch):
             for r in sorted(susp, key=lambda x: -(x.get('unknown_flappers') or 0))[:6]
             if (r.get('unknown_flappers') or 0) > 0
         ],
-        'repair_median_h': rep.get('median_h'),
+        'slowest_repair_min': slowest_repair,
     }
 
 
@@ -312,6 +392,7 @@ def build_brief(
     novidades_md=NOVIDADES_MD,
     archive_json=ARCHIVE_JSON,
     hardware_csv=HARDWARE_CSV,
+    model_json=MODEL_JSON,
     osm_op_csv=OSM_OP_CSV,
     sites_csv=SITES_CSV,
     points_csv=POINTS_CSV,
@@ -397,7 +478,7 @@ def build_brief(
             for c, n in rule_totals.most_common()
         ],
         'hardware_800v': extract_hardware_summary(_read_csv(hardware_csv)),
-        'osm_operating_missing': extract_osm_operating(_read_csv(osm_op_csv)),
+        'osm_operating_missing': extract_osm_operating(_load_json(model_json), _read_csv(osm_op_csv)),
         'archive': extract_archive_summary(_load_json(archive_json)),
         'long_tail': extract_long_tail(sites, points),
         'known_opcs': known_opcs,

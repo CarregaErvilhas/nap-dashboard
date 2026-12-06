@@ -44,6 +44,14 @@ class OpcAnomaliesTest(unittest.TestCase):
         self.assertIsNone(opc_anomalies.expected_power(0, 10, 'mode2AC1p'))
         self.assertIsNone(opc_anomalies.expected_power('bad', 10, 'mode2AC1p'))
 
+    def test_missing_required_points_csv_raises(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        sites_csv = os.path.join(tmp.name, 'sites.csv')
+        _write_csv(sites_csv, SITES_COLS, [])
+        with self.assertRaises(FileNotFoundError):
+            opc_anomalies.analyze(sites_csv=sites_csv, points_csv=os.path.join(tmp.name, 'missing.csv'))
+
     def test_rules_unpadded_samples_and_optional_sources(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -58,7 +66,6 @@ class OpcAnomaliesTest(unittest.TestCase):
         model_json = os.path.join(d, 'model.json')
 
         _write_csv(sites_csv, SITES_COLS, [
-            # ATLA: 1 site with valid metadata, 1 with name fragmentation & outside PT
             {'site_id': 'S1', 'external_id': 'CSC-00001', 'name': 'Cascais 1',
              'last_updated': '2026-12-01T10:00:00Z', 'latitude': '38.7', 'longitude': '-9.4',
              'postcode': '2750-001', 'city': 'Cascais', 'country': 'PT', 'nuts1': 'PT1',
@@ -67,7 +74,6 @@ class OpcAnomaliesTest(unittest.TestCase):
              'last_updated': '2026-12-01T10:00:00Z', 'latitude': '10.0', 'longitude': '10.0',
              'postcode': 'BAD', 'city': '', 'country': 'PT', 'nuts1': 'PT1',
              'operator_id': 'ATLA', 'operator_name': 'Atlante PT', 'auth_methods': '', 'n_points': '1'},
-            # Missing operator_id -> SEM_OPC
             {'site_id': 'S3', 'external_id': '0001PL0001', 'name': 'Sem OP',
              'last_updated': '2026-12-01T10:00:00Z', 'latitude': '38.7', 'longitude': '-9.1',
              'postcode': '1000-001', 'city': 'Lisboa', 'country': 'PT', 'nuts1': 'PT1',
@@ -75,7 +81,7 @@ class OpcAnomaliesTest(unittest.TestCase):
         ])
 
         _write_csv(points_csv, POINTS_COLS, [
-            # ohm_over (230*10=2300 vs 7400) + plug_cap_ac (domestic > 7.4kW? no, 7.4kW ok; let's use mode_connector on S2)
+            # ohm_over (230*10=2300 vs 7400)
             {'point_id': 'CSC-00001-01', 'point_external_id': 'PT*ATL*E*CSC*00001*01',
              'site_id': 'S1', 'site_external_id': 'CSC-00001', 'operator_id': 'ATLA',
              'usage_type': 'public', 'connector_type': 'iec62196T2', 'charging_mode': 'mode2AC1p',
@@ -89,21 +95,21 @@ class OpcAnomaliesTest(unittest.TestCase):
              'site_id': 'S1', 'site_external_id': 'CSC-00001', 'operator_id': 'ATLA',
              'usage_type': 'public', 'connector_type': 'chademo', 'charging_mode': 'mode3AC3p',
              'connector_format': 'cableMode3', 'max_power_w': '50000', 'voltage': '750', 'max_current': '125'},
-            # eMI3 suffix mismatch (*99 vs -01)
+            # Combo DC 150kW in mode4DC: must NOT trigger mode_connector or plug_cap_ac!
             {'point_id': 'LSB-00002-01', 'point_external_id': 'PT*ATL*E*LSB*00002*99',
              'site_id': 'S2', 'site_external_id': 'LSB-00002', 'operator_id': 'ATLA',
              'usage_type': '', 'connector_type': 'iec62196T2COMBO', 'charging_mode': 'mode4DC',
              'connector_format': 'cableMode3', 'max_power_w': '150000', 'voltage': '400', 'max_current': '375'},
-            # SEM_OPC valid point
             {'point_id': '0001PL0001-01', 'point_external_id': 'PT*CNT*0001PL0001*01',
              'site_id': 'S3', 'site_external_id': '0001PL0001', 'operator_id': '',
              'usage_type': 'public', 'connector_type': 'iec62196T2', 'charging_mode': 'mode3AC3p',
              'connector_format': 'socket', 'max_power_w': '22000', 'voltage': '230', 'max_current': '32'},
         ])
 
+        # hardware_checks.py writes internal site_id ('S2') in `site`
         _write_csv(hw_csv, ['check', 'severity', 'site', 'point', 'operator', 'connector',
                             'nap_v', 'osm_v', 'model_v', 'hardware', 'evidence'], [
-            {'check': 'classe_errada', 'site': 'LSB-00002', 'point': 'LSB-00002-01',
+            {'check': 'classe_errada', 'site': 'S2', 'point': 'LSB-00002-01',
              'nap_v': '400', 'osm_v': '1000', 'evidence': 'NAP 400 V vs OSM 1000 V'},
         ])
         _write_csv(caop_csv, ['site_id', 'mcode', 'conc_real', 'dist_real',
@@ -114,8 +120,10 @@ class OpcAnomaliesTest(unittest.TestCase):
         _write_csv(dyn_csv, ['point_id', 'site_id', 'status', 'snapshot_time'], [
             {'point_id': 'LSB-00002-01', 'site_id': 'S2', 'status': 'removed'},
         ])
+        # Nested site_history.json shape as produced by archive_history.py
         with open(hist_json, 'w', encoding='utf-8') as fh:
-            json.dump({'S1': {'down': 85.5, 'days': 28}}, fh)
+            json.dump({'coverage': {'start': '2026-11-08', 'end': '2026-12-06', 'days': 28},
+                       'sites': {'S1': {'down': 85.5, 'days': 28}}}, fh)
         with open(model_json, 'w', encoding='utf-8') as fh:
             json.dump({'sites': [{'code': 'CSC-00001', 'id': 'ATL-CSC-00001'}]}, fh)
 
@@ -134,15 +142,21 @@ class OpcAnomaliesTest(unittest.TestCase):
         by_code = {f['code']: f for f in atla['findings']}
 
         self.assertIn('ohm_over', by_code)
-        # Never pad samples when n < 3!
         self.assertEqual(by_code['ohm_over']['n'], 1)
         self.assertEqual(len(by_code['ohm_over']['samples']), 1)
         self.assertEqual(by_code['ohm_over']['samples'][0]['oop'], 'ATL-CSC-00001')
 
+        # Combo DC 150kW must NOT trigger plug_cap_ac
+        self.assertNotIn('plug_cap_ac', by_code)
+        # mode_connector only for the 2 chademo rows, not combo
+        self.assertEqual(by_code['mode_connector']['n'], 2)
+        # 1 ohm_over + 2 dup chademo rows (shared across dup_connector & mode_connector) = 3 imp, not 4
+        self.assertEqual(atla['imp'], 3)
+
         self.assertIn('dup_connector', by_code)
-        self.assertIn('mode_connector', by_code)
         self.assertIn('dc_placeholder_v', by_code)
         self.assertIn('dc_800v_class', by_code)
+        self.assertEqual(by_code['dc_800v_class']['samples'][0]['site'], 'LSB-00002')
         self.assertIn('outside_pt', by_code)
         self.assertIn('caop_concelho', by_code)
         self.assertIn('removed_in_static', by_code)
@@ -156,7 +170,6 @@ class OpcAnomaliesTest(unittest.TestCase):
         self.assertIn('missing_operator', {f['code'] for f in by_opc['SEM_OPC']['findings']})
         self.assertGreater(len(ev_rows), 10)
 
-        # Graceful without optional files
         report_min, _ = opc_anomalies.analyze(
             sites_csv=sites_csv, points_csv=points_csv,
             xsd_path=os.path.join(ROOT, 'assets/schemas/energyInfrastructure.xsd'),
@@ -168,10 +181,43 @@ class OpcAnomaliesTest(unittest.TestCase):
         )
         self.assertEqual(report_min['sources'], ['nap'])
 
+    def test_dup_connector_does_not_inflate_imp_total(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        sites_csv = os.path.join(tmp.name, 'sites.csv')
+        points_csv = os.path.join(tmp.name, 'points.csv')
+        _write_csv(sites_csv, SITES_COLS, [
+            {'site_id': 'S1', 'external_id': 'CSC-00001', 'last_updated': '2026-12-01T10:00:00Z',
+             'latitude': '38.7', 'longitude': '-9.4', 'postcode': '2750-001', 'city': 'Cascais',
+             'country': 'PT', 'nuts1': 'PT1', 'operator_id': 'ATLA', 'operator_name': 'Atlante',
+             'auth_methods': 'app', 'n_points': '1'},
+        ])
+        _write_csv(points_csv, POINTS_COLS, [
+            {'point_id': 'CSC-00001-01', 'point_external_id': 'PT*ATL*E*CSC*00001*01',
+             'site_id': 'S1', 'site_external_id': 'CSC-00001', 'operator_id': 'ATLA',
+             'usage_type': 'public', 'connector_type': 'iec62196T2', 'charging_mode': 'mode2AC1p',
+             'connector_format': 'socket', 'max_power_w': '7400', 'voltage': '230', 'max_current': '10'},
+            {'point_id': 'CSC-00001-01', 'point_external_id': 'PT*ATL*E*CSC*00001*01',
+             'site_id': 'S1', 'site_external_id': 'CSC-00001', 'operator_id': 'ATLA',
+             'usage_type': 'public', 'connector_type': 'iec62196T2', 'charging_mode': 'mode2AC1p',
+             'connector_format': 'socket', 'max_power_w': '7400', 'voltage': '230', 'max_current': '10'},
+        ])
+        report, _ = opc_anomalies.analyze(
+            sites_csv=sites_csv, points_csv=points_csv,
+            xsd_path=os.path.join(ROOT, 'assets/schemas/energyInfrastructure.xsd'),
+            hardware_csv=os.path.join(tmp.name, 'm1.csv'),
+            concelho_csv=os.path.join(tmp.name, 'm2.csv'),
+            dynamic_csv=os.path.join(tmp.name, 'm3.csv'),
+            history_json=os.path.join(tmp.name, 'm4.json'),
+            model_json=os.path.join(tmp.name, 'm5.json'),
+        )
+        self.assertEqual(report['opcs'][0]['imp'], 2)
+
     def test_compute_churn(self):
         prev = {
             'snapshot_date': '2026-11-30',
             'opcs': {
+                '': {'name': 'Empty key', 'sites': 5, 'points': 5},
                 'OLD1': {'name': 'Old Name Lda', 'sites': 5, 'points': 10},
                 'GONE': {'name': 'Departed Co', 'sites': 3, 'points': 6},
                 'GROW': {'name': 'Growing OPC', 'sites': 10, 'points': 50},
@@ -182,7 +228,7 @@ class OpcAnomaliesTest(unittest.TestCase):
             'NEW2': {'name': 'Old Name, Lda.', 'sites': 5, 'points': 10},
             'JOIN': {'name': 'Brand New OPC', 'sites': 4, 'points': 8},
             'GROW': {'name': 'Growing OPC', 'sites': 15, 'points': 80},
-            'TINY': {'name': 'Tiny OPC', 'sites': 2, 'points': 4},  # +2 (<20) -> ignored
+            'TINY': {'name': 'Tiny OPC', 'sites': 2, 'points': 4},
         }
         ch = opc_anomalies.compute_churn(cur, prev)
         self.assertEqual(ch['since'], '2026-11-30')

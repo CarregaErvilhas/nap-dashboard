@@ -222,9 +222,12 @@ jobs:
       - name: Stage insights for publish
         run: |
           out="$RUNNER_TEMP/publish"
-          mkdir -p "$out/Agents-outputs"
+          mkdir -p "$out/Agents-outputs" "$out/data"
           cp Agents-outputs/insights-results.json "$out/Agents-outputs/insights-results.json"
           cp Agents-outputs/insights-results.md "$out/Agents-outputs/insights-results.md"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -f data/insights-brief.json ]; then
+            cp data/insights-brief.json "$out/data/insights-brief.json"
+          fi
           cp agent-commit-meta.json "$out/"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -257,6 +260,7 @@ jobs:
     permissions:
       contents: read
       issues: write
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -265,6 +269,27 @@ jobs:
         with:
           name: agent-publish
           path: ${{ runner.temp }}/agent
+      - name: Download trusted briefing (refresh run)
+        if: github.event_name != 'workflow_dispatch'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nap-static
+          path: ${{ runner.temp }}/nap-static
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Re-validate insights on clean main checkout
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/agent"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            brief="$src/data/insights-brief.json"
+          else
+            brief="$RUNNER_TEMP/nap-static/insights-brief.json"
+          fi
+          python3 scripts/validate_insights.py \
+            --input "$src/Agents-outputs/insights-results.json" \
+            --brief "$brief" \
+            --output-md "$src/Agents-outputs/insights-results.md"
       - name: Push token (GitHub App)
         id: push-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0

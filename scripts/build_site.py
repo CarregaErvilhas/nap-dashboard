@@ -117,12 +117,13 @@ def write_opc_json(outdir='site', report_path=OPC_REPORT, insights_path=INSIGHTS
             'opcs': [],
         }
 
+    merged_insights = None
     if os.path.exists(insights_path):
         try:
             with open(insights_path, encoding='utf-8') as fh:
                 ins = json.load(fh)
             if isinstance(ins, dict) and ins.get('insights'):
-                base['insights'] = {
+                merged_insights = {
                     'date': ins.get('date'),
                     'snapshot': ins.get('snapshot'),
                     'model': ins.get('model'),
@@ -132,6 +133,10 @@ def write_opc_json(outdir='site', report_path=OPC_REPORT, insights_path=INSIGHTS
                 }
         except (OSError, ValueError):
             pass
+    if merged_insights is not None:
+        base['insights'] = merged_insights
+    else:
+        base.pop('insights', None)
 
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with open(dst, 'w', encoding='utf-8') as fh:

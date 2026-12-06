@@ -9,6 +9,9 @@ mode: subagent
 
 ## Âmbito e regras estritas
 
+- **Diretório de trabalho:** corre sempre a partir da raiz do repositório (`nap-dashboard/`).
+- **Ficheiros graváveis (lista fechada):** apenas `Agents-outputs/insights-results.json` (e `Agents-outputs/insights-results.md`, gerado por `scripts/validate_insights.py`).
+- **Somente leitura:** `data/insights-brief.json` e `scripts/validate_insights.py` são apenas de leitura — nunca os edites nem contornes a validação.
 - Fonte principal: `data/insights-brief.json` (já agrega anomalias por OPC, deltas semana-a-semana `wow`, novidades da semana `network_news`, erros de classe 800 V `hardware_800v`, postos no OSM ausentes do NAP `osm_operating_missing`, fiabilidade e telemetria do AmpereArchive `archive`, e sinais fora das regras fixas `long_tail`).
 - Podes inspecionar `data/nap_static_sites.csv` ou `data/nap_static_points.csv` se precisares de confirmar um exemplo concreto, mas **NUNCA** leias os XMLs crus (~190 MB) nem uses acesso de rede.
 - **Anti-ruído (obrigatório):**

@@ -18,6 +18,7 @@ Usage (from repo root):
 """
 import argparse
 import csv
+import datetime as dt
 import json
 import os
 import re
@@ -34,6 +35,8 @@ VALID_IMPACTS = {'high', 'medium'}
 PLACEHOLDERS = ('TODO', 'TBD', 'LOREM', '[...]')
 DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 ID_SHAPE = re.compile(r'^[A-Za-z0-9_-]+$')
+EMI3_RE = re.compile(r'^[A-Z]{2}\*[A-Z0-9]+(?:\*[A-Za-z0-9]+)+$')
+DOT_ID_RE = re.compile(r'^[A-Za-z0-9_-]*[A-Za-z][A-Za-z0-9_-]*\.\d{1,3}$')
 
 KIND_LABELS_PT = {
     'pattern': 'Padrão sistémico',
@@ -59,18 +62,19 @@ def _load_grounding_pools(brief_path, sites_csv, points_csv):
     opcs = set()
     sites = set()
     all_ids = set()
+    brief = None
 
-    if os.path.exists(brief_path):
+    if brief_path and os.path.exists(brief_path):
         with open(brief_path, encoding='utf-8') as fh:
-            b = json.load(fh)
-        opcs |= set(b.get('known_opcs') or [])
-        sites |= set(b.get('known_sites') or [])
+            brief = json.load(fh)
+        opcs |= set(brief.get('known_opcs') or [])
+        sites |= set(brief.get('known_sites') or [])
         all_ids |= opcs | sites
-        for o in b.get('top_opcs') or []:
+        for o in brief.get('top_opcs') or []:
             for f in o.get('top_rules') or []:
                 all_ids |= set(f.get('examples') or [])
 
-    if os.path.exists(sites_csv):
+    if sites_csv and os.path.exists(sites_csv):
         with open(sites_csv, encoding='utf-8', newline='') as fh:
             for r in csv.DictReader(fh):
                 for c in ('site_id', 'external_id', 'operator_id'):
@@ -82,7 +86,7 @@ def _load_grounding_pools(brief_path, sites_csv, points_csv):
                         else:
                             sites.add(v)
 
-    if os.path.exists(points_csv):
+    if points_csv and os.path.exists(points_csv):
         with open(points_csv, encoding='utf-8', newline='') as fh:
             for r in csv.DictReader(fh):
                 for c in ('point_id', 'point_external_id', 'site_id', 'site_external_id', 'operator_id'):
@@ -90,10 +94,12 @@ def _load_grounding_pools(brief_path, sites_csv, points_csv):
                     if v:
                         all_ids.add(v)
 
-    return opcs, sites, all_ids
+    return opcs, sites, all_ids, brief
 
 
 def _looks_like_id(tok):
+    if EMI3_RE.match(tok) or DOT_ID_RE.match(tok):
+        return True
     return (
         len(tok) >= 8
         and '-' in tok
@@ -104,20 +110,61 @@ def _looks_like_id(tok):
     )
 
 
-def validate_doc(doc, known_opcs, known_sites, all_ids):
+def _check_prose(text, label, all_ids, errs):
+    for ph in PLACEHOLDERS:
+        if ph in text:
+            errs.append(f'{label}: contains placeholder {ph!r}')
+    tokens = {t for t in re.findall(r'`([^`]+)`', text) if _looks_like_id(t)}
+    if tokens:
+        if not all_ids:
+            errs.append(f'{label}: cannot verify backtick IDs without grounding input (data/insights-brief.json or data/nap_static_sites.csv)')
+        else:
+            fake = sorted(t for t in tokens if t not in all_ids)
+            if fake:
+                errs.append(f'{label}: ungrounded backtick IDs {fake[:5]}')
+
+
+def validate_doc(doc, known_opcs, known_sites, all_ids, brief=None):
     errs = []
     if not isinstance(doc, dict):
         return ['root must be a JSON object']
     if doc.get('schema') != 1:
         errs.append(f'schema must be 1, got {doc.get("schema")!r}')
-    if not DATE_RE.match(str(doc.get('date') or '')):
-        errs.append(f'invalid ISO date: {doc.get("date")!r}')
+
+    date_val = doc.get('date')
+    if not isinstance(date_val, str) or not DATE_RE.match(date_val):
+        errs.append(f'invalid ISO date: {date_val!r}')
+    else:
+        try:
+            dt.date.fromisoformat(date_val)
+        except ValueError:
+            errs.append(f'invalid calendar date: {date_val!r}')
+
+    snap = doc.get('snapshot')
+    if snap is not None and not isinstance(snap, str):
+        errs.append('snapshot must be a string')
+    prev_snap = doc.get('prev_snapshot')
+    if prev_snap is not None and not isinstance(prev_snap, str):
+        errs.append('prev_snapshot must be a string or null')
+
+    if isinstance(brief, dict):
+        if snap != brief.get('snapshot'):
+            errs.append(f'snapshot {snap!r} != briefing snapshot {brief.get("snapshot")!r}')
+        want_prev = (brief.get('wow') or {}).get('prev_snapshot')
+        if prev_snap != want_prev:
+            errs.append(f'prev_snapshot {prev_snap!r} != briefing prev_snapshot {want_prev!r}')
+
     for k in ('summary_pt', 'summary_en'):
-        val = str(doc.get(k) or '').strip()
+        raw = doc.get(k)
+        if not isinstance(raw, str):
+            errs.append(f'{k} must be a string')
+            continue
+        val = raw.strip()
         if len(val) < 20:
             errs.append(f'{k} too short or missing')
         if 'voltagem' in val.lower():
             errs.append(f'{k} uses "voltagem" instead of "tensão"')
+        _check_prose(val, k, all_ids, errs)
 
     insights = doc.get('insights')
     if not isinstance(insights, list) or not (3 <= len(insights) <= 6):
@@ -131,64 +178,81 @@ def validate_doc(doc, known_opcs, known_sites, all_ids):
         if not isinstance(item, dict):
             errs.append(f'{tag} must be an object')
             continue
-        iid = str(item.get('id') or '').strip()
-        if not iid or iid in seen_ids:
-            errs.append(f'{tag}: missing or duplicate id {iid!r}')
-        seen_ids.add(iid)
+        raw_id = item.get('id')
+        if not isinstance(raw_id, str) or not raw_id.strip():
+            errs.append(f'{tag}: id must be a non-empty string')
+        else:
+            iid = raw_id.strip()
+            if iid in seen_ids:
+                errs.append(f'{tag}: duplicate id {iid!r}')
+            seen_ids.add(iid)
 
-        if item.get('kind') not in VALID_KINDS:
-            errs.append(f'{tag}: invalid kind {item.get("kind")!r}')
-        if item.get('impact') not in VALID_IMPACTS:
-            errs.append(f'{tag}: invalid impact {item.get("impact")!r}')
+        kind = item.get('kind')
+        if not isinstance(kind, str) or kind not in VALID_KINDS:
+            errs.append(f'{tag}: invalid kind {kind!r}')
+        impact = item.get('impact')
+        if not isinstance(impact, str) or impact not in VALID_IMPACTS:
+            errs.append(f'{tag}: invalid impact {impact!r}')
 
+        prose_parts = []
         for tk in ('title_pt', 'title_en'):
-            tv = str(item.get(tk) or '').strip()
+            raw_t = item.get(tk)
+            if not isinstance(raw_t, str):
+                errs.append(f'{tag}: {tk} must be a string')
+                continue
+            tv = raw_t.strip()
             if not (8 <= len(tv) <= 140):
                 errs.append(f'{tag}: {tk} length {len(tv)} outside [8, 140]')
             if 'voltagem' in tv.lower():
                 errs.append(f'{tag}: {tk} uses "voltagem"')
+            prose_parts.append(tv)
 
         for bk in ('body_pt', 'body_en'):
-            bv = str(item.get(bk) or '').strip()
+            raw_b = item.get(bk)
+            if not isinstance(raw_b, str):
+                errs.append(f'{tag}: {bk} must be a string')
+                continue
+            bv = raw_b.strip()
             if not (50 <= len(bv) <= 900):
                 errs.append(f'{tag}: {bk} length {len(bv)} outside [50, 900]')
             if 'voltagem' in bv.lower():
                 errs.append(f'{tag}: {bk} uses "voltagem"')
+            prose_parts.append(bv)
 
-        ev = str(item.get('evidence') or '').strip()
-        if len(ev) < 8:
-            errs.append(f'{tag}: evidence missing or too short')
+        raw_ev = item.get('evidence')
+        if not isinstance(raw_ev, str):
+            errs.append(f'{tag}: evidence must be a string')
+        else:
+            ev = raw_ev.strip()
+            if len(ev) < 8:
+                errs.append(f'{tag}: evidence missing or too short')
+            prose_parts.append(ev)
 
-        # Placeholders
-        blob = ' '.join(str(item.get(k) or '') for k in ('title_pt', 'title_en', 'body_pt', 'body_en', 'evidence'))
-        for ph in PLACEHOLDERS:
-            if ph in blob:
-                errs.append(f'{tag}: contains placeholder {ph!r}')
+        _check_prose(' '.join(prose_parts), tag, all_ids, errs)
 
         # Grounding: OPCs
         opcs = item.get('opcs')
-        if not isinstance(opcs, list):
-            errs.append(f'{tag}: opcs must be a list')
-        elif known_opcs:
-            bad_opcs = [o for o in opcs if o not in known_opcs]
-            if bad_opcs:
-                errs.append(f'{tag}: unknown opcs {bad_opcs}')
+        if not isinstance(opcs, list) or not all(isinstance(o, str) for o in opcs):
+            errs.append(f'{tag}: opcs must be a list of strings')
+        elif opcs:
+            if not known_opcs:
+                errs.append(f'{tag}: cannot verify opcs without grounding input (data/insights-brief.json or data/nap_static_sites.csv)')
+            else:
+                bad_opcs = [o for o in opcs if o not in known_opcs]
+                if bad_opcs:
+                    errs.append(f'{tag}: unknown opcs {bad_opcs}')
 
         # Grounding: sites
         sites = item.get('sites')
-        if not isinstance(sites, list):
-            errs.append(f'{tag}: sites must be a list')
-        elif known_sites:
-            bad_sites = [s for s in sites if s not in known_sites]
-            if bad_sites:
-                errs.append(f'{tag}: unknown sites {bad_sites}')
-
-        # Grounding: backticked IDs in prose
-        if all_ids:
-            tokens = {t for t in re.findall(r'`([^`]+)`', blob) if _looks_like_id(t)}
-            fake = sorted(t for t in tokens if t not in all_ids)
-            if fake:
-                errs.append(f'{tag}: ungrounded backtick IDs {fake[:5]}')
+        if not isinstance(sites, list) or not all(isinstance(s, str) for s in sites):
+            errs.append(f'{tag}: sites must be a list of strings')
+        elif sites:
+            if not known_sites:
+                errs.append(f'{tag}: cannot verify sites without grounding input (data/insights-brief.json or data/nap_static_sites.csv)')
+            else:
+                bad_sites = [s for s in sites if s not in known_sites]
+                if bad_sites:
+                    errs.append(f'{tag}: unknown sites {bad_sites}')
 
     return errs
 
@@ -248,8 +312,8 @@ def main(argv=None):
         print(f'FAIL: invalid JSON in {args.input}: {e}', file=sys.stderr)
         return 1
 
-    known_opcs, known_sites, all_ids = _load_grounding_pools(args.brief, SITES_CSV, POINTS_CSV)
-    errs = validate_doc(doc, known_opcs, known_sites, all_ids)
+    known_opcs, known_sites, all_ids, brief = _load_grounding_pools(args.brief, SITES_CSV, POINTS_CSV)
+    errs = validate_doc(doc, known_opcs, known_sites, all_ids, brief=brief)
     if errs:
         print(f'FAIL ({len(errs)}):', file=sys.stderr)
         for e in errs:
@@ -258,6 +322,9 @@ def main(argv=None):
 
     if args.model:
         doc['model'] = args.model
+    md_text = render_markdown(doc) if args.output_md else None
+
+    if args.model:
         with open(args.input, 'w', encoding='utf-8') as fh:
             json.dump(doc, fh, ensure_ascii=False, indent=2, allow_nan=False)
             fh.write('\n')
@@ -265,7 +332,7 @@ def main(argv=None):
     if args.output_md:
         os.makedirs(os.path.dirname(args.output_md) or '.', exist_ok=True)
         with open(args.output_md, 'w', encoding='utf-8') as fh:
-            fh.write(render_markdown(doc))
+            fh.write(md_text)
 
     print(f"OK: {len(doc['insights'])} insights validated -> {args.output_md}")
     return 0

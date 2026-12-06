@@ -279,6 +279,8 @@ def is_dc_plug(connector_type):
 
 
 def is_ac_plug(connector_type):
+    if is_dc_plug(connector_type):
+        return False
     ct = str(connector_type or '').strip().lower()
     return any(ct.startswith(p) for p in AC_ONLY_PLUGS)
 
@@ -362,7 +364,7 @@ def compute_churn(opc_counts, prev_census):
     items = []
 
     for oid, cur in opc_counts.items():
-        if oid == 'SEM_OPC':
+        if not oid or oid == 'SEM_OPC':
             continue
         p = prev_opcs.get(oid)
         if p is None:
@@ -387,6 +389,8 @@ def compute_churn(opc_counts, prev_census):
                 })
 
     for oid, p in prev_opcs.items():
+        if not oid or oid == 'SEM_OPC':
+            continue
         if oid not in opc_counts:
             gone[oid] = p
 
@@ -515,10 +519,11 @@ def analyze(
     now_utc=None,
 ):
     """Run all deterministic anomaly checks and return structured report dict + evidence rows."""
+    for req in (sites_csv, points_csv):
+        if not os.path.exists(req):
+            raise FileNotFoundError(f'Missing required static CSV: {req}')
     sites = _read_csv(sites_csv)
     points = _read_csv(points_csv)
-    if not sites and not points:
-        raise FileNotFoundError(f'Missing static CSVs: {sites_csv}, {points_csv}')
 
     now = now_utc or dt.datetime.now(dt.timezone.utc)
     day = now.strftime('%F')
@@ -574,20 +579,20 @@ def analyze(
     all_op_ids = sorted(set(sites_by_op) | set(points_by_op))
 
     # Finding collector per OPC -> per rule -> list of finding records
-    # Record: (sort_key, entity_key, site_ext, point_id, evse_id, detail)
+    # Record: (sort_key, entity_key, site_ext, point_id, evse_id, detail, member_keys)
     findings = defaultdict(lambda: defaultdict(list))
 
-    def add_finding(oid, code, entity_key, site_ext, point_id='', evse_id='', detail='', sort_val=0.0):
-        findings[oid][code].append((sort_val, entity_key, site_ext, point_id, evse_id, detail))
+    def add_finding(oid, code, entity_key, site_ext, point_id='', evse_id='', detail='', sort_val=0.0, member_keys=None):
+        findings[oid][code].append((sort_val, entity_key, site_ext, point_id, evse_id, detail, member_keys))
 
     # --- 1. Connector-level checks on NAP points ---
-    dup_seen = Counter()
+    dup_rows = defaultdict(list)
     for p in points:
         sid = (p.get('site_id') or '').strip()
         pid = (p.get('point_id') or '').strip()
         ct = (p.get('connector_type') or '').strip()
         if sid and pid and ct:
-            dup_seen[(sid, pid, ct)] += 1
+            dup_rows[(sid, pid, ct)].append(f'row:{p["_row_idx"]}')
 
     dup_emitted = set()
     for p in points:
@@ -658,14 +663,15 @@ def analyze(
 
         # Physical plug caps
         if pw is not None and pw > 0 and ct:
-            ac_cap = plug_cap(ct, AC_PLUG_CAPS_W)
-            if ac_cap is not None and pw > ac_cap:
-                add_finding(
-                    oid, 'plug_cap_ac', row_key, sext, pid, evse,
-                    f'{ct}: {fmt_kw(pw)} > teto AC {fmt_kw(ac_cap)}',
-                    sort_val=-(pw - ac_cap),
-                )
-            else:
+            if is_ac_plug(ct):
+                ac_cap = plug_cap(ct, AC_PLUG_CAPS_W)
+                if ac_cap is not None and pw > ac_cap:
+                    add_finding(
+                        oid, 'plug_cap_ac', row_key, sext, pid, evse,
+                        f'{ct}: {fmt_kw(pw)} > teto AC {fmt_kw(ac_cap)}',
+                        sort_val=-(pw - ac_cap),
+                    )
+            elif is_dc_plug(ct) or ct.lower().startswith('tesla'):
                 dc_cap = plug_cap(ct, DC_PLUG_CAPS_W)
                 if dc_cap is not None and pw > dc_cap:
                     add_finding(
@@ -676,12 +682,13 @@ def analyze(
 
         # Duplicate connector
         dkey = (sid, pid, ct)
-        if sid and pid and ct and dup_seen[dkey] > 1 and dkey not in dup_emitted:
+        if sid and pid and ct and len(dup_rows[dkey]) > 1 and dkey not in dup_emitted:
             dup_emitted.add(dkey)
             add_finding(
                 oid, 'dup_connector', f'dup:{sid}/{pid}/{ct}', sext, pid, evse,
-                f'{ct} repetido {dup_seen[dkey]}x no ponto',
-                sort_val=-dup_seen[dkey],
+                f'{ct} repetido {len(dup_rows[dkey])}x no ponto',
+                sort_val=-len(dup_rows[dkey]),
+                member_keys=dup_rows[dkey],
             )
 
         # Fake 3-phase (mirrors nap_static_checks 8b)
@@ -810,10 +817,11 @@ def analyze(
             if chk not in ('classe_errada', 'valor_diferente'):
                 continue
             code = 'dc_800v_class' if chk == 'classe_errada' else 'dc_voltage_diff'
-            sext = (r.get('site') or '').strip()
+            raw_site = (r.get('site') or '').strip()
             pid = (r.get('point') or '').strip()
-            s_rec = site_by_ext.get(sext)
+            s_rec = site_by_id.get(raw_site) or site_by_ext.get(raw_site)
             oid = s_rec['_oid'] if s_rec else 'SEM_OPC'
+            sext = (s_rec.get('external_id') or '').strip() if s_rec else raw_site
             key = (code, sext, pid)
             if key in seen_hw:
                 continue
@@ -879,14 +887,18 @@ def analyze(
             hist = {}
         if hist:
             sources.append('archive')
-            for sid, info in hist.items():
+            site_map = hist.get('sites') if isinstance(hist.get('sites'), dict) else hist
+            cov_days = (hist.get('coverage') or {}).get('days', '?') if isinstance(hist.get('coverage'), dict) else '?'
+            for sid, info in site_map.items():
+                if not isinstance(info, dict):
+                    continue
                 down = num(info.get('down'))
                 if down is not None and down >= PROLONGED_DOWN_PCT:
                     s_rec = site_by_id.get(sid)
                     if not s_rec:
                         continue
                     sext = (s_rec.get('external_id') or '').strip() or sid
-                    days_obs = info.get('days', '?')
+                    days_obs = info.get('days', cov_days)
                     add_finding(
                         s_rec['_oid'], 'prolonged_outage', f'site:{sid}', sext,
                         detail=f'{fmt_num(down, 1)}% avariado em {days_obs} dias',
@@ -899,12 +911,42 @@ def analyze(
     evidence_rows = []
     census_counts = {}
 
+    # Build census counts matching network_news.py (unique external_id sites,
+    # points with usable max_power_w > 0, no empty/SEM_OPC key).
+    census_sites = {}
+    for s in sites:
+        ext = (s.get('external_id') or '').strip()
+        if not ext or ext in census_sites:
+            continue
+        census_sites[ext] = (
+            (s.get('operator_id') or '').strip(),
+            (s.get('operator_name') or '').strip(),
+        )
+    census_pts_by_site = defaultdict(set)
+    for p in points:
+        pw = num(p.get('max_power_w'))
+        if pw is None or pw <= 0:
+            continue
+        sext = p['_site_ext']
+        sid = (p.get('site_id') or '').strip()
+        pid = (p.get('point_id') or '').strip()
+        if sext and sid and pid:
+            census_pts_by_site[sext].add((sid, pid))
+    census_counts = {}
+    for ext, (c_oid, c_oname) in census_sites.items():
+        if not c_oid:
+            continue
+        c = census_counts.setdefault(c_oid, {'name': c_oname or op_name.get(c_oid, c_oid), 'sites': 0, 'points': 0})
+        c['sites'] += 1
+        c['points'] += len(census_pts_by_site.get(ext, set()))
+        if not c['name'] and c_oname:
+            c['name'] = c_oname
+
     for oid in all_op_ids:
         n_sites = len(sites_by_op[oid])
         n_points = len(distinct_pts_by_op[oid])
         n_conns = len(points_by_op[oid])
         name = op_name.get(oid, oid)
-        census_counts[oid] = {'name': name, 'sites': n_sites, 'points': n_points}
 
         op_findings = findings.get(oid, {})
         imp_entities = set()
@@ -924,14 +966,17 @@ def analyze(
                     by_ent[ekey] = rec
             uniq = sorted(by_ent.values(), key=lambda x: (x[0], x[2], x[3]))
 
-            if meta['kind'] == 'imp':
-                imp_entities |= {(meta['unit'], u[1]) for u in uniq}
-            else:
-                sus_entities |= {(meta['unit'], u[1]) for u in uniq}
+            target_set = imp_entities if meta['kind'] == 'imp' else sus_entities
+            for u in uniq:
+                mkeys = u[6]
+                if mkeys:
+                    target_set.update((meta['unit'], mk) for mk in mkeys)
+                else:
+                    target_set.add((meta['unit'], u[1]))
 
             denom = {'conn': n_conns, 'point': n_points, 'site': n_sites}[meta['unit']]
             samples = []
-            for _, _, sext, pid, evse, detail in uniq[:SAMPLE_MAX]:
+            for _, _, sext, pid, evse, detail, _ in uniq[:SAMPLE_MAX]:
                 samples.append({
                     'site': sext,
                     'evse': evse or pid,
@@ -949,7 +994,7 @@ def analyze(
                 'samples': samples,
             })
 
-            for _, _, sext, pid, evse, detail in uniq:
+            for _, _, sext, pid, evse, detail, _ in uniq:
                 ds = prev_dates.get((oid, sext, pid, code))
                 evidence_rows.append({
                     'operator_id': oid,
@@ -1167,6 +1212,7 @@ def write_outputs(report, evidence_rows, write_reports=False):
     snapshot = {
         'date': report['date'],
         'snapshot': report['snapshot'],
+        'sources': report['sources'],
         'totals': report['totals'],
         'opcs': {
             o['id']: {
