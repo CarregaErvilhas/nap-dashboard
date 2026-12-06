@@ -16,7 +16,15 @@
     dcv800: 'Para carros 800 V (mais de 500 V)', dcv400: 'Para carros 400 V (até 500 V)', dcvUnk: 'Tensão não declarada',
     dcvHelp: 'Tensão máxima dos conectores DC do posto (a do OpenStreetMap quando corrige a declarada no NAP). Acima de 500 V é onde um carro de 800 V carrega à potência máxima; um carro de 400 V carrega em qualquer um.',
     reset: 'Limpar filtros', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos',
-    zIn: 'Aproximar', zOut: 'Afastar', mDetail: 'Mapa detalhado', mWide: 'Expandir mapa', mLoading: 'A carregar o mapa detalhado…', mFail: 'Não foi possível abrir o mapa detalhado. Fica o mapa simples.', inView: ' na vista do mapa', allRes: 'Mostrar todos os resultados',
+    zIn: 'Aproximar', zOut: 'Afastar', mDetail: 'Mapa detalhado', mWide: 'Expandir mapa', mLoading: 'A carregar o mapa detalhado…', mFail: 'Não foi possível abrir o mapa detalhado. Fica o mapa simples.',
+    mGrid: 'Rede elétrica', grNone: 'A camada da rede elétrica ainda não está disponível. Fica o mapa detalhado.',
+    grNote: 'Rede elétrica do OpenStreetMap, por tensão: está incompleta, sobretudo na média e na baixa tensão. Toca numa subestação ou numa linha para ver o que o OpenStreetMap sabe dela. Tracejado: cabo subterrâneo.',
+    grLow: 'BT ou sem tensão', grLine: 'Linha elétrica', grCable: 'Cabo subterrâneo', grSub: 'Subestação', grPlant: 'Central elétrica',
+    grSub_transmission: 'Subestação da rede de transporte', grSub_distribution: 'Subestação AT/MT', grSub_minor_distribution: 'Posto de transformação (MT/BT)',
+    grSub_switching: 'Posto de seccionamento', grSub_traction: 'Subestação de tração', grSub_industrial: 'Subestação industrial', grSub_generation: 'Subestação de produção',
+    grV: 'Tensão', grOp: 'Operador', grRef: 'Código', grRating: 'Potência instalada', grLoad: 'Ponta nos últimos 12 meses', grCons: 'Clientes', grCirc: 'Circuitos', grSrc: 'Fonte',
+    grSrc_solar: 'solar', grSrc_hydro: 'hídrica', grSrc_wind: 'eólica', grSrc_biomass: 'biomassa', grSrc_biogas: 'biogás', grSrc_gas: 'gás', grSrc_waste: 'resíduos', grSrc_battery: 'baterias',
+    grOsm: 'Ver no OpenStreetMap', inView: ' na vista do mapa', allRes: 'Mostrar todos os resultados',
     mapDesc: 'O mapa mostra os mesmos postos da lista. Toca num ponto para o abrir na lista; a lista tem toda a informação. Com «Juntar por local», cada local é um círculo com o número de tomadas e o estado delas à volta; aproxima para ver os postos.',
     count1: '{n} local', countN: '{n} locais', countNear: ', do mais perto para o mais longe', none: 'Nenhum posto com estes filtros. Tira um filtro ou procura outra localidade.',
     upTo: 'até', sockets: 'tomadas', freeOf: '{a} de {n} livres', km: 'a {d} km',
@@ -89,7 +97,15 @@
     dcv800: 'For 800 V cars (over 500 V)', dcv400: 'For 400 V cars (up to 500 V)', dcvUnk: 'Voltage not declared',
     dcvHelp: 'Maximum voltage of the site’s DC connectors (OpenStreetMap’s where it corrects the one declared on the NAP). Over 500 V is where an 800 V car charges at full power; a 400 V car charges on either.',
     reset: 'Clear filters', view: 'View', vList: 'List', vMap: 'Map', showMore: 'Show more', mapH: 'Charger map',
-    zIn: 'Zoom in', zOut: 'Zoom out', mDetail: 'Detailed map', mWide: 'Expand map', mLoading: 'Loading the detailed map…', mFail: 'Could not open the detailed map. The simple map stays.', inView: ' in the map view', allRes: 'Show all results',
+    zIn: 'Zoom in', zOut: 'Zoom out', mDetail: 'Detailed map', mWide: 'Expand map', mLoading: 'Loading the detailed map…', mFail: 'Could not open the detailed map. The simple map stays.',
+    mGrid: 'Power grid', grNone: 'The power grid layer is not available yet. The detailed map stays.',
+    grNote: 'OpenStreetMap’s power grid, by voltage: it is incomplete, above all at medium and low voltage. Tap a substation or a line to see what OpenStreetMap knows about it. Dashed: underground cable.',
+    grLow: 'LV or unknown', grLine: 'Power line', grCable: 'Underground cable', grSub: 'Substation', grPlant: 'Power plant',
+    grSub_transmission: 'Transmission substation', grSub_distribution: 'HV/MV substation', grSub_minor_distribution: 'Secondary substation (MV/LV)',
+    grSub_switching: 'Switching station', grSub_traction: 'Traction substation', grSub_industrial: 'Industrial substation', grSub_generation: 'Generation substation',
+    grV: 'Voltage', grOp: 'Operator', grRef: 'Code', grRating: 'Installed rating', grLoad: 'Peak use, last 12 months', grCons: 'Customers', grCirc: 'Circuits', grSrc: 'Source',
+    grSrc_solar: 'solar', grSrc_hydro: 'hydro', grSrc_wind: 'wind', grSrc_biomass: 'biomass', grSrc_biogas: 'biogas', grSrc_gas: 'gas', grSrc_waste: 'waste', grSrc_battery: 'battery',
+    grOsm: 'View on OpenStreetMap', inView: ' in the map view', allRes: 'Show all results',
     mapDesc: 'The map shows the same chargers as the list. Tap a dot to open it in the list; the list has all the information. With "Group by location", each location is a circle with its number of sockets and their status around it; zoom in to see the chargers.',
     count1: '{n} site', countN: '{n} sites', countNear: ', nearest first', none: 'No chargers match these filters. Remove one or search another town.',
     upTo: 'up to', sockets: 'sockets', freeOf: '{a} of {n} free', km: '{d} km away',
@@ -1127,12 +1143,50 @@
     $('map').hidden = on; $('mapgl').hidden = !on;
     $('mDetail').setAttribute('aria-pressed', String(on));
   }
+  // "Rede elétrica": OSM's power grid over the detailed map (mapa.mjs). It only
+  // exists there, so pressing it on the simple map opens the detailed one with it on.
+  var grid = false, gridKv = null;
+  function tk(k, d) { var s = t(k); return s === k ? d : s; }
+  function gridShow(on) {
+    grid = on;
+    $('mGrid').setAttribute('aria-pressed', String(on));
+    var box = N.clear($('gridLegend'));
+    box.hidden = !(on && gridKv);
+    if (box.hidden) return;
+    var ul = el('ul', { class: 'legend' });
+    gridKv.forEach(function (b) {
+      var sw = el('span', { class: 'gridsw', 'aria-hidden': 'true' });
+      sw.style.backgroundColor = b[1];
+      ul.appendChild(el('li', null, sw, b[2] || t('grLow')));
+    });
+    box.appendChild(ul);
+    box.appendChild(el('p', { class: 'small muted' }, t('grNote')));
+  }
+  function gridMissing() {
+    gridShow(false);
+    var note = $('mapNote'); note.textContent = t('grNone'); note.hidden = false;
+  }
+  // A power feature's popup. OSM text, so text nodes only (el()).
+  function gridInfo(p) {
+    var kind = p.k === 'substation' ? tk('grSub_' + p.sub, t('grSub')) : p.k === 'plant' ? t('grPlant') : p.k === 'cable' ? t('grCable') : t('grLine');
+    var codes = [p.ref, p.nat_ref].filter(function (c, i, a) { return c && a.indexOf(c) === i; }).join(' · ');
+    var dl = el('dl');
+    [[t('grV'), p.v], [t('grOp'), p.op], [t('grRef'), codes], [t('grRating'), p.rating], [t('grLoad'), p.load],
+      [t('grCons'), p.cons], [t('grCirc'), p.circ], [t('grSrc'), p.src && tk('grSrc_' + p.src, p.src)]].forEach(function (r) {
+      if (r[1] != null && r[1] !== '') { dl.appendChild(el('dt', null, r[0])); dl.appendChild(el('dd', null, String(r[1]))); }
+    });
+    var m = /^([nwr])(\d+)$/.exec(p.id || ''), type = m && { n: 'node', w: 'way', r: 'relation' }[m[1]];
+    return el('div', { class: 'gridinfo' },
+      el('b', null, p.name || kind), p.name ? el('div', { class: 'small' }, kind) : null, dl,
+      m ? el('a', { href: 'https://www.openstreetmap.org/' + type + '/' + m[2], rel: 'noopener noreferrer', target: '_blank' }, t('grOsm')) : null);
+  }
   function detailedOpen(at) {
     if (gl || glBusy) return;
     glBusy = true; glShow(true);
     var note = $('mapNote'); note.textContent = t('mLoading'); note.hidden = false;
     var statuses = N.STATUSES;
     import('./mapa.mjs').then(function (m) {
+      gridKv = m.POWER_KV;
       return m.open({
         box: $('mapgl'), bounds: at ? undefined : view, center: at ? [at.lon, at.lat] : undefined, zoom: at ? 17 : undefined,
         lang: N.lang(), dark: dark(), ink: colors().sel, statuses: statuses, icon: glIcon,
@@ -1140,16 +1194,20 @@
         sites: result, groups: glGroups(), locIcon: locIcon, selected: openExt, here: here,
         onPick: function (ext) { openExt = null; setView('list'); toggle(ext, true); },
         onPickLoc: pickLoc,
-        onMove: function (b) { view = b.slice(); glView = b.slice(); viewMoved(); }
+        onMove: function (b) { view = b.slice(); glView = b.slice(); viewMoved(); },
+        power: grid, powerInfo: gridInfo
       });
     }).then(function (ctl) {
       gl = ctl; glBusy = false; glView = view.slice(); note.hidden = true;
+      // grid may have been pressed while the map loaded: apply it now.
+      if (grid && !ctl.power(true)) gridMissing(); else gridShow(grid);
     }).catch(function () {
-      glBusy = false; glShow(false); note.textContent = t('mFail'); drawMap();
+      glBusy = false; glShow(false); gridShow(false); note.textContent = t('mFail'); drawMap();
     });
   }
   function detailedClose() {
     if (!gl) return;
+    gridShow(false);
     view = gl.bounds(); gl.remove(); gl = null; glView = null; glLast = null;
     N.clear($('mapgl')); glShow(false); fitCanvas(); drawMap(); viewMoved();
   }
@@ -1215,6 +1273,11 @@
     $('zIn').addEventListener('click', function () { if (gl) gl.zoomBy(1); else zoom(0.6); });
     $('zOut').addEventListener('click', function () { if (gl) gl.zoomBy(-1); else zoom(1.6); });
     $('mDetail').addEventListener('click', function () { if (gl) detailedClose(); else detailedOpen(null); });
+    $('mGrid').addEventListener('click', function () {
+      if (grid) { gridShow(false); if (gl) gl.power(false); return; }
+      if (gl) { if (gl.power(true)) gridShow(true); else gridMissing(); return; }
+      gridShow(true); detailedOpen(null);
+    });
     $('mWide').addEventListener('click', function () { setWide($('mWide').getAttribute('aria-pressed') !== 'true'); });
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (!gl) fitCanvas(); }, 150); });
     document.querySelectorAll('[data-region]').forEach(function (b) { b.addEventListener('click', function () { view = VIEWS[b.getAttribute('data-region')].slice(); drawMap(); viewMoved(); }); });
@@ -1336,7 +1399,7 @@
     $('moreBtn').addEventListener('click', function () { shown += PAGE; render(); });
     $('vList').addEventListener('click', function () { setView('list'); });
     $('vMap').addEventListener('click', function () { setView('map'); });
-    N.onLang(function () { if (gl) gl.theme(dark(), N.lang()); if (S.length) { options(); legend(); render(); if (P) N.liveNote($('live'), liveRes, snapshot); } });
+    N.onLang(function () { if (gl) gl.theme(dark(), N.lang()); gridShow(grid); if (S.length) { options(); legend(); render(); if (P) N.liveNote($('live'), liveRes, snapshot); } });
 
     N.load('sites').then(function (d) {
       S = d.sites; LOCS = d.locs || {};
