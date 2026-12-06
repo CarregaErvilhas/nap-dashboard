@@ -255,7 +255,7 @@ def parse_static(path):
 # DATEX II refillPointStatus values. Anything else (an empty or missing
 # <status> included) becomes 'other', never 'unknown': 'unknown' counts as
 # usable (tests/fixtures/datex/README.md).
-STATUSES = {'available', 'charging', 'unknown', 'outOfOrder', 'inoperative', 'blocked', 'planned'}
+STATUSES = {'available', 'charging', 'unknown', 'outOfOrder', 'inoperative', 'blocked', 'planned', 'removed'}
 
 
 def fee_number(v):

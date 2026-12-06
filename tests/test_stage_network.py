@@ -34,6 +34,13 @@ class Stage(unittest.TestCase):
                        for d, _, files in os.walk(root) for f in files)
         self.assertEqual(found, ['a.zip'] + sorted('site/' + n for n in data))
 
+    def test_optional_opc_is_staged_when_present(self):
+        data = [f'data/{n}.json' for n in stage_network.DATA + stage_network.OPTIONAL_DATA]
+        root = self.stage(data + ['ohmigo/chargers.json'])
+        found = sorted(os.path.relpath(os.path.join(d, f), root).replace(os.sep, '/')
+                       for d, _, files in os.walk(root) for f in files)
+        self.assertEqual(found, ['a.zip'] + sorted('site/' + n for n in data))
+
     def test_missing_data_file_fails(self):
         with self.assertRaises(SystemExit):
             self.stage(['data/stats.json'])
