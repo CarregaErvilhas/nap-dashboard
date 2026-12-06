@@ -6,6 +6,8 @@ perder o ponteiro do outro job. As features são sintéticas, com as etiquetas
 que o extrato de Portugal tem (a média tensão como minor_line, o código E-REDES
 em `ref`/`nat_ref`). Corre com `venv/bin/python -m unittest discover -s tests`.
 """
+import contextlib
+import io
 import json
 import os
 import sys
@@ -15,7 +17,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
 import power_tiles as pt  # noqa: E402
-from tiles_pointer import merge  # noqa: E402
+from tiles_pointer import merge, read  # noqa: E402
 
 LINE = {'type': 'LineString', 'coordinates': [[-8.43, 40.34], [-8.42, 40.35]]}
 SQUARE = {'type': 'MultiPolygon', 'coordinates': [[[[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]]]]}
@@ -149,6 +151,21 @@ class Pointer(unittest.TestCase):
             merge(self.CUR, ['other=1'])
         with self.assertRaises(ValueError):
             merge({}, ['power=power-20261206.pmtiles'])
+
+    def test_repair_turns_an_unreadable_pointer_into_an_empty_one(self):
+        with tempfile.TemporaryDirectory() as d:
+            for body in ('<html>', '[]'):
+                p = os.path.join(d, 'current.json')
+                with open(p, 'w', encoding='utf-8') as fh:
+                    fh.write(body)
+                with self.assertRaises(SystemExit):
+                    read(p)
+                with contextlib.redirect_stderr(io.StringIO()):
+                    self.assertEqual(read(p, repair=True), {})
+                with self.assertRaises(ValueError):
+                    merge({}, ['power=power-20261206.pmtiles'])
+            self.assertEqual(merge({}, ['pmtiles=portugal-20270109.pmtiles', 'build=20270109.pmtiles'])['pmtiles'],
+                             'portugal-20270109.pmtiles')
 
 
 if __name__ == '__main__':

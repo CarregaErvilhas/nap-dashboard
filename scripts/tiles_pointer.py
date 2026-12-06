@@ -9,7 +9,12 @@ ponteiro da rede elétrica (ou ao contrário).
 
 Recusa um ponteiro sem `pmtiles` válido: sem ele o mapa detalhado não abre.
 
-Uso:  python scripts/tiles_pointer.py data/current.json chave=valor [chave=valor …]
+Com --repair (só o job do mapa base), um current.json ilegível ou que não é
+um objeto passa a {}: o mapa base escreve um ponteiro novo e o `power`
+volta no próximo job da rede elétrica. Sem --repair, um ponteiro ilegível
+continua a parar o job.
+
+Uso:  python scripts/tiles_pointer.py [--repair] data/current.json chave=valor [chave=valor …]
 """
 import json
 import re
@@ -36,11 +41,24 @@ def merge(current, pairs):
     return out
 
 
-def main(path, pairs):
-    with open(path, encoding='utf-8') as fh:
-        current = json.load(fh)
-    if not isinstance(current, dict):
+def read(path, repair=False):
+    try:
+        with open(path, encoding='utf-8') as fh:
+            current = json.load(fh)
+    except ValueError:
+        if not repair:
+            sys.exit('current.json ilegível')
+        current = None
+    if isinstance(current, dict):
+        return current
+    if not repair:
         sys.exit('current.json não é um objeto')
+    print('::warning::current.json ilegível ou não é um objeto: ponteiro novo', file=sys.stderr)
+    return {}
+
+
+def main(path, pairs, repair=False):
+    current = read(path, repair)
     try:
         out = merge(current, pairs)
     except ValueError as e:
@@ -52,6 +70,10 @@ def main(path, pairs):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 3:
+    args = sys.argv[1:]
+    repair = args[:1] == ['--repair']
+    if repair:
+        args = args[1:]
+    if len(args) < 2:
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2:])
+    main(args[0], args[1:], repair)
