@@ -107,6 +107,7 @@ jobs:
           [ "$size" -le "$MAX_BYTES" ] || { echo "::error::extrato acima de $MAX_BYTES: o CDN deixa de o guardar (baixar o zoom ou apertar a região)"; exit 1; }
 
       - name: Upload and switch current.json
+        id: up
         if: steps.build.outputs.current != steps.build.outputs.out || inputs.force
         env:
           BUILD_KEY: ${{ steps.build.outputs.key }}
@@ -123,7 +124,7 @@ jobs:
           h=$(curl -fsS -r 0-126 -o /dev/null -D - -H 'Origin: https://postos.ocarroeletrico.com' "https://maptiles.ocarroeletrico.com/$out" | tr -d '\r')
           echo "$h"
           echo "$h" | grep -qE '^HTTP/[0-9.]+ 206' || { echo "::error::sem pedido parcial (206)"; exit 1; }
-          echo "$h" | grep -qi '^access-control-allow-origin:' || { echo "::error::sem CORS"; exit 1; }
+          echo "$h" | grep -qiE '^access-control-allow-origin: (\*|https://postos\.ocarroeletrico\.com)$' || { echo "::error::CORS não deixa o postos. ler"; exit 1; }
           echo "$h" | grep -i '^access-control-expose-headers:' | grep -qi etag || { echo "::error::ETag não exposto"; exit 1; }
           # O ponteiro só muda depois de o ficheiro estar inteiro no bucket, e
           # fica com o `power` que lá estava (tiles_pointer.py). Num bucket sem
@@ -136,20 +137,29 @@ jobs:
           else
             aws s3 cp "s3://$BUCKET/current.json" data/current.json --endpoint-url "$ep" --only-show-errors
           fi
+          # O ficheiro que estava publicado, do ponteiro do bucket (não do CDN): a limpeza guarda-o.
+          echo "prev=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("pmtiles","") if isinstance(d,dict) else "")' data/current.json 2>/dev/null || true)" >> "$GITHUB_OUTPUT"
           # --repair: um ponteiro ilegível não bloqueia o mapa base (nem a rede, a seguir).
           python3 scripts/tiles_pointer.py --repair data/current.json "pmtiles=$out" "build=$BUILD_KEY"
           aws s3 cp data/current.json "s3://$BUCKET/current.json" --endpoint-url "$ep" \
             --content-type application/json --cache-control no-store --only-show-errors
           curl -fsS https://maptiles.ocarroeletrico.com/current.json
 
-      - name: Keep the two newest
+      - name: Keep the live and the previous archive
         if: steps.build.outputs.current != steps.build.outputs.out || inputs.force
+        env:
+          OUT_FILE: ${{ steps.build.outputs.out }}
+          PREV_FILE: ${{ steps.up.outputs.prev }}
+          CDN_FILE: ${{ steps.build.outputs.current }}
         run: |
           set -euo pipefail
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          aws s3api list-objects-v2 --bucket "$BUCKET" --prefix portugal- --endpoint-url "$ep" \
-            --query 'Contents[].Key' --output text | tr '\t' '\n' | grep -E '^portugal-[0-9]{8}\.pmtiles$' \
-            | sort -r | tail -n +3 | while read -r k; do
+          # Fica o publicado agora e o que estava antes (um mapa já aberto ainda o
+          # usa); um upload que nunca passou a ponteiro não conta. Nada a apagar é sucesso.
+          keys=$(aws s3api list-objects-v2 --bucket "$BUCKET" --prefix portugal- --endpoint-url "$ep" \
+            --query 'Contents[].Key' --output text)
+          tr '\t' '\n' <<<"$keys" | { grep -E '^portugal-[0-9]{8}\.pmtiles$' || true; } \
+            | { grep -vxF -e "$OUT_FILE" -e "${PREV_FILE:-$OUT_FILE}" -e "${CDN_FILE:-$OUT_FILE}" || true; } | while read -r k; do
               echo "apagar $k"
               aws s3 rm "s3://$BUCKET/$k" --endpoint-url "$ep" --only-show-errors
             done
@@ -211,14 +221,11 @@ jobs:
           cur=$(curl -fsS https://maptiles.ocarroeletrico.com/current.json | python3 -c 'import json,sys; print(json.load(sys.stdin).get("power",""))' || true)
           echo "current=$cur" >> "$GITHUB_OUTPUT"
           echo "extrato de ${ts:-?}; publicado: ${cur:-nenhum}"
-          # Uma chave publicada nunca muda de bytes (o CDN guarda-a 30 dias): um
-          # force sobre o mesmo extrato leva o número da run no nome.
-          out="power-$day.pmtiles"
+          echo "out=power-$day.pmtiles" >> "$GITHUB_OUTPUT"
+          # O mesmo extrato já publicado: só com force.
           case "$cur" in
-            "power-$day.pmtiles"|"power-$day-"*)
-              if [ "$FORCE" = true ]; then out="power-$day-$GITHUB_RUN_ID.pmtiles"; else echo "build=false" >> "$GITHUB_OUTPUT"; fi ;;
+            "power-$day.pmtiles"|"power-$day-"*) [ "$FORCE" = true ] || echo "build=false" >> "$GITHUB_OUTPUT" ;;
           esac
-          echo "out=$out" >> "$GITHUB_OUTPUT"
 
       - name: Build the power tiles (z5-14)
         if: steps.pbf.outputs.build != 'false'
@@ -242,14 +249,22 @@ jobs:
           [ "$size" -le "$POWER_MAX_BYTES" ] || { echo "::error::rede elétrica acima de $POWER_MAX_BYTES"; exit 1; }
 
       - name: Upload and point current.json at it
+        id: up
         if: steps.pbf.outputs.build != 'false'
         env:
           OUT_FILE: ${{ steps.pbf.outputs.out }}
         run: |
           set -euo pipefail
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          # Uma chave que já existe nunca muda de bytes (o CDN guarda-a 30 dias, e
+          # pode estar publicada): um force sobre o mesmo extrato, ou uma nova
+          # tentativa, leva a run e a tentativa no nome.
           out="$OUT_FILE"
-          aws s3 cp "data/$out" "s3://$BUCKET/$out" --endpoint-url "$ep" \
+          if aws s3api head-object --bucket "$BUCKET" --key "$out" --endpoint-url "$ep" >/dev/null 2>&1; then
+            out="${OUT_FILE%.pmtiles}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.pmtiles"
+          fi
+          echo "key=$out" >> "$GITHUB_OUTPUT"
+          aws s3 cp "data/$OUT_FILE" "s3://$BUCKET/$out" --endpoint-url "$ep" \
             --content-type application/octet-stream --cache-control "public, max-age=2592000, immutable" --only-show-errors
           # O que o pmtiles.js do browser precisa, pelo CDN: um pedido parcial
           # (206, nunca o ficheiro inteiro), CORS e o ETag à vista. Antes de mudar
@@ -257,9 +272,11 @@ jobs:
           h=$(curl -fsS -r 0-126 -o /dev/null -D - -H 'Origin: https://postos.ocarroeletrico.com' "https://maptiles.ocarroeletrico.com/$out" | tr -d '\r')
           echo "$h"
           echo "$h" | grep -qE '^HTTP/[0-9.]+ 206' || { echo "::error::sem pedido parcial (206)"; exit 1; }
-          echo "$h" | grep -qi '^access-control-allow-origin:' || { echo "::error::sem CORS"; exit 1; }
+          echo "$h" | grep -qiE '^access-control-allow-origin: (\*|https://postos\.ocarroeletrico\.com)$' || { echo "::error::CORS não deixa o postos. ler"; exit 1; }
           echo "$h" | grep -i '^access-control-expose-headers:' | grep -qi etag || { echo "::error::ETag não exposto"; exit 1; }
           aws s3 cp "s3://$BUCKET/current.json" data/current.json --endpoint-url "$ep" --only-show-errors
+          # O ficheiro que estava publicado, do ponteiro do bucket (não do CDN): a limpeza guarda-o.
+          echo "prev=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("power","") if isinstance(d,dict) else "")' data/current.json 2>/dev/null || true)" >> "$GITHUB_OUTPUT"
           python3 scripts/tiles_pointer.py data/current.json "power=$out"
           aws s3 cp data/current.json "s3://$BUCKET/current.json" --endpoint-url "$ep" \
             --content-type application/json --cache-control no-store --only-show-errors
@@ -268,16 +285,19 @@ jobs:
       - name: Keep the live and the previous archive
         if: steps.pbf.outputs.build != 'false'
         env:
-          OUT_FILE: ${{ steps.pbf.outputs.out }}
-          PREV_FILE: ${{ steps.pbf.outputs.current }}
+          OUT_FILE: ${{ steps.up.outputs.key }}
+          PREV_FILE: ${{ steps.up.outputs.prev }}
+          CDN_FILE: ${{ steps.pbf.outputs.current }}
         run: |
           set -euo pipefail
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
           # Fica o que acabou de ser publicado e o que estava antes (um mapa já
           # aberto ainda o usa); um upload que nunca passou a ponteiro não conta.
-          aws s3api list-objects-v2 --bucket "$BUCKET" --prefix power- --endpoint-url "$ep" \
-            --query 'Contents[].Key' --output text | tr '\t' '\n' | grep -E '^power-[0-9]{8}(-[0-9]+)?\.pmtiles$' \
-            | grep -vxF -e "$OUT_FILE" -e "${PREV_FILE:-$OUT_FILE}" | while read -r k; do
+          # Nada a apagar é sucesso.
+          keys=$(aws s3api list-objects-v2 --bucket "$BUCKET" --prefix power- --endpoint-url "$ep" \
+            --query 'Contents[].Key' --output text)
+          tr '\t' '\n' <<<"$keys" | { grep -E '^power-[0-9]{8}(-[0-9]+-[0-9]+)?\.pmtiles$' || true; } \
+            | { grep -vxF -e "$OUT_FILE" -e "${PREV_FILE:-$OUT_FILE}" -e "${CDN_FILE:-$OUT_FILE}" || true; } | while read -r k; do
               echo "apagar $k"
               aws s3 rm "s3://$BUCKET/$k" --endpoint-url "$ep" --only-show-errors
             done
@@ -289,4 +309,4 @@ jobs:
         run: |
           gh issue create --repo "$GITHUB_REPOSITORY" \
             --title "Power grid tiles refresh failed (run $GITHUB_RUN_ID)" \
-            --body "The detailed map keeps the previous power grid layer. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            --body "Check current.json before retrying: the previous power grid layer is live unless the failure came after the pointer switch. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
