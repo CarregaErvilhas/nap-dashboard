@@ -115,6 +115,7 @@ class OpcReportTest(unittest.TestCase):
         self.assertLessEqual(os.path.getsize(dst), 2500)
         self.assertTrue(out['truncated'])
         self.assertTrue(all(o['findings'] == [] for o in out['opcs']))
+        self.assertTrue(out['findings_omitted'])
         build_site._dump_capped({'schema': 2, 'opcs': opcs}, dst, max_bytes=200)
         out = json.load(open(dst, encoding='utf-8'))
         self.assertEqual(out['opcs'], [])

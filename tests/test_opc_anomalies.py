@@ -358,7 +358,8 @@ class EvidenceBudgetTest(unittest.TestCase):
         md = opc_anomalies._render_results_md(rep)
         self.assertIn('o CSV tem 5 de 9', md)
         # The details file has its own cap: the CSV's count must not be claimed for it.
-        self.assertNotIn('o detalhe têm', md)
+        self.assertIn('O detalhe tem o seu próprio limite e diz no fim se foi cortado.', md)
+        self.assertNotRegex(md, r'(?i)o detalhe t[eê]m? \d+ de \d+')
 
     def test_text_cap_cuts_at_line_boundary(self):
         text = '\n'.join(f'line {i} ' + 'y' * 50 for i in range(500))

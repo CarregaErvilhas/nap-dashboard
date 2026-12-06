@@ -185,6 +185,7 @@ def _dump_capped(base, dst, max_bytes=None):
         if step == 'findings':
             for o in base.get('opcs') or []:
                 o['findings'] = []
+            base['findings_omitted'] = True  # the page shows "—", not 0 findings
         else:
             base['opcs'] = []
         base['truncated'] = True
