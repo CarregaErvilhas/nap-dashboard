@@ -34,6 +34,8 @@
     errsLink: 'Ler o errors.md completo no GitHub',
     repNote: 'Anomalias determinísticas de {d} (snapshot {s}). Impossível = viola física/schema; suspeito = merece revisão.',
     repNone: 'Sem relatório de anomalias disponível.',
+    repCut: 'O relatório passou o limite de tamanho do site: a lista de anomalias por operador ficou de fora (—). Os totais contam tudo; o detalhe completo está no GitHub.',
+    repCutAll: 'O relatório passou o limite de tamanho do site e ficou sem a lista de operadores. O detalhe completo está no GitHub.',
     tSummary: 'Resumo por operador ({n} operadores)',
     cOp: 'Operador', cSites: 'locais', cPts: 'tomadas', cImp: 'impossíveis', cSus: 'suspeitos', cFind: 'anomalias',
     rule: 'Regra', affected: 'Afetados',
@@ -137,6 +139,8 @@
     errsLink: 'Read the full errors.md on GitHub',
     repNote: 'Deterministic anomalies of {d} (snapshot {s}). Impossible = breaks physics or schema; suspect = worth a review.',
     repNone: 'No anomaly report available.',
+    repCut: 'The report exceeded the site size limit: the per-operator list of findings was left out (—). Totals count everything; the full detail is on GitHub.',
+    repCutAll: 'The report exceeded the site size limit and has no operator list. The full detail is on GitHub.',
     tSummary: 'Summary by operator ({n} operators)',
     cOp: 'Operator', cSites: 'sites', cPts: 'sockets', cImp: 'impossible', cSus: 'suspect', cFind: 'findings',
     rule: 'Rule', affected: 'Affected',
@@ -292,14 +296,17 @@
   }
 
   function table(src) {
+    var cut = !!R.findings_omitted;
     var cols = [['id', 'cOp'], ['sites', 'cSites'], ['points', 'cPts'], ['imp', 'cImp'], ['sus', 'cSus'], ['n', 'cFind']];
     var rows = R.opcs.map(function (o) {
       var fs = filterFindings(o, src);
-      return Object.assign({}, o, { n: fs.length });
+      return Object.assign({}, o, { n: cut ? null : fs.length });
     }).filter(function (o) {
-      return !src || o.n > 0;
+      return !src || cut || o.n > 0;
     }).sort(function (a, b) {
       var x = a[sort.k], y = b[sort.k];
+      if (x == null) x = -1;
+      if (y == null) y = -1;
       return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sort.dir || b.sus - a.sus;
     });
     return el('div', { class: 'card' }, el('div', { class: 'scroll', tabindex: '0', role: 'group', 'aria-label': t('tSummary', { n: rows.length }) },
@@ -309,7 +316,7 @@
             el('button', { type: 'button', onclick: function () { sort = { k: c[0], dir: sort.k === c[0] ? -sort.dir : (c[0] === 'id' ? 1 : -1) }; view(); } }, t(c[1]))); }))),
         el('tbody', null, rows.map(function (o) {
           return el('tr', null, el('th', { scope: 'row', class: 'l' }, el('a', { href: '#opc-' + encodeURIComponent(o.id), onclick: function (e) { e.preventDefault(); pick(o.id, true); } }, o.id), ' ', o.name),
-            el('td', null, N.nf(o.sites)), el('td', null, N.nf(o.points)), el('td', null, N.nf(o.imp)), el('td', null, N.nf(o.sus)), el('td', null, o.n)); })))));
+            el('td', null, N.nf(o.sites)), el('td', null, N.nf(o.points)), el('td', null, N.nf(o.imp)), el('td', null, N.nf(o.sus)), el('td', null, o.n == null ? '—' : o.n)); })))));
   }
 
   function renderFinding(x) {
@@ -346,7 +353,7 @@
     return el('div', { class: 'card' },
       el('h3', null, o.id + ' ' + o.name),
       el('p', null, t('sumLine', { s: N.nf(o.sites), p: N.nf(o.points), i: N.nf(o.imp), u: N.nf(o.sus) })),
-      f.length ? f.map(renderFinding) : el('p', { class: 'muted' }, t('none')),
+      f.length ? f.map(renderFinding) : el('p', { class: 'muted' }, t(R.findings_omitted ? 'repCut' : 'none')),
       el('div', { class: 'actions' },
         el('a', { class: 'btn primary', href: detHref, rel: 'noopener', target: '_blank' }, t('evidence')),
         R.evidence_url ? el('a', { class: 'btn', href: R.evidence_url, rel: 'noopener', target: '_blank' }, t('evidenceCsv')) : null,
@@ -358,8 +365,9 @@
     renderInsights();
     renderChurn();
     var note = $('repNote');
-    if (!R.opcs.length) { note.textContent = t('repNone'); N.clear($('opView')); return; }
-    note.textContent = t('repNote', { d: R.date || '?', s: (R.snapshot || R.date || '?').slice(0, 10) });
+    if (!R.opcs.length) { note.textContent = t(R.truncated ? 'repCutAll' : 'repNone'); N.clear($('opView')); return; }
+    note.textContent = t('repNote', { d: R.date || '?', s: (R.snapshot || R.date || '?').slice(0, 10) }) +
+      (R.findings_omitted ? ' ' + t('repCut') : '');
 
     var sel = $('opSel'), cur = sel.value;
     if (sel.options.length < 2) R.opcs.slice().sort(function (a, b) { return a.id.localeCompare(b.id); }).forEach(function (o) {

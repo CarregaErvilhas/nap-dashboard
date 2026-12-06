@@ -150,9 +150,48 @@ def write_opc_json(outdir='site', report_path=OPC_REPORT, insights_path=INSIGHTS
             pass
 
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    with open(dst, 'w', encoding='utf-8') as fh:
-        json.dump(base, fh, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    _dump_capped(base, dst)
     return base
+
+
+OPC_MAX_BYTES = 15_000_000  # stage_network.py rejects any data member over 20 MB for the whole site
+
+
+def _dump_capped(base, dst, max_bytes=None):
+    """Write `base`, thinning per-rule samples (8 -> 3 -> 0) until it fits the byte budget.
+
+    The OPC payload is optional for the site; it must never make the whole network artifact
+    unstageable, so the samples degrade first and a warning says so."""
+    limit = OPC_MAX_BYTES if max_bytes is None else max_bytes
+
+    def dump(doc):
+        return json.dumps(doc, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+
+    text = dump(base)
+    for keep in (3, 0):
+        if len(text.encode('utf-8')) <= limit:
+            break
+        print(f'::warning::opc.json over {limit} bytes: keeping {keep} samples per rule', file=sys.stderr)
+        for o in base.get('opcs') or []:
+            for f in o.get('findings') or []:
+                f['samples'] = (f.get('samples') or [])[:keep]
+        text = dump(base)
+    # Samples alone may not be enough: drop the findings, then the OPC list. The file
+    # stays valid JSON (validate_site needs it) and always fits, so it never blocks staging.
+    for step in ('findings', 'opcs'):
+        if len(text.encode('utf-8')) <= limit:
+            break
+        print(f'::warning::opc.json still over {limit} bytes: dropping {step}', file=sys.stderr)
+        if step == 'findings':
+            for o in base.get('opcs') or []:
+                o['findings'] = []
+            base['findings_omitted'] = True  # the page shows "—", not 0 findings
+        else:
+            base['opcs'] = []
+        base['truncated'] = True
+        text = dump(base)
+    with open(dst, 'w', encoding='utf-8') as fh:
+        fh.write(text)
 
 
 def _panel(data, name):

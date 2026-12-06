@@ -91,6 +91,38 @@ class OpcReportTest(unittest.TestCase):
         self.assertEqual(out['opcs'][0]['id'], 'ATLA')
         self.assertEqual(out['insights']['summary_pt'], 'Velho')
 
+    def test_oversized_opc_json_degrades_samples_instead_of_failing(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        dst = os.path.join(tmp.name, 'opc.json')
+        samples = [{'site': f'S{i}', 'evse': 'e', 'oop': None, 'detail': 'd' * 100} for i in range(8)]
+        doc = {'schema': 2, 'opcs': [{'id': 'A', 'findings': [{'code': 'ohm_over', 'samples': samples}]}]}
+        build_site._dump_capped(doc, dst, max_bytes=900)
+        out = json.load(open(dst, encoding='utf-8'))
+        self.assertLessEqual(os.path.getsize(dst), 900)
+        self.assertEqual(len(out['opcs'][0]['findings'][0]['samples']), 3)
+        build_site._dump_capped(doc, dst, max_bytes=300)
+        out = json.load(open(dst, encoding='utf-8'))
+        self.assertEqual(out['opcs'][0]['findings'][0]['samples'], [])
+
+    def test_opc_json_fits_even_when_samples_are_not_the_bulk(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        dst = os.path.join(tmp.name, 'opc.json')
+        opcs = [{'id': f'O{i}', 'name': 'n' * 50, 'findings': [{'code': 'x', 'samples': []}] * 5} for i in range(40)]
+        # Fits once the findings go: every operator stays, marked as findings omitted.
+        build_site._dump_capped({'schema': 2, 'opcs': opcs}, dst, max_bytes=4000)
+        out = json.load(open(dst, encoding='utf-8'))
+        self.assertLessEqual(os.path.getsize(dst), 4000)
+        self.assertTrue(out['truncated'])
+        self.assertEqual(len(out['opcs']), 40)
+        self.assertTrue(all(o['findings'] == [] for o in out['opcs']))
+        self.assertTrue(out['findings_omitted'])
+        build_site._dump_capped({'schema': 2, 'opcs': opcs}, dst, max_bytes=200)
+        out = json.load(open(dst, encoding='utf-8'))
+        self.assertEqual(out['opcs'], [])
+        self.assertLessEqual(os.path.getsize(dst), 200)
+
 
 if __name__ == '__main__':
     unittest.main()

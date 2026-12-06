@@ -27,6 +27,7 @@ Usage (from repo root):
 import argparse
 import csv
 import datetime as dt
+import io
 import json
 import math
 import os
@@ -71,6 +72,9 @@ PROLONGED_DOWN_PCT = 80.0
 OPC_MIN_PTS = 20
 OPC_MIN_FRAC = 0.20
 ARCHIVE_MAX_AGE_DAYS = 3
+# The refresh publisher rejects any file over 20 MB for the whole batch, so the exhaustive
+# evidence files stay well under it and are truncated (with a warning) instead.
+EVIDENCE_MAX_BYTES = 15_000_000
 
 AC_ONLY_PLUGS = (
     'domestic', 'cee3', 'cee5', 'iec60309x2', 'iec62196t1', 'yazaki',
@@ -1160,6 +1164,10 @@ def _render_results_md(report):
         '',
         '- Gerado deterministicamente por `scripts/opc_anomalies.py` (sem LLM).',
         '- Evidência completa por linha em `Agents-outputs/anomalias-evidence.csv` e `Agents-outputs/anomalias-details.md`.',
+        *([f"- **Evidência truncada:** o CSV tem {report['evidence_truncated']['kept']} de "
+           f"{report['evidence_truncated']['total']} registos (limite de tamanho); os totais acima contam tudo. "
+           f"O detalhe tem o seu próprio limite e diz no fim se foi cortado."]
+          if report.get('evidence_truncated') else []),
         '- Os destaques editoriais semanais são gerados separadamente por `Agents/insights.md` em `Agents-outputs/insights-results.md`.',
         '',
     ])
@@ -1212,6 +1220,47 @@ def _render_details_md(report, evidence_rows):
     return '\n'.join(lines)
 
 
+def _write_evidence_csv(path, rows, max_bytes=None):
+    """Write evidence rows until the byte budget is reached; warn when rows are left out.
+
+    Each row is serialized with the same CSV rules as the file (quoting included) and its
+    UTF-8 length counted before it is accepted."""
+    budget = EVIDENCE_MAX_BYTES if max_bytes is None else max_bytes
+    buf = io.StringIO(newline='')
+    bw = csv.DictWriter(buf, fieldnames=EVIDENCE_COLS)
+    bw.writeheader()
+    size = len(buf.getvalue().encode('utf-8'))
+    kept = 0
+    with open(path, 'w', newline='', encoding='utf-8') as fh:
+        fh.write(buf.getvalue())
+        for r in rows:
+            buf.seek(0)
+            buf.truncate()
+            bw.writerow(r)
+            chunk = buf.getvalue()
+            n = len(chunk.encode('utf-8'))
+            if size + n > budget:
+                break
+            fh.write(chunk)
+            size += n
+            kept += 1
+    if kept < len(rows):
+        print(f'::warning::{path}: {len(rows) - kept} of {len(rows)} evidence rows left out (byte budget)',
+              file=sys.stderr)
+    return kept
+
+
+def _cap_text(text, max_bytes, label):
+    """Cut `text` at a line boundary under `max_bytes`, with a closing note and a warning."""
+    raw = text.encode('utf-8')
+    if len(raw) <= max_bytes:
+        return text
+    cut = raw[:max_bytes - 512].decode('utf-8', 'ignore')
+    cut = cut[:cut.rfind('\n')] if '\n' in cut else cut
+    print(f'::warning::{label}: truncated to fit the byte budget', file=sys.stderr)
+    return cut + '\n\n_Truncado: o resto da evidência está em anomalias-evidence.csv (também limitado)._\n'
+
+
 def write_outputs(report, evidence_rows, write_reports=False):
     os.makedirs(os.path.dirname(OUT_REPORT_JSON), exist_ok=True)
     with open(OUT_REPORT_JSON, 'w', encoding='utf-8') as fh:
@@ -1223,16 +1272,16 @@ def write_outputs(report, evidence_rows, write_reports=False):
         return
 
     os.makedirs(OUT_DIR, exist_ok=True)
-    with open(OUT_CSV, 'w', newline='', encoding='utf-8') as fh:
-        w = csv.DictWriter(fh, fieldnames=EVIDENCE_COLS)
-        w.writeheader()
-        w.writerows(evidence_rows)
+    kept = _write_evidence_csv(OUT_CSV, evidence_rows)
+    if kept < len(evidence_rows):
+        report['evidence_truncated'] = {'kept': kept, 'total': len(evidence_rows)}
 
     with open(OUT_MD, 'w', encoding='utf-8') as fh:
         fh.write(_render_results_md(report))
 
+    details = _cap_text(_render_details_md(report, evidence_rows), EVIDENCE_MAX_BYTES, OUT_DETAILS)
     with open(OUT_DETAILS, 'w', encoding='utf-8') as fh:
-        fh.write(_render_details_md(report, evidence_rows))
+        fh.write(details)
 
     snapshot = {
         'date': report['date'],
@@ -1255,7 +1304,7 @@ def write_outputs(report, evidence_rows, write_reports=False):
         json.dump(snapshot, fh, ensure_ascii=False, indent=2, allow_nan=False)
         fh.write('\n')
 
-    print(f'wrote {OUT_MD}, {OUT_CSV} ({len(evidence_rows)} rows), {OUT_DETAILS}, {OUT_SNAPSHOT}')
+    print(f'wrote {OUT_MD}, {OUT_CSV} ({kept} rows), {OUT_DETAILS}, {OUT_SNAPSHOT}')
 
 
 def main(argv=None):

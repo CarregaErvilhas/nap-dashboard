@@ -330,5 +330,44 @@ class OpcReviewFixesTest(unittest.TestCase):
             self.assertEqual(by[oid]['imp'], 1, oid)
 
 
+class EvidenceBudgetTest(unittest.TestCase):
+    def test_csv_truncated_under_budget_with_header_intact(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = os.path.join(tmp.name, 'ev.csv')
+        rows = [{c: 'x' * 40 for c in opc_anomalies.EVIDENCE_COLS} for _ in range(200)]
+        kept = opc_anomalies._write_evidence_csv(path, rows, max_bytes=5000)
+        self.assertTrue(0 < kept < 200)
+        self.assertLessEqual(os.path.getsize(path), 5000)
+        with open(path, encoding='utf-8', newline='') as fh:
+            self.assertEqual(len(list(csv.DictReader(fh))), kept)
+        self.assertEqual(opc_anomalies._write_evidence_csv(path, rows[:2], max_bytes=5000), 2)
+
+    def test_csv_budget_counts_quoting_of_quote_heavy_rows(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = os.path.join(tmp.name, 'ev.csv')
+        row = {c: '"' * 40 for c in opc_anomalies.EVIDENCE_COLS}
+        opc_anomalies._write_evidence_csv(path, [row] * 200, max_bytes=5000)
+        self.assertLessEqual(os.path.getsize(path), 5000)
+
+    def test_truncation_is_stated_in_results_markdown(self):
+        rep = {'date': 'd', 'snapshot': 's', 'sources': ['nap'], 'opcs': [], 'churn': {},
+               'totals': {'sites': 0, 'points': 0, 'conns': 0, 'opcs': 0, 'imp': 0, 'sus': 0},
+               'evidence_truncated': {'kept': 5, 'total': 9}}
+        md = opc_anomalies._render_results_md(rep)
+        self.assertIn('o CSV tem 5 de 9', md)
+        # The details file has its own cap: the CSV's count must not be claimed for it.
+        self.assertIn('O detalhe tem o seu próprio limite e diz no fim se foi cortado.', md)
+        self.assertNotRegex(md, r'(?i)o detalhe t[eê]m? \d+ de \d+')
+
+    def test_text_cap_cuts_at_line_boundary(self):
+        text = '\n'.join(f'line {i} ' + 'y' * 50 for i in range(500))
+        out = opc_anomalies._cap_text(text, 4000, 'details')
+        self.assertLessEqual(len(out.encode('utf-8')), 4000)
+        self.assertIn('Truncado', out)
+        self.assertEqual(opc_anomalies._cap_text('curto', 4000, 'details'), 'curto')
+
+
 if __name__ == '__main__':
     unittest.main()
