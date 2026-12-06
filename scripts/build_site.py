@@ -77,82 +77,82 @@ def write_history(outdir):
         json.dump(hist, fh, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
 
 
-PANELS = ('news', 'facts', 'errs', 'anom', 'hubs', 'churn', 'hist')
-REPORT = 'Agents-outputs/anomalias-results.md'
-REPORT_URL = ('https://github.com/CarregaErvilhas/nap-dashboard/blob/main/'
-              'Agents-outputs/anomalias-results.md')
-SEVERITIES = ('CRÍTICO', 'ALTO', 'MÉDIO', 'BAIXO')
+PANELS = ('news', 'facts', 'errs', 'hubs', 'hist')
+OPC_REPORT = 'data/opc_report.json'
+INSIGHTS_REPORT = 'Agents-outputs/insights-results.json'
+REPO_BLOB = 'https://github.com/CarregaErvilhas/nap-dashboard/blob/main'
+REPORT_URL = f'{REPO_BLOB}/Agents-outputs/anomalias-results.md'
+EVIDENCE_URL = f'{REPO_BLOB}/Agents-outputs/anomalias-evidence.csv'
+DETAILS_URL = f'{REPO_BLOB}/Agents-outputs/anomalias-details.md'
 
 
-def _int(s):
-    return int(re.sub(r'[^\d]', '', s) or 0)
+def write_opc_json(outdir='site', report_path=OPC_REPORT, insights_path=INSIGHTS_REPORT):
+    """Build `site/data/opc.json` from deterministic report + weekly insights.
 
-
-def parse_opc_report(path=REPORT):
-    """Per-operator findings from the weekly agent's markdown report.
-
-    Returns None when the report is missing, so the page hides the section.
-    Text fields are plain markdown fragments; the page renders them as text
-    (backticks become <code> through DOM nodes, never innerHTML).
+    The published `insights` block in `site/data/opc.json` is carried forward on every
+    rebuild, with or without a fresh report. When `data/opc_report.json` is absent (e.g.
+    `python3 scripts/build_site.py` running without CSVs) the whole existing file is kept.
+    A valid `Agents-outputs/insights-results.json` replaces the block; an absent,
+    unreadable or empty one leaves it untouched (never withdraws it).
     """
-    try:
-        with open(path, encoding='utf-8') as fh:
-            rep = fh.read()
-    except FileNotFoundError:
-        return None
-    m = re.search(r'# Anomalias[^\n]*\((\d{4}-\d{2}-\d{2})', rep)
-    out = {'date': m.group(1) if m else None, 'url': REPORT_URL, 'opcs': []}
-    by_id = {}
-    in_table = False
-    for line in rep.splitlines():
-        if line.startswith('| OPC'):
-            in_table = True
-            continue
-        if in_table:
-            if not line.startswith('|'):
-                break
-            if re.match(r'^\|[\s:|-]+\|$', line):
-                continue
-            # Names can contain " | " (Iberdrola | bp pulse): take the numeric
-            # cells from the right, the name is whatever is left.
-            cells = [c.strip() for c in line.strip().strip('|').split('|')]
-            if len(cells) < 6:
-                continue
-            try:
-                sites, points, imp, sus = (_int(c) for c in cells[-5:-1])
-            except ValueError:
-                continue
-            head = ' | '.join(cells[:-5])
-            oid, _, name = head.partition(' — ')
-            o = {'id': oid.strip(), 'name': name.strip(), 'sites': sites, 'points': points,
-                 'imp': imp, 'sus': sus, 'anchor': None, 'findings': []}
-            by_id[o['id']] = o
-            out['opcs'].append(o)
-    # format_anomalias.py anchors a code-led header as opc-<ID> and anything
-    # else (the "sem OPC no NAP" section) as sec-<slug>. Split on both, or the
-    # sec- section's findings land in the OPC block before it.
-    loose = [o for o in out['opcs'] if not re.fullmatch(r'[A-Za-z0-9_]+', o['id'])]
-    for kind, block in re.findall(r'<a id="(opc|sec)-(.*?)(?=<a id="(?:opc|sec)-|\Z)', rep, re.S):
-        if kind == 'opc':
-            o = by_id.get(block.split('"', 1)[0])
-        else:
-            o = loose[0] if len(loose) == 1 else None
-        if o is None:
-            continue
-        # The page links the report section by this, not by the id.
-        o['anchor'] = f'{kind}-' + block.split('"', 1)[0]
-        for sec in re.split(r'\n### ', block)[1:]:
-            head = sec.split('\n', 1)[0]
-            hm = re.match(r'\[([^\]]+)\]\s*(.*)', head)
-            if not hm or hm.group(1) not in SEVERITIES:
-                continue
-            rule = re.search(r'\*\*Regra:\*\*\s*(.+)', sec)
-            aff = re.search(r'\*\*Afetados:\*\*\s*(.+)', sec)
-            o['findings'].append({
-                'sev': hm.group(1), 'title': hm.group(2).strip(),
-                'rule': rule.group(1).strip() if rule else '',
-                'affected': aff.group(1).strip() if aff else ''})
-    return out
+    dst = os.path.join(outdir, 'data', 'opc.json')
+    prior_insights = None
+    if os.path.exists(dst):
+        try:
+            with open(dst, encoding='utf-8') as fh:
+                prior = json.load(fh)
+            if isinstance(prior, dict):
+                prior_insights = prior.get('insights')
+        except (OSError, ValueError):
+            prior_insights = None
+    base = None
+    if os.path.exists(report_path):
+        with open(report_path, encoding='utf-8') as fh:
+            base = json.load(fh)
+    elif os.path.exists(dst):
+        try:
+            with open(dst, encoding='utf-8') as fh:
+                base = json.load(fh)
+        except (OSError, ValueError):
+            base = None
+    if not isinstance(base, dict):
+        base = {
+            'schema': 2,
+            'date': None,
+            'snapshot': None,
+            'sources': [],
+            'url': REPORT_URL,
+            'evidence_url': EVIDENCE_URL,
+            'details_url': DETAILS_URL,
+            'churn': {'since': None, 'items': []},
+            'opcs': [],
+        }
+
+    if prior_insights:
+        base['insights'] = prior_insights
+
+    # A missing, unreadable or empty insights file means "no update": whatever the page
+    # already carries stays. Only a valid insights file replaces the block.
+    if os.path.exists(insights_path):
+        try:
+            with open(insights_path, encoding='utf-8') as fh:
+                ins = json.load(fh)
+            if isinstance(ins, dict) and ins.get('insights'):
+                base['insights'] = {
+                    'date': ins.get('date'),
+                    'snapshot': ins.get('snapshot'),
+                    'model': ins.get('model'),
+                    'summary_pt': ins.get('summary_pt'),
+                    'summary_en': ins.get('summary_en'),
+                    'insights': ins.get('insights'),
+                }
+        except (OSError, ValueError):
+            pass
+
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    with open(dst, 'w', encoding='utf-8') as fh:
+        json.dump(base, fh, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    return base
 
 
 def _panel(data, name):
@@ -241,10 +241,7 @@ def social_tags(tmpl, page=''):
 
 def render(data, outdir='site', archive_url=None):
     sizes = site_data.write(data, outdir)
-    opc = parse_opc_report()
-    with open(os.path.join(outdir, 'data', 'opc.json'), 'w', encoding='utf-8') as fh:
-        json.dump(opc or {'date': None, 'url': REPORT_URL, 'opcs': []}, fh,
-                  ensure_ascii=False, separators=(',', ':'))
+    write_opc_json(outdir)
     write_history(outdir)
     for src, name in DATA_COPY.items():
         shutil.copyfile(os.path.join('assets', src), os.path.join(outdir, 'data', name))

@@ -19,7 +19,8 @@ Os dados de terceiros mantêm as licenças de origem (ver THIRD-PARTY-NOTICES.md
 - [Factos](https://github.com/CarregaErvilhas/nap-dashboard/blob/main/facts.md): escala da rede, concentração por operador e concelho, anomalias de potência.
 - [Novidades](https://github.com/CarregaErvilhas/nap-dashboard/blob/main/novidades.md): locais novos e removidos, mudanças de operador e recordes de potência desde a semana anterior.
 - [Erros reportáveis](https://github.com/CarregaErvilhas/nap-dashboard/blob/main/errors.md): erros dos dados numerados, para os donos (NAP, MOBI.E, DGEG), incluindo o cruzamento com o tracker PCVE e com a comunidade OSM.
-- [Anomalias por operador](https://github.com/CarregaErvilhas/nap-dashboard/blob/main/Agents-outputs/anomalias-results.md): anomalias dos dados estáticos do NAP, agrupadas por OPC.
+- [Anomalias por operador](https://github.com/CarregaErvilhas/nap-dashboard/blob/main/Agents-outputs/anomalias-results.md): anomalias determinísticas multi-fonte por OPC (NAP, 800 V/OSM, CAOP, dinâmico, arquivo).
+- [Destaques semanais](https://github.com/CarregaErvilhas/nap-dashboard/blob/main/Agents-outputs/insights-results.md): síntese editorial semanal bilingue sobre padrões, evoluções e sinais emergentes.
 - [llms-full.txt](https://postos.ocarroeletrico.com/llms-full.txt): factos, novidades e erros num só ficheiro.
 
 ## Dados para máquinas

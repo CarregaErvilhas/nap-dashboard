@@ -99,5 +99,6 @@ After editing `assets/site/*` or `scripts/build_dashboard.py`/`build_site.py`, *
 - `facts.md` — interesting facts
 - `novidades.md` — weekly network news (new/removed sites, OPC moves, power records; panel on "Rede", EN via `dashboard_i18n.MAP`) with `network-census.json` (committed state for next week's diff)
 - `errors.md` — reportable data errors, numbered, for the data owners; the last item is the tracker cross-check, appended from `data/tracker_findings.md` when the tracker was fetched (don't hard-code the total, it changes)
-- `Agents-outputs/anomalias-results.md` — output do agente `Agents/anomalias.md` (anomalias dos dados estáticos, agrupadas por OPC)
+- `Agents-outputs/anomalias-results.md` — resumo determinístico das anomalias por OPC (`scripts/opc_anomalies.py --write-reports`), com evidência completa em `Agents-outputs/anomalias-evidence.csv` e `Agents-outputs/anomalias-details.md`
+- `Agents-outputs/insights-results.md` — destaques editoriais semanais gerados pelo agente `Agents/insights.md` a partir de `data/insights-brief.json` e validados por `scripts/validate_insights.py`
 - `chargers.json` on R2 (`https://proximacentauri.ocarroeletrico.com`, with `changes.json` and `data/sites/*.json.gz`; the only public copy) — the ohmigo dataset (see [network-model.md](network-model.md)). `pages.yml` serves `site/` as the web root plus `/posto-*.html` and `/local-*.html` share pages, a `/dashboard.html` redirect to `/`, `robots.txt`, `sitemap.xml` and `/.well-known/security.txt` (RFC 9116; `Expires` 180 days from each deploy).
