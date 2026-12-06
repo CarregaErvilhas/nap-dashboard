@@ -330,5 +330,26 @@ class OpcReviewFixesTest(unittest.TestCase):
             self.assertEqual(by[oid]['imp'], 1, oid)
 
 
+class EvidenceBudgetTest(unittest.TestCase):
+    def test_csv_truncated_under_budget_with_header_intact(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = os.path.join(tmp.name, 'ev.csv')
+        rows = [{c: 'x' * 40 for c in opc_anomalies.EVIDENCE_COLS} for _ in range(200)]
+        kept = opc_anomalies._write_evidence_csv(path, rows, max_bytes=5000)
+        self.assertTrue(0 < kept < 200)
+        self.assertLessEqual(os.path.getsize(path), 5000)
+        with open(path, encoding='utf-8', newline='') as fh:
+            self.assertEqual(len(list(csv.DictReader(fh))), kept)
+        self.assertEqual(opc_anomalies._write_evidence_csv(path, rows[:2], max_bytes=5000), 2)
+
+    def test_text_cap_cuts_at_line_boundary(self):
+        text = '\n'.join(f'line {i} ' + 'y' * 50 for i in range(500))
+        out = opc_anomalies._cap_text(text, 4000, 'details')
+        self.assertLessEqual(len(out.encode('utf-8')), 4000)
+        self.assertIn('Truncado', out)
+        self.assertEqual(opc_anomalies._cap_text('curto', 4000, 'details'), 'curto')
+
+
 if __name__ == '__main__':
     unittest.main()
