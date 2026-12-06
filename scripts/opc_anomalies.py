@@ -1164,8 +1164,9 @@ def _render_results_md(report):
         '',
         '- Gerado deterministicamente por `scripts/opc_anomalies.py` (sem LLM).',
         '- Evidência completa por linha em `Agents-outputs/anomalias-evidence.csv` e `Agents-outputs/anomalias-details.md`.',
-        *([f"- **Evidência truncada:** o CSV e o detalhe têm {report['evidence_truncated']['kept']} de "
-           f"{report['evidence_truncated']['total']} registos (limite de tamanho); os totais acima contam tudo."]
+        *([f"- **Evidência truncada:** o CSV tem {report['evidence_truncated']['kept']} de "
+           f"{report['evidence_truncated']['total']} registos (limite de tamanho); os totais acima contam tudo. "
+           f"O detalhe tem o seu próprio limite e diz no fim se foi cortado."]
           if report.get('evidence_truncated') else []),
         '- Os destaques editoriais semanais são gerados separadamente por `Agents/insights.md` em `Agents-outputs/insights-results.md`.',
         '',

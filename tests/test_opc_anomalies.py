@@ -355,7 +355,10 @@ class EvidenceBudgetTest(unittest.TestCase):
         rep = {'date': 'd', 'snapshot': 's', 'sources': ['nap'], 'opcs': [], 'churn': {},
                'totals': {'sites': 0, 'points': 0, 'conns': 0, 'opcs': 0, 'imp': 0, 'sus': 0},
                'evidence_truncated': {'kept': 5, 'total': 9}}
-        self.assertIn('5 de 9', opc_anomalies._render_results_md(rep))
+        md = opc_anomalies._render_results_md(rep)
+        self.assertIn('o CSV tem 5 de 9', md)
+        # The details file has its own cap: the CSV's count must not be claimed for it.
+        self.assertNotIn('o detalhe têm', md)
 
     def test_text_cap_cuts_at_line_boundary(self):
         text = '\n'.join(f'line {i} ' + 'y' * 50 for i in range(500))
