@@ -156,6 +156,10 @@ jobs:
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
           # Fica o publicado agora e o que estava antes (um mapa já aberto ainda o
           # usa); um upload que nunca passou a ponteiro não conta. Nada a apagar é sucesso.
+          if [ -z "$PREV_FILE$CDN_FILE" ]; then
+            echo "::notice::ficheiro anterior desconhecido (primeira vez ou ponteiro perdido): nada se apaga"
+            exit 0
+          fi
           keys=$(aws s3api list-objects-v2 --bucket "$BUCKET" --prefix portugal- --endpoint-url "$ep" \
             --query 'Contents[].Key' --output text)
           tr '\t' '\n' <<<"$keys" | { grep -E '^portugal-[0-9]{8}\.pmtiles$' || true; } \
@@ -227,7 +231,7 @@ jobs:
             "power-$day.pmtiles"|"power-$day-"*) [ "$FORCE" = true ] || echo "build=false" >> "$GITHUB_OUTPUT" ;;
           esac
 
-      - name: Build the power tiles (z5-14)
+      - name: Build the power tiles (z4-14)
         if: steps.pbf.outputs.build != 'false'
         env:
           OUT_FILE: ${{ steps.pbf.outputs.out }}
@@ -240,7 +244,7 @@ jobs:
             -x print_record_separator=false -o data/power.geojsonseq --overwrite
           python3 scripts/power_tiles.py data/power.geojsonseq data/power_tiles.geojsonseq
           # -r1: nenhum ponto cai nos zooms baixos; o zoom de cada um vem do power_tiles.py.
-          tippecanoe -q -o "data/$OUT_FILE" --force -Z5 -z14 -r1 \
+          tippecanoe -q -o "data/$OUT_FILE" --force -Z4 -z14 -r1 \
             -n "Rede elétrica" -A "© OpenStreetMap" data/power_tiles.geojsonseq
           "$RUNNER_TEMP/pmtiles" verify "data/$OUT_FILE"
           size=$(stat -c %s "data/$OUT_FILE")
@@ -260,8 +264,11 @@ jobs:
           # pode estar publicada): um force sobre o mesmo extrato, ou uma nova
           # tentativa, leva a run e a tentativa no nome.
           out="$OUT_FILE"
-          if aws s3api head-object --bucket "$BUCKET" --key "$out" --endpoint-url "$ep" >/dev/null 2>&1; then
+          if err=$(aws s3api head-object --bucket "$BUCKET" --key "$out" --endpoint-url "$ep" 2>&1 >/dev/null); then
             out="${OUT_FILE%.pmtiles}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.pmtiles"
+          else
+            # Só um 404 diz que a chave está livre; outro erro para o passo.
+            echo "$err" | grep -qE '\(404\)|Not Found' || { echo "$err"; exit 1; }
           fi
           echo "key=$out" >> "$GITHUB_OUTPUT"
           aws s3 cp "data/$OUT_FILE" "s3://$BUCKET/$out" --endpoint-url "$ep" \
@@ -294,6 +301,10 @@ jobs:
           # Fica o que acabou de ser publicado e o que estava antes (um mapa já
           # aberto ainda o usa); um upload que nunca passou a ponteiro não conta.
           # Nada a apagar é sucesso.
+          if [ -z "$PREV_FILE$CDN_FILE" ]; then
+            echo "::notice::ficheiro anterior desconhecido (primeira vez ou ponteiro perdido): nada se apaga"
+            exit 0
+          fi
           keys=$(aws s3api list-objects-v2 --bucket "$BUCKET" --prefix power- --endpoint-url "$ep" \
             --query 'Contents[].Key' --output text)
           tr '\t' '\n' <<<"$keys" | { grep -E '^power-[0-9]{8}(-[0-9]+-[0-9]+)?\.pmtiles$' || true; } \
