@@ -343,6 +343,20 @@ class EvidenceBudgetTest(unittest.TestCase):
             self.assertEqual(len(list(csv.DictReader(fh))), kept)
         self.assertEqual(opc_anomalies._write_evidence_csv(path, rows[:2], max_bytes=5000), 2)
 
+    def test_csv_budget_counts_quoting_of_quote_heavy_rows(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = os.path.join(tmp.name, 'ev.csv')
+        row = {c: '"' * 40 for c in opc_anomalies.EVIDENCE_COLS}
+        opc_anomalies._write_evidence_csv(path, [row] * 200, max_bytes=5000)
+        self.assertLessEqual(os.path.getsize(path), 5000)
+
+    def test_truncation_is_stated_in_results_markdown(self):
+        rep = {'date': 'd', 'snapshot': 's', 'sources': ['nap'], 'opcs': [], 'churn': {},
+               'totals': {'sites': 0, 'points': 0, 'conns': 0, 'opcs': 0, 'imp': 0, 'sus': 0},
+               'evidence_truncated': {'kept': 5, 'total': 9}}
+        self.assertIn('5 de 9', opc_anomalies._render_results_md(rep))
+
     def test_text_cap_cuts_at_line_boundary(self):
         text = '\n'.join(f'line {i} ' + 'y' * 50 for i in range(500))
         out = opc_anomalies._cap_text(text, 4000, 'details')

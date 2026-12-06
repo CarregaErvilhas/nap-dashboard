@@ -27,6 +27,7 @@ Usage (from repo root):
 import argparse
 import csv
 import datetime as dt
+import io
 import json
 import math
 import os
@@ -1163,6 +1164,9 @@ def _render_results_md(report):
         '',
         '- Gerado deterministicamente por `scripts/opc_anomalies.py` (sem LLM).',
         '- Evidência completa por linha em `Agents-outputs/anomalias-evidence.csv` e `Agents-outputs/anomalias-details.md`.',
+        *([f"- **Evidência truncada:** o CSV e o detalhe têm {report['evidence_truncated']['kept']} de "
+           f"{report['evidence_truncated']['total']} registos (limite de tamanho); os totais acima contam tudo."]
+          if report.get('evidence_truncated') else []),
         '- Os destaques editoriais semanais são gerados separadamente por `Agents/insights.md` em `Agents-outputs/insights-results.md`.',
         '',
     ])
@@ -1216,20 +1220,28 @@ def _render_details_md(report, evidence_rows):
 
 
 def _write_evidence_csv(path, rows, max_bytes=None):
-    """Write evidence rows until the byte budget is reached; warn when rows are left out."""
+    """Write evidence rows until the byte budget is reached; warn when rows are left out.
+
+    Each row is serialized with the same CSV rules as the file (quoting included) and its
+    UTF-8 length counted before it is accepted."""
     budget = EVIDENCE_MAX_BYTES if max_bytes is None else max_bytes
+    buf = io.StringIO(newline='')
+    bw = csv.DictWriter(buf, fieldnames=EVIDENCE_COLS)
+    bw.writeheader()
+    size = len(buf.getvalue().encode('utf-8'))
     kept = 0
-    size = 0
     with open(path, 'w', newline='', encoding='utf-8') as fh:
-        w = csv.DictWriter(fh, fieldnames=EVIDENCE_COLS)
-        w.writeheader()
-        size = fh.tell()
+        fh.write(buf.getvalue())
         for r in rows:
-            line = len(','.join(str(r.get(c, '')) for c in EVIDENCE_COLS).encode('utf-8')) + 8
-            if size + line > budget:
+            buf.seek(0)
+            buf.truncate()
+            bw.writerow(r)
+            chunk = buf.getvalue()
+            n = len(chunk.encode('utf-8'))
+            if size + n > budget:
                 break
-            w.writerow(r)
-            size += line
+            fh.write(chunk)
+            size += n
             kept += 1
     if kept < len(rows):
         print(f'::warning::{path}: {len(rows) - kept} of {len(rows)} evidence rows left out (byte budget)',
@@ -1260,6 +1272,8 @@ def write_outputs(report, evidence_rows, write_reports=False):
 
     os.makedirs(OUT_DIR, exist_ok=True)
     kept = _write_evidence_csv(OUT_CSV, evidence_rows)
+    if kept < len(evidence_rows):
+        report['evidence_truncated'] = {'kept': kept, 'total': len(evidence_rows)}
 
     with open(OUT_MD, 'w', encoding='utf-8') as fh:
         fh.write(_render_results_md(report))
