@@ -118,8 +118,16 @@ jobs:
           aws s3 cp "data/$out" "s3://$BUCKET/$out" --endpoint-url "$ep" \
             --content-type application/octet-stream --cache-control "public, max-age=2592000, immutable" --only-show-errors
           # O ponteiro só muda depois de o ficheiro estar inteiro no bucket, e
-          # fica com o `power` que lá estava (tiles_pointer.py).
-          aws s3 cp "s3://$BUCKET/current.json" data/current.json --endpoint-url "$ep" --only-show-errors
+          # fica com o `power` que lá estava (tiles_pointer.py). Num bucket sem
+          # ponteiro (o primeiro mapa base) parte de {}; qualquer outro erro
+          # (credenciais, rede) continua a parar o passo.
+          if ! err=$(aws s3api head-object --bucket "$BUCKET" --key current.json --endpoint-url "$ep" 2>&1 >/dev/null); then
+            echo "$err" | grep -qE '\(404\)|Not Found' || { echo "$err"; exit 1; }
+            echo "::notice::sem current.json no bucket: primeiro ponteiro"
+            echo '{}' > data/current.json
+          else
+            aws s3 cp "s3://$BUCKET/current.json" data/current.json --endpoint-url "$ep" --only-show-errors
+          fi
           python3 scripts/tiles_pointer.py data/current.json "pmtiles=$out" "build=$BUILD_KEY"
           aws s3 cp data/current.json "s3://$BUCKET/current.json" --endpoint-url "$ep" \
             --content-type application/json --cache-control no-store --only-show-errors

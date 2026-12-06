@@ -12,6 +12,8 @@
   --s-available: #15803d; --s-charging: #0369a1; --s-outOfOrder: #b45309; --s-inoperative: #c2410c;
   --s-unknown: #64748b; --s-blocked: #be185d; --s-planned: #475569; --s-removed: #7c3aed; --s-other: #b91c1c;
   --sev-critico: #b91c1c; --sev-alto: #c2410c; --sev-medio: #a16207; --sev-baixo: #56627a;
+  /* The power-grid popup is always a light card (MapLibre), in every theme. */
+  --popup-fg: #1f1f1f; --popup-muted: #5c5c5c; --popup-link: #0b57a4;
   --s-shared: color-mix(in srgb, var(--s-charging) 45%, var(--card));
   --r: 14px; --r-s: 8px; --gap: 16px; --wrap: 1180px;
   --step--1: .875rem; --step-0: 1rem; --step-1: 1.25rem; --step-2: 1.6rem; --step-3: clamp(1.9rem, 1.2rem + 3vw, 2.9rem);
@@ -199,11 +201,11 @@ details.ms input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
 .gridlegend[hidden] { display: none; }
 .gridlegend .legend { margin-top: 8px; }
 .gridsw { display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
-.gridpop .maplibregl-popup-content { color: #1f1f1f; font-size: var(--step--1); padding: 10px 12px; }
+.gridpop .maplibregl-popup-content { color: var(--popup-fg); font-size: var(--step--1); padding: 10px 12px; }
 .gridinfo dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 6px 0; }
-.gridinfo dt { color: #5c5c5c; }
+.gridinfo dt { color: var(--popup-muted); }
 .gridinfo dd { margin: 0; overflow-wrap: anywhere; }
-.gridinfo a { color: #0b57a4; }
+.gridinfo a { color: var(--popup-link); }
 
 /* ---- tables ---- */
 .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
