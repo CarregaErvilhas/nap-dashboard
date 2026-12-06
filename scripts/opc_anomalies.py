@@ -70,6 +70,7 @@ MAX_DC_V = 1500
 PROLONGED_DOWN_PCT = 80.0
 OPC_MIN_PTS = 20
 OPC_MIN_FRAC = 0.20
+ARCHIVE_MAX_AGE_DAYS = 3
 
 AC_ONLY_PLUGS = (
     'domestic', 'cee3', 'cee5', 'iec60309x2', 'iec62196t1', 'yazaki',
@@ -311,6 +312,15 @@ def _read_csv(path):
         return list(csv.DictReader(fh))
 
 
+def _csv_has_columns(path, cols):
+    """True when `path` exists and its header has every column in `cols` (rows not required)."""
+    if not os.path.exists(path):
+        return False
+    with open(path, encoding='utf-8', newline='') as fh:
+        header = next(csv.reader(fh), None) or []
+    return all(c in header for c in cols)
+
+
 def _load_oop_map(path=MODEL_JSON):
     """Map site external code -> olh'o'posto id (from data/ohmigo_chargers.json)."""
     if not os.path.exists(path):
@@ -524,6 +534,8 @@ def analyze(
             raise FileNotFoundError(f'Missing required static CSV: {req}')
     sites = _read_csv(sites_csv)
     points = _read_csv(points_csv)
+    if not sites and not points:
+        raise ValueError(f'No rows in static CSVs: {sites_csv}, {points_csv}')
 
     now = now_utc or dt.datetime.now(dt.timezone.utc)
     day = now.strftime('%F')
@@ -592,7 +604,7 @@ def analyze(
         pid = (p.get('point_id') or '').strip()
         ct = (p.get('connector_type') or '').strip()
         if sid and pid and ct:
-            dup_rows[(sid, pid, ct)].append(f'row:{p["_row_idx"]}')
+            dup_rows[(sid, pid, ct)].append((p['_oid'], f'row:{p["_row_idx"]}'))
 
     dup_emitted = set()
     for p in points:
@@ -682,13 +694,14 @@ def analyze(
 
         # Duplicate connector
         dkey = (sid, pid, ct)
-        if sid and pid and ct and len(dup_rows[dkey]) > 1 and dkey not in dup_emitted:
-            dup_emitted.add(dkey)
+        if sid and pid and ct and len(dup_rows[dkey]) > 1 and (dkey, oid) not in dup_emitted:
+            dup_emitted.add((dkey, oid))
+            # Each member row is credited to its own OPC; one evidence record per OPC.
             add_finding(
                 oid, 'dup_connector', f'dup:{sid}/{pid}/{ct}', sext, pid, evse,
                 f'{ct} repetido {len(dup_rows[dkey])}x no ponto',
                 sort_val=-len(dup_rows[dkey]),
-                member_keys=dup_rows[dkey],
+                member_keys=[k for o, k in dup_rows[dkey] if o == oid],
             )
 
         # Fake 3-phase (mirrors nap_static_checks 8b)
@@ -809,7 +822,9 @@ def analyze(
 
     # --- 3. Hardware checks (OSM + catalogue 800 V) ---
     hw_rows = _read_csv(hardware_csv)
-    if hw_rows:
+    # hardware_checks.py writes the header even when it finds nothing, so a header-only file is
+    # a successful clean scan (comparable); a missing file or foreign header is an unavailable one.
+    if _csv_has_columns(hardware_csv, ('check', 'site', 'point')):
         sources.append('hardware')
         seen_hw = set()
         for r in hw_rows:
@@ -822,12 +837,15 @@ def analyze(
             s_rec = site_by_id.get(raw_site) or site_by_ext.get(raw_site)
             oid = s_rec['_oid'] if s_rec else 'SEM_OPC'
             sext = (s_rec.get('external_id') or '').strip() if s_rec else raw_site
-            key = (code, sext, pid)
+            # Internal site id, so the key matches the NAP-side findings for the same point.
+            ikey = (s_rec.get('site_id') or '').strip() if s_rec else ''
+            ikey = ikey or raw_site
+            key = (code, ikey, pid)
             if key in seen_hw:
                 continue
             seen_hw.add(key)
             add_finding(
-                oid, code, f'pt:{sext}/{pid}', sext, pid,
+                oid, code, f'pt:{ikey}/{pid}', sext, pid,
                 detail=(r.get('evidence') or f'NAP {r.get("nap_v")} V vs OSM {r.get("osm_v")} V').strip(),
             )
 
@@ -885,7 +903,14 @@ def analyze(
                 hist = json.load(fh)
         except (OSError, ValueError):
             hist = {}
-        if hist:
+        cov = hist.get('coverage') if isinstance(hist, dict) and isinstance(hist.get('coverage'), dict) else {}
+        end = str(cov.get('end') or '')[:10]
+        try:
+            fresh = (now.date() - dt.date.fromisoformat(end)).days <= ARCHIVE_MAX_AGE_DAYS
+        except ValueError:
+            fresh = False
+        # A cached copy from an earlier run (archive step failed) is not a current observation.
+        if hist and fresh:
             sources.append('archive')
             site_map = hist.get('sites') if isinstance(hist.get('sites'), dict) else hist
             cov_days = (hist.get('coverage') or {}).get('days', '?') if isinstance(hist.get('coverage'), dict) else '?'

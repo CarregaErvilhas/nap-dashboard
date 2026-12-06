@@ -101,6 +101,44 @@ class InsightsTest(unittest.TestCase):
         self.assertEqual(brief['known_opcs'], ['ATLA', 'EDPC', 'GLPP'])
         self.assertEqual(brief['known_sites'], ['CSC-00001', 'LSB-00002'])
 
+    def _wow(self, cur_sources, prev_sources, cur_opcs, prev_opcs):
+        rep = {'sources': cur_sources, 'opcs': cur_opcs}
+        prev = {'date': 'd', 'snapshot': 's', 'sources': prev_sources, 'opcs': prev_opcs}
+        return insights_brief.compute_wow_deltas(rep, prev)
+
+    def test_wow_ranks_on_distinct_entities_not_summed_rule_hits(self):
+        # 2 impossible connectors last week; 1 now, but it breaches 3 rules: rule hits -1+1+1.
+        cur = [{'id': 'ATLA', 'name': 'A', 'imp': 1, 'sus': 0, 'findings': [
+            {'code': 'ohm_over', 'n': 1}, {'code': 'mode_connector', 'n': 1},
+            {'code': 'power_cap_global', 'n': 1}]}]
+        prev = {'ATLA': {'imp': 2, 'sus': 0, 'by_rule': {'ohm_over': 2}}}
+        w = self._wow(['nap'], ['nap'], cur, prev)
+        self.assertEqual([x['id'] for x in w['biggest_fixes']], ['ATLA'])
+        self.assertEqual(w['biggest_regressions'], [])
+        self.assertEqual(w['biggest_fixes'][0]['delta_imp'], -1)
+        self.assertTrue(w['biggest_fixes'][0]['top_rule_changes'])
+
+    def test_wow_entity_comparison_unavailable_when_kind_depends_on_missing_source(self):
+        cur = [{'id': 'EDPC', 'name': 'E', 'imp': 0, 'sus': 0, 'findings': []}]
+        prev = {'EDPC': {'imp': 0, 'sus': 6, 'by_rule': {'prolonged_outage': 6}}}
+        w = self._wow(['nap'], ['nap', 'archive'], cur, prev)
+        self.assertEqual(w['entity_comparison'], {'imp': 'available', 'sus': 'unavailable'})
+        self.assertEqual(w['biggest_fixes'], [])
+        self.assertEqual(w['rule_deltas'], [])
+
+    def test_wow_clean_hardware_scan_is_comparable_fix(self):
+        cur = [{'id': 'ATLA', 'name': 'A', 'imp': 0, 'sus': 0, 'findings': []}]
+        prev = {'ATLA': {'imp': 0, 'sus': 6, 'by_rule': {'dc_800v_class': 6}}}
+        w = self._wow(['nap', 'hardware'], ['nap', 'hardware'], cur, prev)
+        self.assertEqual([x['id'] for x in w['biggest_fixes']], ['ATLA'])
+        self.assertEqual(w['rule_deltas'][0]['rule'], 'dc_800v_class')
+
+    def test_wow_coordinate_rules_gated_on_nap_not_caop(self):
+        cur = [{'id': 'ATLA', 'name': 'A', 'imp': 0, 'sus': 1, 'findings': [{'code': 'outside_pt', 'n': 1}]}]
+        prev = {'ATLA': {'imp': 0, 'sus': 0, 'by_rule': {}}}
+        w = self._wow(['nap'], ['nap', 'caop'], cur, prev)
+        self.assertIn('outside_pt', {r['rule'] for r in w['rule_deltas']})
+
     def _valid_doc(self):
         def item(idx, kind):
             return {
@@ -146,6 +184,14 @@ class InsightsTest(unittest.TestCase):
             errs = validate_insights.validate_doc(bad, opcs, sites, all_ids, brief=brief)
             self.assertTrue(any('ungrounded backtick IDs' in e for e in errs), fake_tok)
 
+        # Compact EVSE ids are grounded too: real one passes, invented one is rejected.
+        compact = self._valid_doc()
+        compact['insights'][0]['body_pt'] += ' Ver `PTATLEFAR000991`.'
+        pool = all_ids | {'PTATLEFAR000991'}
+        self.assertEqual(validate_insights.validate_doc(compact, opcs, sites, pool, brief=brief), [])
+        errs = validate_insights.validate_doc(compact, opcs, sites, all_ids, brief=brief)
+        self.assertTrue(any('ungrounded backtick IDs' in e for e in errs))
+
         # Reject invalid calendar date
         bad_date = self._valid_doc()
         bad_date['date'] = '2026-02-31'
@@ -177,6 +223,17 @@ class InsightsTest(unittest.TestCase):
         errs = validate_insights.validate_doc(self._valid_doc(), set(), set(), set())
         self.assertTrue(any('cannot verify opcs' in e for e in errs))
         self.assertTrue(any('cannot verify sites' in e for e in errs))
+
+
+    def test_publish_validator_reads_points_csv(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        pts = os.path.join(tmp.name, 'points.csv')
+        with open(pts, 'w', encoding='utf-8') as fh:
+            fh.write('point_id,point_external_id,site_id\nP-01,PTATLEFAR000991,S1\n')
+        _, _, ids, _ = validate_insights._load_grounding_pools(None, None, pts)
+        self.assertIn('PTATLEFAR000991', ids)
+        self.assertNotIn('PTATLEFAR000992', ids)
 
 
 if __name__ == '__main__':

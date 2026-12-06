@@ -227,6 +227,9 @@ jobs:
           cp Agents-outputs/insights-results.md "$out/Agents-outputs/insights-results.md"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -f data/insights-brief.json ]; then
             cp data/insights-brief.json "$out/data/insights-brief.json"
+            for f in nap_static_sites.csv nap_static_points.csv; do
+              if [ -f "data/$f" ]; then cp "data/$f" "$out/data/$f"; fi
+            done
           fi
           cp agent-commit-meta.json "$out/"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -283,12 +286,16 @@ jobs:
           src="$RUNNER_TEMP/agent"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             brief="$src/data/insights-brief.json"
+            static="$src/data"
           else
             brief="$RUNNER_TEMP/nap-static/insights-brief.json"
+            static="$RUNNER_TEMP/nap-static"
           fi
           python3 scripts/validate_insights.py \
             --input "$src/Agents-outputs/insights-results.json" \
             --brief "$brief" \
+            --sites "$static/nap_static_sites.csv" \
+            --points "$static/nap_static_points.csv" \
             --output-md "$src/Agents-outputs/insights-results.md"
       - name: Push token (GitHub App)
         id: push-token

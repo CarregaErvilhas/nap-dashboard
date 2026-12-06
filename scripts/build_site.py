@@ -90,8 +90,9 @@ def write_opc_json(outdir='site', report_path=OPC_REPORT, insights_path=INSIGHTS
     """Build `site/data/opc.json` from deterministic report + weekly insights.
 
     When `data/opc_report.json` is absent (e.g. `python3 scripts/build_site.py`
-    running without CSVs), preserves any existing `site/data/opc.json` and
-    still merges fresh `Agents-outputs/insights-results.json` when present.
+    running without CSVs), preserves any existing `site/data/opc.json`, including its
+    `insights` block. A valid `Agents-outputs/insights-results.json` replaces that block;
+    an absent, unreadable or empty one leaves it untouched (never withdraws it).
     """
     dst = os.path.join(outdir, 'data', 'opc.json')
     base = None
@@ -117,13 +118,14 @@ def write_opc_json(outdir='site', report_path=OPC_REPORT, insights_path=INSIGHTS
             'opcs': [],
         }
 
-    merged_insights = None
+    # A missing, unreadable or empty insights file means "no update": whatever the page
+    # already carries stays. Only a valid insights file replaces the block.
     if os.path.exists(insights_path):
         try:
             with open(insights_path, encoding='utf-8') as fh:
                 ins = json.load(fh)
             if isinstance(ins, dict) and ins.get('insights'):
-                merged_insights = {
+                base['insights'] = {
                     'date': ins.get('date'),
                     'snapshot': ins.get('snapshot'),
                     'model': ins.get('model'),
@@ -133,10 +135,6 @@ def write_opc_json(outdir='site', report_path=OPC_REPORT, insights_path=INSIGHTS
                 }
         except (OSError, ValueError):
             pass
-    if merged_insights is not None:
-        base['insights'] = merged_insights
-    else:
-        base.pop('insights', None)
 
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with open(dst, 'w', encoding='utf-8') as fh:

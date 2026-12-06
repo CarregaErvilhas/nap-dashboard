@@ -248,5 +248,87 @@ class OpcAnomaliesTest(unittest.TestCase):
         self.assertEqual(prev[('ATLA', 'CSC-1', 'CSC-1-01', 'ohm_over')], ['2026-10-01'])
 
 
+class OpcReviewFixesTest(unittest.TestCase):
+    XSD = os.path.join(ROOT, 'assets/schemas/energyInfrastructure.xsd')
+    NOW = dt.datetime(2026, 12, 6, 12, 0, tzinfo=dt.timezone.utc)
+
+    def _site(self, sid, ext, op):
+        return {'site_id': sid, 'external_id': ext, 'last_updated': '2026-12-01T10:00:00Z',
+                'latitude': '38.7', 'longitude': '-9.4', 'postcode': '2750-001', 'city': 'Cascais',
+                'country': 'PT', 'nuts1': 'PT1', 'operator_id': op, 'operator_name': op,
+                'auth_methods': 'app', 'n_points': '1'}
+
+    def _pt(self, sid, ext, op, pid='P-01', ct='iec62196T2', **kw):
+        r = {'point_id': pid, 'point_external_id': f'PT*{op}*E*{pid}', 'site_id': sid,
+             'site_external_id': ext, 'operator_id': op, 'usage_type': 'public',
+             'connector_type': ct, 'charging_mode': 'mode3AC3p', 'connector_format': 'socket',
+             'max_power_w': '22000', 'voltage': '230', 'max_current': '32'}
+        r.update(kw)
+        return r
+
+    def _run(self, sites, points, hw_rows=None, hist=None, hw_header=True):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        d = tmp.name
+        sc, pc, hw, hj = (os.path.join(d, n) for n in ('s.csv', 'p.csv', 'hw.csv', 'h.json'))
+        _write_csv(sc, SITES_COLS, sites)
+        _write_csv(pc, POINTS_COLS, points)
+        if hw_header:
+            _write_csv(hw, ['check', 'severity', 'site', 'point', 'operator', 'connector',
+                            'nap_v', 'osm_v', 'model_v', 'hardware', 'evidence'], hw_rows or [])
+        if hist is not None:
+            with open(hj, 'w', encoding='utf-8') as fh:
+                json.dump(hist, fh)
+        return opc_anomalies.analyze(
+            sites_csv=sc, points_csv=pc, xsd_path=self.XSD, hardware_csv=hw,
+            concelho_csv=os.path.join(d, 'no1.csv'), dynamic_csv=os.path.join(d, 'no2.csv'),
+            history_json=hj, model_json=os.path.join(d, 'no3.json'), now_utc=self.NOW)
+
+    def _codes(self, rep):
+        return {f['code'] for o in rep['opcs'] for f in o['findings']}
+
+    def test_empty_static_inputs_rejected(self):
+        with self.assertRaises(ValueError):
+            self._run([], [])
+
+    def test_clean_hardware_scan_stays_a_source(self):
+        sites, pts = [self._site('S1', 'A-1', 'ATLA')], [self._pt('S1', 'A-1', 'ATLA')]
+        rep, _ = self._run(sites, pts, hw_rows=[])
+        self.assertIn('hardware', rep['sources'])
+        rep, _ = self._run(sites, pts, hw_header=False)
+        self.assertNotIn('hardware', rep['sources'])
+
+    def test_hardware_finding_keyed_like_nap_finding_for_same_point(self):
+        sites = [self._site('S1', 'A-1', 'ATLA')]
+        pts = [self._pt('S1', 'A-1', 'ATLA', pid='P-01', point_external_id='PT*ATLA*E*P*05')]
+        hw = [{'check': 'classe_errada', 'site': 'A-1', 'point': 'P-01', 'nap_v': '400', 'osm_v': '1000'}]
+        rep, _ = self._run(sites, pts, hw_rows=hw)
+        self.assertTrue({'dc_800v_class', 'emi3_suffix'} <= self._codes(rep))
+        atla = {o['id']: o for o in rep['opcs']}['ATLA']
+        # one suspect point (hardware + emi3 share it) plus one suspect connector (enum_invalid)
+        self.assertEqual(atla['sus'], 2)
+
+    def test_stale_archive_history_is_not_current(self):
+        sites, pts = [self._site('S1', 'A-1', 'ATLA')], [self._pt('S1', 'A-1', 'ATLA')]
+        stale = {'coverage': {'start': '2026-10-01', 'end': '2026-11-01', 'days': 28},
+                 'sites': {'S1': {'down': 95, 'days': 28}}}
+        rep, _ = self._run(sites, pts, hist=stale)
+        self.assertNotIn('archive', rep['sources'])
+        self.assertNotIn('prolonged_outage', self._codes(rep))
+        fresh = dict(stale, coverage={'start': '2026-11-08', 'end': '2026-12-05', 'days': 28})
+        rep, _ = self._run(sites, pts, hist=fresh)
+        self.assertIn('archive', rep['sources'])
+        self.assertIn('prolonged_outage', self._codes(rep))
+
+    def test_duplicate_rows_credit_their_own_opc(self):
+        sites = [self._site('S1', 'A-1', 'ATLA'), self._site('S2', 'B-1', 'GLPP')]
+        pts = [self._pt('S1', 'A-1', 'ATLA'), self._pt('S1', 'A-1', 'GLPP')]
+        rep, _ = self._run(sites, pts)
+        by = {o['id']: o for o in rep['opcs']}
+        for oid in ('ATLA', 'GLPP'):
+            self.assertIn('dup_connector', {f['code'] for f in by[oid]['findings']}, oid)
+            self.assertEqual(by[oid]['imp'], 1, oid)
+
+
 if __name__ == '__main__':
     unittest.main()

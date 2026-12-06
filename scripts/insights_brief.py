@@ -39,6 +39,9 @@ SITES_CSV = 'data/nap_static_sites.csv'
 POINTS_CSV = 'data/nap_static_points.csv'
 OUT_JSON = 'data/insights-brief.json'
 
+# Rules whose display source is CAOP but which are evaluated on the NAP site CSV alone.
+OBS_SRC = {'outside_pt': 'nap', 'nuts_mismatch': 'nap'}
+
 
 def _num(v):
     try:
@@ -92,6 +95,7 @@ def compute_wow_deltas(report, prev_snap):
             'prev_snapshot': None,
             'comparable_sources': report.get('sources') or ['nap'],
             'unavailable_sources': [],
+            'entity_comparison': {'imp': 'unavailable', 'sus': 'unavailable'},
             'biggest_fixes': [],
             'biggest_regressions': [],
             'rule_deltas': [],
@@ -103,21 +107,35 @@ def compute_wow_deltas(report, prev_snap):
         common_sources = cur_sources & prev_sources
         unavailable_sources = sorted(cur_sources ^ prev_sources)
     else:
+        prev_sources = {'nap'}
         common_sources = {'nap'}
         unavailable_sources = sorted(cur_sources - {'nap'})
+    unavailable = set(unavailable_sources)
 
     prev_opcs = prev_snap['opcs']
     cur_opcs = {o['id']: o for o in report.get('opcs') or []}
 
-    opc_deltas = []
-    cur_rule_tot = Counter()
-    prev_rule_tot = Counter()
-
     def _rule_src(code):
-        return (RULE_META.get(code) or {}).get('src')
+        # Observation dependency (what must have been read to evaluate the rule),
+        # which can differ from the display source in RULE_META.
+        return OBS_SRC.get(code) or (RULE_META.get(code) or {}).get('src')
 
     def _rule_kind(code):
         return (RULE_META.get(code) or {}).get('kind', 'sus')
+
+    # Entity totals (`imp` / `sus`) are stored per OPC without a per-source split, so a
+    # kind is comparable only when no rule of that kind depends on a source seen in one
+    # week only.
+    entity_ok = {
+        kind: not any(
+            _rule_src(m['code']) in unavailable for m in RULE_META.values() if m.get('kind', 'sus') == kind
+        )
+        for kind in ('imp', 'sus')
+    }
+
+    opc_deltas = []
+    cur_rule_tot = Counter()
+    prev_rule_tot = Counter()
 
     for oid, cur in cur_opcs.items():
         cur_r = {
@@ -137,24 +155,25 @@ def compute_wow_deltas(report, prev_snap):
             if _rule_src(code) in common_sources
         }
 
-        d_imp = sum(cur_r.get(c, 0) - prev_r.get(c, 0) for c in set(cur_r) | set(prev_r) if _rule_kind(c) == 'imp')
-        d_sus = sum(cur_r.get(c, 0) - prev_r.get(c, 0) for c in set(cur_r) | set(prev_r) if _rule_kind(c) != 'imp')
-        if d_imp == 0 and d_sus == 0:
-            continue
+        # Rank on distinct affected entities, not on summed rule hits.
+        d_imp = int(cur.get('imp') or 0) - int(prev.get('imp') or 0) if entity_ok['imp'] else 0
+        d_sus = int(cur.get('sus') or 0) - int(prev.get('sus') or 0) if entity_ok['sus'] else 0
 
         rule_changes = []
         for code in sorted(set(cur_r) | set(prev_r)):
             dr = cur_r.get(code, 0) - prev_r.get(code, 0)
             if dr != 0:
                 rule_changes.append({'rule': code, 'delta': dr, 'now': cur_r.get(code, 0)})
+        if d_imp == 0 and d_sus == 0 and not rule_changes:
+            continue
         rule_changes.sort(key=lambda x: -abs(x['delta']))
         opc_deltas.append({
             'id': oid,
             'name': cur['name'],
-            'delta_imp': d_imp,
-            'delta_sus': d_sus,
-            'imp_now': sum(n for c, n in cur_r.items() if _rule_kind(c) == 'imp'),
-            'sus_now': sum(n for c, n in cur_r.items() if _rule_kind(c) != 'imp'),
+            'delta_imp': d_imp if entity_ok['imp'] else None,
+            'delta_sus': d_sus if entity_ok['sus'] else None,
+            'imp_now': int(cur.get('imp') or 0),
+            'sus_now': int(cur.get('sus') or 0),
             'top_rule_changes': rule_changes[:4],
         })
 
@@ -163,13 +182,18 @@ def compute_wow_deltas(report, prev_snap):
             if _rule_src(code) in common_sources:
                 prev_rule_tot[code] += int(n or 0)
 
+    def _d(d, k):
+        return d[k] or 0
+
     fixes = sorted(
-        [d for d in opc_deltas if d['delta_imp'] < 0 or (d['delta_imp'] == 0 and d['delta_sus'] < -5)],
-        key=lambda d: (d['delta_imp'], d['delta_sus']),
+        [d for d in opc_deltas
+         if _d(d, 'delta_imp') < 0 or (_d(d, 'delta_imp') == 0 and _d(d, 'delta_sus') < -5)],
+        key=lambda d: (_d(d, 'delta_imp'), _d(d, 'delta_sus')),
     )[:8]
     regressions = sorted(
-        [d for d in opc_deltas if d['delta_imp'] > 0 or (d['delta_imp'] == 0 and d['delta_sus'] > 5)],
-        key=lambda d: (-d['delta_imp'], -d['delta_sus']),
+        [d for d in opc_deltas
+         if _d(d, 'delta_imp') > 0 or (_d(d, 'delta_imp') == 0 and _d(d, 'delta_sus') > 5)],
+        key=lambda d: (-_d(d, 'delta_imp'), -_d(d, 'delta_sus')),
     )[:8]
 
     rule_deltas = []
@@ -189,6 +213,7 @@ def compute_wow_deltas(report, prev_snap):
         'prev_snapshot': prev_snap.get('snapshot'),
         'comparable_sources': sorted(common_sources),
         'unavailable_sources': unavailable_sources,
+        'entity_comparison': {k: ('available' if v else 'unavailable') for k, v in entity_ok.items()},
         'biggest_fixes': fixes,
         'biggest_regressions': regressions,
         'rule_deltas': rule_deltas[:12],

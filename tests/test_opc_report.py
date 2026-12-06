@@ -58,7 +58,22 @@ class OpcReportTest(unittest.TestCase):
         )
         self.assertEqual(out['date'], '2026-12-01')
         self.assertEqual(out['opcs'][0]['id'], 'GLPP')
-        self.assertNotIn('insights', out)
+        # A data-free rebuild keeps the published weekly insights.
+        self.assertEqual(out['insights']['summary_pt'], 'Velho')
+
+    def test_unreadable_insights_file_keeps_staged_block(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        outdir = os.path.join(tmp.name, 'site')
+        os.makedirs(os.path.join(outdir, 'data'), exist_ok=True)
+        with open(os.path.join(outdir, 'data', 'opc.json'), 'w', encoding='utf-8') as fh:
+            json.dump({'schema': 2, 'opcs': [], 'insights': {'summary_pt': 'Velho'}}, fh)
+        bad = os.path.join(tmp.name, 'ins.json')
+        with open(bad, 'w', encoding='utf-8') as fh:
+            fh.write('{not json')
+        out = build_site.write_opc_json(
+            outdir, report_path=os.path.join(tmp.name, 'missing_rep.json'), insights_path=bad)
+        self.assertEqual(out['insights']['summary_pt'], 'Velho')
 
 
 if __name__ == '__main__':

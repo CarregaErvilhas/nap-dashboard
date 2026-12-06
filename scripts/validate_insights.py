@@ -37,6 +37,8 @@ DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 ID_SHAPE = re.compile(r'^[A-Za-z0-9_-]+$')
 EMI3_RE = re.compile(r'^[A-Z]{2}\*[A-Z0-9]+(?:\*[A-Za-z0-9]+)+$')
 DOT_ID_RE = re.compile(r'^[A-Za-z0-9_-]*[A-Za-z][A-Za-z0-9_-]*\.\d{1,3}$')
+# Compact EVSE id without separators, e.g. PTATLEFAR000991 (needs a digit: not a word).
+COMPACT_EVSE_RE = re.compile(r'^PT[A-Z]{3}[A-Z0-9]{6,}$')
 
 KIND_LABELS_PT = {
     'pattern': 'Padrão sistémico',
@@ -99,6 +101,8 @@ def _load_grounding_pools(brief_path, sites_csv, points_csv):
 
 def _looks_like_id(tok):
     if EMI3_RE.match(tok) or DOT_ID_RE.match(tok):
+        return True
+    if COMPACT_EVSE_RE.match(tok) and any(c.isdigit() for c in tok):
         return True
     return (
         len(tok) >= 8
@@ -299,6 +303,8 @@ def main(argv=None):
     ap.add_argument('--input', default=RESULTS_JSON)
     ap.add_argument('--output-md', default=RESULTS_MD)
     ap.add_argument('--brief', default=BRIEF_JSON)
+    ap.add_argument('--sites', default=SITES_CSV, help='NAP static sites CSV (grounding pool)')
+    ap.add_argument('--points', default=POINTS_CSV, help='NAP static points CSV (grounding pool)')
     ap.add_argument('--model', help='stamp model reference into validated JSON')
     args = ap.parse_args(argv)
 
@@ -312,7 +318,7 @@ def main(argv=None):
         print(f'FAIL: invalid JSON in {args.input}: {e}', file=sys.stderr)
         return 1
 
-    known_opcs, known_sites, all_ids, brief = _load_grounding_pools(args.brief, SITES_CSV, POINTS_CSV)
+    known_opcs, known_sites, all_ids, brief = _load_grounding_pools(args.brief, args.sites, args.points)
     errs = validate_doc(doc, known_opcs, known_sites, all_ids, brief=brief)
     if errs:
         print(f'FAIL ({len(errs)}):', file=sys.stderr)
