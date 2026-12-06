@@ -1,0 +1,5 @@
+{
+  "attributes": { "type": true, "id": true },
+  "linear_tags": ["power=line", "power=minor_line", "power=cable"],
+  "area_tags": ["power=substation", "power=plant"]
+}

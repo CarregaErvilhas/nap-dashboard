@@ -66,6 +66,7 @@
         <button class="btn sm" type="button" id="zIn" aria-label="Aproximar" data-i18n-label="zIn">+</button>
         <button class="btn sm" type="button" id="zOut" aria-label="Afastar" data-i18n-label="zOut">−</button>
         <button class="btn sm" type="button" id="mDetail" aria-pressed="false" data-i18n="mDetail">Mapa detalhado</button>
+        <button class="btn sm" type="button" id="mGrid" aria-pressed="false" data-i18n="mGrid">Rede elétrica</button>
         <button class="btn sm wideonly" type="button" id="mWide" aria-pressed="false" data-i18n="mWide">Expandir mapa</button>
       </div>
       <canvas id="map" width="880" height="1173" role="img" aria-describedby="mapDesc"></canvas>
@@ -73,6 +74,7 @@
       <p class="small muted" id="mapNote" role="status" hidden></p>
       <p class="small muted" id="mapDesc" data-i18n="mapDesc">O mapa mostra os mesmos postos da lista. Toca num ponto para o abrir na lista; a lista tem toda a informação. Com «Juntar por local», cada local é um círculo com o número de tomadas e o estado delas à volta; aproxima para ver os postos.</p>
       <ul class="legend" id="legend"></ul>
+      <div class="gridlegend" id="gridLegend" hidden></div>
     </section>
   </div>
   <noscript><p class="note">Esta página precisa de JavaScript para procurar postos. / This page needs JavaScript to search chargers.</p>
