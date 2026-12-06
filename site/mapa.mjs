@@ -231,11 +231,13 @@ export async function open(opts) {
     map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; });
   });
   // A tap on a substation, plant or line (not on a site, which has its own
-  // handler) opens what OSM says about it. Lines are thin: a few px of slack.
+  // handler) opens what OSM says about it. Lines are thin: a few px of slack,
+  // more for a finger.
   map.on('click', (e) => {
     if (!powerOn || !map.getLayer('pw-points')) return;
     if (map.queryRenderedFeatures(e.point, { layers: ['sites', 'sites-in', 'locs'] }).length) return;
-    const box = [[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]];
+    const r = window.matchMedia('(pointer: coarse)').matches ? 12 : 6;
+    const box = [[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]];
     const hits = map.queryRenderedFeatures(box, { layers: PW_LAYERS });
     const f = hits.find((h) => h.layer.id === 'pw-points') || hits[0];
     if (!f) return;

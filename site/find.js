@@ -1,6 +1,7 @@
 // "Procurar posto": search, filters, list of sites with one mark per socket,
 // and a canvas map of the same result set. The list is the accessible view;
-// the map never holds information the list lacks.
+// the map never holds information about the sites that the list lacks (the
+// "Rede elétrica" overlay is about the grid, not the sites).
 'use strict';
 (function () {
   var N = window.NAP, el = N.el, t = N.t;
@@ -1199,8 +1200,9 @@
       });
     }).then(function (ctl) {
       gl = ctl; glBusy = false; glView = view.slice(); note.hidden = true;
-      // grid may have been pressed while the map loaded: apply it now.
-      if (grid && !ctl.power(true)) gridMissing(); else gridShow(grid);
+      // grid may have been pressed (on or off) while the map loaded: apply it now.
+      var ok = ctl.power(grid);
+      if (grid && !ok) gridMissing(); else gridShow(grid);
     }).catch(function () {
       glBusy = false; glShow(false); gridShow(false); note.textContent = t('mFail'); drawMap();
     });
