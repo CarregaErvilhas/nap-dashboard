@@ -12,7 +12,7 @@ Analysis of the Portuguese EV charging network. It produces CSVs, a static multi
 | [docs/plan.md](docs/plan.md) | open work |
 
 ## Layout
-- `scripts/` — the pipeline, the checks (`validate_site.py`, `pipeline_guard.py`, `model_parity.py`, `ci_paths.py`), the site helpers and the anomalies agent's deterministic side, plus `extract_enums.py` and `fetch_schemas.sh`. One-time migrations don't stay here once they've run: git keeps them.
+- `scripts/` — the pipeline, the checks (`validate_site.py`, `pipeline_guard.py`, `model_parity.py`, `ci_paths.py`), the site helpers, the deterministic per-OPC anomaly engine (`opc_anomalies.py`) and the weekly insights helpers (`insights_brief.py`, `validate_insights.py`), plus `extract_enums.py` and `fetch_schemas.sh`. One-time migrations don't stay here once they've run: git keeps them.
 - `ohmigo_dataset.py` is the network model; `opc_tariffs.py` is the one NAP↔MOBI.E tariff join; `osm_tags.py` holds the per-site OSM tags and the OSM-vs-NAP rule. Both the model and the site use them.
 - `assets/` — the site's sources (`assets/site/`), outline and basemap JSON, icons, XSD schemas.
 - `brand/` — submodule of `CarregaErvilhas/Brand`, pinned to a release tag: mascots, `install.js`, Nunito, the group page's text. The build needs it (`git submodule update --init`); never edit it here ([docs/site.md](docs/site.md)).
@@ -44,7 +44,7 @@ The order `refresh.yml` runs ([details](docs/pipeline.md)):
 5. `fetch_tracker.sh`, `tracker_sync.py`, `tracker_checks.py` (weekly report)
 6. `archive_history.py`, `explore_history.py`, `explore_years.py` (optional)
 7. `fetch_charger_models.sh`, `charger_photos.py`, `osm_places.py`
-8. `ohmigo_dataset.py` (the network model + `hubs.py`), `hardware_checks.py`, `build_dashboard.py` (renders `site/` via `build_site.py`)
+8. `ohmigo_dataset.py` (the network model + `hubs.py`), `hardware_checks.py`, `opc_anomalies.py` (`--write-reports` on weekly report, plus `insights_brief.py`), `build_dashboard.py` (renders `site/` via `build_site.py`)
 9. `pipeline_guard.py`, `model_parity.py`, `validate_site.py`
 
 In deploy/hourly workflows: `stage_network.py`, `share_pages.py`, `pick_artifact.sh` (`pages.yml`), `network_24h.py` and `site_history.py` (`hourly.yml`), `archive_stats.py`, `explore_history.py`, `explore_years.py`.

@@ -10,6 +10,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xml_safe import safe_parse_xml  # noqa: E402
+from opc_anomalies import expected_power as _ohm_expected  # noqa: E402
 
 XS = 'http://www.w3.org/2001/XMLSchema'
 
@@ -57,18 +58,8 @@ else:
     print('pricing_policy -> all OK')
 
 print('\n=== 2. Declared power vs V x I consistency ===')
-def expected_power(row):
-    v, i, m = row.voltage, row.max_current, row.charging_mode
-    try:
-        v, i = float(v), float(i)
-    except (TypeError, ValueError):
-        return None
-    if m == 'mode3AC3p':
-        return math.sqrt(3) * v * i
-    return v * i
-
 pc = points.dropna(subset=['voltage', 'max_current', 'max_power_w']).copy()
-pc['expected'] = pc.apply(expected_power, axis=1)
+pc['expected'] = pc.apply(lambda r: _ohm_expected(r.voltage, r.max_current, r.charging_mode), axis=1)
 pc['declared'] = pc.max_power_w.astype(float)
 pc['ratio'] = pc.declared / pc.expected
 # >1.25: declared power exceeds the V*I capability -> electrical specs can't both be right

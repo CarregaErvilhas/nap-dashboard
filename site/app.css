@@ -316,6 +316,20 @@ details.fold[open] { padding-bottom: 12px; }
 .finding h4 { margin: 0 0 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
 .finding p { font-size: var(--step--1); margin: 0 0 4px; }
 tr.pick { cursor: pointer; } tr.pick:hover td { background: var(--bg-alt); }
+.op-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.op-bar .field { flex: 1 1 220px; }
+.insight-grid { display: grid; gap: 12px; }
+@media (min-width: 780px) { .insight-grid { grid-template-columns: 1fr 1fr; } }
+.insight { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+.insight-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.insight h3 { margin: 0; font-size: var(--step-0); }
+.insight p { margin: 0; font-size: var(--step--1); }
+.badge { font-size: .74rem; font-weight: 800; border-radius: 6px; padding: 2px 8px; border: 1px solid var(--line); background: var(--bg-alt); color: var(--fg); white-space: nowrap; }
+.badge[data-impact="high"] { border-color: var(--sev-alto); color: var(--sev-alto); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { font-size: .78rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-alt); color: var(--fg); text-decoration: none; cursor: pointer; }
+.chip:hover { border-color: var(--fg); }
+.ev-table { margin: 8px 0 6px; font-size: var(--step--1); }
 
 footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 22px 0 40px; color: var(--muted); font-size: var(--step--1); }
 footer p { max-width: none; }
