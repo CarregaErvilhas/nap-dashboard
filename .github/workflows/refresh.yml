@@ -417,8 +417,9 @@ jobs:
           elif [ -z "$open" ]; then
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$report"
           elif [ "$(gh issue view "$open" --repo "$GITHUB_REPOSITORY" --json body --jq .body)" != "$(cat "$report")" ]; then
+            # O comentário primeiro: se falhar, a descrição fica por mudar e a próxima corrida repete.
+            gh issue comment "$open" --repo "$GITHUB_REPOSITORY" --body "A lista mudou: ver a descrição."
             gh issue edit "$open" --repo "$GITHUB_REPOSITORY" --body-file "$report"
-            gh issue comment "$open" --repo "$GITHUB_REPOSITORY" --body "A lista mudou: ver a descrição, já atualizada."
           fi
       # Aqui o XML já passou o ETL e os três guardas.
       - name: NAP static feed cache key

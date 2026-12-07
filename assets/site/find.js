@@ -1349,7 +1349,7 @@
         n.textContent = F[key].length ? '(' + t('selN', { n: F[key].length }) + ')' : '';
         filter();
       });
-      body.appendChild(el('label', { class: 'chk', 'data-k': search ? opText(x[0], x[1]) : '' }, cb, ' ', x[1]));
+      body.appendChild(el('label', { class: 'chk', 'data-k': search ? opText(x[0], x[2]) : '' }, cb, ' ', x[1]));
     });
     n.textContent = keep.length ? '(' + t('selN', { n: keep.length }) + ')' : '';
   }
@@ -1359,15 +1359,17 @@
     multi('fConn', 'conn', uniq([].concat.apply([], S.map(function (s) { return s.conns; }))).map(pair));
     // O chip MCS só aparece quando há algum local com MCS (incluindo os em construção).
     $('fMcsLi').hidden = !S.some(function (s) { return s.conns.indexOf('MCS') >= 0; });
-    // One entry per operator group; the label is the commonest spelling in the data.
-    var cnt = {};
+    // One entry per operator group; the label is the commonest spelling in the data, and
+    // the search box finds it by any of them.
+    var cnt = {}, spell = {};
     S.forEach(function (s) { var k = s._g, n = s.op || OP_LABEL[k]; if (!k || !n) return; (cnt[k] = cnt[k] || {})[n] = (cnt[k][n] || 0) + 1; });
     opGroup = {};
     Object.keys(cnt).forEach(function (k) {
       var names = Object.keys(cnt[k]).sort(function (a, b) { return cnt[k][b] - cnt[k][a] || a.length - b.length; });
+      spell[k] = names.concat(OP_LABEL[k] || []).join(' ');
       opGroup[k] = OP_LABEL[k] || names[0].replace(/\s+/g, ' ').trim();
     });
-    multi('fOp', 'op', Object.keys(opGroup).sort(function (a, b) { return opGroup[a].localeCompare(opGroup[b], 'pt'); }).map(function (k) { return [k, opGroup[k]]; }), true);
+    multi('fOp', 'op', Object.keys(opGroup).sort(function (a, b) { return opGroup[a].localeCompare(opGroup[b], 'pt'); }).map(function (k) { return [k, opGroup[k], spell[k]]; }), true);
     multi('fRegion', 'region', uniq(S.map(function (s) { return s.region; })).map(function (v) { return [v, t('rg_' + v)]; }));
     multi('fDcv', 'dcv', [['800', t('dcv800')], ['400', t('dcv400')], ['unk', t('dcvUnk')]]);
     multi('fLife', 'life', [['op', t('lifeOp')], ['construction', t('lifeConstruction')], ['planned', t('lifePlanned')], ['disused', t('lifeDisused')]]);
