@@ -441,8 +441,11 @@
         var txt = first.textContent.trim();
         var th = el('th', { scope: 'row', class: 'l' });
         if (!first.querySelector('a') && txt) {
-          var label = /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(txt) && tr.cells[1] ? tr.cells[1].textContent.trim() + ' (' + txt.slice(0, 8) + '…)' : txt;
-          th.appendChild(el('a', { href: 'index.html?q=' + encodeURIComponent(txt) }, label));
+          if (/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(txt)) {
+            th.textContent = tr.cells[1] ? tr.cells[1].textContent.trim() + ' (' + txt.slice(0, 8) + '…)' : txt;
+          } else {
+            th.appendChild(el('a', { href: 'index.html?q=' + encodeURIComponent(txt) }, txt));
+          }
         } else {
           while (first.firstChild) th.appendChild(first.firstChild);
         }

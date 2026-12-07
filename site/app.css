@@ -105,6 +105,7 @@ html[lang^="pt"] [data-lang="en"], html[lang^="en"] [data-lang="pt"] { display: 
 .nav-pop a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .nav-pop a:hover:not([aria-current]) { background: var(--bg-alt); }
 @media (max-width: 420px) { .brand span { font-size: .98rem; } .tools { gap: 4px; } .btn.sm { padding: 4px 9px; } }
+@media (max-width: 350px) { .top .wrap { flex-wrap: wrap; } }
 
 /* ---- page head ---- */
 .hero { padding: 28px 0 18px; }

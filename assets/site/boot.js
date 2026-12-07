@@ -32,10 +32,11 @@ window.NAPAPP = (function () {
   }
   if (typeof window.addEventListener === 'function') {
     window.addEventListener('storage', function (e) {
-      if (e && e.key && e.key !== 'nap-theme' && e.key !== 'nap-vision' && e.key !== 'nap-lang') return;
-      state.theme = get('theme') || 'auto';
-      state.vision = get('vision') || 'default';
-      state.lang = detectLang();
+      var k = e && e.key;
+      if (k && k !== 'nap-theme' && k !== 'nap-vision' && k !== 'nap-lang') return;
+      if (!k || k === 'nap-theme') state.theme = get('theme') || 'auto';
+      if (!k || k === 'nap-vision') state.vision = get('vision') || 'default';
+      if (!k || k === 'nap-lang') state.lang = get('lang') || detectLang();
       apply();
       if (window.NAP && typeof window.NAP.syncState === 'function') window.NAP.syncState();
     });

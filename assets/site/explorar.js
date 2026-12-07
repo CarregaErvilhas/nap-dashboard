@@ -413,7 +413,7 @@
     xs.forEach(function (x) { bins[Math.min(NB - 1, Math.floor(x / STEP + 1e-9))]++; });
     var W = Math.max(320, Math.min(720, box.clientWidth || 640)), Hh = 200, L = 8, B = 28, T = 18, bw = (W - 2 * L) / NB, max = Math.max.apply(null, bins);
     var read = el('p', { class: 'xread small', role: 'status', 'aria-live': 'polite' }, t('xTapChart'));
-    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + Hh, class: 'xchart', role: 'img', 'aria-label': t('pk_' + feeKind) });
+    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + Hh, class: 'xchart', role: 'group', 'aria-label': t('pk_' + feeKind) });
     svg.appendChild(sv('line', { x1: L, x2: W - L, y1: Hh - B, y2: Hh - B, class: 'axis' }));
     bins.forEach(function (n, i) {
       var h = max ? (Hh - B - T) * n / max : 0, x = L + i * bw, a = N.eur(i * STEP), b = i === NB - 1 ? '+' : N.eur((i + 1) * STEP);
@@ -450,7 +450,7 @@
     if (hi === lo) { hi = lo + 1; }
     var step = niceStep(hi - lo, 4); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
     var X = function (i) { return L + (W - L - R) * (n > 1 ? i / (n - 1) : 0); }, Y = function (y) { return T + (Hh - T - B) * (1 - (y - lo) / (hi - lo)); };
-    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + Hh, class: 'xchart', role: 'img', 'aria-label': o.title });
+    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + Hh, class: 'xchart', role: 'group', 'aria-label': o.title });
     for (var g = lo; g <= hi + step / 2; g += step) {
       svg.appendChild(sv('line', { x1: L, x2: W - R, y1: Y(g), y2: Y(g), class: 'grid' }));
       svg.appendChild(sv('text', { x: L - 6, y: Y(g) + 4, class: 'tick', 'text-anchor': 'end' }, o.fmt ? o.fmt(g) : N.nf(g, o.dec)));
@@ -467,19 +467,46 @@
     var last = n - 1; while (last > 0 && ys[last] == null) last--;
     svg.appendChild(sv('circle', { cx: X(last), cy: Y(ys[last]), r: 4, class: 'pt' }));
     var cross = sv('line', { y1: T, y2: Hh - B, class: 'cross', visibility: 'hidden' }), dot = sv('circle', { r: 5, class: 'pt ring', visibility: 'hidden' });
-    var hit = sv('rect', { x: L, y: 0, width: W - L - R, height: Hh, class: 'hit' });
-    function move(e) {
-      var b = svg.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width, i = Math.round((x - L) / (W - L - R) * (n - 1));
+    var hit = sv('rect', {
+      x: L, y: 0, width: W - L - R, height: Hh, class: 'hit',
+      tabindex: '0', role: 'slider', 'aria-label': o.title,
+      'aria-valuemin': '0', 'aria-valuemax': String(n - 1), 'aria-valuenow': String(last),
+      'aria-valuetext': o.xs[last] + ' — ' + show(ys[last])
+    });
+    var kIdx = last;
+    function selectIdx(i, e) {
       i = Math.max(0, Math.min(n - 1, i));
-      if (ys[i] == null) { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); tip(); return; }
+      kIdx = i;
+      if (ys[i] == null) { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); if (e) tip(); return; }
       cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('visibility', 'visible');
       dot.setAttribute('cx', X(i)); dot.setAttribute('cy', Y(ys[i])); dot.setAttribute('visibility', 'visible');
       var parts = [o.xs[i], show(ys[i])].concat(o.extra && o.extra[i] ? [o.extra[i]] : []);
-      read.textContent = parts.join(' — ');
-      tip(e, parts);
+      var msg = parts.join(' — ');
+      read.textContent = msg;
+      hit.setAttribute('aria-valuenow', String(i));
+      hit.setAttribute('aria-valuetext', msg);
+      if (e) tip(e, parts);
+    }
+    function move(e) {
+      var b = svg.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width;
+      selectIdx(Math.round((x - L) / (W - L - R) * (n - 1)), e);
     }
     hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
     hit.addEventListener('pointerleave', function () { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); tip(); });
+    hit.addEventListener('focus', function () { selectIdx(kIdx, null); });
+    hit.addEventListener('keydown', function (e) {
+      var next = kIdx;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = kIdx - 1;
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = kIdx + 1;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = n - 1;
+      else return;
+      e.preventDefault();
+      var stepDir = next < kIdx ? -1 : 1;
+      next = Math.max(0, Math.min(n - 1, next));
+      while (next >= 0 && next < n && ys[next] == null) next += stepDir;
+      if (next >= 0 && next < n && ys[next] != null) selectIdx(next, null);
+    });
     svg.appendChild(cross); svg.appendChild(dot); svg.appendChild(hit);
     box.appendChild(read);
     box.appendChild(svg);
