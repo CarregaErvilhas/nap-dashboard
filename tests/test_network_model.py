@@ -13,7 +13,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
 import opc_tariffs  # noqa: E402
-from osm_tags import evse_sites, osm_by_code, resolve, sane_osm  # noqa: E402
+from osm_tags import evse_sites, osm_by_code, resolve, sane_osm, site_name  # noqa: E402
 
 HEADER = 'ID;UID_TOMADA;TIPO_TARIFARIO;TIPO_TARIFA;TARIFA;NIVELTENSAO'
 ROWS = [
@@ -106,6 +106,19 @@ class Resolve(unittest.TestCase):
         self.assertTrue(sane_osm('v', 500, 300000))       # the NAP's value is the absurd one
         self.assertFalse(sane_osm('a', True, 32))         # a boolean is not a number
         self.assertFalse(sane_osm('kw', float('nan'), 50))
+
+
+class SiteName(unittest.TestCase):
+    def test_osm_fills_in_for_a_code_or_nothing(self):
+        for nap in ('A0107PL0001', '', ' ', None, float('nan')):
+            self.assertEqual(site_name(nap, 'A0107PL0001', 'Maxmat Tapada das Mercês'), 'Maxmat Tapada das Mercês')
+
+    def test_the_operators_own_name_wins(self):
+        self.assertEqual(site_name('Galp - Ikea', 'LRS-00115', 'LRS-000115…120'), 'Galp - Ikea')
+
+    def test_no_osm_name_keeps_the_naps(self):
+        self.assertEqual(site_name('LRS-00115', 'LRS-00115', None), 'LRS-00115')
+        self.assertIsNone(site_name(None, 'LRS-00115', None))
 
 
 class OsmElement(unittest.TestCase):

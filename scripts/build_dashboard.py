@@ -294,9 +294,10 @@ for _, s in S.iterrows():
     except (TypeError, ValueError):
         continue
     om = osm_by_site.get(ext, {})
+    _m = model_by_code.get(ext) or {}
     rec = {
         'ext': ext,
-        'name': s['name'],
+        'name': osm_tags.site_name(s['name'], ext, (_m.get('osm') or {}).get('name')),
         'city': s.city,
         'op': s.operator_name,
         'region': s.region,
@@ -313,7 +314,6 @@ for _, s in S.iterrows():
     # The position is the network model's: OSM's, mapped on site, whenever the
     # site is linked to an OSM element. Past OSM_DIVERGE_KM from what the NAP
     # declares, the detail says so.
-    _m = model_by_code.get(ext) or {}
     if _m:
         rec['lat'], rec['lon'] = _m['lat'], _m['lon']
     if 'napLat' in _m:
