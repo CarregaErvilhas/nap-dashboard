@@ -397,6 +397,30 @@ jobs:
       # e teste do estado ao vivo (applyLive) em node.
       - name: Validate site
         run: python3 scripts/validate_site.py
+      # Operadores novos ou renomeados que o filtro do Procurar separa do resto.
+      # Nunca trava a publicação: mantém uma issue aberta enquanto houver casos,
+      # comenta quando a lista muda e fecha-a quando fica vazia.
+      - name: Operator names (Procurar's filter)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/operator_names.py
+          report=data/operator_names.md
+          title="Operadores por juntar no filtro do Procurar"
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --app github-actions \
+                   --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ ! -s "$report" ]; then
+            if [ -n "$open" ]; then
+              gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "Já não há casos por rever."
+            fi
+          elif [ -z "$open" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$report"
+          elif [ "$(gh issue view "$open" --repo "$GITHUB_REPOSITORY" --json body --jq .body)" != "$(cat "$report")" ]; then
+            # O comentário primeiro: se falhar, a descrição fica por mudar e a próxima corrida repete.
+            gh issue comment "$open" --repo "$GITHUB_REPOSITORY" --body "A lista mudou: ver a descrição."
+            gh issue edit "$open" --repo "$GITHUB_REPOSITORY" --body-file "$report"
+          fi
       # Aqui o XML já passou o ETL e os três guardas.
       - name: NAP static feed cache key
         id: nap-static-key
