@@ -29,6 +29,9 @@ REVIEWED = {
     'truekare': 'only under construction, no namesake in the NAP',
     'unknown': 'what OSM has where nobody knows the operator',
 }
+# NAP codes that really are several operators: code -> the entries (find.js keys)
+# checked. Another name under the same code is reported again.
+REVIEWED_SPLIT = {}
 # First words too common to suggest that two names are the same operator.
 GENERIC = {'energia', 'green', 'mobi', 'mobilidade', 'municipio', 'parques', 'via'}
 
@@ -52,7 +55,7 @@ def first_word(name):
     return w[0] if w and len(w[0]) >= 3 and w[0] not in GENERIC else None
 
 
-def findings(sites, keys, reviewed=REVIEWED):
+def findings(sites, keys, reviewed=REVIEWED, reviewed_split=REVIEWED_SPLIT):
     """(split, empty, orphan): NAP code -> its entries' names; names of an entry
     with no NAP site -> likely NAP names; NAP codes of sites with no entry."""
     names, in_nap = defaultdict(set), set()
@@ -69,13 +72,15 @@ def findings(sites, keys, reviewed=REVIEWED):
         in_nap.add(k)
         if code:
             by_code[code].add(k)
-    split = {c: sorted(min(names[k] or {k}) for k in ks) for c, ks in by_code.items() if len(ks) > 1}
+    names = dict(names)  # a lookup must not add entries from here on
+    split = {c: sorted(min(names.get(k, {k})) for k in ks) for c, ks in by_code.items()
+             if len(ks) > 1 and not ks <= set(reviewed_split.get(c, ()))}
     empty = {}
     for k in names:
         if k and k not in in_nap and k not in reviewed:
             words = {first_word(n) for n in names[k]} - {None}
             empty[min(names[k])] = sorted(
-                min(names[o]) for o in in_nap if names[o] and words & {first_word(n) for n in names[o]})
+                min(names[o]) for o in in_nap if o in names and words & {first_word(n) for n in names[o]})
     return split, empty, sorted(orphan)
 
 
@@ -90,7 +95,8 @@ def report(split, empty, orphan):
         return ''
     out = ['Operadores novos ou renomeados que o filtro «Operador» do Procurar não junta. '
            'Se for o mesmo operador, acrescentar o nome a `OP_ALIAS` em `assets/site/find.js`; '
-           'se não for, a `REVIEWED` em `scripts/operator_names.py`, com o motivo.']
+           'se não for, a `REVIEWED` (ou `REVIEWED_SPLIT`, para um código com vários operadores) '
+           'em `scripts/operator_names.py`, com o motivo.']
     if split:
         out += ['', '### Um código do NAP, várias opções no filtro', '']
         out += [f'- {code(c)}: ' + ', '.join(map(code, split[c])) for c in sorted(split)]

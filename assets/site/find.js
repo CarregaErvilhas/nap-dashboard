@@ -209,7 +209,7 @@
   // Words people type for an operator that the NAP name does not contain.
   var OP_WORDS = [['tesla', 'suc supercharger supercharging destination'],
                   ['continente', 'plug charge plugandcharge pnc cnt modelo'],
-                  ['galp', 'galpgeste galp power'], ['edp', 'edp comercial'], ['ionity', 'ionity gmbh'], ['moeve', 'cepsa']];
+                  ['galp', 'galpgeste galp power'], ['edp', 'edp comercial'], ['ionity', 'ionity gmbh'], ['moeve', 'moeve cepsa']];
   function words(q) { return norm(q).replace(/&/g, ' ').split(/[^a-z0-9]+/).filter(function (w) { return w && w !== 'and' && w !== 'e'; }); }
   function lev1(a, b) {  // true when a and b differ by at most one edit
     if (a === b) return true;
@@ -1361,7 +1361,7 @@
     $('fMcsLi').hidden = !S.some(function (s) { return s.conns.indexOf('MCS') >= 0; });
     // One entry per operator group; the label is the commonest spelling in the data.
     var cnt = {};
-    S.forEach(function (s) { if (!s.op) return; var k = s._g; (cnt[k] = cnt[k] || {})[s.op] = ((cnt[k] || {})[s.op] || 0) + 1; });
+    S.forEach(function (s) { var k = s._g, n = s.op || OP_LABEL[k]; if (!k || !n) return; (cnt[k] = cnt[k] || {})[n] = (cnt[k][n] || 0) + 1; });
     opGroup = {};
     Object.keys(cnt).forEach(function (k) {
       var names = Object.keys(cnt[k]).sort(function (a, b) { return cnt[k][b] - cnt[k][a] || a.length - b.length; });

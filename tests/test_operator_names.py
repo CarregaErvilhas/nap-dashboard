@@ -35,6 +35,16 @@ class OperatorNames(unittest.TestCase):
         split, _, _ = self.find(nap('Velha Marca', 'XYZ-1'), nap('Nova Marca, Lda', 'XYZ-2'))
         self.assertEqual(split, {'XYZ': ['Nova Marca, Lda', 'Velha Marca']})
 
+    def test_reviewed_split_covers_only_the_names_checked(self):
+        sites = [nap('Um', 'XYZ-1'), nap('Dois', 'XYZ-2')]
+        ok = {'XYZ': {'um', 'dois'}}
+        self.assertEqual(on.findings(sites, ['um', 'dois'], {}, ok)[0], {})
+        sites.append(nap('Três', 'XYZ-3'))
+        self.assertEqual(on.findings(sites, ['um', 'dois', 'tres'], {}, ok)[0], {'XYZ': ['Dois', 'Três', 'Um']})
+
+    def test_entry_whose_sites_have_no_name(self):
+        self.assertEqual(self.find(nap(None, 'CNT-1'), osm('Outra')), ({}, {'Outra': []}, []))
+
     def test_brand_with_nothing_in_the_nap(self):
         _, empty, _ = self.find(nap('Faísca Serviços de Energia', 'FSC-1'), osm('Faísca'), osm('Outra'), osm('OK'))
         self.assertEqual(empty, {'Faísca': ['Faísca Serviços de Energia'], 'Outra': []})
