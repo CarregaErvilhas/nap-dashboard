@@ -29,6 +29,8 @@ The order is in [AGENTS.md](../AGENTS.md#pipeline-order). `scripts/network_news.
 
 `scripts/pipeline_guard.py` travará o commit se um upstream mudar o formato e o pipeline produzir dados absurdos sem rebentar (limiares mínimos para sites/pontos/join/DGEG/registo) — falha o job e o site online fica no último bom.
 
+`scripts/operator_names.py` looks for operators that Procurar's filter splits or leaves empty, as new ones appear or are renamed. It runs `find.js`'s own grouping (the `<operator-names>` block) over `site/data/sites.json` and reports three cases: one NAP code under two or more entries, an entry with only sites that are not in the NAP (picking it lists nothing by default), and NAP sites with no operator that no entry takes. It never blocks a publish: `refresh.yml` keeps one issue open while there are cases, comments when the list changes and closes it when it is empty. To settle a case, add the name to `OP_ALIAS` in `assets/site/find.js` (same operator) or to `REVIEWED` in the script, with the reason (really separate).
+
 ## NAP-only rules (`nap_static_checks.py`)
 
 `scripts/nap_static_checks.py` runs the rules on the static NAP alone. Two were mined from the tracker's classes: 750/600 V on a DC connector (legacy placeholder; tracker class 750 → 500 V) and `mode3AC3p` with single-phase voltage and < 11 kW (tracker class `mode3AC3p` → `mode2AC1p`). Two need no adjudication: a DC connector with no voltage, and a voltage above 1500 V, where low voltage ends for DC. They live outside `tracker_checks.py` so they still run when the tracker fetch fails. Writes `data/nap_static_findings.csv` + `.md` (errors.md item 8, subsections 8a–8d, one fixed letter per rule); `build_dashboard.py` imports `findings()` for the item-8 counts.

@@ -178,19 +178,38 @@
   var LOCS = {}, openLoc = null;
   var here = null, shown = PAGE, result = [], listed = [], openExt = null, liveRes = null, dirty = false, opGroup = {};
   var $ = function (id) { return document.getElementById(id); };
+  // <operator-names> scripts/operator_names.py runs this block as it is: keep it free of the DOM.
   var norm = function (s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
 
   // The NAP spells one operator many ways ("Atlante Infra Portugal, S.A" / "... S.A." / "Atlante").
   // Group by name without accents, punctuation and legal suffixes; show the commonest spelling.
-  var OP_ALIAS = { atlante: 'atlante infra portugal', 'galp gest': 'galpgeste' };
+  // OSM (sites under construction) uses the brand where the NAP has the legal name: without the
+  // alias the brand is an entry of its own, with nothing in service under it.
+  var OP_ALIAS = {
+    atlante: 'atlante infra portugal', 'atlante portugal': 'atlante infra portugal', 'galp gest': 'galpgeste',
+    'galp power opc': 'galp power', 'modelo continente hipermercados': 'continente', edp: 'edp comercial',
+    'repsol portuguesa': 'repsol', 'ionity gmbh': 'ionity', 'prio e mobility solutions': 'prio e', cepsa: 'moeve',
+    'dte instalacoes especiais': 'dte', 'helexia ii energy services': 'helexia ii', 'klc servicos': 'klc',
+    'wenea services spain s l': 'wenea services', 'emacom telecomunicacoes da madeira': 'emacom',
+    'ecoinside solucoes em ecoeficiencia e sustentabilidade': 'ecoinside',
+    'segma servicos de engenharia gestao e manutencao': 'segma',
+    'emel empresa municipal de mobilidade e estacionamento de lisboa e m': 'emel',
+    'loule concelho global em': 'loule concelho global', 'acciona recarga portugal': 'acciona',
+    mobiletric: 'galp mobiletric', 'circuitos de inovacao': 'circuitos energy solutions', 'bbg energia': 'morenergy'
+  };
+  // Where the commonest spelling is not the name people look for.
+  var OP_LABEL = { continente: 'Continente' };
   function opKey(n) {
     var k = norm(n).replace(/[^a-z0-9]+/g, ' ').replace(/\b(lda|s a|sa|ltd|unipessoal|sociedade)\b/g, ' ').replace(/\s+/g, ' ').trim();
     return (OP_ALIAS[k] || k).replace(/ /g, '');  // "HighGreenPower" = "High Green Power"
   }
+  // The NAP leaves the operator out of part of Continente's sites: their id still says CNT.
+  function opOf(s) { return s.op ? opKey(s.op) : /^CNT-/.test(s.oop || '') ? 'continente' : ''; }
+  // </operator-names>
   // Words people type for an operator that the NAP name does not contain.
   var OP_WORDS = [['tesla', 'suc supercharger supercharging destination'],
                   ['continente', 'plug charge plugandcharge pnc cnt modelo'],
-                  ['galp', 'galpgeste galp power'], ['edp', 'edp comercial'], ['ionity', 'ionity gmbh']];
+                  ['galp', 'galpgeste galp power'], ['edp', 'edp comercial'], ['ionity', 'ionity gmbh'], ['moeve', 'cepsa']];
   function words(q) { return norm(q).replace(/&/g, ' ').split(/[^a-z0-9]+/).filter(function (w) { return w && w !== 'and' && w !== 'e'; }); }
   function lev1(a, b) {  // true when a and b differ by at most one edit
     if (a === b) return true;
@@ -1342,11 +1361,11 @@
     $('fMcsLi').hidden = !S.some(function (s) { return s.conns.indexOf('MCS') >= 0; });
     // One entry per operator group; the label is the commonest spelling in the data.
     var cnt = {};
-    S.forEach(function (s) { if (!s.op) return; var k = opKey(s.op); s._g = k; (cnt[k] = cnt[k] || {})[s.op] = ((cnt[k] || {})[s.op] || 0) + 1; });
+    S.forEach(function (s) { if (!s.op) return; var k = s._g; (cnt[k] = cnt[k] || {})[s.op] = ((cnt[k] || {})[s.op] || 0) + 1; });
     opGroup = {};
     Object.keys(cnt).forEach(function (k) {
       var names = Object.keys(cnt[k]).sort(function (a, b) { return cnt[k][b] - cnt[k][a] || a.length - b.length; });
-      opGroup[k] = names[0].replace(/\s+/g, ' ').trim();
+      opGroup[k] = OP_LABEL[k] || names[0].replace(/\s+/g, ' ').trim();
     });
     multi('fOp', 'op', Object.keys(opGroup).sort(function (a, b) { return opGroup[a].localeCompare(opGroup[b], 'pt'); }).map(function (k) { return [k, opGroup[k]]; }), true);
     multi('fRegion', 'region', uniq(S.map(function (s) { return s.region; })).map(function (v) { return [v, t('rg_' + v)]; }));
@@ -1407,7 +1426,7 @@
       S = d.sites; LOCS = d.locs || {};
       // A location's name finds its sites, also the ones named only by their code.
       var ln = function (k) { var L = k && LOCS[k]; return L ? [L.n, L.en, L.a].filter(Boolean).join(' ') : ''; };
-      S.forEach(function (s) { s._k = norm([s.name, s.ext, s.city, s.op, s.osm_op, ln(s.sa), ln(s.hub)].concat(s.hw || [], s.old || [], s.codes || []).join(' ')); s._g = s.op ? opKey(s.op) : ''; });
+      S.forEach(function (s) { s._g = opOf(s); s._k = norm([s.name, s.ext, s.city, s.op || s._g, s.osm_op, ln(s.sa), ln(s.hub)].concat(s.hw || [], s.old || [], s.codes || []).join(' ')); });
       options(); filter();
       if (posto) {
         // A NAP site first; then a site under construction whose name or ref on
