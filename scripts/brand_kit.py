@@ -64,7 +64,7 @@ def _mate(site):
         out.append(f'          <p class="mate-note">{_spans(site["note"])}</p>')
     out.append('          <p class="mate-links">')
     if site['id'] == SELF:
-        out.append(f'            <span class="here" aria-current="page">{_spans(labels["here"])}</span>')
+        out.append(f'            <span class="here">{_spans(labels["here"])}</span>')
     elif site['url']:
         out.append('            ' + _link(site['url'], 'btn primary', f'{_spans(labels["open"])} →'))
     icon = f'<svg class="g-ico" viewBox="0 0 24 24" aria-hidden="true">{_LOCK if private else _CODE}</svg>'

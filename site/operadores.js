@@ -46,6 +46,7 @@
     sev_CRÍTICO: 'Crítico', sev_ALTO: 'Alto', sev_MÉDIO: 'Médio', sev_BAIXO: 'Baixo',
     back: 'Voltar à tabela resumo',
     colSite: 'Posto', colSocket: 'Tomada', colDetail: 'Detalhe',
+    sortDesc: 'Ordenável', sortSorted: 'Ordenado por {col}, {dir}, {n} operadores', sortAsc: 'crescente', sortDsc: 'decrescente',
     unit_conn: 'conectores', unit_point: 'tomadas', unit_site: 'locais',
     // Rule titles & descriptions (PT)
     rt_ohm_over: 'Potência declarada acima da física (sobre-declaração)',
@@ -151,6 +152,7 @@
     sev_CRÍTICO: 'Critical', sev_ALTO: 'High', sev_MÉDIO: 'Medium', sev_BAIXO: 'Low',
     back: 'Back to the summary table',
     colSite: 'Site', colSocket: 'Socket', colDetail: 'Detail',
+    sortDesc: 'Sortable', sortSorted: 'Sorted by {col}, {dir}, {n} operators', sortAsc: 'ascending', sortDsc: 'descending',
     unit_conn: 'connectors', unit_point: 'sockets', unit_site: 'sites',
     // Rule titles & descriptions (EN)
     rt_ohm_over: 'Declared power exceeds physics (over-declared)',
@@ -247,10 +249,10 @@
       var body = pt ? x.body_pt : x.body_en;
       var chips = [];
       (x.opcs || []).forEach(function (oid) {
-        chips.push(el('button', { type: 'button', class: 'chip', onclick: function () { pick(oid, true); } }, oid));
+        chips.push(el('button', { type: 'button', class: 'chip chip-op', onclick: function () { pick(oid, true); } }, oid));
       });
       (x.sites || []).forEach(function (sid) {
-        chips.push(el('a', { class: 'chip', href: './?posto=' + encodeURIComponent(sid) }, sid));
+        chips.push(el('a', { class: 'chip chip-link', href: './?posto=' + encodeURIComponent(sid) }, sid + ' →'));
       });
       return el('article', { class: 'insight' },
         el('div', { class: 'insight-head' },
@@ -295,28 +297,64 @@
     return (o.findings || []).filter(function (f) { return f.src === src; });
   }
 
+  var summaryState = null;
   function table(src) {
     var cut = !!R.findings_omitted;
     var cols = [['id', 'cOp'], ['sites', 'cSites'], ['points', 'cPts'], ['imp', 'cImp'], ['sus', 'cSus'], ['n', 'cFind']];
+    var compareRows = function (a, b) {
+      var x = a[sort.k], y = b[sort.k];
+      if (x == null) x = -1;
+      if (y == null) y = -1;
+      return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sort.dir || b.sus - a.sus;
+    };
     var rows = R.opcs.map(function (o) {
       var fs = filterFindings(o, src);
       return Object.assign({}, o, { n: cut ? null : fs.length });
     }).filter(function (o) {
       return !src || cut || o.n > 0;
-    }).sort(function (a, b) {
-      var x = a[sort.k], y = b[sort.k];
-      if (x == null) x = -1;
-      if (y == null) y = -1;
-      return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sort.dir || b.sus - a.sus;
+    }).toSorted(compareRows);
+    var status = el('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
+    var ths = cols.map(function (c) {
+      var btn = el('button', {
+        type: 'button', 'aria-description': t('sortDesc'),
+        onclick: function () {
+          sort = { k: c[0], dir: sort.k === c[0] ? -sort.dir : (c[0] === 'id' ? 1 : -1) };
+          reorderSummary(c);
+        }
+      }, t(c[1]));
+      return el('th', { scope: 'col', 'aria-sort': sort.k === c[0] ? (sort.dir > 0 ? 'ascending' : 'descending') : null }, btn);
     });
-    return el('div', { class: 'card' }, el('div', { class: 'scroll', tabindex: '0', role: 'group', 'aria-label': t('tSummary', { n: rows.length }) },
-      el('table', null, el('caption', null, t('tSummary', { n: rows.length })),
-        el('thead', null, el('tr', null, cols.map(function (c) {
-          return el('th', { scope: 'col', 'aria-sort': sort.k === c[0] ? (sort.dir > 0 ? 'ascending' : 'descending') : null },
-            el('button', { type: 'button', onclick: function () { sort = { k: c[0], dir: sort.k === c[0] ? -sort.dir : (c[0] === 'id' ? 1 : -1) }; view(); } }, t(c[1]))); }))),
-        el('tbody', null, rows.map(function (o) {
-          return el('tr', null, el('th', { scope: 'row', class: 'l' }, el('a', { href: '#opc-' + encodeURIComponent(o.id), onclick: function (e) { e.preventDefault(); pick(o.id, true); } }, o.id), ' ', o.name),
-            el('td', null, N.nf(o.sites)), el('td', null, N.nf(o.points)), el('td', null, N.nf(o.imp)), el('td', null, N.nf(o.sus)), el('td', null, o.n == null ? '—' : o.n)); })))));
+    var trs = rows.map(function (o) {
+      var tr = el('tr', null,
+        el('th', { scope: 'row', class: 'l' }, el('a', { href: '#opc-' + encodeURIComponent(o.id), onclick: function (e) { e.preventDefault(); pick(o.id, true); } }, o.id), ' ', o.name),
+        el('td', null, N.nf(o.sites)), el('td', null, N.nf(o.points)), el('td', null, N.nf(o.imp)), el('td', null, N.nf(o.sus)), el('td', null, o.n == null ? '—' : o.n));
+      tr._row = o;
+      return tr;
+    });
+    var tbody = el('tbody', null, trs);
+    var wrap = el('div', { class: 'card' },
+      status,
+      el('div', { class: 'scroll', tabindex: '0', role: 'group', 'aria-label': t('tSummary', { n: rows.length }) },
+        el('table', null, el('caption', null, t('tSummary', { n: rows.length })),
+          el('thead', null, el('tr', null, ths)),
+          tbody)));
+    summaryState = { src: src, wrap: wrap, tbody: tbody, ths: ths, cols: cols, status: status, trs: trs };
+    function reorderSummary(col) {
+      var dirName = sort.dir > 0 ? 'ascending' : 'descending';
+      summaryState.ths.forEach(function (th, i) {
+        if (summaryState.cols[i][0] === sort.k) th.setAttribute('aria-sort', dirName);
+        else th.removeAttribute('aria-sort');
+      });
+      summaryState.trs.toSorted(function (ra, rb) { return compareRows(ra._row, rb._row); }).forEach(function (tr) {
+        summaryState.tbody.appendChild(tr);
+      });
+      summaryState.status.textContent = t('sortSorted', {
+        col: t(col[1]),
+        dir: sort.dir > 0 ? t('sortAsc') : t('sortDsc'),
+        n: N.nf(summaryState.trs.length)
+      });
+    }
+    return wrap;
   }
 
   function renderFinding(x) {
@@ -348,7 +386,7 @@
   }
 
   function one(o, src) {
-    var f = filterFindings(o, src).slice().sort(function (a, b) { return ORDER.indexOf(a.sev) - ORDER.indexOf(b.sev); });
+    var f = filterFindings(o, src).toSorted(function (a, b) { return ORDER.indexOf(a.sev) - ORDER.indexOf(b.sev); });
     var detHref = (R.details_url || R.url) + '#' + (o.anchor || 'opc-' + encodeURIComponent(o.id));
     return el('div', { class: 'card' },
       el('h3', null, o.id + ' ' + o.name),
@@ -370,7 +408,7 @@
       (R.findings_omitted ? ' ' + t('repCut') : '');
 
     var sel = $('opSel'), cur = sel.value;
-    if (sel.options.length < 2) R.opcs.slice().sort(function (a, b) { return a.id.localeCompare(b.id); }).forEach(function (o) {
+    if (sel.options.length < 2) R.opcs.toSorted(function (a, b) { return a.id.localeCompare(b.id); }).forEach(function (o) {
       sel.appendChild(el('option', { value: o.id }, o.id + ' ' + o.name));
     });
     sel.value = cur;

@@ -93,7 +93,7 @@
     bars('cOpSites', 'cOpSites', desc(D.op_sites));
     bars('cOpPts', 'cOpPts', desc(D.op_pts));
     bars('cOccPw', 'cOccPw', D.occ_pw.map(function (x) { return [N.pwLabel(x.c), x.occ]; }), 1, ' %');
-    bars('cOccOp', 'cOccOp', D.occ_op.slice().sort(function (a, b) { return (b.occ || 0) - (a.occ || 0); }).map(function (x) { return [x.op, x.occ]; }), 1, ' %');
+    bars('cOccOp', 'cOccOp', D.occ_op.toSorted(function (a, b) { return (b.occ || 0) - (a.occ || 0); }).map(function (x) { return [x.op, x.occ]; }), 1, ' %');
     bars('cPriceOp', 'cPriceOp', desc(D.price_op), 2, '', 2);
     var sts = N.STATUSES.filter(function (s) { return D.status[s]; });
     N.clear($('cStatusPw')).appendChild(el('table', null, el('caption', null, t('cStatusPw')),
@@ -384,46 +384,76 @@
     }
   }
 
-  // ---- one section at a time ----
+  // ---- uma secção de cada vez (hidden="until-found" mantém Ctrl+F ativo) ----
   var main = $('main'), nav = document.querySelector('.subnav');
   function show(id, scroll) {
     var links = [].slice.call(nav.querySelectorAll('a')).filter(function (a) { return !a.hidden; });
     var ids = links.map(function (a) { return a.getAttribute('href').slice(1); });
     if (ids.indexOf(id) < 0) id = ids[0];
     main.classList.toggle('all', id === 'tudo');
-    document.querySelectorAll('section.block').forEach(function (s) { s.classList.toggle('on', s.id === id); });
+    document.querySelectorAll('section.block').forEach(function (s) {
+      s.hidden = (id === 'tudo' || s.id === id) ? false : 'until-found';
+    });
     links.forEach(function (a, i) { if (ids[i] === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     if (!scroll) return;
-    // Further down the page than the tab bar: bring the new section's start under it.
+    // Mais abaixo do que a barra de separadores: traz o início da secção para baixo dela.
     var top = $('tabsTop').getBoundingClientRect().top + window.scrollY - document.querySelector('.top').offsetHeight;
     if (window.scrollY > top) window.scrollTo(0, top);
   }
   main.classList.add('tabbed');
+  document.querySelectorAll('section.block').forEach(function (s) {
+    s.addEventListener('beforematch', function () {
+      show(s.id, false);
+      try { history.replaceState(null, '', '#' + s.id); } catch (e) {}
+    });
+  });
   show(location.hash.slice(1), false);
   window.addEventListener('hashchange', function () { show(location.hash.slice(1), true); });
 
-  // The pipeline's panels arrive as flat HTML. Histórico: each numbered study
-  // becomes a <details>, so the section opens as a list of five titles.
+  // Os painéis vêm em HTML plano. Histórico: cada estudo vira <details> sem <h3> dentro de <summary>.
   document.querySelectorAll('#historico [data-lang]').forEach(function (box) {
     var cur = null;
     [].slice.call(box.childNodes).forEach(function (n) {
       if (n.nodeType === 1 && n.tagName === 'H3') {
         cur = el('details', { class: 'fold' });
         box.insertBefore(cur, n);
-        cur.appendChild(el('summary', null, n));
+        var title = el('span', { class: 'fold-t' });
+        while (n.firstChild) title.appendChild(n.firstChild);
+        cur.appendChild(el('summary', null, title));
+        n.remove();
       } else if (cur) cur.appendChild(n);
     });
   });
-  // The weekly growth table comes oldest first; show the latest week on top.
+  // A tabela semanal vem do mais antigo para o mais recente; mostra a última semana no topo.
   document.querySelectorAll('#historico table.hist').forEach(function (tb) {
     var th = tb.querySelector('th'), body = tb.tBodies[0];
     if (!th || !body || !/^(semana|week)$/i.test(th.textContent.trim())) return;
     [].slice.call(body.rows).reverse().forEach(function (r) { body.appendChild(r); });
   });
-  // Hubs: the first 10 of the table, the rest behind a button.
+  // Hubs: envolve em .scroll acessível, promove a 1.ª coluna a <th scope="row"> com ligação e limita aos 10 primeiros.
   var HUBS = { pt: ['Mostrar os {n} hubs', 'Mostrar só os 10 primeiros'], en: ['Show all {n} hubs', 'Show only the first 10'] };
   document.querySelectorAll('#hubs [data-lang]').forEach(function (box) {
     var table = box.querySelector('table'), n = table ? table.querySelectorAll('tr').length - 1 : 0;
+    if (table) {
+      Array.prototype.forEach.call(table.querySelectorAll('tbody tr'), function (tr) {
+        var first = tr.cells && tr.cells[0];
+        if (!first) return;
+        var txt = first.textContent.trim();
+        var th = el('th', { scope: 'row', class: 'l' });
+        if (!first.querySelector('a') && txt) {
+          var label = /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(txt) && tr.cells[1] ? tr.cells[1].textContent.trim() + ' (' + txt.slice(0, 8) + '…)' : txt;
+          th.appendChild(el('a', { href: 'index.html?q=' + encodeURIComponent(txt) }, label));
+        } else {
+          while (first.firstChild) th.appendChild(first.firstChild);
+        }
+        tr.replaceChild(th, first);
+      });
+      if (!table.parentElement.classList.contains('scroll')) {
+        var wrapScroll = el('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': t('hHubs') });
+        table.parentNode.insertBefore(wrapScroll, table);
+        wrapScroll.appendChild(table);
+      }
+    }
     if (n <= 10) return;
     var txt = HUBS[box.getAttribute('data-lang')] || HUBS.pt;
     var btn = el('button', { class: 'btn sm', type: 'button', 'aria-expanded': 'false', onclick: function () {

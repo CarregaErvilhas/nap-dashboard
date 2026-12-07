@@ -1,14 +1,18 @@
 /* "Explorar": only what app.css doesn't have. Colours come from its variables,
    so theme, colour-blind and high-contrast modes carry over. */
-.xbar { position: sticky; top: 56px; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 0; margin-top: 12px; display: grid; gap: 8px; }
-.xbar-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.xbar { position: sticky; top: 56px; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--ctl-line); padding: 8px 0; margin-top: 12px; display: grid; gap: 6px; }
+.xbar-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
 .xbar-l { font-weight: 800; font-size: var(--step--1); }
 .xsel { margin: 0; font-weight: 700; max-width: none; }
 .xchips { margin: 0; }
-.xchip { font: inherit; font-size: var(--step--1); font-weight: 700; min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--ink-soft); color: var(--fg); cursor: pointer; }
+.xchip { font: inherit; font-size: var(--step--1); font-weight: 700; min-height: var(--target); padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--ink-soft); color: var(--fg); cursor: pointer; }
 .xchip:hover { background: var(--ink); color: var(--on-ink); }
 #reset { margin-left: auto; }
-@media (max-width: 759px) { .xbar { position: static; } }
+@media (max-width: 759px) {
+  .xbar { padding: 6px 0; }
+  .xbar-row:first-child .seg { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; }
+  .xbar-row:first-child .btn.sm { white-space: nowrap; }
+}
 
 .xkpis { margin-bottom: var(--gap); }
 @media (min-width: 980px) { .xkpis { grid-template-columns: repeat(6, 1fr); } }
@@ -22,7 +26,7 @@
 .xleg.dim, .xrow.dim { color: var(--muted); }
 .xrow.dim .fill { opacity: .55; }
 .xlegend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.xleg { font: inherit; font-size: var(--step--1); display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; font-variant-numeric: tabular-nums; }
+.xleg { font: inherit; font-size: var(--step--1); display: inline-flex; align-items: center; gap: 8px; min-height: var(--target); padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--ctl-line); background: var(--card); color: var(--fg); cursor: pointer; font-variant-numeric: tabular-nums; }
 .xleg:hover, .xleg[aria-pressed="true"] { border-color: var(--fg); }
 .xleg[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--fg); }
 
@@ -32,11 +36,11 @@
 .xwide { margin-top: var(--gap); }
 .xfind { min-height: 40px !important; margin-bottom: 8px; }
 .xrows { list-style: none; margin: 0; padding: 0; }
-.xrow { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "lb vl" "tr ex"; gap: 2px 10px; align-items: center; padding: 6px 8px; border-radius: var(--r-s); font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+.xrow { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "lb vl" "tr ex"; gap: 2px 10px; align-items: center; min-height: var(--target); padding: 6px 8px; border-radius: var(--r-s); font-size: var(--step--1); font-variant-numeric: tabular-nums; }
 .xrow:hover { background: var(--bg-alt); }
 .xrow:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
 .xrow[aria-pressed="true"] { background: var(--ink-soft); box-shadow: inset 3px 0 0 var(--ink); }
-.xrow .lb { grid-area: lb; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xrow .lb { grid-area: lb; font-weight: 700; overflow-wrap: anywhere; }
 .xrow .vl { grid-area: vl; font-weight: 800; text-align: right; white-space: nowrap; }
 .xrow .ex { grid-area: ex; text-align: right; font-size: .78rem; white-space: nowrap; min-width: 4.5em; }
 .xrow .track { grid-area: tr; background: var(--track); border-radius: 4px; height: 8px; overflow: hidden; }
@@ -65,8 +69,12 @@
 .xchart .mark { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 3; }
 .xchart .hit { fill: transparent; touch-action: pan-y; }
 .xtable { margin-top: 6px; font-size: var(--step--1); }
-.xtable summary { cursor: pointer; color: var(--muted); min-height: 36px; display: inline-flex; align-items: center; }
+.xtable summary { cursor: pointer; color: var(--muted); min-height: var(--target); display: inline-flex; align-items: center; }
 .xtable .scroll { max-height: 260px; overflow-y: auto; }
+.xread { background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--r-s); padding: 6px 10px; margin: 6px 0; font-weight: 700; }
+.xheat-btn { all: unset; box-sizing: border-box; display: block; width: 100%; height: 100%; min-height: 26px; cursor: pointer; border-radius: 4px; text-align: center; }
+.xheat-btn:focus-visible, .xheat-btn[aria-pressed="true"] { outline: 2px solid var(--fg); outline-offset: -1px; }
+.xchart .hit:focus-visible { outline: 2px solid var(--fg); }
 
 .xheat { border-collapse: separate; border-spacing: 2px; min-width: 560px; table-layout: fixed; }
 .xheat thead td, .xheat tbody th { width: 6.5em; }

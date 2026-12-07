@@ -59,7 +59,7 @@ def fail(msg):
 
 
 def expected_files():
-    files = set(build_site.PAGES) | set(build_site.STATIC) | set(build_site.EXTRA)
+    files = set(build_site.PAGES) | set(build_site.STATIC) | set(build_site.EXTRA) | set(build_site.CHROME_EXTRA)
     files |= {'data/' + f for f in site_data.FILES}
     files.add('data/opc.json')
     files.add('data/' + build_site.HISTORY)
@@ -231,7 +231,7 @@ def check_pages(site, expected):
         with open(p, encoding='utf-8') as fh:
             text = fh.read()
         s = scan(text)
-        strict = rel in build_site.PAGES
+        strict = rel in build_site.PAGES or rel in build_site.CHROME_EXTRA
         for tag, attr in s.handlers:
             fail(f'{rel}: atributo {attr}= em <{tag}> (handler inline)')
         for tag, attr, v in s.bad_urls:
@@ -275,7 +275,7 @@ def check_pages(site, expected):
                 fail(f'{rel}: <script> com corpo inline')
             if not src:
                 fail(f'{rel}: <script> sem src')
-            elif src not in js:
+            elif src.lstrip('/') not in js:
                 fail(f'{rel}: <script src="{src}"> fora dos js do site ({sorted(js)})')
     print(f'páginas verificadas: {", ".join(html_files)}')
 
@@ -403,10 +403,12 @@ function mkNode(tag) {
     textContent: '', firstChild: null,
     appendChild(c) { this.childNodes.push(c); this.firstChild = this.childNodes[0]; return c; },
     removeChild(c) { this.childNodes.splice(this.childNodes.indexOf(c), 1); this.firstChild = this.childNodes[0] || null; return c; },
+    replaceChildren(...kids) { this.childNodes = []; this.firstChild = null; kids.forEach((k) => this.appendChild(k)); },
     setAttribute(k, v) { this.attrs[k] = String(v); }, getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
     addEventListener: nop };
 }
 globalThis.window = globalThis;
+globalThis.addEventListener = nop;
 globalThis.NAP_NO_LIVE = true;
 globalThis.document = {
   documentElement: { _a: {}, setAttribute(k, v) { this._a[k] = String(v); },

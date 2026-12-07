@@ -39,7 +39,8 @@
     yFeeNote: 'Atenção: isto é o que cada operador publica no NAP, sem as redes fora da MOBI.E. Nem sempre é a taxa do operador: muitos publicam o preço ad hoc, que já inclui a energia, e em 2026 vários trocaram um pelo outro. Um salto aqui pode ser essa troca e não uma subida de preço. Lê-o operador a operador.',
     yModelNote: 'Do modelo da rede, que separa os tipos de preço. Começa em novembro de 2026 e ganha um ponto por mês.',
     ySwitch: 'muda a fonte', yReads: '{n} leituras por dia', yMonth: 'Mês', yYear: 'Ano', yCell: '{m} de {y}: {v} %', yNaCell: '{m} de {y}: sem dados',
-    mo0: 'jan', mo1: 'fev', mo2: 'mar', mo3: 'abr', mo4: 'mai', mo5: 'jun', mo6: 'jul', mo7: 'ago', mo8: 'set', mo9: 'out', mo10: 'nov', mo11: 'dez'
+    mo0: 'jan', mo1: 'fev', mo2: 'mar', mo3: 'abr', mo4: 'mai', mo5: 'jun', mo6: 'jul', mo7: 'ago', mo8: 'set', mo9: 'out', mo10: 'nov', mo11: 'dez',
+    xTapChart: 'Toca ou foca num ponto/barra para ler o valor exato.'
   }, {
     xH1: 'Explore the network', xLead: 'Pick an operator, a municipality or a power class: every number, the map and the trends then describe only that part of the network.',
     xMetric: 'Measure by', xActive: 'Active filters', xReset: 'Clear filters', xSum: 'Your selection', xStatus: 'Socket status right now',
@@ -74,7 +75,8 @@
     yFeeNote: 'Careful: this is what each operator publishes in the NAP, without the networks outside MOBI.E. It is not always the operator fee: many publish the ad hoc price, which already includes energy, and in 2026 several switched from one to the other. A jump here can be that switch and not a price rise. Read it operator by operator.',
     yModelNote: 'From the network model, which keeps the kinds of price apart. It starts in November 2026 and gains a point a month.',
     ySwitch: 'source changes', yReads: '{n} readings a day', yMonth: 'Month', yYear: 'Year', yCell: '{m} {y}: {v}%', yNaCell: '{m} {y}: no data',
-    mo0: 'Jan', mo1: 'Feb', mo2: 'Mar', mo3: 'Apr', mo4: 'May', mo5: 'Jun', mo6: 'Jul', mo7: 'Aug', mo8: 'Sep', mo9: 'Oct', mo10: 'Nov', mo11: 'Dec'
+    mo0: 'Jan', mo1: 'Feb', mo2: 'Mar', mo3: 'Apr', mo4: 'May', mo5: 'Jun', mo6: 'Jul', mo7: 'Aug', mo8: 'Sep', mo9: 'Oct', mo10: 'Nov', mo11: 'Dec',
+    xTapChart: 'Tap or focus a bar/point to read the exact value.'
   });
 
   var $ = function (id) { return document.getElementById(id); };
@@ -174,19 +176,22 @@
   // ---------------------------------------------------------------- state
   function toggle(d, v) { if (F[d].has(v)) F[d].delete(v); else F[d].add(v); update(); }
   function readHash() {
-    var h = location.hash.replace(/^#/, ''); if (!h) return;
-    h.split('&').forEach(function (kv) {
-      var i = kv.indexOf('='); if (i < 1) return;
-      var k = kv.slice(0, i), raw = kv.slice(i + 1);
-      if (k === 'm') { if (METRICS.indexOf(raw) >= 0) metric = raw; return; }
-      if (!F[k]) return;
-      raw.split('~').forEach(function (x) { try { x = decodeURIComponent(x); } catch (e) { return; } if (x) F[k].add(x); });
+    var h = location.hash.slice(1);
+    if (!h) return;
+    var qs = new URLSearchParams(h);
+    var m = qs.get('m');
+    if (m && METRICS.indexOf(m) >= 0) metric = m;
+    DIMS.forEach(function (d) {
+      var raw = qs.get(d);
+      if (raw) raw.split('~').forEach(function (x) { if (x) F[d].add(x); });
     });
   }
   function writeHash() {
-    var parts = metric === 'n' ? [] : ['m=' + metric];
-    DIMS.forEach(function (d) { if (F[d].size) parts.push(d + '=' + Array.from(F[d]).map(encodeURIComponent).join('~')); });
-    try { history.replaceState(null, '', parts.length ? '#' + parts.join('&') : location.pathname + location.search); } catch (e) {}
+    var qs = new URLSearchParams();
+    if (metric !== 'n') qs.set('m', metric);
+    DIMS.forEach(function (d) { if (F[d].size) qs.set(d, Array.from(F[d]).join('~')); });
+    var s = qs.toString();
+    try { history.replaceState(null, '', s ? '#' + s : location.pathname + location.search); } catch (e) {}
   }
   // A filter value that no longer exists (shared link from another week) is dropped.
   function pruneFilters() {
@@ -317,7 +322,7 @@
   }
   function siteState(s) { return s.free ? 'available' : s.chg ? 'charging' : s.down ? 'outOfOrder' : 'unknown'; }
   function renderSites(rows) {
-    var top = rows.slice().sort(function (a, b) { return b.kw - a.kw || b.n - a.n; }).slice(0, 25);
+    var top = rows.toSorted(function (a, b) { return b.kw - a.kw || b.n - a.n; }).slice(0, 25);
     N.clear($('sites')).appendChild(el('table', null,
       el('thead', null, el('tr', null, ['sName', 'sCity', 'sN', 'sKw', 'sFree'].map(function (k, i) { return el('th', { scope: 'col', class: i < 2 ? 'l' : null }, t(k)); }))),
       el('tbody', null, top.map(function (s) {
@@ -406,7 +411,8 @@
     var withEnergy = feeKind === 'adhoc' || feeKind === 'direct', STEP = withEnergy ? 0.1 : 0.05, NB = withEnergy ? 10 : 12, bins = [];
     for (var i = 0; i < NB; i++) bins.push(0);
     xs.forEach(function (x) { bins[Math.min(NB - 1, Math.floor(x / STEP + 1e-9))]++; });
-    var W = 640, Hh = 200, L = 8, B = 28, T = 18, bw = (W - 2 * L) / NB, max = Math.max.apply(null, bins);
+    var W = Math.max(320, Math.min(720, box.clientWidth || 640)), Hh = 200, L = 8, B = 28, T = 18, bw = (W - 2 * L) / NB, max = Math.max.apply(null, bins);
+    var read = el('p', { class: 'xread small', role: 'status', 'aria-live': 'polite' }, t('xTapChart'));
     var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + Hh, class: 'xchart', role: 'img', 'aria-label': t('pk_' + feeKind) });
     svg.appendChild(sv('line', { x1: L, x2: W - L, y1: Hh - B, y2: Hh - B, class: 'axis' }));
     bins.forEach(function (n, i) {
@@ -415,11 +421,16 @@
       if (n) svg.appendChild(sv('path', { class: 'col', d: 'M' + (x + 1) + ' ' + (Hh - B) + 'V' + (Hh - B - h + 4) + 'q0 -4 4 -4H' + (x + bw - 5) + 'q4 0 4 4V' + (Hh - B) + 'Z' }));
       if (n && h > 0) svg.appendChild(sv('text', { x: x + bw / 2, y: Hh - B - h - 5, class: 'vlab', 'text-anchor': 'middle' }, N.nf(n)));
       svg.appendChild(sv('text', { x: x, y: Hh - 8, class: 'tick', 'text-anchor': i ? 'middle' : 'start' }, a));
-      var hit = sv('rect', { x: x, y: 0, width: bw, height: Hh - B, class: 'hit' });
-      hit.addEventListener('mousemove', function (e) { tip(e, [txt]); }); hit.addEventListener('mouseleave', function () { tip(); });
+      var hit = sv('rect', { x: x, y: 0, width: bw, height: Hh - B, class: 'hit', tabindex: '0', role: 'button', 'aria-label': txt });
+      hit.addEventListener('mousemove', function (e) { tip(e, [txt]); });
+      hit.addEventListener('mouseleave', function () { tip(); });
+      hit.addEventListener('click', function () { read.textContent = txt; });
+      hit.addEventListener('focus', function () { read.textContent = txt; });
+      hit.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); read.textContent = txt; } });
       svg.appendChild(hit);
     });
     svg.appendChild(sv('text', { x: W - L, y: Hh - 8, class: 'tick', 'text-anchor': 'end' }, t('feeAxis')));
+    box.appendChild(read);
     box.appendChild(svg);
     box.appendChild(el('p', { class: 'muted small' }, t('feeN', { n: N.nf(xs.length), m: N.eur(xs[Math.floor(xs.length / 2)]) }) + (more ? ' ' + t('feeAlso', { n: N.nf(more) }) : '')));
   }
@@ -432,7 +443,8 @@
     N.clear(box);
     var ys = o.ys, n = ys.length, vals = ys.filter(function (y) { return y != null; });
     if (vals.length < 2) { box.appendChild(el('p', { class: 'muted' }, t('xNoHist'))); return; }
-    var W = o.w || 640, Hh = o.h || 220, L = 46, R = 14, T = 14, B = 26;
+    var W = o.w || Math.max(320, Math.min(720, box.clientWidth || 640)), Hh = o.h || 220, L = 46, R = 14, T = 14, B = 26;
+    var read = el('p', { class: 'xread small', role: 'status', 'aria-live': 'polite' }, t('xTapChart'));
     var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
     if (o.zero) lo = 0;
     if (hi === lo) { hi = lo + 1; }
@@ -462,11 +474,14 @@
       if (ys[i] == null) { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); tip(); return; }
       cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('visibility', 'visible');
       dot.setAttribute('cx', X(i)); dot.setAttribute('cy', Y(ys[i])); dot.setAttribute('visibility', 'visible');
-      tip(e, [o.xs[i], show(ys[i])].concat(o.extra && o.extra[i] ? [o.extra[i]] : []));
+      var parts = [o.xs[i], show(ys[i])].concat(o.extra && o.extra[i] ? [o.extra[i]] : []);
+      read.textContent = parts.join(' — ');
+      tip(e, parts);
     }
     hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
     hit.addEventListener('pointerleave', function () { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); tip(); });
     svg.appendChild(cross); svg.appendChild(dot); svg.appendChild(hit);
+    box.appendChild(read);
     box.appendChild(svg);
     // The same numbers as a table, for screen readers and for copying.
     var every = Math.max(1, Math.ceil(n / 60)), rows = [];
@@ -538,18 +553,26 @@
     }
     var hmax = 0; for (w = 0; w < 7; w++) for (i = 0; i < 24; i++) if (cnt[w][i]) hmax = Math.max(hmax, 100 * heat[w][i] / cnt[w][i]);
     var hours = []; for (i = 0; i < 24; i++) hours.push(i);
-    N.clear($('tHeat')).appendChild(el('table', { class: 'xheat' },
+    var tRead = el('p', { class: 'xread small', role: 'status', 'aria-live': 'polite' }, t('xTapChart'));
+    var tActive = null;
+    N.clear($('tHeat')).appendChild(tRead);
+    $('tHeat').appendChild(el('table', { class: 'xheat' },
       el('thead', null, el('tr', null, el('td', null), hours.map(function (h) { return el('th', { scope: 'col' }, h % 3 ? el('span', { class: 'sr' }, String(h)) : String(h)); }))),
       el('tbody', null, heat.map(function (row, wd) {
         return el('tr', null, el('th', { scope: 'row', class: 'l' }, t('wd' + wd)), row.map(function (s, h) {
-          if (!cnt[wd][h]) {
-            var na = el('td', { class: 'na' }, el('span', { class: 'sr' }, t('heatNa'))), natxt = t('heatNaCell', { w: t('wd' + wd), h: h });
-            na.addEventListener('mousemove', function (e) { tip(e, [natxt]); }); na.addEventListener('mouseleave', function () { tip(); });
-            return na;
-          }
-          var v = 100 * s / cnt[wd][h], td = el('td', null, el('span', { class: 'sr' }, N.nf(v, 1) + ' %'));
-          td.style.setProperty('--k', (hmax ? Math.round(8 + 92 * v / hmax) : 0) + '%');
-          var txt = t('heatCell', { w: t('wd' + wd), h: h, v: N.nf(v, 1) });
+          var isNa = !cnt[wd][h], v = isNa ? null : 100 * s / cnt[wd][h];
+          var txt = isNa ? t('heatNaCell', { w: t('wd' + wd), h: h }) : t('heatCell', { w: t('wd' + wd), h: h, v: N.nf(v, 1) });
+          var btn = el('button', {
+            type: 'button', class: 'xheat-btn', 'aria-label': txt, 'aria-pressed': 'false',
+            onclick: function () {
+              if (tActive && tActive !== btn) tActive.setAttribute('aria-pressed', 'false');
+              tActive = btn; btn.setAttribute('aria-pressed', 'true');
+              tRead.textContent = txt;
+            },
+            onfocus: function () { tRead.textContent = txt; }
+          }, el('span', { class: 'sr' }, isNa ? t('heatNa') : N.nf(v, 1) + ' %'));
+          var td = el('td', isNa ? { class: 'na' } : null, btn);
+          if (!isNa) td.style.setProperty('--k', (hmax ? Math.round(8 + 92 * v / hmax) : 0) + '%');
           td.addEventListener('mousemove', function (e) { tip(e, [txt]); }); td.addEventListener('mouseleave', function () { tip(); });
           return td;
         }));
@@ -621,12 +644,24 @@
     years = years.filter(function (y) { return by[y].some(function (v) { return v != null; }); });
     var hmin = hmax; years.forEach(function (y) { by[y].forEach(function (v) { if (v != null) hmin = Math.min(hmin, v); }); });
     var cols = []; for (var c = 0; c < 12; c++) cols.push(c);
-    N.clear($('ySeason')).appendChild(el('table', { class: 'xheat xyear' },
+    var yRead = el('p', { class: 'xread small', role: 'status', 'aria-live': 'polite' }, t('xTapChart'));
+    var yActive = null;
+    N.clear($('ySeason')).appendChild(yRead);
+    $('ySeason').appendChild(el('table', { class: 'xheat xyear' },
       el('thead', null, el('tr', null, el('td', null), cols.map(function (c) { return el('th', { scope: 'col' }, t('mo' + c)); }))),
       el('tbody', null, years.map(function (y) {
         return el('tr', null, el('th', { scope: 'row', class: 'l' }, y), by[y].map(function (v, c) {
-          var td = v == null ? el('td', { class: 'na' }, el('span', { class: 'sr' }, t('heatNa'))) : el('td', null, N.nf(v, 1, 1));
           var txt = v == null ? t('yNaCell', { m: t('mo' + c), y: y }) : t('yCell', { m: t('mo' + c), y: y, v: N.nf(v, 1) });
+          var btn = el('button', {
+            type: 'button', class: 'xheat-btn', 'aria-label': txt, 'aria-pressed': 'false',
+            onclick: function () {
+              if (yActive && yActive !== btn) yActive.setAttribute('aria-pressed', 'false');
+              yActive = btn; btn.setAttribute('aria-pressed', 'true');
+              yRead.textContent = txt;
+            },
+            onfocus: function () { yRead.textContent = txt; }
+          }, v == null ? el('span', { class: 'sr' }, t('heatNa')) : N.nf(v, 1, 1));
+          var td = el('td', v == null ? { class: 'na' } : null, btn);
           // The scale runs from the lowest to the highest month, so a 2-point seasonal swing is visible.
           if (v != null) td.style.setProperty('--k', (hmax > hmin ? Math.round(6 + 54 * (v - hmin) / (hmax - hmin)) : 30) + '%');
           td.addEventListener('mousemove', function (e) { tip(e, [txt]); }); td.addEventListener('mouseleave', function () { tip(); });

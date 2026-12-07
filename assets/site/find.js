@@ -16,7 +16,9 @@
     fCard: 'Paga com cartão bancário', more: 'Mais filtros', conn: 'Tomada', op: 'Operador', region: 'Região', dcv: 'Tensão DC', any: 'Qualquer', opSearch: 'Procurar operador…', opNone: 'Nenhum operador encontrado.', selN: '{n} selecionados',
     dcv800: 'Para carros 800 V (mais de 500 V)', dcv400: 'Para carros 400 V (até 500 V)', dcvUnk: 'Tensão não declarada',
     dcvHelp: 'Tensão máxima dos conectores DC do posto (a do OpenStreetMap quando corrige a declarada no NAP). Acima de 500 V é onde um carro de 800 V carrega à potência máxima; um carro de 400 V carrega em qualquer um.',
-    reset: 'Limpar filtros', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos',
+    reset: 'Limpar filtros', resetN: 'Limpar filtros ({n})', useArea: 'Pesquisar nesta área',
+    mapSheetAria: 'Resumo do posto selecionado', seeDetail: 'Ver detalhe', closeSheet: 'Fechar resumo',
+    techMeta: 'Ficha técnica e notas', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos',
     zIn: 'Aproximar', zOut: 'Afastar', mDetail: 'Mapa detalhado', mWide: 'Expandir mapa', mLoading: 'A carregar o mapa detalhado…', mFail: 'Não foi possível abrir o mapa detalhado. Fica o mapa simples.',
     mGrid: 'Rede elétrica', grNone: 'A camada da rede elétrica ainda não está disponível. Fica o mapa detalhado.',
     grNote: 'Rede elétrica do OpenStreetMap, por tensão: está incompleta, sobretudo na média e na baixa tensão. Toca numa subestação ou numa linha para ver o que o OpenStreetMap sabe dela. Tracejado: cabo subterrâneo.',
@@ -97,7 +99,9 @@
     fCard: 'Takes bank cards', more: 'More filters', conn: 'Plug', op: 'Operator', region: 'Region', dcv: 'DC voltage', any: 'Any', opSearch: 'Search operators…', opNone: 'No operator found.', selN: '{n} selected',
     dcv800: 'For 800 V cars (over 500 V)', dcv400: 'For 400 V cars (up to 500 V)', dcvUnk: 'Voltage not declared',
     dcvHelp: 'Maximum voltage of the site’s DC connectors (OpenStreetMap’s where it corrects the one declared on the NAP). Over 500 V is where an 800 V car charges at full power; a 400 V car charges on either.',
-    reset: 'Clear filters', view: 'View', vList: 'List', vMap: 'Map', showMore: 'Show more', mapH: 'Charger map',
+    reset: 'Clear filters', resetN: 'Clear filters ({n})', useArea: 'Search this area',
+    mapSheetAria: 'Selected charger summary', seeDetail: 'View detail', closeSheet: 'Close summary',
+    techMeta: 'Technical details and notes', view: 'View', vList: 'List', vMap: 'Map', showMore: 'Show more', mapH: 'Charger map',
     zIn: 'Zoom in', zOut: 'Zoom out', mDetail: 'Detailed map', mWide: 'Expand map', mLoading: 'Loading the detailed map…', mFail: 'Could not open the detailed map. The simple map stays.',
     mGrid: 'Power grid', grNone: 'The power grid layer is not available yet. The detailed map stays.',
     grNote: 'OpenStreetMap’s power grid, by voltage: it is incomplete, above all at medium and low voltage. Tap a substation or a line to see what OpenStreetMap knows about it. Dashed: underground cable.',
@@ -176,7 +180,7 @@
   var F = fresh();
   function fresh() { return { q: '', free: false, fast: false, ultra: false, mcs: false, card: false, wc: false, conn: [], op: [], region: [], dcv: [], life: ['op'], group: true }; }
   var LOCS = {}, openLoc = null;
-  var here = null, shown = PAGE, result = [], listed = [], openExt = null, liveRes = null, dirty = false, opGroup = {};
+  var here = null, mapArea = false, shown = PAGE, result = [], listed = [], openExt = null, liveRes = null, dirty = false, opGroup = {};
   var $ = function (id) { return document.getElementById(id); };
   // <operator-names> scripts/operator_names.py runs this block as it is: keep it free of the DOM.
   var norm = function (s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
@@ -311,9 +315,42 @@
   }
   function life(s) { return s.lc || (s.olc && !liveOn(s) ? s.olc : 'op'); }
   function olcName(s) { return t(s.olc === 'construction' ? 'lifeConstruction' : 'lifeDisused').toLowerCase(); }
-  // The list follows the map: once the user pans or zooms, only sites inside the view are listed.
+  // A lista segue o mapa após mover/ampliar, incluindo quando «Perto de mim» usa a área do mapa.
   function inView(s) { return s.lon >= view[0] && s.lon <= view[2] && s.lat >= view[1] && s.lat <= view[3]; }
-  function byMap() { return dirty && !here; }
+  function byMap() { return dirty && (!here || mapArea); }
+  function isPhone() { return typeof window.matchMedia === 'function' && !window.matchMedia('(min-width: 980px)').matches; }
+  function filterCount() {
+    var n = 0;
+    if (F.q.trim()) n++;
+    if (here) n++;
+    ['free', 'fast', 'ultra', 'mcs', 'card', 'wc'].forEach(function (k) { if (F[k]) n++; });
+    if (!F.group) n++;
+    ['conn', 'op', 'region', 'dcv'].forEach(function (k) { if (F[k].length) n++; });
+    if (F.life.length !== 1 || F.life[0] !== 'op') n++;
+    return n;
+  }
+  function updateReset() {
+    var b = $('reset');
+    if (!b) return;
+    var n = filterCount();
+    b.hidden = !n;
+    if (n) b.textContent = t('resetN', { n: N.nf(n) });
+  }
+  function cardPriceBadges(s) {
+    if (!P || s.lc) return null;
+    var mins = {};
+    pts(s).forEach(function (p) {
+      var pk = N.prices(p);
+      N.PRICE_KINDS.forEach(function (k) {
+        if (pk[k] && pk[k].kwh != null && (mins[k] == null || pk[k].kwh < mins[k])) mins[k] = pk[k].kwh;
+      });
+    });
+    var badges = N.PRICE_KINDS.filter(function (k) { return mins[k] != null; }).map(function (k) {
+      var lbl = k === 'opc' ? 'OPC ' : k === 'adhoc' ? 'Ad-hoc ' : k === 'direct' ? t('pks_direct') + ' ' : 'NAP ';
+      return el('span', { class: 'pbadge' + (k === 'opc' ? ' pbadge-opc' : '') }, lbl + N.eur(mins[k]) + ' €/kWh');
+    });
+    return badges.length ? el('span', { class: 'price-line' }, badges) : null;
+  }
 
   function socketRow(s) {
     var list = pts(s);
@@ -332,7 +369,8 @@
       el('span', { class: 'where' }, [s.city, s.op].filter(Boolean).join(', '), here && s._d != null ? ' (' + t('km', { d: N.nf(s._d, s._d < 10 ? 1 : 0) }) + ')' : ''),
       el('span', { class: 'line' }, socketRow(s), s.conns.map(function (c) { return el('span', { class: c === 'MCS' ? 'tag mcs' : 'tag' }, c); }),
         s.doubt ? el('span', { class: 'tag warn' }, t('dDoubt')) : null,
-        s.loc_km ? el('span', { class: 'tag warn' }, t('dLoc')) : null));
+        s.loc_km ? el('span', { class: 'tag warn' }, t('dLoc')) : null),
+      cardPriceBadges(s));
     var li = el('li', { class: 'site' + (open ? ' sel' : ''), 'data-ext': s.ext }, btn);
     if (open) li.appendChild(detail(s, id, inLoc));
     return li;
@@ -346,7 +384,7 @@
   function values(v) { return v && v.length ? v.map(function (x) { return N.nf(x, 3); }).join(' / ') : '—'; }
   function tiers(v) {
     if (!v || !v.length) return '—';
-    return v.slice().sort(function (a, b) { return a.from - b.from; }).map(function (x) {
+    return v.toSorted(function (a, b) { return a.from - b.from; }).map(function (x) {
       return N.nf(x.eur, 3) + (x.from > 0 ? ' ' + t('tierFrom', { m: N.nf(x.from) }) : '') +
         (x.to != null ? ' ' + t('tierTo', { m: N.nf(x.to) }) : '');
     }).join('; ');
@@ -580,6 +618,77 @@
   function detail(s, id, inLoc) {
     var d = el('div', { class: 'detail', id: id });
     if (!inLoc) locMates(d, s);
+    var ll = s.lat + ',' + s.lon;
+    d.appendChild(el('div', { class: 'actions actions-top' },
+      el('a', { class: 'btn primary', href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ll), rel: 'noopener noreferrer', target: '_blank' }, t('directions')),
+      shareBtn(sharePath(s), s.name || s.ext, d),
+      el('button', { class: 'btn', type: 'button', onclick: function () { detailedAt(s); } }, t('mDetail')),
+      s.lc ? null : el('a', { class: 'btn', href: 'https://ohmigo.ocarroeletrico.com/', rel: 'noopener', target: '_blank' }, t('cost')),
+      el('a', { class: 'btn', href: osmHref(s), rel: 'noopener noreferrer', target: '_blank' }, t('seeOsm'))));
+
+    if (s.olc) d.appendChild(el('p', { class: 'muted small' }, t(liveOn(s) ? 'olcLive' : 'olcNote', { s: olcName(s) })));
+    if (s.lc) d.appendChild(el('p', { class: 'muted small' }, t('lcNote', { s: t('life' + (s.lc === 'planned' ? 'Planned' : 'Construction')).toLowerCase() })));
+    else if (!P) d.appendChild(el('p', { class: 'muted small' }, t('loadingSockets')));
+    else {
+      var mobie = false, osmKw = false, issues = {}, napFee = [], direct = false;
+      var list = pts(s).toSorted(function (a, b) { return N.sockId(a).localeCompare(N.sockId(b), undefined, { numeric: true }); }), kinds = list.map(function (p) { return N.prices(p); });
+      var anyAdhoc = kinds.some(function (k) { return k.adhoc; });
+      var anyUnit = list.some(function (p) { return p.u != null; });
+      var byUnit = {};
+      list.forEach(function (p) { if (p.u != null) (byUnit[p.u] = byUnit[p.u] || []).push(p); });
+      var sharedNow = function (p) {
+        return p.u == null ? [] : byUnit[p.u].filter(function (q) { return q !== p && q.status === 'charging'; });
+      };
+      var unitNote = function (p) {
+        var mates = sharedNow(p);
+        if (!mates.length) return null;
+        var kw = p.status === 'available' ? twoCarKw(s, p) : null, ids = mates.map(N.sockId).join(', ');
+        return el('small', { class: 'muted' }, ' (' + (kw ? t('unitSharedKw', { ids: ids, kw: N.nf(kw) }) : t('unitShared', { ids: ids })) + ')');
+      };
+      var rows = list.map(function (p, i) {
+        var pk = kinds[i], nf = pk.napfee;
+        if (nf) napFee.push(N.sockId(p));
+        if (pk.direct) direct = true;
+        var only = p.regime === 'sem_ceme' && p.nap != null;
+        if (pk.opc) mobie = true;
+        var fp = plan(p);
+        if (p.kw_src === 'osm') osmKw = true;
+        (p.issues || []).forEach(function (k) { (issues[k] = issues[k] || []).push(N.sockId(p)); });
+        return el('tr', null,
+          el('th', { scope: 'row', class: 'l' }, el('code', null, N.sockId(p))),
+          el('td', { class: 'l', 'data-lbl': t('cPlug') }, String(p.connectors || '—').split('|').join(', ')),
+          el('td', { 'data-lbl': t('cKw') }, p.kw ? N.nf(p.kw, 1) : '—', p.kw_src === 'osm' ? el('small', { class: 'muted' }, ' (' + t('napKw', { kw: p.nap_kw == null ? '—' : N.nf(p.nap_kw, 1) }) + ')') : null),
+          anyUnit ? el('td', { 'data-lbl': t('cUnit') }, p.u != null ? unitLetter(p.u) : '—') : null,
+          el('td', { class: 'l', 'data-lbl': t('cState') }, N.status(p.status), p.status === 'available' ? unitNote(p) : null),
+          el('td', { 'data-lbl': t('cKwh') }, only ? N.nf(p.nap, 3) : nf ? money(nf.kwh) : values(fp && fp.energy)),
+          el('td', { 'data-lbl': t('cMin') }, nf ? money(nf.min) : tiers(fp && fp.time)),
+          el('td', { 'data-lbl': t('cFlat') }, nf ? money(nf.flat) : values(fp && fp.flat)),
+          anyAdhoc ? el('td', { 'data-lbl': t('cAdhoc') }, pk.adhoc ? N.priceText(pk.adhoc, 3) : '—') : null);
+      });
+      d.appendChild(el('div', { class: 'sock-scope scroll', tabindex: '0', role: 'group', 'aria-label': t('dSockets') },
+        el('table', { class: 'sock-table' }, el('caption', null, t('dSockets')),
+          el('thead', null, el('tr', null, ['cId', 'cPlug', 'cKw'].concat(anyUnit ? ['cUnit'] : [], ['cState', 'cKwh', 'cMin', 'cFlat'], anyAdhoc ? ['cAdhoc'] : []).map(function (k) {
+            return el('th', { scope: 'col', class: k === 'cId' || k === 'cPlug' || k === 'cState' ? 'l' : null }, t(k)); }))),
+          el('tbody', null, rows))));
+      if (anyUnit) {
+        d.appendChild(el('p', { class: 'small muted' }, t('unitTip')));
+        var busyUnit = Object.keys(byUnit).some(function (u) { return byUnit[u].some(function (q) { return q.status === 'charging'; }); });
+        var freeUnits = Object.keys(byUnit).filter(function (u) { return byUnit[u].every(function (q) { return q.status === 'available'; }); });
+        if (busyUnit && freeUnits.length) d.appendChild(el('p', { class: 'small' }, t('unitPick', { ids: freeUnits.map(function (u) { return unitLetter(+u) + ' (' + byUnit[u].map(N.sockId).join(', ') + ')'; }).join('; ') })));
+      }
+      if (mobie) d.appendChild(el('p', { class: 'small muted' }, t('feeNote')));
+      if (anyAdhoc) d.appendChild(el('p', { class: 'small muted' }, t('adhocNote')));
+      if (direct) d.appendChild(el('p', { class: 'small muted' }, t('directNote')));
+      if (napFee.length) d.appendChild(el('p', { class: 'small muted' }, t('napFeeNote', { ids: napFee.join(', ') })));
+      if (osmKw) d.appendChild(el('p', { class: 'small muted' }, t('kwOsmNote')));
+      Object.keys(issues).forEach(function (k) { d.appendChild(el('p', { class: 'small muted' }, t('issue_' + k, { ids: issues[k].join(', ') }))); });
+    }
+
+    if (P && !s.lc && window.NAP_USO) { var uso = window.NAP_USO.section(s, pts(s)); if (uso) d.appendChild(uso); }
+    if (!s.lc || s.ph || s.oop) d.appendChild(sitePhotos(s));
+    if (!inLoc && locOf(s)) d.appendChild(locPhotoBox(locOf(s), true));
+    if (s.oop && !s.lc) d.appendChild(comments(s));
+
     var dl = el('dl', null,
       el('dt', null, t('dOp')), el('dd', null, s.op || '—'),
       el('dt', null, t('dCode')), el('dd', null, el('code', null, s.ext)),
@@ -599,88 +708,15 @@
     if (s.hd != null) N.add(dl, [el('dt', null, t('dDown')), el('dd', null, t(s.hd > 0 ? 'downTxt' : 'downNone', { p: N.nf(s.hd, 1), n: s.hn }))]);
     if (s.chk) N.add(dl, [el('dt', null, t('dChk')), el('dd', null, t('chkTxt', { d: s.chk }))]);
     if (s.old) N.add(dl, [el('dt', null, t('dOld')), el('dd', null, s.old.join(', ') + (s.oldop ? ' (' + s.oldop + ')' : ''))]);
-    // Feedback on these goes to the OSM mappers' Telegram group (they asked for it there).
     if (s.fixme) N.add(dl, [el('dt', null, t('dFixme')), el('dd', null, s.fixme.join('; ') + ' ',
       el('a', { href: 'https://t.me/chatpostoscarregamento', rel: 'noopener noreferrer', target: '_blank' }, t('fixmeTell')))]);
     if (s.doubt) N.add(dl, [el('dt', null, t('dDoubt')), el('dd', null, s.doubt)]);
     if (s.loc_km) N.add(dl, [el('dt', null, t('dLoc')), el('dd', null, t('locWarn', { d: N.nf(s.loc_km, s.loc_km < 10 ? 1 : 0) }))]);
-    d.appendChild(dl);
-    if (s.mdl) d.appendChild(el('p', { class: 'small muted' }, t('mSrc', { who: 'Alexandre Moleiro' }), ' ',
-      el('a', { href: MODELS_DOC, rel: 'noopener noreferrer', target: '_blank' }, t('mSrcLink'))));
-    if (!s.lc || s.ph || s.oop) d.appendChild(sitePhotos(s));
-    // Opened alone, a site still shows its location's photos (a location with
-    // one site left after the filters has no card of its own).
-    if (!inLoc && locOf(s)) d.appendChild(locPhotoBox(locOf(s), true));
-    if (s.oop && !s.lc) d.appendChild(comments(s));
-    if (P && !s.lc && window.NAP_USO) { var uso = window.NAP_USO.section(s, pts(s)); if (uso) d.appendChild(uso); }
-    if (s.olc) d.appendChild(el('p', { class: 'muted small' }, t(liveOn(s) ? 'olcLive' : 'olcNote', { s: olcName(s) })));
-    if (s.lc) d.appendChild(el('p', { class: 'muted small' }, t('lcNote', { s: t('life' + (s.lc === 'planned' ? 'Planned' : 'Construction')).toLowerCase() })));
-    else if (!P) d.appendChild(el('p', { class: 'muted small' }, t('loadingSockets')));
-    else {
-      var mobie = false, osmKw = false, issues = {}, napFee = [], direct = false;
-      // The kinds of price each socket has (N.prices): the three fee columns are the price
-      // you pay with a contract (operator fee, or the NAP's where MOBI.E has none) or the
-      // single price outside MOBI.E; the no-contract price gets a column of its own.
-      var list = pts(s).slice().sort(function (a, b) { return N.sockId(a).localeCompare(N.sockId(b), undefined, { numeric: true }); }), kinds = list.map(function (p) { return N.prices(p); });
-      var anyAdhoc = kinds.some(function (k) { return k.adhoc; });
-      var anyUnit = list.some(function (p) { return p.u != null; });
-      var byUnit = {};
-      list.forEach(function (p) { if (p.u != null) (byUnit[p.u] = byUnit[p.u] || []).push(p); });
-      var sharedNow = function (p) {
-        return p.u == null ? [] : byUnit[p.u].filter(function (q) { return q !== p && q.status === 'charging'; });
-      };
-      var unitNote = function (p) {
-        var mates = sharedNow(p);
-        if (!mates.length) return null;
-        var kw = p.status === 'available' ? twoCarKw(s, p) : null, ids = mates.map(N.sockId).join(', ');
-        return el('small', { class: 'muted' }, ' (' + (kw ? t('unitSharedKw', { ids: ids, kw: N.nf(kw) }) : t('unitShared', { ids: ids })) + ')');
-      };
-      var rows = list.map(function (p, i) {
-        var pk = kinds[i], nf = pk.napfee;
-        if (nf) napFee.push(N.sockId(p));
-        if (pk.direct) direct = true;
-        var only = p.regime === 'sem_ceme' && p.nap != null;
-        // The fee/CEME note only where a socket really has an operator fee.
-        if (pk.opc) mobie = true;
-        var fp = plan(p);
-        if (p.kw_src === 'osm') osmKw = true;
-        (p.issues || []).forEach(function (k) { (issues[k] = issues[k] || []).push(N.sockId(p)); });
-        return el('tr', null, el('td', null, el('code', null, N.sockId(p))), el('td', { class: 'l' }, String(p.connectors || '—').split('|').join(', ')),
-          el('td', null, p.kw ? N.nf(p.kw, 1) : '—', p.kw_src === 'osm' ? el('small', { class: 'muted' }, ' (' + t('napKw', { kw: p.nap_kw == null ? '—' : N.nf(p.nap_kw, 1) }) + ')') : null),
-          anyUnit ? el('td', null, p.u != null ? unitLetter(p.u) : '—') : null,
-          el('td', { class: 'l' }, N.status(p.status), p.status === 'available' ? unitNote(p) : null),
-          el('td', null, only ? N.nf(p.nap, 3) : nf ? money(nf.kwh) : values(fp && fp.energy)),
-          el('td', null, nf ? money(nf.min) : tiers(fp && fp.time)),
-          el('td', null, nf ? money(nf.flat) : values(fp && fp.flat)),
-          anyAdhoc ? el('td', null, pk.adhoc ? N.priceText(pk.adhoc, 3) : '—') : null);
-      });
-      d.appendChild(el('div', { class: 'scroll', tabindex: '0', role: 'group', 'aria-label': t('dSockets') },
-        el('table', null, el('caption', null, t('dSockets')),
-          el('thead', null, el('tr', null, ['cId', 'cPlug', 'cKw'].concat(anyUnit ? ['cUnit'] : [], ['cState', 'cKwh', 'cMin', 'cFlat'], anyAdhoc ? ['cAdhoc'] : []).map(function (k) {
-            return el('th', { scope: 'col', class: k === 'cPlug' || k === 'cState' ? 'l' : null }, t(k)); }))),
-          el('tbody', null, rows))));
-      // The OPC-fee / CEME split only exists on MOBI.E; elsewhere the operator bills directly.
-      if (anyUnit) {
-        d.appendChild(el('p', { class: 'small muted' }, t('unitTip')));
-        // A free charger (no socket charging) next to a busy one: say which to pick.
-        var busyUnit = Object.keys(byUnit).some(function (u) { return byUnit[u].some(function (q) { return q.status === 'charging'; }); });
-        var freeUnits = Object.keys(byUnit).filter(function (u) { return byUnit[u].every(function (q) { return q.status === 'available'; }); });
-        if (busyUnit && freeUnits.length) d.appendChild(el('p', { class: 'small' }, t('unitPick', { ids: freeUnits.map(function (u) { return unitLetter(+u) + ' (' + byUnit[u].map(N.sockId).join(', ') + ')'; }).join('; ') })));
-      }
-      if (mobie) d.appendChild(el('p', { class: 'small muted' }, t('feeNote')));
-      if (anyAdhoc) d.appendChild(el('p', { class: 'small muted' }, t('adhocNote')));
-      if (direct) d.appendChild(el('p', { class: 'small muted' }, t('directNote')));
-      if (napFee.length) d.appendChild(el('p', { class: 'small muted' }, t('napFeeNote', { ids: napFee.join(', ') })));
-      if (osmKw) d.appendChild(el('p', { class: 'small muted' }, t('kwOsmNote')));
-      Object.keys(issues).forEach(function (k) { d.appendChild(el('p', { class: 'small muted' }, t('issue_' + k, { ids: issues[k].join(', ') }))); });
-    }
-    var ll = s.lat + ',' + s.lon;
-    d.appendChild(el('div', { class: 'actions' },
-      el('a', { class: 'btn primary', href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ll), rel: 'noopener noreferrer', target: '_blank' }, t('directions')),
-      el('a', { class: 'btn', href: osmHref(s), rel: 'noopener noreferrer', target: '_blank' }, t('seeOsm')),
-      el('button', { class: 'btn', type: 'button', onclick: function () { detailedAt(s); } }, t('mDetail')),
-      shareBtn(sharePath(s), s.name || s.ext, d),
-      s.lc ? null : el('a', { class: 'btn', href: 'https://ohmigo.ocarroeletrico.com/', rel: 'noopener', target: '_blank' }, t('cost'))));
+    d.appendChild(el('details', { class: 'detail-meta' },
+      el('summary', null, t('techMeta')),
+      dl,
+      s.mdl ? el('p', { class: 'small muted' }, t('mSrc', { who: 'Alexandre Moleiro' }), ' ',
+        el('a', { href: MODELS_DOC, rel: 'noopener noreferrer', target: '_blank' }, t('mSrcLink'))) : null));
     return d;
   }
   // The same /posto-<id>.html link as the address bar (syncOpen), for whoever
@@ -947,11 +983,63 @@
       } }, label));
     })));
   }
+  function hideSheet() {
+    var box = $('mapSheet');
+    if (box) { N.clear(box); box.hidden = true; }
+  }
+  function showSiteSheet(s) {
+    var box = $('mapSheet');
+    if (!box || !s) return;
+    openExt = s.ext; openLoc = null;
+    drawMap();
+    if (gl) glSync();
+    var title = s.name && s.name !== s.ext ? s.name : s.ext;
+    var sub = [s.ext, s.city, s.op].filter(Boolean).join(' · ') + (here && s._d != null ? ' (' + t('km', { d: N.nf(s._d, s._d < 10 ? 1 : 0) }) + ')' : '');
+    var ll = s.lat + ',' + s.lon;
+    N.clear(box).appendChild(el('div', { class: 'mapsheet-head' },
+      el('div', null, el('h3', null, title), el('p', { class: 'small muted' }, sub)),
+      el('button', { type: 'button', class: 'btn sm mapsheet-close', 'aria-label': t('closeSheet'), onclick: hideSheet }, '×')));
+    box.appendChild(el('div', { class: 'mapsheet-meta' },
+      socketRow(s),
+      el('b', null, s.kw ? N.nf(s.kw, 1) + ' kW' : '—')));
+    var pb = cardPriceBadges(s);
+    if (pb) box.appendChild(pb);
+    box.appendChild(el('div', { class: 'actions' },
+      el('button', { type: 'button', class: 'btn primary', onclick: function () { hideSheet(); setView('list'); toggle(s.ext, true); } }, t('seeDetail')),
+      el('a', { class: 'btn', href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ll), rel: 'noopener noreferrer', target: '_blank' }, t('directions'))));
+    box.hidden = false;
+  }
+  function showLocSheet(k) {
+    var box = $('mapSheet'), L = LOCS[k];
+    if (!box || !L) return;
+    var sites = listed.filter(function (s) { return locOf(s) === k; });
+    if (sites.length <= 1) { if (sites[0]) showSiteSheet(sites[0]); return; }
+    openExt = null; openLoc = k;
+    drawMap();
+    if (gl) glSync();
+    var cnt = locCounts(sites), free = cnt.by.available || 0;
+    N.clear(box).appendChild(el('div', { class: 'mapsheet-head' },
+      el('div', null, el('h3', null, locName(L)), el('p', { class: 'small muted' }, t('mN', { n: sites.length }) + ' · ' + t('mFree', { a: N.nf(free), n: N.nf(cnt.n) }))),
+      el('button', { type: 'button', class: 'btn sm mapsheet-close', 'aria-label': t('closeSheet'), onclick: hideSheet }, '×')));
+    box.appendChild(el('div', { class: 'actions' },
+      el('button', { type: 'button', class: 'btn primary', onclick: function () {
+        hideSheet();
+        setView('list');
+        var its = items(listed), i = its.findIndex(function (x) { return x.loc === k; });
+        if (i >= shown) shown = i + 1;
+        render();
+        var li = document.querySelector('.site.loc[data-loc="' + (window.CSS && CSS.escape ? CSS.escape(k) : k) + '"]');
+        if (li) { li.querySelector('button').focus({ preventScroll: true }); li.scrollIntoView({ block: 'start' }); }
+      } }, t('seeDetail'))));
+    box.hidden = false;
+  }
   function render() {
     listed = byMap() ? result.filter(inView) : result;
     var n = listed.length;
     $('count').textContent = n ? t(n === 1 ? 'count1' : 'countN', { n: N.nf(n) }) + (byMap() ? t('inView') : '') + (here ? t('countNear') : '') : t('none');
     $('allRes').hidden = !byMap();
+    if ($('useArea')) $('useArea').hidden = !(dirty && here && !mapArea);
+    updateReset();
     var ul = N.clear($('sites')), its = items(listed);
     // An open location stays listed when the list is redone (live status, filters).
     if (openLoc) { var oi = its.findIndex(function (x) { return x.loc === openLoc; }); if (oi >= shown && oi < shown + 3 * PAGE) shown = oi + 1; }
@@ -961,7 +1049,20 @@
     syncOpen();
   }
   var vt;
-  function viewMoved() { dirty = true; clearTimeout(vt); vt = setTimeout(function () { shown = PAGE; openExt = openExt && result.some(function (s) { return s.ext === openExt && inView(s); }) ? openExt : null; render(); }, 150); }
+  function viewMoved() {
+    dirty = true;
+    clearTimeout(vt);
+    vt = setTimeout(function () {
+      if (here && !mapArea) {
+        if ($('useArea')) $('useArea').hidden = false;
+        drawMap();
+        return;
+      }
+      shown = PAGE;
+      openExt = openExt && result.some(function (s) { return s.ext === openExt && inView(s); }) ? openExt : null;
+      render();
+    }, 150);
+  }
 
   // ---- map ----
   var VIEWS = { mainland: [-9.75, 36.85, -6.0, 42.25], madeira: [-17.4, 32.35, -16.15, 33.2], azores: [-31.5, 36.8, -24.8, 39.85] };
@@ -1033,6 +1134,7 @@
     return g.getImageData(0, 0, px, px);
   }
   function pickLoc(k) {
+    if (isPhone() && !$('mapbox').hidden) { showLocSheet(k); return; }
     openExt = null; openLoc = k; setView('list');
     var its = items(listed), i = its.findIndex(function (x) { return x.loc === k; });
     // The list follows the view: with one of its sites left in it, that site is a plain card.
@@ -1212,7 +1314,13 @@
         lang: N.lang(), dark: dark(), ink: colors().sel, statuses: statuses, icon: glIcon,
         statusOf: function (s) { return statuses.indexOf(s.status) >= 0 ? s.status : 'unknown'; },
         sites: result, groups: glGroups(), locIcon: locIcon, selected: openExt, here: here,
-        onPick: function (ext) { openExt = null; setView('list'); toggle(ext, true); },
+        onPick: function (ext) {
+          if (isPhone() && !$('mapbox').hidden) {
+            var hit = listed.find(function (s) { return s.ext === ext; }) || result.find(function (s) { return s.ext === ext; });
+            if (hit) { showSiteSheet(hit); return; }
+          }
+          openExt = null; setView('list'); toggle(ext, true);
+        },
         onPickLoc: pickLoc,
         onMove: function (b) { view = b.slice(); glView = b.slice(); viewMoved(); },
         power: grid, powerInfo: gridInfo
@@ -1284,7 +1392,10 @@
       var best = null, bd = Infinity;
       marks.forEach(function (m) { var dx = m.x - q.x, dy = m.y - q.y, d = dx * dx + dy * dy, lim = m.loc ? m.R + 8 : 26; if (d < lim * lim && d < bd) { bd = d; best = m; } });
       if (best && best.loc) pickLoc(best.loc);
-      else if (best) { openExt = null; setView('list'); toggle(best.ext, true); }
+      else if (best) {
+        if (isPhone() && !$('mapbox').hidden) showSiteSheet(best);
+        else { openExt = null; setView('list'); toggle(best.ext, true); }
+      }
     });
     cv.addEventListener('wheel', function (e) {
       e.preventDefault(); var q = at(e), p = proj(cv);
@@ -1309,6 +1420,7 @@
   }
   function setView(v) {
     var map = v === 'map';
+    if (!map) hideSheet();
     $('mapbox').hidden = !map; $('results').hidden = map;
     $('vMap').setAttribute('aria-pressed', String(map)); $('vList').setAttribute('aria-pressed', String(!map));
     if (map) drawMap();
@@ -1375,10 +1487,26 @@
     multi('fLife', 'life', [['op', t('lifeOp')], ['construction', t('lifeConstruction')], ['planned', t('lifePlanned')], ['disused', t('lifeDisused')]]);
   }
 
+  function initChipsFade() {
+    var wrap = $('chipsWrap'), list = wrap && wrap.querySelector('.chips');
+    if (!wrap || !list || typeof IntersectionObserver !== 'function') return;
+    var itemsList = Array.prototype.filter.call(list.children, function (li) { return !li.hidden; });
+    if (itemsList.length < 2) return;
+    var first = itemsList[0], last = itemsList[itemsList.length - 1];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (ent) {
+        if (ent.target === first) wrap.classList.toggle('more-start', ent.intersectionRatio < 1);
+        if (ent.target === last) wrap.classList.toggle('more-end', ent.intersectionRatio < 1);
+      });
+    }, { root: list, threshold: 1, rootMargin: '1px' });
+    io.observe(first);
+    io.observe(last);
+  }
   function init() {
     N.initChrome();
     legend();
     initMap();
+    initChipsFade();
     var qs = new URLSearchParams(location.search), q0 = qs.get('q');
     // ?posto= opens one site: its NAP code (AMD-00051) or NAP site id (EZC-AMD-00051),
     // as olh'o'posto links here. Unknown, it is just a search.
@@ -1402,22 +1530,34 @@
     document.querySelectorAll('[data-f]').forEach(function (b) {
       b.addEventListener('click', function () { var k = b.getAttribute('data-f'); F[k] = !F[k]; b.setAttribute('aria-pressed', String(F[k])); filter(); });
     });
-    $('allRes').addEventListener('click', function () { dirty = false; shown = PAGE; render(); });
+    if ($('useArea')) $('useArea').addEventListener('click', function () { mapArea = true; $('useArea').hidden = true; shown = PAGE; render(); });
+    $('allRes').addEventListener('click', function () { dirty = false; mapArea = false; if ($('useArea')) $('useArea').hidden = true; shown = PAGE; render(); });
     $('reset').addEventListener('click', function () {
-      F = fresh(); here = null; dirty = false; view = VIEWS.mainland.slice(); $('postoMiss').hidden = true;
+      F = fresh(); here = null; mapArea = false; dirty = false; view = VIEWS.mainland.slice(); $('postoMiss').hidden = true;
+      hideSheet();
+      if ($('useArea')) $('useArea').hidden = true;
+      if ($('geoStatus')) { $('geoStatus').hidden = true; $('geoStatus').textContent = ''; }
       $('q').value = ''; syncUrl(''); options();
       document.querySelectorAll('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!F[b.getAttribute('data-f')])); });
       $('near').setAttribute('aria-pressed', 'false'); filter();
     });
     $('near').addEventListener('click', function () {
-      if (here) { here = null; $('near').setAttribute('aria-pressed', 'false'); filter(); return; }
-      if (!navigator.geolocation) { $('live').textContent = t('geoFail'); return; }
-      $('live').textContent = t('geoAsk');
+      var gs = $('geoStatus');
+      if (here) {
+        here = null; mapArea = false;
+        $('near').setAttribute('aria-pressed', 'false');
+        if ($('useArea')) $('useArea').hidden = true;
+        if (gs) { gs.hidden = true; gs.textContent = ''; }
+        filter(); return;
+      }
+      if (!navigator.geolocation) { if (gs) { gs.textContent = t('geoFail'); gs.hidden = false; } return; }
+      if (gs) { gs.textContent = t('geoAsk'); gs.hidden = false; }
       navigator.geolocation.getCurrentPosition(function (pos) {
-        here = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        $('near').setAttribute('aria-pressed', 'true'); $('live').textContent = t('geoNote');
+        here = { lat: pos.coords.latitude, lon: pos.coords.longitude }; mapArea = false;
+        $('near').setAttribute('aria-pressed', 'true');
+        if (gs) { gs.textContent = t('geoNote'); gs.hidden = false; }
         var w = 0.35; view = [here.lon - w, here.lat - w, here.lon + w, here.lat + w]; filter();
-      }, function () { $('live').textContent = t('geoFail'); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+      }, function () { if (gs) { gs.textContent = t('geoFail'); gs.hidden = false; } }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
     });
     $('moreBtn').addEventListener('click', function () { shown += PAGE; render(); });
     $('vList').addEventListener('click', function () { setView('list'); });
