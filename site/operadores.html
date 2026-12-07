@@ -104,7 +104,7 @@
     <ol><div lang="pt" data-lang="pt">
 <li>
   <div class="head">1. Tensão / corrente / potência inconsistentes (NAP estático)</div>
-  <div class="meta">27,0% das tomadas (5.373/19.870) têm potência declarada que não bate com V×I (&gt;25% de diferença). Destas, 1.678 (8,4%) declaram potência <b>acima</b> da capacidade elétrica (fisicamente impossível), ex. 1200 V × 600 A = 720 kW declarados como 200 kW. Valores suspeitos no dataset: tensões de 1200 V e 3600 V, correntes de 600 A.</div>
+  <div class="meta">27,2% das tomadas (5.417/19.893) têm potência declarada que não bate com V×I (&gt;25% de diferença). Destas, 1.675 (8,4%) declaram potência <b>acima</b> da capacidade elétrica (fisicamente impossível), ex. 1200 V × 600 A = 720 kW declarados como 200 kW. Valores suspeitos no dataset: tensões de 1200 V e 3600 V, correntes de 600 A.</div>
 </li>
 <li>
   <div class="head">2. Potência NAP vs MOBI.E em contradição (sem dados)</div>
@@ -116,7 +116,7 @@
 </li>
 <li>
   <div class="head">4. Fragmentação de nomes de operadores (NAP)</div>
-  <div class="meta">A mesma entidade legal com múltiplas grafias (18 operadores afetados): Galp (Galp Power / Galpgeste / Galp Gest), Atlante (6 variantes), Iberdrola (3), REPSOL (maiúsculas/minúsculas). Torna a agregação por operador frágil.</div>
+  <div class="meta">A mesma entidade legal com múltiplas grafias (19 operadores afetados): Galp (Galp Power / Galpgeste / Galp Gest), Atlante (6 variantes), Iberdrola (3), REPSOL (maiúsculas/minúsculas). Torna a agregação por operador frágil.</div>
 </li>
 <li>
   <div class="head">5. NUTS apenas nível 1</div>
@@ -124,15 +124,15 @@
 </li>
 <li>
   <div class="head">6. <code>usage_type</code> em falta</div>
-  <div class="meta">2.736 tomadas (13,8%) sem tipo de utilização.</div>
+  <div class="meta">2.764 tomadas (13,9%) sem tipo de utilização.</div>
 </li>
 <li>
   <div class="head">7. Ids de tomada (EVSE) MOBI.E inconsistentes</div>
-  <div class="meta">881 tomadas com ids só numéricos ('97', '98'…), fora de qualquer formato; mistura de formatos com e sem prefixo PT-/operador e com e sem zero à esquerda no número da tomada.</div>
+  <div class="meta">886 tomadas com ids só numéricos ('97', '98'…), fora de qualquer formato; mistura de formatos com e sem prefixo PT-/operador e com e sem zero à esquerda no número da tomada.</div>
 </li>
 <li>
   <div class="head">8. Tensões placeholder, em falta ou impossíveis e falso trifásico (NAP estático)</div>
-  <div class="meta">56 tomadas DC declaram 750 V ou 600 V, valores de reserva da era CHAdeMO; 33 tomadas declaradas <code>mode3AC3p</code> têm tensão monofásica e menos de 11 kW, quando um trifásico real tem pelo menos 12 kW. Os próprios operadores já assinalaram ambas as classes como erro no tracker PCVE (171 e 199 linhas). Mais 56 tomadas DC sem tensão declarada e 3 acima de 1500 V, o limite da baixa tensão em DC. Lista por tomada em errors.md, secções 8a a 8d.</div>
+  <div class="meta">53 tomadas DC declaram 750 V ou 600 V, valores de reserva da era CHAdeMO; 33 tomadas declaradas <code>mode3AC3p</code> têm tensão monofásica e menos de 11 kW, quando um trifásico real tem pelo menos 12 kW. Os próprios operadores já assinalaram ambas as classes como erro no tracker PCVE (171 e 199 linhas). Mais 56 tomadas DC sem tensão declarada e 3 acima de 1500 V, o limite da baixa tensão em DC. Lista por tomada em errors.md, secções 8a a 8d.</div>
 </li>
 <li>
   <div class="head">9. Preços anómalos</div>
@@ -153,7 +153,7 @@
 </div><div lang="en" data-lang="en">
 <li>
   <div class="head">1. Voltage / current / power mismatch (static NAP)</div>
-  <div class="meta">27.0% of connectors (5,373/19,870) declare power inconsistent with V×I (&gt;25% off). Of these, 1,678 (8.4%) declare power <b>above</b> electrical capacity (physically impossible), e.g. 1200 V × 600 A = 720 kW declared as 200 kW. Suspicious values in the dataset: 1200 V and 3600 V voltages, 600 A currents.</div>
+  <div class="meta">27.2% of connectors (5,417/19,893) declare power inconsistent with V×I (&gt;25% off). Of these, 1,675 (8.4%) declare power <b>above</b> electrical capacity (physically impossible), e.g. 1200 V × 600 A = 720 kW declared as 200 kW. Suspicious values in the dataset: 1200 V and 3600 V voltages, 600 A currents.</div>
 </li>
 <li>
   <div class="head">2. NAP vs MOBI.E power contradiction (no data)</div>
@@ -165,7 +165,7 @@
 </li>
 <li>
   <div class="head">4. Operator name fragmentation (NAP)</div>
-  <div class="meta">The same legal entity under multiple spellings (18 operators affected): Galp (Galp Power / Galpgeste / Galp Gest), Atlante (6 variants), Iberdrola (3), REPSOL (upper/lower case). Makes aggregation by operator fragile.</div>
+  <div class="meta">The same legal entity under multiple spellings (19 operators affected): Galp (Galp Power / Galpgeste / Galp Gest), Atlante (6 variants), Iberdrola (3), REPSOL (upper/lower case). Makes aggregation by operator fragile.</div>
 </li>
 <li>
   <div class="head">5. NUTS level 1 only</div>
@@ -173,15 +173,15 @@
 </li>
 <li>
   <div class="head">6. <code>usage_type</code> missing</div>
-  <div class="meta">2,736 connectors (13.8%) with no usage type.</div>
+  <div class="meta">2,764 connectors (13.9%) with no usage type.</div>
 </li>
 <li>
   <div class="head">7. Inconsistent MOBI.E socket (EVSE) ids</div>
-  <div class="meta">881 sockets with bare numeric ids ('97', '98'…), outside any format; mixed formats with and without a PT-/operator prefix and with and without a leading zero in the socket number.</div>
+  <div class="meta">886 sockets with bare numeric ids ('97', '98'…), outside any format; mixed formats with and without a PT-/operator prefix and with and without a leading zero in the socket number.</div>
 </li>
 <li>
   <div class="head">8. Placeholder, missing or impossible voltages and fake three-phase (static NAP)</div>
-  <div class="meta">56 DC sockets declare 750 V or 600 V, CHAdeMO-era placeholder values; 33 sockets declared <code>mode3AC3p</code> have single-phase voltage and under 11 kW, while real three-phase is at least 12 kW. Operators themselves have already flagged both classes as errors in the PCVE tracker (171 and 199 rows). Plus 56 DC sockets with no declared voltage and 3 above 1500 V, the limit of low voltage in DC. Per-socket list in errors.md, sections 8a to 8d.</div>
+  <div class="meta">53 DC sockets declare 750 V or 600 V, CHAdeMO-era placeholder values; 33 sockets declared <code>mode3AC3p</code> have single-phase voltage and under 11 kW, while real three-phase is at least 12 kW. Operators themselves have already flagged both classes as errors in the PCVE tracker (171 and 199 rows). Plus 56 DC sockets with no declared voltage and 3 above 1500 V, the limit of low voltage in DC. Per-socket list in errors.md, sections 8a to 8d.</div>
 </li>
 <li>
   <div class="head">9. Anomalous prices</div>
@@ -203,8 +203,8 @@
     <p><a href="https://github.com/CarregaErvilhas/nap-dashboard/blob/main/errors.md" data-i18n="errsLink" target="_blank" rel="noopener">Ler o errors.md completo no GitHub</a></p></section>
 </main>
 <footer><div class="wrap">
-  <p data-lang="pt">Retrato de 2026-12-03T17:00:04.594Z. Os estados são os que cada operador declara. Os preços são a taxa do operador (OPC), sem IVA e sem a energia do teu comercializador.</p>
-  <p data-lang="en">Snapshot of 2026-12-03T17:00:04.594Z. Statuses are what each operator declares. Prices are the operator (CPO) fee, without VAT and without your supplier's energy.</p>
+  <p data-lang="pt">Retrato de 2026-12-07T06:00:03.838Z. Os estados são os que cada operador declara. Os preços são a taxa do operador (OPC), sem IVA e sem a energia do teu comercializador.</p>
+  <p data-lang="en">Snapshot of 2026-12-07T06:00:03.838Z. Statuses are what each operator declares. Prices are the operator (CPO) fee, without VAT and without your supplier's energy.</p>
   <p><a href="grupo.html"><span data-lang="pt">O grupo</span><span data-lang="en">The group</span></a> &nbsp; <a href="https://ocarroeletrico.com/" target="_blank" rel="noopener">ocarroeletrico.com</a> &nbsp; <a href="https://ceme.ocarroeletrico.com/" target="_blank" rel="noopener"><span data-lang="pt">Comparador de tarifas CEME</span><span data-lang="en">CEME tariff comparison</span></a> &nbsp; <a href="https://ohmigo.ocarroeletrico.com/" target="_blank" rel="noopener">ohmigo</a> &nbsp; <a href="privacidade.html"><span data-lang="pt">Privacidade</span><span data-lang="en">Privacy</span></a> &nbsp; <a href="https://github.com/CarregaErvilhas/nap-dashboard" target="_blank" rel="noopener"><span data-lang="pt">Código no GitHub</span><span data-lang="en">Code on GitHub</span></a> &nbsp; <button class="linkbtn" type="button" data-install-open><span data-lang="pt">Instalar app</span><span data-lang="en">Install app</span></button></p>
   <p>© 2026 O Carro Elétrico / Fernando Miguel, <a href="https://postos.ocarroeletrico.com/">postos.ocarroeletrico.com</a>. <span data-lang="pt">Uso não-comercial livre</span><span data-lang="en">Free non-commercial use</span> (<a href="https://github.com/CarregaErvilhas/nap-dashboard/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a>, <span data-lang="pt">só código próprio, ver</span><span data-lang="en">own code only, see</span> <a href="https://github.com/CarregaErvilhas/nap-dashboard/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">THIRD-PARTY-NOTICES.md</a>); <span data-lang="pt">uso comercial requer licença</span><span data-lang="en">commercial use requires a licence</span>: <a href="mailto:info@ocarroeletrico.com">info@ocarroeletrico.com</a>, <a href="https://m.me/OCarroEletricoDotCom" target="_blank" rel="noopener">Messenger</a>.</p>
   <p><span data-lang="pt">Fontes</span><span data-lang="en">Sources</span>: NAP EADME (MOBI.E, via NAP-IMT) + <span data-lang="pt">tarifas</span><span data-lang="en">tariffs</span> MOBI.E (<a href="https://www.mobie.pt/" target="_blank" rel="noopener">mobie.pt</a>); <span data-lang="pt">listas</span><span data-lang="en">lists</span> DGEG (<a href="https://www.dgeg.gov.pt/" target="_blank" rel="noopener">dgeg.gov.pt</a>), <span data-lang="pt">uso livre com menção de fonte, sem fins lucrativos</span><span data-lang="en">free use with attribution, non-profit</span>; <span data-lang="pt">classes de potência</span><span data-lang="en">power classes</span> AFIR (<a href="https://eur-lex.europa.eu/eli/reg/2023/1804/oj" target="_blank" rel="noopener">Reg. (UE) 2023/1804, Anexo III</a>); © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (<a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>); <span data-lang="pt">contorno</span><span data-lang="en">outline</span> © DGT (CAOP, <a href="https://www.dgterritorio.gov.pt/dados-abertos" target="_blank" rel="noopener">CC-BY 4.0</a>); <span data-lang="pt">esquemas</span><span data-lang="en">schemas</span> DATEX II © CEN (<a href="https://datex2.eu/" target="_blank" rel="noopener">datex2.eu</a>); <span data-lang="pt">mapas da comunidade</span><span data-lang="en">community maps</span> <a href="https://umap.openstreetmap.fr/pt-pt/map/postos-de-carregamento-v21_690884" target="_blank" rel="noopener">Postos de Carregamento v2.1</a> + <a href="https://umap.openstreetmap.fr/en/map/caca-aos-postos-de-carregamento_1386222" target="_blank" rel="noopener">Caça aos Postos</a> (Alexandre Moleiro); <span data-lang="pt">tipo de letra</span><span data-lang="en">typeface</span> Nunito (<a href="fonts/OFL-Nunito.txt">SIL OFL 1.1</a>).</p>
