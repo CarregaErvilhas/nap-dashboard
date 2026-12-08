@@ -290,9 +290,10 @@
       el('p', { class: 'what' }, what + '.' + (ops.length ? ' ' + ops.slice(0, 3).join(', ') + '.' : ''))));
   }
   function maps(s) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(s.lat + ',' + s.lon); }
-  // The whole box. open(site) shows another site's card. It opens simple: what
-  // to do, why, where, and the warnings the advice depends on. The rest (class
-  // sb-more) is one button away, and the choice is remembered (boot.js `stops`).
+  // The whole box. open(site) shows another site's card. It opens with every
+  // detail; a button folds it to what to do, why, where and the warnings the
+  // advice depends on (hiding class sb-more), and the choice is remembered
+  // (boot.js `stops`).
   function box(st, stops, cx, open) {
     var v = advise(st, cx), b = v.best, a = b && b.a, at = a && goal(a, cx), facts = [];
     var fact = function (h, x, more) { facts.push(el('li', more ? { class: 'sb-more' } : null, h ? el('b', null, h) : null, h ? ' ' : '', x)); };
