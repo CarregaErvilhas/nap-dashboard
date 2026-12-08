@@ -68,7 +68,7 @@ import osm_places
 import osm_planned
 from opc_tariffs import Tariffs, has_ceme, regime
 import price_kinds
-from osm_tags import OSM_NUMBERS, evse_key, evse_sites, osm_by_code, osm_for_point, resolve, sane_osm
+from osm_tags import OSM_NUMBERS, evse_key, evse_sites, osm_by_code, osm_for_point, resolve, sane_osm, takes_turns
 
 # Sobe quando o formato do JSON mudar de forma incompatível; o ohmigo recusa
 # versões que não conhece em vez de ler dados errados.
@@ -629,6 +629,10 @@ n_check = sum(1 for s in out['sites'] if (s.get('osm') or {}).get('checkDate'))
 print(f'{n_under} locais em parque subterrâneo, {n_check} com data de verificação no OSM')
 n_unit = sum(1 for s in out['sites'] for p in s['points'] if 'unit' in p)
 print(f'{n_unit} tomadas com o carregador (unidade) a que pertencem')
+turns = [s['id'] for s in out['sites'] if takes_turns(s)]
+if turns:
+    print(f'aviso: {len(turns)} locais com potência partilhada no OSM, mas o CCS e o CHAdeMO têm carregado '
+          f'à vez (rever o capacity no OSM): {", ".join(turns)}')
 n_near = sum(1 for s in out['sites'] if 'nearby' in s)
 n_hist = sum(1 for s in out['sites'] if 'history' in s)
 print(f'{n_near} locais com cafés/restaurantes/WC por perto, {n_hist} com histórico')
