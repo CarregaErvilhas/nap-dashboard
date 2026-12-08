@@ -594,7 +594,7 @@
           var isNa = !cnt[wd][h], v = isNa ? null : 100 * s / cnt[wd][h];
           var txt = isNa ? t('heatNaCell', { w: t('wd' + wd), h: h }) : t('heatCell', { w: t('wd' + wd), h: h, v: N.nf(v, 1) });
           var btn = el('button', {
-            type: 'button', class: 'xheat-btn', 'aria-label': txt, 'aria-pressed': 'false',
+            type: 'button', class: 'xheat-btn', 'data-c': wd + '-' + h, 'aria-label': txt, 'aria-pressed': 'false',
             onclick: function () {
               if (tActive && tActive !== btn) tActive.setAttribute('aria-pressed', 'false');
               tActive = btn; btn.setAttribute('aria-pressed', 'true');
@@ -684,7 +684,7 @@
         return el('tr', null, el('th', { scope: 'row', class: 'l' }, y), by[y].map(function (v, c) {
           var txt = v == null ? t('yNaCell', { m: t('mo' + c), y: y }) : t('yCell', { m: t('mo' + c), y: y, v: N.nf(v, 1) });
           var btn = el('button', {
-            type: 'button', class: 'xheat-btn', 'aria-label': txt, 'aria-pressed': 'false',
+            type: 'button', class: 'xheat-btn', 'data-c': y + '-' + c, 'aria-label': txt, 'aria-pressed': 'false',
             onclick: function () {
               if (yActive && yActive !== btn) yActive.setAttribute('aria-pressed', 'false');
               yActive = btn; btn.setAttribute('aria-pressed', 'true');
@@ -706,16 +706,16 @@
     // The charts are rebuilt: the keyboard stays on the same mark, cell or slider.
     var act = document.activeElement, box = act && act.closest('#tend [id], #anos [id], #fee');
     var ctls = function (b) { return Array.from(b.querySelectorAll('button, summary, [tabindex]')); }, at = box ? ctls(box).indexOf(act) : -1;
-    // And each heatmap keeps its chosen cell, counted from the end (a filter can drop the first years).
-    var cells = function (id) { return Array.from($(id).querySelectorAll('.xheat-btn')).reverse(); };
-    var chosen = ['tHeat', 'ySeason'].map(function (id) { return [id, cells(id).findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; })]; });
+    // And each heatmap keeps its chosen cell, by what it is (data-c: year and month, or weekday and hour): a filter can drop years.
+    var cell = function (id, c) { return $(id).querySelector('.xheat-btn[data-c="' + c + '"]'); };
+    var chosen = Array.from(document.querySelectorAll('.xheat-btn[aria-pressed="true"]')).map(function (b) { return [b.closest('[id]').id, b.dataset.c]; });
     compute(); writeHash();
     renderBar(); renderKpis(); renderStatus();
     CARDS.forEach(renderCard);
     var rows = siteRows(); renderSites(rows); drawMap(rows);
     renderFee(); renderTrends(); renderYears();
-    chosen.forEach(function (c) { var b = c[1] >= 0 && cells(c[0])[c[1]]; if (b) b.click(); });
-    var again = at >= 0 && !act.isConnected && $(box.id) && ctls($(box.id))[at];
+    chosen.forEach(function (c) { var b = cell(c[0], c[1]); if (b) b.click(); });
+    var again = at >= 0 && !act.isConnected && $(box.id) && (act.dataset.c ? cell(box.id, act.dataset.c) : ctls($(box.id))[at]);
     if (again) again.focus({ preventScroll: true });
     N.liveNote($('live'), liveRes, snapshot);
   }
