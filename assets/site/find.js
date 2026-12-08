@@ -1339,8 +1339,11 @@
     box.appendChild(ul);
     box.appendChild(el('p', { class: 'small muted' }, t('grNote')));
   }
+  // No power tiles published: the button stays off for good, and the note sits
+  // above the map (under it, a phone never sees why nothing happened).
   function gridMissing() {
     gridShow(false);
+    $('mGrid').disabled = true; $('mGrid').title = t('grNone');
     var note = $('mapNote'); note.textContent = t('grNone'); note.hidden = false;
   }
   // A power feature's popup. OSM text, so text nodes only (el()).
