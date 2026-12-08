@@ -15,7 +15,21 @@ The static inventory (`data/evChargingInfra_latest.xml`) is requested with `If-N
 
 ## Pipeline order
 
-The order is in [AGENTS.md](../AGENTS.md#pipeline-order). `scripts/network_news.py` is the weekly diff against HEAD's `network-census.json` (→ `novidades.md` + a new `network-census.json`; the first run is the baseline). `scripts/ohmigo_dataset.py` writes the network model, `data/ohmigo_chargers.json`.
+The order `refresh.yml` runs (if this list and the workflow disagree, the workflow wins):
+
+1. `fetch_data.sh`, `nap_etl.py`
+2. `network_news.py` (weekly report)
+3. `check_quality.py`, `summary.py`, `mobie_join.py`, `dgeg_lists.py`, `dgeg_crossref.py`
+4. `nap_static_checks.py`, `concelho_check.py`, `osm_umap.py`, `osm_planned.py`
+5. `fetch_tracker.sh`, `tracker_sync.py`, `tracker_checks.py` (weekly report)
+6. `archive_history.py`, `explore_history.py`, `explore_years.py` (optional)
+7. `fetch_charger_models.sh`, `charger_photos.py`, `osm_places.py`, `motorway_stops.py`
+8. `ohmigo_dataset.py` (the network model + `hubs.py`), `hardware_checks.py`, `opc_anomalies.py` (`--write-reports` on weekly report, plus `insights_brief.py`), `build_dashboard.py` (renders `site/` via `build_site.py`)
+9. `pipeline_guard.py`, `model_parity.py`, `validate_site.py`, `operator_names.py` (warns, never blocks)
+
+In deploy/hourly workflows: `stage_network.py`, `share_pages.py`, `pick_artifact.sh` (`pages.yml`), `network_24h.py` and `site_history.py` (`hourly.yml`), `archive_stats.py`, `explore_history.py`, `explore_years.py`. `make_pt_outline.py` runs by hand, only when `assets/pt_outline.json` is missing.
+
+`scripts/network_news.py` is the weekly diff against HEAD's `network-census.json` (→ `novidades.md` + a new `network-census.json`; the first run is the baseline). `scripts/ohmigo_dataset.py` writes the network model, `data/ohmigo_chargers.json`.
 
 ## What `build_dashboard.py` writes
 

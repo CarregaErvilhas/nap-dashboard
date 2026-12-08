@@ -8,6 +8,9 @@
 - A tarifa tem várias linhas por (posto, tomada), e uma componente pode ter escalões (`€ 0 /min` + `€ 0.18 /min após 30 min`). O modelo da rede guarda todos; para as estatísticas, o `mobie_join.py` fica com a `REGULAR` quando exista (senão qualquer uma) e com o primeiro valor de cada componente.
 - As tarifas OPC do MOBI.E são a **taxa de utilização do posto, não o preço da energia**: `ENERGY` (€/kWh) é a componente de utilização indexada à energia — a energia em si é faturada pela CEME de quem carrega. Só os OPC ad-hoc ou fora do MOBI.E cobram o preço final completo. Nunca rotular `ENERGY` como "preço da energia" em texto de interface.
 
+- **Todos os preços do NAP são sem IVA**, também fora da MOBI.E (confirmado com o NAP), e os do ficheiro de tarifas da MOBI.E também (`AD_HOC_PAYMENT` incluído). O IVA depende da região (mais baixo na Madeira e nos Açores); quem o soma é o ohmigo.
+- `min_fee = 0` é comum e não é uma anomalia de preço.
+
 ## Particularidades do XML estático do NAP
 
 - `brands_accepted` é a **lista global de CEME por ponto**, NÃO um discriminador de operador. Não usar para atribuir operadores.
@@ -52,3 +55,7 @@
 - O vocabulário declarado de tipos de erro tem 11 entradas mas só 10 são usadas — `AFIR compliant` não tem linhas. Algumas linhas `DOUBT` não têm `Error type` (o texto foi parar a `Notes`), pelo que qualquer filtro sobre essa coluna as descarta em silêncio.
 - Usar como **conjunto rotulado**: associa cada defeito real ao valor que o dono considera correto. É isso que torna uma regra de anomalia fundamentada em vez de especulativa — por exemplo, 171 linhas de `750 V → 500 V` justificam a verificação das tensões placeholder, e 199 linhas de `mode3AC3p → mode2AC1p` justificam a verificação do trifásico (ambas em `scripts/nap_static_checks.py`, que corre mesmo sem o tracker).
 - O que refuta: **os preços não são uma boa fonte de outliers**. O `min_fee` vai de 0 a 3,0 sem valores absurdos desde que a classe dos `97,561 €/min` foi corrigida, pelo que uma banda global dá zero achados e uma banda por operador (>10× a mediana do operador) dá mais de 1300 falsos positivos. `min_fee = 0` cobre 46% das linhas de preço e **não** é uma anomalia.
+
+## OpenStreetMap
+
+- O OSM marca locais de carregamento de duas formas: `amenity=charging_station` (nó ou via) e `man_made=charge_point` (nó, normalmente por poste). O `ref` de um local pode estar em qualquer uma e nenhum elemento tem as duas, por isso filtrar por ambas. Os `payment:*`/`authentication:*` costumam estar nos `charge_point`.
