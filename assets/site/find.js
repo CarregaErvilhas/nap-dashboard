@@ -778,6 +778,16 @@
     var q = p.toString(), url = (path || HOME) + (q ? '?' + q : '') + location.hash;
     if (url !== now + location.search + location.hash) { try { history.replaceState(null, '', url); } catch (e) {} }
   }
+  // A tap on a card redraws the whole list: a card opened above it closes and the
+  // page shrinks over it. Keep the tapped card's top where it was on the screen.
+  function keepAt(sel, draw) {
+    var q = function () { return document.querySelector(sel); };
+    var a = q(), y = a && a.getBoundingClientRect().top;
+    draw();
+    var b = a && q();
+    if (b) { var d = b.getBoundingClientRect().top - y; if (Math.abs(d) > 1) window.scrollBy(0, d); }
+  }
+  function cssId(v) { return window.CSS && CSS.escape ? CSS.escape(v) : v; }
   function toggle(ext, scroll) {
     openExt = openExt === ext ? null : ext;
     if (openExt) {
@@ -786,8 +796,8 @@
       if (i >= 0 && its[i].loc) openLoc = its[i].loc;
       if (i >= shown) shown = i + 1;
     }
-    render();
-    var li = openExt && document.querySelector('.site[data-ext="' + (window.CSS && CSS.escape ? CSS.escape(openExt) : openExt) + '"]');
+    if (!scroll) keepAt('.site[data-ext="' + cssId(ext) + '"]', render); else render();
+    var li = openExt && document.querySelector('.site[data-ext="' + cssId(openExt) + '"]');
     if (li) { var b = li.querySelector('button'); b.focus({ preventScroll: !scroll }); if (scroll) li.scrollIntoView({ block: 'start' }); }
   }
   // "Juntar por local": the sites of one location (hubs.py: its hub, else its
@@ -892,7 +902,7 @@
     var kw = Math.max.apply(null, x.sites.map(function (s) { return s.kw || 0; }));
     var ops = Array.from(new Set(x.sites.map(function (s) { return s.op; }).filter(Boolean)));
     var d0 = x.sites[0]._d;
-    var btn = el('button', { type: 'button', 'aria-expanded': String(open), 'aria-controls': id, onclick: function () { openLoc = open ? null : x.loc; render(); } },
+    var btn = el('button', { type: 'button', 'aria-expanded': String(open), 'aria-controls': id, onclick: function () { openLoc = open ? null : x.loc; keepAt('.site.loc[data-loc="' + cssId(x.loc) + '"]', render); } },
       el('span', { class: 'nm' }, locName(L)),
       el('span', { class: 'kw' }, kw ? N.nf(kw, 1) + ' kW' : '—', el('small', null, t('upTo'))),
       el('span', { class: 'where' }, [L.n ? L.c : null, ops.join(' · ')].filter(Boolean).join(', '), here && d0 != null ? ' (' + t('km', { d: N.nf(d0, d0 < 10 ? 1 : 0) }) + ')' : ''),
