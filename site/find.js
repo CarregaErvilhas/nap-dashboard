@@ -195,7 +195,10 @@
     'segma servicos de engenharia gestao e manutencao': 'segma',
     'emel empresa municipal de mobilidade e estacionamento de lisboa e m': 'emel',
     'loule concelho global em': 'loule concelho global', 'acciona recarga portugal': 'acciona',
-    mobiletric: 'galp mobiletric', 'circuitos de inovacao': 'circuitos energy solutions', 'bbg energia': 'morenergy'
+    mobiletric: 'galp mobiletric', 'circuitos de inovacao': 'circuitos energy solutions', 'bbg energia': 'morenergy',
+    'mota engil ii': 'mota engil renewing',
+    // OSM's brand for Galp Power and Galpgeste alike: without the company, the larger one.
+    'galp electric': 'galp power'
   };
   // Where the commonest spelling is not the name people look for.
   var OP_LABEL = { continente: 'Continente' };
