@@ -114,10 +114,11 @@
   // "0,55 €/kWh + 0,10 €/min + 0,40 €": every component of one price, zeros left out.
   function priceText(v, dec) {
     var f = function (x) { return dec == null ? eur(x) : nf(x, dec, 2); }, parts = [];
-    if (v.kwh) parts.push(f(v.kwh) + ' €/kWh');
-    if (v.min) parts.push(f(v.min) + ' €/min');
-    if (v.flat) parts.push(f(v.flat) + ' €');
-    return parts.length ? parts.join(' + ') : (v.kwh === 0 || v.min === 0 || v.flat === 0 ? f(0) + ' €' : '—');
+    // A no-break space ties each amount to its unit, so a wrapped price never leaves a lone "€".
+    if (v.kwh) parts.push(f(v.kwh) + '\u00a0€/kWh');
+    if (v.min) parts.push(f(v.min) + '\u00a0€/min');
+    if (v.flat) parts.push(f(v.flat) + '\u00a0€');
+    return parts.length ? parts.join(' + ') : (v.kwh === 0 || v.min === 0 || v.flat === 0 ? f(0) + '\u00a0€' : '—');
   }
   function when(ms) {
     return new Date(ms).toLocaleString(lang() === 'pt' ? 'pt-PT' : 'en-GB', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });

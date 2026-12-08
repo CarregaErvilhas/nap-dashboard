@@ -168,7 +168,8 @@ details.ms input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
 .site .kw small { display: block; font-weight: 600; font-size: .75rem; color: var(--muted); }
 .site .line { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 6px; font-size: var(--step--1); }
 .site .price-line { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.pbadge { font-size: .78rem; font-weight: 700; border-radius: 6px; padding: 2px 8px; border: 1px solid var(--ctl-line); background: var(--bg-alt); color: var(--fg); white-space: nowrap; }
+/* A fee with three parts goes to its own line, and wraps there only if it is wider than the card. */
+.pbadge { font-size: .78rem; font-weight: 700; border-radius: 6px; padding: 2px 8px; border: 1px solid var(--ctl-line); background: var(--bg-alt); color: var(--fg); max-width: 100%; text-wrap: balance; }
 .pbadge-opc { background: var(--ink-soft); color: var(--ink-strong); border-color: var(--ink); }
 .tag { border: 1px solid var(--ctl-line); border-radius: 999px; padding: 1px 10px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
 .tag.warn { border-color: var(--s-outOfOrder); }
