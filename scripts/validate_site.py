@@ -508,6 +508,8 @@ def check_node(site, expected):
             common = fh.read()
         with open(os.path.join(site, 'uso.js'), encoding='utf-8') as fh:
             uso = fh.read()
+        with open(os.path.join(site, 'paragens.js'), encoding='utf-8') as fh:
+            stops = fh.read()
     except OSError:
         return  # falta já reportada
     with tempfile.TemporaryDirectory() as tmp:
@@ -517,7 +519,8 @@ def check_node(site, expected):
             # vai num bloco próprio para os 'use strict' não se misturarem.
             fh.write(STUB + '\n;(0, eval)(' + json.dumps(boot) + ');\n'
                      ';(0, eval)(' + json.dumps(common) + ');\n;(0, eval)(' + json.dumps(uso) + ');\n'
-                     + PROBE + price_probe(site) + SESSION_PROBE + uso_probe())
+                     ';(0, eval)(' + json.dumps(stops) + ');\n'
+                     + PROBE + price_probe(site) + SESSION_PROBE + uso_probe() + STOPS_PROBE)
         r = subprocess.run(['node', path], capture_output=True, text=True, cwd=tmp)
     if r.returncode != 0:
         msg = next((ln.strip() for ln in r.stderr.splitlines() if re.match(r'\s*\w*Error\b', ln)),
@@ -550,6 +553,40 @@ def uso_probe():
   console.log('uso.js shardOf = site_history.shard_of em ' + Object.keys(want).length + ' casos');
 })();
 ''' % json.dumps(want)
+
+
+# A escolha que paragens.js faz ao abrir: o estado ao vivo tira as cheias, o
+# histórico ordena as outras e só se diz "podes parar" com tudo livre.
+STOPS_PROBE = r'''
+;(function () {
+  // 8 de janeiro de 2026, quinta-feira, 09:00 em Lisboa.
+  var now = Date.UTC(2026, 0, 8, 9), q = function (h, x) { var a = new Array(49).join('1').split(''); a[h] = x; return a.join(''); };
+  var sites = { S: { npts: 2, hb: q(9, '0') }, A: { npts: 4, hb: q(9, '0') }, B: { npts: 4, hb: q(9, '0') } }, st = {};
+  var cx = { live: true, now: now, site: function (i) { return sites[i]; },
+    pts: function (s) { var id = Object.keys(sites).filter(function (k) { return sites[k] === s; })[0]; return st[id].map(function (x) { return { connectors: 'CCS Combo2', kw: 150, status: x }; }); } };
+  var stop = { sites: ['S'], how: 'share', alone: 43, second: 86, alternatives: [
+    { sites: ['A'], at: 'A', name: 'A', km: 9, min: 8, detour: 4, charge: 27, ccs: 6 }, { sites: ['B'], at: 'B', name: 'B', km: 20, min: 14, detour: 4, charge: 27, ccs: 4 }] };
+  var F = 'available', C = 'charging', O = 'outOfOrder', free = [F, F, F, F], full = [C, C, C, C];
+  var is = function (what, got, want) { if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error('paragens.js ' + what + ': ' + JSON.stringify(got) + ', esperado ' + JSON.stringify(want)); };
+  var go = function (s, a, b) { st = { S: s, A: a, B: b }; var v = NAP_STOPS.advise(stop, cx); return [v.here, v.stop, v.best.a.name, v.best.full]; };
+  is('a mais perto', go([F, C], free, free), ['busy', false, 'A', false]);
+  is('a cheia sai', go([C, C], full, free), ['full', false, 'B', false]);
+  is('todas cheias', go([O, O], full, full), ['down', false, 'A', true]);
+  is('avaria e livre', go([F, O], free, free), [null, false, 'A', false]);
+  is('livre, mas lenta', go([F, F], free, free), ['free', false, 'A', false]);
+  stop.alone = 40;
+  is('livre e quase igual', go([F, F], free, free), ['free', true, 'A', false]);
+  sites.S.hb = q(9, '6');
+  is('livre, mas costuma encher', go([F, F], free, free), ['free', false, 'A', false]);
+  sites.A.hb = q(9, '9');
+  is('hora de ponta', Math.round(NAP_STOPS.usual(['A'], cx, 0) * 10), 9);
+  is('uma hora depois', Math.round(NAP_STOPS.usual(['A'], cx, 60) * 10), 1);
+  cx.live = false;
+  is('sem estado ao vivo', go([C, C], full, full), [null, false, 'B', false]);
+  is('arredonda a 5 minutos', [NAP_STOPS.dur(43), NAP_STOPS.dur(86), NAP_STOPS.dur(58)], ['45 min', '1 h 25', '1 h']);
+  console.log('paragens.js escolhe bem em 11 casos');
+})();
+'''
 
 
 # Os tipos de preço têm a regra em dois sítios, scripts/price_kinds.py e

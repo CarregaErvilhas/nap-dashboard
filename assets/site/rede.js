@@ -7,7 +7,7 @@
   var N = window.NAP, el = N.el, t = N.t;
   N.addStrings({
     netH1: 'A rede em números', netLead: 'Quantos postos há, de quem são, que potência têm e quanto estão ocupados.',
-    sections: 'Secções', sSummary: 'Resumo', sNews: 'Novidades', sNetwork: 'Postos', sOps: 'Operadores', sOcc: 'Ocupação', sPrice: 'Preços',
+    sections: 'Secções', sSummary: 'Resumo', sNews: 'Novidades', sNetwork: 'Postos', sMw: 'Autoestradas', hMw: 'Onde não convém parar na autoestrada', sOps: 'Operadores', sOcc: 'Ocupação', sPrice: 'Preços',
     sHist: 'Histórico', sHubs: 'Maiores postos', sFacts: 'Factos', hNews: 'Novidades', hWeek: 'Na última semana', hNetwork: 'Que postos há', hOps: 'Quem opera a rede',
     hOcc: 'Ocupação neste momento', occNote: 'Tomadas a carregar sobre as que estão livres ou a carregar.', hPrice: 'Taxa do operador',
     priceNote: 'É o que o operador do posto (OPC) cobra pelo uso, sem IVA. A energia é cobrada à parte pelo teu comercializador (CEME).',
@@ -28,7 +28,7 @@
     sessAc0: 'AC abaixo de 22 kW', sessAc1: 'AC 22 kW ou mais', sessDc1: 'DC 22–50 kW', sessDc2: 'DC 50–150 kW', sessDc3: 'DC 150–350 kW', sessDc4: 'DC 350 kW ou mais'
   }, {
     netH1: 'The network in numbers', netLead: 'How many chargers there are, who runs them, how powerful and how busy they are.',
-    sections: 'Sections', sSummary: 'Summary', sNews: 'News', sNetwork: 'Chargers', sOps: 'Operators', sOcc: 'Occupancy', sPrice: 'Prices',
+    sections: 'Sections', sSummary: 'Summary', sNews: 'News', sNetwork: 'Chargers', sMw: 'Motorways', hMw: 'Where not to stop on the motorway', sOps: 'Operators', sOcc: 'Occupancy', sPrice: 'Prices',
     sHist: 'History', sHubs: 'Largest sites', sFacts: 'Facts', hNews: 'News', hWeek: 'Over the last week', hNetwork: 'What chargers exist', hOps: 'Who runs the network',
     hOcc: 'Occupancy right now', occNote: 'Sockets charging over those free or charging.', hPrice: 'Operator fee',
     priceNote: 'What the charger operator (CPO) bills for use, without VAT. Energy is billed separately by your supplier (CEME).',
@@ -114,12 +114,22 @@
           return el('tr', null, el('th', { scope: 'row', class: 'l' }, t('pk_' + k)), el('td', null, N.nf(v.kwh_n)), el('td', null, N.eur(v.mean)), el('td', null, N.eur(v.max))); }))),
         el('p', { class: 'muted small' }, t('kindsNote'))]);
     }
+    motorway();
     sessionCard();
     fastCard();
     growthCard();
     cardPayCard();
     opModelsCard();
     N.liveNote($('live'), liveRes, D.snapshot);
+  }
+
+  // "Autoestradas" (paragens.js): no tab until stats.json has the list. A link
+  // straight to #autoestradas arrives before it, so the tab is picked again.
+  function motorway() {
+    var on = window.NAP_STOPS.section($('cMw'), D.motorway), tab = $('tabMw');
+    if (on !== tab.hidden) return;
+    tab.hidden = !on;
+    show(location.hash.slice(1), false);
   }
 
   // What a reference session costs per power class (N.sessionCost), one kind of price at a time:
@@ -392,7 +402,7 @@
     if (ids.indexOf(id) < 0) id = ids[0];
     main.classList.toggle('all', id === 'tudo');
     document.querySelectorAll('section.block').forEach(function (s) {
-      s.hidden = (id === 'tudo' || s.id === id) ? false : 'until-found';
+      s.hidden = s.id === 'autoestradas' && $('tabMw').hidden ? true : (id === 'tudo' || s.id === id) ? false : 'until-found';
     });
     links.forEach(function (a, i) { if (ids[i] === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     if (!scroll) return;

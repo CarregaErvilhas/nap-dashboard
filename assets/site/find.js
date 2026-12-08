@@ -180,6 +180,8 @@
   var F = fresh();
   function fresh() { return { q: '', free: false, fast: false, ultra: false, mcs: false, card: false, wc: false, conn: [], op: [], region: [], dcv: [], life: ['op'], group: true }; }
   var LOCS = {}, openLoc = null;
+  // Motorway stops (paragens.js): by id, and the sites by their NAP id.
+  var STOPS = {}, byId = {}, SL = window.NAP_STOPS;
   var here = null, mapArea = false, sheetState = null, shown = PAGE, result = [], listed = [], openExt = null, liveRes = null, dirty = false, opGroup = {};
   var $ = function (id) { return document.getElementById(id); };
   // <operator-names> scripts/operator_names.py runs this block as it is: keep it free of the DOM.
@@ -368,9 +370,10 @@
     var name = s.lc && (!s.name || s.name === s.ext) ? t('lcName', { s: t('life' + (s.lc === 'planned' ? 'Planned' : 'Construction')).toLowerCase() }) : (s.name && s.name !== s.ext ? s.name : s.ext);
     var btn = el('button', { type: 'button', 'aria-expanded': String(open), 'aria-controls': id, onclick: function () { toggle(s.ext); } },
       el('span', { class: 'nm' }, name),
-      el('span', { class: 'kw' }, s.kw ? N.nf(s.kw, 1) + ' kW' : '—', el('small', null, t('upTo'))),
+      el('span', { class: 'kw' }, s.kw ? N.nf(s.kw, 1) + ' kW' : '—', el('small', null, (s.slow && SL.small(STOPS[s.slow])) || t('upTo'))),
       el('span', { class: 'where' }, [s.city, s.op].filter(Boolean).join(', '), here && s._d != null ? ' (' + t('km', { d: N.nf(s._d, s._d < 10 ? 1 : 0) }) + ')' : ''),
       el('span', { class: 'line' }, socketRow(s), s.conns.map(function (c) { return el('span', { class: c === 'MCS' ? 'tag mcs' : 'tag' }, c); }),
+        s.slow ? SL.tag() : null,
         s.doubt ? el('span', { class: 'tag warn' }, t('dDoubt')) : null,
         s.loc_km ? el('span', { class: 'tag warn' }, t('dLoc')) : null),
       cardPriceBadges(s));
@@ -618,12 +621,19 @@
     var two = (m.v || []).map(function (v) { var c = (v.cars || []).filter(function (x) { return x[0] === 2; })[0]; return c ? Math.max(c[1] || 0, c[2] || 0) : null; }).filter(function (x) { return x; });
     return two.length ? Math.min.apply(null, two) : null;
   }
+  // "Paragem lenta" (paragens.js): needs the sockets and the list of stops.
+  function slowBox(s) {
+    var st = s.slow && P && STOPS[s.slow];
+    return st ? SL.box(st, STOPS, { site: function (i) { return byId[i]; }, pts: pts, live: !!(liveRes && !liveRes.stale), now: Date.now() }, openPosto) : null;
+  }
   function detail(s, id, inLoc) {
     var d = el('div', { class: 'detail', id: id });
+    var slow = slowBox(s);
+    if (slow) d.appendChild(slow.node);
     if (!inLoc) locMates(d, s);
     var ll = s.lat + ',' + s.lon;
     d.appendChild(el('div', { class: 'actions actions-top' },
-      el('a', { class: 'btn primary', href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ll), rel: 'noopener noreferrer', target: '_blank' }, t('directions')),
+      el('a', { class: 'btn' + (slow && !slow.stay ? '' : ' primary'), href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ll), rel: 'noopener noreferrer', target: '_blank' }, t('directions')),
       shareBtn(sharePath(s), s.name || s.ext, d),
       el('button', { class: 'btn', type: 'button', onclick: function () { detailedAt(s); } }, t('mDetail')),
       s.lc ? null : el('a', { class: 'btn', href: 'https://ohmigo.ocarroeletrico.com/', rel: 'noopener', target: '_blank' }, t('cost')),
@@ -884,6 +894,7 @@
       el('span', { class: 'where' }, [L.n ? L.c : null, ops.join(' · ')].filter(Boolean).join(', '), here && d0 != null ? ' (' + t('km', { d: N.nf(d0, d0 < 10 ? 1 : 0) }) + ')' : ''),
       zs.map(function (z) { var lb = zoneLabel(z[0], z[1], L); return el('span', { class: 'line zone' }, lb ? el('span', { class: 'zn' }, lb) : null, zoneRow(z[1])); }),
       el('span', { class: 'line' }, el('span', { class: 'tag' }, L.z ? t('locHub', { z: zs.length }) : t('locSa')),
+        x.sites.every(function (s) { return s.slow; }) ? SL.tag() : null,
         el('span', { class: 'more' }, t(open ? 'locHide' : 'locShow', { n: x.sites.length }))));
     var li = el('li', { class: 'site loc' + (open ? ' sel' : ''), 'data-loc': x.loc }, btn);
     if (open) {
@@ -1008,6 +1019,7 @@
     box.appendChild(el('div', { class: 'mapsheet-meta' },
       socketRow(s),
       el('b', null, s.kw ? N.nf(s.kw, 1) + ' kW' : '—')));
+    if (s.slow) box.appendChild(el('p', { class: 'slowline' }, SL.tag(), ' ', t('slSheet')));
     var pb = cardPriceBadges(s);
     if (pb) box.appendChild(pb);
     box.appendChild(el('div', { class: 'actions' },
@@ -1090,7 +1102,7 @@
   function colors() {
     var cs = getComputedStyle(document.documentElement), o = {};
     N.STATUSES.forEach(function (s) { o[s] = cs.getPropertyValue('--s-' + s).trim(); });
-    o.land = cs.getPropertyValue('--card').trim(); o.line = cs.getPropertyValue('--muted').trim(); o.sel = cs.getPropertyValue('--ink').trim(); o.fg = cs.getPropertyValue('--fg').trim();
+    o.land = cs.getPropertyValue('--card').trim(); o.line = cs.getPropertyValue('--muted').trim(); o.sel = cs.getPropertyValue('--ink').trim(); o.fg = cs.getPropertyValue('--fg').trim(); o.slow = cs.getPropertyValue('--slow').trim();
     return o;
   }
   function proj(cv) {
@@ -1098,6 +1110,16 @@
     var w = (view[2] - view[0]) * k, h = view[3] - view[1], sc = Math.min(cv.width / w, cv.height / h);
     var ox = (cv.width - w * sc) / 2, oy = (cv.height - h * sc) / 2;
     return { x: function (lon) { return ox + (lon - view[0]) * k * sc; }, y: function (lat) { return oy + (view[3] - lat) * sc; }, sc: sc, k: k };
+  }
+  // A slow motorway stop: the hourglass of its tag, with its status in the corner.
+  var HOURGLASS = new Path2D(SL.GLASS);
+  function slowMark(g, x, y, R, st, c) {
+    var k = R * 1.1 / 24, b = R * 0.42, d = R * 0.78;
+    g.fillStyle = c.land; g.beginPath(); g.arc(x, y, R + 1.5, 0, 6.3); g.fill();
+    g.fillStyle = c.slow; g.beginPath(); g.arc(x, y, R, 0, 6.3); g.fill();
+    g.save(); g.translate(x - 12 * k, y - 12 * k); g.scale(k, k); g.lineWidth = 2.6; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = c.land; g.stroke(HOURGLASS); g.restore();
+    g.fillStyle = c.land; g.beginPath(); g.arc(x + d, y + d, b + 2, 0, 6.3); g.fill();
+    mark(g, x + d, y + d, b, st, c);
   }
   function mark(g, x, y, r, st, c) {
     g.fillStyle = c[st] || c.unknown; g.strokeStyle = c[st] || c.unknown; g.beginPath();
@@ -1226,7 +1248,7 @@
     }
     if (!basemap && !baseLoading) loadBasemap();
     if (basemap) drawBase(g, c, p, cv);
-    var r = Math.max(3.5, Math.min(9, p.sc / 260)), R = Math.round(Math.max(15, r * 2.4));
+    var r = Math.max(3.5, Math.min(9, p.sc / 260)), R = Math.round(Math.max(15, r * 2.4)), Rs = Math.max(9, r * 1.9), slow = [];
     var sel = null, inLoc = {}, locs = [], fam = getComputedStyle(document.body).fontFamily;
     marks = [];
     groups().forEach(function (x) {
@@ -1239,15 +1261,17 @@
     });
     result.forEach(function (s) {
       if (inLoc[s.ext] || s.lon < view[0] || s.lon > view[2] || s.lat < view[1] || s.lat > view[3]) return;
-      marks.push({ x: p.x(s.lon), y: p.y(s.lat), ext: s.ext, R: r });
+      marks.push({ x: p.x(s.lon), y: p.y(s.lat), ext: s.ext, R: s.slow ? Rs : r });
       if (s.ext === openExt) { sel = s; return; }
-      mark(g, p.x(s.lon), p.y(s.lat), r, s.status, c);
+      if (s.slow) slow.push(s); else mark(g, p.x(s.lon), p.y(s.lat), r, s.status, c);
     });
+    slow.forEach(function (s) { slowMark(g, p.x(s.lon), p.y(s.lat), Rs, s.status, c); });
     locs.forEach(function (m) {
       if (m.on) { g.lineWidth = 4; g.strokeStyle = c.sel; g.beginPath(); g.arc(m.x, m.y, m.R + 6, 0, 6.3); g.stroke(); }
       locMark(g, m.x, m.y, m.R, m.cnt, c, fam); marks.push(m);
     });
-    if (sel) { g.lineWidth = 4; g.strokeStyle = c.sel; g.beginPath(); g.arc(p.x(sel.lon), p.y(sel.lat), r + 7, 0, 6.3); g.stroke(); mark(g, p.x(sel.lon), p.y(sel.lat), r + 2, sel.status, c); }
+    if (sel) { g.lineWidth = 4; g.strokeStyle = c.sel; g.beginPath(); g.arc(p.x(sel.lon), p.y(sel.lat), (sel.slow ? Rs + 2 : r) + 7, 0, 6.3); g.stroke();
+      if (sel.slow) slowMark(g, p.x(sel.lon), p.y(sel.lat), Rs + 2, sel.status, c); else mark(g, p.x(sel.lon), p.y(sel.lat), r + 2, sel.status, c); }
     if (here) { g.fillStyle = c.sel; g.beginPath(); g.arc(p.x(here.lon), p.y(here.lat), 7, 0, 6.3); g.fill(); g.lineWidth = 3; g.strokeStyle = c.land; g.stroke(); }
   }
   // "Mapa detalhado" (mapa.mjs): streets from our own basemap, loaded only on
@@ -1258,9 +1282,11 @@
     var th = document.documentElement.getAttribute('data-theme');
     return th ? th === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
-  function glIcon(st, px) {
-    var cv = document.createElement('canvas'), g, c = colors(), halo = {};
+  function glIcon(id, px) {
+    var cv = document.createElement('canvas'), g, c = colors(), halo = {}, st = id.replace('+slow', '');
+    if (st !== id) px = Math.round(px * 1.5);
     cv.width = cv.height = px; g = cv.getContext('2d');
+    if (st !== id) { slowMark(g, px / 2, px / 2, px * 0.34, st, c); return g.getImageData(0, 0, px, px); }
     Object.keys(c).forEach(function (k) { halo[k] = c.land; });
     mark(g, px / 2, px / 2, px * 0.38, st === 'unknown' || st === 'planned' ? 'available' : st, halo);
     mark(g, px / 2, px / 2, px * 0.28, st, c);
@@ -1331,8 +1357,8 @@
       gridKv = m.POWER_KV;
       return m.open({
         box: $('mapgl'), bounds: at ? undefined : view, center: at ? [at.lon, at.lat] : undefined, zoom: at ? 17 : undefined,
-        lang: N.lang(), dark: dark(), ink: colors().sel, statuses: statuses, icon: glIcon,
-        statusOf: function (s) { return statuses.indexOf(s.status) >= 0 ? s.status : 'unknown'; },
+        lang: N.lang(), dark: dark(), ink: colors().sel, statuses: statuses.concat(statuses.map(function (x) { return x + '+slow'; })), icon: glIcon,
+        statusOf: function (s) { return (statuses.indexOf(s.status) >= 0 ? s.status : 'unknown') + (s.slow ? '+slow' : ''); },
         sites: result, groups: glGroups(), locIcon: locIcon, selected: openExt, here: here,
         onPick: function (ext) {
           if (isPhone() && !$('mapbox').hidden) {
@@ -1461,6 +1487,7 @@
   function legend() {
     var ul = N.clear($('legend'));
     ['available', 'charging', 'shared', 'outOfOrder', 'inoperative', 'unknown', 'planned'].forEach(function (s) { ul.appendChild(el('li', null, N.status(s))); });
+    if (S.some(function (s) { return s.slow; })) ul.appendChild(el('li', null, el('span', { class: 'slowkey', 'aria-hidden': 'true' }, SL.icon(14)), t('slowTag') + ': ' + t('slKey')));
   }
 
   // Multi-select: a <details> holding one checkbox per value; F[key] is the list of checked values.
@@ -1599,6 +1626,8 @@
 
     N.load('sites').then(function (d) {
       S = d.sites; LOCS = d.locs || {};
+      S.forEach(function (s) { if (s.oop) byId[s.oop] = s; });
+      legend();
       // A location's name finds its sites, also the ones named only by their code.
       var ln = function (k) { var L = k && LOCS[k]; return L ? [L.n, L.en, L.a].filter(Boolean).join(' ') : ''; };
       S.forEach(function (s) { s._g = opOf(s); s._k = norm([s.name, s.ext, s.city, s.op || s._g, s.osm_op, ln(s.sa), ln(s.hub)].concat(s.hw || [], s.old || [], s.codes || []).join(' ')); });
@@ -1617,6 +1646,7 @@
       return Promise.all([N.load('points'), N.load('stats')]);
     }).then(function (r) {
       P = r[0].points; snapshot = r[1].snapshot;
+      ((r[1].motorway || {}).stops || []).forEach(function (x) { STOPS[x.id] = x; });
       index();
       render();
       return N.fetchLive(P);

@@ -64,6 +64,7 @@ import pandas as pd
 import charger_models
 import nap_static_checks
 import hubs
+import motorway_stops
 import osm_places
 import osm_planned
 from opc_tariffs import Tariffs, has_ceme, regime
@@ -578,6 +579,20 @@ if locs is not None:
         f.write(''.join(w + '\n' for w in locs['warnings']))
     print(f'{len(locs["stationAreas"])} estações, {len(locs["hubs"])} hubs, '
           f'{len(locs["findings"]["areas"])} áreas do OSM em desacordo')
+# Áreas de serviço de autoestrada (scripts/motorway_stops.py, docs/network-model.md#motorwaystops):
+# onde parar para carregar é um erro, e onde parar em vez disso. Depois dos
+# hubs, porque as alternativas são locais inteiros. Sem o grafo das estradas a
+# chave fica de fora.
+stops = motorway_stops.build(out['sites'], out.get('stationAreas', []) + out.get('hubs', []))
+if stops is not None:
+    out['motorwayStops'] = stops
+    stop_of = {i: st['id'] for st in stops for i in st['sites']}
+    for s in out['sites']:
+        if s['id'] in stop_of:
+            s['motorwayStop'] = stop_of[s['id']]
+    n_tier = {t: sum(1 for st in stops if st['tier'] == t) for t in ('slow', 'tight', 'good')}
+    print(f'{len(stops)} lados de área de serviço de autoestrada: {n_tier["slow"]} lentos, {n_tier["tight"]} apertados, '
+          f'{n_tier["good"]} bons; {sum(1 for st in stops if st.get("alternatives"))} lentos com alternativa')
 # As fotos de cada local («Local» no olh'o'posto): `photos` da estação ou do
 # hub, como as de um posto. Um local que o modelo já não tem (desfeito, ou sem
 # o extrato do OSM nesta corrida) deixa-as no posto onde foram tiradas.

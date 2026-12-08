@@ -103,6 +103,20 @@ Sites grouped in two levels, by `scripts/hubs.py`, which `ohmigo_dataset.py` imp
 
 **Findings**: an area whose `ref` lists a site with no node inside (only when nodes inside carry codes), a node inside whose site is missing from the `ref`, a node inside with a MOBI.E-shaped code the NAP doesn't publish (construction codes excepted), and sites inside two areas go to `data/station_area_findings.md`, errors.md item 15, for the OSM community. Nothing is corrected. Two hubs with the same name within 1 km go to `data/hubs_warnings.txt`, which `pipeline_guard.py` prints as `WARN` without failing (the two carriageways of a motorway service area are the usual case).
 
+## `motorwayStops`
+
+The motorway service areas with chargers, one entry per side of the road, by `scripts/motorway_stops.py`: how long a stop there takes and where to stop instead. Additive, no `SCHEMA` bump. The key, and the per-site `motorwayStop` (the stop's id), are left out when the road graph is missing.
+
+**Which areas count.** An OSM `highway=services` outline (from `places`) that holds a site and reaches a `highway=motorway` through links and service roads alone. A fuel station on an ordinary road beside a motorway fails that by itself. One outline with both sides of the road is split by direction. Nothing is listed by hand, so a new slow stop shows up when the NAP and OSM have it.
+
+**The rule.** Time to put 40 kWh in the battery (about 200 km), in a car that averages 97 kW, with one other car already on the best spot: over 60 minutes is `slow`, over 40 is `tight`, the rest is `good`. No CCS at all is `slow`. Shared power (`sharedKw`, `unit`) and the charger model's two-car figure count.
+
+- **Entry**: `{id, name, road, heading, lat, lon, sites, tier, how, ccs, chargers, kw, alone, second}`. `id` is `MWS-w<way>`, with `-N`/`-E`/`-S`/`-W` after it when the outline was split. `heading` is where the traffic of that side goes. `alone` and `second` are minutes without and with a car ahead. `how` is why it is slow: `share` (two cars split one charger), `wait` (a single CCS), `other` (several weak chargers), `ac` (no CCS). `fullKw` (each car's share), `sharedKw`, `down` (% of the last `days` days out of order) when they apply.
+- **`alternatives`** (only on a `slow` stop, up to five, best first): `{sites, at, name, km, min, detour, charge, ccs, kw, minKw}`, with the drive in `km`/`min`, the minutes it adds to the trip in `detour` and the minutes to charge in `charge`. `stop` is the id of another motorway stop; otherwise `exit` (`ref`, `to`) is the exit to take. `before: true` is one the driver passed already, given only when there is nothing ahead. `fork: true` only suits those going that way, because the motorway ends at a junction first. Each has at least 4 CCS plugs that give 75 kW to each of two cars, was out of order under 25% of the time, is open to everybody, and is within 40 minutes and a 15-minute detour. A route that passes the area's door again (leave at the next exit and come back on the other side) is never offered.
+- **The choice is the reader's**: the model has no live status. Take the list, drop what is full, and rank the rest by detour, time and usual occupancy at the hour of arrival, as `paragens.js` does. Never promise a free charger from the history.
+
+**The road graph**, `data/umap_cache/roads.json.gz`, comes from the Geofabrik extract (`motorway_stops.py <pbf>`, after `osm_places.py`): no routing service is called. Times are free-flow estimates by road class and `maxspeed`.
+
 ## Extra fields for drivers
 
 More per site and per socket for drivers, all additive (no `SCHEMA` bump):

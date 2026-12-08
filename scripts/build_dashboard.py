@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 import dashboard_i18n as i18n
 import archive_panel
 import build_site
+import motorway_stops
 import nap_static_checks
 from opc_anomalies import expected_power as _ohm_expected
 from network_news import md_inline as _md_inline
@@ -286,6 +287,7 @@ def osm_extra(ext):
         rec['wc'] = wc
     return {k: v for k, v in rec.items() if v}
 
+_slow_stops = {x['id'] for x in _model.get('motorwayStops', []) if x['tier'] == 'slow'}
 sites_map = []
 for _, s in S.iterrows():
     ext = s.external_id
@@ -367,6 +369,10 @@ for _, s in S.iterrows():
         rec['sa'] = ms['stationArea']
     if ms.get('hub'):
         rec['hub'] = ms['hub']
+    # On a motorway service area where one car ahead costs over an hour
+    # (motorway_stops.py): the id of its stop in stats.json `motorway`.
+    if ms.get('motorwayStop') in _slow_stops:
+        rec['slow'] = ms['motorwayStop']
     sites_map.append(rec)
 
 # The locations themselves, for Procurar's cards and the /local-<id>.html pages:
@@ -960,6 +966,8 @@ data = {
     'price_stats': price_stats,
     'territory': territory,
     'card_pay': card_pay,
+    # Motorway service areas: the model's list as it is, and the small map for Rede.
+    'motorway': motorway_stops.site_payload(_model),
     # estados.html: os números das tomadas partilhadas e do unknown longo (sem a lista de pares).
     'states': ({k: v for k, v in _hist['states'].items() if k != 'pairs_list'}
                if _hist and _hist.get('states') else None),
