@@ -13,7 +13,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
 import opc_tariffs  # noqa: E402
-from osm_tags import evse_sites, osm_by_code, resolve, sane_osm  # noqa: E402
+from osm_tags import evse_sites, osm_by_code, resolve, sane_osm, site_name  # noqa: E402
 
 HEADER = 'ID;UID_TOMADA;TIPO_TARIFARIO;TIPO_TARIFA;TARIFA;NIVELTENSAO'
 ROWS = [
@@ -108,6 +108,19 @@ class Resolve(unittest.TestCase):
         self.assertFalse(sane_osm('kw', float('nan'), 50))
 
 
+class SiteName(unittest.TestCase):
+    def test_osm_fills_in_for_a_code_or_nothing(self):
+        for nap in ('A0107PL0001', '', ' ', None, float('nan')):
+            self.assertEqual(site_name(nap, 'A0107PL0001', 'Maxmat Tapada das Mercês'), 'Maxmat Tapada das Mercês')
+
+    def test_the_operators_own_name_wins(self):
+        self.assertEqual(site_name('Galp - Ikea', 'LRS-00115', 'LRS-000115…120'), 'Galp - Ikea')
+
+    def test_no_osm_name_keeps_the_naps(self):
+        self.assertEqual(site_name('LRS-00115', 'LRS-00115', None), 'LRS-00115')
+        self.assertIsNone(site_name(None, 'LRS-00115', None))
+
+
 class OsmElement(unittest.TestCase):
     """O elemento OSM para onde o "Ver no OSM" do site aponta."""
 
@@ -129,6 +142,12 @@ class OsmElement(unittest.TestCase):
             {'type': 'node', 'id': 2, 'lat': 38.701, 'lon': -9.1, 'tags': {'amenity': 'charging_station', 'ref': 'A'}},
         ])
         self.assertEqual(got, {'A': 'node/2'})
+
+    def test_a_blank_or_code_name_is_no_name(self):
+        for name, want in ((' ', None), ('ABF-00012/13', None), ('Loja X', 'Loja X')):
+            got = self.tags([{'type': 'node', 'id': 1, 'lat': 38.7, 'lon': -9.1,
+                              'tags': {'amenity': 'charging_station', 'ref': 'A', 'name': name, 'operator': 'EDP'}}])
+            self.assertEqual(got['A'].get('name'), want)
 
     def test_own_ref_beats_a_shared_one(self):
         got = self.element([

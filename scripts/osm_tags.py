@@ -133,6 +133,15 @@ def osm_for_point(pt, sockets):
 CODE_NAME = re.compile(r'^(?:MOBI-)?[A-Z]{3}-[\d?]{4,5}\b')
 
 
+def site_name(nap_name, code, osm_name):
+    """O nome a mostrar: o do NAP, se o operador lhe deu um; senão o do OSM.
+    O Continente publica o código no lugar do nome ("A0107PL0001"), e o OSM tem
+    "Maxmat Tapada das Mercês". Sem nenhum dos dois fica o que veio do NAP."""
+    if isinstance(nap_name, str) and nap_name.strip() and nap_name != code:
+        return nap_name
+    return osm_name or nap_name
+
+
 def evse_key(x):
     """Id EVSE comparável entre o OSM e o NAP: só letras e algarismos, e o
     número da tomada sem zeros à esquerda (PT*EDP*E*LSB*90050*01 = ...*1)."""
@@ -353,7 +362,7 @@ def osm_by_code(sites_by_code, dump=OSM_DUMP, evse_to_code=None, far_ok=None):
                 continue
             for tag, field in OSM_TAGS.items():
                 v = t.get(tag)
-                if not v or (tag == 'name' and CODE_NAME.match(v)):
+                if not v or not v.strip() or (tag == 'name' and CODE_NAME.match(v)):
                     continue
                 votes.setdefault(code, {}).setdefault(field, Counter())[v] += 1
             hw = hardware_label(t.get('manufacturer'), t.get('model'))
