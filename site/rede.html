@@ -99,7 +99,7 @@
     <p class="note" id="live" role="status" data-i18n="loading">A carregar…</p></section>
   <div id="tabsTop"></div>
   <nav class="subnav" aria-label="Secções" data-i18n-label="sections">
-    <a href="#rede" data-i18n="sNetwork">Postos</a><a href="#operadores" data-i18n="sOps">Operadores</a><a href="#concelhos" data-i18n="sConc">Concelhos</a>
+    <a href="#rede" data-i18n="sNetwork">Postos</a><a href="#autoestradas" id="tabMw" hidden data-i18n="sMw">Autoestradas</a><a href="#operadores" data-i18n="sOps">Operadores</a><a href="#concelhos" data-i18n="sConc">Concelhos</a>
     <a href="#ocupacao" data-i18n="sOcc">Ocupação</a><a href="#precos" data-i18n="sPrice">Preços</a>
     <a href="#historico" data-panel="hist" data-i18n="sHist">Histórico</a><a href="#hubs" data-panel="hubs" data-i18n="sHubs">Maiores postos</a>
     <a href="#novidades" data-panel="news" data-i18n="sNews">Novidades</a><a href="#factos" data-panel="facts" data-i18n="sFacts">Factos</a>
@@ -109,6 +109,8 @@
     <div class="grid two"><div class="grid"><div class="card" id="cPw"></div><div class="card" id="cConn"></div><div class="card" id="cRegion"></div></div>
     <div class="card" id="cCity"></div></div>
     <div class="card wide"><div class="scroll" tabindex="0" role="group" aria-labelledby="hRede" id="cStatusPw"></div></div></section>
+  <section class="block" id="autoestradas" aria-labelledby="hMw" hidden><h2 id="hMw" data-i18n="hMw">Onde não convém parar na autoestrada</h2>
+    <div id="cMw"></div></section>
   <section class="block" id="operadores" aria-labelledby="hOps"><h2 id="hOps" data-i18n="hOps">Quem opera a rede</h2>
     <div class="grid two"><div class="card" id="cOpSites"></div><div class="card" id="cOpPts"></div></div>
     <div class="card" id="cCardPay" hidden></div>
@@ -329,6 +331,7 @@
 </dialog>
 <script src="common.js"></script>
 <script src="install.js"></script>
+<script src="paragens.js"></script>
 <script src="rede.js"></script>
 </body>
 </html>

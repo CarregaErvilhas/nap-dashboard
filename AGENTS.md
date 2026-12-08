@@ -43,7 +43,7 @@ The order `refresh.yml` runs ([details](docs/pipeline.md)):
 4. `nap_static_checks.py`, `concelho_check.py`, `osm_umap.py`, `osm_planned.py`
 5. `fetch_tracker.sh`, `tracker_sync.py`, `tracker_checks.py` (weekly report)
 6. `archive_history.py`, `explore_history.py`, `explore_years.py` (optional)
-7. `fetch_charger_models.sh`, `charger_photos.py`, `osm_places.py`
+7. `fetch_charger_models.sh`, `charger_photos.py`, `osm_places.py`, `motorway_stops.py`
 8. `ohmigo_dataset.py` (the network model + `hubs.py`), `hardware_checks.py`, `opc_anomalies.py` (`--write-reports` on weekly report, plus `insights_brief.py`), `build_dashboard.py` (renders `site/` via `build_site.py`)
 9. `pipeline_guard.py`, `model_parity.py`, `validate_site.py`, `operator_names.py` (warns, never blocks)
 

@@ -64,11 +64,12 @@ import pandas as pd
 import charger_models
 import nap_static_checks
 import hubs
+import motorway_stops
 import osm_places
 import osm_planned
 from opc_tariffs import Tariffs, has_ceme, regime
 import price_kinds
-from osm_tags import OSM_NUMBERS, evse_key, evse_sites, osm_by_code, osm_for_point, resolve, sane_osm
+from osm_tags import OSM_NUMBERS, evse_key, evse_sites, osm_by_code, osm_for_point, resolve, sane_osm, takes_turns
 
 # Sobe quando o formato do JSON mudar de forma incompatível; o ohmigo recusa
 # versões que não conhece em vez de ler dados errados.
@@ -578,6 +579,21 @@ if locs is not None:
         f.write(''.join(w + '\n' for w in locs['warnings']))
     print(f'{len(locs["stationAreas"])} estações, {len(locs["hubs"])} hubs, '
           f'{len(locs["findings"]["areas"])} áreas do OSM em desacordo')
+# Áreas de serviço de autoestrada (scripts/motorway_stops.py, docs/network-model.md#motorwaystops):
+# onde parar para carregar é um erro, e onde parar em vez disso. Depois dos
+# hubs, porque as alternativas são locais inteiros. Sem o grafo das estradas a
+# chave fica de fora.
+stops = motorway_stops.build(out['sites'], out.get('stationAreas', []) + out.get('hubs', []),
+                             path=f'{DATA}/geofabrik/roads.json.gz')
+if stops is not None:
+    out['motorwayStops'] = stops
+    stop_of = {i: st['id'] for st in stops for i in st['sites']}
+    for s in out['sites']:
+        if s['id'] in stop_of:
+            s['motorwayStop'] = stop_of[s['id']]
+    n_tier = {t: sum(1 for st in stops if st['tier'] == t) for t in ('slow', 'tight', 'good')}
+    print(f'{len(stops)} lados de área de serviço de autoestrada: {n_tier["slow"]} lentos, {n_tier["tight"]} apertados, '
+          f'{n_tier["good"]} bons; {sum(1 for st in stops if st.get("alternatives"))} lentos com alternativa')
 # As fotos de cada local («Local» no olh'o'posto): `photos` da estação ou do
 # hub, como as de um posto. Um local que o modelo já não tem (desfeito, ou sem
 # o extrato do OSM nesta corrida) deixa-as no posto onde foram tiradas.
@@ -629,6 +645,10 @@ n_check = sum(1 for s in out['sites'] if (s.get('osm') or {}).get('checkDate'))
 print(f'{n_under} locais em parque subterrâneo, {n_check} com data de verificação no OSM')
 n_unit = sum(1 for s in out['sites'] for p in s['points'] if 'unit' in p)
 print(f'{n_unit} tomadas com o carregador (unidade) a que pertencem')
+turns = [s['id'] for s in out['sites'] if takes_turns(s)]
+if turns:
+    print(f'aviso: {len(turns)} locais com potência partilhada no OSM, mas as duas fichas DC têm carregado '
+          f'à vez (rever o capacity no OSM): {", ".join(turns)}')
 n_near = sum(1 for s in out['sites'] if 'nearby' in s)
 n_hist = sum(1 for s in out['sites'] if 'history' in s)
 print(f'{n_near} locais com cafés/restaurantes/WC por perto, {n_hist} com histórico')

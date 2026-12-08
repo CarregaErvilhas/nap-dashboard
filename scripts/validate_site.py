@@ -480,6 +480,12 @@ bad.forEach((o, i) => {
   const q = pts();
   ok(NAP.applyLive(o, q, now) === null && same(q), 'entrada malformada #' + i + ' aceite');
 });
+ok(NAP.isLive({ t: now - 179 * 60000 }, now) && !NAP.isLive({ t: now - 181 * 60000 }, now) && !NAP.isLive(null, now), 'isLive: limite de 180 min');
+const pr = () => [{ site_external_id: 'S', point_id: '1', status: 'available', pair: ['2'] }, { site_external_id: 'S', point_id: '2', status: 'charging' }];
+let sp = pr(); NAP.applyLive({ publishedAt: fresh, points: { 'S/1': { s: 'outOfOrder' } } }, sp, now);
+ok(sp[0].status === 'outOfOrder', 'o estado semanal do par não ocupa uma tomada avariada ao vivo');
+sp = pr(); NAP.applyLive({ publishedAt: fresh, points: { 'S/1': { s: 'outOfOrder' }, 'S/2': { s: 'charging' } } }, sp, now);
+ok(sp[0].status === 'shared', 'par ao vivo: a tomada está em uso');
 console.log('applyLive OK');
 """
 
@@ -508,6 +514,8 @@ def check_node(site, expected):
             common = fh.read()
         with open(os.path.join(site, 'uso.js'), encoding='utf-8') as fh:
             uso = fh.read()
+        with open(os.path.join(site, 'paragens.js'), encoding='utf-8') as fh:
+            stops = fh.read()
     except OSError:
         return  # falta já reportada
     with tempfile.TemporaryDirectory() as tmp:
@@ -517,7 +525,8 @@ def check_node(site, expected):
             # vai num bloco próprio para os 'use strict' não se misturarem.
             fh.write(STUB + '\n;(0, eval)(' + json.dumps(boot) + ');\n'
                      ';(0, eval)(' + json.dumps(common) + ');\n;(0, eval)(' + json.dumps(uso) + ');\n'
-                     + PROBE + price_probe(site) + SESSION_PROBE + uso_probe())
+                     ';(0, eval)(' + json.dumps(stops) + ');\n'
+                     + PROBE + price_probe(site) + SESSION_PROBE + uso_probe() + STOPS_PROBE)
         r = subprocess.run(['node', path], capture_output=True, text=True, cwd=tmp)
     if r.returncode != 0:
         msg = next((ln.strip() for ln in r.stderr.splitlines() if re.match(r'\s*\w*Error\b', ln)),
@@ -550,6 +559,69 @@ def uso_probe():
   console.log('uso.js shardOf = site_history.shard_of em ' + Object.keys(want).length + ' casos');
 })();
 ''' % json.dumps(want)
+
+
+# A escolha que paragens.js faz ao abrir: o estado ao vivo tira as cheias, o
+# histórico ordena as outras e só se diz "podes parar" com tudo livre.
+STOPS_PROBE = r'''
+;(function () {
+  // 8 de janeiro de 2026, quinta-feira, 09:00 em Lisboa.
+  var now = Date.UTC(2026, 0, 8, 9), q = function (h, x) { var a = new Array(49).join('1').split(''); a[h] = x; return a.join(''); };
+  var sites = { S: { npts: 2, hb: q(9, '0') }, A: { npts: 4, hb: q(9, '0') }, B: { npts: 4, hb: q(9, '0') } }, st = {};
+  var cx = { live: true, now: now, site: function (i) { return sites[i]; },
+    pts: function (s) { var id = Object.keys(sites).filter(function (k) { return sites[k] === s; })[0]; return st[id].map(function (x) { return { connectors: 'CCS Combo2', kw: 150, status: x, live: x !== 'weekly' }; }); } };
+  var stop = { sites: ['S'], how: 'share', alone: 43, second: 86, alternatives: [
+    { sites: ['A'], at: 'A', name: 'A', km: 9, min: 8, detour: 4, charge: 27, ccs: 6 }, { sites: ['B'], at: 'B', name: 'B', km: 20, min: 14, detour: 4, charge: 27, ccs: 4 }] };
+  var F = 'available', C = 'charging', O = 'outOfOrder', free = [F, F, F, F], full = [C, C, C, C];
+  var is = function (what, got, want) { if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error('paragens.js ' + what + ': ' + JSON.stringify(got) + ', esperado ' + JSON.stringify(want)); };
+  var go = function (s, a, b) { st = { S: s, A: a, B: b }; var v = NAP_STOPS.advise(stop, cx); return [v.here, v.stop, v.best.a.name, v.best.full]; };
+  is('a mais perto', go([F, C], free, free), ['busy', false, 'A', false]);
+  is('a cheia sai', go([C, C], full, free), ['full', false, 'B', false]);
+  is('todas cheias', go([O, O], full, full), ['down', false, 'A', true]);
+  var U = 'unknown', none = [U, U, U, U], dead = [O, O, O, O];
+  is('sem estado não é cheia', go([F, C], none, full), ['busy', false, 'A', false]);
+  is('aqui sem estado não é cheio', go([C, U], free, free), [null, false, 'A', false]);
+  is('avariada não é cheia', go([C, C], dead, full), ['full', false, 'B', true]);
+  st = { S: [C, C], A: dead, B: dead };
+  is('todas avariadas', NAP_STOPS.advise(stop, cx).best, null);
+  st = { S: [C, C], A: full, B: [C, F] };
+  is('o local com lugar', NAP_STOPS.goal({ sites: ['A', 'B'], at: 'A', kw: 150 }, cx) === sites.B, true);
+  st.A = [F, C];
+  is('o local principal, se tem lugar', NAP_STOPS.goal({ sites: ['A', 'B'], at: 'A', kw: 150 }, cx) === sites.A, true);
+  is('estado semanal não é livre', go(['weekly', 'weekly'], free, free), [null, false, 'A', false]);
+  var half = { kw: 50, fullKw: 25 };
+  is('carga para lá chegar', [NAP_STOPS.topUp(half, { km: 20 }, true), NAP_STOPS.topUp(half, { km: 20 }, false),
+    NAP_STOPS.topUp({ kw: 50, sharedKw: 50 }, { km: 20 }, false), NAP_STOPS.topUp({ kw: 50, nextKw: 22 }, { km: 20 }, false)], [9, 16, 16, 19]);
+  var one = { sites: ['T', 'U'], kw: 50, sharedKw: 50, sharing: { site: 'T' } }, ac = C, dc = F, unit = 1;
+  var trio = { live: true, now: now, site: function (id) { return { id: id }; }, pts: function (s) {
+    return s.id === 'T' ? [{ connectors: 'CCS Combo2', kw: 50, status: F, live: true, u: 0 },
+      { connectors: 'Type2', kw: 43, status: ac, live: true }, { connectors: 'CHAdeMO', status: dc, live: true, u: unit }]
+      : [{ connectors: 'Type2', kw: 43, status: C, live: true }];
+  } };
+  var power = function () { return NAP_STOPS.topUp(one, { km: 20 }, NAP_STOPS.advise(one, trio).lone); };
+  is('o AC no mesmo grupo tira potência', power(), 16);
+  ac = F;
+  is('o AC de outro local não tira potência', power(), 9);
+  dc = C;
+  one.sharing.unit = 0;
+  is('o outro carregador do mesmo local não tira potência', power(), 9);
+  unit = 0;
+  is('o CHAdeMO no mesmo carregador tira potência', power(), 16);
+  is('avaria e livre', go([F, O], free, free), [null, false, 'A', false]);
+  is('livre, mas lenta', go([F, F], free, free), ['free', false, 'A', false]);
+  stop.alone = 40;
+  is('livre e quase igual', go([F, F], free, free), ['free', true, 'A', false]);
+  sites.S.hb = q(9, '6');
+  is('livre, mas costuma encher', go([F, F], free, free), ['free', false, 'A', false]);
+  sites.A.hb = q(9, '9');
+  is('hora de ponta', Math.round(NAP_STOPS.usual(['A'], cx, 0) * 10), 9);
+  is('uma hora depois', Math.round(NAP_STOPS.usual(['A'], cx, 60) * 10), 1);
+  cx.live = false;
+  is('sem estado ao vivo', go([C, C], full, full), [null, false, 'B', false]);
+  is('arredonda a 5 minutos', [NAP_STOPS.dur(43), NAP_STOPS.dur(86), NAP_STOPS.dur(58)], ['45 min', '1 h 25', '1 h']);
+  console.log('paragens.js: escolhas e potência partilhada OK');
+})();
+'''
 
 
 # Os tipos de preço têm a regra em dois sítios, scripts/price_kinds.py e

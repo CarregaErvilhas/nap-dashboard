@@ -152,31 +152,58 @@ def evse_key(x):
     return re.sub(r'[^A-Z0-9]', '', ''.join(parts)) or None
 
 
-# Fichas DC: num carregador multi-norma (CCS + CHAdeMO) só uma carrega de cada
-# vez, por isso não se somam umas às outras.
+# Fichas DC: um triplo (CCS + CHAdeMO + AC) para dois carros carrega um em DC e
+# outro em AC, por isso as DC só se somam se o `capacity` der lugar a mais do que uma.
 DC_SOCKETS = {'type2_combo', 'chademo', 'type1_combo', 'tesla_supercharger', 'tesla_supercharger_ccs', 'mcs'}
 
 
 def shared_kw(tags):
     """A potência total declarada (charging_station:output / charge_point:output),
-    se for menor do que as tomadas a carregar ao mesmo tempo: a maior ficha DC
-    (vezes quantas há) mais as AC. Um armário de 300 kW com dois CCS de 300 kW
-    é partilhado; um multi-norma de 50 kW com CCS e CHAdeMO de 50 kW não é."""
+    que se divide pelas tomadas em uso (CCS, CHAdeMO ou AC), se for menor do que
+    as que carregam ao mesmo tempo: as AC mais as DC que cabem no `capacity`, e
+    pelo menos todas as do maior tipo DC. Partilham: 300 kW com dois CCS de 300;
+    60 kW para dois carros com CCS de 60 e CHAdeMO de 50. Não partilha: um triplo
+    de 93 kW para dois carros (50 em DC + 43 em AC)."""
     total = osm_num(tags.get('charging_station:output') or tags.get('charge_point:output'), 'kw')
     if not total:
         return None
-    dc = ac = 0
+    # Pares (kW, quantas): o número de tomadas vem do OSM e pode ser um disparate.
+    dc, ac, same = [], [], 0
     for k, v in tags.items():
-        m = re.fullmatch(r'socket:([a-z0-9_]+):output', k)
-        if not m:
+        m = re.fullmatch(r'socket:([a-z0-9_]+)(:output)?', k)
+        if not m or (not m.group(2) and f'{k}:output' in tags):
             continue
-        kw = osm_num(v, 'kw') or 0
-        n = osm_num(tags.get(f'socket:{m.group(1)}')) or 1
+        # Uma tomada sem potência ocupa na mesma um lugar do `capacity`.
+        kw = osm_num(v, 'kw') or 0 if m.group(2) else 0
+        n = osm_num(tags.get(f'socket:{m.group(1)}')) or (1 if m.group(2) or v == 'yes' else 0)
         if m.group(1) in DC_SOCKETS:
-            dc = max(dc, kw * n)
+            dc.append((kw, n))
+            same = max(same, kw * n)
         else:
-            ac += kw * n
-    return total if total < (dc + ac) * 0.95 else None
+            ac.append((kw, n))
+    slots = max(0, (osm_num(tags.get('capacity')) or 0) - sum(n for _, n in ac))
+    fit = 0
+    for kw, n in sorted(dc, reverse=True):
+        fit += kw * min(n, slots)
+        slots -= min(n, slots)
+    together = sum(kw * n for kw, n in ac) + max(same, fit)
+    return total if total < together * 0.95 else None
+
+
+def takes_turns(site):
+    """True se o OSM e o arquivo discordam: o OSM diz que o total do local se
+    divide (`sharedKw`), mas o CCS e o CHAdeMO têm carregado à vez (`pair`,
+    socket_states.py) e o total chega para a maior das duas mais as AC. Fica o
+    que o OSM diz; isto serve só para avisar."""
+    total = (site.get('osm') or {}).get('sharedKw')
+    dc = [p for p in site['points'] if p.get('dc')]
+    if not total or len(dc) != 2 or dc[0]['connector'] == dc[1]['connector']:
+        return False
+    a, b = dc
+    if b['id'] not in (a.get('pair') or []) and a['id'] not in (b.get('pair') or []):
+        return False
+    ac = sum(p.get('kw') or 0 for p in site['points'] if not p.get('dc'))
+    return total >= (max(a.get('kw') or 0, b.get('kw') or 0) + ac) * 0.95
 
 
 def hardware_label(make, model):
