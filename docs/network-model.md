@@ -18,7 +18,7 @@ plus a per-site `osm` block (name, brand, operator, opening hours, location, acc
 
 The model's `name` stays the NAP's, and is absent when the NAP has none or repeats the code (Continente does); `osm.name` is beside it. The site shows the first of the two that exists (`osm_tags.site_name`, into `sites.json` `name`), as olh'o'posto does.
 
-Per point, `issues` lists what the NAP-only rules of `nap_static_checks.py` found on it (`tensao_placeholder`, `trifasico_sem_3p`, `tensao_em_falta`, `tensao_impossivel`, errors.md item 8). Each point also has `evse`, the NAP `point_external_id` exactly as published (`PT*EDP*E*LSB*90050*01`), the id on the socket's sticker: the point `id` is only unique within its site, so this is what a link to one socket uses (VoltFrame). Not guaranteed unique (a few operators publish the same id on two sites) and never a join key: the NAP↔MOBI.E join rule in [AGENTS.md](../AGENTS.md#data-gotchas-verified) stands.
+Per point, `issues` lists what the NAP-only rules of `nap_static_checks.py` found on it (`tensao_placeholder`, `trifasico_sem_3p`, `tensao_em_falta`, `tensao_impossivel`, errors.md item 8). Each point also has `evse`, the NAP `point_external_id` exactly as published (`PT*EDP*E*LSB*90050*01`), the id on the socket's sticker: the point `id` is only unique within its site, so this is what a link to one socket uses (VoltFrame). Not guaranteed unique (a few operators publish the same id on two sites) and never a join key: the NAP↔MOBI.E join rule in [references/gotchas.md](../references/gotchas.md#junção-nap--mobie) stands.
 
 Nothing from the PCVE tracker goes into the model: it is a third party's data with no reuse licence, and the model is public.
 
