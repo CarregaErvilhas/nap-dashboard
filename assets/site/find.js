@@ -993,6 +993,7 @@
     if (!box || !s) return;
     sheetState = { kind: 'site', id: s.ext };
     openExt = s.ext; openLoc = null;
+    syncOpen();
     drawMap();
     if (gl) glSync();
     var title = s.name && s.name !== s.ext ? s.name : s.ext;
@@ -1007,7 +1008,7 @@
     var pb = cardPriceBadges(s);
     if (pb) box.appendChild(pb);
     box.appendChild(el('div', { class: 'actions' },
-      el('button', { type: 'button', class: 'btn primary', onclick: function () { hideSheet(); openExt = null; setView('list'); toggle(s.ext, true); } }, t('seeDetail')),
+      el('button', { type: 'button', class: 'btn primary', onclick: function () { hideSheet(); openExt = null; setView('list', true); toggle(s.ext, true); } }, t('seeDetail')),
       el('a', { class: 'btn', href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ll), rel: 'noopener noreferrer', target: '_blank' }, t('directions'))));
     box.hidden = false;
   }
@@ -1018,6 +1019,7 @@
     if (sites.length <= 1) { if (sites[0]) showSiteSheet(sites[0]); else hideSheet(); return; }
     sheetState = { kind: 'loc', id: k };
     openExt = null; openLoc = k;
+    syncOpen();
     drawMap();
     if (gl) glSync();
     var cnt = locCounts(sites), free = cnt.by.available || 0;
@@ -1027,12 +1029,8 @@
     box.appendChild(el('div', { class: 'actions' },
       el('button', { type: 'button', class: 'btn primary', onclick: function () {
         hideSheet();
-        setView('list');
-        var its = items(listed), i = its.findIndex(function (x) { return x.loc === k; });
-        if (i >= shown) shown = i + 1;
-        render();
-        var li = document.querySelector('.site.loc[data-loc="' + (window.CSS && CSS.escape ? CSS.escape(k) : k) + '"]');
-        if (li) { li.querySelector('button').focus({ preventScroll: true }); li.scrollIntoView({ block: 'start' }); }
+        setView('list', true);
+        showLoc(k);
       } }, t('seeDetail'))));
     box.hidden = false;
   }
@@ -1435,12 +1433,23 @@
     new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-vision'] });
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
   }
-  function setView(v) {
-    var map = v === 'map';
+  function setView(v, silent) {
+    var map = v === 'map', wasMap = !$('mapbox').hidden;
     if (!map) hideSheet();
     $('mapbox').hidden = !map; $('results').hidden = map;
     $('vMap').setAttribute('aria-pressed', String(map)); $('vList').setAttribute('aria-pressed', String(!map));
     if (map) drawMap();
+    else if (!silent && wasMap) {
+      if (openExt) {
+        var its = items(listed), i = its.findIndex(function (x) { return x.loc ? x.sites.some(function (s) { return s.ext === openExt; }) : x.ext === openExt; });
+        if (i >= 0 && its[i].loc) openLoc = its[i].loc;
+        if (i >= shown) shown = i + 1;
+      } else if (openLoc) {
+        var li = items(listed).findIndex(function (x) { return x.loc === openLoc; });
+        if (li >= shown) shown = li + 1;
+      }
+      render();
+    }
   }
   function legend() {
     var ul = N.clear($('legend'));

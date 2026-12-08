@@ -476,8 +476,8 @@
     var kIdx = last;
     function selectIdx(i, e) {
       i = Math.max(0, Math.min(n - 1, i));
-      kIdx = i;
       if (ys[i] == null) { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); if (e) tip(); return; }
+      kIdx = i;
       cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('visibility', 'visible');
       dot.setAttribute('cx', X(i)); dot.setAttribute('cy', Y(ys[i])); dot.setAttribute('visibility', 'visible');
       var parts = [o.xs[i], show(ys[i])].concat(o.extra && o.extra[i] ? [o.extra[i]] : []);
@@ -495,14 +495,13 @@
     hit.addEventListener('pointerleave', function () { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); tip(); });
     hit.addEventListener('focus', function () { selectIdx(kIdx, null); });
     hit.addEventListener('keydown', function (e) {
-      var next = kIdx;
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = kIdx - 1;
-      else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = kIdx + 1;
-      else if (e.key === 'Home') next = 0;
-      else if (e.key === 'End') next = n - 1;
+      var next = kIdx, stepDir = 1;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { next = kIdx - 1; stepDir = -1; }
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { next = kIdx + 1; stepDir = 1; }
+      else if (e.key === 'Home') { next = 0; stepDir = 1; }
+      else if (e.key === 'End') { next = n - 1; stepDir = -1; }
       else return;
       e.preventDefault();
-      var stepDir = next < kIdx ? -1 : 1;
       next = Math.max(0, Math.min(n - 1, next));
       while (next >= 0 && next < n && ys[next] == null) next += stepDir;
       if (next >= 0 && next < n && ys[next] != null) selectIdx(next, null);
