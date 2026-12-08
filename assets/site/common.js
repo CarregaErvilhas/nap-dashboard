@@ -82,7 +82,7 @@
   var PRICE_KINDS = ['opc', 'adhoc', 'direct', 'napfee'];
   function num(v) { if (Array.isArray(v)) v = v[0]; if (v && typeof v === 'object') v = v.eur; return typeof v === 'number' && isFinite(v) ? v : null; }
   function planOf(x) {
-    var tiers = (x.time || []).toSorted(function (a, b) { return (a.from || 0) - (b.from || 0); });
+    var tiers = (x.time || []).slice().sort(function (a, b) { return (a.from || 0) - (b.from || 0); });
     return { kwh: num(x.energy), min: num(tiers), flat: num(x.flat), tiers: tiers };
   }
   function prices(p) {

@@ -1,6 +1,6 @@
 /* "Explorar": only what app.css doesn't have. Colours come from its variables,
    so theme, colour-blind and high-contrast modes carry over. */
-.xbar { position: sticky; top: 56px; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--ctl-line); padding: 8px 0; margin-top: 12px; display: grid; gap: 6px; }
+.xbar { position: sticky; top: 56px; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--ctl-line); padding: 8px 0; margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .xbar-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
 .xbar-l { font-weight: 800; font-size: var(--step--1); }
 .xsel { margin: 0; font-weight: 700; max-width: none; }
@@ -10,6 +10,8 @@
 #reset { margin-left: auto; }
 @media (max-width: 759px) {
   .xbar { padding: 6px 0; }
+  /* The bar is sticky: many filters scroll inside it instead of covering the page. */
+  .xchips { max-height: 104px; overflow-y: auto; }
   .xbar-row:first-child .seg { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; }
   .xbar-row:first-child .btn.sm { white-space: nowrap; }
 }
@@ -30,8 +32,8 @@
 .xleg:hover, .xleg[aria-pressed="true"] { border-color: var(--fg); }
 .xleg[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--fg); }
 
-.xgrid { display: grid; gap: var(--gap); align-items: start; }
-@media (min-width: 760px) { .xgrid { grid-template-columns: 1fr 1fr; } }
+.xgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-items: start; }
+@media (min-width: 760px) { .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1080px) { #dims { grid-template-columns: repeat(3, 1fr); } }
 .xwide { margin-top: var(--gap); }
 .xfind { min-height: 40px !important; margin-bottom: 8px; }
@@ -81,6 +83,7 @@
 .xheat th, .xheat td { border: 0; padding: 0; text-align: center; font-size: .75rem; color: var(--muted); font-weight: 600; }
 .xheat tbody th { text-align: left; padding-right: 8px; white-space: nowrap; color: var(--fg); }
 .xheat tbody td { height: 26px; border-radius: 4px; background: color-mix(in srgb, var(--bar) var(--k, 0%), var(--track)); }
+@media (pointer: coarse) { .xheat:not(.xyear) { min-width: 740px; } .xheat tbody td, .xheat-btn { height: 44px; } }
 .xheat tbody td.na, .xheatkey .sw.na { background: repeating-linear-gradient(135deg, transparent 0 4px, var(--muted) 4px 5px); box-shadow: inset 0 0 0 1px var(--muted); opacity: .55; }
 .xheatkey { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin: 10px 0 4px; max-width: none; }
 .xheatkey > span { display: inline-flex; align-items: center; gap: 4px; }

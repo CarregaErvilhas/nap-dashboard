@@ -312,7 +312,7 @@
       return Object.assign({}, o, { n: cut ? null : fs.length });
     }).filter(function (o) {
       return !src || cut || o.n > 0;
-    }).toSorted(compareRows);
+    }).slice().sort(compareRows);
     var status = el('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
     var ths = cols.map(function (c) {
       var btn = el('button', {
@@ -345,7 +345,7 @@
         if (summaryState.cols[i][0] === sort.k) th.setAttribute('aria-sort', dirName);
         else th.removeAttribute('aria-sort');
       });
-      summaryState.trs.toSorted(function (ra, rb) { return compareRows(ra._row, rb._row); }).forEach(function (tr) {
+      summaryState.trs.slice().sort(function (ra, rb) { return compareRows(ra._row, rb._row); }).forEach(function (tr) {
         summaryState.tbody.appendChild(tr);
       });
       summaryState.status.textContent = t('sortSorted', {
@@ -386,7 +386,7 @@
   }
 
   function one(o, src) {
-    var f = filterFindings(o, src).toSorted(function (a, b) { return ORDER.indexOf(a.sev) - ORDER.indexOf(b.sev); });
+    var f = filterFindings(o, src).slice().sort(function (a, b) { return ORDER.indexOf(a.sev) - ORDER.indexOf(b.sev); });
     var detHref = (R.details_url || R.url) + '#' + (o.anchor || 'opc-' + encodeURIComponent(o.id));
     return el('div', { class: 'card' },
       el('h3', null, o.id + ' ' + o.name),
@@ -408,7 +408,7 @@
       (R.findings_omitted ? ' ' + t('repCut') : '');
 
     var sel = $('opSel'), cur = sel.value;
-    if (sel.options.length < 2) R.opcs.toSorted(function (a, b) { return a.id.localeCompare(b.id); }).forEach(function (o) {
+    if (sel.options.length < 2) R.opcs.slice().sort(function (a, b) { return a.id.localeCompare(b.id); }).forEach(function (o) {
       sel.appendChild(el('option', { value: o.id }, o.id + ' ' + o.name));
     });
     sel.value = cur;

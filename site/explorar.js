@@ -322,7 +322,7 @@
   }
   function siteState(s) { return s.free ? 'available' : s.chg ? 'charging' : s.down ? 'outOfOrder' : 'unknown'; }
   function renderSites(rows) {
-    var top = rows.toSorted(function (a, b) { return b.kw - a.kw || b.n - a.n; }).slice(0, 25);
+    var top = rows.slice().sort(function (a, b) { return b.kw - a.kw || b.n - a.n; }).slice(0, 25);
     N.clear($('sites')).appendChild(el('table', null,
       el('thead', null, el('tr', null, ['sName', 'sCity', 'sN', 'sKw', 'sFree'].map(function (k, i) { return el('th', { scope: 'col', class: i < 2 ? 'l' : null }, t(k)); }))),
       el('tbody', null, top.map(function (s) {
@@ -438,6 +438,9 @@
     var raw = span / n, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), f = raw / p;
     return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
   }
+  // The point each chart's slider is on, by its label: the charts are redrawn
+  // on every live refresh, and the selection has to outlive that.
+  var picked = {};
   // One series, one axis. ys may hold nulls (no data: the line breaks).
   function lineChart(box, o) {
     N.clear(box);
@@ -467,13 +470,14 @@
     var last = n - 1; while (last > 0 && ys[last] == null) last--;
     svg.appendChild(sv('circle', { cx: X(last), cy: Y(ys[last]), r: 4, class: 'pt' }));
     var cross = sv('line', { y1: T, y2: Hh - B, class: 'cross', visibility: 'hidden' }), dot = sv('circle', { r: 5, class: 'pt ring', visibility: 'hidden' });
+    var kIdx = picked[box.id] == null ? -1 : o.xs.lastIndexOf(picked[box.id]);
+    if (kIdx < 0 || ys[kIdx] == null) kIdx = last;
     var hit = sv('rect', {
       x: L, y: 0, width: W - L - R, height: Hh, class: 'hit',
       tabindex: '0', role: 'slider', 'aria-label': o.title,
-      'aria-valuemin': '0', 'aria-valuemax': String(n - 1), 'aria-valuenow': String(last),
-      'aria-valuetext': o.xs[last] + ' — ' + show(ys[last])
+      'aria-valuemin': '0', 'aria-valuemax': String(n - 1), 'aria-valuenow': String(kIdx),
+      'aria-valuetext': o.xs[kIdx] + ' — ' + show(ys[kIdx])
     });
-    var kIdx = last;
     function selectIdx(i, e) {
       i = Math.max(0, Math.min(n - 1, i));
       if (ys[i] == null) { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); if (e) tip(); return; }
@@ -504,7 +508,7 @@
       e.preventDefault();
       next = Math.max(0, Math.min(n - 1, next));
       while (next >= 0 && next < n && ys[next] == null) next += stepDir;
-      if (next >= 0 && next < n && ys[next] != null) selectIdx(next, null);
+      if (next >= 0 && next < n && ys[next] != null) { selectIdx(next, null); picked[box.id] = o.xs[next]; }
     });
     svg.appendChild(cross); svg.appendChild(dot); svg.appendChild(hit);
     box.appendChild(read);
@@ -698,11 +702,13 @@
 
   // ---------------------------------------------------------------- loop
   function update() {
+    var act = document.activeElement, slider = act && act.getAttribute('role') === 'slider' && act.closest('[id]');
     compute(); writeHash();
     renderBar(); renderKpis(); renderStatus();
     CARDS.forEach(renderCard);
     var rows = siteRows(); renderSites(rows); drawMap(rows);
     renderFee(); renderTrends(); renderYears();
+    if (slider) { var again = $(slider.id) && $(slider.id).querySelector('[role="slider"]'); if (again) again.focus({ preventScroll: true }); }
     N.liveNote($('live'), liveRes, snapshot);
   }
   function live() {

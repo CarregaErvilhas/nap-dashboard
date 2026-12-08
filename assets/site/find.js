@@ -384,7 +384,7 @@
   function values(v) { return v && v.length ? v.map(function (x) { return N.nf(x, 3); }).join(' / ') : '—'; }
   function tiers(v) {
     if (!v || !v.length) return '—';
-    return v.toSorted(function (a, b) { return a.from - b.from; }).map(function (x) {
+    return v.slice().sort(function (a, b) { return a.from - b.from; }).map(function (x) {
       return N.nf(x.eur, 3) + (x.from > 0 ? ' ' + t('tierFrom', { m: N.nf(x.from) }) : '') +
         (x.to != null ? ' ' + t('tierTo', { m: N.nf(x.to) }) : '');
     }).join('; ');
@@ -631,7 +631,7 @@
     else if (!P) d.appendChild(el('p', { class: 'muted small' }, t('loadingSockets')));
     else {
       var mobie = false, osmKw = false, issues = {}, napFee = [], direct = false;
-      var list = pts(s).toSorted(function (a, b) { return N.sockId(a).localeCompare(N.sockId(b), undefined, { numeric: true }); }), kinds = list.map(function (p) { return N.prices(p); });
+      var list = pts(s).slice().sort(function (a, b) { return N.sockId(a).localeCompare(N.sockId(b), undefined, { numeric: true }); }), kinds = list.map(function (p) { return N.prices(p); });
       var anyAdhoc = kinds.some(function (k) { return k.adhoc; });
       var anyUnit = list.some(function (p) { return p.u != null; });
       var byUnit = {};
@@ -1037,6 +1037,8 @@
   function syncSheet() {
     if (!sheetState) return;
     if (!isPhone() || $('mapbox').hidden) { hideSheet(); return; }
+    // The sheet is rebuilt: the keyboard stays on the control it was on.
+    var ctls = function () { return Array.from($('mapSheet').querySelectorAll('button, a')); }, at = ctls().indexOf(document.activeElement);
     if (sheetState.kind === 'site') {
       var hit = listed.find(function (s) { return s.ext === sheetState.id; });
       if (hit) showSiteSheet(hit); else hideSheet();
@@ -1044,6 +1046,8 @@
       var hasLoc = listed.some(function (s) { return locOf(s) === sheetState.id; });
       if (hasLoc) showLocSheet(sheetState.id); else hideSheet();
     }
+    var same = at < 0 ? null : ctls()[at];
+    if (same) same.focus({ preventScroll: true });
   }
   function render() {
     listed = byMap() ? result.filter(inView) : result;

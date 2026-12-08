@@ -85,7 +85,11 @@ html[lang^="pt"] [data-lang="en"], html[lang^="en"] [data-lang="pt"] { display: 
 .nav a[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .nav a:hover:not([aria-current]) { background: var(--bg-alt); }
 .tools { display: flex; gap: 6px; align-items: center; }
-@media (min-width: 760px) { .nav { display: flex; order: 0; width: auto; margin-right: auto; } .brand { margin-right: 12px; } .nav-menu { display: none; } }
+.tools .seg { flex-wrap: nowrap; }
+@media (max-width: 759px) { .tools { gap: 4px; } .tools > * > .btn.sm, .tools > .seg > .btn.sm { padding-inline: 8px; } }
+/* Phones: the bar stays on one line; the mascot alone is the home link (its name stays for screen readers). */
+@media (max-width: 419px) { .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (min-width: 760px) { .nav { display: flex; order: 0; width: auto; min-width: 0; overflow-x: auto; margin-right: auto; } .brand { margin-right: 12px; } .nav-menu { display: none; } }
 
 .btn { font: inherit; font-weight: 700; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--ctl-line); background: var(--card); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
 .btn:hover { border-color: var(--fg); }
@@ -246,7 +250,8 @@ details.ms input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
 .gridinfo a { color: var(--popup-link); }
 
 /* ---- tables ---- */
-.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* relative: the .sr texts inside are absolute, and would widen the page instead of scrolling here. */
+.scroll { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .scroll:focus-visible { outline: 3px solid var(--focus); }
 table { border-collapse: collapse; width: 100%; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
 th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -491,6 +496,8 @@ table.conc { margin-top: 14px; }
 .uheat th, .uheat td { border: 0; padding: 0; text-align: center; font-size: .72rem; color: var(--muted); font-weight: 600; }
 .uheat tbody th { text-align: left; padding-right: 6px; white-space: nowrap; color: var(--fg); }
 .uheat tbody td { height: 20px; border-radius: 3px; background: color-mix(in srgb, var(--bar) var(--k, 0%), var(--track)); }
+/* Touch: 24 px is as wide as 24 columns can get and still be read as one picture. */
+@media (pointer: coarse) { .uheat { min-width: 740px; } .uheat tbody td, .uheat-btn { height: 44px; } }
 
 /* Instalar app (install.js): footer button, phone banner and the steps dialog. */
 .linkbtn { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

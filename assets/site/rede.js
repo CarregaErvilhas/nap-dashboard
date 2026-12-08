@@ -93,7 +93,7 @@
     bars('cOpSites', 'cOpSites', desc(D.op_sites));
     bars('cOpPts', 'cOpPts', desc(D.op_pts));
     bars('cOccPw', 'cOccPw', D.occ_pw.map(function (x) { return [N.pwLabel(x.c), x.occ]; }), 1, ' %');
-    bars('cOccOp', 'cOccOp', D.occ_op.toSorted(function (a, b) { return (b.occ || 0) - (a.occ || 0); }).map(function (x) { return [x.op, x.occ]; }), 1, ' %');
+    bars('cOccOp', 'cOccOp', D.occ_op.slice().sort(function (a, b) { return (b.occ || 0) - (a.occ || 0); }).map(function (x) { return [x.op, x.occ]; }), 1, ' %');
     bars('cPriceOp', 'cPriceOp', desc(D.price_op), 2, '', 2);
     var sts = N.STATUSES.filter(function (s) { return D.status[s]; });
     N.clear($('cStatusPw')).appendChild(el('table', null, el('caption', null, t('cStatusPw')),

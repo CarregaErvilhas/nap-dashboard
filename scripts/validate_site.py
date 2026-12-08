@@ -275,7 +275,7 @@ def check_pages(site, expected):
                 fail(f'{rel}: <script> com corpo inline')
             if not src:
                 fail(f'{rel}: <script> sem src')
-            elif src.lstrip('/') not in js:
+            elif src.removeprefix('/') not in js:  # só uma barra: //boot.js é outro domínio
                 fail(f'{rel}: <script src="{src}"> fora dos js do site ({sorted(js)})')
     print(f'páginas verificadas: {", ".join(html_files)}')
 
