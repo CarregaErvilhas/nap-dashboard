@@ -341,18 +341,22 @@
     b.hidden = !n;
     if (n) b.textContent = t('resetN', { n: N.nf(n) });
   }
+  // One badge per kind of price, with every component of the cheapest socket of that kind
+  // (0,00 €/kWh alone would hide a fee per minute). Cheapest = what one hour costs at that
+  // socket, the same yardstick as the operators table (HOUR_KW).
   function cardPriceBadges(s) {
     if (!P || s.lc) return null;
-    var mins = {};
+    var best = {};
     pts(s).forEach(function (p) {
-      var pk = N.prices(p);
+      var pk = N.prices(p), cur = current(p), kw = Math.min(p.kw || HOUR_KW[cur], HOUR_KW[cur]);
       N.PRICE_KINDS.forEach(function (k) {
-        if (pk[k] && pk[k].kwh != null && (mins[k] == null || pk[k].kwh < mins[k])) mins[k] = pk[k].kwh;
+        var c = pk[k] && N.sessionCost(pk[k], kw, kw);
+        if (c != null && (!best[k] || c < best[k].c)) best[k] = { c: c, v: pk[k] };
       });
     });
-    var badges = N.PRICE_KINDS.filter(function (k) { return mins[k] != null; }).map(function (k) {
+    var badges = N.PRICE_KINDS.filter(function (k) { return best[k]; }).map(function (k) {
       var lbl = k === 'opc' ? 'OPC ' : k === 'adhoc' ? 'Ad-hoc ' : k === 'direct' ? t('pks_direct') + ' ' : 'NAP ';
-      return el('span', { class: 'pbadge' + (k === 'opc' ? ' pbadge-opc' : '') }, lbl + N.eur(mins[k]) + ' €/kWh');
+      return el('span', { class: 'pbadge' + (k === 'opc' ? ' pbadge-opc' : '') }, lbl + N.priceText(best[k].v, 3));
     });
     return badges.length ? el('span', { class: 'price-line' }, badges) : null;
   }
@@ -381,17 +385,17 @@
     if (open) li.appendChild(detail(s, id, inLoc));
     return li;
   }
-  function money(v) { return v == null || v === '' ? '—' : N.nf(v, 3); }
+  function money(v) { return v == null || v === '' ? '—' : N.fee(v); }
   // A socket's operator fees. Points carry `fees`, the network model's MOBI.E
   // plans ({REGULAR: {flat: [..], energy: [..], time: [{eur, from, to}]},
   // AD_HOC_PAYMENT: ...}) with every per-minute tier, the same ohmigo prices
   // with.
   function plan(p) { var f = p.fees; return f ? (f.REGULAR || (f.AD_HOC_PAYMENT ? null : f[Object.keys(f)[0]])) : null; }
-  function values(v) { return v && v.length ? v.map(function (x) { return N.nf(x, 3); }).join(' / ') : '—'; }
+  function values(v) { return v && v.length ? v.map(function (x) { return N.fee(x); }).join(' / ') : '—'; }
   function tiers(v) {
     if (!v || !v.length) return '—';
     return v.slice().sort(function (a, b) { return a.from - b.from; }).map(function (x) {
-      return N.nf(x.eur, 3) + (x.from > 0 ? ' ' + t('tierFrom', { m: N.nf(x.from) }) : '') +
+      return N.fee(x.eur) + (x.from > 0 ? ' ' + t('tierFrom', { m: N.nf(x.from) }) : '') +
         (x.to != null ? ' ' + t('tierTo', { m: N.nf(x.to) }) : '');
     }).join('; ');
   }
@@ -673,7 +677,7 @@
           el('td', { 'data-lbl': t('cKw') }, p.kw ? N.nf(p.kw, 1) : '—', p.kw_src === 'osm' ? el('small', { class: 'muted' }, ' (' + t('napKw', { kw: p.nap_kw == null ? '—' : N.nf(p.nap_kw, 1) }) + ')') : null),
           anyUnit ? el('td', { 'data-lbl': t('cUnit') }, p.u != null ? unitLetter(p.u) : '—') : null,
           el('td', { class: 'l', 'data-lbl': t('cState') }, N.status(p.status), p.status === 'available' ? unitNote(p) : null),
-          el('td', { 'data-lbl': t('cKwh') }, only ? N.nf(p.nap, 3) : nf ? money(nf.kwh) : values(fp && fp.energy)),
+          el('td', { 'data-lbl': t('cKwh') }, only ? N.fee(p.nap) : nf ? money(nf.kwh) : values(fp && fp.energy)),
           el('td', { 'data-lbl': t('cMin') }, nf ? money(nf.min) : tiers(fp && fp.time)),
           el('td', { 'data-lbl': t('cFlat') }, nf ? money(nf.flat) : values(fp && fp.flat)),
           anyAdhoc ? el('td', { 'data-lbl': t('cAdhoc') }, pk.adhoc ? N.priceText(pk.adhoc, 3) : '—') : null);

@@ -72,6 +72,8 @@
   }
   // Every euro amount on the statistics pages: always two decimals (0,40, never 0,4 or 0,112).
   function eur(n) { return nf(n, 2, 2); }
+  // A tariff as the operator publishes it: at least two decimals, up to three (0,40 and 0,125, never 0,4).
+  function fee(n) { return nf(n, 3, 2); }
   // The kinds of price a socket can have (the same rule as scripts/price_kinds.py):
   //   opc     operator fee on MOBI.E (REGULAR plan): energy NOT included, the driver's CEME bills it
   //   adhoc   no-contract price on MOBI.E (AD_HOC_PAYMENT plan): energy included
@@ -111,7 +113,7 @@
   }
   // "0,55 €/kWh + 0,10 €/min + 0,40 €": every component of one price, zeros left out.
   function priceText(v, dec) {
-    var f = function (x) { return dec == null ? eur(x) : nf(x, dec); }, parts = [];
+    var f = function (x) { return dec == null ? eur(x) : nf(x, dec, 2); }, parts = [];
     if (v.kwh) parts.push(f(v.kwh) + ' €/kWh');
     if (v.min) parts.push(f(v.min) + ' €/min');
     if (v.flat) parts.push(f(v.flat) + ' €');
@@ -375,7 +377,7 @@
   // operators publish UUIDs or bare numbers there. Older points.json has no evse.
   function sockId(p) { return p.evse || p.point_id; }
 
-  window.NAP = { t: t, sockId: sockId, addStrings: addStrings, lang: lang, nf: nf, eur: eur, prices: prices, priceText: priceText, sessionCost: sessionCost, PRICE_KINDS: PRICE_KINDS, when: when, el: el, add: add, clear: clear, md: md,
+  window.NAP = { t: t, sockId: sockId, addStrings: addStrings, lang: lang, nf: nf, eur: eur, fee: fee, prices: prices, priceText: priceText, sessionCost: sessionCost, PRICE_KINDS: PRICE_KINDS, when: when, el: el, add: add, clear: clear, md: md,
     status: status, pwLabel: pwLabel, PW: PW, STATUSES: STATUSES, onLang: onLang, initChrome: initChrome, syncState: refresh,
     applyI18n: applyI18n, load: load, fetchLive: fetchLive, applyLive: applyLive, isLive: isLive, sharedPass: sharedPass, liveNote: liveNote, fetchJson: fetchJson, fetchData: fetchData };
 })();
