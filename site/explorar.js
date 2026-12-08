@@ -706,13 +706,17 @@
     // The charts are rebuilt: the keyboard stays on the same mark, cell or slider.
     var act = document.activeElement, box = act && act.closest('#tend [id], #anos [id], #fee');
     var ctls = function (b) { return Array.from(b.querySelectorAll('button, summary, [tabindex]')); }, at = box ? ctls(box).indexOf(act) : -1;
+    // And each heatmap keeps its chosen cell, counted from the end (a filter can drop the first years).
+    var cells = function (id) { return Array.from($(id).querySelectorAll('.xheat-btn')).reverse(); };
+    var chosen = ['tHeat', 'ySeason'].map(function (id) { return [id, cells(id).findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; })]; });
     compute(); writeHash();
     renderBar(); renderKpis(); renderStatus();
     CARDS.forEach(renderCard);
     var rows = siteRows(); renderSites(rows); drawMap(rows);
     renderFee(); renderTrends(); renderYears();
+    chosen.forEach(function (c) { var b = c[1] >= 0 && cells(c[0])[c[1]]; if (b) b.click(); });
     var again = at >= 0 && !act.isConnected && $(box.id) && ctls($(box.id))[at];
-    if (again) { again.focus({ preventScroll: true }); if (act.matches('.xheat-btn[aria-pressed="true"]')) again.click(); }
+    if (again) again.focus({ preventScroll: true });
     N.liveNote($('live'), liveRes, snapshot);
   }
   function live() {
