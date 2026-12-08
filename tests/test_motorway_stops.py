@@ -48,7 +48,15 @@ class Rule(unittest.TestCase):
         # Alvão S/N: uma só CCS, mas o CHAdeMO tira dos mesmos 60 kW.
         s = site('A', 41, -8, ccs=((60, 1),), shared=60)
         s['points'].append({'id': 'x', 'dc': True, 'connector': 'CHADEMO', 'kw': 50})
-        self.assertEqual(ms.rate([s])['sharedKw'], 60)
+        other = site('B', 41, -8, ccs=(), shared=90)
+        r = ms.rate([other, s])
+        self.assertEqual((r['sharedKw'], r['sharing']), (60, {'site': 'A'}))
+        del s['osm']['sharedKw']
+        self.assertNotIn('sharedKw', ms.rate([other, s]))
+
+    def test_model_sharing_is_scoped_to_the_best_unit(self):
+        s = site('A', 41, -8, ccs=((20, 1), (60, 2)), model=[[1, 60], [2, 30]])
+        self.assertEqual(ms.rate([s])['sharing'], {'site': 'A', 'unit': 1})
 
     def test_second_charger_or_enough_power_is_not_slow(self):
         self.assertEqual(ms.rate([site('A', 41, -8, ccs=((60, 1), (60, 1)))])['tier'], 'tight')
@@ -73,7 +81,10 @@ class Rule(unittest.TestCase):
         s = site('A', 41, -8, ccs=((80, 2),))
         self.assertEqual(ms.rate([s])['tier'], 'good')
         s['points'][1]['kw'] = 40
-        self.assertEqual((ms.rate([s])['tier'], ms.rate([s])['second']), ('slow', 64))
+        r = ms.rate([s])
+        self.assertEqual((r['tier'], r['second'], r['fullKw']), ('slow', 68, 38))
+        s['osm']['sharedKw'] = 78  # 39 kW divided, but the weaker socket can only give 38 kW.
+        self.assertEqual(ms.rate([s])['fullKw'], 38)
         # Dois carregadores, um de 50 e outro de 22.
         self.assertEqual(ms.rate([site('A', 41, -8, ccs=((50, 1), (22, 1)))])['nextKw'], 22)
 

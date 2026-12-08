@@ -168,9 +168,12 @@
   }
   // A CHAdeMO or AC socket here that is in use, or may be: it draws from the same power.
   function partner(st, cx) {
-    return st.sites.some(function (id) {
-      var s = cx.site(id);
-      return (s ? cx.pts(s) : []).some(function (p) { return !fast(p) && (!p.live || p.status === 'charging' || p.status === 'shared' || p.status === 'unknown'); });
+    // A legacy stop with a single site and a declared total still has an unambiguous group.
+    var g = st.sharing || (st.sharedKw && st.sites.length === 1 && { site: st.sites[0] });
+    var s = g && cx.site(g.site);
+    return !!s && cx.pts(s).some(function (p) {
+      return !fast(p) && (g.unit == null || p.u === g.unit)
+        && (!p.live || p.status === 'charging' || p.status === 'shared' || p.status === 'unknown');
     });
   }
   // What to tell the driver: lone = nobody else draws from the power, here = free | busy (a car, and room for another) |

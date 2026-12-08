@@ -592,10 +592,21 @@ STOPS_PROBE = r'''
   var half = { kw: 50, fullKw: 25 };
   is('carga para lá chegar', [NAP_STOPS.topUp(half, { km: 20 }, true), NAP_STOPS.topUp(half, { km: 20 }, false),
     NAP_STOPS.topUp({ kw: 50, sharedKw: 50 }, { km: 20 }, false), NAP_STOPS.topUp({ kw: 50, nextKw: 22 }, { km: 20 }, false)], [9, 16, 16, 19]);
-  var one = { sites: ['T'], sharedKw: 50 }, ac = C, trio = { live: true, now: now, site: function () { return { npts: 2 }; },
-    pts: function () { return [{ connectors: 'CCS Combo2', kw: 50, status: F, live: true }, { connectors: 'Type2', kw: 43, status: ac, live: true }]; } };
-  var lone = [NAP_STOPS.advise(one, trio).lone]; ac = F; lone.push(NAP_STOPS.advise(one, trio).lone);
-  is('o AC ao lado tira potência', lone, [false, true]);
+  var one = { sites: ['T', 'U'], kw: 50, sharedKw: 50, sharing: { site: 'T' } }, ac = C, dc = F, unit = 1;
+  var trio = { live: true, now: now, site: function (id) { return { id: id }; }, pts: function (s) {
+    return s.id === 'T' ? [{ connectors: 'CCS Combo2', kw: 50, status: F, live: true, u: 0 },
+      { connectors: 'Type2', kw: 43, status: ac, live: true }, { connectors: 'CHAdeMO', status: dc, live: true, u: unit }]
+      : [{ connectors: 'Type2', kw: 43, status: C, live: true }];
+  } };
+  var power = function () { return NAP_STOPS.topUp(one, { km: 20 }, NAP_STOPS.advise(one, trio).lone); };
+  is('o AC no mesmo grupo tira potência', power(), 16);
+  ac = F;
+  is('o AC de outro local não tira potência', power(), 9);
+  dc = C;
+  one.sharing.unit = 0;
+  is('o outro carregador do mesmo local não tira potência', power(), 9);
+  unit = 0;
+  is('o CHAdeMO no mesmo carregador tira potência', power(), 16);
   is('avaria e livre', go([F, O], free, free), [null, false, 'A', false]);
   is('livre, mas lenta', go([F, F], free, free), ['free', false, 'A', false]);
   stop.alone = 40;
@@ -608,7 +619,7 @@ STOPS_PROBE = r'''
   cx.live = false;
   is('sem estado ao vivo', go([C, C], full, full), [null, false, 'B', false]);
   is('arredonda a 5 minutos', [NAP_STOPS.dur(43), NAP_STOPS.dur(86), NAP_STOPS.dur(58)], ['45 min', '1 h 25', '1 h']);
-  console.log('paragens.js escolhe bem em 20 casos');
+  console.log('paragens.js: escolhas e potência partilhada OK');
 })();
 '''
 

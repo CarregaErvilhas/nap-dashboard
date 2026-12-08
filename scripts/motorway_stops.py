@@ -43,19 +43,19 @@ TTL = 7 * 86400
 
 KWH_METER = 43      # 40 kWh na bateria mais as perdas da carga
 CAR_KW = 97         # média de um carro atual dos 10 aos 80 %
+NOMINAL_FACTOR = 0.95
 SLOW_MIN = 60
 TIGHT_MIN = 40
 
 
 def minutes(kw, flat=False):
-    """Minutos para os 40 kWh. Um posto não dá sempre o nominal (5 % a menos);
-    uma potência já dividida (`flat`) é a que cada um recebe."""
-    return KWH_METER / min(CAR_KW, kw if flat else kw * 0.95) * 60
+    """Minutos para os 40 kWh, com menos 5 % sobre a potência nominal."""
+    return KWH_METER / min(CAR_KW, kw if flat else kw * NOMINAL_FACTOR) * 60
 
 
 def chargers_of(site):
-    """Os carregadores com CCS do local: [{kw, full, n}], com a potência de um
-    carro sozinho, a de cada um com dois ligados, e quantos CCS tem.
+    """Os carregadores com CCS do local: potência nominal, potência efetiva
+    com dois ligados, número de CCS e âmbito da partilha.
 
     As tomadas juntam-se pelo `unit` (o poste do OSM). Um local sem `unit` conta
     como um carregador se tem dois CCS, que é como o NAP publica a maior parte,
@@ -79,7 +79,9 @@ def chargers_of(site):
                 full = max(two) if two else None
             if full is None and shared:
                 full = shared / 2
-        out.append({'kw': kw, 'full': min(full or kw, rest[0] if rest else kw), 'n': len(ps)})
+        socket_kw = (rest[0] if rest else kw) * NOMINAL_FACTOR
+        out.append({'kw': kw, 'full': min(full, socket_kw) if full is not None else socket_kw,
+                    'n': len(ps), 'site': site['id'], 'unit': ps[0].get('unit'), 'shared': shared})
     return out
 
 
@@ -94,23 +96,27 @@ def rate(sites):
     alone = minutes(best['kw'])
     opts = [('other', minutes(c['kw'])) for c in ch[1:]]
     if best['n'] > 1:
-        split = best['full'] < best['kw']
-        opts.append(('share' if split else 'other', minutes(best['full'], split)))
+        split = best['full'] < best['kw'] * NOMINAL_FACTOR
+        opts.append(('share' if split else 'other', minutes(best['full'], flat=True)))
     opts.append(('wait', 2 * alone))
     how, second = min(opts, key=lambda o: o[1])
     r = {'tier': 'slow' if second > SLOW_MIN else 'tight' if second > TIGHT_MIN else 'good', 'how': how,
          'ccs': sum(c['n'] for c in ch), 'chargers': len(ch), 'kw': best['kw'],
          'alone': round(alone), 'second': round(second)}
-    left = max([c['kw'] for c in ch[1:]] + ([best['full']] if best['n'] > 1 else []), default=0)
+    # nextKw fica em nominal: o leitor aplica-lhe os mesmos 5 %.
+    left = max([c['kw'] for c in ch[1:]] + ([best['full'] / NOMINAL_FACTOR] if best['n'] > 1 else []), default=0)
     if how == 'share':
         r['fullKw'] = round(best['full'], 1)
     elif 0 < left < best['kw']:
         r['nextKw'] = round(left, 1)
     # Uma só CCS, mas quem usar o CHAdeMO ou o AC tira da mesma potência.
-    if len(ch) == 1 and best['n'] == 1:
-        kw = max(((s.get('osm') or {}).get('sharedKw') or 0 for s in sites), default=0)
-        if kw:
-            r['sharedKw'] = kw
+    if len(ch) == 1 and best['n'] == 1 and best['shared']:
+        r['sharedKw'] = best['shared']
+    if 'fullKw' in r or 'sharedKw' in r:
+        if best['shared']:
+            r['sharing'] = {'site': best['site']}
+        elif best['unit'] is not None:
+            r['sharing'] = {'site': best['site'], 'unit': best['unit']}
     return r
 
 
