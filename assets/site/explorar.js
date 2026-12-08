@@ -438,8 +438,9 @@
     var raw = span / n, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), f = raw / p;
     return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
   }
-  // The point each chart's slider is on, by its label: the charts are redrawn
-  // on every live refresh, and the selection has to outlive that.
+  // The point each chart's slider is on, counted from the end: the charts are
+  // redrawn on every live refresh, filter and language change, and the selection
+  // has to outlive that. A series may start later after a filter; it ends the same.
   var picked = {};
   // One series, one axis. ys may hold nulls (no data: the line breaks).
   function lineChart(box, o) {
@@ -470,7 +471,7 @@
     var last = n - 1; while (last > 0 && ys[last] == null) last--;
     svg.appendChild(sv('circle', { cx: X(last), cy: Y(ys[last]), r: 4, class: 'pt' }));
     var cross = sv('line', { y1: T, y2: Hh - B, class: 'cross', visibility: 'hidden' }), dot = sv('circle', { r: 5, class: 'pt ring', visibility: 'hidden' });
-    var kIdx = picked[box.id] == null ? -1 : o.xs.lastIndexOf(picked[box.id]);
+    var kIdx = picked[box.id] == null ? -1 : n - 1 - picked[box.id];
     if (kIdx < 0 || ys[kIdx] == null) kIdx = last;
     var hit = sv('rect', {
       x: L, y: 0, width: W - L - R, height: Hh, class: 'hit',
@@ -508,7 +509,7 @@
       e.preventDefault();
       next = Math.max(0, Math.min(n - 1, next));
       while (next >= 0 && next < n && ys[next] == null) next += stepDir;
-      if (next >= 0 && next < n && ys[next] != null) { selectIdx(next, null); picked[box.id] = o.xs[next]; }
+      if (next >= 0 && next < n && ys[next] != null) { selectIdx(next, null); picked[box.id] = n - 1 - next; }
     });
     svg.appendChild(cross); svg.appendChild(dot); svg.appendChild(hit);
     box.appendChild(read);
@@ -702,13 +703,16 @@
 
   // ---------------------------------------------------------------- loop
   function update() {
-    var act = document.activeElement, slider = act && act.getAttribute('role') === 'slider' && act.closest('[id]');
+    // The charts are rebuilt: the keyboard stays on the same mark, cell or slider.
+    var act = document.activeElement, box = act && act.closest('#tend [id], #anos [id], #fee');
+    var ctls = function (b) { return Array.from(b.querySelectorAll('button, summary, [tabindex]')); }, at = box ? ctls(box).indexOf(act) : -1;
     compute(); writeHash();
     renderBar(); renderKpis(); renderStatus();
     CARDS.forEach(renderCard);
     var rows = siteRows(); renderSites(rows); drawMap(rows);
     renderFee(); renderTrends(); renderYears();
-    if (slider) { var again = $(slider.id) && $(slider.id).querySelector('[role="slider"]'); if (again) again.focus({ preventScroll: true }); }
+    var again = at >= 0 && !act.isConnected && $(box.id) && ctls($(box.id))[at];
+    if (again) { again.focus({ preventScroll: true }); if (act.matches('.xheat-btn[aria-pressed="true"]')) again.click(); }
     N.liveNote($('live'), liveRes, snapshot);
   }
   function live() {
