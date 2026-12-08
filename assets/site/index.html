@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
 <!--CHROME:head-->
 <title>Postos PT — Mapa de carregamento elétrico em Portugal</title>
@@ -19,29 +19,34 @@
         <input type="search" id="q" name="q" enterkeyhint="search" data-i18n-ph="qPh" placeholder="Ex.: Coimbra, Ionity, LSB-00123"></label>
       <button class="btn primary" type="button" id="near" data-i18n="near">Perto de mim</button>
     </div>
-    <ul class="chips" aria-label="Filtros rápidos" data-i18n-label="quick">
-      <li><button class="btn sm" type="button" aria-pressed="true" data-f="group" data-i18n="fGroup" data-i18n-title="fGroupTitle" title="Os postos no mesmo sítio (um centro comercial, uma área de serviço, uma estação de carregamento) aparecem num só cartão.">Juntar por local</button></li>
-      <li><button class="btn sm" type="button" aria-pressed="false" data-f="free" data-i18n="fFree">Livre agora</button></li>
-      <li><button class="btn sm" type="button" aria-pressed="false" data-f="fast" data-i18n="fFast">Rápido (50 kW ou mais)</button></li>
-      <li><button class="btn sm" type="button" aria-pressed="false" data-f="ultra" data-i18n="fUltra">Ultra (150 kW ou mais)</button></li>
-      <li id="fMcsLi" hidden><button class="btn sm mcs" type="button" aria-pressed="false" data-f="mcs" data-i18n="fMcs" data-i18n-title="fMcsTitle" title="Megawatt Charging System: a ficha dos veículos pesados elétricos (camiões e autocarros), até 3,75 MW. Mostra também os locais ainda em construção.">MCS (pesados)</button></li>
-      <li><button class="btn sm" type="button" aria-pressed="false" data-f="card" data-i18n="fCard">Paga com cartão bancário</button></li>
-      <li><button class="btn sm" type="button" aria-pressed="false" data-f="wc" data-i18n="fWc" data-i18n-title="fWcTitle" title="Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.">Acessível em cadeira de rodas</button></li>
-    </ul>
+    <div class="chips-wrap" id="chipsWrap">
+      <ul class="chips" aria-label="Filtros rápidos" data-i18n-label="quick">
+        <li><button class="btn sm" type="button" aria-pressed="true" data-f="group" data-i18n="fGroup" data-i18n-title="fGroupTitle" title="Os postos no mesmo sítio (um centro comercial, uma área de serviço, uma estação de carregamento) aparecem num só cartão.">Juntar por local</button></li>
+        <li><button class="btn sm" type="button" aria-pressed="false" data-f="free" data-i18n="fFree">Livre agora</button></li>
+        <li><button class="btn sm" type="button" aria-pressed="false" data-f="fast" data-i18n="fFast">Rápido (50 kW ou mais)</button></li>
+        <li><button class="btn sm" type="button" aria-pressed="false" data-f="ultra" data-i18n="fUltra">Ultra (150 kW ou mais)</button></li>
+        <li id="fMcsLi" hidden><button class="btn sm mcs" type="button" aria-pressed="false" data-f="mcs" data-i18n="fMcs" data-i18n-title="fMcsTitle" title="Megawatt Charging System: a ficha dos veículos pesados elétricos (camiões e autocarros), até 3,75 MW. Mostra também os locais ainda em construção.">MCS (pesados)</button></li>
+        <li><button class="btn sm" type="button" aria-pressed="false" data-f="card" data-i18n="fCard">Paga com cartão bancário</button></li>
+        <li><button class="btn sm" type="button" aria-pressed="false" data-f="wc" data-i18n="fWc" data-i18n-title="fWcTitle" title="Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.">Acessível em cadeira de rodas</button></li>
+      </ul>
+    </div>
     <p class="small muted" id="wcHelp" hidden data-i18n="fWcTitle">Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.</p>
-    <details class="morefilters">
-      <summary data-i18n="more">Mais filtros</summary>
-      <div class="grid three">
-        <div class="field"><details class="ms" id="fConn"><summary><span data-i18n="conn">Tomada</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
-        <div class="field"><details class="ms" id="fOp"><summary><span data-i18n="op">Operador</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
-        <div class="field"><details class="ms" id="fRegion"><summary><span data-i18n="region">Região</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
-        <div class="field"><details class="ms" id="fDcv"><summary><span data-i18n="dcv">Tensão DC</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
-        <div class="field"><details class="ms" id="fLife"><summary><span data-i18n="life">Estado do posto</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
-      </div>
-      <p class="small muted" data-i18n="dcvHelp">Tensão máxima declarada nos conectores DC do posto. Acima de 500 V é onde um carro de 800 V carrega à potência máxima; um carro de 400 V carrega em qualquer um.</p>
-      <p class="small muted" data-i18n="lifeHelp">Por omissão só aparecem postos em funcionamento. Os postos em construção ou planeados vêm do OpenStreetMap: ainda não estão no NAP, por isso não têm estado, tomadas nem preços.</p>
-      <button class="btn sm" type="button" id="reset" data-i18n="reset">Limpar filtros</button>
-    </details>
+    <p class="small muted" id="geoStatus" role="status" hidden></p>
+    <div class="filter-actions">
+      <details class="morefilters">
+        <summary data-i18n="more">Mais filtros</summary>
+        <div class="grid three">
+          <div class="field"><details class="ms" id="fConn"><summary><span data-i18n="conn">Tomada</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
+          <div class="field"><details class="ms" id="fOp"><summary><span data-i18n="op">Operador</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
+          <div class="field"><details class="ms" id="fRegion"><summary><span data-i18n="region">Região</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
+          <div class="field"><details class="ms" id="fDcv"><summary><span data-i18n="dcv">Tensão DC</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
+          <div class="field"><details class="ms" id="fLife"><summary><span data-i18n="life">Estado do posto</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
+        </div>
+        <p class="small muted" data-i18n="dcvHelp">Tensão máxima declarada nos conectores DC do posto. Acima de 500 V é onde um carro de 800 V carrega à potência máxima; um carro de 400 V carrega em qualquer um.</p>
+        <p class="small muted" data-i18n="lifeHelp">Por omissão só aparecem postos em funcionamento. Os postos em construção ou planeados vêm do OpenStreetMap: ainda não estão no NAP, por isso não têm estado, tomadas nem preços.</p>
+      </details>
+      <button class="btn sm" type="button" id="reset" hidden data-i18n="reset">Limpar filtros</button>
+    </div>
   </form>
   <p class="note" id="live" role="status" data-i18n="loading">A carregar…</p>
   <p class="note" id="postoMiss" role="status" hidden></p>
@@ -71,6 +76,8 @@
       </div>
       <canvas id="map" width="880" height="1173" role="img" aria-describedby="mapDesc"></canvas>
       <div class="mapgl" id="mapgl" hidden></div>
+      <button class="btn sm primary map-area-btn" type="button" id="useArea" hidden data-i18n="useArea">Pesquisar nesta área</button>
+      <div class="mapsheet" id="mapSheet" role="region" aria-label="Resumo do posto" data-i18n-label="mapSheetAria" hidden></div>
       <p class="small muted" id="mapNote" role="status" hidden></p>
       <p class="small muted" id="mapDesc" data-i18n="mapDesc">O mapa mostra os mesmos postos da lista. Toca num ponto para o abrir na lista; a lista tem toda a informação. Com «Juntar por local», cada local é um círculo com o número de tomadas e o estado delas à volta; aproxima para ver os postos.</p>
       <ul class="legend" id="legend"></ul>

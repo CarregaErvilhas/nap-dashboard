@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -50,7 +50,7 @@
       <img src="favicon.svg" alt="" width="28" height="33">
       <span>Postos PT</span>
     </a>
-    <nav class="nav" aria-label="Principal">
+    <nav class="nav" aria-label="Principal" data-i18n-label="navMain">
       <a href="index.html" data-i18n="navFind">Procurar</a>
       <a href="rede.html" data-i18n="navNet">Rede</a>
       <a href="explorar.html" data-i18n="navExplore">Explorar</a>
@@ -58,12 +58,12 @@
     </nav>
     <div class="tools">
       <div class="seg" role="group" aria-label="Idioma / Language">
-        <button class="btn sm" type="button" data-set="lang:pt" lang="pt" aria-label="Português">PT</button>
+        <button class="btn sm" type="button" data-set="lang:pt" lang="pt-PT" aria-label="Português">PT</button>
         <button class="btn sm" type="button" data-set="lang:en" lang="en" aria-label="English">EN</button>
       </div>
       <div class="menu">
-        <button class="btn sm" type="button" id="appBtn" aria-expanded="false" aria-controls="appPanel" data-i18n="appearance">Aparência</button>
-        <div class="menu-panel" id="appPanel" hidden>
+        <button class="btn sm" type="button" id="appBtn" popovertarget="appPanel" aria-expanded="false" aria-controls="appPanel" data-i18n="appearance">Aparência</button>
+        <div class="menu-panel" id="appPanel" popover="auto">
           <fieldset><legend data-i18n="theme">Tema</legend><div class="seg">
             <button class="btn sm" type="button" data-set="theme:auto" data-i18n="auto">Automático</button>
             <button class="btn sm" type="button" data-set="theme:light" data-i18n="light">Claro</button>
@@ -72,6 +72,17 @@
             <button class="btn sm" type="button" data-set="vision:default" data-i18n="vdefault">Padrão</button>
             <button class="btn sm" type="button" data-set="vision:cb" data-i18n="cb">Daltonismo</button>
             <button class="btn sm" type="button" data-set="vision:hc" data-i18n="hc">Alto contraste</button></div></fieldset>
+        </div>
+      </div>
+      <div class="menu nav-menu">
+        <button class="btn sm nav-toggle" type="button" id="navBtn" popovertarget="navPanel" aria-expanded="false" aria-controls="navPanel" data-i18n="menu">Menu</button>
+        <div class="menu-panel nav-panel" id="navPanel" popover="auto">
+          <nav class="nav-pop" aria-label="Menu principal" data-i18n-label="navMenu">
+            <a href="index.html" data-i18n="navFind">Procurar</a>
+            <a href="rede.html" data-i18n="navNet">Rede</a>
+            <a href="explorar.html" data-i18n="navExplore">Explorar</a>
+            <a href="operadores.html" data-i18n="navOps">Operadores</a>
+          </nav>
         </div>
       </div>
     </div>
@@ -170,7 +181,7 @@
           <p data-lang="pt">Todos os postos públicos que o Ponto de Acesso Nacional publica. Procura perto de ti, vê o estado ao vivo, as estatísticas da rede e os erros nos dados.</p>
           <p data-lang="en">Every public charger the National Access Point publishes. Search near you, see the live status, the network's statistics and the errors in the data.</p>
           <p class="mate-links">
-            <span class="here" aria-current="page"><span data-lang="pt">Estás aqui</span><span data-lang="en">You are here</span></span>
+            <span class="here"><span data-lang="pt">Estás aqui</span><span data-lang="en">You are here</span></span>
             <a class="btn" href="https://github.com/CarregaErvilhas/nap-dashboard" target="_blank" rel="noopener"><svg class="g-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span data-lang="pt">Código no GitHub</span><span data-lang="en">Code on GitHub</span></a>
           </p>
         </div>
@@ -229,7 +240,7 @@
 <footer><div class="wrap">
   <p data-lang="pt">Retrato de 2026-12-07T06:00:03.838Z. Os estados são os que cada operador declara. Os preços são a taxa do operador (OPC), sem IVA e sem a energia do teu comercializador.</p>
   <p data-lang="en">Snapshot of 2026-12-07T06:00:03.838Z. Statuses are what each operator declares. Prices are the operator (CPO) fee, without VAT and without your supplier's energy.</p>
-  <p><a href="grupo.html"><span data-lang="pt">O grupo</span><span data-lang="en">The group</span></a> &nbsp; <a href="https://ocarroeletrico.com/" target="_blank" rel="noopener">ocarroeletrico.com</a> &nbsp; <a href="https://ceme.ocarroeletrico.com/" target="_blank" rel="noopener"><span data-lang="pt">Comparador de tarifas CEME</span><span data-lang="en">CEME tariff comparison</span></a> &nbsp; <a href="https://ohmigo.ocarroeletrico.com/" target="_blank" rel="noopener">ohmigo</a> &nbsp; <a href="privacidade.html"><span data-lang="pt">Privacidade</span><span data-lang="en">Privacy</span></a> &nbsp; <a href="https://github.com/CarregaErvilhas/nap-dashboard" target="_blank" rel="noopener"><span data-lang="pt">Código no GitHub</span><span data-lang="en">Code on GitHub</span></a> &nbsp; <button class="linkbtn" type="button" data-install-open><span data-lang="pt">Instalar app</span><span data-lang="en">Install app</span></button></p>
+  <nav class="foot-nav" aria-label="Ligações do site e do grupo" data-i18n-label="navFoot"><a href="grupo.html"><span data-lang="pt">O grupo</span><span data-lang="en">The group</span></a> <a href="https://ocarroeletrico.com/" target="_blank" rel="noopener">ocarroeletrico.com</a> <a href="https://ceme.ocarroeletrico.com/" target="_blank" rel="noopener"><span data-lang="pt">Comparador CEME</span><span data-lang="en">EV Tariff Comparison</span></a> <a href="https://ohmigo.ocarroeletrico.com/" target="_blank" rel="noopener">ohmigo</a> <a href="privacidade.html"><span data-lang="pt">Privacidade</span><span data-lang="en">Privacy</span></a> <a href="https://github.com/CarregaErvilhas/nap-dashboard" target="_blank" rel="noopener"><span data-lang="pt">Código no GitHub</span><span data-lang="en">Code on GitHub</span></a> <button class="linkbtn" type="button" data-install-open><span data-lang="pt">Instalar app</span><span data-lang="en">Install app</span></button></nav>
   <p>© 2026 O Carro Elétrico / Fernando Miguel, <a href="https://postos.ocarroeletrico.com/">postos.ocarroeletrico.com</a>. <span data-lang="pt">Uso não-comercial livre</span><span data-lang="en">Free non-commercial use</span> (<a href="https://github.com/CarregaErvilhas/nap-dashboard/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a>, <span data-lang="pt">só código próprio, ver</span><span data-lang="en">own code only, see</span> <a href="https://github.com/CarregaErvilhas/nap-dashboard/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">THIRD-PARTY-NOTICES.md</a>); <span data-lang="pt">uso comercial requer licença</span><span data-lang="en">commercial use requires a licence</span>: <a href="mailto:info@ocarroeletrico.com">info@ocarroeletrico.com</a>, <a href="https://m.me/OCarroEletricoDotCom" target="_blank" rel="noopener">Messenger</a>.</p>
   <p><span data-lang="pt">Fontes</span><span data-lang="en">Sources</span>: NAP EADME (MOBI.E, via NAP-IMT) + <span data-lang="pt">tarifas</span><span data-lang="en">tariffs</span> MOBI.E (<a href="https://www.mobie.pt/" target="_blank" rel="noopener">mobie.pt</a>); <span data-lang="pt">listas</span><span data-lang="en">lists</span> DGEG (<a href="https://www.dgeg.gov.pt/" target="_blank" rel="noopener">dgeg.gov.pt</a>), <span data-lang="pt">uso livre com menção de fonte, sem fins lucrativos</span><span data-lang="en">free use with attribution, non-profit</span>; <span data-lang="pt">classes de potência</span><span data-lang="en">power classes</span> AFIR (<a href="https://eur-lex.europa.eu/eli/reg/2023/1804/oj" target="_blank" rel="noopener">Reg. (UE) 2023/1804, Anexo III</a>); © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (<a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>); <span data-lang="pt">contorno</span><span data-lang="en">outline</span> © DGT (CAOP, <a href="https://www.dgterritorio.gov.pt/dados-abertos" target="_blank" rel="noopener">CC-BY 4.0</a>); <span data-lang="pt">esquemas</span><span data-lang="en">schemas</span> DATEX II © CEN (<a href="https://datex2.eu/" target="_blank" rel="noopener">datex2.eu</a>); <span data-lang="pt">mapas da comunidade</span><span data-lang="en">community maps</span> <a href="https://umap.openstreetmap.fr/pt-pt/map/postos-de-carregamento-v21_690884" target="_blank" rel="noopener">Postos de Carregamento v2.1</a> + <a href="https://umap.openstreetmap.fr/en/map/caca-aos-postos-de-carregamento_1386222" target="_blank" rel="noopener">Caça aos Postos</a> (Alexandre Moleiro); <span data-lang="pt">tipo de letra</span><span data-lang="en">typeface</span> Nunito (<a href="fonts/OFL-Nunito.txt">SIL OFL 1.1</a>).</p>
 </div></footer>
@@ -268,7 +279,7 @@
         <li>Lá, toca outra vez em «Instalar app».</li>
       </ol>
       <p class="install-note">Ou copia o link e cola-o no browser:</p>
-      <p class="install-copy"><code data-install-url></code> <button class="btn sm" type="button" data-install-copy data-copied="Copiado">Copiar link</button></p>
+      <p class="install-copy"><code data-install-url></code> <button class="btn sm" type="button" data-install-copy data-copied="Copiado">Copiar link</button><span class="sr-only" role="status" data-install-status></span></p>
     </div>
     <ol class="install-steps" data-install-hint="android-firefox" hidden>
       <li>Toca no menu ⋮ do Firefox.</li>
@@ -320,7 +331,7 @@
         <li>There, tap “Install app” again.</li>
       </ol>
       <p class="install-note">Or copy the link and paste it into your browser:</p>
-      <p class="install-copy"><code data-install-url></code> <button class="btn sm" type="button" data-install-copy data-copied="Copied">Copy link</button></p>
+      <p class="install-copy"><code data-install-url></code> <button class="btn sm" type="button" data-install-copy data-copied="Copied">Copy link</button><span class="sr-only" role="status" data-install-status></span></p>
     </div>
     <ol class="install-steps" data-install-hint="android-firefox" hidden>
       <li>Tap Firefox’s ⋮ menu.</li>

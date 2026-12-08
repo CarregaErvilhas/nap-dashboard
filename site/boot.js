@@ -20,13 +20,26 @@ window.NAPAPP = (function () {
     var r = document.documentElement;
     if (state.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', state.theme);
     if (state.vision === 'default') r.removeAttribute('data-vision'); else r.setAttribute('data-vision', state.vision);
-    r.setAttribute('lang', state.lang);
+    r.setAttribute('lang', state.lang === 'pt' ? 'pt-PT' : 'en');
+    var meta = document.querySelector && document.querySelector('meta[name="color-scheme"]');
+    if (meta) meta.setAttribute('content', state.theme === 'auto' ? 'light dark' : state.theme);
   }
   function set(k, v) {
     if (!OPT[k] || OPT[k].indexOf(v) < 0) return;
     state[k] = v;
     try { localStorage.setItem('nap-' + k, v); } catch (e) {}
     apply();
+  }
+  if (typeof window.addEventListener === 'function') {
+    window.addEventListener('storage', function (e) {
+      var k = e && e.key;
+      if (k && k !== 'nap-theme' && k !== 'nap-vision' && k !== 'nap-lang') return;
+      if (!k || k === 'nap-theme') state.theme = get('theme') || 'auto';
+      if (!k || k === 'nap-vision') state.vision = get('vision') || 'default';
+      if (!k || k === 'nap-lang') state.lang = get('lang') || detectLang();
+      apply();
+      if (window.NAP && typeof window.NAP.syncState === 'function') window.NAP.syncState();
+    });
   }
   apply();
   return { state: state, set: set, OPT: OPT };

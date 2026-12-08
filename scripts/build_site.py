@@ -37,9 +37,10 @@ STATIC = ('app.css', 'boot.js', 'common.js', 'find.js', 'posto.js', 'local.js', 
           'vendor/basemaps/basemaps.mjs', 'vendor/basemaps/LICENSE.txt',
           # From the group's kit: install.js, the mascots (grupo.html) and Nunito.
           *brand_kit.FILES)
-EXTRA = ('privacidade.html', '404.html', 'favicon.svg', 'favicon.ico',
+EXTRA = ('favicon.svg', 'favicon.ico',
          'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
          'llms.txt', 'og.png', 'site.webmanifest')
+CHROME_EXTRA = ('privacidade.html', '404.html')
 # Static data copied as it is (assets/ -> site/data/): the OSM places and roads
 # for the map, built by scripts/make_pt_basemap.py.
 DATA_COPY = {'pt_basemap.json': 'basemap.json'}
@@ -195,12 +196,17 @@ def _dump_capped(base, dst, max_bytes=None):
 
 
 def _panel(data, name):
-    """Both languages side by side; CSS shows the one matching <html lang>."""
+    """Ambos os idiomas lado a lado; o CSS mostra o que corresponde a <html lang>."""
     pt = data.get(f'{name}_html') or ''
     en = data.get(f'{name}_html_en') or pt
     if not pt.strip():
         return ''
-    return (f'<div lang="pt" data-lang="pt">{pt}</div>'
+    if name == 'errs':
+        # Converte eventuais crases literais para <code> sem partir HTML.
+        fix_ticks = lambda s: re.sub(r'`([^`<>\n]+)`', r'<code>\1</code>', s)
+        return (f'<ol lang="pt-PT" data-lang="pt">{fix_ticks(pt)}</ol>'
+                f'<ol lang="en" data-lang="en">{fix_ticks(en)}</ol>')
+    return (f'<div lang="pt-PT" data-lang="pt">{pt}</div>'
             f'<div lang="en" data-lang="en">{en}</div>')
 
 
@@ -293,28 +299,48 @@ def render(data, outdir='site', archive_url=None):
         if os.path.exists(src):
             shutil.copyfile(src, os.path.join(outdir, rel))
     snap = html_esc.escape(str(data.get('snapshot', '')))
-    for page in PAGES:
-        with open(os.path.join(SRC, page), encoding='utf-8') as fh:
-            tmpl = fh.read()
+
+    def _apply_chrome(tmpl, page):
         for part in ('head', 'header', 'footer'):
             with open(os.path.join(SRC, f'_{part}.html'), encoding='utf-8') as fh:
                 tmpl = tmpl.replace(f'<!--CHROME:{part}-->', fh.read().rstrip())
         tmpl = tmpl.replace(f'<a href="{page}" data-i18n', f'<a href="{page}" aria-current="page" data-i18n')
-        try:  # a badly written variable must not break the weekly refresh
+        try:  # uma variável mal formatada não pode partir a atualização semanal
             tmpl = dashboard_payload.apply_archive_origin(tmpl, archive_url)
         except ValueError as e:
             print(f'::warning::{e}; fica {dashboard_payload.ARCHIVE_ORIGIN_DEFAULT}')
+        return tmpl
+
+    for page in PAGES:
+        with open(os.path.join(SRC, page), encoding='utf-8') as fh:
+            tmpl = _apply_chrome(fh.read(), page)
         for name in PANELS:
             mark = f'<!--PANEL:{name}-->'
             if mark in tmpl:
                 body = _panel(data, name)
                 tmpl = tmpl.replace(mark, body)
-                if not body:  # hide the whole section, as the old dashboard did
+                if not body:  # esconde a secção inteira, como no painel anterior
                     tmpl = tmpl.replace(f'data-panel="{name}"', f'data-panel="{name}" hidden')
         tmpl = tmpl.replace('<!--SNAPSHOT-->', snap)
         if page == 'grupo.html':
             tmpl = brand_kit.fill_group_page(tmpl)
         tmpl = social_tags(tmpl, page)
+        left = re.findall(r'<!--(?:PANEL:\w+|SNAPSHOT|CHROME:\w+|GROUP:\w+)-->', tmpl)
+        if left:
+            raise SystemExit(f'{page}: marcadores por substituir: {left}')
+        with open(os.path.join(outdir, page), 'w', encoding='utf-8') as fh:
+            fh.write(tmpl)
+
+    for page in CHROME_EXTRA:
+        with open(os.path.join('assets', page), encoding='utf-8') as fh:
+            tmpl = _apply_chrome(fh.read(), page)
+        tmpl = tmpl.replace('<!--SNAPSHOT-->', snap)
+        if page != '404.html':
+            tmpl = social_tags(tmpl, page)
+        else:
+            tmpl = re.sub(
+                r'((?:href|src)=")(app\.css|boot\.js|common\.js|install\.js|favicon\.\w+|apple-touch-icon\.png|icon-192\.png|site\.webmanifest|fonts/[^"]+|(?:index|rede|explorar|operadores|grupo|estados|privacidade)\.html)(")',
+                r'\1/\2\3', tmpl)
         left = re.findall(r'<!--(?:PANEL:\w+|SNAPSHOT|CHROME:\w+|GROUP:\w+)-->', tmpl)
         if left:
             raise SystemExit(f'{page}: marcadores por substituir: {left}')

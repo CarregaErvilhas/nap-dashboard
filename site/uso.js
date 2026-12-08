@@ -26,6 +26,9 @@
     uHeatCell: '{w}, {h} h: {v} % ocupado', uHeatNa: '{w}, {h} h: sem dados',
     uSrc: 'Estados declarados pelos operadores ao NAP (IMT / MOBI.E), guardados pelo AmpereArchive: não são medições. Atualizado de hora a hora; dados até {t}.',
     uLoading: 'A carregar o histórico…', uFail: 'Sem histórico de uso para este posto.',
+    uTable: 'Ver como tabela', uTimeCol: 'Período', uValCol: 'Estado',
+    uSelectHint: 'Toca ou foca numa barra para ler os valores exatos.',
+    uHeatHint: 'Toca ou foca numa célula para ler a ocupação.',
     uWd0: 'Segunda', uWd1: 'Terça', uWd2: 'Quarta', uWd3: 'Quinta', uWd4: 'Sexta', uWd5: 'Sábado', uWd6: 'Domingo',
     uLocTitle: 'Ocupação de todas as tomadas do local', uLocSum: '{p}, as {n} tomadas de {k} postos somadas:',
     uLocMiss: '{n} posto(s) do local ainda sem histórico de uso: não entram nas contas.'
@@ -44,6 +47,9 @@
     uHeatCell: '{w}, {h}:00: {v}% busy', uHeatNa: '{w}, {h}:00: no data',
     uSrc: 'Statuses declared by the operators to the NAP (IMT / MOBI.E), kept by the AmpereArchive: not measurements. Updated every hour; data up to {t}.',
     uLoading: 'Loading the history…', uFail: 'No usage history for this site.',
+    uTable: 'View as a table', uTimeCol: 'Period', uValCol: 'Status',
+    uSelectHint: 'Tap or focus a bar to read the exact figures.',
+    uHeatHint: 'Tap or focus a cell to read the occupancy.',
     uWd0: 'Monday', uWd1: 'Tuesday', uWd2: 'Wednesday', uWd3: 'Thursday', uWd4: 'Friday', uWd5: 'Saturday', uWd6: 'Sunday',
     uLocTitle: 'Occupancy of all the location\'s sockets', uLocSum: '{p}, the {n} sockets of {k} sites added up:',
     uLocMiss: '{n} site(s) of this location have no usage history yet: they are left out.'
@@ -150,37 +156,62 @@
     return { b: b.slice(first), tip: tip, axis: axis, sampled: sampled };
   }
 
-  // One chart: stacked bars of KEYS per bucket, hatched where there is no data.
+  // Gráfico interativo por barras HTML/CSS focáveis e acessíveis por toque/teclado (sem style="").
   function chart(pd, H, withAxis, label) {
-    var W = 700, top = 6, left = 34, bot = withAxis ? 20 : 4, n = pd.b.length, bw = (W - left) / n, gap = n > 60 ? 0.4 : n > 30 ? 1 : 2;
-    var svg = sv('svg', { class: 'uchart', viewBox: '0 0 ' + W + ' ' + (H + bot), role: 'img', 'aria-label': label });
-    var id = 'uhatch' + (++uid), defs = sv('defs'), pat = sv('pattern', { id: id, width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
-    pat.appendChild(sv('line', { x1: 0, y1: 0, x2: 0, y2: 5, class: 'uh' })); defs.appendChild(pat); svg.appendChild(defs);
-    (H < 120 ? [0, 100] : [0, 50, 100]).forEach(function (p) {
-      var y = top + (H - top) * (1 - p / 100);
-      svg.appendChild(sv('line', { x1: left, x2: W, y1: y, y2: y, class: 'ugrid' }));
-      var tx = sv('text', { x: left - 4, y: y + 4, 'text-anchor': 'end' }); tx.textContent = p + '%'; svg.appendChild(tx);
-    });
+    var wrap = el('div', { class: 'ubar-wrap', role: 'group', 'aria-label': label });
+    var read = el('p', { class: 'uread small', role: 'status', 'aria-live': 'polite' }, t('uSelectHint'));
+    var list = el('div', { class: 'ubar-list' + (H < 100 ? ' compact' : '') });
+    var activeBtn = null;
+    var rows = [];
+
+    function describe(i) {
+      var p = parts(pd.b[i]);
+      if (!p) return t('uTipNa', { w: pd.tip[i] });
+      return t('uTip', { w: pd.tip[i] }) + (pd.sampled[i] ? t('uTipSample') : '') + ': ' +
+        KEYS.map(function (k, j) { return t(NAME[k]) + ' ' + pct(p[j]); }).join(', ');
+    }
+
     pd.b.forEach(function (b, i) {
-      var x = left + i * bw + gap / 2, w = Math.max(0.4, bw - gap), p = parts(b), g = sv('g'), ti = sv('title');
+      var p = parts(b), txt = describe(i);
+      rows.push([pd.tip[i], p ? KEYS.map(function (k, j) { return t(NAME[k]) + ' ' + pct(p[j]); }).join(', ') : t('uNa')]);
+      var stack = el('span', { class: 'ubar-stack', 'aria-hidden': 'true' });
       if (!p) {
-        g.appendChild(sv('rect', { x: x, y: top, width: w, height: H - top, fill: 'url(#' + id + ')', class: 'una' }));
-        ti.textContent = t('uTipNa', { w: pd.tip[i] });
+        stack.appendChild(el('span', { class: 'u-seg una' }));
       } else {
-        var y = H;
         KEYS.forEach(function (k, j) {
-          var h = (H - top) * p[j] / 100;
-          y -= h;
-          if (h > 0.05) g.appendChild(sv('rect', { x: x, y: y, width: w, height: h, class: 'u-' + k + (pd.sampled[i] ? ' us' : '') }));
+          var seg = el('span', { class: 'u-seg u-' + k + (pd.sampled[i] ? ' us' : '') });
+          var g = Math.round(p[j] * 10);
+          if (g > 0) {
+            seg.style.flexGrow = String(g);
+            stack.appendChild(seg);
+          }
         });
-        ti.textContent = t('uTip', { w: pd.tip[i] }) + (pd.sampled[i] ? t('uTipSample') : '') + ': ' + KEYS.map(function (k, j) { return t(NAME[k]) + ' ' + pct(p[j]); }).join(', ');
       }
-      g.appendChild(ti); svg.appendChild(g);
-      if (withAxis && pd.axis[i]) {
-        var tx = sv('text', { x: x + w / 2, y: H + 15, 'text-anchor': n > 30 ? 'start' : 'middle' }); tx.textContent = pd.axis[i]; svg.appendChild(tx);
-      }
+      var lbl = withAxis && pd.axis[i] ? pd.axis[i] : '';
+      var btn = el('button', {
+        type: 'button', class: 'ubar-btn', 'aria-label': txt, 'aria-pressed': 'false',
+        onclick: function () {
+          if (activeBtn && activeBtn !== btn) activeBtn.setAttribute('aria-pressed', 'false');
+          activeBtn = btn;
+          btn.setAttribute('aria-pressed', 'true');
+          read.textContent = txt;
+        },
+        onfocus: function () { read.textContent = txt; }
+      }, stack, withAxis ? el('span', { class: 'ubar-lbl', 'aria-hidden': 'true' }, lbl) : null);
+      list.appendChild(btn);
     });
-    return svg;
+
+    wrap.appendChild(read);
+    wrap.appendChild(list);
+    wrap.appendChild(el('details', { class: 'xtable' },
+      el('summary', null, t('uTable')),
+      el('div', { class: 'scroll', tabindex: '0', role: 'group', 'aria-label': label },
+        el('table', null,
+          el('thead', null, el('tr', null, el('th', { scope: 'col', class: 'l' }, t('uTimeCol')), el('th', { scope: 'col', class: 'l' }, t('uValCol')))),
+          el('tbody', null, rows.map(function (r) {
+            return el('tr', null, el('th', { scope: 'row', class: 'l' }, r[0]), el('td', { class: 'l' }, r[1]));
+          }))))));
+    return wrap;
   }
 
   function heat(box, doc, w) {
@@ -193,16 +224,30 @@
         cells[wd].push(v); if (v != null && v > mx) mx = v;
       }
     }
+    var read = el('p', { class: 'uread small', role: 'status', 'aria-live': 'polite' }, t('uHeatHint'));
+    var activeBtn = null;
     var head = el('tr', null, el('td'));
     for (h = 0; h < 24; h++) head.appendChild(el('th', { scope: 'col' }, h % 3 ? el('span', { class: 'sr' }, h + ' h') : String(h)));
     var body = cells.map(function (row, wd) {
       return el('tr', null, el('th', { scope: 'row' }, t('uWd' + wd)), row.map(function (v, h) {
-        if (v == null) return el('td', { class: 'na', title: t('uHeatNa', { w: t('uWd' + wd), h: h }) }, el('span', { class: 'sr' }, t('uNa')));
-        var td = el('td', { title: t('uHeatCell', { w: t('uWd' + wd), h: h, v: N.nf(v, 0) }) }, el('span', { class: 'sr' }, N.nf(v, 0) + ' %'));
-        td.style.setProperty('--k', Math.round(8 + 92 * v / (mx || 1)) + '%');   // CSSOM: the CSP forbids style attributes
+        var label = v == null ? t('uHeatNa', { w: t('uWd' + wd), h: h }) : t('uHeatCell', { w: t('uWd' + wd), h: h, v: N.nf(v, 0) });
+        var btn = el('button', {
+          type: 'button', class: 'uheat-btn', 'aria-label': label, 'aria-pressed': 'false',
+          onclick: function () {
+            if (activeBtn && activeBtn !== btn) activeBtn.setAttribute('aria-pressed', 'false');
+            activeBtn = btn;
+            btn.setAttribute('aria-pressed', 'true');
+            read.textContent = label;
+          },
+          onfocus: function () { read.textContent = label; }
+        }, el('span', { class: 'sr' }, v == null ? t('uNa') : N.nf(v, 0) + ' %'));
+        if (v == null) return el('td', { class: 'na' }, btn);
+        var td = el('td', null, btn);
+        td.style.setProperty('--k', Math.round(8 + 92 * v / (mx || 1)) + '%');   // CSSOM: a CSP proíbe style="" inline
         return td;
       }));
     });
+    box.appendChild(read);
     box.appendChild(el('div', { class: 'scroll', tabindex: '0' }, el('table', { class: 'uheat' }, el('thead', null, head), el('tbody', null, body))));
     var sw = function (k, cls) { var s = el('span', { class: 'sw' + (cls ? ' ' + cls : '') }); if (k) s.style.setProperty('--k', k); return s; };
     box.appendChild(el('div', { class: 'ukey small' }, el('span', null, sw('8%'), sw('54%'), sw('100%'), ' ' + t('uHeatLo') + ' → ' + t('uHeatHi', { m: N.nf(mx, 0) })),
@@ -245,8 +290,9 @@
       // One lane per socket; on a large site, per kind of socket (same plug and power).
       var lanes = ids.map(function (id) { return { ids: [id], label: name(id) + (byId[id] ? ' · ' + sockLabel(byId[id]) : '') }; });
       if (ids.length > MAX_LANES) {
-        var groups = {};
-        ids.forEach(function (id) { var k = byId[id] ? sockLabel(byId[id]) : '—'; (groups[k] = groups[k] || []).push(id); });
+        var groups = Object.groupBy
+          ? Object.groupBy(ids, function (id) { return byId[id] ? sockLabel(byId[id]) : '—'; })
+          : ids.reduce(function (acc, id) { var k = byId[id] ? sockLabel(byId[id]) : '—'; (acc[k] = acc[k] || []).push(id); return acc; }, {});
         lanes = Object.keys(groups).sort().map(function (k) { return { ids: groups[k], label: groups[k].length > 1 ? groups[k].length + ' × ' + k : k }; });
       }
       box.appendChild(el('p', { class: 'small' }, t('uLanes', { p: perTxt })));

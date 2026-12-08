@@ -7,6 +7,7 @@
   var STR = {
     pt: {
       navFind: 'Procurar', navNet: 'Rede', navExplore: 'Explorar', navOps: 'Operadores',
+      menu: 'Menu', navMain: 'Principal', navMenu: 'Menu principal', navFoot: 'Ligações do site e do grupo',
       appearance: 'Aparência', theme: 'Tema', vision: 'Visão', auto: 'Automático', light: 'Claro', dark: 'Escuro',
       vdefault: 'Padrão', cb: 'Daltonismo', hc: 'Alto contraste', language: 'Idioma',
       liveOk: 'Estado ao vivo de {t} ({n} de {m} tomadas).', liveStale: 'Estado ao vivo indisponível: a mostrar o da semana ({t}).',
@@ -27,6 +28,7 @@
     },
     en: {
       navFind: 'Find', navNet: 'Network', navExplore: 'Explore', navOps: 'Operators',
+      menu: 'Menu', navMain: 'Primary', navMenu: 'Main menu', navFoot: 'Site and group links',
       appearance: 'Appearance', theme: 'Theme', vision: 'Vision', auto: 'Automatic', light: 'Light', dark: 'Dark',
       vdefault: 'Default', cb: 'Colour-blind', hc: 'High contrast', language: 'Language',
       liveOk: 'Live status as of {t} ({n} of {m} sockets).', liveStale: 'Live status unavailable: showing this week\'s ({t}).',
@@ -136,7 +138,11 @@
     if (Array.isArray(c)) { c.forEach(function (x) { add(n, x); }); return; }
     n.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
   }
-  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
+  function clear(n) {
+    if (n.replaceChildren) n.replaceChildren();
+    else while (n.firstChild) n.removeChild(n.firstChild);
+    return n;
+  }
   // "text with `code`" -> text and <code> nodes (report fragments).
   function md(s) {
     return String(s || '').split('`').map(function (part, i) {
@@ -166,15 +172,39 @@
       b.setAttribute('aria-pressed', String(A.state[kv[0]] === kv[1]));
     });
   }
-  function initChrome() {
-    var btn = document.getElementById('appBtn'), panel = document.getElementById('appPanel');
-    if (btn && panel) {
-      var close = function () { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
-      btn.addEventListener('click', function () {
-        panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', String(!panel.hidden));
+  var chromeReady = false;
+  function bindPopover(btn, panel) {
+    if (!btn || !panel) return null;
+    var hasPopover = typeof HTMLElement !== 'undefined' && Object.prototype.hasOwnProperty.call(HTMLElement.prototype, 'popover');
+    if (hasPopover) {
+      panel.addEventListener('toggle', function (e) {
+        btn.setAttribute('aria-expanded', String(e.newState === 'open'));
       });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { close(); btn.focus(); } });
-      document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn && !btn.contains(e.target)) close(); });
+      return function () { if (panel.matches(':popover-open')) panel.hidePopover(); };
+    }
+    var close = function () { panel.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', function () {
+      var open = panel.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.classList.contains('is-open')) { close(); btn.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (panel.classList.contains('is-open') && !panel.contains(e.target) && e.target !== btn && !btn.contains(e.target)) close();
+    });
+    return close;
+  }
+  function initChrome() {
+    if (chromeReady) { refresh(); return; }
+    chromeReady = true;
+    bindPopover(document.getElementById('appBtn'), document.getElementById('appPanel'));
+    var navPanel = document.getElementById('navPanel');
+    var closeNav = bindPopover(document.getElementById('navBtn'), navPanel);
+    if (navPanel && closeNav) {
+      navPanel.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('a')) closeNav();
+      });
     }
     document.querySelectorAll('[data-set]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -184,6 +214,10 @@
       });
     });
     refresh();
+  }
+  if (typeof document.readyState === 'string') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initChrome);
+    else initChrome();
   }
 
   var cache = {};
@@ -337,6 +371,6 @@
   function sockId(p) { return p.evse || p.point_id; }
 
   window.NAP = { t: t, sockId: sockId, addStrings: addStrings, lang: lang, nf: nf, eur: eur, prices: prices, priceText: priceText, sessionCost: sessionCost, PRICE_KINDS: PRICE_KINDS, when: when, el: el, add: add, clear: clear, md: md,
-    status: status, pwLabel: pwLabel, PW: PW, STATUSES: STATUSES, onLang: onLang, initChrome: initChrome,
+    status: status, pwLabel: pwLabel, PW: PW, STATUSES: STATUSES, onLang: onLang, initChrome: initChrome, syncState: refresh,
     applyI18n: applyI18n, load: load, fetchLive: fetchLive, applyLive: applyLive, sharedPass: sharedPass, liveNote: liveNote, fetchJson: fetchJson, fetchData: fetchData };
 })();

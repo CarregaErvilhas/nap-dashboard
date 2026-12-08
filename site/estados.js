@@ -72,15 +72,16 @@
     ['INOPERATIVE', 'inoperative'], ['BLOCKED', 'blocked'], ['RESERVED', null], ['UNKNOWN', 'unknown'],
     ['PLANNED', 'planned'], ['REMOVED', 'removed']];
 
+  var OP_NAMES = {};
   function list() {
     var body = ROWS.map(function (r) {
       var key = r[1] || 'reserved';
-      return el('tr', null, el('td', null, r[0] ? el('code', null, r[0]) : el('code', null, t('shNap'))),
+      return el('tr', null, el('th', { scope: 'row', class: 'l' }, r[0] ? el('code', null, r[0]) : el('code', null, t('shNap'))),
         el('td', null, r[1] ? N.status(r[1]) : '—'), el('td', null, t('m_' + key)));
     });
-    body.push(el('tr', null, el('td', null, el('code', null, 'UNKNOWN'), ' ≥ 24 h'), el('td', null, N.status('outOfOrder')), el('td', null, t('unkLong'))));
+    body.push(el('tr', null, el('th', { scope: 'row', class: 'l' }, el('code', null, 'UNKNOWN'), ' ≥ 24 h'), el('td', null, N.status('outOfOrder')), el('td', null, t('unkLong'))));
     N.clear($('esList')).appendChild(el('div', { class: 'scroll', tabindex: '0' }, el('table', null,
-      el('thead', null, el('tr', null, el('th', { scope: 'col' }, t('cNap')), el('th', { scope: 'col' }, t('cShow')), el('th', { scope: 'col' }, t('cMeans')))),
+      el('thead', null, el('tr', null, el('th', { scope: 'col', class: 'l' }, t('cNap')), el('th', { scope: 'col' }, t('cShow')), el('th', { scope: 'col' }, t('cMeans')))),
       el('tbody', null, body))));
   }
 
@@ -98,8 +99,11 @@
       sh.appendChild(el('p', null, el('b', null, t('shStats', { p: N.nf(st.pairs), s: N.nf(st.sites), h: N.nf(pct.shared || 0, 1) }))));
       if (st.by_operator && st.by_operator.length) {
         sh.appendChild(el('div', { class: 'scroll', tabindex: '0' }, el('table', null, el('caption', null, t('shOps')),
-          el('thead', null, el('tr', null, el('th', { scope: 'col' }, t('cOp')), el('th', { scope: 'col', class: 'n' }, t('cSites')))),
-          el('tbody', null, st.by_operator.map(function (o) { return el('tr', null, el('td', null, o.op), el('td', { class: 'n' }, N.nf(o.sites))); })))));
+          el('thead', null, el('tr', null, el('th', { scope: 'col', class: 'l' }, t('cOp')), el('th', { scope: 'col', class: 'n' }, t('cSites')))),
+          el('tbody', null, st.by_operator.map(function (o) {
+            var label = OP_NAMES[o.op] ? OP_NAMES[o.op] + ' (' + o.op + ')' : o.op;
+            return el('tr', null, el('th', { scope: 'row', class: 'l' }, label), el('td', { class: 'n' }, N.nf(o.sites)));
+          })))));
       }
       var ue = st.unknown_episodes || {};
       unk.appendChild(el('p', null, el('b', null, t('unkStats', { n: N.nf(ue.n || 0), u: N.nf(ue.n ? 100 * ue.under_1h / ue.n : 0, 0),
@@ -116,5 +120,9 @@
   var ST = null;
   N.onLang(function () { render(ST); });
   N.initChrome();
+  N.load('opc').then(function (r) {
+    (r && r.opcs || []).forEach(function (o) { if (o.id && o.name) OP_NAMES[o.id] = o.name; });
+    if (ST) render(ST);
+  }).catch(function () {});
   N.load('stats').then(function (d) { ST = d && d.states; render(ST); }).catch(function () { render(null); });
 })();
