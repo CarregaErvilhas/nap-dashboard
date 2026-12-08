@@ -100,6 +100,20 @@ class StationAreas(unittest.TestCase):
                       site('S2', 'PRT-00002', 40.0, -8.0, name='Posto Y')])
         self.assertEqual((r['stationAreas'][0]['name'], r['stationAreas'][0]['nameFrom']), ('Posto Y', 'nap'))
 
+    def test_name_from_osm_when_the_sites_that_have_one_agree(self):
+        def area(*names, nap=None):
+            fx = Fixture()
+            fx.area(400, square(40.0, -8.0, 0.0002), ref='PRT-00001;PRT-00002;PRT-00003')
+            sites = [site(f'S{i}', f'PRT-0000{i}', 40.0, -8.0, name=nap) for i in (1, 2, 3)]
+            for s, n in zip(sites, names):
+                s['osm'] = {'name': n} if n else {}
+            (a,) = fx.build(sites)['stationAreas']
+            return a['name'], a['nameFrom']
+        self.assertEqual(area('Loja X', 'Loja X', None), ('Loja X', 'osm'))
+        self.assertEqual(area('Loja X', 'Loja Y', None)[1], 'address')
+        self.assertEqual(area(None, None, None)[1], 'address')
+        self.assertEqual(area('Loja X', 'Loja X', 'Loja X', nap='Posto Y'), ('Posto Y', 'nap'))
+
     def test_ref_without_node_is_a_finding_only_when_nodes_have_codes(self):
         fx = Fixture()
         fx.area(400, square(40.0, -8.0, 0.0002), ref='PRT-00001;PRT-00002')

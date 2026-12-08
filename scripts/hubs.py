@@ -235,7 +235,7 @@ def build(sites, todos_path=TODOS, places_path=PLACES, manual_path=MANUAL, plann
     dump ou sem os lugares.
 
     `sites`: os postos do modelo (id, code, lat, lon, operator, name, address,
-    points). `of`: {id do posto: {'stationArea': …, 'hub': …}}, só com o que
+    osm, points). `of`: {id do posto: {'stationArea': …, 'hub': …}}, só com o que
     existe. `planned`: os postos em construção do modelo (OSM-…), que ficam
     listados onde caem mas não contam para os dois postos nem para as duas
     unidades."""
@@ -350,6 +350,12 @@ def build(sites, todos_path=TODOS, places_path=PLACES, manual_path=MANUAL, plann
         names = {by_id[sid].get('name') for sid in sids}
         return names.pop() if len(names) == 1 and None not in names else None
 
+    def osm_name(sids):
+        # Ao contrário do nome do NAP, basta que os postos que o têm concordem:
+        # no OSM é normal faltar o nome num ou noutro poste do mesmo sítio.
+        names = {(by_id[sid].get('osm') or {}).get('name') for sid in sids} - {None}
+        return names.pop() if len(names) == 1 else None
+
     def first_place(pt):
         for pl in places_at(pgrid, pt):
             if pl.get('name'):
@@ -380,6 +386,9 @@ def build(sites, todos_path=TODOS, places_path=PLACES, manual_path=MANUAL, plann
         if not name:
             name = shared_name(sids)
             source = 'nap' if name else None
+        if not name:
+            name = osm_name(sids)
+            source = 'osm' if name else None
         if not name:
             s0 = by_id[sids[0]]
             name = ', '.join(x for x in (s0.get('operator'), s0.get('address')) if x) or None
