@@ -69,6 +69,14 @@ class Rule(unittest.TestCase):
         self.assertEqual((r['tier'], r['fullKw'], r['ccs']), ('tight', 60, 4))
         self.assertEqual(ms.strong([s]), [])
 
+    def test_the_plug_left_when_the_best_is_taken(self):
+        s = site('A', 41, -8, ccs=((80, 2),))
+        self.assertEqual(ms.rate([s])['tier'], 'good')
+        s['points'][1]['kw'] = 40
+        self.assertEqual((ms.rate([s])['tier'], ms.rate([s])['second']), ('slow', 64))
+        # Dois carregadores, um de 50 e outro de 22.
+        self.assertEqual(ms.rate([site('A', 41, -8, ccs=((50, 1), (22, 1)))])['nextKw'], 22)
+
     def test_no_ccs_is_slow(self):
         s = site('A', 41, -8, ccs=())
         s['points'] = [{'id': '1', 'dc': False, 'connector': 'T2', 'kw': 22}]
@@ -116,7 +124,7 @@ class Map:
                 self.edges.append([j, i, *e])
 
     def data(self):
-        return {'fetchedAt': time.time(), 'labels': self.labels, 'nodes': self.nodes, 'edges': self.edges}
+        return {'v': ms.VERSION, 'fetchedAt': time.time(), 'labels': self.labels, 'nodes': self.nodes, 'edges': self.edges}
 
 
 def motorway():
@@ -193,7 +201,7 @@ class Alternatives(unittest.TestCase):
         self.assertEqual(self.build([site('N16', *at(65, 21), area='way/9')], m), {})
 
     def test_bad_alternatives_are_left_out(self):
-        bad = [self.good('BROKEN', down=60.0), self.good('CLIENTS', access='customers'),
+        bad = [self.good('BROKEN', down=60.0), self.good('CLIENTS', access='customers'), self.good('CLOSED', access='no'),
                self.good('SMALL', ccs=((300, 2),)), self.good('WEAK', ccs=((60, 2), (60, 2)))]
         self.assertNotIn('alternatives', self.build([self.slow(), *bad])['MWS-w1'])
 
@@ -214,6 +222,16 @@ class Alternatives(unittest.TestCase):
         st = self.build([site('OK', *at(21, -2), ccs=self.FAST, area=self.EAST), self.good()])['MWS-w1']
         self.assertEqual(st['tier'], 'good')
         self.assertNotIn('alternatives', st)
+
+    def test_graph_is_rebuilt_for_a_new_extract_or_version(self):
+        with tempfile.TemporaryDirectory() as d:
+            pbf, path = os.path.join(d, 'x.pbf'), os.path.join(d, 'roads.json.gz')
+            open(pbf, 'w').close()
+            self.assertFalse(ms.current(pbf, path))
+            for v, age, want in ((ms.VERSION, 60, True), (ms.VERSION, -60, False), (0, 60, False)):
+                with gzip.open(path, 'wt') as f:
+                    json.dump({'v': v, 'fetchedAt': os.path.getmtime(pbf) + age}, f)
+                self.assertEqual(ms.current(pbf, path), want)
 
     def test_without_the_graph(self):
         self.assertIsNone(ms.build([self.slow()], path='/nonexistent.json.gz'))

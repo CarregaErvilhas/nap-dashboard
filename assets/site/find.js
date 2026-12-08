@@ -624,7 +624,7 @@
   // "Paragem lenta" (paragens.js): needs the sockets and the list of stops.
   function slowBox(s) {
     var st = s.slow && P && STOPS[s.slow];
-    return st ? SL.box(st, STOPS, { site: function (i) { return byId[i]; }, pts: pts, live: !!(liveRes && !liveRes.stale), now: Date.now() }, openPosto) : null;
+    return st ? SL.box(st, STOPS, { site: function (i) { return byId[i]; }, pts: pts, live: N.isLive(liveRes), now: Date.now() }, openPosto) : null;
   }
   function detail(s, id, inLoc) {
     var d = el('div', { class: 'detail', id: id });
@@ -1114,12 +1114,16 @@
   // A slow motorway stop: the hourglass of its tag, with its status in the corner.
   var HOURGLASS = new Path2D(SL.GLASS);
   function slowMark(g, x, y, R, st, c) {
-    var k = R * 1.1 / 24, b = R * 0.42, d = R * 0.78;
+    var b = R * 0.42, d = R * 0.78;
+    glass(g, x, y, R, c);
+    g.fillStyle = c.land; g.beginPath(); g.arc(x + d, y + d, b + 2, 0, 6.3); g.fill();
+    mark(g, x + d, y + d, b, st, c);
+  }
+  function glass(g, x, y, R, c) {
+    var k = R * 1.1 / 24;
     g.fillStyle = c.land; g.beginPath(); g.arc(x, y, R + 1.5, 0, 6.3); g.fill();
     g.fillStyle = c.slow; g.beginPath(); g.arc(x, y, R, 0, 6.3); g.fill();
     g.save(); g.translate(x - 12 * k, y - 12 * k); g.scale(k, k); g.lineWidth = 2.6; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = c.land; g.stroke(HOURGLASS); g.restore();
-    g.fillStyle = c.land; g.beginPath(); g.arc(x + d, y + d, b + 2, 0, 6.3); g.fill();
-    mark(g, x + d, y + d, b, st, c);
   }
   function mark(g, x, y, r, st, c) {
     g.fillStyle = c[st] || c.unknown; g.strokeStyle = c[st] || c.unknown; g.beginPath();
@@ -1143,7 +1147,7 @@
       if (list.length) list.forEach(function (p) { var k = known(p.status); by[k] = (by[k] || 0) + 1; n++; });
       else { var k = s.lc ? 'planned' : known(s.status), m = s.npts || 1; by[k] = (by[k] || 0) + m; n += m; }
     });
-    return { n: n, by: by };
+    return { n: n, by: by, slow: sites.every(function (s) { return s.slow; }) };
   }
   function locMark(g, x, y, R, cnt, c, fam) {
     var a = -Math.PI / 2, w = Math.max(3, R * 0.3);
@@ -1160,13 +1164,14 @@
     g.font = '800 ' + Math.round(R * (txt.length > 2 ? 0.62 : 0.85)) + 'px ' + fam;
     g.fillText(txt, x, y + R * 0.06);
     g.restore();
+    if (cnt.slow) glass(g, x + R * 0.64, y - R * 0.64, R * 0.4, c);
   }
   // The detailed map's image for a marker: its id is everything it shows.
   function locImg(cnt) {
-    return 'loc|' + (dark() ? 'd' : 'l') + '|' + cnt.n + '|' + N.STATUSES.filter(function (st) { return cnt.by[st]; }).map(function (st) { return st + ':' + cnt.by[st]; }).join(',');
+    return 'loc|' + (dark() ? 'd' : 'l') + '|' + cnt.n + '|' + N.STATUSES.filter(function (st) { return cnt.by[st]; }).map(function (st) { return st + ':' + cnt.by[st]; }).join(',') + (cnt.slow ? '|slow' : '');
   }
   function locIcon(id, px) {
-    var f = id.split('|'), cnt = { n: +f[2], by: {} };
+    var f = id.split('|'), cnt = { n: +f[2], by: {}, slow: f[4] === 'slow' };
     (f[3] || '').split(',').forEach(function (kv) { var q = kv.split(':'); if (q[1]) cnt.by[q[0]] = +q[1]; });
     var cv = document.createElement('canvas'), g;
     cv.width = cv.height = px; g = cv.getContext('2d');

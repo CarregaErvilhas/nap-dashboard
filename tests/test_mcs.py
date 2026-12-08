@@ -104,6 +104,11 @@ class SharedKw(unittest.TestCase):
     def test_one_car_at_a_time_is_not_shared(self):
         self.assertIsNone(shared_kw(self.tags(50, 1, type2_combo=(1, 50), chademo=(1, 50))))
 
+    def test_ac_socket_without_power_takes_a_slot(self):
+        t = self.tags(60, 2, type2_combo=(1, 60), chademo=(1, 50))
+        self.assertEqual(shared_kw(t), 60)
+        self.assertIsNone(shared_kw({**t, 'socket:type2': '1'}))
+
     def test_absurd_socket_count_costs_nothing(self):
         # Um número por tomada enchia a memória do refresh.
         self.assertEqual(shared_kw(self.tags(300, 2, type2_combo=(10**12, 300), type2=(10**12, 22))), 300)

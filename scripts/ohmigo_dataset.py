@@ -584,7 +584,7 @@ if locs is not None:
 # hubs, porque as alternativas são locais inteiros. Sem o grafo das estradas a
 # chave fica de fora.
 stops = motorway_stops.build(out['sites'], out.get('stationAreas', []) + out.get('hubs', []),
-                             path=f'{DATA}/umap_cache/roads.json.gz')
+                             path=f'{DATA}/geofabrik/roads.json.gz')
 if stops is not None:
     out['motorwayStops'] = stops
     stop_of = {i: st['id'] for st in stops for i in st['sites']}

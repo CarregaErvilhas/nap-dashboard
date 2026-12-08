@@ -166,24 +166,31 @@
     if (open.length) return open.sort(function (p, q) { return p.score - q.score; });
     return all.sort(function (p, q) { return q.a.ccs - p.a.ccs || p.score - q.score; });
   }
-  // What to tell the driver: here = free | busy (a car, and room for another) |
+  // A CHAdeMO or AC socket here that is in use, or may be: it draws from the same power.
+  function partner(st, cx) {
+    return st.sites.some(function (id) {
+      var s = cx.site(id);
+      return (s ? cx.pts(s) : []).some(function (p) { return !fast(p) && (!p.live || p.status === 'charging' || p.status === 'shared' || p.status === 'unknown'); });
+    });
+  }
+  // What to tell the driver: lone = nobody else draws from the power, here = free | busy (a car, and room for another) |
   // full | down | null (not known), stop = true when staying is fine.
   function advise(st, cx) {
     var c = cx.live ? count(st.sites, cx) : { n: 0 }, r = rank(st, cx), best = r[0] || null, here = null;
     if (c.n) here = c.down === c.n ? 'down' : c.free === c.n ? 'free' : c.free ? (c.busy ? 'busy' : null) : c.busy && !c.unk ? 'full' : null;
-    var habit = usual(st.sites, cx, 0);
-    var stop = here === 'free' && st.alone != null && (!best || best.full || (!best.a.before && st.alone <= (best.a.detour || 0) + best.a.charge + FEW)) && !(habit >= 0.4);
+    var habit = usual(st.sites, cx, 0), lone = here === 'free' && !((st.fullKw || st.sharedKw) && partner(st, cx));
+    var stop = lone && st.alone != null && (!best || best.full || (!best.a.before && st.alone <= (best.a.detour || 0) + best.a.charge + FEW)) && !(habit >= 0.4);
     // Two more at most, each in a town not named yet: "Matosinhos, Matosinhos" helps nobody.
     var names = best ? [best.a.name] : [], others = r.slice(1).filter(function (x) { return !x.full && names.indexOf(x.a.name) < 0 && names.push(x.a.name); }).slice(0, 2);
-    return { here: here, stop: !!stop, best: best, others: others, habit: habit, live: !!cx.live && (!best || best.c.n > 0 || c.n > c.unk) };
+    return { here: here, lone: lone, stop: !!stop, best: best, others: others, habit: habit, live: !!cx.live && (!best || best.c.n > 0 || c.n > c.unk) };
   }
 
   // Minutes here that are enough to get to `a`: 0,25 kWh per km and one for
-  // margin, plus the minute the charger takes to start. Unless the stop is
-  // known to be free, count on sharing its power.
-  function topUp(st, a, here) {
+  // margin, plus the minute the charger takes to start. Unless nobody else
+  // is known to be there, count on sharing the power or on the weaker plug.
+  function topUp(st, a, lone) {
     var kw = st.kw * 0.95;
-    if (st.fullKw && here !== 'free') kw = Math.min(kw, st.fullKw);
+    if (!lone) kw = Math.min(kw, st.fullKw || (st.sharedKw ? st.sharedKw / 2 : st.nextKw ? st.nextKw * 0.95 : kw));
     return Math.ceil((a.km * 0.25 + 1) / kw * 60) + 1;
   }
 
@@ -288,7 +295,7 @@
     var fact = function (h, x, more) { facts.push(el('li', more ? { class: 'sb-more' } : null, h ? el('b', null, h) : null, h ? ' ' : '', x)); };
     if (b && b.full) fact(t('fAllFull'), t('fAllFullT'));
     if (a && !a.before && st.ccs && v.here !== 'down' && v.here !== 'full' && !v.stop) {
-      fact(t('fLowH'), t('fLow', { m: topUp(st, a, v.here) }));
+      fact(t('fLowH'), t('fLow', { m: topUp(st, a, v.lone) }));
     }
     if (a && a.fork && st.road) fact(t('fForkH'), t('fFork', { road: st.road }));
     if (b && b.usual != null) fact(t(b.usual < 0.3 ? 'fThere0' : b.usual < 0.6 ? 'fThere1' : 'fThere2'), t('fThere', { de: place(a.name).de, r: range(b.usual) }), true);

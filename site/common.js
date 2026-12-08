@@ -240,6 +240,8 @@
     var m = document.querySelector('meta[name="nap-live-origin"]');
     return m ? m.getAttribute('content') + '/v1/PT/status.json.gz' : null;
   }
+  // Still true for a page left open: the status ages after it is loaded.
+  function isLive(res, now) { return !!res && !res.stale && (now || Date.now()) - res.t <= LIVE_MAX_AGE_MIN * 60000; }
   function applyLive(obj, points, now) {
     if (!obj || typeof obj !== 'object' || !obj.points || typeof obj.points !== 'object') return null;
     var pub = Date.parse(obj.publishedAt);
@@ -263,7 +265,8 @@
     return n ? { stale: false, t: pub, n: n, m: points.length } : null;
   }
   // A socket of a learned pair (`pair`: its partners' point_ids, from the
-  // archive) that is declared down while a partner charges is in use by it.
+  // archive) that is declared down while a partner charges is in use by it. A
+  // partner's weekly status says nothing about a live one.
   function sharedPass(points) {
     var bySite = new Map();
     points.forEach(function (p) {
@@ -275,7 +278,7 @@
       if (p.status === 'shared') p.status = p.status_raw || 'outOfOrder';
       if (SHARED_FROM.indexOf(p.status) < 0) return;
       var site = bySite.get(p.site_external_id);
-      if (p.pair.some(function (id) { var q = site.get(id); return q && q.status === 'charging'; })) { p.status_raw = p.status; p.status = 'shared'; }
+      if (p.pair.some(function (id) { var q = site.get(id); return q && q.status === 'charging' && (q.live || !p.live); })) { p.status_raw = p.status; p.status = 'shared'; }
     });
   }
   // A JSON file, 15 s at most, no cookies, no referrer. A .json.gz may arrive
@@ -374,5 +377,5 @@
 
   window.NAP = { t: t, sockId: sockId, addStrings: addStrings, lang: lang, nf: nf, eur: eur, prices: prices, priceText: priceText, sessionCost: sessionCost, PRICE_KINDS: PRICE_KINDS, when: when, el: el, add: add, clear: clear, md: md,
     status: status, pwLabel: pwLabel, PW: PW, STATUSES: STATUSES, onLang: onLang, initChrome: initChrome, syncState: refresh,
-    applyI18n: applyI18n, load: load, fetchLive: fetchLive, applyLive: applyLive, sharedPass: sharedPass, liveNote: liveNote, fetchJson: fetchJson, fetchData: fetchData };
+    applyI18n: applyI18n, load: load, fetchLive: fetchLive, applyLive: applyLive, isLive: isLive, sharedPass: sharedPass, liveNote: liveNote, fetchJson: fetchJson, fetchData: fetchData };
 })();

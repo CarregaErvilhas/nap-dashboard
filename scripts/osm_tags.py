@@ -170,11 +170,12 @@ def shared_kw(tags):
     # Pares (kW, quantas): o número de tomadas vem do OSM e pode ser um disparate.
     dc, ac, same = [], [], 0
     for k, v in tags.items():
-        m = re.fullmatch(r'socket:([a-z0-9_]+):output', k)
-        if not m:
+        m = re.fullmatch(r'socket:([a-z0-9_]+)(:output)?', k)
+        if not m or (not m.group(2) and f'{k}:output' in tags):
             continue
-        kw = osm_num(v, 'kw') or 0
-        n = osm_num(tags.get(f'socket:{m.group(1)}')) or 1
+        # Uma tomada sem potência ocupa na mesma um lugar do `capacity`.
+        kw = osm_num(v, 'kw') or 0 if m.group(2) else 0
+        n = osm_num(tags.get(f'socket:{m.group(1)}')) or (1 if m.group(2) or v == 'yes' else 0)
         if m.group(1) in DC_SOCKETS:
             dc.append((kw, n))
             same = max(same, kw * n)

@@ -7,7 +7,7 @@ frente para ficar mais de uma hora. Este script classifica cada lado de cada
 
 Dois passos, como no osm_places.py:
   1. fetch (python scripts/motorway_stops.py <extrato.osm.pbf>): lê as estradas
-     do extrato do Geofabrik e guarda um grafo em data/umap_cache/roads.json.gz.
+     do extrato do Geofabrik e guarda um grafo em data/geofabrik/roads.json.gz.
      Estradas terciárias ou maiores em todo o país; ruas e vias de serviço só
      perto dos carregadores. Assim os percursos fazem-se aqui, sem perguntar
      nada a um serviço de rotas.
@@ -35,7 +35,8 @@ from collections import Counter, defaultdict
 
 from osm_tags import osm_num
 
-CACHE = 'data/umap_cache/roads.json.gz'
+CACHE = 'data/geofabrik/roads.json.gz'      # ao lado do extrato: o refresh.yml guarda os dois
+VERSION = 1         # sobe quando o fetch() muda: um grafo de outra versão é refeito
 TTL = 7 * 86400
 
 # ---------------------------------------------------------------- a regra
@@ -69,15 +70,16 @@ def chargers_of(site):
     models = site.get('models') or []
     out = []
     for ps in groups.values():
-        kw, full = max(p['kw'] for p in ps), None
-        if len(ps) > 1:
+        # Com o melhor ocupado fica a tomada a seguir, que pode ser mais fraca.
+        (kw, *rest), full = sorted((p['kw'] for p in ps), reverse=True), None
+        if rest:
             mi = ps[0].get('model')
             if mi is not None and mi < len(models):
                 two = [c[1] for v in models[mi]['variants'] for c in v['cars'] if c[0] == 2 and c[1]]
                 full = max(two) if two else None
             if full is None and shared:
                 full = shared / 2
-        out.append({'kw': kw, 'full': min(full or kw, kw), 'n': len(ps)})
+        out.append({'kw': kw, 'full': min(full or kw, rest[0] if rest else kw), 'n': len(ps)})
     return out
 
 
@@ -99,8 +101,11 @@ def rate(sites):
     r = {'tier': 'slow' if second > SLOW_MIN else 'tight' if second > TIGHT_MIN else 'good', 'how': how,
          'ccs': sum(c['n'] for c in ch), 'chargers': len(ch), 'kw': best['kw'],
          'alone': round(alone), 'second': round(second)}
+    left = max([c['kw'] for c in ch[1:]] + ([best['full']] if best['n'] > 1 else []), default=0)
     if how == 'share':
         r['fullKw'] = round(best['full'], 1)
+    elif 0 < left < best['kw']:
+        r['nextKw'] = round(left, 1)
     # Uma só CCS, mas quem usar o CHAdeMO ou o AC tira da mesma potência.
     if len(ch) == 1 and best['n'] == 1:
         kw = max(((s.get('osm') or {}).get('sharedKw') or 0 for s in sites), default=0)
@@ -184,6 +189,16 @@ def _fast(tags):
     return any(k is None or k >= MIN_KW for k in kw)
 
 
+def current(pbf, path=CACHE):
+    """True se o grafo guardado foi feito deste extrato, por esta versão."""
+    try:
+        with gzip.open(path, 'rt', encoding='utf-8') as f:
+            data = json.load(f)
+        return data.get('v') == VERSION and data.get('fetchedAt', 0) >= os.path.getmtime(pbf)
+    except (OSError, EOFError, zlib.error, ValueError):
+        return False
+
+
 def fetch(pbf, path=CACHE):
     """Lê as estradas do extrato e escreve o grafo. Só ficam os nós a que se
     chega e de onde se sai (a maior componente forte): as ilhas e os troços
@@ -246,7 +261,7 @@ def fetch(pbf, path=CACHE):
     order = {n: i for i, n in enumerate(sorted(keep))}
     if len(order) < 100000:
         sys.exit(f'FAIL: só {len(order)} nós de estrada em {pbf}; a cache não é escrita.')
-    out = {'fetchedAt': int(time.time()), 'labels': labels,
+    out = {'v': VERSION, 'fetchedAt': int(time.time()), 'labels': labels,
            'nodes': [[round(pos[n][0], 5), round(pos[n][1], 5)] for n in sorted(keep)],
            'edges': [[order[a], order[b], round(s, 1), round(m), c, t] for a, b, s, m, c, t in edges]}
     # A cache anterior fica até a nova estar completa.
@@ -502,7 +517,7 @@ def locations(sites, side_of):
     loc = defaultdict(list)
     for s in sites:
         if (s.get('region') == 'CONT' and s.get('lat') is not None
-                and (s.get('osm') or {}).get('access') not in ('customers', 'private')):
+                and (s.get('osm') or {}).get('access') in (None, 'yes', 'public', 'permissive')):
             loc[side_of.get(s['id']) or s.get('hub') or s.get('stationArea') or s['id']].append(s)
     return {k: v for k, v in loc.items() if good_place(v)}
 
@@ -516,6 +531,9 @@ def build(sites, areas=(), path=CACHE, max_age=3 * TTL):
             data = json.load(f)
     except (OSError, EOFError, zlib.error, ValueError) as e:
         print(f'aviso: sem paragens de autoestrada ({path}: {e})')
+        return None
+    if data.get('v') != VERSION:
+        print(f'aviso: sem paragens de autoestrada ({path} é de outra versão)')
         return None
     if time.time() - data.get('fetchedAt', 0) > max_age:
         print('aviso: o grafo das estradas tem mais de 3 semanas')
@@ -686,4 +704,7 @@ def site_payload(model, outline='assets/pt_outline.json', basemap='assets/pt_bas
 if __name__ == '__main__':
     if len(sys.argv) != 2:
         sys.exit('uso: python scripts/motorway_stops.py <extrato.osm.pbf>')
-    fetch(sys.argv[1])
+    if current(sys.argv[1]):
+        print(f'{CACHE} já é deste extrato')
+    else:
+        fetch(sys.argv[1])

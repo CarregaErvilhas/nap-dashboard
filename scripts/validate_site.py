@@ -480,6 +480,12 @@ bad.forEach((o, i) => {
   const q = pts();
   ok(NAP.applyLive(o, q, now) === null && same(q), 'entrada malformada #' + i + ' aceite');
 });
+ok(NAP.isLive({ t: now - 179 * 60000 }, now) && !NAP.isLive({ t: now - 181 * 60000 }, now) && !NAP.isLive(null, now), 'isLive: limite de 180 min');
+const pr = () => [{ site_external_id: 'S', point_id: '1', status: 'available', pair: ['2'] }, { site_external_id: 'S', point_id: '2', status: 'charging' }];
+let sp = pr(); NAP.applyLive({ publishedAt: fresh, points: { 'S/1': { s: 'outOfOrder' } } }, sp, now);
+ok(sp[0].status === 'outOfOrder', 'o estado semanal do par não ocupa uma tomada avariada ao vivo');
+sp = pr(); NAP.applyLive({ publishedAt: fresh, points: { 'S/1': { s: 'outOfOrder' }, 'S/2': { s: 'charging' } } }, sp, now);
+ok(sp[0].status === 'shared', 'par ao vivo: a tomada está em uso');
 console.log('applyLive OK');
 """
 
@@ -584,7 +590,12 @@ STOPS_PROBE = r'''
   is('o local principal, se tem lugar', NAP_STOPS.goal({ sites: ['A', 'B'], at: 'A', kw: 150 }, cx) === sites.A, true);
   is('estado semanal não é livre', go(['weekly', 'weekly'], free, free), [null, false, 'A', false]);
   var half = { kw: 50, fullKw: 25 };
-  is('carga para lá chegar', [NAP_STOPS.topUp(half, { km: 20 }, 'free'), NAP_STOPS.topUp(half, { km: 20 }, 'busy')], [9, 16]);
+  is('carga para lá chegar', [NAP_STOPS.topUp(half, { km: 20 }, true), NAP_STOPS.topUp(half, { km: 20 }, false),
+    NAP_STOPS.topUp({ kw: 50, sharedKw: 50 }, { km: 20 }, false), NAP_STOPS.topUp({ kw: 50, nextKw: 22 }, { km: 20 }, false)], [9, 16, 16, 19]);
+  var one = { sites: ['T'], sharedKw: 50 }, ac = C, trio = { live: true, now: now, site: function () { return { npts: 2 }; },
+    pts: function () { return [{ connectors: 'CCS Combo2', kw: 50, status: F, live: true }, { connectors: 'Type2', kw: 43, status: ac, live: true }]; } };
+  var lone = [NAP_STOPS.advise(one, trio).lone]; ac = F; lone.push(NAP_STOPS.advise(one, trio).lone);
+  is('o AC ao lado tira potência', lone, [false, true]);
   is('avaria e livre', go([F, O], free, free), [null, false, 'A', false]);
   is('livre, mas lenta', go([F, F], free, free), ['free', false, 'A', false]);
   stop.alone = 40;
@@ -597,7 +608,7 @@ STOPS_PROBE = r'''
   cx.live = false;
   is('sem estado ao vivo', go([C, C], full, full), [null, false, 'B', false]);
   is('arredonda a 5 minutos', [NAP_STOPS.dur(43), NAP_STOPS.dur(86), NAP_STOPS.dur(58)], ['45 min', '1 h 25', '1 h']);
-  console.log('paragens.js escolhe bem em 19 casos');
+  console.log('paragens.js escolhe bem em 20 casos');
 })();
 '''
 
