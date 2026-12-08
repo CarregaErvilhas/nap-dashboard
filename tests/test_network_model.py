@@ -143,6 +143,12 @@ class OsmElement(unittest.TestCase):
         ])
         self.assertEqual(got, {'A': 'node/2'})
 
+    def test_a_blank_or_code_name_is_no_name(self):
+        for name, want in ((' ', None), ('ABF-00012/13', None), ('Loja X', 'Loja X')):
+            got = self.tags([{'type': 'node', 'id': 1, 'lat': 38.7, 'lon': -9.1,
+                              'tags': {'amenity': 'charging_station', 'ref': 'A', 'name': name, 'operator': 'EDP'}}])
+            self.assertEqual(got['A'].get('name'), want)
+
     def test_own_ref_beats_a_shared_one(self):
         got = self.element([
             {'type': 'node', 'id': 1, 'lat': 38.7, 'lon': -9.1, 'tags': {'amenity': 'charging_station', 'ref': 'A;B'}},
