@@ -74,6 +74,8 @@ class Rule(unittest.TestCase):
         s['points'] = [{'id': '1', 'dc': False, 'connector': 'T2', 'kw': 22}]
         r = ms.rate([s])
         self.assertEqual((r['tier'], r['how'], r['kw']), ('slow', 'ac', 22))
+        s['points'].append({'id': '2', 'dc': True, 'connector': 'CHADEMO', 'kw': 50})
+        self.assertEqual(ms.rate([s])['how'], 'noccs')
 
     def test_names(self):
         for osm, want in (('Área de Serviço de Mangualde (Sul)', 'Mangualde'), ('Área de Serviço A25 Viseu Sul', 'Viseu'),
@@ -215,6 +217,11 @@ class Alternatives(unittest.TestCase):
 
     def test_without_the_graph(self):
         self.assertIsNone(ms.build([self.slow()], path='/nonexistent.json.gz'))
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'roads.json.gz')
+            with open(path, 'wb') as f:
+                f.write(gzip.compress(b'{"nodes": []}' * 50)[:-12])     # descarga cortada a meio
+            self.assertIsNone(ms.build([self.slow()], path=path))
 
 
 if __name__ == '__main__':

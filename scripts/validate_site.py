@@ -563,7 +563,7 @@ STOPS_PROBE = r'''
   var now = Date.UTC(2026, 0, 8, 9), q = function (h, x) { var a = new Array(49).join('1').split(''); a[h] = x; return a.join(''); };
   var sites = { S: { npts: 2, hb: q(9, '0') }, A: { npts: 4, hb: q(9, '0') }, B: { npts: 4, hb: q(9, '0') } }, st = {};
   var cx = { live: true, now: now, site: function (i) { return sites[i]; },
-    pts: function (s) { var id = Object.keys(sites).filter(function (k) { return sites[k] === s; })[0]; return st[id].map(function (x) { return { connectors: 'CCS Combo2', kw: 150, status: x }; }); } };
+    pts: function (s) { var id = Object.keys(sites).filter(function (k) { return sites[k] === s; })[0]; return st[id].map(function (x) { return { connectors: 'CCS Combo2', kw: 150, status: x, live: x !== 'weekly' }; }); } };
   var stop = { sites: ['S'], how: 'share', alone: 43, second: 86, alternatives: [
     { sites: ['A'], at: 'A', name: 'A', km: 9, min: 8, detour: 4, charge: 27, ccs: 6 }, { sites: ['B'], at: 'B', name: 'B', km: 20, min: 14, detour: 4, charge: 27, ccs: 4 }] };
   var F = 'available', C = 'charging', O = 'outOfOrder', free = [F, F, F, F], full = [C, C, C, C];
@@ -578,6 +578,11 @@ STOPS_PROBE = r'''
   is('avariada não é cheia', go([C, C], dead, full), ['full', false, 'B', true]);
   st = { S: [C, C], A: dead, B: dead };
   is('todas avariadas', NAP_STOPS.advise(stop, cx).best, null);
+  st = { S: [C, C], A: full, B: [C, F] };
+  is('o local com lugar', NAP_STOPS.goal({ sites: ['A', 'B'], at: 'A', kw: 150 }, cx) === sites.B, true);
+  st.A = [F, C];
+  is('o local principal, se tem lugar', NAP_STOPS.goal({ sites: ['A', 'B'], at: 'A', kw: 150 }, cx) === sites.A, true);
+  is('estado semanal não é livre', go(['weekly', 'weekly'], free, free), [null, false, 'A', false]);
   var half = { kw: 50, fullKw: 25 };
   is('carga para lá chegar', [NAP_STOPS.topUp(half, { km: 20 }, 'free'), NAP_STOPS.topUp(half, { km: 20 }, 'busy')], [9, 16]);
   is('avaria e livre', go([F, O], free, free), [null, false, 'A', false]);
@@ -592,7 +597,7 @@ STOPS_PROBE = r'''
   cx.live = false;
   is('sem estado ao vivo', go([C, C], full, full), [null, false, 'B', false]);
   is('arredonda a 5 minutos', [NAP_STOPS.dur(43), NAP_STOPS.dur(86), NAP_STOPS.dur(58)], ['45 min', '1 h 25', '1 h']);
-  console.log('paragens.js escolhe bem em 16 casos');
+  console.log('paragens.js escolhe bem em 19 casos');
 })();
 '''
 

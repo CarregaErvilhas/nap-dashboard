@@ -233,7 +233,8 @@
 
   // Live status from the AmpereArchive: no cookies, no referrer. A point is
   // matched by point_id plus a site id equal to, or ending in "-" + the site's
-  // external id; anything ambiguous keeps the weekly status.
+  // external id; anything ambiguous keeps the weekly status. `live` says which
+  // points have the archive's: the advice on slow stops counts only on those.
   var LIVE_MAX_AGE_MIN = 180;
   function liveUrl() {
     var m = document.querySelector('meta[name="nap-live-origin"]');
@@ -251,11 +252,12 @@
     });
     var n = 0;
     points.forEach(function (p) {
+      p.live = false;
       var c = (idx.get(p.point_id) || []).filter(function (s) { return s === p.site_external_id || s.endsWith('-' + p.site_external_id); });
       if (c.length !== 1) return;
       var v = obj.points[c[0] + '/' + p.point_id], st = v && v.s;
       p.nap_site = c[0];   // the NAP site id (EZC-AMD-00051): Procurar's usage history is keyed by it
-      if (typeof st === 'string' && LIVE_STATUSES.indexOf(st) >= 0) { p.status = st; n++; }
+      if (typeof st === 'string' && LIVE_STATUSES.indexOf(st) >= 0) { p.status = st; p.live = true; n++; }
     });
     if (n) sharedPass(points);
     return n ? { stale: false, t: pub, n: n, m: points.length } : null;

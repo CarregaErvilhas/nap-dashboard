@@ -23,6 +23,7 @@
     wWait: 'Aqui há uma só tomada CCS, de {kw} kW. Se estiver ocupada, esperas.',
     wWaitShared: 'Aqui há uma só tomada CCS, de {kw} kW. Se estiver ocupada, esperas. E se alguém usar a outra tomada, os {s} kW dividem-se.',
     wOther: 'Aqui há {n} postos, mas fracos: o melhor é de {kw} kW.',
+    wNoCcs: 'Aqui não há nenhuma tomada CCS, a que os carros elétricos atuais usam para carregar depressa.',
     wAc: 'Aqui só há tomadas AC, até {kw} kW. Não servem para uma paragem de viagem.',
     wCalm: 'Sozinho, demoras quase o mesmo que {em}.',
     tCap: 'Para carregar uns 200 km', tAlone: 'Aqui, se ficares sozinho', tSecond: 'Aqui, se chegar outro carro', tWith: 'Aqui, com o carro que já lá está',
@@ -48,7 +49,7 @@
     mwMap: 'Mapa das autoestradas de Portugal continental com as áreas de serviço lentas, apertadas e boas',
     mwSlow: 'Lenta: mais de 1 hora', mwTight: 'Apertada: 40 a 60 minutos', mwGood: 'Boa: menos de 40 minutos', mwPair: 'O mapa junta os dois lados de cada área e mostra o pior. Os números contam cada lado.',
     mwRoad: 'Via', mwName: 'Área de serviço', mwDir: 'Sentido', mwHas: 'O que há', mwTime: 'Com um à frente', mwDown: 'Fora de serviço', mwCap: 'Áreas de serviço lentas',
-    hShare: '1 posto, {kw} kW a dividir por 2', hWait: '1 só CCS, {kw} kW', hOther: '{n} postos, até {kw} kW', hAc: 'só AC, {kw} kW',
+    hShare: '1 posto, {kw} kW a dividir por 2', hWait: '1 só CCS, {kw} kW', hOther: '{n} postos, até {kw} kW', hAc: 'só AC, {kw} kW', hNoCcs: 'sem CCS',
     mwNote: 'Tempo para 40 kWh na bateria (uns 200 km), num carro que carrega a 97 kW de média, com outro carro já no melhor lugar. Fora de serviço: parte dos últimos {d} dias em que o operador o declarou avariado, quando passa de 10 %. Fontes: NAP, OpenStreetMap, AmpereArchive e a lista de modelos de carregadores de Alexandre Moleiro.'
   }, {
     slowTag: 'Slow stop', slowBy2: 'split between 2', slowOne: 'a single CCS',
@@ -62,6 +63,7 @@
     wWait: 'There is a single CCS plug here, {kw} kW. If it is taken, you wait.',
     wWaitShared: 'There is a single CCS plug here, {kw} kW. If it is taken, you wait. And if someone uses the other socket, the {s} kW are split.',
     wOther: 'There are {n} chargers here, but weak ones: the best is {kw} kW.',
+    wNoCcs: 'There is no CCS plug here, the one current electric cars use to charge fast.',
     wAc: 'There are only AC sockets here, up to {kw} kW. They are no use for a stop on a trip.',
     wCalm: 'On your own, it takes about as long as {em}.',
     tCap: 'To charge about 200 km', tAlone: 'Here, if you stay alone', tSecond: 'Here, if another car comes', tWith: 'Here, with the car already there',
@@ -87,7 +89,7 @@
     mwMap: 'Map of mainland Portugal\'s motorways with the slow, tight and good service areas',
     mwSlow: 'Slow: over 1 hour', mwTight: 'Tight: 40 to 60 minutes', mwGood: 'Good: under 40 minutes', mwPair: 'The map joins the two sides of each area and shows the worse one. The numbers count each side.',
     mwRoad: 'Road', mwName: 'Service area', mwDir: 'Direction', mwHas: 'What is there', mwTime: 'With one ahead', mwDown: 'Out of order', mwCap: 'Slow service areas',
-    hShare: '1 charger, {kw} kW split between 2', hWait: 'a single CCS, {kw} kW', hOther: '{n} chargers, up to {kw} kW', hAc: 'AC only, {kw} kW',
+    hShare: '1 charger, {kw} kW split between 2', hWait: 'a single CCS, {kw} kW', hOther: '{n} chargers, up to {kw} kW', hAc: 'AC only, {kw} kW', hNoCcs: 'no CCS',
     mwNote: 'Time for 40 kWh into the battery (about 200 km), in a car that averages 97 kW, with another car already on the best spot. Out of order: share of the last {d} days the operator declared it broken, when over 10%. Sources: NAP, OpenStreetMap, AmpereArchive and Alexandre Moleiro\'s list of charger models.'
   });
 
@@ -105,7 +107,8 @@
       (s ? cx.pts(s) : []).forEach(function (p) {
         if (!fast(p) || (minKw && (p.kw || 0) < minKw)) return;
         c.n++;
-        if (p.status === 'available') c.free++;
+        if (!p.live) c.unk++;     // the weekly status says nothing about now
+        else if (p.status === 'available') c.free++;
         else if (p.status === 'charging' || p.status === 'shared') c.busy++;
         else if (DOWN[p.status]) c.down++;
         else c.unk++;
@@ -123,6 +126,13 @@
     c.n -= c.unk;
     if (a.ccs) { c.free = Math.min(c.free, a.ccs); c.n = Math.min(c.n, a.ccs); }
     return c;
+  }
+  // Where to send the driver: the alternative's main site, unless the free
+  // plugs are at another of its sites.
+  function goal(a, cx) {
+    var free = function (id) { var c = count([id], cx, a.minKw || a.kw); return c.n ? c.free : 0; }, ids = [a.at].concat(a.sites);
+    var id = cx.live && !free(a.at) ? ids.slice().sort(function (p, q) { return free(q) - free(p); })[0] : a.at;
+    return cx.site(id) || cx.site(a.at) || cx.site(a.sites[0]);
   }
   var DAYS = { Sat: 24, Sun: 24 };
   // The usual occupancy (0 to 1) of these sites `min` minutes from now, Lisbon
@@ -165,7 +175,7 @@
     var stop = here === 'free' && st.alone != null && (!best || best.full || (!best.a.before && st.alone <= (best.a.detour || 0) + best.a.charge + FEW)) && !(habit >= 0.4);
     // Two more at most, each in a town not named yet: "Matosinhos, Matosinhos" helps nobody.
     var names = best ? [best.a.name] : [], others = r.slice(1).filter(function (x) { return !x.full && names.indexOf(x.a.name) < 0 && names.push(x.a.name); }).slice(0, 2);
-    return { here: here, stop: !!stop, best: best, others: others, habit: habit, live: !!cx.live };
+    return { here: here, stop: !!stop, best: best, others: others, habit: habit, live: !!cx.live && (!best || best.c.n > 0 || c.n > c.unk) };
   }
 
   // Minutes here that are enough to get to `a`: 0,25 kWh per km and one for
@@ -211,7 +221,7 @@
   function why(st, v) {
     var p = { kw: N.nf(st.kw, 1), f: N.nf(st.fullKw, 1), n: st.chargers, s: N.nf(st.sharedKw, 1) };
     if (st.how === 'share' && st.chargers === 1) return t(v.here === 'busy' ? 'wShareBusy' : 'wShare', p);
-    if (st.how === 'ac') return t('wAc', p);
+    if (!st.ccs) return t(st.how === 'ac' ? 'wAc' : 'wNoCcs', p);
     return st.how === 'wait' ? t(st.sharedKw ? 'wWaitShared' : 'wWait', p) : t('wOther', p);
   }
   // The other side of this same area, when the two are joined.
@@ -229,7 +239,8 @@
   function times(st, v) {
     var a = v.best && v.best.a, rows = [], add = function (k, txt, parts, p) { rows.push([t(k, p), txt, parts]); };
     if (v.here !== 'down') {
-      if (st.how === 'ac') { var ac = 43 / Math.min(11, st.kw || 11) * 60; add('tAc', dur(ac), [['b', ac]]); }
+      if (st.how === 'noccs') { /* no time to give: the car cannot use it */ }
+      else if (st.how === 'ac') { var ac = 43 / Math.min(11, st.kw || 11) * 60; add('tAc', dur(ac), [['b', ac]]); }
       else if (st.how === 'wait') {
         if (v.here !== 'full') add('tIfFree', dur(st.alone), [['a', st.alone]]);
         add(v.here === 'full' ? 'tWaitNow' : 'tWait', t('upTo2', { t: dur(st.second) }), [['w', st.second - st.alone], ['b', st.alone]]);
@@ -273,10 +284,10 @@
   // to do, why, where, and the warnings the advice depends on. The rest (class
   // sb-more) is one button away, and the choice is remembered (boot.js `stops`).
   function box(st, stops, cx, open) {
-    var v = advise(st, cx), b = v.best, a = b && b.a, at = a && (cx.site(a.at) || cx.site(a.sites[0])), facts = [];
+    var v = advise(st, cx), b = v.best, a = b && b.a, at = a && goal(a, cx), facts = [];
     var fact = function (h, x, more) { facts.push(el('li', more ? { class: 'sb-more' } : null, h ? el('b', null, h) : null, h ? ' ' : '', x)); };
     if (b && b.full) fact(t('fAllFull'), t('fAllFullT'));
-    if (a && !a.before && st.how !== 'ac' && v.here !== 'down' && !v.stop) {
+    if (a && !a.before && st.ccs && v.here !== 'down' && v.here !== 'full' && !v.stop) {
       fact(t('fLowH'), t('fLow', { m: topUp(st, a, v.here) }));
     }
     if (a && a.fork && st.road) fact(t('fForkH'), t('fFork', { road: st.road }));
@@ -287,7 +298,7 @@
     if (v.others.length) {
       var li = el('li', { class: 'sb-more' }, el('b', null, t(a.before ? 'fMoreBH' : 'fMoreH')), ' ');
       v.others.forEach(function (o, i) {
-        var s = cx.site(o.a.at), km = N.nf(Math.round(o.a.km));
+        var s = goal(o.a, cx), km = N.nf(Math.round(o.a.km));
         if (i) li.appendChild(document.createTextNode(', '));
         li.appendChild(s ? el('button', { type: 'button', class: 'linkbtn', onclick: function () { open(s); } }, o.a.name) : document.createTextNode(o.a.name));
         li.appendChild(document.createTextNode(' (' + (o.c.n ? t('fMoreFree', { km: km, n: o.c.free }) : t('fMoreKm', { km: km })) + ')'));
@@ -339,7 +350,7 @@
   }
   function has(s) {
     var p = { kw: N.nf(s.kw, 1), n: s.chargers };
-    return t(s.how === 'ac' ? 'hAc' : s.how === 'share' && s.chargers === 1 ? 'hShare' : s.how === 'wait' ? 'hWait' : 'hOther', p);
+    return t(s.how === 'ac' ? 'hAc' : s.how === 'noccs' ? 'hNoCcs' : s.how === 'share' && s.chargers === 1 ? 'hShare' : s.how === 'wait' ? 'hWait' : 'hOther', p);
   }
   function section(root, M) {
     N.clear(root);
@@ -380,5 +391,5 @@
     return true;
   }
 
-  window.NAP_STOPS = { GLASS: GLASS, count: count, usual: usual, rank: rank, advise: advise, topUp: topUp, dur: dur, place: place, tag: tag, icon: icon, small: small, box: box, section: section };
+  window.NAP_STOPS = { GLASS: GLASS, count: count, usual: usual, rank: rank, advise: advise, topUp: topUp, goal: goal, dur: dur, place: place, tag: tag, icon: icon, small: small, box: box, section: section };
 })();

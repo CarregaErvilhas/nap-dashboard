@@ -26,9 +26,11 @@ import gzip
 import heapq
 import json
 import math
+import os
 import re
 import sys
 import time
+import zlib
 from collections import Counter, defaultdict
 
 from osm_tags import osm_num
@@ -83,7 +85,8 @@ def rate(sites):
     """A nota de um conjunto de locais (um lado da área de serviço, um hub)."""
     ch = sorted((c for s in sites for c in chargers_of(s)), key=lambda c: -c['kw'])
     if not ch:
-        return {'tier': 'slow', 'how': 'ac', 'ccs': 0, 'chargers': 0,
+        dc = any(p.get('dc') for s in sites for p in s['points'])
+        return {'tier': 'slow', 'how': 'noccs' if dc else 'ac', 'ccs': 0, 'chargers': 0,
                 'kw': max((p.get('kw') or 0 for s in sites for p in s['points']), default=0) or None}
     best = ch[0]
     alone = minutes(best['kw'])
@@ -246,8 +249,10 @@ def fetch(pbf, path=CACHE):
     out = {'fetchedAt': int(time.time()), 'labels': labels,
            'nodes': [[round(pos[n][0], 5), round(pos[n][1], 5)] for n in sorted(keep)],
            'edges': [[order[a], order[b], round(s, 1), round(m), c, t] for a, b, s, m, c, t in edges]}
-    with gzip.open(path, 'wt', encoding='utf-8', compresslevel=6) as f:
+    # A cache anterior fica até a nova estar completa.
+    with gzip.open(path + '.tmp', 'wt', encoding='utf-8', compresslevel=6) as f:
         json.dump(out, f, separators=(',', ':'), ensure_ascii=False)
+    os.replace(path + '.tmp', path)
     print(f'{len(order)} nós e {len(edges)} troços de estrada -> {path}')
     return out
 
@@ -448,7 +453,7 @@ def good_place(sites):
     """Um sítio para onde se pode mandar alguém: quatro lugares rápidos ou mais,
     que não costumem estar avariados."""
     r = rate(sites)
-    if r['how'] == 'ac' or r['second'] > GOOD_MIN or sum(c['n'] for c in strong(sites)) < MIN_CCS:
+    if not r['ccs'] or r['second'] > GOOD_MIN or sum(c['n'] for c in strong(sites)) < MIN_CCS:
         return False
     return _history(sites).get('down', 0) <= MAX_DOWN
 
@@ -509,7 +514,7 @@ def build(sites, areas=(), path=CACHE, max_age=3 * TTL):
     try:
         with gzip.open(path, 'rt', encoding='utf-8') as f:
             data = json.load(f)
-    except (OSError, ValueError) as e:
+    except (OSError, EOFError, zlib.error, ValueError) as e:
         print(f'aviso: sem paragens de autoestrada ({path}: {e})')
         return None
     if time.time() - data.get('fetchedAt', 0) > max_age:

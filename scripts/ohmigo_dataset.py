@@ -583,7 +583,8 @@ if locs is not None:
 # onde parar para carregar é um erro, e onde parar em vez disso. Depois dos
 # hubs, porque as alternativas são locais inteiros. Sem o grafo das estradas a
 # chave fica de fora.
-stops = motorway_stops.build(out['sites'], out.get('stationAreas', []) + out.get('hubs', []))
+stops = motorway_stops.build(out['sites'], out.get('stationAreas', []) + out.get('hubs', []),
+                             path=f'{DATA}/umap_cache/roads.json.gz')
 if stops is not None:
     out['motorwayStops'] = stops
     stop_of = {i: st['id'] for st in stops for i in st['sites']}
@@ -646,7 +647,7 @@ n_unit = sum(1 for s in out['sites'] for p in s['points'] if 'unit' in p)
 print(f'{n_unit} tomadas com o carregador (unidade) a que pertencem')
 turns = [s['id'] for s in out['sites'] if takes_turns(s)]
 if turns:
-    print(f'aviso: {len(turns)} locais com potência partilhada no OSM, mas o CCS e o CHAdeMO têm carregado '
+    print(f'aviso: {len(turns)} locais com potência partilhada no OSM, mas as duas fichas DC têm carregado '
           f'à vez (rever o capacity no OSM): {", ".join(turns)}')
 n_near = sum(1 for s in out['sites'] if 'nearby' in s)
 n_hist = sum(1 for s in out['sites'] if 'history' in s)
