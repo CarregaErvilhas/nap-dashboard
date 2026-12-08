@@ -104,6 +104,10 @@ class SharedKw(unittest.TestCase):
     def test_one_car_at_a_time_is_not_shared(self):
         self.assertIsNone(shared_kw(self.tags(50, 1, type2_combo=(1, 50), chademo=(1, 50))))
 
+    def test_absurd_socket_count_costs_nothing(self):
+        # Um número por tomada enchia a memória do refresh.
+        self.assertEqual(shared_kw(self.tags(300, 2, type2_combo=(10**12, 300), type2=(10**12, 22))), 300)
+
     def test_warns_when_osm_shares_but_the_sockets_take_turns(self):
         def site(total, pair, b='CHADEMO', ac=()):
             pts = [{'id': '1', 'dc': True, 'connector': 'CCS', 'kw': 60},

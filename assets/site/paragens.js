@@ -99,7 +99,7 @@
   var fast = function (p) { return /CCS/.test(p.connectors || ''); };
   // What the CCS plugs of these sites are doing. cx = { site(id), pts(site), live, now }.
   function count(ids, cx, minKw) {
-    var c = { n: 0, free: 0, busy: 0, down: 0 };
+    var c = { n: 0, free: 0, busy: 0, down: 0, unk: 0 };
     ids.forEach(function (id) {
       var s = cx.site(id);
       (s ? cx.pts(s) : []).forEach(function (p) {
@@ -108,15 +108,19 @@
         if (p.status === 'available') c.free++;
         else if (p.status === 'charging' || p.status === 'shared') c.busy++;
         else if (DOWN[p.status]) c.down++;
+        else c.unk++;
       });
     });
     return c;
   }
   // The plugs an alternative is suggested for: the slower ones beside them do
   // not count as free, and there are never more free than the plate says there are.
+  // n is only the plugs whose state is known; dead = every one is out of order.
   function there(a, cx) {
     var c = count(a.sites, cx, a.minKw || a.kw);
     if (!c.n) c = count(a.sites, cx, 75);
+    c.dead = c.n > 0 && c.down === c.n;
+    c.n -= c.unk;
     if (a.ccs) { c.free = Math.min(c.free, a.ccs); c.n = Math.min(c.n, a.ccs); }
     return c;
   }
@@ -138,15 +142,16 @@
     var xs = ids.map(function (id) { return (cx.site(id) || {}).hd; }).filter(function (x) { return x != null; });
     return xs.length ? xs.reduce(function (a, b) { return a + b; }, 0) / xs.length : 0;
   }
-  // The alternatives, best first. A full one only comes back when all are.
+  // The alternatives, best first. A full one only comes back when all are; one
+  // that is all out of order never does.
   function rank(st, cx) {
     var all = (st.alternatives || []).map(function (a) {
       var c = cx.live ? there(a, cx) : { n: 0 }, u = usual(a.sites, cx, a.before ? 0 : a.min), seen = c.n ? 1 - c.free / c.n : null;
       // Now matters less the longer the drive: in 40 minutes only the habit is left.
       var w = Math.max(0, 1 - a.min / 40), x = seen == null ? u : u == null ? seen : w * seen + (1 - w) * u;
-      return { a: a, c: c, usual: u, full: c.n > 0 && !c.free,
+      return { a: a, c: c, usual: u, full: c.n > 0 && !c.free && !c.unk,
         score: (a.detour || 0) + a.charge + a.min * NEAR + 20 * (x || 0) * (x || 0) + broken(a.sites, cx) * 0.2 };
-    });
+    }).filter(function (r) { return !r.c.dead; });
     var open = all.filter(function (r) { return !r.full; });
     if (open.length) return open.sort(function (p, q) { return p.score - q.score; });
     return all.sort(function (p, q) { return q.a.ccs - p.a.ccs || p.score - q.score; });
@@ -155,12 +160,21 @@
   // full | down | null (not known), stop = true when staying is fine.
   function advise(st, cx) {
     var c = cx.live ? count(st.sites, cx) : { n: 0 }, r = rank(st, cx), best = r[0] || null, here = null;
-    if (c.n) here = c.down === c.n ? 'down' : c.free === c.n ? 'free' : c.free ? (c.busy ? 'busy' : null) : c.busy ? 'full' : null;
+    if (c.n) here = c.down === c.n ? 'down' : c.free === c.n ? 'free' : c.free ? (c.busy ? 'busy' : null) : c.busy && !c.unk ? 'full' : null;
     var habit = usual(st.sites, cx, 0);
     var stop = here === 'free' && st.alone != null && (!best || best.full || (!best.a.before && st.alone <= (best.a.detour || 0) + best.a.charge + FEW)) && !(habit >= 0.4);
     // Two more at most, each in a town not named yet: "Matosinhos, Matosinhos" helps nobody.
     var names = best ? [best.a.name] : [], others = r.slice(1).filter(function (x) { return !x.full && names.indexOf(x.a.name) < 0 && names.push(x.a.name); }).slice(0, 2);
     return { here: here, stop: !!stop, best: best, others: others, habit: habit, live: !!cx.live };
+  }
+
+  // Minutes here that are enough to get to `a`: 0,25 kWh per km and one for
+  // margin, plus the minute the charger takes to start. Unless the stop is
+  // known to be free, count on sharing its power.
+  function topUp(st, a, here) {
+    var kw = st.kw * 0.95;
+    if (st.fullKw && here !== 'free') kw = Math.min(kw, st.fullKw);
+    return Math.ceil((a.km * 0.25 + 1) / kw * 60) + 1;
   }
 
   // ---- words
@@ -263,8 +277,7 @@
     var fact = function (h, x, more) { facts.push(el('li', more ? { class: 'sb-more' } : null, h ? el('b', null, h) : null, h ? ' ' : '', x)); };
     if (b && b.full) fact(t('fAllFull'), t('fAllFullT'));
     if (a && !a.before && st.how !== 'ac' && v.here !== 'down' && !v.stop) {
-      // 0,25 kWh per km and one for margin, plus the minute the charger takes to start.
-      fact(t('fLowH'), t('fLow', { m: Math.ceil((a.km * 0.25 + 1) / (st.kw * 0.95) * 60) + 1 }));
+      fact(t('fLowH'), t('fLow', { m: topUp(st, a, v.here) }));
     }
     if (a && a.fork && st.road) fact(t('fForkH'), t('fFork', { road: st.road }));
     if (b && b.usual != null) fact(t(b.usual < 0.3 ? 'fThere0' : b.usual < 0.6 ? 'fThere1' : 'fThere2'), t('fThere', { de: place(a.name).de, r: range(b.usual) }), true);
@@ -367,5 +380,5 @@
     return true;
   }
 
-  window.NAP_STOPS = { GLASS: GLASS, count: count, usual: usual, rank: rank, advise: advise, dur: dur, place: place, tag: tag, icon: icon, small: small, box: box, section: section };
+  window.NAP_STOPS = { GLASS: GLASS, count: count, usual: usual, rank: rank, advise: advise, topUp: topUp, dur: dur, place: place, tag: tag, icon: icon, small: small, box: box, section: section };
 })();

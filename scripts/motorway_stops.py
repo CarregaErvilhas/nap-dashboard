@@ -54,16 +54,17 @@ def chargers_of(site):
     """Os carregadores com CCS do local: [{kw, full, n}], com a potência de um
     carro sozinho, a de cada um com dois ligados, e quantos CCS tem.
 
-    As tomadas juntam-se pelo `unit` (o poste do OSM). Um local com dois CCS e
-    sem `unit` conta como um carregador: é como o NAP publica a maior parte."""
+    As tomadas juntam-se pelo `unit` (o poste do OSM). Um local sem `unit` conta
+    como um carregador se tem dois CCS, que é como o NAP publica a maior parte,
+    ou se o OSM diz que o total se divide (`sharedKw`)."""
     ccs = [p for p in site['points'] if p.get('dc') and p.get('connector') == 'CCS' and p.get('kw')]
     groups = defaultdict(list)
     for p in ccs:
         groups[('u', p['unit']) if 'unit' in p else ('p', p['id'])].append(p)
-    if len(ccs) == 2 and not any('unit' in p for p in ccs):
+    shared = (site.get('osm') or {}).get('sharedKw')
+    if (len(ccs) == 2 or (ccs and shared)) and not any('unit' in p for p in ccs):
         groups = {'one': ccs}
     models = site.get('models') or []
-    shared = (site.get('osm') or {}).get('sharedKw')
     out = []
     for ps in groups.values():
         kw, full = max(p['kw'] for p in ps), None
@@ -445,14 +446,11 @@ def strong(sites):
 
 def good_place(sites):
     """Um sítio para onde se pode mandar alguém: quatro lugares rápidos ou mais,
-    abertos a todos, que não costumem estar avariados."""
+    que não costumem estar avariados."""
     r = rate(sites)
     if r['how'] == 'ac' or r['second'] > GOOD_MIN or sum(c['n'] for c in strong(sites)) < MIN_CCS:
         return False
-    if all((s.get('osm') or {}).get('access') in ('customers', 'private') for s in sites):
-        return False
-    down = [s['history']['down'] for s in sites if (s.get('history') or {}).get('down') is not None]
-    return not down or sum(down) / len(down) <= MAX_DOWN
+    return _history(sites).get('down', 0) <= MAX_DOWN
 
 
 def exit_of(roads, route, road):
@@ -495,10 +493,11 @@ def _history(sites):
 
 def locations(sites, side_of):
     """Os locais candidatos: o lado da área de serviço, a estação ou o hub do
-    modelo, ou o posto sozinho."""
+    modelo, ou o posto sozinho. Só com os postos abertos a todos."""
     loc = defaultdict(list)
     for s in sites:
-        if s.get('region') == 'CONT' and s.get('lat') is not None:
+        if (s.get('region') == 'CONT' and s.get('lat') is not None
+                and (s.get('osm') or {}).get('access') not in ('customers', 'private')):
             loc[side_of.get(s['id']) or s.get('hub') or s.get('stationArea') or s['id']].append(s)
     return {k: v for k, v in loc.items() if good_place(v)}
 
@@ -608,7 +607,7 @@ def _alternatives(roads, st, good, spot, by_stop, names, back=False):
         elif not back:
             a['exit'] = exit_of(roads, roads.route(reach, n), st['road'])
         # O mesmo tempo a mais perto vale mais: quem precisa de carregar não tem folga.
-        out.append((total + s / 60 * NEAR, k, {x: v for x, v in a.items() if v}))
+        out.append((total + s / 60 * NEAR, k, {x: v for x, v in a.items() if v not in (None, {})}))
     out.sort(key=lambda x: x[:2])
     return [x[2] for x in out[:KEEP]]
 

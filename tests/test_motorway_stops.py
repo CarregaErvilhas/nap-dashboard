@@ -60,6 +60,15 @@ class Rule(unittest.TestCase):
         self.assertEqual((r['tier'], r['second']), ('good', 27))
         self.assertEqual(ms.rate([site('A', 41, -8, ccs=((240, 4),), shared=240)])['second'], 27)
 
+    def test_shared_total_without_units(self):
+        # Quatro CCS sem poste no OSM, mas com um total de 120 kW: dois carros ficam com 60.
+        s = site('A', 41, -8, ccs=((120, 4),), shared=120)
+        for p in s['points']:
+            del p['unit']
+        r = ms.rate([s])
+        self.assertEqual((r['tier'], r['fullKw'], r['ccs']), ('tight', 60, 4))
+        self.assertEqual(ms.strong([s]), [])
+
     def test_no_ccs_is_slow(self):
         s = site('A', 41, -8, ccs=())
         s['points'] = [{'id': '1', 'dc': False, 'connector': 'T2', 'kw': 22}]
@@ -185,6 +194,19 @@ class Alternatives(unittest.TestCase):
         bad = [self.good('BROKEN', down=60.0), self.good('CLIENTS', access='customers'),
                self.good('SMALL', ccs=((300, 2),)), self.good('WEAK', ccs=((60, 2), (60, 2)))]
         self.assertNotIn('alternatives', self.build([self.slow(), *bad])['MWS-w1'])
+
+    def test_ac_neighbours_do_not_vouch_for_the_ccs(self):
+        # Um AC público ou sem avarias, no mesmo hub, não abre nem arranja o CCS.
+        ac = [self.good(f'AC{i}', ccs=(), down=0.0, hub='H') for i in range(3)]
+        for bad in (self.good('PRIVATE', access='private', hub='H'), self.good('BROKEN', down=60.0, hub='H')):
+            self.assertNotIn('alternatives', self.build([self.slow(), bad, *ac])['MWS-w1'])
+
+    def test_zero_detour_is_kept(self):
+        # A área seguinte, sem sair da via.
+        m = motorway()
+        m.road(0, (40, 0), (41, 0), (42, 0), label='A99')
+        st = self.build([self.slow(), site('NEXT', *at(41, 0), ccs=self.FAST)], m)['MWS-w1']
+        self.assertEqual(st['alternatives'][0]['detour'], 0)
 
     def test_good_stop_has_no_alternatives(self):
         st = self.build([site('OK', *at(21, -2), ccs=self.FAST, area=self.EAST), self.good()])['MWS-w1']

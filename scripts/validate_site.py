@@ -572,6 +572,14 @@ STOPS_PROBE = r'''
   is('a mais perto', go([F, C], free, free), ['busy', false, 'A', false]);
   is('a cheia sai', go([C, C], full, free), ['full', false, 'B', false]);
   is('todas cheias', go([O, O], full, full), ['down', false, 'A', true]);
+  var U = 'unknown', none = [U, U, U, U], dead = [O, O, O, O];
+  is('sem estado não é cheia', go([F, C], none, full), ['busy', false, 'A', false]);
+  is('aqui sem estado não é cheio', go([C, U], free, free), [null, false, 'A', false]);
+  is('avariada não é cheia', go([C, C], dead, full), ['full', false, 'B', true]);
+  st = { S: [C, C], A: dead, B: dead };
+  is('todas avariadas', NAP_STOPS.advise(stop, cx).best, null);
+  var half = { kw: 50, fullKw: 25 };
+  is('carga para lá chegar', [NAP_STOPS.topUp(half, { km: 20 }, 'free'), NAP_STOPS.topUp(half, { km: 20 }, 'busy')], [9, 16]);
   is('avaria e livre', go([F, O], free, free), [null, false, 'A', false]);
   is('livre, mas lenta', go([F, F], free, free), ['free', false, 'A', false]);
   stop.alone = 40;
@@ -584,7 +592,7 @@ STOPS_PROBE = r'''
   cx.live = false;
   is('sem estado ao vivo', go([C, C], full, full), [null, false, 'B', false]);
   is('arredonda a 5 minutos', [NAP_STOPS.dur(43), NAP_STOPS.dur(86), NAP_STOPS.dur(58)], ['45 min', '1 h 25', '1 h']);
-  console.log('paragens.js escolhe bem em 11 casos');
+  console.log('paragens.js escolhe bem em 16 casos');
 })();
 '''
 

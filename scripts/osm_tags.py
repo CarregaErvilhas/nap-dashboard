@@ -167,6 +167,7 @@ def shared_kw(tags):
     total = osm_num(tags.get('charging_station:output') or tags.get('charge_point:output'), 'kw')
     if not total:
         return None
+    # Pares (kW, quantas): o número de tomadas vem do OSM e pode ser um disparate.
     dc, ac, same = [], [], 0
     for k, v in tags.items():
         m = re.fullmatch(r'socket:([a-z0-9_]+):output', k)
@@ -175,12 +176,16 @@ def shared_kw(tags):
         kw = osm_num(v, 'kw') or 0
         n = osm_num(tags.get(f'socket:{m.group(1)}')) or 1
         if m.group(1) in DC_SOCKETS:
-            dc += [kw] * n
+            dc.append((kw, n))
             same = max(same, kw * n)
         else:
-            ac += [kw] * n
-    slots = max(0, (osm_num(tags.get('capacity')) or 0) - len(ac))
-    together = sum(ac) + max(same, sum(sorted(dc, reverse=True)[:slots]))
+            ac.append((kw, n))
+    slots = max(0, (osm_num(tags.get('capacity')) or 0) - sum(n for _, n in ac))
+    fit = 0
+    for kw, n in sorted(dc, reverse=True):
+        fit += kw * min(n, slots)
+        slots -= min(n, slots)
+    together = sum(kw * n for kw, n in ac) + max(same, fit)
     return total if total < together * 0.95 else None
 
 
