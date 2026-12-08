@@ -13,6 +13,9 @@ const BASE = 'https://maptiles.ocarroeletrico.com';
 const VENDOR = new URL('./vendor/', import.meta.url).href;
 const ATTRIBUTION = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a>';
 
+// The map does not leave the country and its islands: [w, s, e, n].
+const LIMITS = [-33, 29, -4.5, 43.5];
+
 let ready = null;
 function loadScript(src) {
   return new Promise((ok, ko) => {
@@ -43,7 +46,15 @@ function libs() {
       if (!/^[\w.-]+\.pmtiles$/.test(cur && cur.pmtiles || '')) throw new Error('current.json');
       const maplibregl = ml.default || ml;
       const protocol = new window.pmtiles.Protocol();
-      maplibregl.addProtocol('pmtiles', protocol.tile);
+      // The reader answers a tile the file lacks with no bytes, which MapLibre
+      // draws as an empty tile (the grey background). As a 404, a sparse source
+      // (style() below) draws it from a wider tile. It has to be MapLibre's own
+      // error: only that class keeps the status between its threads.
+      maplibregl.addProtocol('pmtiles', async (req, abort) => {
+        const res = await protocol.tile(req, abort);
+        if (req.type !== 'json' && !(res.data && res.data.byteLength)) throw new maplibregl.AJAXError(404, 'Not Found', req.url, new Blob());
+        return res;
+      });
       // No `power` yet (before its first build): the map works, the overlay says it is missing.
       const power = /^power-\d{8}(-\d+-\d+)?\.pmtiles$/.test(cur.power || '') ? 'pmtiles://' + BASE + '/' + cur.power : null;
       return { maplibregl, bm, url: 'pmtiles://' + BASE + '/' + cur.pmtiles, power };
@@ -59,7 +70,9 @@ function style(bm, url, lang, dark) {
     version: 8,
     glyphs: BASE + '/fonts/{fontstack}/{range}.pbf',
     sprite: BASE + '/sprites/v4/' + flavor,
-    sources: { protomaps: { type: 'vector', url, attribution: ATTRIBUTION } },
+    // The file only has the tiles that touch Portugal: sparse fills the rest, in
+    // all of the map's area and not just the file's own bounds.
+    sources: { protomaps: { type: 'vector', url, attribution: ATTRIBUTION, sparse: true, bounds: LIMITS } },
     layers: bm.layers('protomaps', bm.namedFlavor(flavor), { lang }),
   };
 }
@@ -166,7 +179,7 @@ export async function open(opts) {
     container: opts.box,
     style: style(bm, url, opts.lang, opts.dark),
     bounds: opts.bounds, center: opts.center, zoom: opts.zoom,
-    maxBounds: [[-33, 29], [-4.5, 43.5]],
+    maxBounds: LIMITS,
     minZoom: 5, maxZoom: 19,
     attributionControl: { compact: true },
     dragRotate: false, pitchWithRotate: false, touchPitch: false,
