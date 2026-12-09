@@ -15,7 +15,7 @@ window.NAPAPP = (function () {
     if (s) return s;
     return /^pt/i.test(navigator.language || '') ? 'pt' : 'en';
   }
-  var state = { theme: get('theme') || 'auto', vision: get('vision') || 'default', lang: detectLang(), stops: get('stops') || 'simple' };
+  var state = { theme: get('theme') || 'auto', vision: get('vision') || 'default', lang: detectLang(), stops: get('stops') || 'full' };
   function apply() {
     var r = document.documentElement;
     if (state.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', state.theme);

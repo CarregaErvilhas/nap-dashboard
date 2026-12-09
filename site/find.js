@@ -341,18 +341,22 @@
     b.hidden = !n;
     if (n) b.textContent = t('resetN', { n: N.nf(n) });
   }
+  // One badge per kind of price, with every component of the cheapest socket of that kind
+  // (0,00 €/kWh alone would hide a fee per minute). Cheapest = what one hour costs at that
+  // socket, the same yardstick as the operators table (HOUR_KW).
   function cardPriceBadges(s) {
     if (!P || s.lc) return null;
-    var mins = {};
+    var best = {};
     pts(s).forEach(function (p) {
-      var pk = N.prices(p);
+      var pk = N.prices(p), cur = current(p), kw = Math.min(p.kw || HOUR_KW[cur], HOUR_KW[cur]);
       N.PRICE_KINDS.forEach(function (k) {
-        if (pk[k] && pk[k].kwh != null && (mins[k] == null || pk[k].kwh < mins[k])) mins[k] = pk[k].kwh;
+        var c = pk[k] && N.sessionCost(pk[k], kw, kw);
+        if (c != null && (!best[k] || c < best[k].c)) best[k] = { c: c, v: pk[k] };
       });
     });
-    var badges = N.PRICE_KINDS.filter(function (k) { return mins[k] != null; }).map(function (k) {
+    var badges = N.PRICE_KINDS.filter(function (k) { return best[k]; }).map(function (k) {
       var lbl = k === 'opc' ? 'OPC ' : k === 'adhoc' ? 'Ad-hoc ' : k === 'direct' ? t('pks_direct') + ' ' : 'NAP ';
-      return el('span', { class: 'pbadge' + (k === 'opc' ? ' pbadge-opc' : '') }, lbl + N.eur(mins[k]) + ' €/kWh');
+      return el('span', { class: 'pbadge' + (k === 'opc' ? ' pbadge-opc' : '') }, lbl + N.priceText(best[k].v, 3));
     });
     return badges.length ? el('span', { class: 'price-line' }, badges) : null;
   }
@@ -381,17 +385,17 @@
     if (open) li.appendChild(detail(s, id, inLoc));
     return li;
   }
-  function money(v) { return v == null || v === '' ? '—' : N.nf(v, 3); }
+  function money(v) { return v == null || v === '' ? '—' : N.fee(v); }
   // A socket's operator fees. Points carry `fees`, the network model's MOBI.E
   // plans ({REGULAR: {flat: [..], energy: [..], time: [{eur, from, to}]},
   // AD_HOC_PAYMENT: ...}) with every per-minute tier, the same ohmigo prices
   // with.
   function plan(p) { var f = p.fees; return f ? (f.REGULAR || (f.AD_HOC_PAYMENT ? null : f[Object.keys(f)[0]])) : null; }
-  function values(v) { return v && v.length ? v.map(function (x) { return N.nf(x, 3); }).join(' / ') : '—'; }
+  function values(v) { return v && v.length ? v.map(function (x) { return N.fee(x); }).join(' / ') : '—'; }
   function tiers(v) {
     if (!v || !v.length) return '—';
     return v.slice().sort(function (a, b) { return a.from - b.from; }).map(function (x) {
-      return N.nf(x.eur, 3) + (x.from > 0 ? ' ' + t('tierFrom', { m: N.nf(x.from) }) : '') +
+      return N.fee(x.eur) + (x.from > 0 ? ' ' + t('tierFrom', { m: N.nf(x.from) }) : '') +
         (x.to != null ? ' ' + t('tierTo', { m: N.nf(x.to) }) : '');
     }).join('; ');
   }
@@ -673,7 +677,7 @@
           el('td', { 'data-lbl': t('cKw') }, p.kw ? N.nf(p.kw, 1) : '—', p.kw_src === 'osm' ? el('small', { class: 'muted' }, ' (' + t('napKw', { kw: p.nap_kw == null ? '—' : N.nf(p.nap_kw, 1) }) + ')') : null),
           anyUnit ? el('td', { 'data-lbl': t('cUnit') }, p.u != null ? unitLetter(p.u) : '—') : null,
           el('td', { class: 'l', 'data-lbl': t('cState') }, N.status(p.status), p.status === 'available' ? unitNote(p) : null),
-          el('td', { 'data-lbl': t('cKwh') }, only ? N.nf(p.nap, 3) : nf ? money(nf.kwh) : values(fp && fp.energy)),
+          el('td', { 'data-lbl': t('cKwh') }, only ? N.fee(p.nap) : nf ? money(nf.kwh) : values(fp && fp.energy)),
           el('td', { 'data-lbl': t('cMin') }, nf ? money(nf.min) : tiers(fp && fp.time)),
           el('td', { 'data-lbl': t('cFlat') }, nf ? money(nf.flat) : values(fp && fp.flat)),
           anyAdhoc ? el('td', { 'data-lbl': t('cAdhoc') }, pk.adhoc ? N.priceText(pk.adhoc, 3) : '—') : null);
@@ -774,6 +778,16 @@
     var q = p.toString(), url = (path || HOME) + (q ? '?' + q : '') + location.hash;
     if (url !== now + location.search + location.hash) { try { history.replaceState(null, '', url); } catch (e) {} }
   }
+  // A tap on a card redraws the whole list: a card opened above it closes and the
+  // page shrinks over it. Keep the tapped card's top where it was on the screen.
+  function keepAt(sel, draw) {
+    var q = function () { return document.querySelector(sel); };
+    var a = q(), y = a && a.getBoundingClientRect().top;
+    draw();
+    var b = a && q();
+    if (b) { var d = b.getBoundingClientRect().top - y; if (Math.abs(d) > 1) window.scrollBy(0, d); }
+  }
+  function cssId(v) { return window.CSS && CSS.escape ? CSS.escape(v) : v; }
   function toggle(ext, scroll) {
     openExt = openExt === ext ? null : ext;
     if (openExt) {
@@ -782,8 +796,8 @@
       if (i >= 0 && its[i].loc) openLoc = its[i].loc;
       if (i >= shown) shown = i + 1;
     }
-    render();
-    var li = openExt && document.querySelector('.site[data-ext="' + (window.CSS && CSS.escape ? CSS.escape(openExt) : openExt) + '"]');
+    if (!scroll) keepAt('.site[data-ext="' + cssId(ext) + '"]', render); else render();
+    var li = openExt && document.querySelector('.site[data-ext="' + cssId(openExt) + '"]');
     if (li) { var b = li.querySelector('button'); b.focus({ preventScroll: !scroll }); if (scroll) li.scrollIntoView({ block: 'start' }); }
   }
   // "Juntar por local": the sites of one location (hubs.py: its hub, else its
@@ -888,7 +902,7 @@
     var kw = Math.max.apply(null, x.sites.map(function (s) { return s.kw || 0; }));
     var ops = Array.from(new Set(x.sites.map(function (s) { return s.op; }).filter(Boolean)));
     var d0 = x.sites[0]._d;
-    var btn = el('button', { type: 'button', 'aria-expanded': String(open), 'aria-controls': id, onclick: function () { openLoc = open ? null : x.loc; render(); } },
+    var btn = el('button', { type: 'button', 'aria-expanded': String(open), 'aria-controls': id, onclick: function () { openLoc = open ? null : x.loc; keepAt('.site.loc[data-loc="' + cssId(x.loc) + '"]', render); } },
       el('span', { class: 'nm' }, locName(L)),
       el('span', { class: 'kw' }, kw ? N.nf(kw, 1) + ' kW' : '—', el('small', null, t('upTo'))),
       el('span', { class: 'where' }, [L.n ? L.c : null, ops.join(' · ')].filter(Boolean).join(', '), here && d0 != null ? ' (' + t('km', { d: N.nf(d0, d0 < 10 ? 1 : 0) }) + ')' : ''),
@@ -1335,8 +1349,11 @@
     box.appendChild(ul);
     box.appendChild(el('p', { class: 'small muted' }, t('grNote')));
   }
+  // No power tiles published: the button stays off for good, and the note sits
+  // above the map (under it, a phone never sees why nothing happened).
   function gridMissing() {
     gridShow(false);
+    $('mGrid').disabled = true; $('mGrid').title = t('grNone');
     var note = $('mapNote'); note.textContent = t('grNone'); note.hidden = false;
   }
   // A power feature's popup. OSM text, so text nodes only (el()).

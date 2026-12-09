@@ -31,7 +31,7 @@
     tAc: 'Aqui, em corrente alterna', tThere: '{Em}', tThereD: '{Em}, já com o desvio', upTo2: 'até {t}',
     sgStay: 'Área de serviço, sem sair da via', sgStop: 'Área de serviço na {road}', sgOther: 'Área de serviço, do outro lado', sgExit: 'Saída {x}', sgBefore: 'Antes desta área',
     sgKm: '{n} km', sgKmB: '{n} km antes', sgWhat: '{n} tomadas CCS de {kw} kW', sgWhat2: '{n} tomadas CCS de {a} a {b} kW', sgFree: '{n} livres agora', sgFree1: '1 livre agora',
-    slTake: 'Levar-me {a}', slSee: 'Ver o posto', slMore: 'Mostrar tempos e histórico', slLess: 'Vista simples',
+    slTake: 'Como chegar {a}', slSee: 'Ver o posto', slMore: 'Mostrar tempos e histórico', slLess: 'Vista simples',
     fLowH: 'Pouca bateria?', fLow: 'Uns {m} minutos aqui chegam para lá ires.',
     fForkH: 'Vais para outro lado?', fFork: 'A {road} acaba antes de lá chegares: só compensa se fores para esses lados.',
     fDownH: 'Confirma se funciona.', fDown: 'Esteve fora de serviço {p} % do tempo nos últimos {d} dias.',
@@ -71,7 +71,7 @@
     tAc: 'Here, on AC', tThere: '{Em}', tThereD: '{Em}, detour included', upTo2: 'up to {t}',
     sgStay: 'Service area, without leaving the road', sgStop: 'Service area on the {road}', sgOther: 'Service area, on the other side', sgExit: 'Exit {x}', sgBefore: 'Before this service area',
     sgKm: '{n} km', sgKmB: '{n} km before', sgWhat: '{n} CCS plugs of {kw} kW', sgWhat2: '{n} CCS plugs of {a} to {b} kW', sgFree: '{n} free now', sgFree1: '1 free now',
-    slTake: 'Take me {a}', slSee: 'See the charger', slMore: 'Show times and history', slLess: 'Simple view',
+    slTake: 'Directions {a}', slSee: 'See the charger', slMore: 'Show times and history', slLess: 'Simple view',
     fLowH: 'Low battery?', fLow: 'About {m} minutes here are enough to get there.',
     fForkH: 'Heading elsewhere?', fFork: 'The {road} ends before you get there: it only pays off if you are going that way.',
     fDownH: 'Check that it works.', fDown: 'It was out of order {p}% of the time over the last {d} days.',
@@ -290,9 +290,10 @@
       el('p', { class: 'what' }, what + '.' + (ops.length ? ' ' + ops.slice(0, 3).join(', ') + '.' : ''))));
   }
   function maps(s) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(s.lat + ',' + s.lon); }
-  // The whole box. open(site) shows another site's card. It opens simple: what
-  // to do, why, where, and the warnings the advice depends on. The rest (class
-  // sb-more) is one button away, and the choice is remembered (boot.js `stops`).
+  // The whole box. open(site) shows another site's card. It opens with every
+  // detail; a button folds it to what to do, why, where and the warnings the
+  // advice depends on (hiding class sb-more), and the choice is remembered
+  // (boot.js `stops`).
   function box(st, stops, cx, open) {
     var v = advise(st, cx), b = v.best, a = b && b.a, at = a && goal(a, cx), facts = [];
     var fact = function (h, x, more) { facts.push(el('li', more ? { class: 'sb-more' } : null, h ? el('b', null, h) : null, h ? ' ' : '', x)); };
