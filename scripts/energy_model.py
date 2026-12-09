@@ -43,13 +43,12 @@ MIN_DAYS = 7      # menos dias observados e a média seria o retrato de uma sema
 
 
 def energy_class(kw, dc):
-    """ac7: até 7,4 kW; ac: AC acima disso; dc: DC abaixo de 100 kW; dc100."""
+    """ac7: AC até 7,4 kW; ac: AC acima disso; dc: DC abaixo de 100 kW (também
+    os DC pequenos: a energia deles segue a regra DC); dc100."""
     if kw is None or kw != kw or kw <= 0:
         return None
-    if kw <= 7.4:
-        return 'ac7'
     if not dc:
-        return 'ac'
+        return 'ac7' if kw <= 7.4 else 'ac'
     return 'dc' if kw < 100 else 'dc100'
 
 
@@ -62,19 +61,36 @@ def session_kwh(hours, kw, dc, v):
 # ------------------------------------------------------------ fase 1: o arquivo
 
 def write_sessions(con, path):
-    """As sessões da janela de `archive_stats.build`, para `path` (Parquet):
-    tomada, início (cortado ao início da janela), segundos observados e se
-    começou dentro da janela (as que vinham de antes contam energia, não sessões).
+    """As sessões da janela de `archive_stats.build`, para `path` (Parquet): uma
+    linha por troço observado de cada sessão (a sessão menos as lacunas de
+    recolha), com a tomada, o início da sessão `t0` (cortado ao início da
+    janela; é a chave da sessão na tomada), o troço [a, b[ e se a sessão começou
+    dentro da janela (as que vinham de antes contam energia, não sessões).
+    A soma dos troços de uma sessão são os segundos de `spans_obs`.
     Devolve o número de sessões."""
     q = "'" + path.replace("'", "''") + "'"
+    # Os troços: começam em c0 (se não cair numa lacuna) e no fim de cada
+    # lacuna lá dentro; acabam no início de cada lacuna e em c1 (idem). As
+    # lacunas não se sobrepõem, por isso o n-ésimo início casa com o n-ésimo fim.
     con.execute(f"""COPY (
-      SELECT sp.site_id, sp.point_id, greatest(sp.t0, (SELECT s FROM win)) AS t0, o.secs,
-             sp.t0 >= (SELECT s FROM win) AS new
-      FROM spans sp JOIN spans_obs o USING (id)
-      WHERE sp.status = 'charging' AND o.secs > 0
-      ORDER BY sp.site_id, sp.point_id, sp.t0
+      WITH c AS (
+        SELECT sp.id, sp.site_id, sp.point_id, greatest(sp.t0, w.s) AS c0, least(sp.t1, w.e) AS c1,
+               sp.t0 >= w.s AS new
+        FROM spans sp, win w WHERE sp.status = 'charging' AND least(sp.t1, w.e) > greatest(sp.t0, w.s)
+      ), st AS (
+        SELECT id, c0 AS x FROM c WHERE NOT EXISTS (SELECT 1 FROM gaps g WHERE g.g0 <= c.c0 AND c.c0 < g.g1)
+        UNION ALL SELECT c.id, g.g1 FROM c JOIN gaps g ON g.g1 > c.c0 AND g.g1 < c.c1
+      ), en AS (
+        SELECT id, c1 AS x FROM c WHERE NOT EXISTS (SELECT 1 FROM gaps g WHERE g.g0 < c.c1 AND c.c1 <= g.g1)
+        UNION ALL SELECT c.id, g.g0 FROM c JOIN gaps g ON g.g0 > c.c0 AND g.g0 < c.c1
+      ), s2 AS (SELECT id, x, row_number() OVER (PARTITION BY id ORDER BY x) AS k FROM st),
+      e2 AS (SELECT id, x, row_number() OVER (PARTITION BY id ORDER BY x) AS k FROM en)
+      SELECT c.site_id, c.point_id, c.c0 AS t0, s2.x AS a, e2.x AS b, c.new
+      FROM c JOIN s2 USING (id) JOIN e2 USING (id, k)
+      WHERE e2.x > s2.x
+      ORDER BY c.site_id, c.point_id, c.c0, s2.x
     ) TO {q} (FORMAT parquet, COMPRESSION zstd)""")
-    return con.execute(f'SELECT count(*) FROM read_parquet({q})').fetchone()[0]
+    return con.execute(f'SELECT count(*) FROM (SELECT DISTINCT site_id, point_id, t0 FROM read_parquet({q}))').fetchone()[0]
 
 
 # ------------------------------------------------------------ fase 2: o modelo
@@ -98,19 +114,29 @@ def estimate(con, sessions_path, points):
              {kwh['lo']} AS lo, {kwh['c']} AS c, {kwh['hi']} AS hi,
              CASE WHEN p.dc THEN least(p.kw * {VARIANTS['c']['dc_frac']}, {VARIANTS['c']['dc_kw']})
                   ELSE least(p.kw, {VARIANTS['c']['ac_kw']}) END AS pkw
-      FROM read_parquet({q}) x JOIN en_pts p USING (site_id, point_id)""")
+      FROM (SELECT site_id, point_id, t0, sum(epoch(b - a)) AS secs, bool_or(new) AS new
+            FROM read_parquet({q}) WHERE b > a GROUP BY ALL) x
+      JOIN en_pts p USING (site_id, point_id)""")
     # As sessões novas contam por dia; a energia conta também as que vinham de
     # antes da janela, por isso o kWh por sessão divide por todas.
     sites = {r[0]: [r[1], r[2], r[3], int(r[4]), r[5], int(r[6])] for r in con.execute("""
       SELECT site_id, sum(lo), sum(c), sum(hi), count(*) FILTER (WHERE new), coalesce(sum(c) FILTER (WHERE dc), 0), count(*)
       FROM en_sess GROUP BY 1""").fetchall()}
     # A energia de cada sessão espalhada pelas horas em que carrega à potência
-    # média: começa em t0 e dura c / pkw horas (nunca mais do que a sessão).
+    # média: c / pkw segundos (nunca mais do que a sessão), a encher os troços
+    # observados por ordem, a partir do primeiro. Uma lacuna de recolha a meio
+    # fica sem energia: as horas dos troços são as que se viram.
     hours = {'ac': [0.0] * 24, 'dc': [0.0] * 24}
     for dc, hr, e in con.execute(f"""
-      WITH d AS (
-        SELECT dc, pkw, t0 AS a, t0 + to_microseconds(CAST(least(c / pkw * 3600, secs) * 1e6 AS BIGINT)) AS b
-        FROM en_sess WHERE pkw > 0 AND c > 0),
+      WITH pc AS (
+        SELECT e.dc, e.pkw, x.a, x.b, least(e.c / e.pkw * 3600, e.secs) AS dur,
+               coalesce(sum(epoch(x.b - x.a)) OVER (PARTITION BY x.site_id, x.point_id, x.t0 ORDER BY x.a
+                        ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS before
+        FROM read_parquet({q}) x JOIN en_sess e USING (site_id, point_id, t0)
+        WHERE e.pkw > 0 AND e.c > 0 AND x.b > x.a),
+      d AS (
+        SELECT dc, pkw, a, a + to_microseconds(CAST(least(dur - before, epoch(b - a)) * 1e6 AS BIGINT)) AS b
+        FROM pc WHERE dur > before),
       h AS (
         SELECT d.*, unnest(generate_series(date_trunc('hour', a), date_trunc('hour', b), INTERVAL 1 HOUR)) AS hs FROM d)
       SELECT dc, hour(timezone('{TZ}', hs)) AS hr,
@@ -230,7 +256,9 @@ def for_site(model_sites, recs, sessions_path, coverage, con=None):
         info[s['id']] = {
             'ext': s['code'], 'name': r.get('name') or s['code'], 'op': r.get('op') or s.get('operator') or '',
             'city': r.get('city') or s.get('city') or '', 'n': len(cls),
-            'scope': 'mobie' if any(str(p.get('regime') or '').startswith('mobie') for p, _c in cls) else 'fora',
+            # Âmbito por todas as tomadas, também as sem potência: é o que a ficha
+            # do posto (energia.js) usa para dizer de que ranking é o lugar.
+            'scope': 'mobie' if any(str(p.get('regime') or '').startswith('mobie') for p in s.get('points') or []) else 'fora',
             'cls': cls[0][1] if len({c for _p, c in cls}) == 1 else None}
     site_e, hours, classes = estimate(con, sessions_path, pts)
     energy, per_site = summarize(site_e, info, days, hours, classes, sockets)
