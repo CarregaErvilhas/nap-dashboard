@@ -24,7 +24,8 @@
       pk_opc: 'Taxa do operador (OPC), sem energia', pk_adhoc: 'Sem contrato (ad hoc), com energia',
       pk_direct: 'Fora da MOBI.E, preço único com energia', pk_napfee: 'Preço segundo o NAP, sem tarifa na MOBI.E',
       pks_opc: 'Taxa do operador', pks_adhoc: 'Sem contrato', pks_direct: 'Fora da MOBI.E', pks_napfee: 'Só no NAP',
-      installLater: 'Agora não'
+      installLater: 'Agora não',
+      pAfter: 'após {m}\u00a0min', pUpTo: 'até {m}\u00a0min'
     },
     en: {
       navFind: 'Find', navNet: 'Network', navExplore: 'Explore', navOps: 'Operators',
@@ -45,7 +46,8 @@
       pk_opc: 'Operator (CPO) fee, energy not included', pk_adhoc: 'No contract (ad hoc), energy included',
       pk_direct: 'Outside MOBI.E, single price with energy', pk_napfee: 'Price according to the NAP, no tariff in MOBI.E',
       pks_opc: 'Operator fee', pks_adhoc: 'No contract', pks_direct: 'Outside MOBI.E', pks_napfee: 'NAP only',
-      installLater: 'Not now'
+      installLater: 'Not now',
+      pAfter: 'after {m}\u00a0min', pUpTo: 'up to {m}\u00a0min'
     }
   };
   var PW = ['AC slow (<22kW)', 'AC/DC 22-50kW', 'DC fast 50-150kW', 'DC ultra 150-350kW', 'DC ultra (>=350kW)'];
@@ -111,14 +113,23 @@
     });
     return c;
   }
-  // "0,55 €/kWh + 0,10 €/min + 0,40 €": every component of one price, zeros left out.
+  // "0,55 €/kWh + 0,10 €/min + 0,40 €": every component of one price, zeros left out. A per-minute
+  // fee that starts or stops later says when ("0,27 €/min após 30 min"): it is what makes a long
+  // session dear, and sessionCost counts it.
   function priceText(v, dec) {
     var f = function (x) { return dec == null ? eur(x) : nf(x, dec, 2); }, parts = [];
+    var tiers = (v.tiers && v.tiers.length ? v.tiers : v.min != null ? [{ eur: v.min, from: 0, to: null }] : [])
+      .map(function (x) { return typeof x === 'number' ? { eur: x, from: 0, to: null } : x; });
     // A no-break space ties each amount to its unit, so a wrapped price never leaves a lone "€".
     if (v.kwh) parts.push(f(v.kwh) + '\u00a0€/kWh');
-    if (v.min) parts.push(f(v.min) + '\u00a0€/min');
+    tiers.forEach(function (x) {
+      if (!x.eur) return;
+      parts.push(f(x.eur) + '\u00a0€/min' + (x.from > 0 ? ' ' + t('pAfter', { m: nf(x.from) }) : '') +
+        (x.to != null ? ' ' + t('pUpTo', { m: nf(x.to) }) : ''));
+    });
     if (v.flat) parts.push(f(v.flat) + '\u00a0€');
-    return parts.length ? parts.join(' + ') : (v.kwh === 0 || v.min === 0 || v.flat === 0 ? f(0) + '\u00a0€' : '—');
+    var zero = v.kwh === 0 || v.flat === 0 || tiers.some(function (x) { return x.eur === 0; });
+    return parts.length ? parts.join(' + ') : (zero ? f(0) + '\u00a0€' : '—');
   }
   function when(ms) {
     return new Date(ms).toLocaleString(lang() === 'pt' ? 'pt-PT' : 'en-GB', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
