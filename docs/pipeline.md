@@ -1,6 +1,6 @@
 # Pipeline
 
-How the data is fetched, checked and turned into deliverables. The environment, the order and the data gotchas are in [AGENTS.md](../AGENTS.md).
+How the data is fetched, checked and turned into deliverables. The environment is in [AGENTS.md](../AGENTS.md); the order is below; the data gotchas are in [references/gotchas.md](../references/gotchas.md).
 
 ## Fetch fresh data
 
