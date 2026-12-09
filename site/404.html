@@ -23,6 +23,13 @@
 </head>
 <body>
 <a class="skip" href="#main"><span data-lang="pt">Saltar para o conteúdo</span><span data-lang="en">Skip to content</span></a>
+<svg hidden aria-hidden="true">
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-explore" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-ops" viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h3a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3M8 8h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/index.html">
@@ -36,13 +43,12 @@
       <a href="/operadores.html" data-i18n="navOps">Operadores</a>
     </nav>
     <div class="tools">
-      <div class="seg" role="group" aria-label="Idioma / Language">
-        <button class="btn sm" type="button" data-set="lang:pt" lang="pt-PT" aria-label="Português">PT</button>
-        <button class="btn sm" type="button" data-set="lang:en" lang="en" aria-label="English">EN</button>
-      </div>
       <div class="menu">
-        <button class="btn sm" type="button" id="appBtn" popovertarget="appPanel" aria-expanded="false" aria-controls="appPanel" data-i18n="appearance">Aparência</button>
+        <button class="btn icon" type="button" id="appBtn" popovertarget="appPanel" aria-expanded="false" aria-controls="appPanel" aria-label="Definições" data-i18n-label="settings" data-i18n-title="settings" title="Definições"><svg aria-hidden="true" width="22" height="22"><use href="#i-gear"/></svg></button>
         <div class="menu-panel" id="appPanel" popover="auto">
+          <fieldset><legend data-i18n="language">Idioma</legend><div class="seg">
+            <button class="btn sm" type="button" data-set="lang:pt" lang="pt-PT">Português</button>
+            <button class="btn sm" type="button" data-set="lang:en" lang="en">English</button></div></fieldset>
           <fieldset><legend data-i18n="theme">Tema</legend><div class="seg">
             <button class="btn sm" type="button" data-set="theme:auto" data-i18n="auto">Automático</button>
             <button class="btn sm" type="button" data-set="theme:light" data-i18n="light">Claro</button>
@@ -53,20 +59,15 @@
             <button class="btn sm" type="button" data-set="vision:hc" data-i18n="hc">Alto contraste</button></div></fieldset>
         </div>
       </div>
-      <div class="menu nav-menu">
-        <button class="btn sm nav-toggle" type="button" id="navBtn" popovertarget="navPanel" aria-expanded="false" aria-controls="navPanel" data-i18n="menu">Menu</button>
-        <div class="menu-panel nav-panel" id="navPanel" popover="auto">
-          <nav class="nav-pop" aria-label="Menu principal" data-i18n-label="navMenu">
-            <a href="/index.html" data-i18n="navFind">Procurar</a>
-            <a href="/rede.html" data-i18n="navNet">Rede</a>
-            <a href="/explorar.html" data-i18n="navExplore">Explorar</a>
-            <a href="/operadores.html" data-i18n="navOps">Operadores</a>
-          </nav>
-        </div>
-      </div>
     </div>
   </div>
 </header>
+<nav class="tabbar" aria-label="Menu principal" data-i18n-label="navMenu">
+  <a href="/index.html" data-i18n-label="navFind" aria-label="Procurar"><svg aria-hidden="true" width="24" height="24"><use href="#i-find"/></svg><span data-i18n="navFind">Procurar</span></a>
+  <a href="/rede.html" data-i18n-label="navNet" aria-label="Rede"><svg aria-hidden="true" width="24" height="24"><use href="#i-net"/></svg><span data-i18n="navNet">Rede</span></a>
+  <a href="/explorar.html" data-i18n-label="navExplore" aria-label="Explorar"><svg aria-hidden="true" width="24" height="24"><use href="#i-explore"/></svg><span data-i18n="navExplore">Explorar</span></a>
+  <a href="/operadores.html" data-i18n-label="navOps" aria-label="Operadores"><svg aria-hidden="true" width="24" height="24"><use href="#i-ops"/></svg><span data-i18n="navOps">Operadores</span></a>
+</nav>
 <main id="main" class="wrap notfound">
   <div data-lang="pt">
     <h1>Esta página não existe</h1>
@@ -80,11 +81,14 @@
   </div>
 </main>
 <footer><div class="wrap">
+  <nav class="foot-nav" aria-label="Ligações do site e do grupo" data-i18n-label="navFoot"><a href="/grupo.html"><span data-lang="pt">O grupo</span><span data-lang="en">The group</span></a> <a href="https://ocarroeletrico.com/" target="_blank" rel="noopener">ocarroeletrico.com</a> <a href="https://ceme.ocarroeletrico.com/" target="_blank" rel="noopener"><span data-lang="pt">Comparador CEME</span><span data-lang="en">EV Tariff Comparison</span></a> <a href="https://ohmigo.ocarroeletrico.com/" target="_blank" rel="noopener">ohmigo</a> <a href="/privacidade.html"><span data-lang="pt">Privacidade</span><span data-lang="en">Privacy</span></a> <a href="https://github.com/CarregaErvilhas/nap-dashboard" target="_blank" rel="noopener"><span data-lang="pt">Código no GitHub</span><span data-lang="en">Code on GitHub</span></a> <button class="linkbtn" type="button" data-install-open><span data-lang="pt">Instalar app</span><span data-lang="en">Install app</span></button></nav>
+  <p class="foot-credit">© 2026 O Carro Elétrico · <span data-lang="pt">Dados</span><span data-lang="en">Data</span>: NAP (MOBI.E), DGEG, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+  <details class="foot-more"><summary><span data-lang="pt">Fontes, licença e notas</span><span data-lang="en">Sources, licence and notes</span></summary>
   <p data-lang="pt">Retrato de 2026-12-07T06:00:03.838Z. Os estados são os que cada operador declara. Os preços são a taxa do operador (OPC), sem IVA e sem a energia do teu comercializador.</p>
   <p data-lang="en">Snapshot of 2026-12-07T06:00:03.838Z. Statuses are what each operator declares. Prices are the operator (CPO) fee, without VAT and without your supplier's energy.</p>
-  <nav class="foot-nav" aria-label="Ligações do site e do grupo" data-i18n-label="navFoot"><a href="/grupo.html"><span data-lang="pt">O grupo</span><span data-lang="en">The group</span></a> <a href="https://ocarroeletrico.com/" target="_blank" rel="noopener">ocarroeletrico.com</a> <a href="https://ceme.ocarroeletrico.com/" target="_blank" rel="noopener"><span data-lang="pt">Comparador CEME</span><span data-lang="en">EV Tariff Comparison</span></a> <a href="https://ohmigo.ocarroeletrico.com/" target="_blank" rel="noopener">ohmigo</a> <a href="/privacidade.html"><span data-lang="pt">Privacidade</span><span data-lang="en">Privacy</span></a> <a href="https://github.com/CarregaErvilhas/nap-dashboard" target="_blank" rel="noopener"><span data-lang="pt">Código no GitHub</span><span data-lang="en">Code on GitHub</span></a> <button class="linkbtn" type="button" data-install-open><span data-lang="pt">Instalar app</span><span data-lang="en">Install app</span></button></nav>
   <p>© 2026 O Carro Elétrico / Fernando Miguel, <a href="https://postos.ocarroeletrico.com/">postos.ocarroeletrico.com</a>. <span data-lang="pt">Uso não-comercial livre</span><span data-lang="en">Free non-commercial use</span> (<a href="https://github.com/CarregaErvilhas/nap-dashboard/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a>, <span data-lang="pt">só código próprio, ver</span><span data-lang="en">own code only, see</span> <a href="https://github.com/CarregaErvilhas/nap-dashboard/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">THIRD-PARTY-NOTICES.md</a>); <span data-lang="pt">uso comercial requer licença</span><span data-lang="en">commercial use requires a licence</span>: <a href="mailto:info@ocarroeletrico.com">info@ocarroeletrico.com</a>, <a href="https://m.me/OCarroEletricoDotCom" target="_blank" rel="noopener">Messenger</a>.</p>
   <p><span data-lang="pt">Fontes</span><span data-lang="en">Sources</span>: NAP EADME (MOBI.E, via NAP-IMT) + <span data-lang="pt">tarifas</span><span data-lang="en">tariffs</span> MOBI.E (<a href="https://www.mobie.pt/" target="_blank" rel="noopener">mobie.pt</a>); <span data-lang="pt">listas</span><span data-lang="en">lists</span> DGEG (<a href="https://www.dgeg.gov.pt/" target="_blank" rel="noopener">dgeg.gov.pt</a>), <span data-lang="pt">uso livre com menção de fonte, sem fins lucrativos</span><span data-lang="en">free use with attribution, non-profit</span>; <span data-lang="pt">classes de potência</span><span data-lang="en">power classes</span> AFIR (<a href="https://eur-lex.europa.eu/eli/reg/2023/1804/oj" target="_blank" rel="noopener">Reg. (UE) 2023/1804, Anexo III</a>); © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (<a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>); <span data-lang="pt">contorno</span><span data-lang="en">outline</span> © DGT (CAOP, <a href="https://www.dgterritorio.gov.pt/dados-abertos" target="_blank" rel="noopener">CC-BY 4.0</a>); <span data-lang="pt">esquemas</span><span data-lang="en">schemas</span> DATEX II © CEN (<a href="https://datex2.eu/" target="_blank" rel="noopener">datex2.eu</a>); <span data-lang="pt">mapas da comunidade</span><span data-lang="en">community maps</span> <a href="https://umap.openstreetmap.fr/pt-pt/map/postos-de-carregamento-v21_690884" target="_blank" rel="noopener">Postos de Carregamento v2.1</a> + <a href="https://umap.openstreetmap.fr/en/map/caca-aos-postos-de-carregamento_1386222" target="_blank" rel="noopener">Caça aos Postos</a> (Alexandre Moleiro); <span data-lang="pt">tipo de letra</span><span data-lang="en">typeface</span> Nunito (<a href="/fonts/OFL-Nunito.txt">SIL OFL 1.1</a>).</p>
+  </details>
 </div></footer>
 <div class="install-bar" id="install-bar" data-install-key="nap-install" hidden>
   <img src="/icon-192.png" alt="" width="44" height="44">

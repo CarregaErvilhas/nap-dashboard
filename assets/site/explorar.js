@@ -7,7 +7,7 @@
   var N = window.NAP, el = N.el, t = N.t;
   N.addStrings({
     xH1: 'Explorar a rede', xLead: 'Escolhe um operador, um concelho ou uma potência: todos os números, o mapa e as tendências passam a falar só dessa parte da rede.',
-    xMetric: 'Medir por', xActive: 'Filtros ativos', xReset: 'Limpar filtros', xSum: 'A tua seleção', xStatus: 'Estado das tomadas agora',
+    xMetric: 'Medir por', xFilters: 'Filtros', xActive: 'Filtros ativos', xReset: 'Limpar filtros', xSum: 'A tua seleção', xStatus: 'Estado das tomadas agora',
     xDims: 'Reparte e filtra', xDimsNote: 'Carrega numa linha para ficar só com ela. Podes juntar várias, na mesma lista ou em listas diferentes.',
     xMap: 'Onde ficam', xMapAria: 'Mapa dos locais da seleção', xSites: 'Maiores locais da seleção', xFee: 'Quanto custa carregar',
     xFeeNote: 'Há quatro tipos de preço e não se comparam entre si: uns são só a taxa do operador, outros já trazem a energia. Escolhe um. Valores por kWh, sem IVA.',
@@ -43,7 +43,7 @@
     xTapChart: 'Toca ou foca num ponto/barra para ler o valor exato.'
   }, {
     xH1: 'Explore the network', xLead: 'Pick an operator, a municipality or a power class: every number, the map and the trends then describe only that part of the network.',
-    xMetric: 'Measure by', xActive: 'Active filters', xReset: 'Clear filters', xSum: 'Your selection', xStatus: 'Socket status right now',
+    xMetric: 'Measure by', xFilters: 'Filters', xActive: 'Active filters', xReset: 'Clear filters', xSum: 'Your selection', xStatus: 'Socket status right now',
     xDims: 'Break down and filter', xDimsNote: 'Press a row to keep only that one. You can combine several, in the same list or across lists.',
     xMap: 'Where they are', xMapAria: 'Map of the sites in the selection', xSites: 'Largest sites in the selection', xFee: 'What charging costs',
     xFeeNote: 'There are four kinds of price and they do not compare with each other: some are the operator fee only, others already include energy. Pick one. Values per kWh, without VAT.',
@@ -217,13 +217,14 @@
     METRICS.forEach(function (m) {
       seg.appendChild(el('button', { class: 'btn sm', type: 'button', 'aria-pressed': String(metric === m), onclick: function () { metric = m; if (PRICE_OF[m]) feeKind = PRICE_OF[m]; update(); } }, t('m_' + m)));
     });
-    var chips = N.clear($('chips')), any = false;
+    var chips = N.clear($('chips')), any = false, nf = 0;
     DIMS.forEach(function (d) { F[d].forEach(function (v) {
-      any = true; var name = t('d_' + d) + ': ' + label(d, v);
+      any = true; nf++; var name = t('d_' + d) + ': ' + label(d, v);
       chips.appendChild(el('li', null, el('button', { class: 'xchip', type: 'button', 'aria-label': t('xRemove', { v: name }), onclick: function () { toggle(d, v); } },
         name, el('span', { 'aria-hidden': 'true' }, ' ×'))));
     }); });
     $('reset').hidden = !any;
+    var fc = $('fCount'); if (fc) { fc.hidden = !nf; fc.textContent = nf ? N.nf(nf) : ''; }
     var n = A.total.n;
     $('selText').textContent = !n ? t('xSelZero') : n === P.length ? t('xSelAll', { n: N.nf(n) })
       : t('xSelSome', { n: N.nf(n), m: N.nf(P.length), p: N.nf(100 * n / P.length, 1) });
@@ -725,6 +726,14 @@
 
   N.initChrome();
   $('reset').addEventListener('click', function () { DIMS.forEach(function (d) { F[d].clear(); }); update(); });
+  // Filtros scrolls to the lists without touching the hash, which holds the filters.
+  $('fJump').addEventListener('click', function (e) {
+    var h = $('hDims');
+    if (!h) return;
+    e.preventDefault();
+    h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+  });
   initMap();
   Promise.all([N.load('points'), N.load('stats')]).then(function (r) {
     snapshot = r[1].snapshot; prep(r[0].points); readHash(); if (PRICE_OF[metric]) feeKind = PRICE_OF[metric]; pruneFilters(); buildCards(); update();

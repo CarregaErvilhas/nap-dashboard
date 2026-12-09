@@ -1,4 +1,11 @@
 <a class="skip" href="#main"><span data-lang="pt">Saltar para o conteúdo</span><span data-lang="en">Skip to content</span></a>
+<svg hidden aria-hidden="true">
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-explore" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-ops" viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h3a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3M8 8h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html">
@@ -12,13 +19,12 @@
       <a href="operadores.html" data-i18n="navOps">Operadores</a>
     </nav>
     <div class="tools">
-      <div class="seg" role="group" aria-label="Idioma / Language">
-        <button class="btn sm" type="button" data-set="lang:pt" lang="pt-PT" aria-label="Português">PT</button>
-        <button class="btn sm" type="button" data-set="lang:en" lang="en" aria-label="English">EN</button>
-      </div>
       <div class="menu">
-        <button class="btn sm" type="button" id="appBtn" popovertarget="appPanel" aria-expanded="false" aria-controls="appPanel" data-i18n="appearance">Aparência</button>
+        <button class="btn icon" type="button" id="appBtn" popovertarget="appPanel" aria-expanded="false" aria-controls="appPanel" aria-label="Definições" data-i18n-label="settings" data-i18n-title="settings" title="Definições"><svg aria-hidden="true" width="22" height="22"><use href="#i-gear"/></svg></button>
         <div class="menu-panel" id="appPanel" popover="auto">
+          <fieldset><legend data-i18n="language">Idioma</legend><div class="seg">
+            <button class="btn sm" type="button" data-set="lang:pt" lang="pt-PT">Português</button>
+            <button class="btn sm" type="button" data-set="lang:en" lang="en">English</button></div></fieldset>
           <fieldset><legend data-i18n="theme">Tema</legend><div class="seg">
             <button class="btn sm" type="button" data-set="theme:auto" data-i18n="auto">Automático</button>
             <button class="btn sm" type="button" data-set="theme:light" data-i18n="light">Claro</button>
@@ -29,17 +35,12 @@
             <button class="btn sm" type="button" data-set="vision:hc" data-i18n="hc">Alto contraste</button></div></fieldset>
         </div>
       </div>
-      <div class="menu nav-menu">
-        <button class="btn sm nav-toggle" type="button" id="navBtn" popovertarget="navPanel" aria-expanded="false" aria-controls="navPanel" data-i18n="menu">Menu</button>
-        <div class="menu-panel nav-panel" id="navPanel" popover="auto">
-          <nav class="nav-pop" aria-label="Menu principal" data-i18n-label="navMenu">
-            <a href="index.html" data-i18n="navFind">Procurar</a>
-            <a href="rede.html" data-i18n="navNet">Rede</a>
-            <a href="explorar.html" data-i18n="navExplore">Explorar</a>
-            <a href="operadores.html" data-i18n="navOps">Operadores</a>
-          </nav>
-        </div>
-      </div>
     </div>
   </div>
 </header>
+<nav class="tabbar" aria-label="Menu principal" data-i18n-label="navMenu">
+  <a href="index.html" data-i18n-label="navFind" aria-label="Procurar"><svg aria-hidden="true" width="24" height="24"><use href="#i-find"/></svg><span data-i18n="navFind">Procurar</span></a>
+  <a href="rede.html" data-i18n-label="navNet" aria-label="Rede"><svg aria-hidden="true" width="24" height="24"><use href="#i-net"/></svg><span data-i18n="navNet">Rede</span></a>
+  <a href="explorar.html" data-i18n-label="navExplore" aria-label="Explorar"><svg aria-hidden="true" width="24" height="24"><use href="#i-explore"/></svg><span data-i18n="navExplore">Explorar</span></a>
+  <a href="operadores.html" data-i18n-label="navOps" aria-label="Operadores"><svg aria-hidden="true" width="24" height="24"><use href="#i-ops"/></svg><span data-i18n="navOps">Operadores</span></a>
+</nav>

@@ -8,9 +8,9 @@
     pt: {
       navFind: 'Procurar', navNet: 'Rede', navExplore: 'Explorar', navOps: 'Operadores',
       menu: 'Menu', navMain: 'Principal', navMenu: 'Menu principal', navFoot: 'Ligações do site e do grupo',
-      appearance: 'Aparência', theme: 'Tema', vision: 'Visão', auto: 'Automático', light: 'Claro', dark: 'Escuro',
+      appearance: 'Aparência', settings: 'Definições', language: 'Idioma', theme: 'Tema', vision: 'Visão', auto: 'Automático', light: 'Claro', dark: 'Escuro',
       vdefault: 'Padrão', cb: 'Daltonismo', hc: 'Alto contraste', language: 'Idioma',
-      liveOk: 'Estado ao vivo de {t} ({n} de {m} tomadas).', liveStale: 'Estado ao vivo indisponível: a mostrar o da semana ({t}).',
+      liveOk: 'Ao vivo · {t}', liveOkFull: 'Estado ao vivo de {t} ({n} de {m} tomadas).', liveStale: 'Estado ao vivo indisponível: a mostrar o da semana ({t}).',
       liveOff: 'Sem ligação ao estado ao vivo: a mostrar o retrato de {t}.', loading: 'A carregar…',
       loadFail: 'Não foi possível carregar os dados. Verifica a ligação e recarrega a página.',
       st_available: 'Livre', st_charging: 'A carregar', st_outOfOrder: 'Avariado', st_inoperative: 'Inoperacional',
@@ -30,9 +30,9 @@
     en: {
       navFind: 'Find', navNet: 'Network', navExplore: 'Explore', navOps: 'Operators',
       menu: 'Menu', navMain: 'Primary', navMenu: 'Main menu', navFoot: 'Site and group links',
-      appearance: 'Appearance', theme: 'Theme', vision: 'Vision', auto: 'Automatic', light: 'Light', dark: 'Dark',
+      appearance: 'Appearance', settings: 'Settings', language: 'Language', theme: 'Theme', vision: 'Vision', auto: 'Automatic', light: 'Light', dark: 'Dark',
       vdefault: 'Default', cb: 'Colour-blind', hc: 'High contrast', language: 'Language',
-      liveOk: 'Live status as of {t} ({n} of {m} sockets).', liveStale: 'Live status unavailable: showing this week\'s ({t}).',
+      liveOk: 'Live · {t}', liveOkFull: 'Live status as of {t} ({n} of {m} sockets).', liveStale: 'Live status unavailable: showing this week\'s ({t}).',
       liveOff: 'No connection to live status: showing the snapshot of {t}.', loading: 'Loading…',
       loadFail: 'Could not load the data. Check your connection and reload the page.',
       st_available: 'Free', st_charging: 'Charging', st_outOfOrder: 'Out of order', st_inoperative: 'Inoperative',
@@ -380,8 +380,16 @@
   function liveNote(node, res, snapshot) {
     var snap = Date.parse(snapshot);
     var st = isFinite(snap) ? when(snap) : String(snapshot || '');
-    node.textContent = !res ? t('liveOff', { t: st }) : res.stale ? t('liveStale', { t: st })
-      : t('liveOk', { t: when(res.t), n: nf(res.n), m: nf(res.m) });
+    var fresh = res && !res.stale;
+    node.classList.toggle('fresh', !!fresh);
+    if (!fresh) { node.textContent = !res ? t('liveOff', { t: st }) : t('liveStale', { t: st }); return; }
+    // Short line; the full sentence (how many sockets are live) opens on tap or Enter.
+    var a = { t: when(res.t), n: nf(res.n), m: nf(res.m) };
+    // Update in place, so a background refresh keeps it open and focused.
+    var det = node.querySelector('.livedet');
+    if (!det) det = clear(node).appendChild(el('details', { class: 'livedet' }, el('summary'), el('span')));
+    det.firstChild.textContent = t('liveOk', a);
+    det.lastChild.textContent = ' ' + t('liveOkFull', a);
   }
 
   // The id people see on a socket: its EVSE code (PT*TSL*E000T2X), the one on

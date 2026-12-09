@@ -10,13 +10,13 @@
   N.addStrings({
     findH1: 'Onde carregar, e se está livre agora',
     findLead: 'Todos os postos públicos de Portugal, com o estado que o operador declara, a potência, as tomadas e como se paga.',
-    qLabel: 'Localidade, operador, nome ou código do posto', qPh: 'Ex.: Coimbra, Ionity, LSB-00123', near: 'Perto de mim',
-    quick: 'Filtros rápidos', fFree: 'Livre agora', fFast: 'Rápido (50 kW ou mais)', fUltra: 'Ultra (150 kW ou mais)',
+    qLabel: 'Localidade, operador, nome ou código do posto', qPh: 'Localidade, operador ou código', near: 'Perto de mim',
+    quick: 'Filtros rápidos', fFree: 'Livre agora', fFast: '50 kW+', fUltra: '150 kW+',
     fMcs: 'MCS (pesados)', fMcsTitle: 'Megawatt Charging System: a ficha dos veículos pesados elétricos (camiões e autocarros), até 3,75 MW. Mostra também os locais ainda em construção.',
-    fCard: 'Paga com cartão bancário', more: 'Mais filtros', conn: 'Tomada', op: 'Operador', region: 'Região', dcv: 'Tensão DC', any: 'Qualquer', opSearch: 'Procurar operador…', opNone: 'Nenhum operador encontrado.', selN: '{n} selecionados',
+    fCard: 'Cartão bancário', more: 'Mais filtros', conn: 'Tomada', op: 'Operador', region: 'Região', dcv: 'Tensão DC', any: 'Qualquer', opSearch: 'Procurar operador…', opNone: 'Nenhum operador encontrado.', selN: '{n} selecionados',
     dcv800: 'Para carros 800 V (mais de 500 V)', dcv400: 'Para carros 400 V (até 500 V)', dcvUnk: 'Tensão não declarada',
     dcvHelp: 'Tensão máxima dos conectores DC do posto (a do OpenStreetMap quando corrige a declarada no NAP). Acima de 500 V é onde um carro de 800 V carrega à potência máxima; um carro de 400 V carrega em qualquer um.',
-    reset: 'Limpar filtros', resetN: 'Limpar filtros ({n})', useArea: 'Pesquisar nesta área',
+    reset: 'Limpar filtros', resetN: 'Limpar ({n})', filters: 'Filtros', close: 'Fechar', fApply0: 'Ver resultados', fApply: 'Ver {n}', fApplyNone: 'Sem resultados', useArea: 'Pesquisar nesta área',
     mapSheetAria: 'Resumo do posto selecionado', seeDetail: 'Ver detalhe', closeSheet: 'Fechar resumo',
     techMeta: 'Ficha técnica e notas', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos',
     zIn: 'Aproximar', zOut: 'Afastar', mDetail: 'Mapa detalhado', mWide: 'Expandir mapa', mLoading: 'A carregar o mapa detalhado…', mFail: 'Não foi possível abrir o mapa detalhado. Fica o mapa simples.',
@@ -29,11 +29,12 @@
     grSrc_solar: 'solar', grSrc_hydro: 'hídrica', grSrc_wind: 'eólica', grSrc_biomass: 'biomassa', grSrc_biogas: 'biogás', grSrc_gas: 'gás', grSrc_waste: 'resíduos', grSrc_battery: 'baterias',
     grOsm: 'Ver no OpenStreetMap', inView: ' na vista do mapa', allRes: 'Mostrar todos os resultados',
     mapDesc: 'O mapa mostra os mesmos postos da lista. Toca num ponto para o abrir na lista; a lista tem toda a informação. Com «Juntar por local», cada local é um círculo com o número de tomadas e o estado delas à volta; aproxima para ver os postos.',
-    count1: '{n} local', countN: '{n} locais', countNear: ', do mais perto para o mais longe', none: 'Nenhum posto com estes filtros. Tira um filtro ou procura outra localidade.',
+    count1: '{n} local', countN: '{n} locais', countNear: ', livres e mais perto primeiro', none: 'Nenhum posto com estes filtros. Tira um filtro ou procura outra localidade.',
     upTo: 'até', sockets: 'tomadas', freeOf: '{a} de {n} livres', km: 'a {d} km',
     geoAsk: 'A pedir a tua localização…', geoFail: 'Não foi possível obter a localização. Procura pela localidade.',
     geoNote: 'A localização fica só no teu dispositivo: não é enviada para lado nenhum.',
     dSockets: 'Tomadas', cId: 'Tomada', cPlug: 'Ficha', cKw: 'kW', cState: 'Estado', cKwh: '€/kWh', cMin: '€/min', cFlat: '€/carga', cAdhoc: 'Sem contrato',
+    noVat: 'Preços sem IVA.',
     adhocNote: 'Sem contrato (ad hoc): o que pagas no posto sem cartão de um comercializador. Já inclui a energia. Sem IVA.',
     directNote: 'Fora da MOBI.E: o preço por kWh já inclui a energia e paga-se ao operador. Sem IVA.',
     napFeeNote: 'Preço segundo o NAP: a MOBI.E não publica tarifa para {ids}. O valor é o que o operador declara no NAP, sem IVA. Pode ser só a taxa do operador ou já o preço sem contrato, com energia: o NAP não diz qual.',
@@ -48,9 +49,9 @@
     dPayNone: 'sem informação da comunidade', dOsm: 'No OpenStreetMap', dHw: 'Carregador', dHws: 'Carregadores',
     dShared: 'Potência partilhada', sharedTxt: 'até {kw} kW no total por carregador: com outro carro ligado, cada um recebe menos (OpenStreetMap)',
     dOld: 'Código antigo', dWc: 'Cadeira de rodas', wc_yes: 'acessível', wc_limited: 'acesso limitado', wc_no: 'não acessível', dFixme: 'Por confirmar no OpenStreetMap', fixmeTell: '(confirmaste? diz no grupo do Telegram)',
-    fWc: 'Acessível em cadeira de rodas', fWcTitle: 'Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.', dAccess: 'Acesso', dFee: 'Estacionamento pago',
+    fWc: 'Acessível', fWcTitle: 'Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.', dAccess: 'Acesso', dFee: 'Estacionamento pago',
     dLoc: 'Localização', locWarn: 'O NAP e o OpenStreetMap discordam na localização (a {d} km). Mostramos a do OpenStreetMap.',
-    dDoubt: 'Dúvida da comunidade', directions: 'Como chegar', share: 'Partilhar', shareCopied: 'Link copiado', shareFail: 'Copia este link:', seeOsm: 'Ver no OpenStreetMap', cost: 'Quanto custa carregar aqui (ohmigo)',
+    dDoubt: 'Dúvida da comunidade', directions: 'Como chegar', share: 'Partilhar', shareCopied: 'Link copiado', shareFail: 'Copia este link:', seeOsm: 'Ver no OpenStreetMap', costShort: 'Preço no ohmigo', usoTitle: 'Uso ao longo do tempo', cost: 'Quanto custa carregar aqui (ohmigo)',
     loadingSockets: 'A carregar as tomadas…',
     dModel: 'Modelo do carregador', dModels: 'Modelos dos carregadores',
     mAlone: 'Um carro sozinho: até {a}', mShared: 'com {n} carros ligados: até {a} cada',
@@ -93,13 +94,13 @@
   }, {
     findH1: 'Where to charge, and whether it is free now',
     findLead: 'Every public charger in Portugal, with the status the operator declares, power, plugs and how to pay.',
-    qLabel: 'Town, operator, name or charger code', qPh: 'E.g. Coimbra, Ionity, LSB-00123', near: 'Near me',
-    quick: 'Quick filters', fFree: 'Free now', fFast: 'Fast (50 kW or more)', fUltra: 'Ultra (150 kW or more)',
+    qLabel: 'Town, operator, name or charger code', qPh: 'Town, operator or code', near: 'Near me',
+    quick: 'Quick filters', fFree: 'Free now', fFast: '50 kW+', fUltra: '150 kW+',
     fMcs: 'MCS (heavy vehicles)', fMcsTitle: 'Megawatt Charging System: the plug for heavy electric vehicles (trucks and buses), up to 3.75 MW. Also shows sites still under construction.',
-    fCard: 'Takes bank cards', more: 'More filters', conn: 'Plug', op: 'Operator', region: 'Region', dcv: 'DC voltage', any: 'Any', opSearch: 'Search operators…', opNone: 'No operator found.', selN: '{n} selected',
+    fCard: 'Bank card', more: 'More filters', conn: 'Plug', op: 'Operator', region: 'Region', dcv: 'DC voltage', any: 'Any', opSearch: 'Search operators…', opNone: 'No operator found.', selN: '{n} selected',
     dcv800: 'For 800 V cars (over 500 V)', dcv400: 'For 400 V cars (up to 500 V)', dcvUnk: 'Voltage not declared',
     dcvHelp: 'Maximum voltage of the site’s DC connectors (OpenStreetMap’s where it corrects the one declared on the NAP). Over 500 V is where an 800 V car charges at full power; a 400 V car charges on either.',
-    reset: 'Clear filters', resetN: 'Clear filters ({n})', useArea: 'Search this area',
+    reset: 'Clear filters', resetN: 'Clear ({n})', filters: 'Filters', close: 'Close', fApply0: 'Show results', fApply: 'Show {n}', fApplyNone: 'No results', useArea: 'Search this area',
     mapSheetAria: 'Selected charger summary', seeDetail: 'View detail', closeSheet: 'Close summary',
     techMeta: 'Technical details and notes', view: 'View', vList: 'List', vMap: 'Map', showMore: 'Show more', mapH: 'Charger map',
     zIn: 'Zoom in', zOut: 'Zoom out', mDetail: 'Detailed map', mWide: 'Expand map', mLoading: 'Loading the detailed map…', mFail: 'Could not open the detailed map. The simple map stays.',
@@ -112,11 +113,12 @@
     grSrc_solar: 'solar', grSrc_hydro: 'hydro', grSrc_wind: 'wind', grSrc_biomass: 'biomass', grSrc_biogas: 'biogas', grSrc_gas: 'gas', grSrc_waste: 'waste', grSrc_battery: 'battery',
     grOsm: 'View on OpenStreetMap', inView: ' in the map view', allRes: 'Show all results',
     mapDesc: 'The map shows the same chargers as the list. Tap a dot to open it in the list; the list has all the information. With "Group by location", each location is a circle with its number of sockets and their status around it; zoom in to see the chargers.',
-    count1: '{n} site', countN: '{n} sites', countNear: ', nearest first', none: 'No chargers match these filters. Remove one or search another town.',
+    count1: '{n} site', countN: '{n} sites', countNear: ', free and nearest first', none: 'No chargers match these filters. Remove one or search another town.',
     upTo: 'up to', sockets: 'sockets', freeOf: '{a} of {n} free', km: '{d} km away',
     geoAsk: 'Asking for your location…', geoFail: 'Could not get your location. Search by town instead.',
     geoNote: 'Your location stays on your device: it is not sent anywhere.',
     dSockets: 'Sockets', cId: 'Socket', cPlug: 'Plug', cKw: 'kW', cState: 'Status', cKwh: '€/kWh', cMin: '€/min', cFlat: '€/session', cAdhoc: 'No contract',
+    noVat: 'Prices without VAT.',
     adhocNote: 'No contract (ad hoc): what you pay at the charger without a supplier card. Energy is already included. Without VAT.',
     directNote: 'Outside MOBI.E: the price per kWh already includes energy and is paid to the operator. Without VAT.',
     napFeeNote: 'Price according to the NAP: MOBI.E publishes no tariff for {ids}. The value is what the operator declares in the NAP, without VAT. It may be the operator fee only or already the no-contract price, with energy: the NAP does not say which.',
@@ -131,9 +133,9 @@
     dPayNone: 'no community information', dOsm: 'On OpenStreetMap', dHw: 'Charger', dHws: 'Chargers',
     dShared: 'Shared power', sharedTxt: 'up to {kw} kW in total per charger: with another car plugged in, each gets less (OpenStreetMap)',
     dOld: 'Old code', dWc: 'Wheelchair', wc_yes: 'accessible', wc_limited: 'limited access', wc_no: 'not accessible', dFixme: 'To be confirmed on OpenStreetMap', fixmeTell: '(checked it? tell the Telegram group)',
-    fWc: 'Wheelchair accessible', fWcTitle: 'Only the chargers the operator or the community confirmed. Most have no information, which does not mean they are not accessible.', dAccess: 'Access', dFee: 'Paid parking',
+    fWc: 'Accessible', fWcTitle: 'Only the chargers the operator or the community confirmed. Most have no information, which does not mean they are not accessible.', dAccess: 'Access', dFee: 'Paid parking',
     dLoc: 'Location', locWarn: 'The NAP and OpenStreetMap disagree on the location ({d} km apart). We show the OpenStreetMap one.',
-    dDoubt: 'Community doubt', directions: 'Directions', share: 'Share', shareCopied: 'Link copied', shareFail: 'Copy this link:', seeOsm: 'View on OpenStreetMap', cost: 'What charging here costs (ohmigo)',
+    dDoubt: 'Community doubt', directions: 'Directions', share: 'Share', shareCopied: 'Link copied', shareFail: 'Copy this link:', seeOsm: 'View on OpenStreetMap', costShort: 'Price on ohmigo', usoTitle: 'Use over time', cost: 'What charging here costs (ohmigo)',
     loadingSockets: 'Loading sockets…',
     dModel: 'Charger model', dModels: 'Charger models',
     mAlone: 'One car alone: up to {a}', mShared: 'with {n} cars plugged in: up to {a} each',
@@ -244,6 +246,7 @@
     return 2 * R * Math.asin(Math.sqrt(x));
   }
   function pts(s) { return bySite.get(s.ext) || []; }
+  var BUSY_KM = 2;
   function freeCount(s) {
     if (!P) return s.status === 'available' ? 1 : 0;
     return pts(s).filter(function (p) { return p.status === 'available'; }).length;
@@ -298,8 +301,10 @@
       return true;
     });
     if (here) {
-      result.forEach(function (s) { s._d = dist(here, s); });
-      result.sort(function (a, b) { return a._d - b._d; });
+      // Free and nearest: a site with no free socket ranks as if it were BUSY_KM
+      // further away, so a free one a little further comes first, a far one doesn't.
+      result.forEach(function (s) { s._d = dist(here, s); s._r = s._d + (freeCount(s) ? 0 : BUSY_KM); });
+      result.sort(function (a, b) { return a._r - b._r; });
     } else {
       // A search for a town lists that town first, not sites that merely mention it.
       var w0 = words[0], hit = function (s) { return w0 && norm(s.city).indexOf(w0) === 0 ? 0 : 1; };
@@ -340,6 +345,10 @@
     var n = filterCount();
     b.hidden = !n;
     if (n) b.textContent = t('resetN', { n: N.nf(n) });
+    var c = $('fCount');
+    if (c) { c.hidden = !n; c.textContent = n ? N.nf(n) : ''; }
+    var cl = $('fClear');
+    if (cl) cl.disabled = !n;
   }
   // One badge per kind of price, with every component of the cheapest socket of that kind
   // (0,00 €/kWh alone would hide a fee per minute). Cheapest = what one hour costs at that
@@ -354,11 +363,10 @@
         if (c != null && (!best[k] || c < best[k].c)) best[k] = { c: c, v: pk[k] };
       });
     });
-    var badges = N.PRICE_KINDS.filter(function (k) { return best[k]; }).map(function (k) {
-      var lbl = k === 'opc' ? 'OPC ' : k === 'adhoc' ? 'Ad-hoc ' : k === 'direct' ? t('pks_direct') + ' ' : 'NAP ';
-      return el('span', { class: 'pbadge' + (k === 'opc' ? ' pbadge-opc' : '') }, lbl + N.priceText(best[k].v, 3));
-    });
-    return badges.length ? el('span', { class: 'price-line' }, badges) : null;
+    // One price on the card, named (the first kind there is: the operator fee when
+    // there is one), with every component; the other kinds are in the detail. Kinds are never compared.
+    var k = N.PRICE_KINDS.filter(function (x) { return best[x]; })[0];
+    return k ? t('pks_' + k) + ' ' + N.priceText(best[k].v, 3) : null;
   }
 
   function socketRow(s) {
@@ -369,22 +377,29 @@
     var row = el('span', { class: 'sockets', 'aria-hidden': 'true' }, list.slice(0, 24).map(function (p) { return N.status(p.status, false); }));
     return [row, el('b', null, t('freeOf', { a: free, n: list.length }))];
   }
+  // With "Perto de mim" on, the distance sits under the power: it's what you sort by.
+  function distTag(d) {
+    return here && d != null ? el('small', { class: 'dist' }, N.nf(d, d < 10 ? 1 : 0) + ' km') : null;
+  }
   function card(s, inLoc) {
     var open = openExt === s.ext, id = 'd-' + s.ext.replace(/[^\w-]/g, '_');
     var name = s.lc && (!s.name || s.name === s.ext) ? t('lcName', { s: t('life' + (s.lc === 'planned' ? 'Planned' : 'Construction')).toLowerCase() }) : (s.name && s.name !== s.ext ? s.name : s.ext);
     var btn = el('button', { type: 'button', 'aria-expanded': String(open), 'aria-controls': id, onclick: function () { toggle(s.ext); } },
       el('span', { class: 'nm' }, name),
-      el('span', { class: 'kw' }, s.kw ? N.nf(s.kw, 1) + ' kW' : '—', el('small', null, (s.slow && SL.small(STOPS[s.slow])) || t('upTo'))),
-      el('span', { class: 'where' }, [s.city, s.op].filter(Boolean).join(', '), here && s._d != null ? ' (' + t('km', { d: N.nf(s._d, s._d < 10 ? 1 : 0) }) + ')' : ''),
-      el('span', { class: 'line' }, socketRow(s), s.conns.map(function (c) { return el('span', { class: c === 'MCS' ? 'tag mcs' : 'tag' }, c); }),
+      el('span', { class: 'kw', title: t('upTo') }, s.kw ? N.nf(s.kw, 1) + ' kW' : '—', distTag(s._d), s.slow ? el('small', null, SL.small(STOPS[s.slow])) : null),
+      el('span', { class: 'where' }, [s.city, s.op].filter(Boolean).join(', ')),
+      el('span', { class: 'line' }, socketRow(s),
         s.slow ? SL.tag() : null,
         s.doubt ? el('span', { class: 'tag warn' }, t('dDoubt')) : null,
         s.loc_km ? el('span', { class: 'tag warn' }, t('dLoc')) : null),
-      cardPriceBadges(s));
+      // Plugs and prices: one quiet line of text.
+      el('span', { class: 'meta' }, [s.conns.join(', '), cardPriceBadges(s)].filter(Boolean).join(' · ')));
     var li = el('li', { class: 'site' + (open ? ' sel' : ''), 'data-ext': s.ext }, btn);
     if (open) li.appendChild(detail(s, id, inLoc));
     return li;
   }
+  // A price cell; an empty one ('—') is marked so the compact phone layout can drop it.
+  function prCell(lbl, v) { return el('td', { class: 'c-pr' + (v === '—' ? ' nil' : ''), 'data-lbl': lbl }, v); }
   function money(v) { return v == null || v === '' ? '—' : N.fee(v); }
   // A socket's operator fees. Points carry `fees`, the network model's MOBI.E
   // plans ({REGULAR: {flat: [..], energy: [..], time: [{eur, from, to}]},
@@ -578,10 +593,11 @@
           return el('li', null,
             el('p', { class: 'small muted' }, String(c.author || '?') + ' · ' + day(c.created_at)),
             el('p', { class: 'comment-text', lang: '' }, String(c.text || '')));
-        })) : el('p', { class: 'small muted' }, t('cmNone')),
+        })) : null,
         el('p', { class: 'small' }, ext(page, n > COMMENTS_SHOWN ? t('cmAll', { n: N.nf(n) }) : t('cmWrite'))),
-        el('p', { class: 'small muted' }, t('cmSrc')),
       ]);
+      // No comments yet: just the link, no heading.
+      if (!list.length) { var h = box.querySelector('h4'); if (h) h.remove(); box.classList.add('comments-empty'); }
       box.hidden = false;
     }).catch(function () { if (box.parentNode) box.parentNode.removeChild(box); });
     return box;
@@ -638,10 +654,14 @@
     var ll = s.lat + ',' + s.lon;
     d.appendChild(el('div', { class: 'actions actions-top' },
       el('a', { class: 'btn' + (slow && !slow.stay ? '' : ' primary'), href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ll), rel: 'noopener noreferrer', target: '_blank' }, t('directions')),
-      shareBtn(sharePath(s), s.name || s.ext, d),
-      el('button', { class: 'btn', type: 'button', onclick: function () { detailedAt(s); } }, t('mDetail')),
-      s.lc ? null : el('a', { class: 'btn', href: 'https://ohmigo.ocarroeletrico.com/', rel: 'noopener', target: '_blank' }, t('cost')),
-      el('a', { class: 'btn', href: osmHref(s), rel: 'noopener noreferrer', target: '_blank' }, t('seeOsm'))));
+      shareBtn(sharePath(s), s.name || s.ext, d)));
+    // The secondary ways out, as one quiet row of links.
+    d.appendChild(el('p', { class: 'linkrow small' },
+      el('button', { class: 'linkbtn', type: 'button', onclick: function () { detailedAt(s); } }, t('mDetail')),
+      s.lc ? null : el('a', { href: 'https://ohmigo.ocarroeletrico.com/', rel: 'noopener', target: '_blank' }, t('costShort')),
+      el('a', { href: osmHref(s), rel: 'noopener noreferrer', target: '_blank' }, 'OpenStreetMap')));
+    // Explanations go into the folded technical notes, not between the sockets and the rest.
+    var notes = [];
 
     if (s.olc) d.appendChild(el('p', { class: 'muted small' }, t(liveOn(s) ? 'olcLive' : 'olcNote', { s: olcName(s) })));
     if (s.lc) d.appendChild(el('p', { class: 'muted small' }, t('lcNote', { s: t('life' + (s.lc === 'planned' ? 'Planned' : 'Construction')).toLowerCase() })));
@@ -673,35 +693,36 @@
         (p.issues || []).forEach(function (k) { (issues[k] = issues[k] || []).push(N.sockId(p)); });
         return el('tr', null,
           el('th', { scope: 'row', class: 'l' }, el('code', null, N.sockId(p))),
-          el('td', { class: 'l', 'data-lbl': t('cPlug') }, String(p.connectors || '—').split('|').join(', ')),
-          el('td', { 'data-lbl': t('cKw') }, p.kw ? N.nf(p.kw, 1) : '—', p.kw_src === 'osm' ? el('small', { class: 'muted' }, ' (' + t('napKw', { kw: p.nap_kw == null ? '—' : N.nf(p.nap_kw, 1) }) + ')') : null),
-          anyUnit ? el('td', { 'data-lbl': t('cUnit') }, p.u != null ? unitLetter(p.u) : '—') : null,
-          el('td', { class: 'l', 'data-lbl': t('cState') }, N.status(p.status), p.status === 'available' ? unitNote(p) : null),
-          el('td', { 'data-lbl': t('cKwh') }, only ? N.fee(p.nap) : nf ? money(nf.kwh) : values(fp && fp.energy)),
-          el('td', { 'data-lbl': t('cMin') }, nf ? money(nf.min) : tiers(fp && fp.time)),
-          el('td', { 'data-lbl': t('cFlat') }, nf ? money(nf.flat) : values(fp && fp.flat)),
-          anyAdhoc ? el('td', { 'data-lbl': t('cAdhoc') }, pk.adhoc ? N.priceText(pk.adhoc, 3) : '—') : null);
+          el('td', { class: 'l c-plug', 'data-lbl': t('cPlug') }, String(p.connectors || '—').split('|').join(', ')),
+          el('td', { class: 'c-kw', 'data-lbl': t('cKw') }, p.kw ? N.nf(p.kw, 1) + ' kW' : '—', p.kw_src === 'osm' ? el('small', { class: 'muted' }, ' (' + t('napKw', { kw: p.nap_kw == null ? '—' : N.nf(p.nap_kw, 1) }) + ')') : null),
+          anyUnit ? el('td', { class: 'c-unit', 'data-lbl': t('cUnit') }, p.u != null ? unitLetter(p.u) : '—') : null,
+          el('td', { class: 'l c-st', 'data-lbl': t('cState') }, N.status(p.status), p.status === 'available' ? unitNote(p) : null),
+          prCell(t('cKwh'), only ? N.fee(p.nap) : nf ? money(nf.kwh) : values(fp && fp.energy)),
+          prCell(t('cMin'), nf ? money(nf.min) : tiers(fp && fp.time)),
+          prCell(t('cFlat'), nf ? money(nf.flat) : values(fp && fp.flat)),
+          anyAdhoc ? prCell(t('cAdhoc'), pk.adhoc ? N.priceText(pk.adhoc, 3) : '—') : null);
       });
       d.appendChild(el('div', { class: 'sock-scope scroll', tabindex: '0', role: 'group', 'aria-label': t('dSockets') },
         el('table', { class: 'sock-table' }, el('caption', null, t('dSockets')),
           el('thead', null, el('tr', null, ['cId', 'cPlug', 'cKw'].concat(anyUnit ? ['cUnit'] : [], ['cState', 'cKwh', 'cMin', 'cFlat'], anyAdhoc ? ['cAdhoc'] : []).map(function (k) {
             return el('th', { scope: 'col', class: k === 'cId' || k === 'cPlug' || k === 'cState' ? 'l' : null }, t(k)); }))),
           el('tbody', null, rows))));
+      d.appendChild(el('p', { class: 'small muted vatnote' }, t('noVat')));
       if (anyUnit) {
         d.appendChild(el('p', { class: 'small muted' }, t('unitTip')));
         var busyUnit = Object.keys(byUnit).some(function (u) { return byUnit[u].some(function (q) { return q.status === 'charging'; }); });
         var freeUnits = Object.keys(byUnit).filter(function (u) { return byUnit[u].every(function (q) { return q.status === 'available'; }); });
         if (busyUnit && freeUnits.length) d.appendChild(el('p', { class: 'small' }, t('unitPick', { ids: freeUnits.map(function (u) { return unitLetter(+u) + ' (' + byUnit[u].map(N.sockId).join(', ') + ')'; }).join('; ') })));
       }
-      if (mobie) d.appendChild(el('p', { class: 'small muted' }, t('feeNote')));
-      if (anyAdhoc) d.appendChild(el('p', { class: 'small muted' }, t('adhocNote')));
-      if (direct) d.appendChild(el('p', { class: 'small muted' }, t('directNote')));
-      if (napFee.length) d.appendChild(el('p', { class: 'small muted' }, t('napFeeNote', { ids: napFee.join(', ') })));
-      if (osmKw) d.appendChild(el('p', { class: 'small muted' }, t('kwOsmNote')));
-      Object.keys(issues).forEach(function (k) { d.appendChild(el('p', { class: 'small muted' }, t('issue_' + k, { ids: issues[k].join(', ') }))); });
+      if (mobie) notes.push(t('feeNote'));
+      if (anyAdhoc) notes.push(t('adhocNote'));
+      if (direct) notes.push(t('directNote'));
+      if (napFee.length) notes.push(t('napFeeNote', { ids: napFee.join(', ') }));
+      if (osmKw) notes.push(t('kwOsmNote'));
+      Object.keys(issues).forEach(function (k) { notes.push(t('issue_' + k, { ids: issues[k].join(', ') })); });
     }
 
-    if (P && !s.lc && window.NAP_USO) { var uso = window.NAP_USO.section(s, pts(s)); if (uso) d.appendChild(uso); }
+    if (P && !s.lc && window.NAP_USO) { var uso = window.NAP_USO.section(s, pts(s)); if (uso) d.appendChild(foldUso(uso, s.ext)); }
     if (!s.lc || s.ph || s.oop) d.appendChild(sitePhotos(s));
     if (!inLoc && locOf(s)) d.appendChild(locPhotoBox(locOf(s), true));
     if (s.oop && !s.lc) d.appendChild(comments(s));
@@ -731,6 +752,7 @@
     if (s.loc_km) N.add(dl, [el('dt', null, t('dLoc')), el('dd', null, t('locWarn', { d: N.nf(s.loc_km, s.loc_km < 10 ? 1 : 0) }))]);
     d.appendChild(el('details', { class: 'detail-meta' },
       el('summary', null, t('techMeta')),
+      notes.map(function (n) { return el('p', { class: 'small muted' }, n); }),
       dl,
       s.mdl ? el('p', { class: 'small muted' }, t('mSrc', { who: 'Alexandre Moleiro' }), ' ',
         el('a', { href: MODELS_DOC, rel: 'noopener noreferrer', target: '_blank' }, t('mSrcLink'))) : null));
@@ -739,6 +761,15 @@
   // The same /posto-<id>.html link as the address bar (syncOpen), for whoever
   // looks for a button: the phone's share sheet when there is one, else the
   // clipboard, else the link shown to copy by hand.
+  // "Uso ao longo do tempo" is folded: the charts are there for whoever wants them.
+  // Open or closed survives the detail being redrawn (live status, language).
+  var usoOpen = {};
+  function foldUso(uso, key) {
+    var f = el('details', { class: 'fold-uso' }, el('summary', null, t('usoTitle')), uso);
+    if (usoOpen[key]) f.open = true;
+    f.addEventListener('toggle', function () { usoOpen[key] = f.open; });
+    return f;
+  }
   function shareBtn(path, title, d) {
     if (!path) return null;
     var url = location.origin + path;
@@ -901,18 +932,24 @@
     var L = LOCS[x.loc], open = openLoc === x.loc, id = 'l-' + x.loc.replace(/[^\w-]/g, '_'), zs = zones(x);
     var kw = Math.max.apply(null, x.sites.map(function (s) { return s.kw || 0; }));
     var ops = Array.from(new Set(x.sites.map(function (s) { return s.op; }).filter(Boolean)));
-    var d0 = x.sites[0]._d;
+    var d0 = here ? Math.min.apply(null, x.sites.map(function (s) { return s._d; })) : null;
     var btn = el('button', { type: 'button', 'aria-expanded': String(open), 'aria-controls': id, onclick: function () { openLoc = open ? null : x.loc; keepAt('.site.loc[data-loc="' + cssId(x.loc) + '"]', render); } },
       el('span', { class: 'nm' }, locName(L)),
-      el('span', { class: 'kw' }, kw ? N.nf(kw, 1) + ' kW' : '—', el('small', null, t('upTo'))),
-      el('span', { class: 'where' }, [L.n ? L.c : null, ops.join(' · ')].filter(Boolean).join(', '), here && d0 != null ? ' (' + t('km', { d: N.nf(d0, d0 < 10 ? 1 : 0) }) + ')' : ''),
+      el('span', { class: 'kw', title: t('upTo') }, kw ? N.nf(kw, 1) + ' kW' : '—', distTag(d0)),
+      // With a row per zone the zones name their operators: the town alone, not the list again.
+      el('span', { class: 'where' }, [L.n ? L.c : null, zs.length > 1 ? null : ops.join(' · ')].filter(Boolean).join(', ')),
       zs.map(function (z) { var lb = zoneLabel(z[0], z[1], L); return el('span', { class: 'line zone' }, lb ? el('span', { class: 'zn' }, lb) : null, zoneRow(z[1])); }),
-      el('span', { class: 'line' }, el('span', { class: 'tag' }, L.z ? t('locHub', { z: zs.length }) : t('locSa')),
-        x.sites.every(function (s) { return s.slow; }) ? SL.tag() : null,
+      el('span', { class: 'line' }, x.sites.every(function (s) { return s.slow; }) ? SL.tag() : null,
         el('span', { class: 'more' }, t(open ? 'locHide' : 'locShow', { n: x.sites.length }))));
     var li = el('li', { class: 'site loc' + (open ? ' sel' : ''), 'data-loc': x.loc }, btn);
     if (open) {
       var d = el('div', { class: 'detail', id: id });
+      var ll = L.lat + ',' + L.lon;
+      // Directions first: the reason most people open a location.
+      d.appendChild(el('div', { class: 'actions actions-top' },
+        el('a', { class: 'btn primary', href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ll), rel: 'noopener noreferrer', target: '_blank' }, t('directions')),
+        /^(node|way|relation)\/\d+$/.test(L.osm || '') ? el('a', { class: 'btn', href: 'https://www.openstreetmap.org/' + L.osm, rel: 'noopener noreferrer', target: '_blank' }, t('loSee')) : null,
+        shareBtn(locPath(x.loc), locName(L), d)));
       locOps(d, x);
       d.appendChild(locPhotoBox(x.loc, false));
       // Station areas under their label; the hub's loose sites together, last.
@@ -929,11 +966,6 @@
       if (L.st) d.appendChild(el('p', { class: 'small muted' }, t('locStalls', { n: L.st })));
       if (P && window.NAP_USO) { var uso = window.NAP_USO.locSection(x.loc, x.sites, pts); if (uso) d.appendChild(uso); }
       locNear(d, x, L);
-      var ll = L.lat + ',' + L.lon;
-      d.appendChild(el('div', { class: 'actions' },
-        el('a', { class: 'btn primary', href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ll), rel: 'noopener noreferrer', target: '_blank' }, t('directions')),
-        /^(node|way|relation)\/\d+$/.test(L.osm || '') ? el('a', { class: 'btn', href: 'https://www.openstreetmap.org/' + L.osm, rel: 'noopener noreferrer', target: '_blank' }, t('loSee')) : null,
-        shareBtn(locPath(x.loc), locName(L), d)));
       li.appendChild(d);
     }
     return li;
@@ -1035,7 +1067,7 @@
       el('b', null, s.kw ? N.nf(s.kw, 1) + ' kW' : '—')));
     if (s.slow) box.appendChild(el('p', { class: 'slowline' }, SL.tag(), ' ', t('slSheet')));
     var pb = cardPriceBadges(s);
-    if (pb) box.appendChild(pb);
+    if (pb) box.appendChild(el('p', { class: 'small muted' }, pb));
     box.appendChild(el('div', { class: 'actions' },
       el('button', { type: 'button', class: 'btn primary', onclick: function () { hideSheet(); openExt = null; setView('list', true); toggle(s.ext, true); } }, t('seeDetail')),
       el('a', { class: 'btn', href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ll), rel: 'noopener noreferrer', target: '_blank' }, t('directions'))));
@@ -1083,6 +1115,7 @@
     var n = listed.length;
     $('count').textContent = n ? t(n === 1 ? 'count1' : 'countN', { n: N.nf(n) }) + (byMap() ? t('inView') : '') + (here ? t('countNear') : '') : t('none');
     $('allRes').hidden = !byMap();
+    if ($('fApply')) $('fApply').textContent = n ? t('fApply', { n: t(n === 1 ? 'count1' : 'countN', { n: N.nf(n) }) }) : t('fApplyNone');
     if ($('useArea')) $('useArea').hidden = !(dirty && here && !mapArea);
     updateReset();
     var ul = N.clear($('sites')), its = items(listed);
@@ -1489,10 +1522,12 @@
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
   }
   function setView(v, silent) {
-    var map = v === 'map', wasMap = !$('mapbox').hidden;
+    var map = v === 'map', wasMap = !$('mapbox').hidden, had = document.activeElement;
     if (!map) hideSheet();
     $('mapbox').hidden = !map; $('results').hidden = map;
     $('vMap').setAttribute('aria-pressed', String(map)); $('vList').setAttribute('aria-pressed', String(!map));
+    // Phones show only the button for the other view: move focus to it if it was on the one now hidden.
+    if ((had === $('vMap') || had === $('vList')) && !had.getClientRects().length) (map ? $('vList') : $('vMap')).focus();
     if (map) drawMap();
     else if (!silent && wasMap) {
       if (openExt) {
@@ -1642,6 +1677,16 @@
       }, function () { if (gs) { gs.textContent = t('geoFail'); gs.hidden = false; } }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
     });
     $('moreBtn').addEventListener('click', function () { shown += PAGE; render(); });
+    // Filters live in a bottom sheet (a modal <dialog>): the results update behind it
+    // as you pick, and the footer says how many you'll see.
+    var sheet = $('fSheet');
+    $('fClear').addEventListener('click', function () { $('reset').click(); });
+    if (sheet && typeof sheet.showModal === 'function') {
+      $('fOpen').addEventListener('click', function () { sheet.showModal(); });
+      $('fClose').addEventListener('click', function () { sheet.close(); });
+      $('fApply').addEventListener('click', function () { sheet.close(); });
+      sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
+    } else if (sheet) { sheet.setAttribute('open', ''); $('fOpen').hidden = true; }
     $('vList').addEventListener('click', function () { setView('list'); });
     $('vMap').addEventListener('click', function () { setView('map'); });
     N.onLang(function () { if (gl) gl.theme(dark(), N.lang()); gridShow(grid); if (S.length) { options(); legend(); render(); if (P) N.liveNote($('live'), liveRes, snapshot); } });
@@ -1670,7 +1715,7 @@
       P = r[0].points; snapshot = r[1].snapshot;
       ((r[1].motorway || {}).stops || []).forEach(function (x) { STOPS[x.id] = x; });
       index();
-      render();
+      filter();
       return N.fetchLive(P);
     }).then(function (res) {
       liveRes = res;

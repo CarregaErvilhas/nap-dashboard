@@ -602,3 +602,173 @@ table.conc { margin-top: 14px; }
 .mwt td:nth-child(4) { min-width: 13em; }
 .mwt .shield { background: var(--sign); color: var(--sign-fg); border-color: var(--sign); font-size: .8125rem; }
 .mwt .bad { color: var(--slow); font-weight: 800; }
+
+/* ==== Design system (v2) ====================================================
+   One accent (--ink) for actions and the current choice; everything else is
+   neutral. Three control roles: primary (filled accent: the page's one main
+   action), secondary (tonal: neutral fill, no border), toggle/chip (thin
+   outline; pressed = filled ink). Surfaces: cards on --card with a hairline
+   --line border and a soft shadow; no coloured badges. Status colours (--s-*)
+   are kept: they carry meaning, always with shape and text. */
+:root { --r: 12px; --shadow: 0 1px 2px rgb(20 32 58 / .06), 0 1px 1px rgb(20 32 58 / .04); --tabbar: 64px;
+  --step-3: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem); --step-2: 1.35rem; }
+:root[data-vision="hc"] { --shadow: none; }
+
+/* Controls */
+.btn { border: 1px solid transparent; background: var(--bg-alt); font-weight: 700; }
+.btn:hover { border-color: var(--ctl-line); }
+.btn.sm { min-height: 40px; }
+@media (pointer: coarse) { .btn.sm { min-height: 44px; } }
+.chips .btn, .seg .btn, .btn[aria-pressed] { background: transparent; border-color: var(--line); }
+.btn[aria-pressed="true"], .chips .btn[aria-pressed="true"], .seg .btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.btn.icon { min-width: 44px; padding: 0; justify-content: center; background: transparent; }
+.btn.icon svg { display: block; }
+:root[data-vision="hc"] .btn { border-color: var(--ctl-line); }
+
+/* Surfaces */
+.card, .site, .kpis li, details.ms { border-color: var(--line); box-shadow: var(--shadow); }
+.site.sel { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.note { background: transparent; padding: 0; }
+.pbadge, .pbadge-opc { background: transparent; border-color: var(--line); color: var(--muted); font-weight: 700; }
+.tag, .tag.mcs { border-color: var(--line); background: transparent; color: var(--muted); }
+.tag.warn { color: var(--fg); }
+
+/* Top bar: brand, desktop nav, one settings button. */
+.top { border-bottom-color: var(--line); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); }
+.nav a { min-height: 40px; color: var(--muted); }
+.nav a[aria-current="page"] { background: var(--ink-soft); color: var(--ink-strong); }
+.menu-panel { border-color: var(--line); }
+
+/* Phones: a bottom tab bar, one tap to any page. */
+.tabbar { display: none; }
+@media (max-width: 759px) {
+  .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+    background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: var(--tabbar);
+    color: var(--muted); text-decoration: none; font-size: .75rem; font-weight: 700; }
+  .tabbar a[aria-current="page"] { color: var(--ink); }
+  .tabbar a[aria-current="page"] svg { background: var(--ink-soft); border-radius: 999px; padding: 2px 14px; width: 52px; box-sizing: content-box; }
+  body { padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom)); }
+  .install-bar { bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 8px); }
+}
+
+/* Procurar: search first. */
+.hero.compact { padding: 20px 0 12px; }
+@media (max-width: 759px) { .hero.compact { padding: 12px 0 8px; } .hero.compact h1 { font-size: 1.35rem; } }
+.searchbar { margin: 0; }
+.searchbar .searchrow { grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+.searchbar input[type="search"] { border-color: var(--line); box-shadow: var(--shadow); }
+.searchbar .chips-wrap { margin-top: 10px; }
+@media (max-width: 759px) {
+  .searchbar .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; }
+  .searchbar .chips::-webkit-scrollbar { display: none; }
+  .searchbar .chips li { flex: none; }
+}
+.searchbar .filter-actions { margin-top: 4px; }
+.livenote { color: var(--muted); font-size: var(--step--1); margin: 8px 0 0; }
+.count { font-size: var(--step-0); color: var(--muted); }
+.site .nm { font-size: 1rem; }
+.site .kw { font-size: 1.15rem; }
+@media (pointer: fine) { .maptools .btn.sm { min-height: 36px; padding: 2px 10px; } }
+.counthead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
+.counthead .count { margin: 0; }
+.livenote::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--s-available); margin-right: 6px; vertical-align: middle; }
+.livenote { margin: 0; }
+.searchbar .morefilters summary { min-height: 40px; color: var(--ink); }
+.viewswitch { margin: 12px 0 8px; }
+@media (max-width: 759px) {
+  .find-hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .find-hero { padding: 12px 0 0; }
+  .searchbar #near { padding-inline: 14px; }
+}
+.livenote:not(.fresh)::before { display: none; }
+.livedet, .livedet > summary { display: inline; }
+.livedet > summary { cursor: pointer; list-style: none; text-decoration: underline dotted; text-underline-offset: 3px; }
+.livedet > summary::-webkit-details-marker { display: none; }
+.vatnote { margin: 6px 0 0; }
+/* Phones: the KPI tiles keep the label and the number; the footnote lines stay on wider screens. */
+@media (max-width: 759px) { .kpis .s { display: none; } .kpis li { padding: 12px; } .hero p { font-size: var(--step--1); } }
+
+/* Filters: one "Filtros" chip opens a sheet (bottom sheet on phones, dialog on desktop). */
+.fopen svg { flex: none; }
+.fcount { background: var(--ink); color: var(--on-ink); border-radius: 999px; min-width: 20px; height: 20px; padding: 0 6px; font-size: .75rem; display: inline-flex; align-items: center; justify-content: center; }
+.sheet { border: 0; padding: 0; background: var(--card); color: var(--fg); border-radius: 16px; width: min(560px, calc(100vw - 32px)); max-height: min(86vh, 760px); box-shadow: 0 20px 50px rgb(20 32 58 / .3); }
+.sheet[open] { display: flex; flex-direction: column; }
+.sheet::backdrop { background: rgb(10 16 30 / .45); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 8px 20px; border-bottom: 1px solid var(--line); }
+.sheet-head h2 { font-size: var(--step-1); }
+.sheet-head .btn.icon { font-size: 1.6rem; line-height: 1; font-weight: 400; }
+.sheet-body { overflow-y: auto; padding: 8px 20px 16px; flex: 1 1 auto; }
+.sheet-h { font-size: var(--step--1); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 14px 0 8px; }
+.sheet-fields { display: grid; gap: 8px; }
+.sheet .mshelp { margin: 0; padding: 0 14px 12px; }
+.sheet-foot { display: flex; gap: 8px; justify-content: space-between; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.sheet-foot .btn.primary { flex: 1 1 auto; justify-content: center; }
+.sheet-foot .btn:disabled { opacity: .45; cursor: default; }
+@media (max-width: 759px) {
+  .sheet { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 16px 16px 0 0; max-height: 88vh; }
+}
+
+/* Phones: one floating button switches list <-> map (shows the view you are not on). */
+@media (max-width: 979px) {
+  .viewswitch.fab { position: fixed; z-index: 34; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); margin: 0; }
+  .viewswitch.fab .btn[aria-pressed="true"] { display: none; }
+  .viewswitch.fab .btn { background: var(--fg); color: var(--bg); border-color: var(--fg); box-shadow: 0 6px 18px rgb(10 16 30 / .3); padding-inline: 22px; min-height: 48px; }
+  .viewswitch.fab #vMap::before { content: ""; width: 18px; height: 18px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .viewswitch.fab #vList::before { content: "☰"; font-size: 1rem; }
+}
+@media (max-width: 759px) { .viewswitch.fab { bottom: calc(var(--tabbar) + 14px + env(safe-area-inset-bottom)); } }
+a.btn { text-decoration: none; }
+a.btn:hover { color: inherit; }
+a.btn.primary:hover { color: var(--on-ink); }
+@media (max-width: 759px) {
+  /* Map on phones: tools in one sideways-scrolling row, so the map gets the height. */
+  .maptools { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 0 4px 2px; }
+  .maptools::-webkit-scrollbar { display: none; }
+  .maptools .btn { flex: none; }
+}
+.searchbar .chips-wrap::before { display: none; }
+.searchbar .chips-wrap::after { background: linear-gradient(to left, var(--bg), transparent); right: -16px; }
+/* Filtros sits beside the chip row (which scrolls on phones), so it never scrolls away. */
+.chiprow { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.chiprow .fopen { flex: none; }
+.chiprow .chips-wrap { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+@media (max-width: 759px) { .searchbar .chiprow .chips { margin: 0 -16px 0 0; padding: 0 16px 2px 0; } }
+.counthead { margin-top: 14px; }
+.site .kw .dist { display: block; font-size: var(--step--1); font-weight: 800; color: var(--ink); }
+.site .line > .more { margin: 0 0 0 auto; display: inline; color: var(--ink); font-weight: 700; }
+
+/* ==== Less on screen: progressive disclosure =================================
+   What you need to decide is visible; explanations, charts and fine print are
+   one tap away (folded), never between the sockets and the actions. */
+.linkrow { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: -4px 0 12px; }
+.linkrow a, .linkrow .linkbtn { color: var(--ink); font-weight: 700; text-decoration: none; }
+.linkbtn { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.site .meta { grid-column: 1 / -1; color: var(--muted); font-size: var(--step--1); margin-top: 2px; }
+/* Sockets on phones: one compact block each (status, plug, kW; then only the prices that exist). */
+@container (max-width: 600px) {
+  .sock-table tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 10px 12px; }
+  .sock-table tbody th { width: 100%; border: 0; margin: 0; padding: 0; font-size: .75rem; color: var(--muted); }
+  .sock-table tbody th code { background: none; padding: 0; }
+  .sock-table tbody td { display: inline-flex; width: auto; border: 0; padding: 0; text-align: left; gap: 4px; }
+  .sock-table tbody td[data-lbl]::before { content: none; }
+  .sock-table tbody td.c-st { order: -1; }
+  .sock-table tbody td.c-pr { font-size: var(--step--1); color: var(--muted); }
+  .sock-table tbody td.c-pr::before { content: attr(data-lbl); font-weight: 400; }
+  .sock-table tbody td.nil { display: none; }
+}
+.fold-uso { margin-top: 14px; border-top: 1px solid var(--line); }
+.fold-uso > summary { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; }
+.fold-uso > .uso > h4:first-child { display: none; }
+.comments-empty { margin-top: 8px; }
+.detail-meta { border-color: var(--line); background: transparent; }
+/* Footer: links and one credit line; the fine print is folded. */
+.foot-credit { margin: 10px 0; }
+.foot-more > summary { cursor: pointer; font-weight: 700; min-height: 40px; display: inline-flex; align-items: center; color: var(--ink); }
+/* The install banner sits where the floating Mapa/Lista button is: lift the button above it while it shows. */
+@media (max-width: 759px) { body:has(#install-bar:not([hidden])) .viewswitch.fab { bottom: calc(var(--tabbar) + 96px + env(safe-area-inset-bottom)); } }
+@media (min-width: 760px) and (max-width: 979px) { body:has(#install-bar:not([hidden])) .viewswitch.fab { bottom: calc(100px + env(safe-area-inset-bottom)); } }
+.livedet > span { margin-left: .35em; }

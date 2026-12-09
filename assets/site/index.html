@@ -9,55 +9,66 @@
 <body>
 <!--CHROME:header-->
 <main id="main" class="wrap">
-  <div class="hero">
+  <div class="hero compact find-hero">
     <h1 data-i18n="findH1">Onde carregar, e se está livre agora</h1>
-    <p data-i18n="findLead">Todos os postos públicos de Portugal, com o estado que o operador declara, a potência, as tomadas e como se paga.</p>
   </div>
-  <form id="search" role="search" class="card" autocomplete="off">
+  <form id="search" role="search" class="searchbar" autocomplete="off">
     <div class="searchrow">
-      <label class="field" for="q"><span data-i18n="qLabel">Localidade, operador, nome ou código do posto</span>
-        <input type="search" id="q" name="q" enterkeyhint="search" data-i18n-ph="qPh" placeholder="Ex.: Coimbra, Ionity, LSB-00123"></label>
+      <label class="field" for="q"><span class="sr" data-i18n="qLabel">Localidade, operador, nome ou código do posto</span>
+        <input type="search" id="q" name="q" enterkeyhint="search" data-i18n-ph="qPh" placeholder="Localidade, operador ou código"></label>
       <button class="btn primary" type="button" id="near" data-i18n="near">Perto de mim</button>
     </div>
+    <div class="chiprow">
+      <button class="btn sm fopen" type="button" id="fOpen" aria-haspopup="dialog" aria-controls="fSheet"><svg aria-hidden="true" width="18" height="18"><use href="#i-explore"/></svg><span data-i18n="filters">Filtros</span> <span class="fcount" id="fCount" hidden></span></button>
     <div class="chips-wrap" id="chipsWrap">
       <ul class="chips" aria-label="Filtros rápidos" data-i18n-label="quick">
-        <li><button class="btn sm" type="button" aria-pressed="true" data-f="group" data-i18n="fGroup" data-i18n-title="fGroupTitle" title="Os postos no mesmo sítio (um centro comercial, uma área de serviço, uma estação de carregamento) aparecem num só cartão.">Juntar por local</button></li>
         <li><button class="btn sm" type="button" aria-pressed="false" data-f="free" data-i18n="fFree">Livre agora</button></li>
-        <li><button class="btn sm" type="button" aria-pressed="false" data-f="fast" data-i18n="fFast">Rápido (50 kW ou mais)</button></li>
-        <li><button class="btn sm" type="button" aria-pressed="false" data-f="ultra" data-i18n="fUltra">Ultra (150 kW ou mais)</button></li>
+        <li><button class="btn sm" type="button" aria-pressed="false" data-f="fast" data-i18n="fFast">50 kW+</button></li>
+        <li><button class="btn sm" type="button" aria-pressed="false" data-f="ultra" data-i18n="fUltra">150 kW+</button></li>
         <li id="fMcsLi" hidden><button class="btn sm mcs" type="button" aria-pressed="false" data-f="mcs" data-i18n="fMcs" data-i18n-title="fMcsTitle" title="Megawatt Charging System: a ficha dos veículos pesados elétricos (camiões e autocarros), até 3,75 MW. Mostra também os locais ainda em construção.">MCS (pesados)</button></li>
-        <li><button class="btn sm" type="button" aria-pressed="false" data-f="card" data-i18n="fCard">Paga com cartão bancário</button></li>
-        <li><button class="btn sm" type="button" aria-pressed="false" data-f="wc" data-i18n="fWc" data-i18n-title="fWcTitle" title="Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.">Acessível em cadeira de rodas</button></li>
+        <li><button class="btn sm" type="button" aria-pressed="false" data-f="card" data-i18n="fCard">Cartão bancário</button></li>
+        <li><button class="btn sm" type="button" aria-pressed="false" data-f="wc" data-i18n="fWc" data-i18n-title="fWcTitle" title="Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.">Acessível</button></li>
+        <li><button class="btn sm" type="button" id="reset" hidden data-i18n="reset">Limpar filtros</button></li>
       </ul>
+    </div>
     </div>
     <p class="small muted" id="wcHelp" hidden data-i18n="fWcTitle">Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.</p>
     <p class="small muted" id="geoStatus" role="status" hidden></p>
-    <div class="filter-actions">
-      <details class="morefilters">
-        <summary data-i18n="more">Mais filtros</summary>
-        <div class="grid three">
+    <dialog class="sheet" id="fSheet" closedby="any" aria-labelledby="fSheetH">
+      <div class="sheet-head">
+        <h2 id="fSheetH" data-i18n="filters">Filtros</h2>
+        <button class="btn icon" type="button" id="fClose" aria-label="Fechar" data-i18n-label="close">×</button>
+      </div>
+      <div class="sheet-body">
+        <h3 class="sheet-h" data-i18n="view">Vista</h3>
+        <div class="seg"><button class="btn sm" type="button" aria-pressed="true" data-f="group" data-i18n="fGroup" data-i18n-title="fGroupTitle" title="Os postos no mesmo sítio (um centro comercial, uma área de serviço, uma estação de carregamento) aparecem num só cartão.">Juntar por local</button></div>
+        <h3 class="sheet-h" data-i18n="more">Mais filtros</h3>
+        <div class="sheet-fields">
           <div class="field"><details class="ms" id="fConn"><summary><span data-i18n="conn">Tomada</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
           <div class="field"><details class="ms" id="fOp"><summary><span data-i18n="op">Operador</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
           <div class="field"><details class="ms" id="fRegion"><summary><span data-i18n="region">Região</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
-          <div class="field"><details class="ms" id="fDcv"><summary><span data-i18n="dcv">Tensão DC</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
-          <div class="field"><details class="ms" id="fLife"><summary><span data-i18n="life">Estado do posto</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
+          <div class="field"><details class="ms" id="fDcv"><summary><span data-i18n="dcv">Tensão DC</span> <small class="msn"></small></summary><div class="msbody"></div><p class="small muted mshelp" data-i18n="dcvHelp">Tensão máxima declarada nos conectores DC do posto. Acima de 500 V é onde um carro de 800 V carrega à potência máxima; um carro de 400 V carrega em qualquer um.</p></details></div>
+          <div class="field"><details class="ms" id="fLife"><summary><span data-i18n="life">Estado do posto</span> <small class="msn"></small></summary><div class="msbody"></div><p class="small muted mshelp" data-i18n="lifeHelp">Por omissão só aparecem postos em funcionamento. Os postos em construção ou planeados vêm do OpenStreetMap: ainda não estão no NAP, por isso não têm estado, tomadas nem preços.</p></details></div>
         </div>
-        <p class="small muted" data-i18n="dcvHelp">Tensão máxima declarada nos conectores DC do posto. Acima de 500 V é onde um carro de 800 V carrega à potência máxima; um carro de 400 V carrega em qualquer um.</p>
-        <p class="small muted" data-i18n="lifeHelp">Por omissão só aparecem postos em funcionamento. Os postos em construção ou planeados vêm do OpenStreetMap: ainda não estão no NAP, por isso não têm estado, tomadas nem preços.</p>
-      </details>
-      <button class="btn sm" type="button" id="reset" hidden data-i18n="reset">Limpar filtros</button>
-    </div>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn" type="button" id="fClear" data-i18n="reset">Limpar filtros</button>
+        <button class="btn primary" type="button" id="fApply" data-i18n="fApply0">Ver resultados</button>
+      </div>
+    </dialog>
   </form>
-  <p class="note" id="live" role="status" data-i18n="loading">A carregar…</p>
   <p class="note" id="postoMiss" role="status" hidden></p>
 
-  <div class="viewswitch" role="group" aria-label="Vista" data-i18n-label="view">
+  <div class="viewswitch fab" role="group" aria-label="Vista" data-i18n-label="view">
     <button class="btn sm" type="button" id="vList" aria-pressed="true" data-i18n="vList">Lista</button>
     <button class="btn sm" type="button" id="vMap" aria-pressed="false" data-i18n="vMap">Mapa</button>
   </div>
+  <div class="counthead">
+    <h2 class="count" id="count" aria-live="polite" data-i18n="loading">A carregar…</h2>
+    <p class="livenote" id="live" role="status" data-i18n="loading">A carregar…</p>
+  </div>
   <div class="findlayout">
     <section class="results" id="results" aria-labelledby="count">
-      <h2 class="count" id="count" aria-live="polite" data-i18n="loading">A carregar…</h2>
       <button class="btn sm" type="button" id="allRes" hidden data-i18n="allRes">Mostrar todos os resultados</button>
       <ul class="sites" id="sites"></ul>
       <button class="btn more" type="button" id="moreBtn" hidden data-i18n="showMore">Mostrar mais</button>
@@ -79,7 +90,7 @@
       <div class="mapgl" id="mapgl" hidden></div>
       <button class="btn sm primary map-area-btn" type="button" id="useArea" hidden data-i18n="useArea">Pesquisar nesta área</button>
       <div class="mapsheet" id="mapSheet" role="region" aria-label="Resumo do posto" data-i18n-label="mapSheetAria" hidden></div>
-      <p class="small muted" id="mapDesc" data-i18n="mapDesc">O mapa mostra os mesmos postos da lista. Toca num ponto para o abrir na lista; a lista tem toda a informação. Com «Juntar por local», cada local é um círculo com o número de tomadas e o estado delas à volta; aproxima para ver os postos.</p>
+      <p class="sr" id="mapDesc" data-i18n="mapDesc">O mapa mostra os mesmos postos da lista. Toca num ponto para o abrir na lista; a lista tem toda a informação. Com «Juntar por local», cada local é um círculo com o número de tomadas e o estado delas à volta; aproxima para ver os postos.</p>
       <ul class="legend" id="legend"></ul>
       <div class="gridlegend" id="gridLegend" hidden></div>
     </section>

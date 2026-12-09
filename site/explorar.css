@@ -100,3 +100,20 @@
 
 /* MCS (veículos pesados) em destaque na lista das fichas. */
 .xrow.mcs .lb { color: var(--ink-strong); font-weight: 800; }
+/* "Filtros" in the sticky bar jumps to the lists, which are the filters; land below the bar. */
+#hDims { scroll-margin-top: 200px; }
+.xbar .fopen { text-decoration: none; color: var(--fg); }
+/* Phones: the sticky bar stays short so it doesn't cover the page: no "Medir por"
+   label, Filtros beside the summary, active filters in one sideways row. */
+@media (max-width: 759px) {
+  .xbar { gap: 4px; border-bottom-color: var(--line); }
+  .xbar-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .xbar-row:last-child { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .xbar-row:last-child::-webkit-scrollbar { display: none; }
+  .xbar-row:last-child > * { flex: none; }
+  .xsel { font-size: var(--step--1); font-weight: 700; white-space: nowrap; }
+  .xchips { flex-wrap: nowrap; max-height: none; overflow: visible; }
+  .xchip { min-height: 36px; white-space: nowrap; }
+  #reset { margin-left: 0; }
+  #hDims { scroll-margin-top: 150px; }
+}
