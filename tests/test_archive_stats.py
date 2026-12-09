@@ -425,6 +425,20 @@ class SitesAtTest(unittest.TestCase):
         lat = {k: la for k, la, *_ in r['sites']}
         self.assertEqual(lat['N'], 39.0)
 
+    def test_bulk_arrival_without_operator_stays_one_block(self):
+        # Três locais chegam sem operador; o NAP publica-o depois num deles.
+        # O que o publicou e os deduzidos pelo EVSE contam no mesmo bloco.
+        T = lambda d: dt.datetime(2025, 1, 1, tzinfo=dt.timezone.utc) + dt.timedelta(days=d)
+        loc = {'lat': '38.7', 'lon': '-9.1'}
+        cont = json.dumps(dict(loc, operatorId='CONT', operatorName='Cont'))
+        rows = [(T(0), 'D', 'added', cont)]                                           # dador
+        rows += [(T(310), 'C%d' % i, 'added', json.dumps(loc)) for i in range(3)]
+        rows += [(T(320), 'C0', 'added', cont)]
+        points = [(T(0), 'D/1', 'added', 'PT*CNT*E0*1')]
+        points += [(T(310), 'C%d/1' % i, 'added', 'PT*CNT*E%d*1' % (i + 1)) for i in range(3)]
+        r = self.run_sites_at(rows, points, days=150, bulk_min=3)
+        self.assertEqual(r['bulk'], [{'day': '2025-11-07', 'op': 'Cont', 'n': 3}])
+
     def test_empty_table(self):
         import archive_stats
         con = archive_stats.connect()

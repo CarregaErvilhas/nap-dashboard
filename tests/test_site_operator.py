@@ -135,5 +135,24 @@ class FromArchive(unittest.TestCase):
                           ('CNT-4', 'Modelo Continente'), ('CNT-5', 'Modelo Continente')])
 
 
+class CarryInferred(unittest.TestCase):
+    """site_operator.carry_inferred: o censo anterior com os locais deduzidos no seu operador."""
+
+    def test_moves_prior_unowned_sites_to_their_inferred_operator(self):
+        opcs = {'': {'name': '', 'sites': 2, 'points': 5}, 'CONT': {'name': 'Cont', 'sites': 10, 'points': 40}}
+        sites = {'A': {'op': '', 'npts': 3}, 'B': {'op': '', 'npts': 2}, 'C': {'op': 'CONT', 'npts': 4}}
+        out = site_operator.carry_inferred(opcs, sites, {'A': ('CONT', 'Cont'), 'C': ('CONT', 'Cont'),
+                                                         'NEW': ('CONT', 'Cont')})
+        self.assertEqual(out['CONT'], {'name': 'Cont', 'sites': 11, 'points': 43})
+        self.assertEqual(out[''], {'name': '', 'sites': 1, 'points': 2})
+        self.assertEqual(opcs['CONT']['sites'], 10)   # não mexe no original
+
+    def test_drops_the_empty_bucket_unless_kept(self):
+        opcs = {'': {'name': '', 'sites': 1, 'points': 3}}
+        sites = {'A': {'op': '', 'npts': 3}}
+        self.assertNotIn('', site_operator.carry_inferred(opcs, sites, {'A': ('CONT', 'Cont')}))
+        self.assertIn('', site_operator.carry_inferred(opcs, sites, {'A': ('CONT', 'Cont')}, keep_empty=True))
+
+
 if __name__ == '__main__':
     unittest.main()

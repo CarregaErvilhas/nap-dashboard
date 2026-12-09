@@ -66,6 +66,28 @@ def infer(sites):
     return out
 
 
+def carry_inferred(prev_opcs, prev_sites, inferred, keep_empty=False):
+    """O censo anterior (network-census.json: `opcs` {id: {name, sites, points}},
+    `sites` {ext: {op, npts}}) com os locais que lá estavam sem operador e agora
+    o têm deduzido (`inferred` {ext: (operatorId, nome)}) contados nesse operador.
+    Não mudaram de rede: sem isto o operador parece crescer e o "sem operador"
+    encolher. A entrada '' sai quando fica vazia, salvo `keep_empty`."""
+    out = {k: dict(v) for k, v in (prev_opcs or {}).items()}
+    for ext, (oid, name) in inferred.items():
+        old = (prev_sites or {}).get(ext)
+        if not oid or not old or old.get('op') or '' not in out:
+            continue
+        n = int(old.get('npts') or 0)
+        out[''] = dict(out[''], sites=int(out[''].get('sites') or 0) - 1,
+                       points=int(out[''].get('points') or 0) - n)
+        o = out.setdefault(oid, {'name': name, 'sites': 0, 'points': 0})
+        o['sites'] = int(o.get('sites') or 0) + 1
+        o['points'] = int(o.get('points') or 0) + n
+    if '' in out and out['']['sites'] <= 0 and not keep_empty:
+        del out['']
+    return out
+
+
 def fill_csv(sites, points):
     """As linhas de nap_etl.parse_static (tuplos, pela ordem das colunas dos
     CSVs). Devolve (sites, points, n): cada local ganha `operator_src` no fim

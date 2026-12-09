@@ -606,10 +606,20 @@ def sites_at(con, days=GROWTH_DAYS, bulk_min=BULK_MIN):
                     ELSE 'same' END AS move
         FROM v""")
     # Um local que o NAP publicou sem operador conta no do código no EVSE
-    # (site_operator.py): a chegada em bloco de um operador inclui-o.
+    # (site_operator.py): a chegada em bloco de um operador inclui-o. Um local
+    # que chegou sem operador e o publicou depois fica com esse, para o bloco
+    # não se partir entre os que o NAP corrigiu e os deduzidos.
     fill_operators(con)
-    con.execute("""UPDATE site_moves SET o = e.operator FROM site_op_evse e
-                   WHERE site_moves.key = e.site_id AND site_moves.o IS NULL""")
+    con.execute("""
+        UPDATE site_moves SET o = f.op FROM (
+          SELECT s.key, coalesce(
+                   arg_max(json_extract_string(s.attrs, '$.operatorName'), s.valid_from)
+                     FILTER (WHERE json_extract_string(s.attrs, '$.operatorName') IS NOT NULL),
+                   any_value(e.operator)) AS op
+          FROM static_versions s LEFT JOIN site_op_evse e ON e.site_id = s.key
+          WHERE s.kind = 'site' GROUP BY s.key
+        ) f
+        WHERE site_moves.key = f.key AND site_moves.o IS NULL AND f.op IS NOT NULL""")
     bulk = con.execute("""
         SELECT d, o, count(*) FILTER (WHERE first) - count(*) FILTER (WHERE move = 'out') AS n
         FROM site_moves

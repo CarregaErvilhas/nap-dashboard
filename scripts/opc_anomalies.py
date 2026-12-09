@@ -38,6 +38,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xml_safe import safe_parse_xml  # noqa: E402
+import site_operator  # noqa: E402
 
 XS = 'http://www.w3.org/2001/XMLSchema'
 XSD_PATH = 'assets/schemas/energyInfrastructure.xsd'
@@ -938,6 +939,9 @@ def analyze(
 
     # --- Build per-OPC summaries & evidence rows ---
     prev_dates = _previous_dates(OUT_CSV)
+    inferred = {(s.get('external_id') or '').strip(): ((s.get('operator_id') or '').strip(),
+                                                       (s.get('operator_name') or '').strip())
+                for s in sites if (s.get('operator_src') or '').strip() == 'evse'}
     opcs_out = []
     evidence_rows = []
     census_counts = {}
@@ -1027,6 +1031,9 @@ def analyze(
 
             for _, _, sext, pid, evse, detail, _ in uniq:
                 ds = prev_dates.get((oid, sext, pid, code))
+                if not ds and sext in inferred:
+                    # registado antes sob "sem OPC", quando o operador não era deduzido
+                    ds = prev_dates.get(('SEM_OPC', sext, pid, code))
                 evidence_rows.append({
                     'operator_id': oid,
                     'operator_name': name,
@@ -1059,7 +1066,13 @@ def analyze(
     lu_vals = [s.get('last_updated') or '' for s in sites if s.get('last_updated')]
     snapshot = max(lu_vals) if lu_vals else day
 
-    churn = compute_churn(census_counts, _load_prev_census(prev_census_path))
+    # Locais com operador deduzido pelo EVSE já estavam no censo anterior sem
+    # operador: contam no deduzido também lá (como em network_news.py).
+    prev_census = _load_prev_census(prev_census_path)
+    if prev_census and isinstance(prev_census.get('opcs'), dict):
+        prev_census = dict(prev_census, opcs=site_operator.carry_inferred(
+            prev_census['opcs'], prev_census.get('sites'), inferred))
+    churn = compute_churn(census_counts, prev_census)
 
     report = {
         'schema': 2,
