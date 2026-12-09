@@ -13,7 +13,7 @@
     qLabel: 'Localidade, operador, nome ou código do posto', qPh: 'Ex.: Coimbra, Ionity, LSB-00123', near: 'Perto de mim',
     quick: 'Filtros rápidos', fFree: 'Livre agora', fFast: 'Rápido (50 kW ou mais)', fUltra: 'Ultra (150 kW ou mais)',
     fMcs: 'MCS (pesados)', fMcsTitle: 'Megawatt Charging System: a ficha dos veículos pesados elétricos (camiões e autocarros), até 3,75 MW. Mostra também os locais ainda em construção.',
-    fCard: 'Paga com cartão bancário', more: 'Mais filtros', conn: 'Tomada', op: 'Operador', region: 'Região', dcv: 'Tensão DC', any: 'Qualquer', opSearch: 'Procurar operador…', opNone: 'Nenhum operador encontrado.', selN: '{n} selecionados',
+    fCard: 'Paga com cartão bancário', more: 'Mais filtros', conn: 'Tomada', op: 'Operador', region: 'Região', dcv: 'Tensão DC', any: 'Qualquer', opSearch: 'Procurar operador…', opNone: 'Nenhum operador encontrado.', selN: '{n} selecionados', active1: '1 ativo', activeN: '{n} ativos',
     dcv800: 'Para carros 800 V (mais de 500 V)', dcv400: 'Para carros 400 V (até 500 V)', dcvUnk: 'Tensão não declarada',
     dcvHelp: 'Tensão máxima dos conectores DC do posto (a do OpenStreetMap quando corrige a declarada no NAP). Acima de 500 V é onde um carro de 800 V carrega à potência máxima; um carro de 400 V carrega em qualquer um.',
     loadRetryMsg: 'Não foi possível carregar os dados. Verifica a ligação e tenta de novo.', retry: 'Tentar de novo',
@@ -97,7 +97,7 @@
     qLabel: 'Town, operator, name or charger code', qPh: 'E.g. Coimbra, Ionity, LSB-00123', near: 'Near me',
     quick: 'Quick filters', fFree: 'Free now', fFast: 'Fast (50 kW or more)', fUltra: 'Ultra (150 kW or more)',
     fMcs: 'MCS (heavy vehicles)', fMcsTitle: 'Megawatt Charging System: the plug for heavy electric vehicles (trucks and buses), up to 3.75 MW. Also shows sites still under construction.',
-    fCard: 'Takes bank cards', more: 'More filters', conn: 'Plug', op: 'Operator', region: 'Region', dcv: 'DC voltage', any: 'Any', opSearch: 'Search operators…', opNone: 'No operator found.', selN: '{n} selected',
+    fCard: 'Takes bank cards', more: 'More filters', conn: 'Plug', op: 'Operator', region: 'Region', dcv: 'DC voltage', any: 'Any', opSearch: 'Search operators…', opNone: 'No operator found.', selN: '{n} selected', active1: '1 active', activeN: '{n} active',
     dcv800: 'For 800 V cars (over 500 V)', dcv400: 'For 400 V cars (up to 500 V)', dcvUnk: 'Voltage not declared',
     dcvHelp: 'Maximum voltage of the site’s DC connectors (OpenStreetMap’s where it corrects the one declared on the NAP). Over 500 V is where an 800 V car charges at full power; a 400 V car charges on either.',
     loadRetryMsg: 'Could not load the data. Check your connection and try again.', retry: 'Try again',
@@ -338,6 +338,10 @@
     var b = $('reset');
     if (!b) return;
     var n = filterCount();
+    // Those under «Mais filtros» show on its summary, open or closed.
+    var inside = ['conn', 'op', 'region', 'dcv'].filter(function (k) { return F[k].length; }).length +
+      (F.life.length !== 1 || F.life[0] !== 'op' ? 1 : 0);
+    $('moreN').textContent = inside ? '(' + t(inside === 1 ? 'active1' : 'activeN', { n: N.nf(inside) }) + ')' : '';
     b.hidden = !n;
     if (n) b.textContent = t('resetN', { n: N.nf(n) });
   }
