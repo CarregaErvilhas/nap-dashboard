@@ -24,6 +24,13 @@ venv/bin/python -m unittest discover -s tests
 - Cada stat diz quantos dias tem por trás e fica "preliminar" abaixo de `NEEDS_DAYS` (ocupação e reparação: 14 dias). Os estados são declarados pelos operadores, não medidos; dados NAP, uso não comercial.
 - No `refresh.yml`: passo `continue-on-error` antes do `build_dashboard.py` (precisa de `vars.AMPERE_ARCHIVE_URL`; sem ela, ou se falhar, o site sai sem o painel). `data/archive_cache/` fica em `actions/cache` entre corridas; o sync apaga os dias fora da janela (menos `static_versions`). Um 403 conta como erro, nunca como "hora sem ficheiro".
 
+## Energia vendida (Rede > Energia)
+
+Uma estimativa, nunca uma medição: o NAP diz quando cada tomada está a carregar, não quantos kWh passaram. `scripts/energy_model.py` tem o modelo e as constantes.
+- `archive_history.py` escreve, da mesma janela e dos mesmos `spans` das stats, as sessões de carga em `data/energy_sessions.parquet` (`write_sessions`): cada troço `charging` de uma tomada, com os segundos observados (sem as lacunas de recolha) e se começou dentro da janela. A tomada partilhada em uso pelo par não conta: a energia está na sessão do par.
+- `build_dashboard.py` junta a potência, o regime e o operador do modelo da rede (`estimate`) e faz os totais (`summarize`): kWh de uma sessão = min(duração × potência média, teto por sessão), com três carros médios (`VARIANTS`) para o valor central e o intervalo. O teto é o que segura as tomadas que ficam dias em `charging`: valem uma sessão. Escreve `stats.json` `energy`, o `en` de cada posto e `energy_site` em `sites.json`; com menos de `MIN_DAYS` dias observados, ou sem o Parquet desta corrida, não há secção.
+- Comparado com os totais mensais que a MOBI.E publica (só a rede MOBI.E), o valor central ficou entre −7 % e +12 % em quatro meses de 2026. Fora da MOBI.E não há total publicado para comparar. Dados NAP: uso não comercial.
+
 ## Últimas 24 h (Rede > Novidades)
 
 `scripts/network_24h.py` (DuckDB) lê do AmpereArchive as 24 h até à última hora fechada e escreve `data/network_24h.json`: locais e tomadas que entraram/saíram, mudanças de operador e de potência, taxas do operador, tomadas que avariaram ou voltaram. Tudo **líquido** por tomada/local (avariou e voltou na janela = nada; saiu e voltou ao feed = nada).

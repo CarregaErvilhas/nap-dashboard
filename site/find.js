@@ -701,6 +701,7 @@
       Object.keys(issues).forEach(function (k) { d.appendChild(el('p', { class: 'small muted' }, t('issue_' + k, { ids: issues[k].join(', ') }))); });
     }
 
+    if (P && !s.lc && s.en && window.NAP_ENERGY) { var enb = window.NAP_ENERGY.block(s, pts(s)); if (enb) d.appendChild(enb); }
     if (P && !s.lc && window.NAP_USO) { var uso = window.NAP_USO.section(s, pts(s)); if (uso) d.appendChild(uso); }
     if (!s.lc || s.ph || s.oop) d.appendChild(sitePhotos(s));
     if (!inLoc && locOf(s)) d.appendChild(locPhotoBox(locOf(s), true));

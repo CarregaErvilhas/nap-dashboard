@@ -7,6 +7,8 @@ Cinco stats (cálculos em `scripts/archive_stats.py`):
 3. ocupação por dia da semana × hora local, DC vs AC;
 4. telemetria suspeita (tomadas paradas há N dias; tomadas que oscilam com `unknown`);
 5. crescimento da rede por semana (locais, tomadas e kW).
+E, à parte, as sessões de carga da janela (`energy_model.write_sessions`), de
+onde o build_dashboard.py estima a energia vendida (Rede > Energia).
 
 Fontes (uma das duas):
 - `--url https://<archive-host>` (omissão: $AMPERE_ARCHIVE_URL): descarrega os
@@ -38,6 +40,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import archive_stats  # noqa: E402
+import energy_model  # noqa: E402
 
 COUNTRY_RE = re.compile(r'^[A-Z]{2}$')
 # 1.º dia do coletor ao vivo. Só serve para adivinhar nomes quando não há
@@ -212,6 +215,8 @@ def main(argv=None):
     # Por posto: avarias e ocupação por hora (archive_stats.site_stats), para o
     # modelo da rede (ohmigo_dataset.py). À parte: com ~9000 locais é grande.
     ap.add_argument('--site-output', default='data/site_history.json')
+    # As sessões de carga da janela (energy_model.py): Parquet, só para o build.
+    ap.add_argument('--energy-output', default='data/energy_sessions.parquet')
     ap.add_argument('--s3-endpoint')
     a = ap.parse_args(argv)
     if not COUNTRY_RE.match(a.country):
@@ -253,6 +258,8 @@ def main(argv=None):
         json.dump({'coverage': {k: res['coverage'][k] for k in ('start', 'end', 'days')}, 'sites': sites},
                   fh, ensure_ascii=False, separators=(',', ':'))
     print(f'  wrote {a.site_output}: {len(sites)} locais')
+    n_sess = energy_model.write_sessions(con, a.energy_output)
+    print(f'  wrote {a.energy_output}: {n_sess} sessões de carga')
     c = res['coverage']
     print(f"  wrote {path}: {c['start']} → {c['end']} ({c['observed_hours']} h observadas, "
           f"{c['gaps']} lacunas, {c['anchor_mismatch']}/{c['anchor_checked']} discrepâncias no snapshot)")
