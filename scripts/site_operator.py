@@ -40,13 +40,16 @@ def infer(sites):
     # sem id também (fica como None). Um local com tomadas de vários códigos
     # conta para cada um deles.
     seen = {}
+    # O nome de cada operatorId conta em todos os seus locais, de qualquer
+    # código, para o mesmo operador ter sempre o mesmo nome.
+    names = {}
     for _k, oid, name, evses in sites:
         if not oid and not name:
             continue
         for party in {evse_party(e) for e in evses} - {None}:
-            names = seen.setdefault(party, {}).setdefault(oid, {})
-            if name:
-                names[name] = names.get(name, 0) + 1
+            seen.setdefault(party, set()).add(oid)
+        if oid and name:
+            names.setdefault(oid, {})[name] = names.get(oid, {}).get(name, 0) + 1
     out = {}
     for k, oid, name, evses in sites:
         if oid or name:
@@ -54,12 +57,12 @@ def infer(sites):
         parties = {evse_party(e) for e in evses}
         if len(parties) != 1 or None in parties:
             continue
-        ids = seen.get(parties.pop()) or {}
+        ids = seen.get(parties.pop()) or set()
         if len(ids) != 1 or None in ids:
             continue
-        (op_id, names), = ids.items()
-        if names:
-            out[k] = (op_id, max(names.items(), key=lambda kv: (kv[1], kv[0]))[0])
+        op_id = next(iter(ids))
+        if names.get(op_id):
+            out[k] = (op_id, max(names[op_id].items(), key=lambda kv: (kv[1], kv[0]))[0])
     return out
 
 

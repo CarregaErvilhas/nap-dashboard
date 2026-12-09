@@ -34,6 +34,13 @@ class Infer(unittest.TestCase):
             site('d', None, None, 'PT*CNT*E3*1', 'PT*CNT*E3*2')])
         self.assertEqual(got, {'d': ('CONT', 'Modelo Continente')})      # o nome mais comum
 
+    def test_the_name_is_the_operators_most_common_across_all_its_codes(self):
+        got = site_operator.infer([
+            site('a', 'AAA', 'New', 'PT*ABC*E1*1'), site('b', 'AAA', 'New', 'PT*ABC*E2*1'),
+            site('c', 'AAA', 'Old', 'PT*XYZ*E1*1'),
+            site('d', None, None, 'PT*XYZ*E2*1'), site('e', None, None, 'PT*ABC*E3*1')])
+        self.assertEqual(got, {'d': ('AAA', 'New'), 'e': ('AAA', 'New')})
+
     def test_two_operators_on_one_code_is_left_alone(self):
         self.assertEqual(site_operator.infer([
             site('a', 'AAA', 'A', 'PT*XYZ*E1*1'), site('b', 'BBB', 'B', 'PT*XYZ*E2*1'),
@@ -92,10 +99,10 @@ class FromArchive(unittest.TestCase):
     def test_fill_operators_reads_the_last_version_of_each_site_and_point(self):
         import archive_stats
         con = duckdb.connect()
-        con.execute("CREATE TABLE static_versions (valid_from TIMESTAMPTZ, kind VARCHAR, key VARCHAR, attrs VARCHAR)")
+        con.execute("CREATE TABLE sv0 (valid_from TIMESTAMPTZ, kind VARCHAR, key VARCHAR, attrs VARCHAR)")
         site = lambda op: json.dumps({'operatorId': 'CONT', 'operatorName': op} if op else {'name': 'x'})  # noqa: E731
         ev = lambda e: json.dumps({'externalId': e})  # noqa: E731
-        con.executemany('INSERT INTO static_versions VALUES (?, ?, ?, ?)', [
+        con.executemany('INSERT INTO sv0 VALUES (?, ?, ?, ?)', [
             ('2026-10-07 08:00+00', 'site', 'CNT-1', site('Modelo Continente')),
             ('2026-10-07 08:00+00', 'point', 'CNT-1/1.01', ev('PT*CNT*E1*1')),
             ('2026-10-07 08:00+00', 'site', 'CNT-2', site(None)),
@@ -108,10 +115,24 @@ class FromArchive(unittest.TestCase):
             # Código MOBI.E de Cantanhede, outro operador no EVSE: fica de fora.
             ('2026-10-07 08:00+00', 'site', 'EDP-CNT-00007', site(None)),
             ('2026-10-07 08:00+00', 'point', 'EDP-CNT-00007/1', ev('PT*EDP*ECNT*00007*1')),
+            # Uma tomada de outro código que saiu não conta para um local que continua...
+            ('2026-10-07 08:00+00', 'site', 'CNT-4', site(None)),
+            ('2026-10-07 08:00+00', 'point', 'CNT-4/4.01', ev('PT*CNT*E4*1')),
+            ('2026-10-07 08:00+00', 'point', 'CNT-4/4.02', ev('PT*XYZ*E4*2')),
+            ('2026-11-01 08:00+00', 'point', 'CNT-4/4.02', None),
+            # ... e um local que saiu conta com as tomadas que tinha.
+            ('2026-10-07 08:00+00', 'site', 'CNT-5', site(None)),
+            ('2026-10-07 08:00+00', 'point', 'CNT-5/5.01', ev('PT*CNT*E5*1')),
+            ('2026-11-01 08:00+00', 'site', 'CNT-5', None),
+            ('2026-11-01 08:00+00', 'point', 'CNT-5/5.01', None),
         ])
-        self.assertEqual(archive_stats.fill_operators(con), 2)
+        # O arquivo marca a saída com op 'removed' e sem atributos.
+        con.execute("""CREATE VIEW static_versions AS
+          SELECT *, CASE WHEN attrs IS NULL THEN 'removed' ELSE 'added' END AS op FROM sv0""")
+        self.assertEqual(archive_stats.fill_operators(con), 4)
         self.assertEqual(sorted(con.execute('SELECT * FROM site_op_evse').fetchall()),
-                         [('CNT-2', 'Modelo Continente'), ('CNT-3', 'Modelo Continente')])
+                         [('CNT-2', 'Modelo Continente'), ('CNT-3', 'Modelo Continente'),
+                          ('CNT-4', 'Modelo Continente'), ('CNT-5', 'Modelo Continente')])
 
 
 if __name__ == '__main__':

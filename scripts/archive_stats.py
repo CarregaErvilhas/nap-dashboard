@@ -223,12 +223,22 @@ def build(con, start_cap=None, end_cap=None, gap_min=GAP_MIN):
 
 def fill_operators(con, sv='static_versions'):
     """site_operator.fill_archive sobre a última versão de cada local e tomada
-    de `sv`: cria `site_op_evse` (site_id, operator). Devolve quantos."""
-    last = ("SELECT {k} AS site_id, arg_max(attrs, valid_from) FILTER (WHERE attrs IS NOT NULL) AS a "
-            f"FROM {sv} WHERE kind = '{{kind}}' GROUP BY key")
-    return site_operator.fill_archive(
-        con, last.format(k='key', kind='site'), last.format(k="split_part(key, '/', 1)", kind='point'))
-
+    de `sv`: cria `site_op_evse` (site_id, operator). Devolve quantos.
+    As tomadas são as que o local tem no fim, como no network_24h.py: as vivas
+    de um local que continua, todas as que tinha um local que saiu."""
+    sites = (f"SELECT key AS site_id, arg_max(attrs, valid_from) FILTER (WHERE attrs IS NOT NULL) AS a "
+             f"FROM {sv} WHERE kind = 'site' GROUP BY key")
+    points = f"""
+      WITH pt AS (
+        SELECT split_part(key, '/', 1) AS site_id, arg_max(op, valid_from) AS op,
+               arg_max(attrs, valid_from) FILTER (WHERE attrs IS NOT NULL) AS a
+        FROM {sv} WHERE kind = 'point' GROUP BY key
+      ), st AS (
+        SELECT key AS site_id, arg_max(op, valid_from) AS op FROM {sv} WHERE kind = 'site' GROUP BY key
+      )
+      SELECT pt.site_id, pt.a FROM pt LEFT JOIN st USING (site_id)
+      WHERE pt.op <> 'removed' OR st.op = 'removed'"""
+    return site_operator.fill_archive(con, sites, points)
 
 def coverage(con):
     s, e = con.execute("SELECT epoch(s), epoch(e) FROM win").fetchone()
