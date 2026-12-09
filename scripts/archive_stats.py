@@ -23,6 +23,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_operator  # noqa: E402
 import socket_states  # noqa: E402
 
 TABLES = ('status_events', 'snapshots', 'polls', 'static_versions')
@@ -207,12 +208,26 @@ def build(con, start_cap=None, end_cap=None, gap_min=GAP_MIN):
     for stmt in part2.split(';'):
         if stmt.strip():
             con.execute(stmt)
+    # Locais que o NAP publicou sem operador: o do código no EVSE, a mesma
+    # regra dos CSVs (site_operator.py), para o Histórico e o Explorar.
+    fill_operators(con)
+    con.execute("""UPDATE sockets SET operator = e.operator FROM site_op_evse e
+                   WHERE sockets.site_id = e.site_id AND sockets.operator = '(sem OPC)'""")
     # A telemetria suspeita (parada, oscila com unknown) é sobre o que o
     # operador declara: os mesmos spans, sem os estados relidos.
     spans_sql = next(x for x in part2.split(';') if 'TEMP TABLE spans AS' in x)
     con.execute(spans_sql.replace('TEMP TABLE spans AS', 'TEMP TABLE spans_raw AS')
                 .replace('FROM stream WINDOW', 'FROM stream_raw WINDOW'))
     return coverage(con)
+
+
+def fill_operators(con, sv='static_versions'):
+    """site_operator.fill_archive sobre a última versão de cada local e tomada
+    de `sv`: cria `site_op_evse` (site_id, operator). Devolve quantos."""
+    last = ("SELECT {k} AS site_id, arg_max(attrs, valid_from) FILTER (WHERE attrs IS NOT NULL) AS a "
+            f"FROM {sv} WHERE kind = '{{kind}}' GROUP BY key")
+    return site_operator.fill_archive(
+        con, last.format(k='key', kind='site'), last.format(k="split_part(key, '/', 1)", kind='point'))
 
 
 def coverage(con):
@@ -580,6 +595,11 @@ def sites_at(con, days=GROWTH_DAYS, bulk_min=BULK_MIN):
                     WHEN op = 'removed' THEN 'none'
                     ELSE 'same' END AS move
         FROM v""")
+    # Um local que o NAP publicou sem operador conta no do código no EVSE
+    # (site_operator.py): a chegada em bloco de um operador inclui-o.
+    fill_operators(con)
+    con.execute("""UPDATE site_moves SET o = e.operator FROM site_op_evse e
+                   WHERE site_moves.key = e.site_id AND site_moves.o IS NULL""")
     bulk = con.execute("""
         SELECT d, o, count(*) FILTER (WHERE first) - count(*) FILTER (WHERE move = 'out') AS n
         FROM site_moves

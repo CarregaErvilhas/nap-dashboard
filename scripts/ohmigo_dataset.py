@@ -206,6 +206,9 @@ for s in S.itertuples(index=False):
         # DATEX II accessibility, como o operador o declara ("disabilityAccessible").
         # Quase ninguém o publica; o OSM `wheelchair` completa.
         'accessibility': text(getattr(s, 'accessibility', None)),
+        # 'evse' quando o NAP não publicou o operador e o nap_etl.py o deduziu
+        # pelo código no id EVSE (site_operator.py). Ausente = publicado.
+        'operatorSrc': 'evse' if text(getattr(s, 'operator_src', None)) == 'evse' else None,
     }
     sites[s.site_id].update({k: v for k, v in extra.items() if v and v != s.external_id})
 

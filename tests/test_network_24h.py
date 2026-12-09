@@ -98,6 +98,19 @@ class Net24h(unittest.TestCase):
         self.assertEqual([(x['from'], x['to']) for x in r['op_changes']], [('Op Um', 'Op Quatro')])
         self.assertEqual([(x['point'], x['from'], x['to']) for x in r['power_changes']], [('2', 22.0, 11.0)])
 
+    def test_a_new_site_without_operator_gets_the_one_of_its_evse_code(self):
+        # O NAP publica um local novo sem <operator>; as tomadas trazem PT*CNT*.
+        c = self.c
+        ev = lambda e: json.dumps({'externalId': e, 'connectors': [{'powerW': '22000'}]})  # noqa: E731
+        c.executemany("INSERT INTO static_versions VALUES (?, ?, ?, ?, ?, ?)", [
+            (ts(-30), 'site', 'CNT-1', 'added', 'k1', json.dumps({'name': 'Um', 'operatorId': 'CONT', 'operatorName': 'Modelo Continente'})),
+            (ts(-30), 'point', 'CNT-1/1', 'added', 'k2', ev('PT*CNT*E1*1')),
+            (ts(2), 'site', 'CNT-2', 'added', 'k3', json.dumps({'name': 'Dois', 'city': 'Porto'})),
+            (ts(2), 'point', 'CNT-2/1', 'added', 'k4', ev('PT*CNT*E2*1'))])
+        r = self.n.compute(c, START, END)
+        new = {x['site']: x['op'] for x in r['sites_added']}
+        self.assertEqual(new['CNT-2'], 'Modelo Continente')
+
     def test_status_is_net(self):
         r = self.r
         self.assertEqual([(x['site'], x['n']) for x in r['down']], [('A', 1)])

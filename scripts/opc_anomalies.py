@@ -192,7 +192,7 @@ RULES = [
     # BAIXO (sus)
     {'code': 'missing_operator', 'sev': 'BAIXO', 'kind': 'sus', 'unit': 'site', 'src': 'nap',
      'title': 'Site sem `operator_id` declarado no NAP',
-     'rule': '`operator_id` vazio ou nulo'},
+     'rule': '`operator_id` vazio ou nulo no NAP (também quando o site o deduz pelo EVSE)'},
     {'code': 'name_fragmentation', 'sev': 'BAIXO', 'kind': 'sus', 'unit': 'site', 'src': 'nap',
      'title': 'Grafias fragmentadas do nome do operador',
      'rule': 'Mesmo `operator_id` publicado com várias grafias de `operator_name`'},
@@ -767,8 +767,10 @@ def analyze(
         sext = (s.get('external_id') or '').strip() or sid
         skey = f'site:{sid or sext}'
 
-        # Missing operator_id
-        if oid == 'SEM_OPC':
+        # Missing operator_id. A site whose operator nap_etl.py inferred from the
+        # EVSE code (site_operator.py, operator_src 'evse') still lacks it in the
+        # NAP: the finding stays, now under the operator it belongs to.
+        if oid == 'SEM_OPC' or (s.get('operator_src') or '').strip() == 'evse':
             add_finding(oid, 'missing_operator', skey, sext, detail=s.get('name') or sext)
 
         # Name fragmentation (flag non-modal spellings)

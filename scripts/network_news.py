@@ -167,6 +167,8 @@ def main():
             'opname': (s.get('operator_name') or '').strip(),
             'city': (s.get('city') or '').strip(),
         }
+        if (s.get('operator_src') or '').strip() == 'evse':
+            cur_sites[ext]['src'] = 'evse'   # operador deduzido pelo EVSE (site_operator.py)
     site_pts = {}
     for k, d in per_point_max.items():
         site_pts.setdefault(d['site'], []).append(k)
@@ -251,6 +253,22 @@ def main():
     # Reativados: subconjunto das estreias que já existiam.
     reactivated = sorted(e for e in entered if e in p_sites)
     fresh = sorted(e for e in entered if e not in p_sites)
+
+    # Locais que a semana passada não tinham operador e agora o têm deduzido
+    # pelo EVSE (site_operator.py) não mudaram de rede: contam no operador
+    # também na semana anterior, para não parecer que ele cresceu.
+    p_opcs = {k: dict(v) for k, v in p_opcs.items()}
+    for e, d in cur_sites.items():
+        old = p_sites.get(e)
+        if d.get('src') != 'evse' or not old or old.get('op') or '' not in p_opcs:
+            continue
+        n = old.get('npts', 0)
+        p_opcs[''] = dict(p_opcs[''], sites=p_opcs['']['sites'] - 1, points=p_opcs['']['points'] - n)
+        o = p_opcs.setdefault(d['op'], {'name': d['opname'], 'sites': 0, 'points': 0})
+        o['sites'] += 1
+        o['points'] += n
+    if '' in p_opcs and p_opcs['']['sites'] <= 0 and '' not in cur_opcs:
+        del p_opcs['']
 
     opc_events = []
     for oid in sorted(set(cur_opcs) | set(p_opcs)):

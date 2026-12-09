@@ -148,6 +148,14 @@ SELECT p.site_id, p.point_id, s.operator, p.w,
 FROM p LEFT JOIN s USING (site_id);
 """
 
+
+def fill_operators(con):
+    """Locais que o NAP publicou sem operador: o do código no EVSE, a mesma
+    regra dos CSVs e do Histórico (site_operator.py)."""
+    archive_stats.fill_operators(con, 'static_versions_f')
+    con.execute("""UPDATE xs SET operator = e.operator FROM site_op_evse e
+                   WHERE xs.site_id = e.site_id AND xs.operator IS NULL""")
+
 # Leituras boas do mês, no máximo uma por quarto de hora e por fonte.
 READS_SQL = f"""
 CREATE OR REPLACE TEMP TABLE reads AS
@@ -455,6 +463,7 @@ def main():
     if not load_views(con, a.root, a.country):
         sys.exit(f'explore_years: {a.root} sem ficheiros do arquivo; {a.state} fica como está')
     con.execute(ATTR_SQL)
+    fill_operators(con)
     load_outside(con, a.points)
     state = empty_state() if a.rebuild else load_state(a.state)
     before = state['through']
