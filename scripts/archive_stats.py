@@ -614,13 +614,15 @@ def sites_at(con, days=GROWTH_DAYS, bulk_min=BULK_MIN):
     con.execute("""
         UPDATE site_moves SET o = f.op FROM (
           WITH last AS (
-            SELECT key, arg_max(attrs, valid_from) FILTER (
-                     WHERE json_extract_string(attrs, '$.operatorId') IS NOT NULL
-                        OR json_extract_string(attrs, '$.operatorName') IS NOT NULL) AS a
+            SELECT key,
+                   arg_max(json_extract_string(attrs, '$.operatorId'), valid_from)
+                     FILTER (WHERE json_extract_string(attrs, '$.operatorId') IS NOT NULL) AS oid,
+                   arg_max(json_extract_string(attrs, '$.operatorName'), valid_from)
+                     FILTER (WHERE json_extract_string(attrs, '$.operatorName') IS NOT NULL) AS name
             FROM static_versions WHERE kind = 'site' GROUP BY key)
-          SELECT last.key, coalesce(n.operator, json_extract_string(last.a, '$.operatorName'), e.operator) AS op
+          SELECT last.key, coalesce(n.operator, last.name, e.operator) AS op
           FROM last
-          LEFT JOIN site_op_evse_names n ON n.operator_id = json_extract_string(last.a, '$.operatorId')
+          LEFT JOIN site_op_evse_names n ON n.operator_id = last.oid
           LEFT JOIN site_op_evse e ON e.site_id = last.key
         ) f
         WHERE site_moves.key = f.key AND site_moves.o IS NULL AND f.op IS NOT NULL""")

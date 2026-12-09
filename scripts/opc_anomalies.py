@@ -939,8 +939,9 @@ def analyze(
 
     # --- Build per-OPC summaries & evidence rows ---
     prev_dates = _previous_dates(OUT_CSV)
-    inferred = {(s.get('external_id') or '').strip(): ((s.get('operator_id') or '').strip(),
-                                                       (s.get('operator_name') or '').strip())
+    # keyed like the evidence: external_id, else site_id
+    inferred = {(s.get('external_id') or '').strip() or (s.get('site_id') or '').strip():
+                ((s.get('operator_id') or '').strip(), (s.get('operator_name') or '').strip())
                 for s in sites if (s.get('operator_src') or '').strip() == 'evse'}
     opcs_out = []
     evidence_rows = []
