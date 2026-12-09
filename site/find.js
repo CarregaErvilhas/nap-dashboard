@@ -34,6 +34,7 @@
     geoAsk: 'A pedir a tua localização…', geoFail: 'Não foi possível obter a localização. Procura pela localidade.',
     geoNote: 'A localização fica só no teu dispositivo: não é enviada para lado nenhum.',
     dSockets: 'Tomadas', cId: 'Tomada', cPlug: 'Ficha', cKw: 'kW', cState: 'Estado', cKwh: '€/kWh', cMin: '€/min', cFlat: '€/carga', cAdhoc: 'Sem contrato',
+    noVat: 'Preços sem IVA.',
     adhocNote: 'Sem contrato (ad hoc): o que pagas no posto sem cartão de um comercializador. Já inclui a energia. Sem IVA.',
     directNote: 'Fora da MOBI.E: o preço por kWh já inclui a energia e paga-se ao operador. Sem IVA.',
     napFeeNote: 'Preço segundo o NAP: a MOBI.E não publica tarifa para {ids}. O valor é o que o operador declara no NAP, sem IVA. Pode ser só a taxa do operador ou já o preço sem contrato, com energia: o NAP não diz qual.',
@@ -117,6 +118,7 @@
     geoAsk: 'Asking for your location…', geoFail: 'Could not get your location. Search by town instead.',
     geoNote: 'Your location stays on your device: it is not sent anywhere.',
     dSockets: 'Sockets', cId: 'Socket', cPlug: 'Plug', cKw: 'kW', cState: 'Status', cKwh: '€/kWh', cMin: '€/min', cFlat: '€/session', cAdhoc: 'No contract',
+    noVat: 'Prices without VAT.',
     adhocNote: 'No contract (ad hoc): what you pay at the charger without a supplier card. Energy is already included. Without VAT.',
     directNote: 'Outside MOBI.E: the price per kWh already includes energy and is paid to the operator. Without VAT.',
     napFeeNote: 'Price according to the NAP: MOBI.E publishes no tariff for {ids}. The value is what the operator declares in the NAP, without VAT. It may be the operator fee only or already the no-contract price, with energy: the NAP does not say which.',
@@ -705,6 +707,7 @@
           el('thead', null, el('tr', null, ['cId', 'cPlug', 'cKw'].concat(anyUnit ? ['cUnit'] : [], ['cState', 'cKwh', 'cMin', 'cFlat'], anyAdhoc ? ['cAdhoc'] : []).map(function (k) {
             return el('th', { scope: 'col', class: k === 'cId' || k === 'cPlug' || k === 'cState' ? 'l' : null }, t(k)); }))),
           el('tbody', null, rows))));
+      d.appendChild(el('p', { class: 'small muted vatnote' }, t('noVat')));
       if (anyUnit) {
         d.appendChild(el('p', { class: 'small muted' }, t('unitTip')));
         var busyUnit = Object.keys(byUnit).some(function (u) { return byUnit[u].some(function (q) { return q.status === 'charging'; }); });
@@ -1519,10 +1522,12 @@
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', restyle);
   }
   function setView(v, silent) {
-    var map = v === 'map', wasMap = !$('mapbox').hidden;
+    var map = v === 'map', wasMap = !$('mapbox').hidden, had = document.activeElement;
     if (!map) hideSheet();
     $('mapbox').hidden = !map; $('results').hidden = map;
     $('vMap').setAttribute('aria-pressed', String(map)); $('vList').setAttribute('aria-pressed', String(!map));
+    // Phones show only the button for the other view: move focus to it if it was on the one now hidden.
+    if ((had === $('vMap') || had === $('vList')) && !had.getClientRects().length) (map ? $('vList') : $('vMap')).focus();
     if (map) drawMap();
     else if (!silent && wasMap) {
       if (openExt) {
@@ -1675,11 +1680,11 @@
     // Filters live in a bottom sheet (a modal <dialog>): the results update behind it
     // as you pick, and the footer says how many you'll see.
     var sheet = $('fSheet');
+    $('fClear').addEventListener('click', function () { $('reset').click(); });
     if (sheet && typeof sheet.showModal === 'function') {
       $('fOpen').addEventListener('click', function () { sheet.showModal(); });
       $('fClose').addEventListener('click', function () { sheet.close(); });
       $('fApply').addEventListener('click', function () { sheet.close(); });
-      $('fClear').addEventListener('click', function () { $('reset').click(); });
       sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
     } else if (sheet) { sheet.setAttribute('open', ''); $('fOpen').hidden = true; }
     $('vList').addEventListener('click', function () { setView('list'); });
@@ -1710,7 +1715,7 @@
       P = r[0].points; snapshot = r[1].snapshot;
       ((r[1].motorway || {}).stops || []).forEach(function (x) { STOPS[x.id] = x; });
       index();
-      render();
+      filter();
       return N.fetchLive(P);
     }).then(function (res) {
       liveRes = res;

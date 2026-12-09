@@ -380,9 +380,12 @@
   function liveNote(node, res, snapshot) {
     var snap = Date.parse(snapshot);
     var st = isFinite(snap) ? when(snap) : String(snapshot || '');
-    node.textContent = !res ? t('liveOff', { t: st }) : res.stale ? t('liveStale', { t: st })
-      : t('liveOk', { t: when(res.t), n: nf(res.n), m: nf(res.m) });
-    if (res && !res.stale) node.title = t('liveOkFull', { t: when(res.t), n: nf(res.n), m: nf(res.m) }); else node.removeAttribute('title');
+    var fresh = res && !res.stale;
+    node.classList.toggle('fresh', !!fresh);
+    if (!fresh) { node.textContent = !res ? t('liveOff', { t: st }) : t('liveStale', { t: st }); return; }
+    // Short line; the full sentence (how many sockets are live) opens on tap or Enter.
+    var a = { t: when(res.t), n: nf(res.n), m: nf(res.m) };
+    clear(node).appendChild(el('details', { class: 'livedet' }, el('summary', null, t('liveOk', a)), el('span', null, ' ' + t('liveOkFull', a))));
   }
 
   // The id people see on a socket: its EVSE code (PT*TSL*E000T2X), the one on

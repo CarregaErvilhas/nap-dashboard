@@ -670,7 +670,7 @@ table.conc { margin-top: 14px; }
 .count { font-size: var(--step-0); color: var(--muted); }
 .site .nm { font-size: 1rem; }
 .site .kw { font-size: 1.15rem; }
-.maptools .btn.sm { min-height: 36px; padding: 2px 10px; }
+@media (pointer: fine) { .maptools .btn.sm { min-height: 36px; padding: 2px 10px; } }
 .counthead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
 .counthead .count { margin: 0; }
 .livenote::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--s-available); margin-right: 6px; vertical-align: middle; }
@@ -682,7 +682,11 @@ table.conc { margin-top: 14px; }
   .find-hero { padding: 12px 0 0; }
   .searchbar #near { padding-inline: 14px; }
 }
-.livenote:not([title])::before { display: none; }
+.livenote:not(.fresh)::before { display: none; }
+.livedet, .livedet > summary { display: inline; }
+.livedet > summary { cursor: pointer; list-style: none; text-decoration: underline dotted; text-underline-offset: 3px; }
+.livedet > summary::-webkit-details-marker { display: none; }
+.vatnote { margin: 6px 0 0; }
 /* Phones: the KPI tiles keep the label and the number; the footnote lines stay on wider screens. */
 @media (max-width: 759px) { .kpis .s { display: none; } .kpis li { padding: 12px; } .hero p { font-size: var(--step--1); } }
 
@@ -764,3 +768,6 @@ a.btn.primary:hover { color: var(--on-ink); }
 /* Footer: links and one credit line; the fine print is folded. */
 .foot-credit { margin: 10px 0; }
 .foot-more > summary { cursor: pointer; font-weight: 700; min-height: 40px; display: inline-flex; align-items: center; color: var(--ink); }
+/* The install banner sits where the floating Mapa/Lista button is: lift the button above it while it shows. */
+@media (max-width: 759px) { body:has(#install-bar:not([hidden])) .viewswitch.fab { bottom: calc(var(--tabbar) + 96px + env(safe-area-inset-bottom)); } }
+@media (min-width: 760px) and (max-width: 979px) { body:has(#install-bar:not([hidden])) .viewswitch.fab { bottom: calc(100px + env(safe-area-inset-bottom)); } }

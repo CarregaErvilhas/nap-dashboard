@@ -726,6 +726,14 @@
 
   N.initChrome();
   $('reset').addEventListener('click', function () { DIMS.forEach(function (d) { F[d].clear(); }); update(); });
+  // Filtros scrolls to the lists without touching the hash, which holds the filters.
+  $('fJump').addEventListener('click', function (e) {
+    var h = $('hDims');
+    if (!h) return;
+    e.preventDefault();
+    h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+  });
   initMap();
   Promise.all([N.load('points'), N.load('stats')]).then(function (r) {
     snapshot = r[1].snapshot; prep(r[0].points); readHash(); if (PRICE_OF[metric]) feeKind = PRICE_OF[metric]; pruneFilters(); buildCards(); update();

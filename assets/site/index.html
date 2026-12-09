@@ -63,12 +63,12 @@
     <button class="btn sm" type="button" id="vList" aria-pressed="true" data-i18n="vList">Lista</button>
     <button class="btn sm" type="button" id="vMap" aria-pressed="false" data-i18n="vMap">Mapa</button>
   </div>
+  <div class="counthead">
+    <h2 class="count" id="count" aria-live="polite" data-i18n="loading">A carregar…</h2>
+    <p class="livenote" id="live" role="status" data-i18n="loading">A carregar…</p>
+  </div>
   <div class="findlayout">
     <section class="results" id="results" aria-labelledby="count">
-      <div class="counthead">
-        <h2 class="count" id="count" aria-live="polite" data-i18n="loading">A carregar…</h2>
-        <p class="livenote" id="live" role="status" data-i18n="loading">A carregar…</p>
-      </div>
       <button class="btn sm" type="button" id="allRes" hidden data-i18n="allRes">Mostrar todos os resultados</button>
       <ul class="sites" id="sites"></ul>
       <button class="btn more" type="button" id="moreBtn" hidden data-i18n="showMore">Mostrar mais</button>
