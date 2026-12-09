@@ -30,6 +30,11 @@ class FillMissing(unittest.TestCase):
         self.assertEqual(site_operator.fill_missing(sites), 0)
         self.assertIsNone(sites[2]['operator'])
 
+    def test_an_unnamed_site_with_another_id_makes_the_code_ambiguous(self):
+        sites = [site('A', 'AAA', 'PT*XYZ*E1*1'), site(None, 'BBB', 'PT*XYZ*E2*1'), site(None, None, 'PT*XYZ*E3*1')]
+        self.assertEqual(site_operator.fill_missing(sites), 0)
+        self.assertIsNone(sites[2]['operator'])
+
     def test_mixed_codes_on_the_site_is_left_alone(self):
         sites = [site('A', 'AAA', 'PT*AAA*E1*1'), site(None, None, 'PT*AAA*E3*1', 'PT*BBB*E3*2')]
         self.assertEqual(site_operator.fill_missing(sites), 0)

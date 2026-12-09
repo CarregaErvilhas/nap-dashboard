@@ -28,13 +28,15 @@ def site_party(site):
 def fill_missing(sites):
     """Preenche `operator`/`operatorId` dos locais sem operador, no sítio.
     `sites`: os dicts do modelo da rede (com `points`). Devolve quantos."""
+    # Every operatorId seen with each code, named or not: one unnamed site with
+    # another id is enough to make the code ambiguous.
     seen = {}
     for s in sites:
         party = site_party(s)
-        if party and s.get('operatorId') and s.get('operator'):
-            seen.setdefault(party, {}).setdefault(s['operatorId'], {})
-            names = seen[party][s['operatorId']]
-            names[s['operator']] = names.get(s['operator'], 0) + 1
+        if party and s.get('operatorId'):
+            names = seen.setdefault(party, {}).setdefault(s['operatorId'], {})
+            if s.get('operator'):
+                names[s['operator']] = names.get(s['operator'], 0) + 1
     n = 0
     for s in sites:
         if s.get('operator') or s.get('operatorId'):
@@ -43,6 +45,8 @@ def fill_missing(sites):
         if len(ids) != 1:
             continue
         (op_id, names), = ids.items()
+        if not names:
+            continue
         s['operatorId'] = op_id
         s['operator'] = max(names.items(), key=lambda kv: (kv[1], kv[0]))[0]
         s['operatorSrc'] = 'evse'

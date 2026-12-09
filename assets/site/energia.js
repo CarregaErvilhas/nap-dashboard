@@ -17,9 +17,9 @@
     enOps: 'Quem vende: MWh em 30 dias, por operador', enOpsMore: 'E mais {n} operadores.',
     enConc: 'Poucos postos vendem quase tudo', enConcTxt: 'Os 10 % de postos que mais vendem levam {a} % da energia. Metade dos postos leva {b} %.',
     enConcAxis: 'Eixo horizontal: % dos postos, do que mais vende para o que menos vende. Vertical: % da energia.',
-    enHours: 'A que horas se carrega: MWh por hora do dia', enHoursNote: 'Hora de Portugal continental, média dos últimos {d} dias.',
+    enHours: 'A que horas se carrega, em todas as redes: MWh por hora do dia', enHoursNote: 'Hora de Portugal continental, média dos últimos {d} dias.',
     enHour: 'Hora', enAc: 'AC', enDc: 'DC', enTable: 'Ver como tabela',
-    enCls: 'Por classe de potência', enClsN: 'Tomadas', enClsKwh: 'kWh por tomada por dia', enClsSess: 'Sessões por tomada por dia',
+    enCls: 'Por classe de potência, em todas as redes', enClsN: 'Tomadas', enClsKwh: 'kWh por tomada por dia', enClsSess: 'Sessões por tomada por dia',
     cls_ac7: 'AC até 7,4 kW', cls_ac: 'AC acima de 7,4 kW', cls_dc: 'DC abaixo de 100 kW', cls_dc100: 'DC de 100 kW ou mais',
     enHow: 'Como se calcula',
     enHow1: 'O NAP diz quando cada tomada está a carregar, nunca quantos kWh passaram. Cada período seguido a carregar conta como uma sessão.',
@@ -44,9 +44,9 @@
     enOps: 'Who sells: MWh in 30 days, by operator', enOpsMore: 'And {n} more operators.',
     enConc: 'A few sites sell almost everything', enConcTxt: 'The 10% of sites that sell the most take {a}% of the energy. Half of the sites take {b}%.',
     enConcAxis: 'Horizontal axis: % of sites, from the one that sells the most to the one that sells the least. Vertical: % of the energy.',
-    enHours: 'When people charge: MWh per hour of the day', enHoursNote: 'Mainland Portugal time, average of the last {d} days.',
+    enHours: 'When people charge, all networks: MWh per hour of the day', enHoursNote: 'Mainland Portugal time, average of the last {d} days.',
     enHour: 'Hour', enAc: 'AC', enDc: 'DC', enTable: 'View as a table',
-    enCls: 'By power class', enClsN: 'Sockets', enClsKwh: 'kWh per socket per day', enClsSess: 'Sessions per socket per day',
+    enCls: 'By power class, all networks', enClsN: 'Sockets', enClsKwh: 'kWh per socket per day', enClsSess: 'Sessions per socket per day',
     cls_ac7: 'AC up to 7.4 kW', cls_ac: 'AC above 7.4 kW', cls_dc: 'DC below 100 kW', cls_dc100: 'DC 100 kW or more',
     enHow: 'How it is worked out',
     enHow1: 'The NAP says when each socket is charging, never how many kWh went through. Each stretch of charging counts as one session.',
@@ -188,7 +188,11 @@
     var S = E.scopes[scope];
     var seg = el('div', { class: 'seg', role: 'group', 'aria-label': t('enScope') }, el('span', { class: 'lbl' }, t('enScope')),
       SCOPES.filter(function (s) { return E.scopes[s[0]]; }).map(function (s) {
-        return el('button', { class: 'btn sm', type: 'button', 'aria-pressed': String(scope === s[0]), onclick: function () { scope = s[0]; section(box, E); } }, t(s[1]));
+        return el('button', { class: 'btn sm', type: 'button', 'aria-pressed': String(scope === s[0]), onclick: function () {
+          scope = s[0]; section(box, E);
+          // The buttons are drawn again: keep the keyboard on the one just picked.
+          var b = box.querySelector('.seg button[aria-pressed="true"]'); if (b) b.focus();
+        } }, t(s[1]));
       }));
     N.add(box, [el('div', { class: 'uctl' }, seg), kpis(E, S), topTable(E, S),
       el('div', { class: 'grid two' }, opsCard(S), concCard(S)),
