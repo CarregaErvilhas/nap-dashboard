@@ -771,3 +771,4 @@ a.btn.primary:hover { color: var(--on-ink); }
 /* The install banner sits where the floating Mapa/Lista button is: lift the button above it while it shows. */
 @media (max-width: 759px) { body:has(#install-bar:not([hidden])) .viewswitch.fab { bottom: calc(var(--tabbar) + 96px + env(safe-area-inset-bottom)); } }
 @media (min-width: 760px) and (max-width: 979px) { body:has(#install-bar:not([hidden])) .viewswitch.fab { bottom: calc(100px + env(safe-area-inset-bottom)); } }
+.livedet > span { margin-left: .35em; }

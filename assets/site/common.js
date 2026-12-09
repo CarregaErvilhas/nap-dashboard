@@ -385,7 +385,11 @@
     if (!fresh) { node.textContent = !res ? t('liveOff', { t: st }) : t('liveStale', { t: st }); return; }
     // Short line; the full sentence (how many sockets are live) opens on tap or Enter.
     var a = { t: when(res.t), n: nf(res.n), m: nf(res.m) };
-    clear(node).appendChild(el('details', { class: 'livedet' }, el('summary', null, t('liveOk', a)), el('span', null, ' ' + t('liveOkFull', a))));
+    // Update in place, so a background refresh keeps it open and focused.
+    var det = node.querySelector('.livedet');
+    if (!det) det = clear(node).appendChild(el('details', { class: 'livedet' }, el('summary'), el('span')));
+    det.firstChild.textContent = t('liveOk', a);
+    det.lastChild.textContent = ' ' + t('liveOkFull', a);
   }
 
   // The id people see on a socket: its EVSE code (PT*TSL*E000T2X), the one on
