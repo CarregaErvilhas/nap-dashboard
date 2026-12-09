@@ -16,6 +16,7 @@
     fCard: 'Paga com cartão bancário', more: 'Mais filtros', conn: 'Tomada', op: 'Operador', region: 'Região', dcv: 'Tensão DC', any: 'Qualquer', opSearch: 'Procurar operador…', opNone: 'Nenhum operador encontrado.', selN: '{n} selecionados',
     dcv800: 'Para carros 800 V (mais de 500 V)', dcv400: 'Para carros 400 V (até 500 V)', dcvUnk: 'Tensão não declarada',
     dcvHelp: 'Tensão máxima dos conectores DC do posto (a do OpenStreetMap quando corrige a declarada no NAP). Acima de 500 V é onde um carro de 800 V carrega à potência máxima; um carro de 400 V carrega em qualquer um.',
+    loadRetryMsg: 'Não foi possível carregar os dados. Verifica a ligação e tenta de novo.', retry: 'Tentar de novo',
     reset: 'Limpar filtros', resetN: 'Limpar filtros ({n})', useArea: 'Pesquisar nesta área',
     mapSheetAria: 'Resumo do posto selecionado', seeDetail: 'Ver detalhe', closeSheet: 'Fechar resumo',
     techMeta: 'Ficha técnica e notas', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos',
@@ -99,6 +100,7 @@
     fCard: 'Takes bank cards', more: 'More filters', conn: 'Plug', op: 'Operator', region: 'Region', dcv: 'DC voltage', any: 'Any', opSearch: 'Search operators…', opNone: 'No operator found.', selN: '{n} selected',
     dcv800: 'For 800 V cars (over 500 V)', dcv400: 'For 400 V cars (up to 500 V)', dcvUnk: 'Voltage not declared',
     dcvHelp: 'Maximum voltage of the site’s DC connectors (OpenStreetMap’s where it corrects the one declared on the NAP). Over 500 V is where an 800 V car charges at full power; a 400 V car charges on either.',
+    loadRetryMsg: 'Could not load the data. Check your connection and try again.', retry: 'Try again',
     reset: 'Clear filters', resetN: 'Clear filters ({n})', useArea: 'Search this area',
     mapSheetAria: 'Selected charger summary', seeDetail: 'View detail', closeSheet: 'Close summary',
     techMeta: 'Technical details and notes', view: 'View', vList: 'List', vMap: 'Map', showMore: 'Show more', mapH: 'Charger map',
@@ -1646,15 +1648,24 @@
     $('vMap').addEventListener('click', function () { setView('map'); });
     N.onLang(function () { if (gl) gl.theme(dark(), N.lang()); gridShow(grid); if (S.length) { options(); legend(); render(); if (P) N.liveNote($('live'), liveRes, snapshot); } });
 
-    N.load('sites').then(function (d) {
+    // Search stays off until there is data: typing before it would answer «none».
+    function searchOn(on) {
+      Array.prototype.forEach.call($('search').querySelectorAll('#q, #near, [data-f], #reset'), function (x) { x.disabled = !on; });
+    }
+    var linked = false;  // ?posto= / ?local= open once, not again on a retry
+    function loadData() {
+    return N.load('sites').then(function (d) {
       S = d.sites; LOCS = d.locs || {};
       S.forEach(function (s) { if (s.oop) byId[s.oop] = s; });
       legend();
       // A location's name finds its sites, also the ones named only by their code.
       var ln = function (k) { var L = k && LOCS[k]; return L ? [L.n, L.en, L.a].filter(Boolean).join(' ') : ''; };
       S.forEach(function (s) { s._g = opOf(s); s._k = norm([s.name, s.ext, s.city, s.op || s._g, s.osm_op, ln(s.sa), ln(s.hub)].concat(s.hw || [], s.old || [], s.codes || []).join(' ')); });
+      searchOn(true);
       options(); filter();
-      if (posto) {
+      if (linked) {
+        // Nothing to reopen: the filters are as the person left them.
+      } else if (posto) {
         // A NAP site first; then a site under construction whose name or ref on
         // OSM carries the code (ALM-00114/155), still outside the NAP. Its state
         // joins the filter, or the list would hide what the link asked for.
@@ -1664,6 +1675,7 @@
         if (hit) openPosto(hit);
         else missing(posto, key);
       } else if (local && LOCS[local]) showLoc(local);
+      linked = true;
       N.load('outline').then(function (o) { outline = o.outline; drawMap(); });
       return Promise.all([N.load('points'), N.load('stats')]);
     }).then(function (r) {
@@ -1676,7 +1688,27 @@
       liveRes = res;
       if (res && !res.stale) { index(); S.forEach(siteStatus); filter(); }
       N.liveNote($('live'), res, snapshot);
-    }).catch(function () { $('count').textContent = t('loadFail'); $('live').hidden = true; });
+    }).catch(function () {
+      // Without the sites there is no list; with them, only sockets and live status are missing.
+      if (!S.length) $('count').textContent = '';
+      $('live').hidden = true;
+      $('loadErr').hidden = false;
+    });
+    }
+    searchOn(false);
+    $('retry').addEventListener('click', function () {
+      var b = $('retry');
+      b.disabled = true;
+      $('live').textContent = t('loading'); $('live').hidden = false;
+      $('loadErr').hidden = true;
+      if (!S.length) $('count').textContent = t('loading');
+      loadData().then(function () {
+        b.disabled = false;
+        // Failed again: the card is back, and so is the keyboard.
+        if (!$('loadErr').hidden) b.focus(); else if (document.activeElement === document.body) $('q').focus();
+      });
+    });
+    loadData();
   }
   // ?posto= that matches nothing says so, and says why when the site joined the
   // NAP in the last 24 h (changes.json is hourly, this search is not).

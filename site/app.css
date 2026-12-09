@@ -150,6 +150,9 @@ details.ms label.chk { display: flex; align-items: center; gap: 8px; min-height:
 details.ms input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
 
 /* ---- find: results + map ---- */
+#search :disabled { opacity: .55; cursor: default; }
+.loaderr { margin-top: 12px; }
+.loaderr p { margin: 0 0 10px; }
 .viewswitch { display: flex; gap: 6px; margin: 16px 0 10px; }
 /* minmax(0, 1fr): sem isto a coluna toma a largura do conteúdo (tabela de tomadas, gráficos)
    e o detalhe passa da largura do telemóvel. */

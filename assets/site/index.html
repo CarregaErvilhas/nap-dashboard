@@ -50,6 +50,10 @@
   </form>
   <p class="note" id="live" role="status" data-i18n="loading">A carregar…</p>
   <p class="note" id="postoMiss" role="status" hidden></p>
+  <div class="card loaderr" id="loadErr" role="alert" hidden>
+    <p data-i18n="loadRetryMsg">Não foi possível carregar os dados. Verifica a ligação e tenta de novo.</p>
+    <button class="btn primary" type="button" id="retry" data-i18n="retry">Tentar de novo</button>
+  </div>
 
   <div class="viewswitch" role="group" aria-label="Vista" data-i18n-label="view">
     <button class="btn sm" type="button" id="vList" aria-pressed="true" data-i18n="vList">Lista</button>

@@ -241,6 +241,8 @@
         if (!r.ok) throw new Error(name + ': HTTP ' + r.status);
         return r.json();
       });
+      // A failed load is not remembered: «Tentar de novo» asks again.
+      cache[name].catch(function () { delete cache[name]; });
     }
     return cache[name];
   }
