@@ -50,6 +50,7 @@ class FromArchive(unittest.TestCase):
         self.assertAlmostEqual(sites['S2'][1], 14.8, places=3)
         self.assertEqual(sites['S1'][3], 1)
         self.assertEqual(sites['S1'][4], 0)          # nada em DC
+        self.assertEqual(sites['S1'][5], 1)
         self.assertAlmostEqual(sum(hours['ac']), 22.2, places=3)
         self.assertEqual(sum(hours['dc']), 0)
         self.assertEqual(classes['ac'][1], 2)
@@ -133,6 +134,7 @@ class Summary(unittest.TestCase):
         self.assertEqual(a['mwh'], [0.2, 0.3, 0.4])
         self.assertEqual((a['sites'], a['idle'], a['sess']), (4, 1, 11))
         self.assertEqual(a['dc'], 97)
+        self.assertEqual(a['kwh_sess'], 28.2)                      # 3100 kWh / 110 sessões
         self.assertEqual([r[0] for r in a['top']], ['F-1', 'M-1', 'M-2'])
         self.assertEqual(a['top'][0][4], 6.0)                      # MWh em 30 dias
         self.assertEqual(a['ops'][0][:2], ['Tesla', 6])
@@ -141,6 +143,17 @@ class Summary(unittest.TestCase):
         # 4 postos: os 25 % de cima (1 posto) levam 2000 de 3100.
         self.assertEqual(a['conc'][4], 64.5)
         self.assertEqual(a['conc'][-1], 100.0)
+
+    def test_carried_in_sessions_count_for_kwh_per_session(self):
+        # Uma sessão nova e uma que vinha de antes da janela, 40 kWh cada.
+        stats, per = energy_model.summarize({'M1': [60, 80, 100, 1, 80, 2]}, self.info(), 10.0)
+        self.assertEqual(stats['scopes']['all']['kwh_sess'], 40.0)
+        self.assertEqual(stats['scopes']['all']['sess'], 0)       # 0,1 por dia
+        self.assertEqual(per['M1'][3], 1)
+
+    def test_a_barely_used_site_keeps_a_decimal(self):
+        _stats, per = energy_model.summarize({'M2': [5, 7.4, 11, 1, 0, 1]}, self.info(), 28.0)
+        self.assertEqual(per['M2'][0], 0.3)
 
     def test_no_days_no_estimate(self):
         self.assertEqual(energy_model.summarize({}, self.info(), 0), (None, {}))

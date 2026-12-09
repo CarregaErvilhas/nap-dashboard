@@ -81,7 +81,7 @@ def write_sessions(con, path):
 
 def estimate(con, sessions_path, points):
     """`points`: [(site_id, point_id, kw, dc)] do modelo da rede. Devolve
-    (por local: {site_id: [kWh lo, c, hi, sessões, kWh c em DC]},
+    (por local: {site_id: [kWh lo, c, hi, sessões novas, kWh c em DC, todas as sessões]},
      por hora local: {'ac': [24 kWh], 'dc': [24 kWh]} na variante central,
      por classe: {classe: [kWh c, sessões]}), tudo somado na janela."""
     con.execute('CREATE OR REPLACE TEMP TABLE en_pts (site_id VARCHAR, point_id VARCHAR, kw DOUBLE, dc BOOLEAN, cls VARCHAR)')
@@ -99,8 +99,10 @@ def estimate(con, sessions_path, points):
              CASE WHEN p.dc THEN least(p.kw * {VARIANTS['c']['dc_frac']}, {VARIANTS['c']['dc_kw']})
                   ELSE least(p.kw, {VARIANTS['c']['ac_kw']}) END AS pkw
       FROM read_parquet({q}) x JOIN en_pts p USING (site_id, point_id)""")
-    sites = {r[0]: [r[1], r[2], r[3], int(r[4]), r[5]] for r in con.execute("""
-      SELECT site_id, sum(lo), sum(c), sum(hi), count(*) FILTER (WHERE new), coalesce(sum(c) FILTER (WHERE dc), 0)
+    # As sessões novas contam por dia; a energia conta também as que vinham de
+    # antes da janela, por isso o kWh por sessão divide por todas.
+    sites = {r[0]: [r[1], r[2], r[3], int(r[4]), r[5], int(r[6])] for r in con.execute("""
+      SELECT site_id, sum(lo), sum(c), sum(hi), count(*) FILTER (WHERE new), coalesce(sum(c) FILTER (WHERE dc), 0), count(*)
       FROM en_sess GROUP BY 1""").fetchall()}
     # A energia de cada sessão espalhada pelas horas em que carrega à potência
     # média: começa em t0 e dura c / pkw horas (nunca mais do que a sessão).
@@ -127,7 +129,8 @@ def _r(x, nd=1):
 def summarize(site_e, info, days, hours=None, classes=None, sockets=None):
     """Os totais da Rede > Energia e o campo `en` de cada posto.
 
-    site_e: {site_id: [kWh lo, c, hi, sessões, kWh c em DC]} na janela (estimate).
+    site_e: {site_id: [kWh lo, c, hi, sessões novas, kWh c em DC, todas as sessões]}
+            na janela (estimate); sem o 6.º valor, todas = as novas.
     info: {site_id: {'ext', 'name', 'op', 'city', 'scope' ('mobie'|'fora'), 'n' tomadas,
           'cls' (a classe, quando todas as tomadas são da mesma; senão None)}}
           para todos os postos do modelo com potência, com ou sem sessões.
@@ -140,7 +143,9 @@ def summarize(site_e, info, days, hours=None, classes=None, sockets=None):
     per_day = lambda x: x / days  # noqa: E731
     rows = []
     for sid, m in info.items():
-        e = site_e.get(sid) or [0.0, 0.0, 0.0, 0, 0.0]
+        e = list(site_e.get(sid) or [0.0, 0.0, 0.0, 0, 0.0])
+        if len(e) < 6:
+            e.append(e[3])
         rows.append((sid, m, e))
     # Ordem: energia central, depois o id (estável entre corridas).
     rows.sort(key=lambda r: (-r[2][1], r[0]))
@@ -151,7 +156,8 @@ def summarize(site_e, info, days, hours=None, classes=None, sockets=None):
             continue
         rank += 1
         rank_scope[m['scope']] = rank_scope.get(m['scope'], 0) + 1
-        per_site[sid] = [_r(per_day(e[1]), 0), _r(per_day(e[0]), 0), _r(per_day(e[2]), 0),
+        # kWh/dia com uma casa: um posto quase parado não pode arredondar para 0.
+        per_site[sid] = [_r(per_day(e[1])), _r(per_day(e[0])), _r(per_day(e[2])),
                          _r(per_day(e[3]) * 10, 0), rank, rank_scope[m['scope']],
                          _r(per_day(e[1]) / m['n'], 0) if m.get('n') else None, m.get('cls')]
     scopes = {}
@@ -159,7 +165,7 @@ def summarize(site_e, info, days, hours=None, classes=None, sockets=None):
         sel = [r for r in rows if scope == 'all' or r[1]['scope'] == scope]
         if not sel:
             continue
-        tot = [sum(r[2][i] for r in sel) for i in range(5)]
+        tot = [sum(r[2][i] for r in sel) for i in range(6)]
         top = [[m['ext'], m['name'], m['op'], m['city'], _r(per_day(e[1]) * 30 / 1000), _r(per_day(e[0]) * 30 / 1000),
                 _r(per_day(e[2]) * 30 / 1000), _r(per_day(e[3]), 0), m['scope']]
                for sid, m, e in sel[:TOP] if e[1] > 0]
@@ -179,7 +185,7 @@ def summarize(site_e, info, days, hours=None, classes=None, sockets=None):
         scopes[scope] = {
             'mwh': [_r(per_day(tot[0]) / 1000), _r(per_day(tot[1]) / 1000), _r(per_day(tot[2]) / 1000)],
             'sess': _r(per_day(tot[3]), 0),
-            'kwh_sess': _r(tot[1] / tot[3]) if tot[3] else None,
+            'kwh_sess': _r(tot[1] / tot[5]) if tot[5] else None,
             'dc': _r(100 * tot[4] / tot[1], 0) if tot[1] else None,
             'sites': n,
             'idle': sum(1 for r in sel if r[2][1] <= 0),

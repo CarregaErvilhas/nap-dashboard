@@ -97,8 +97,8 @@
     var li = function (tt, v, s) { return el('li', null, el('span', { class: 't' }, tt), el('span', { class: 'v' }, v), el('span', { class: 's' }, s)); };
     return el('ul', { class: 'kpis' },
       li(t('enKDay'), mwh(S.mwh[1]) + ' MWh', scope === 'all' && E.scopes.mobie && E.scopes.fora
-        ? t('enKDayAll', { m: N.nf(E.scopes.mobie.mwh[1], 0), f: N.nf(E.scopes.fora.mwh[1], 0) }) + ' · ' + t('enKDayS', { lo: N.nf(S.mwh[0], 0), hi: N.nf(S.mwh[2], 0) })
-        : t('enKDayS', { lo: N.nf(S.mwh[0], 0), hi: N.nf(S.mwh[2], 0) })),
+        ? t('enKDayAll', { m: mwh(E.scopes.mobie.mwh[1]), f: mwh(E.scopes.fora.mwh[1]) }) + ' · ' + t('enKDayS', { lo: mwh(S.mwh[0]), hi: mwh(S.mwh[2]) })
+        : t('enKDayS', { lo: mwh(S.mwh[0]), hi: mwh(S.mwh[2]) })),
       li(t('enKSess'), N.nf(S.sess), t('enKSessS', { k: N.nf(S.kwh_sess, 1) })),
       li(t('enKDc'), S.dc == null ? '—' : N.nf(S.dc) + ' %', t('enKDcS')),
       li(t('enKIdle'), N.nf(S.idle), t('enKIdleS', { n: N.nf(S.sites), p: N.nf(S.sites ? 100 * S.idle / S.sites : 0, 0), d: N.nf(E.days, 0) })));

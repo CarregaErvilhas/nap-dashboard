@@ -30,10 +30,12 @@ def fill_missing(sites):
     `sites`: os dicts do modelo da rede (com `points`). Devolve quantos."""
     # Every operatorId seen with each code, named or not: one unnamed site with
     # another id is enough to make the code ambiguous.
+    # A site with points of several codes counts for each of them.
     seen = {}
     for s in sites:
-        party = site_party(s)
-        if party and s.get('operatorId'):
+        if not s.get('operatorId'):
+            continue
+        for party in {evse_party(p.get('evse')) for p in s.get('points') or []} - {None}:
             names = seen.setdefault(party, {}).setdefault(s['operatorId'], {})
             if s.get('operator'):
                 names[s['operator']] = names.get(s['operator'], 0) + 1
