@@ -19,7 +19,7 @@
     loadRetryMsg: 'Não foi possível carregar os dados. Verifica a ligação e tenta de novo.', retry: 'Tentar de novo',
     reset: 'Limpar filtros', resetN: 'Limpar filtros ({n})', useArea: 'Pesquisar nesta área',
     mapSheetAria: 'Resumo do posto selecionado', seeDetail: 'Ver detalhe', closeSheet: 'Fechar resumo',
-    techMeta: 'Ficha técnica e notas', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos', resultsH: 'Resultados',
+    techMeta: 'Ficha técnica e notas', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos', resultsH: 'Resultados', mToList: 'Ver em lista',
     zIn: 'Aproximar', zOut: 'Afastar', mDetail: 'Mapa detalhado', mWide: 'Expandir mapa', mLoading: 'A carregar o mapa detalhado…', mFail: 'Não foi possível abrir o mapa detalhado. Fica o mapa simples.',
     mGrid: 'Rede elétrica', grNone: 'A camada da rede elétrica ainda não está disponível. Fica o mapa detalhado.',
     grNote: 'Rede elétrica do OpenStreetMap, por tensão: está incompleta, sobretudo na média e na baixa tensão. Toca numa subestação ou numa linha para ver o que o OpenStreetMap sabe dela. Tracejado: cabo subterrâneo.',
@@ -103,7 +103,7 @@
     loadRetryMsg: 'Could not load the data. Check your connection and try again.', retry: 'Try again',
     reset: 'Clear filters', resetN: 'Clear filters ({n})', useArea: 'Search this area',
     mapSheetAria: 'Selected charger summary', seeDetail: 'View detail', closeSheet: 'Close summary',
-    techMeta: 'Technical details and notes', view: 'View', vList: 'List', vMap: 'Map', showMore: 'Show more', mapH: 'Charger map', resultsH: 'Results',
+    techMeta: 'Technical details and notes', view: 'View', vList: 'List', vMap: 'Map', showMore: 'Show more', mapH: 'Charger map', resultsH: 'Results', mToList: 'View as list',
     zIn: 'Zoom in', zOut: 'Zoom out', mDetail: 'Detailed map', mWide: 'Expand map', mLoading: 'Loading the detailed map…', mFail: 'Could not open the detailed map. The simple map stays.',
     mGrid: 'Power grid', grNone: 'The power grid layer is not available yet. The detailed map stays.',
     grNote: 'OpenStreetMap’s power grid, by voltage: it is incomplete, above all at medium and low voltage. Tap a substation or a line to see what OpenStreetMap knows about it. Dashed: underground cable.',
@@ -1658,6 +1658,12 @@
     });
     $('moreBtn').addEventListener('click', function () { shown += PAGE; render(); });
     $('vList').addEventListener('click', function () { setView('list'); });
+    // The marks on the map answer only to a pointer: the keyboard goes on to the list.
+    $('mToList').addEventListener('click', function () {
+      setView('list');
+      var first = document.querySelector('#sites .site.sel button') || document.querySelector('#sites button');
+      (first || $('resultsH')).focus();
+    });
     $('vMap').addEventListener('click', function () { setView('map'); });
     N.onLang(function () { if (gl) gl.theme(dark(), N.lang()); gridShow(grid); if (S.length) { options(); legend(); render(); if (P) N.liveNote($('live'), liveRes, snapshot); } });
 

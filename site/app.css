@@ -157,7 +157,7 @@ details.ms input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
 /* minmax(0, 1fr): sem isto a coluna toma a largura do conteúdo (tabela de tomadas, gráficos)
    e o detalhe passa da largura do telemóvel. */
 .findlayout { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 980px) { .viewswitch { display: none; } .findlayout { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: start; }
+@media (min-width: 980px) { .viewswitch, #mToList { display: none; } .findlayout { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: start; }
   .findlayout > .mapbox { position: sticky; top: 76px; display: block !important; } .findlayout > .results { display: block !important; } }
 .results > h2 { font-size: var(--step-1); margin: 0 0 4px; }
 .count { font-weight: 700; margin: 0 0 10px; }
