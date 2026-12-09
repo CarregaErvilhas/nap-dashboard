@@ -199,6 +199,22 @@ def connect(s3_endpoint=None):
     return con
 
 
+def export_sessions(con, path):
+    """As sessões de carga para a energia estimada (energy_model.write_sessions).
+    Uma falha aqui não pode parar o resto do passo (as séries do Explorar correm
+    a seguir no mesmo shell): avisa, apaga o ficheiro (um antigo ao lado das
+    stats novas misturaria duas corridas) e devolve None; o build fica sem a
+    secção Energia."""
+    try:
+        return energy_model.write_sessions(con, path)
+    except Exception as exc:  # noqa: BLE001 — qualquer falha só tira a energia
+        print(f'::warning::archive_history: sem sessões de carga ({type(exc).__name__}: {exc})', file=sys.stderr)
+        try:
+            os.remove(path)
+        except FileNotFoundError:
+            pass
+        return None
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     src = ap.add_mutually_exclusive_group()
@@ -258,8 +274,9 @@ def main(argv=None):
         json.dump({'coverage': {k: res['coverage'][k] for k in ('start', 'end', 'days')}, 'sites': sites},
                   fh, ensure_ascii=False, separators=(',', ':'))
     print(f'  wrote {a.site_output}: {len(sites)} locais')
-    n_sess = energy_model.write_sessions(con, a.energy_output)
-    print(f'  wrote {a.energy_output}: {n_sess} sessões de carga')
+    n_sess = export_sessions(con, a.energy_output)
+    if n_sess is not None:
+        print(f'  wrote {a.energy_output}: {n_sess} sessões de carga')
     c = res['coverage']
     print(f"  wrote {path}: {c['start']} → {c['end']} ({c['observed_hours']} h observadas, "
           f"{c['gaps']} lacunas, {c['anchor_mismatch']}/{c['anchor_checked']} discrepâncias no snapshot)")

@@ -103,6 +103,18 @@ class FromArchive(unittest.TestCase):
         self.assertAlmostEqual(hours['ac'][12], 7.4 * 20 / 60, places=3)
         self.assertEqual(sum(1 for x in hours['ac'] if x), 3)
 
+    def test_a_failed_export_warns_and_leaves_no_stale_file(self):
+        # Sem a tabela spans (ex. uma falha a meio): None, e o ficheiro antigo
+        # não fica ao lado das stats novas.
+        import archive_history
+        import duckdb
+        con = duckdb.connect()
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 's.parquet')
+            open(path, 'w').close()
+            self.assertIsNone(archive_history.export_sessions(con, path))
+            self.assertFalse(os.path.exists(path))
+
 
 @unittest.skipUnless(HAVE_DUCKDB, 'precisa de duckdb')
 class ForSite(unittest.TestCase):
