@@ -4,7 +4,7 @@ Portuguese EV charging network: pipeline (`scripts/`) → network model + static
 
 | Read before touching | |
 | --- | --- |
-| fetching, pipeline scripts and order, guards, tracker | [docs/pipeline.md](docs/pipeline.md) |
+| fetching, pipeline scripts and order, guards, tracker | [docs/pipeline.md](docs/pipeline.md), [references/gotchas.md](references/gotchas.md) |
 | `ohmigo_dataset.py`, `chargers.json`, OSM joins | [docs/network-model.md](docs/network-model.md), [references/gotchas.md](references/gotchas.md#openstreetmap) |
 | `assets/`, `site/`, front end, map | [docs/site.md](docs/site.md) |
 | AmpereArchive, last 24 h, per-site usage | [docs/archive.md](docs/archive.md) |
