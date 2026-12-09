@@ -1098,6 +1098,7 @@
     $('count').textContent = n ? t(n === 1 ? 'count1' : 'countN', { n: N.nf(n) }) + (byMap() ? t('inView') : '') + (here ? t('countNear') : '') : t('none');
     sayCount(document.activeElement !== $('q'));
     $('allRes').hidden = !byMap();
+    $('emptyReset').hidden = n > 0 || !filterCount();
     if ($('useArea')) $('useArea').hidden = !(dirty && here && !mapArea);
     updateReset();
     var ul = N.clear($('sites')), its = items(listed);
@@ -1642,6 +1643,7 @@
       document.querySelectorAll('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!F[b.getAttribute('data-f')])); });
       $('near').setAttribute('aria-pressed', 'false'); filter();
     });
+    $('emptyReset').addEventListener('click', function () { $('reset').click(); $('q').focus(); });
     $('near').addEventListener('click', function () {
       var gs = $('geoStatus');
       if (here) {
