@@ -36,11 +36,12 @@ def infer(sites):
     sites = [(k, (oid or '').strip() or None, (name or '').strip() or None, list(evses or []))
              for k, oid, name, evses in sites]
     # Todos os operatorId vistos com cada código, com nome ou sem: um local sem
-    # nome com outro id chega para o código ficar ambíguo. Um local com
-    # tomadas de vários códigos conta para cada um deles.
+    # nome com outro id chega para o código ficar ambíguo, e um com nome mas
+    # sem id também (fica como None). Um local com tomadas de vários códigos
+    # conta para cada um deles.
     seen = {}
     for _k, oid, name, evses in sites:
-        if not oid:
+        if not oid and not name:
             continue
         for party in {evse_party(e) for e in evses} - {None}:
             names = seen.setdefault(party, {}).setdefault(oid, {})
@@ -54,7 +55,7 @@ def infer(sites):
         if len(parties) != 1 or None in parties:
             continue
         ids = seen.get(parties.pop()) or {}
-        if len(ids) != 1:
+        if len(ids) != 1 or None in ids:
             continue
         (op_id, names), = ids.items()
         if names:

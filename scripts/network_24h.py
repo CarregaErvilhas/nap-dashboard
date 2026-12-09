@@ -199,12 +199,18 @@ def compute(con, start, end):
 
     # Locais publicados sem operador: o do código no EVSE (site_operator.py),
     # a mesma regra dos CSVs e do Histórico.
+    # Cada local no seu fim: o de agora se continua, o da entrada se saiu,
+    # com as tomadas que tinha nesse instante.
+    when = {sid: 'now' if r['now'] else 'before' for sid, r in sites.items()}
     evses = {}
     for key, r in pts.items():
-        evses.setdefault(key.partition('/')[0], []).append((r.get('a1') or r.get('a0') or {}).get('externalId'))
+        sid = key.partition('/')[0]
+        w = when.get(sid, 'now')
+        if r[w]:
+            evses.setdefault(sid, []).append((r['a1' if w == 'now' else 'a0'] or {}).get('externalId'))
     inferred = site_operator.infer(
         (sid, a.get('operatorId'), a.get('operatorName'), evses.get(sid))
-        for sid, a in ((sid, r.get('a1') or r.get('a0') or {}) for sid, r in sites.items()))
+        for sid, a in ((sid, (r['a1'] if when[sid] == 'now' else r['a0']) or {}) for sid, r in sites.items()))
 
     def site_info(sid):
         r = sites.get(sid) or {}

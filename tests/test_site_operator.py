@@ -44,6 +44,11 @@ class Infer(unittest.TestCase):
             site('a', 'AAA', 'A', 'PT*XYZ*E1*1'), site('b', 'BBB', None, 'PT*XYZ*E2*1'),
             site('c', None, None, 'PT*XYZ*E3*1')]), {})
 
+    def test_a_named_site_without_id_makes_the_code_ambiguous(self):
+        self.assertEqual(site_operator.infer([
+            site('a', 'AAA', 'A', 'PT*XYZ*E1*1'), site('b', None, 'B', 'PT*XYZ*E2*1'),
+            site('c', None, None, 'PT*XYZ*E3*1')]), {})
+
     def test_a_mixed_code_site_counts_for_each_code(self):
         self.assertEqual(site_operator.infer([
             site('a', 'AAA', 'A', 'PT*XYZ*E1*1'), site('b', 'BBB', 'B', 'PT*XYZ*E2*1', 'PT*ABC*E2*2'),
