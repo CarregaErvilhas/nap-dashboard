@@ -114,6 +114,16 @@ class ExploreYearsTest(unittest.TestCase):
         self.assertAlmostEqual(self.total(new, 'size', 'ms'), 0.2)
         i = next(i for i, c in enumerate(new['size']['combos']) if new['size']['mn'][i][0])
         self.assertEqual(new['ops'][new['size']['combos'][i][0]], 'OpA')
+        # Um operador sem nome (None em `ops`) também passa; um índice fora de `ops` não.
+        old['ops'][1] = None
+        old['size']['combos'].append([9, -1, -1])
+        for k in old['size']:
+            if k != 'combos':
+                old['size'][k].append([1] * len(old['months']))
+        new = self.ey.update(self.con, self.ey.empty_state(), D0 + dt.timedelta(days=2), log=lambda *a: None)
+        self.ey.keep_model(old, new)
+        self.assertEqual(self.total(new, 'size', 'mn'), 1)
+        self.assertIn(None, new['ops'])
 
     def test_state_without_a_new_key_still_loads(self):
         st = self.ey.update(self.con, self.ey.empty_state(), D0 + dt.timedelta(days=2), log=lambda *a: None)

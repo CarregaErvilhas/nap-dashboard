@@ -437,9 +437,9 @@ def keep_model(old, new):
         if not any(row[i] for row in rows.values() for i, _ in months if i < len(row)):
             continue
         o, pw, region = combo
-        name = old['ops'][o] if 0 <= o < len(old['ops']) else None
-        if name is None:
+        if not 0 <= o < len(old['ops']):
             continue
+        name = old['ops'][o]   # pode ser None: fold_model guarda tomadas sem operador
         if name not in op_ix:
             op_ix[name] = len(new['ops'])
             new['ops'].append(name)

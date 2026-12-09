@@ -607,17 +607,21 @@ def sites_at(con, days=GROWTH_DAYS, bulk_min=BULK_MIN):
         FROM v""")
     # Um local que o NAP publicou sem operador conta no do código no EVSE
     # (site_operator.py): a chegada em bloco de um operador inclui-o. Um local
-    # que chegou sem operador e o publicou depois fica com esse, para o bloco
-    # não se partir entre os que o NAP corrigiu e os deduzidos.
+    # que chegou sem operador e o publicou depois fica com esse. Os dois
+    # caminhos dão o mesmo nome, o de cada operatorId em canonical_names, para
+    # o bloco não se partir entre os que o NAP corrigiu e os deduzidos.
     fill_operators(con)
     con.execute("""
         UPDATE site_moves SET o = f.op FROM (
-          SELECT s.key, coalesce(
-                   arg_max(json_extract_string(s.attrs, '$.operatorName'), s.valid_from)
-                     FILTER (WHERE json_extract_string(s.attrs, '$.operatorName') IS NOT NULL),
-                   any_value(e.operator)) AS op
-          FROM static_versions s LEFT JOIN site_op_evse e ON e.site_id = s.key
-          WHERE s.kind = 'site' GROUP BY s.key
+          WITH last AS (
+            SELECT key, arg_max(attrs, valid_from) FILTER (
+                     WHERE json_extract_string(attrs, '$.operatorId') IS NOT NULL
+                        OR json_extract_string(attrs, '$.operatorName') IS NOT NULL) AS a
+            FROM static_versions WHERE kind = 'site' GROUP BY key)
+          SELECT last.key, coalesce(n.operator, json_extract_string(last.a, '$.operatorName'), e.operator) AS op
+          FROM last
+          LEFT JOIN site_op_evse_names n ON n.operator_id = json_extract_string(last.a, '$.operatorId')
+          LEFT JOIN site_op_evse e ON e.site_id = last.key
         ) f
         WHERE site_moves.key = f.key AND site_moves.o IS NULL AND f.op IS NOT NULL""")
     bulk = con.execute("""

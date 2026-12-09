@@ -431,10 +431,11 @@ class SitesAtTest(unittest.TestCase):
         T = lambda d: dt.datetime(2025, 1, 1, tzinfo=dt.timezone.utc) + dt.timedelta(days=d)
         loc = {'lat': '38.7', 'lon': '-9.1'}
         cont = json.dumps(dict(loc, operatorId='CONT', operatorName='Cont'))
-        rows = [(T(0), 'D', 'added', cont)]                                           # dador
+        rows = [(T(0), 'D', 'added', cont), (T(0), 'D2', 'added', cont)]             # dadores
         rows += [(T(310), 'C%d' % i, 'added', json.dumps(loc)) for i in range(3)]
-        rows += [(T(320), 'C0', 'added', cont)]
-        points = [(T(0), 'D/1', 'added', 'PT*CNT*E0*1')]
+        # publica-o com outro nome: conta no nome do operatorId, como os deduzidos
+        rows += [(T(320), 'C0', 'added', json.dumps(dict(loc, operatorId='CONT', operatorName='Cont SA')))]
+        points = [(T(0), 'D/1', 'added', 'PT*CNT*E0*1'), (T(0), 'D2/1', 'added', 'PT*CNT*E9*1')]
         points += [(T(310), 'C%d/1' % i, 'added', 'PT*CNT*E%d*1' % (i + 1)) for i in range(3)]
         r = self.run_sites_at(rows, points, days=150, bulk_min=3)
         self.assertEqual(r['bulk'], [{'day': '2025-11-07', 'op': 'Cont', 'n': 3}])

@@ -947,7 +947,8 @@ def analyze(
     census_counts = {}
 
     # Build census counts matching network_news.py (unique external_id sites,
-    # points with usable max_power_w > 0, no empty/SEM_OPC key).
+    # points with a max_power_w, zero included, no empty/SEM_OPC key): the
+    # previous census comes from there, so both sides count the same points.
     census_sites = {}
     for s in sites:
         ext = (s.get('external_id') or '').strip()
@@ -959,8 +960,7 @@ def analyze(
         )
     census_pts_by_site = defaultdict(set)
     for p in points:
-        pw = num(p.get('max_power_w'))
-        if pw is None or pw <= 0:
+        if num(p.get('max_power_w')) is None:
             continue
         sext = p['_site_ext']
         sid = (p.get('site_id') or '').strip()

@@ -62,8 +62,23 @@ def infer(sites):
             continue
         op_id = next(iter(ids))
         if names.get(op_id):
-            out[k] = (op_id, max(names[op_id].items(), key=lambda kv: (kv[1], kv[0]))[0])
+            out[k] = (op_id, _top(names[op_id]))
     return out
+
+
+def _top(counts):
+    return max(counts.items(), key=lambda kv: (kv[1], kv[0]))[0]
+
+
+def canonical_names(sites):
+    """{operatorId: nome}: o nome que `infer` dá a cada operatorId (o mais
+    comum nos locais publicados com ele), para quem precisa do mesmo nome."""
+    names = {}
+    for _k, oid, name, _evses in sites:
+        oid, name = (oid or '').strip(), (name or '').strip()
+        if oid and name:
+            names.setdefault(oid, {})[name] = names.get(oid, {}).get(name, 0) + 1
+    return {oid: _top(c) for oid, c in names.items()}
 
 
 def carry_inferred(prev_opcs, prev_sites, inferred, keep_empty=False):
@@ -129,13 +144,20 @@ def fill_archive(con, sites_sql, points_sql, table='site_op_evse'):
     """O mesmo para o AmpereArchive: `sites_sql` dá (site_id, a) e `points_sql`
     (site_id, a), com `a` os atributos JSON da última versão. Cria a tabela
     temporária `table` (site_id, operator), com o nome do operador como o
-    arquivo o usa (operatorName, senão o operatorId). Devolve quantos."""
+    arquivo o usa (operatorName, senão o operatorId), e `<table>_names`
+    (operator_id, operator) com o nome de cada operatorId (canonical_names).
+    Devolve quantos."""
     sites = con.execute(f"""
       SELECT site_id, json_extract_string(a, '$.operatorId'), json_extract_string(a, '$.operatorName')
       FROM ({sites_sql})""").fetchall()
     ev = dict(con.execute(f"""
       SELECT site_id, list(json_extract_string(a, '$.externalId')) FROM ({points_sql}) GROUP BY 1""").fetchall())
-    got = infer((sid, oid, name, ev.get(sid)) for sid, oid, name in sites)
+    rows = [(sid, oid, name, ev.get(sid)) for sid, oid, name in sites]
+    got = infer(rows)
+    con.execute(f'CREATE OR REPLACE TEMP TABLE {table}_names (operator_id VARCHAR, operator VARCHAR)')
+    canon = canonical_names(rows)
+    if canon:
+        con.executemany(f'INSERT INTO {table}_names VALUES (?, ?)', list(canon.items()))
     con.execute(f'CREATE OR REPLACE TEMP TABLE {table} (site_id VARCHAR, operator VARCHAR)')
     if got:
         con.executemany(f'INSERT INTO {table} VALUES (?, ?)', [(k, name or oid) for k, (oid, name) in got.items()])
