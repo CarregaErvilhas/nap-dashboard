@@ -159,6 +159,7 @@ details.ms input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
 .findlayout { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 980px) { .viewswitch { display: none; } .findlayout { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: start; }
   .findlayout > .mapbox { position: sticky; top: 76px; display: block !important; } .findlayout > .results { display: block !important; } }
+.results > h2 { font-size: var(--step-1); margin: 0 0 4px; }
 .count { font-weight: 700; margin: 0 0 10px; }
 .sites { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
 .site { background: var(--card); border: 1px solid var(--ctl-line); border-radius: var(--r); }

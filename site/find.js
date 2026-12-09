@@ -19,7 +19,7 @@
     loadRetryMsg: 'Não foi possível carregar os dados. Verifica a ligação e tenta de novo.', retry: 'Tentar de novo',
     reset: 'Limpar filtros', resetN: 'Limpar filtros ({n})', useArea: 'Pesquisar nesta área',
     mapSheetAria: 'Resumo do posto selecionado', seeDetail: 'Ver detalhe', closeSheet: 'Fechar resumo',
-    techMeta: 'Ficha técnica e notas', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos',
+    techMeta: 'Ficha técnica e notas', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos', resultsH: 'Resultados',
     zIn: 'Aproximar', zOut: 'Afastar', mDetail: 'Mapa detalhado', mWide: 'Expandir mapa', mLoading: 'A carregar o mapa detalhado…', mFail: 'Não foi possível abrir o mapa detalhado. Fica o mapa simples.',
     mGrid: 'Rede elétrica', grNone: 'A camada da rede elétrica ainda não está disponível. Fica o mapa detalhado.',
     grNote: 'Rede elétrica do OpenStreetMap, por tensão: está incompleta, sobretudo na média e na baixa tensão. Toca numa subestação ou numa linha para ver o que o OpenStreetMap sabe dela. Tracejado: cabo subterrâneo.',
@@ -103,7 +103,7 @@
     loadRetryMsg: 'Could not load the data. Check your connection and try again.', retry: 'Try again',
     reset: 'Clear filters', resetN: 'Clear filters ({n})', useArea: 'Search this area',
     mapSheetAria: 'Selected charger summary', seeDetail: 'View detail', closeSheet: 'Close summary',
-    techMeta: 'Technical details and notes', view: 'View', vList: 'List', vMap: 'Map', showMore: 'Show more', mapH: 'Charger map',
+    techMeta: 'Technical details and notes', view: 'View', vList: 'List', vMap: 'Map', showMore: 'Show more', mapH: 'Charger map', resultsH: 'Results',
     zIn: 'Zoom in', zOut: 'Zoom out', mDetail: 'Detailed map', mWide: 'Expand map', mLoading: 'Loading the detailed map…', mFail: 'Could not open the detailed map. The simple map stays.',
     mGrid: 'Power grid', grNone: 'The power grid layer is not available yet. The detailed map stays.',
     grNote: 'OpenStreetMap’s power grid, by voltage: it is incomplete, above all at medium and low voltage. Tap a substation or a line to see what OpenStreetMap knows about it. Dashed: underground cable.',
@@ -1080,10 +1080,21 @@
     var same = at < 0 ? null : ctls()[at];
     if (same) same.focus({ preventScroll: true });
   }
+  // The count on screen follows every keystroke; a screen reader hears it from
+  // #countSay, and only once the typing stops (or at Enter / leaving the box).
+  var sayT;
+  function sayCount(now) {
+    clearTimeout(sayT);
+    sayT = setTimeout(function () {
+      var say = $('countSay'), text = $('count').textContent;
+      if (say.textContent !== text) say.textContent = text;
+    }, now ? 0 : 1200);
+  }
   function render() {
     listed = byMap() ? result.filter(inView) : result;
     var n = listed.length;
     $('count').textContent = n ? t(n === 1 ? 'count1' : 'countN', { n: N.nf(n) }) + (byMap() ? t('inView') : '') + (here ? t('countNear') : '') : t('none');
+    sayCount(document.activeElement !== $('q'));
     $('allRes').hidden = !byMap();
     if ($('useArea')) $('useArea').hidden = !(dirty && here && !mapArea);
     updateReset();
@@ -1609,8 +1620,12 @@
       var s = p.toString();
       try { history.replaceState(null, '', HOME + (s ? '?' + s : '') + location.hash); } catch (e) {}
     }
-    var timer;
-    $('q').addEventListener('input', function () { $('postoMiss').hidden = true; clearTimeout(timer); timer = setTimeout(function () { F.q = $('q').value; syncUrl(F.q); filter(); }, 180); });
+    var timer = 0;
+    function applyQuery() { clearTimeout(timer); timer = 0; F.q = $('q').value; syncUrl(F.q); filter(); }
+    function typed() { if (timer) applyQuery(); if (S.length) sayCount(true); }
+    $('q').addEventListener('input', function () { $('postoMiss').hidden = true; clearTimeout(timer); clearTimeout(sayT); timer = setTimeout(applyQuery, 180); });
+    $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') typed(); });
+    $('q').addEventListener('blur', typed);
     document.querySelectorAll('[data-f]').forEach(function (b) {
       b.addEventListener('click', function () { var k = b.getAttribute('data-f'); F[k] = !F[k]; b.setAttribute('aria-pressed', String(F[k])); filter(); });
     });
