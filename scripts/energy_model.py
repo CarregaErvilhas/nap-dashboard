@@ -206,7 +206,7 @@ def summarize(site_e, info, days, hours=None, classes=None, sockets=None):
 
 def for_site(model_sites, recs, sessions_path, coverage, con=None):
     """Tudo o que o build_dashboard.py precisa, de uma vez: estima com o modelo
-    da rede (`model_sites`, os `sites` de ohmigo_chargers.json) e as sessões
+    da rede (`model_sites`, os `sites` de data/ohmigo_chargers.json) e as sessões
     da janela, põe o `en` de cada posto nos `recs` de sites.json (pelo código
     MOBI.E, `ext`) e devolve (stats.json `energy`, sites.json `energy_site`),
     ou (None, None) sem dias suficientes."""

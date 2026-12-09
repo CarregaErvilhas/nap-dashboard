@@ -899,7 +899,7 @@ HIST_HTML, HIST_HTML_EN = archive_panel.render(_hist, 'pt'), archive_panel.rende
 # ---- Rede > Energia and Procurar's energy line (scripts/energy_model.py) ----
 # The charging sessions of the archive window (archive_history.py) priced in kWh
 # with each socket's power from the network model. An estimate, never a
-# measurement. Needs the same run's archive_stats.json (its window) and at least
+# measurement. Needs the same run's data/archive_stats.json (its window) and at least
 # MIN_DAYS observed days; otherwise the section and the line stay hidden.
 ENERGY_SESSIONS = 'data/energy_sessions.parquet'
 energy = energy_site = None
