@@ -177,6 +177,15 @@
     (root || document).querySelectorAll('[data-i18n-label]').forEach(function (n) { n.setAttribute('aria-label', t(n.getAttribute('data-i18n-label'))); });
     (root || document).querySelectorAll('[data-i18n-title]').forEach(function (n) { n.setAttribute('title', t(n.getAttribute('data-i18n-title'))); });
   }
+  // The footer's snapshot date («7 dez 2026, 06:00»), each language's line in its own.
+  function snapshotDates() {
+    document.querySelectorAll('footer time[datetime]').forEach(function (n) {
+      var d = new Date(n.getAttribute('datetime')), line = n.closest('[data-lang]');
+      if (!line || isNaN(d)) return;
+      n.textContent = d.toLocaleString(line.getAttribute('data-lang') === 'en' ? 'en-GB' : 'pt-PT',
+        { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    });
+  }
   function onLang(fn) { listeners.push(fn); }
   function refresh() { applyI18n(); syncTools(); listeners.forEach(function (fn) { fn(); }); }
 
@@ -212,6 +221,7 @@
   function initChrome() {
     if (chromeReady) { refresh(); return; }
     chromeReady = true;
+    snapshotDates();
     bindPopover(document.getElementById('appBtn'), document.getElementById('appPanel'));
     var navPanel = document.getElementById('navPanel');
     var closeNav = bindPopover(document.getElementById('navBtn'), navPanel);

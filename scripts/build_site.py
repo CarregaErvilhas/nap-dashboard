@@ -298,7 +298,9 @@ def render(data, outdir='site', archive_url=None):
         src = os.path.join('assets', rel)
         if os.path.exists(src):
             shutil.copyfile(src, os.path.join(outdir, rel))
-    snap = html_esc.escape(str(data.get('snapshot', '')))
+    # common.js writes the date in the page's language; the day alone is the no-script text.
+    iso = html_esc.escape(str(data.get('snapshot', '')))
+    snap = f'<time datetime="{iso}" title="{iso}">{iso[:10]}</time>'
 
     def _apply_chrome(tmpl, page):
         for part in ('head', 'header', 'footer'):
