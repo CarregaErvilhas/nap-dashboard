@@ -903,43 +903,14 @@ HIST_HTML, HIST_HTML_EN = archive_panel.render(_hist, 'pt'), archive_panel.rende
 # MIN_DAYS observed days; otherwise the section and the line stay hidden.
 ENERGY_SESSIONS = 'data/energy_sessions.parquet'
 energy = energy_site = None
-_en_days = ((_hist or {}).get('coverage') or {}).get('days') or 0
-if os.path.exists(ENERGY_SESSIONS) and _en_days >= energy_model.MIN_DAYS:
+if _hist and os.path.exists(ENERGY_SESSIONS):
     try:
-        import duckdb
-        _rec_by_ext = {r['ext']: r for r in sites_map if not r.get('lc')}
-        _en_pts, _en_info, _en_sockets = [], {}, {}
-        for _s in _model_sites:
-            _cls = [(p, energy_model.energy_class(p.get('kw'), p.get('dc'))) for p in _s['points']]
-            _cls = [(p, c) for p, c in _cls if c]
-            if not _cls:
-                continue
-            for p, c in _cls:
-                _en_pts.append((_s['id'], p['id'], p['kw'], bool(p.get('dc'))))
-                _en_sockets[c] = _en_sockets.get(c, 0) + 1
-            _r = _rec_by_ext.get(_s['code']) or {}
-            _en_info[_s['id']] = {
-                'ext': _s['code'], 'name': _r.get('name') or _s['code'], 'op': _r.get('op') or _s.get('operator') or '',
-                'city': _r.get('city') or _s.get('city') or '', 'n': len(_cls),
-                'scope': 'mobie' if any(str(p.get('regime') or '').startswith('mobie') for p, _c in _cls) else 'fora',
-                'cls': _cls[0][1] if len({c for _p, c in _cls}) == 1 else None}
-        _site_e, _en_hours, _en_cls = energy_model.estimate(duckdb.connect(), ENERGY_SESSIONS, _en_pts)
-        energy, _en_per = energy_model.summarize(_site_e, _en_info, _en_days, _en_hours, _en_cls, _en_sockets)
+        energy, energy_site = energy_model.for_site(_model_sites, sites_map, ENERGY_SESSIONS, _hist.get('coverage'))
         if energy:
-            energy['start'], energy['end'] = _hist['coverage']['start'], _hist['coverage']['end']
-            for _sid, _v in _en_per.items():
-                _r = _rec_by_ext.get(_en_info[_sid]['ext'])
-                if _r is not None:
-                    _r['en'] = _v
-            # What Procurar needs next to a site's `en`: how many sites are ranked
-            # in each scope and the national kWh per socket and day of each class.
-            energy_site = {'days': energy['days'],
-                           'n': {k: v['sites'] - v['idle'] for k, v in energy['scopes'].items()},
-                           'cls': {c[0]: c[2] for c in energy.get('classes', [])}}
-            print(f"energia: {energy['scopes']['all']['mwh'][1]} MWh/dia em {_en_days} dias, {len(_en_per)} postos com sessões")
-    except Exception as e:  # never break the build for an estimate
+            print(f"energia: {energy['scopes']['all']['mwh'][1]} MWh/dia em {energy['days']} dias")
+    except Exception as e:  # never break the build for an estimate, but say so in the run
         energy = energy_site = None
-        print(f'aviso: sem energia estimada ({e})')
+        print(f'::warning::sem energia estimada: {type(e).__name__}: {e}')
 
 # ---- Rede > Concelhos: CAOP concelhos, card payment at fast chargers, growth ----
 # scripts/territory_stats.py. The concelho is CAOP's (concelho_check.py), not the

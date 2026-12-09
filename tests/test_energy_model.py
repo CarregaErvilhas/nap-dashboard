@@ -70,6 +70,47 @@ class FromArchive(unittest.TestCase):
         self.assertAlmostEqual(sites['A'][2], 50 + 45)      # alta: teto 50 + meia hora a 90 kW
 
 
+@unittest.skipUnless(HAVE_DUCKDB, 'precisa de duckdb')
+class ForSite(unittest.TestCase):
+    """O que o build_dashboard.py chama: modelo da rede + sessões -> stats e sites.json."""
+
+    def test_end_to_end(self):
+        import duckdb
+        con = duckdb.connect()
+        con.execute("SET TimeZone='UTC'")
+        model = [
+            {'id': 'IOY-LRA-1', 'code': 'LRA-1', 'operator': 'IONITY', 'city': 'Leiria',
+             'points': [{'id': 'a', 'kw': 350.0, 'dc': True, 'regime': 'mobie'},
+                        {'id': 'b', 'kw': 350.0, 'dc': True, 'regime': 'mobie'}]},
+            {'id': 'TES-1', 'code': 'uuid-1', 'operator': 'Tesla', 'city': 'Mealhada',
+             'points': [{'id': 'x', 'kw': 250.0, 'dc': True, 'regime': 'sem_ceme'}]},
+            {'id': 'NOKW', 'code': 'NOKW', 'operator': 'Z', 'points': [{'id': 'z', 'kw': None, 'dc': False}]},
+        ]
+        recs = [{'ext': 'LRA-1', 'name': 'IONITY Leiria', 'op': 'IONITY GmbH', 'city': 'Leiria'},
+                {'ext': 'uuid-1', 'name': 'Mealhada', 'op': 'Tesla', 'city': 'Mealhada'},
+                {'ext': 'OSM-n1', 'name': 'Em obra', 'lc': 'construction'}]
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 's.parquet')
+            con.execute(f"""COPY (SELECT * FROM (VALUES
+                ('IOY-LRA-1', 'a', TIMESTAMPTZ '2026-11-10 08:00:00+00', 1800.0, true),
+                ('IOY-LRA-1', 'b', TIMESTAMPTZ '2026-11-10 09:00:00+00', 1800.0, true),
+                ('TES-1', 'x', TIMESTAMPTZ '2026-11-10 10:00:00+00', 3600.0, true))
+                t(site_id, point_id, t0, secs, new)) TO '{path}' (FORMAT parquet)""")
+            energy, meta = energy_model.for_site(model, recs, path, {'days': 10.0, 'start': 's', 'end': 'e'}, con)
+            self.assertEqual(energy_model.for_site(model, recs, path, {'days': 3}, con), (None, None))
+        self.assertEqual((energy['start'], energy['end'], energy['days']), ('s', 'e', 10.0))
+        self.assertEqual(set(energy['scopes']), {'all', 'mobie', 'fora'})
+        # Leiria: 2 × meia hora a 70 kW = 70 kWh; Tesla: 1 h a 70 kW, teto 40 kWh.
+        self.assertEqual(recs[0]['en'][:3], [7, 5, 9])
+        self.assertEqual(recs[0]['en'][4:6], [1, 1])
+        self.assertEqual(recs[0]['en'][7], 'dc100')
+        self.assertEqual(recs[1]['en'][4:6], [2, 1])
+        self.assertNotIn('en', recs[2])
+        self.assertEqual(meta['n'], {'all': 2, 'mobie': 1, 'fora': 1})
+        self.assertEqual(energy['scopes']['all']['top'][0][1], 'IONITY Leiria')
+        self.assertEqual(energy['scopes']['all']['top'][0][2], 'IONITY GmbH')
+
+
 class Summary(unittest.TestCase):
     def info(self):
         return {

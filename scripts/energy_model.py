@@ -17,10 +17,13 @@ Duas fases, porque o modelo da rede só existe depois do arquivo:
   o operador e o nome de cada posto e fazem os totais da Rede > Energia e o
   campo `en` de cada posto em sites.json.
 
-Comparado com os totais mensais que a MOBI.E publica, o valor central da rede
-MOBI.E ficou entre -7 % e +12 % em quatro meses de 2026, com o mesmo modelo
-aplicado ao tempo a carregar. Fora da MOBI.E (Tesla, Continente...) não há
-total publicado para comparar. Dados NAP: uso não comercial.
+Uma versão anterior do mesmo modelo (as mesmas sessões e tetos, levados a
+outros meses por taxas de kWh por hora a carregar) ficou, na rede MOBI.E,
+entre -7 % e +12 % dos totais mensais que a MOBI.E publica, em quatro meses de
+2026. Esta dá cerca de 5 % mais do que essa nas mesmas duas semanas: divide
+pelos dias com leituras e tira as lacunas de recolha. Fora da MOBI.E (Tesla,
+Continente...) não há total publicado para comparar. Dados NAP: uso não
+comercial.
 """
 
 # Variantes do carro médio. AC: potência média = min(kW da tomada, ac_kw).
@@ -193,3 +196,48 @@ def summarize(site_e, info, days, hours=None, classes=None, sockets=None):
                              _r(per_day(classes[c][1]) / sockets[c], 2) if sockets.get(c) else None]
                             for c in CLASSES if c in classes]
     return stats, per_site
+
+
+def for_site(model_sites, recs, sessions_path, coverage, con=None):
+    """Tudo o que o build_dashboard.py precisa, de uma vez: estima com o modelo
+    da rede (`model_sites`, os `sites` de ohmigo_chargers.json) e as sessões
+    da janela, põe o `en` de cada posto nos `recs` de sites.json (pelo código
+    MOBI.E, `ext`) e devolve (stats.json `energy`, sites.json `energy_site`),
+    ou (None, None) sem dias suficientes."""
+    days = (coverage or {}).get('days') or 0
+    if days < MIN_DAYS:
+        return None, None
+    if con is None:
+        import duckdb
+        con = duckdb.connect()
+    rec_by_ext = {r['ext']: r for r in recs if not r.get('lc')}
+    pts, info, sockets = [], {}, {}
+    for s in model_sites:
+        cls = [(p, energy_class(p.get('kw'), p.get('dc'))) for p in s.get('points') or []]
+        cls = [(p, c) for p, c in cls if c]
+        if not cls:
+            continue
+        for p, c in cls:
+            pts.append((s['id'], p['id'], p['kw'], bool(p.get('dc'))))
+            sockets[c] = sockets.get(c, 0) + 1
+        r = rec_by_ext.get(s['code']) or {}
+        info[s['id']] = {
+            'ext': s['code'], 'name': r.get('name') or s['code'], 'op': r.get('op') or s.get('operator') or '',
+            'city': r.get('city') or s.get('city') or '', 'n': len(cls),
+            'scope': 'mobie' if any(str(p.get('regime') or '').startswith('mobie') for p, _c in cls) else 'fora',
+            'cls': cls[0][1] if len({c for _p, c in cls}) == 1 else None}
+    site_e, hours, classes = estimate(con, sessions_path, pts)
+    energy, per_site = summarize(site_e, info, days, hours, classes, sockets)
+    if not energy:
+        return None, None
+    energy['start'], energy['end'] = coverage.get('start'), coverage.get('end')
+    for sid, v in per_site.items():
+        r = rec_by_ext.get(info[sid]['ext'])
+        if r is not None:
+            r['en'] = v
+    # Para o Procurar, ao lado do `en` de cada posto: quantos postos há no
+    # ranking de cada âmbito e a média nacional por tomada de cada classe.
+    energy_site = {'days': energy['days'],
+                   'n': {k: v['sites'] - v['idle'] for k, v in energy['scopes'].items()},
+                   'cls': {c[0]: c[2] for c in energy.get('classes', [])}}
+    return energy, energy_site
