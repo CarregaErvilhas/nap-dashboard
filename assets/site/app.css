@@ -542,6 +542,8 @@ table.conc { margin-top: 14px; }
 .install-copy code { flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; font-size: var(--step--1); padding: 6px 8px; border-radius: var(--r-s); background: var(--track); }
 .install-actions { margin: 18px 0 0; display: flex; justify-content: flex-end; }
 /* On a narrow phone the banner keeps the title and the button; the dialog says the rest. */
+/* The banner floats over the page: while it shows, the page ends above it. */
+body:has(.install-bar:not([hidden])) { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 @media (max-width: 420px) { .install-bar { gap: 10px; } .install-bar p > strong ~ span { display: none; } }
 @media (max-width: 600px) {
   .install-dlg { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: var(--r) var(--r) 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
