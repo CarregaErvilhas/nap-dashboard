@@ -69,6 +69,7 @@ import osm_places
 import osm_planned
 from opc_tariffs import Tariffs, has_ceme, regime
 import price_kinds
+import site_operator
 from osm_tags import OSM_NUMBERS, evse_key, evse_sites, osm_by_code, osm_for_point, resolve, sane_osm, takes_turns
 
 # Sobe quando o formato do JSON mudar de forma incompatível; o ohmigo recusa
@@ -259,6 +260,11 @@ for p in P.itertuples(index=False):
         if nf:
             pt['napFees'] = nf
     site['points'].append(pt)
+
+# Locais que o NAP publica sem operador: o do código no EVSE (site_operator.py).
+n_op = site_operator.fill_missing(sites.values())
+if n_op:
+    print(f'operador deduzido do id EVSE em {n_op} locais sem operador no NAP')
 
 # O código MOBI.E (external_id) é único por local no NAP; se não for, o OSM
 # desse código fica de fora em vez de ir parar ao local errado.

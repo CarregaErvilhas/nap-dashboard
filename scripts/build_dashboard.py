@@ -301,7 +301,9 @@ for _, s in S.iterrows():
         'ext': ext,
         'name': osm_tags.site_name(s['name'], ext, (_m.get('osm') or {}).get('name')),
         'city': s.city,
-        'op': s.operator_name,
+        # The NAP's operator, or the network model's when the NAP has none
+        # (site_operator.py: from the operator code in the EVSE ids).
+        'op': s.operator_name if isinstance(s.operator_name, str) and s.operator_name else _m.get('operator'),
         'region': s.region,
         'lat': lat,
         'lon': lon,
