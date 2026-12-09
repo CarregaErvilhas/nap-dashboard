@@ -183,7 +183,7 @@
       var d = new Date(n.getAttribute('datetime')), line = n.closest('[data-lang]');
       if (!line || isNaN(d)) return;
       n.textContent = d.toLocaleString(line.getAttribute('data-lang') === 'en' ? 'en-GB' : 'pt-PT',
-        { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     });
   }
   function onLang(fn) { listeners.push(fn); }
