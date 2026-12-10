@@ -60,7 +60,13 @@ SITE_CODE = re.compile(r'[A-Z]{3}-\d{5}')
 
 
 def _number(x):
-    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+    """What num() can print: a finite number, also given as text ("0.25")."""
+    if isinstance(x, bool):
+        return False
+    try:
+        return math.isfinite(float(x))
+    except (TypeError, ValueError):
+        return False
 
 
 def num(x):
