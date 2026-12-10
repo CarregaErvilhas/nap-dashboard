@@ -34,7 +34,10 @@ check_content() {
   case "$expect" in
     xml)        head -c 100 "$file" | grep -q '<?xml' ;;
     csv:*)      head -n 1 "$file" | grep -qF "${expect#csv:}" ;;
-    json:*)     python3 -c 'import json,sys; sys.exit(0 if sys.argv[2] in json.load(open(sys.argv[1])) else 1)' "$file" "${expect#json:}" 2>/dev/null ;;
+    # The same 64 MiB cap mobie_tariffs.py reads them with: a bigger file is
+    # refused here, before it is installed beside the old CSV.
+    json:*)     [ "$(wc -c < "$file")" -le $((64 * 1024 * 1024)) ] &&
+                python3 -c 'import json,sys; sys.exit(0 if sys.argv[2] in json.load(open(sys.argv[1])) else 1)' "$file" "${expect#json:}" 2>/dev/null ;;
     html-table) grep -qi '<table' "$file" ;;
     archive-status) python3 scripts/archive_status.py --check "$file" --max-age-min "$ARCHIVE_MAX_AGE_MIN" >&2 ;;
     *) echo "erro interno: expect desconhecido '$expect'" >&2; return 1 ;;
