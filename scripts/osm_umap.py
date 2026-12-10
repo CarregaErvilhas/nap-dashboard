@@ -35,6 +35,7 @@ import urllib.request
 
 import numpy as np
 import pandas as pd
+from md_safe import md_cell, md_code
 
 CACHE = 'data/umap_cache'
 CACA_MAP = 1386222        # Caça aos Postos de Carregamento
@@ -269,7 +270,7 @@ def main():
         lines.append('| ponto umap | dúvida | site NAP próximo | distância |')
         lines.append('|---|---|---|---|')
         for _, r in close.iterrows():
-            lines.append(f"| `{r.id}` | {r.note[:90]} | `{r.near_site}` ({r.near_city}, {r.near_op}) | {r.near_dist_km*1000:.0f} m |")
+            lines.append(f"| `{md_code(r.id)}` | {md_cell(r.note, limit=90)} | `{md_code(r.near_site)}` ({md_cell(r.near_city)}, {md_cell(r.near_op)}) | {r.near_dist_km*1000:.0f} m |")
         if len(close):
             lines.append('')
             lines.append('> Nota: o umap é curado pela comunidade, não é fonte oficial; serve como pista para verificação no terreno.')
@@ -287,7 +288,7 @@ def main():
         pairs = (div.groupby(['nap_op', 'osm_operator']).size()
                  .sort_values(ascending=False).head(15))
         for (nap, osm), n in pairs.items():
-            lines.append(f'| {n} | {nap} | {osm} |')
+            lines.append(f'| {n} | {md_cell(nap)} | {md_cell(osm)} |')
         lines.append('')
     lines.append(f'Cobertura OSM (dump do autor do mapa v2.1): **{v.code.nunique()} sites NAP** ({v.code.nunique()*100//len(sites)}%) com código MOBI.E; {int((single.dist_km > 0.15).sum())} divergências de localização >150 m em correspondências de código único.')
     lines.append('')

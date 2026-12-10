@@ -8,10 +8,20 @@ export function describe(target) {
   return `${target.repo}/${target.workflow}${inputs}`;
 }
 
+// A repository and a workflow file name, nothing that could add a path
+// segment: a later edit of the table cannot send the request elsewhere
+// within the token's scope.
+const NAME = /^[A-Za-z0-9._-]+$/;
+const WORKFLOW = /^[A-Za-z0-9._-]+\.ya?ml$/;
+
 export function dispatchRequest(target, token) {
+  if (!NAME.test(target.repo) || target.repo.startsWith(".") || !WORKFLOW.test(target.workflow)) {
+    throw new Error(`dispatch ${describe(target)}: not a repository and workflow name`);
+  }
   const body = { ref: REF };
   if (target.inputs) body.inputs = target.inputs;
-  return buildRequest(`/repos/${OWNER}/${target.repo}/actions/workflows/${target.workflow}/dispatches`, token, {
+  const path = `/repos/${OWNER}/${encodeURIComponent(target.repo)}/actions/workflows/${encodeURIComponent(target.workflow)}/dispatches`;
+  return buildRequest(path, token, {
     method: "POST",
     body,
   });
@@ -44,6 +54,10 @@ export async function run(scheduledTime, env, { targets = TARGETS, fetchFn = fet
   const jwt = await appJwt(app.DISPATCH_APP_CLIENT_ID, app.DISPATCH_APP_PRIVATE_KEY);
   const token = await installationToken([...new Set(due.map((target) => target.repo))], jwt, fetchFn);
   const results = await Promise.allSettled(due.map((target) => dispatch(target, token, fetchFn)));
+  // The token is good for an hour; this run needs it no longer. Best effort:
+  // a failed revoke is logged and changes nothing else.
+  await send("revoke installation token", buildRequest("/installation/token", token, { method: "DELETE" }), [204], fetchFn)
+    .catch(() => {});
   const failed = results.filter((result) => result.status === "rejected").length;
   if (failed) throw new Error(`${failed} of ${due.length} dispatches failed`);
 }

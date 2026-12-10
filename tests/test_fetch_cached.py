@@ -112,3 +112,19 @@ class FetchCached(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CheckContentJson(unittest.TestCase):
+    def check(self, path):
+        shell = f'set -euo pipefail\n{functions()}\ncheck_content "$1" json:sets\n'
+        return subprocess.run(['bash', '-c', shell, 'x', path], capture_output=True, text=True).returncode
+
+    def test_json_over_64_mib_is_refused_before_parsing(self):
+        with tempfile.TemporaryDirectory() as d:
+            small, big = os.path.join(d, 'small.json'), os.path.join(d, 'big.json')
+            with open(small, 'w') as fh:
+                fh.write('{"sets": []}')
+            with open(big, 'w') as fh:
+                fh.write('{"sets": [], "pad": "' + 'x' * (64 * 1024 * 1024) + '"}')
+            self.assertEqual(self.check(small), 0)
+            self.assertNotEqual(self.check(big), 0)

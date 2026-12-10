@@ -36,6 +36,7 @@ import math
 import os
 import sys
 import time
+from feed_safe import load_json
 
 CACHE = 'data/umap_cache/places.json'
 TTL = 7 * 86400
@@ -172,7 +173,7 @@ def places_for(sites, path=CACHE):
     dentro antes de ao lado, depois o tipo, depois a distância. Vazio (com
     aviso) sem cache."""
     try:
-        cache = json.load(open(path))
+        cache = load_json(path)
     except (OSError, ValueError) as e:
         print(f'aviso: sem locais OSM ({path}: {e}); os locais saem sem `places`')
         return {}
@@ -182,6 +183,8 @@ def places_for(sites, path=CACHE):
     for pl in cache['places']:
         if not pl.get('name'):
             continue  # só os hubs (hubs.py) usam as áreas sem nome
+        if not isinstance(pl.get('kind'), str) or pl['kind'] not in RADIUS:
+            continue  # uma cache de outra versão ou estragada: fica de fora, não pára o modelo
         for c in _cells(pl['rings']):
             grid.setdefault(c, []).append(pl)
     out = {}
@@ -278,8 +281,7 @@ def nearby_for(sites, path=AMENITY_CACHE, radius=NEAR_M):
     `radius` metros, a que distância fica o mais perto e o nome dele (se o
     tiver), o mais perto primeiro. Vazio (com aviso) sem cache."""
     try:
-        with open(path) as f:
-            cache = json.load(f)
+        cache = load_json(path)
     except (OSError, ValueError) as e:
         print(f'aviso: sem pontos de interesse ({path}: {e}); os locais saem sem `nearby`')
         return {}

@@ -26,17 +26,22 @@ import datetime
 import gzip
 import json
 import sys
+from feed_safe import MB, gunzip_capped, read_capped
 
 # Mínimo de tomadas para o ficheiro valer (o NAP tem ~21 mil). Um ficheiro
 # truncado não pode passar por "a rede encolheu": o fetch cai para o NAP.
 MIN_POINTS = 12000
 
 
+# The real file is a few MB gzipped and some tens of MB as JSON.
+MAX_GZ = 64 * MB
+MAX_JSON = 256 * MB
+
+
 def load(path):
-    with open(path, 'rb') as fh:
-        raw = fh.read()
+    raw = read_capped(path, MAX_GZ)
     if raw[:2] == b'\x1f\x8b':
-        raw = gzip.decompress(raw)
+        raw = gunzip_capped(raw, MAX_JSON)
     obj = json.loads(raw)
     if not isinstance(obj, dict) or not isinstance(obj.get('points'), dict):
         raise ValueError('não é um status.json do AmpereArchive (falta "points")')

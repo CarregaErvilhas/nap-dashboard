@@ -34,6 +34,7 @@ function github({ installation, token, dispatch } = {}) {
     calls.push({ url, init });
     if (url.endsWith("/installation")) return installation?.(url) ?? reply(200, { id: 42 });
     if (url.endsWith("/access_tokens")) return token?.(url) ?? reply(201, { token: TOKEN });
+    if (url.endsWith("/installation/token")) return reply(204);
     return dispatch?.(url) ?? reply(204);
   };
 }
@@ -79,7 +80,13 @@ test("an unusable key fails without quoting it", async () => {
 
 test("a slot buys one token, limited to its repositories and to Actions", async () => {
   await run(slot, env, { fetchFn: github() });
-  const [installation, token, ...dispatches] = calls;
+  const [installation, token, ...rest] = calls;
+  const revoke = rest.pop();
+  const dispatches = rest;
+  // The token is revoked once the slot is done with it.
+  assert.equal(revoke.url, "https://api.github.com/installation/token");
+  assert.equal(revoke.init.method, "DELETE");
+  assert.equal(bearer(revoke), TOKEN);
   assert.equal(installation.url, "https://api.github.com/orgs/CarregaErvilhas/installation");
   assert.equal(installation.init.method, "GET");
   assert.ok(decode(bearer(installation)).signed);
@@ -98,6 +105,12 @@ test("a slot buys one token, limited to its repositories and to Actions", async 
 test("the station import asks for its own repository", async () => {
   await run(Date.UTC(2001, 0, 2, 5, 23), env, { fetchFn: github() });
   assert.deepEqual(JSON.parse(calls[1].init.body).repositories, ["OlhaOPosto"]);
+});
+
+test("a repository or workflow that could add a path segment is refused", () => {
+  for (const target of [{ repo: "../x", workflow: "w.yml" }, { repo: "r", workflow: "a/b.yml" }, { repo: "r", workflow: "w.yml?x" }, { repo: ".github", workflow: "w.yml" }]) {
+    assert.throws(() => dispatchRequest(target, TOKEN), /not a repository and workflow name/);
+  }
 });
 
 test("the dispatch is a workflow_dispatch on main, with inputs only when set", () => {
@@ -121,7 +134,7 @@ test("204 and 200 are logged as dispatched, without any credential", async () =>
 test("a failure is an error, and the other targets are still dispatched", async () => {
   const dispatch = (url) => (url.includes("hourly") ? reply(404, { message: "Not Found" }) : reply(204));
   await assert.rejects(run(slot, env, { fetchFn: github({ dispatch }) }), /1 of 2 dispatches failed/);
-  assert.equal(calls.length, 4);
+  assert.equal(calls.length, 5);   // installation, token, two dispatches, revoke
   assert.ok(lines.some((line) => /hourly\.yml: HTTP 404 .*Not Found/.test(line)));
   noSecretInLogs();
 });
