@@ -1,6 +1,6 @@
 # Network model (`chargers.json`)
 
-The producer-side description of the file this repo publishes at `https://proximacentauri.ocarroeletrico.com/chargers.json` (R2, its only public copy). Rules for changing it are in [AGENTS.md](../AGENTS.md).
+The producer-side description of the file this repo publishes at `https://proximacentauri.ocarroeletrico.com/chargers.json` (R2, its only public copy). Rules for changing it are in [AGENTS.md](../AGENTS.md). For fetching and versioning it from another app, see [data-consumers.md](data-consumers.md).
 
 ## Role
 
@@ -11,6 +11,8 @@ The Rede statistics stay on what the NAP declares (`max_power_w`, `pw_class`, `d
 ## Contents
 
 Contents: sites, points, power, the connector's declared tensão (`v`, V) and max current (`a`, A), the grid voltage level (`level`: BTN/BTE/MT, which picks the TAR; **always `null`**, because neither MOBI.Data nor the NAP publishes it) and the **raw** MOBI.E OPC tariffs per socket (every €/min tier and the `AD_HOC_PAYMENT` plan, which `data/nap_opc_points.csv` collapses to one value), whether the cable is attached (`cable`, from `connectorFormat`), the NAP's site `name`, opening `hours` (converted by `nap_etl.py` from DATEX II `operatingHours` to OSM `opening_hours` syntax: `24/7`, `Mo-Su 09:00-21:00`), `locationDescription` ("Parque Coberto - Piso -1") and the operator's `phone`,
+
+**The operator of a site the NAP publishes without `<operator>`** (part of Continente's network: the rest of the XML is the same) comes from the operator code in its EVSE ids (`PT*CNT*E0001PL0002*1`), and only when every site published with that code has one `operatorId` and every socket of the site carries it; never from the site code, since `CNT-000xx` is also MOBI.E's code for Cantanhede. One rule, `scripts/site_operator.py`, applied where each source comes in: `nap_etl.py` for the CSVs (column `operator_src`: `nap` published, `evse` inferred), so the model, the site, R2, ohmigo and olh'o'posto all get the same operator; `archive_stats.py`, `explore_years.py` and `network_24h.py` for the archive, which keeps the NAP as it came. The model marks those sites `operatorSrc: 'evse'`. The NAP's fault still shows: `opc_anomalies.py` keeps `missing_operator` for them, under the operator, and errors.md item 4b counts them.
 
 plus a per-site `osm` block (name, brand, operator, opening hours, location, access, parking fee, maxstay, level, covered, indoor, phone, email, manufacturer, model, capacity, `payment` = the `payment:*`/`authentication:*` methods tagged yes, and `cards` = true/false when OSM says whether a bank card works at the charger) and a per-point `osm` with the kW/V/A of the matching OSM `socket:*` (same plug type, nearest power), **only where it differs from the NAP** — read off the charger's plate by the community, it is usually more right than the NAP's declaration (DC placeholders 750/600 V, impossible powers), so the model applies it: `kw`/`v`/`a`/`cable` are OSM's and the NAP's value goes to `napKw`/`napV`/`napA`/`napCable`, present only when replaced (`null` = the NAP declared none). An OSM number has to be plausible first (`osm_tags.sane_osm`: at most 1000 kW / 1500 V / 1500 A, and within ×20 kW or ×10 V/A of a plausible NAP value), or it is dropped. ohmigo made this call itself until the model did; it now reads the result.
 

@@ -27,7 +27,10 @@ class OperatorNames(unittest.TestCase):
         return on.findings(sites, on.group_keys(sites, os.path.join(ROOT, on.FIND_JS)), reviewed={'ok': ''})
 
     def test_continente_is_one_entry(self):
-        sites = [nap('Modelo Continente Hipermercados, S.A.', 'CNT-1'), nap(None, 'CNT-2'), osm('Continente')]
+        # CNT-2 is one the NAP publishes with no operator: nap_etl.py already gave it
+        # the one of its EVSE code (site_operator.py), so sites.json has it.
+        sites = [nap('Modelo Continente Hipermercados, S.A.', 'CNT-1'),
+                 nap('Modelo Continente Hipermercados, S.A.', 'CNT-2'), osm('Continente')]
         self.assertEqual(on.group_keys(sites, os.path.join(ROOT, on.FIND_JS)), ['continente'] * 3)
         self.assertEqual(self.find(*sites), ({}, {}, []))
 
@@ -49,8 +52,9 @@ class OperatorNames(unittest.TestCase):
         sites.append(nap('Três', 'XYZ-3'))
         self.assertEqual(on.findings(sites, ['um', 'dois', 'tres'], {}, ok)[0], {'XYZ': ['Dois', 'Três', 'Um']})
 
-    def test_entry_whose_sites_have_no_name(self):
-        self.assertEqual(self.find(nap(None, 'CNT-1'), osm('Outra')), ({}, {'Outra': []}, []))
+    def test_a_nap_site_still_without_operator_is_an_orphan(self):
+        # No special case for CNT any more: what the EVSE rule could not fill is reported.
+        self.assertEqual(self.find(nap(None, 'CNT-1'), osm('Outra')), ({}, {'Outra': []}, ['CNT']))
 
     def test_brand_with_nothing_in_the_nap(self):
         _, empty, _ = self.find(nap('Faísca Serviços de Energia', 'FSC-1'), osm('Faísca'), osm('Outra'), osm('OK'))

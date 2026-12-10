@@ -2,6 +2,8 @@
 
 O que o `nap-dashboard` lê do [AmpereArchive](https://github.com/CarregaErvilhas/AmpereArchive). O estado ao vivo no browser está em [site.md](site.md); o agregado mensal do Explorar também.
 
+Para consumir `changes.json` e os shards de histórico de fora deste repo: [data-consumers.md](data-consumers.md).
+
 ## Estados relidos (`scripts/socket_states.py`)
 
 O que o NAP declara fica no arquivo como está; os consumidores leem-no assim, e a página `estados.html` explica-o ao público:
@@ -23,6 +25,13 @@ venv/bin/python -m unittest discover -s tests
 - `sites_at` (no `archive_stats.json`, fora do painel): os locais vivos há 365 dias e agora, com a última posição, para "Locais por concelho, há um ano e agora" (Rede > Concelhos). Conta locais vivos em dois instantes, por isso as trocas de código de toda a rede (2026-06-18) e os re-retratos com tudo `added` não contam. Uma entrada em bloco (no mesmo dia, >= 50 códigos vistos pela 1.ª vez do mesmo operador, descontadas as saídas) é o operador a chegar ao NAP, não postos novos: fica fora e a página diz quais foram. Um código que volta depois de uma falha do feed não conta como chegada. Limite: locais sem operador no NAP que entram no mesmo dia, abaixo dos 50, contam como crescimento. Também conta as tomadas de cada local nos dois instantes, e a página mostra-as primeiro: um operador que passa postos para outra marca do mesmo grupo pode juntar muitos num só local, com menos locais e mais tomadas. Cada tomada conta uma vez por local pelo `externalId` normalizado (sem `*` nem zeros à esquerda): houve operadores a publicar cada tomada com dois formatos de id.
 - Cada stat diz quantos dias tem por trás e fica "preliminar" abaixo de `NEEDS_DAYS` (ocupação e reparação: 14 dias). Os estados são declarados pelos operadores, não medidos; dados NAP, uso não comercial.
 - No `refresh.yml`: passo `continue-on-error` antes do `build_dashboard.py` (precisa de `vars.AMPERE_ARCHIVE_URL`; sem ela, ou se falhar, o site sai sem o painel). `data/archive_cache/` fica em `actions/cache` entre corridas; o sync apaga os dias fora da janela (menos `static_versions`). Um 403 conta como erro, nunca como "hora sem ficheiro".
+
+## Energia vendida (Rede > Energia)
+
+Uma estimativa, nunca uma medição: o NAP diz quando cada tomada está a carregar, não quantos kWh passaram. `scripts/energy_model.py` tem o modelo e as constantes.
+- `archive_history.py` escreve, da mesma janela e dos mesmos `spans` das stats, as sessões de carga em `data/energy_sessions.parquet` (`write_sessions`): cada troço `charging` de uma tomada, uma linha por pedaço observado (a sessão menos as lacunas de recolha, para a energia por hora cair nas horas que se viram), com o início da sessão e se começou dentro da janela. Se esta exportação falhar, o passo avisa (`::warning::`), apaga o ficheiro e segue para as séries do Explorar; o build sai sem a secção Energia. A tomada partilhada em uso pelo par não conta: a energia está na sessão do par.
+- `build_dashboard.py` junta a potência, o regime e o operador do modelo da rede (`estimate`) e faz os totais (`summarize`): kWh de uma sessão = min(duração × potência média, teto por sessão), com três carros médios (`VARIANTS`) para o valor central e o intervalo. O teto é o que segura as tomadas que ficam dias em `charging`: valem uma sessão. Escreve `stats.json` `energy`, o `en` de cada posto e `energy_site` em `sites.json`; com menos de `MIN_DAYS` dias observados, ou sem o Parquet desta corrida, não há secção.
+- Uma versão anterior do mesmo modelo (sessões e tetos iguais, levados a outros meses por taxas de kWh por hora a carregar) ficou entre −7 % e +12 % dos totais mensais que a MOBI.E publica (só a rede MOBI.E), em quatro meses de 2026; esta dá cerca de 5 % mais nas mesmas duas semanas, porque divide pelos dias com leituras e tira as lacunas de recolha. Fora da MOBI.E não há total publicado para comparar. Dados NAP: uso não comercial.
 
 ## Últimas 24 h (Rede > Novidades)
 

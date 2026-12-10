@@ -3,6 +3,7 @@
 <head>
 <!--CHROME:head-->
 <title>Postos PT — Mapa de carregamento elétrico em Portugal</title>
+<meta name="nap-page" content="index">
 <meta name="description" content="Procura postos de carregamento de veículos elétricos em Portugal: se estão livres agora, potência, tomadas, formas de pagamento e taxa do operador. Dados oficiais do Ponto de Acesso Nacional.">
 <link rel="canonical" href="https://postos.ocarroeletrico.com/">
 </head>
@@ -30,11 +31,11 @@
         <li><button class="btn sm" type="button" aria-pressed="false" data-f="wc" data-i18n="fWc" data-i18n-title="fWcTitle" title="Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.">Acessível em cadeira de rodas</button></li>
       </ul>
     </div>
-    <p class="small muted" id="wcHelp" hidden data-i18n="fWcTitle">Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.</p>
+    <p class="small muted" id="wcHelp" data-i18n="wcNote">Cadeira de rodas: o filtro só mostra postos confirmados. Sem informação não quer dizer inacessível.</p>
     <p class="small muted" id="geoStatus" role="status" hidden></p>
     <div class="filter-actions">
       <details class="morefilters">
-        <summary data-i18n="more">Mais filtros</summary>
+        <summary><span data-i18n="more">Mais filtros</span> <small class="msn" id="moreN"></small></summary>
         <div class="grid three">
           <div class="field"><details class="ms" id="fConn"><summary><span data-i18n="conn">Tomada</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
           <div class="field"><details class="ms" id="fOp"><summary><span data-i18n="op">Operador</span> <small class="msn"></small></summary><div class="msbody"></div></details></div>
@@ -50,21 +51,35 @@
   </form>
   <p class="note" id="live" role="status" data-i18n="loading">A carregar…</p>
   <p class="note" id="postoMiss" role="status" hidden></p>
+  <div class="card loaderr" id="loadErr" role="alert" hidden>
+    <p data-i18n="loadRetryMsg">Não foi possível carregar os dados. Verifica a ligação e tenta de novo.</p>
+    <button class="btn primary" type="button" id="retry" data-i18n="retry">Tentar de novo</button>
+  </div>
 
   <div class="viewswitch" role="group" aria-label="Vista" data-i18n-label="view">
     <button class="btn sm" type="button" id="vList" aria-pressed="true" data-i18n="vList">Lista</button>
     <button class="btn sm" type="button" id="vMap" aria-pressed="false" data-i18n="vMap">Mapa</button>
   </div>
+  <p class="sr" id="countSay" aria-live="polite"></p>
   <div class="findlayout">
-    <section class="results" id="results" aria-labelledby="count">
-      <h2 class="count" id="count" aria-live="polite" data-i18n="loading">A carregar…</h2>
+    <section class="results" id="results" aria-labelledby="resultsH">
+      <h2 id="resultsH" tabindex="-1" data-i18n="resultsH">Resultados</h2>
+      <p class="count" id="count" data-i18n="loading">A carregar…</p>
       <button class="btn sm" type="button" id="allRes" hidden data-i18n="allRes">Mostrar todos os resultados</button>
+      <button class="btn sm" type="button" id="emptyReset" hidden data-i18n="reset">Limpar filtros</button>
+      <div class="start" id="start" hidden>
+        <button class="btn primary" type="button" id="startNear" data-i18n="near">Perto de mim</button>
+        <button class="btn" type="button" id="startMap" data-i18n="startMap">Ver no mapa</button>
+        <button class="btn" type="button" id="startCode" data-i18n="startCode">Procurar por código</button>
+        <button class="linkbtn" type="button" id="startAll" data-i18n="startAll">Ver a lista completa</button>
+      </div>
       <ul class="sites" id="sites"></ul>
       <button class="btn more" type="button" id="moreBtn" hidden data-i18n="showMore">Mostrar mais</button>
     </section>
     <section class="mapbox" id="mapbox" hidden aria-labelledby="mapH">
       <h2 class="sr" id="mapH" data-i18n="mapH">Mapa dos postos</h2>
       <div class="maptools">
+        <button class="btn sm" type="button" id="mToList" data-i18n="mToList">Ver em lista</button>
         <button class="btn sm" type="button" data-region="mainland" data-i18n="rg_mainland">Continente</button>
         <button class="btn sm" type="button" data-region="madeira" data-i18n="rg_madeira">Madeira</button>
         <button class="btn sm" type="button" data-region="azores" data-i18n="rg_azores">Açores</button>
@@ -89,6 +104,7 @@
 </main>
 <!--CHROME:footer-->
 <script src="uso.js"></script>
+<script src="energia.js"></script>
 <script src="paragens.js"></script>
 <script src="find.js"></script>
 </body>

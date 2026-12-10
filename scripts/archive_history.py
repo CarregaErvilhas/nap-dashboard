@@ -7,6 +7,8 @@ Cinco stats (cálculos em `scripts/archive_stats.py`):
 3. ocupação por dia da semana × hora local, DC vs AC;
 4. telemetria suspeita (tomadas paradas há N dias; tomadas que oscilam com `unknown`);
 5. crescimento da rede por semana (locais, tomadas e kW).
+E, à parte, as sessões de carga da janela (`energy_model.write_sessions`), de
+onde o build_dashboard.py estima a energia vendida (Rede > Energia).
 
 Fontes (uma das duas):
 - `--url https://<archive-host>` (omissão: $AMPERE_ARCHIVE_URL): descarrega os
@@ -38,6 +40,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import archive_stats  # noqa: E402
+import energy_model  # noqa: E402
 
 COUNTRY_RE = re.compile(r'^[A-Z]{2}$')
 # 1.º dia do coletor ao vivo. Só serve para adivinhar nomes quando não há
@@ -196,6 +199,22 @@ def connect(s3_endpoint=None):
     return con
 
 
+def export_sessions(con, path):
+    """As sessões de carga para a energia estimada (energy_model.write_sessions).
+    Uma falha aqui não pode parar o resto do passo (as séries do Explorar correm
+    a seguir no mesmo shell): avisa, apaga o ficheiro (um antigo ao lado das
+    stats novas misturaria duas corridas) e devolve None; o build fica sem a
+    secção Energia."""
+    try:
+        return energy_model.write_sessions(con, path)
+    except Exception as exc:  # noqa: BLE001 — qualquer falha só tira a energia
+        print(f'::warning::archive_history: sem sessões de carga ({type(exc).__name__}: {exc})', file=sys.stderr)
+        try:
+            os.remove(path)
+        except FileNotFoundError:
+            pass
+        return None
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     src = ap.add_mutually_exclusive_group()
@@ -212,6 +231,8 @@ def main(argv=None):
     # Por posto: avarias e ocupação por hora (archive_stats.site_stats), para o
     # modelo da rede (ohmigo_dataset.py). À parte: com ~9000 locais é grande.
     ap.add_argument('--site-output', default='data/site_history.json')
+    # As sessões de carga da janela (energy_model.py): Parquet, só para o build.
+    ap.add_argument('--energy-output', default='data/energy_sessions.parquet')
     ap.add_argument('--s3-endpoint')
     a = ap.parse_args(argv)
     if not COUNTRY_RE.match(a.country):
@@ -245,6 +266,13 @@ def main(argv=None):
     res['country'] = a.country
     res['source'] = 'NAP (IMT / MOBI.E) via AmpereArchive (não oficial)'
     path = a.output
+    # As sessões são desta corrida ou nenhumas: apagar as antigas antes de
+    # escrever a cobertura nova, para uma falha a meio não as deixar ao lado
+    # de uma janela que não é a delas.
+    try:
+        os.remove(a.energy_output)
+    except FileNotFoundError:
+        pass
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     with open(path, 'w', encoding='utf-8') as fh:
         json.dump(res, fh, ensure_ascii=False, indent=1)
@@ -253,6 +281,9 @@ def main(argv=None):
         json.dump({'coverage': {k: res['coverage'][k] for k in ('start', 'end', 'days')}, 'sites': sites},
                   fh, ensure_ascii=False, separators=(',', ':'))
     print(f'  wrote {a.site_output}: {len(sites)} locais')
+    n_sess = export_sessions(con, a.energy_output)
+    if n_sess is not None:
+        print(f'  wrote {a.energy_output}: {n_sess} sessões de carga')
     c = res['coverage']
     print(f"  wrote {path}: {c['start']} → {c['end']} ({c['observed_hours']} h observadas, "
           f"{c['gaps']} lacunas, {c['anchor_mismatch']}/{c['anchor_checked']} discrepâncias no snapshot)")

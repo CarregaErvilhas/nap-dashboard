@@ -13,12 +13,13 @@
     qLabel: 'Localidade, operador, nome ou código do posto', qPh: 'Ex.: Coimbra, Ionity, LSB-00123', near: 'Perto de mim',
     quick: 'Filtros rápidos', fFree: 'Livre agora', fFast: 'Rápido (50 kW ou mais)', fUltra: 'Ultra (150 kW ou mais)',
     fMcs: 'MCS (pesados)', fMcsTitle: 'Megawatt Charging System: a ficha dos veículos pesados elétricos (camiões e autocarros), até 3,75 MW. Mostra também os locais ainda em construção.',
-    fCard: 'Paga com cartão bancário', more: 'Mais filtros', conn: 'Tomada', op: 'Operador', region: 'Região', dcv: 'Tensão DC', any: 'Qualquer', opSearch: 'Procurar operador…', opNone: 'Nenhum operador encontrado.', selN: '{n} selecionados',
+    fCard: 'Paga com cartão bancário', more: 'Mais filtros', conn: 'Tomada', op: 'Operador', region: 'Região', dcv: 'Tensão DC', any: 'Qualquer', opSearch: 'Procurar operador…', opNone: 'Nenhum operador encontrado.', selN: '{n} selecionados', active1: '1 ativo', activeN: '{n} ativos',
     dcv800: 'Para carros 800 V (mais de 500 V)', dcv400: 'Para carros 400 V (até 500 V)', dcvUnk: 'Tensão não declarada',
     dcvHelp: 'Tensão máxima dos conectores DC do posto (a do OpenStreetMap quando corrige a declarada no NAP). Acima de 500 V é onde um carro de 800 V carrega à potência máxima; um carro de 400 V carrega em qualquer um.',
+    loadRetryMsg: 'Não foi possível carregar os dados. Verifica a ligação e tenta de novo.', retry: 'Tentar de novo',
     reset: 'Limpar filtros', resetN: 'Limpar filtros ({n})', useArea: 'Pesquisar nesta área',
     mapSheetAria: 'Resumo do posto selecionado', seeDetail: 'Ver detalhe', closeSheet: 'Fechar resumo',
-    techMeta: 'Ficha técnica e notas', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos',
+    techMeta: 'Ficha técnica e notas', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos', resultsH: 'Resultados', mToList: 'Ver em lista', startMap: 'Ver no mapa', startCode: 'Procurar por código', startAll: 'Ver a lista completa',
     zIn: 'Aproximar', zOut: 'Afastar', mDetail: 'Mapa detalhado', mWide: 'Expandir mapa', mLoading: 'A carregar o mapa detalhado…', mFail: 'Não foi possível abrir o mapa detalhado. Fica o mapa simples.',
     mGrid: 'Rede elétrica', grNone: 'A camada da rede elétrica ainda não está disponível. Fica o mapa detalhado.',
     grNote: 'Rede elétrica do OpenStreetMap, por tensão: está incompleta, sobretudo na média e na baixa tensão. Toca numa subestação ou numa linha para ver o que o OpenStreetMap sabe dela. Tracejado: cabo subterrâneo.',
@@ -48,7 +49,7 @@
     dPayNone: 'sem informação da comunidade', dOsm: 'No OpenStreetMap', dHw: 'Carregador', dHws: 'Carregadores',
     dShared: 'Potência partilhada', sharedTxt: 'até {kw} kW no total por carregador: com outro carro ligado, cada um recebe menos (OpenStreetMap)',
     dOld: 'Código antigo', dWc: 'Cadeira de rodas', wc_yes: 'acessível', wc_limited: 'acesso limitado', wc_no: 'não acessível', dFixme: 'Por confirmar no OpenStreetMap', fixmeTell: '(confirmaste? diz no grupo do Telegram)',
-    fWc: 'Acessível em cadeira de rodas', fWcTitle: 'Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.', dAccess: 'Acesso', dFee: 'Estacionamento pago',
+    fWc: 'Acessível em cadeira de rodas', fWcTitle: 'Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.', wcNote: 'Cadeira de rodas: o filtro só mostra postos confirmados. Sem informação não quer dizer inacessível.', dAccess: 'Acesso', dFee: 'Estacionamento pago',
     dLoc: 'Localização', locWarn: 'O NAP e o OpenStreetMap discordam na localização (a {d} km). Mostramos a do OpenStreetMap.',
     dDoubt: 'Dúvida da comunidade', directions: 'Como chegar', share: 'Partilhar', shareCopied: 'Link copiado', shareFail: 'Copia este link:', seeOsm: 'Ver no OpenStreetMap', cost: 'Quanto custa carregar aqui (ohmigo)',
     loadingSockets: 'A carregar as tomadas…',
@@ -96,12 +97,13 @@
     qLabel: 'Town, operator, name or charger code', qPh: 'E.g. Coimbra, Ionity, LSB-00123', near: 'Near me',
     quick: 'Quick filters', fFree: 'Free now', fFast: 'Fast (50 kW or more)', fUltra: 'Ultra (150 kW or more)',
     fMcs: 'MCS (heavy vehicles)', fMcsTitle: 'Megawatt Charging System: the plug for heavy electric vehicles (trucks and buses), up to 3.75 MW. Also shows sites still under construction.',
-    fCard: 'Takes bank cards', more: 'More filters', conn: 'Plug', op: 'Operator', region: 'Region', dcv: 'DC voltage', any: 'Any', opSearch: 'Search operators…', opNone: 'No operator found.', selN: '{n} selected',
+    fCard: 'Takes bank cards', more: 'More filters', conn: 'Plug', op: 'Operator', region: 'Region', dcv: 'DC voltage', any: 'Any', opSearch: 'Search operators…', opNone: 'No operator found.', selN: '{n} selected', active1: '1 active', activeN: '{n} active',
     dcv800: 'For 800 V cars (over 500 V)', dcv400: 'For 400 V cars (up to 500 V)', dcvUnk: 'Voltage not declared',
     dcvHelp: 'Maximum voltage of the site’s DC connectors (OpenStreetMap’s where it corrects the one declared on the NAP). Over 500 V is where an 800 V car charges at full power; a 400 V car charges on either.',
+    loadRetryMsg: 'Could not load the data. Check your connection and try again.', retry: 'Try again',
     reset: 'Clear filters', resetN: 'Clear filters ({n})', useArea: 'Search this area',
     mapSheetAria: 'Selected charger summary', seeDetail: 'View detail', closeSheet: 'Close summary',
-    techMeta: 'Technical details and notes', view: 'View', vList: 'List', vMap: 'Map', showMore: 'Show more', mapH: 'Charger map',
+    techMeta: 'Technical details and notes', view: 'View', vList: 'List', vMap: 'Map', showMore: 'Show more', mapH: 'Charger map', resultsH: 'Results', mToList: 'View as list', startMap: 'View the map', startCode: 'Search by code', startAll: 'See the full list',
     zIn: 'Zoom in', zOut: 'Zoom out', mDetail: 'Detailed map', mWide: 'Expand map', mLoading: 'Loading the detailed map…', mFail: 'Could not open the detailed map. The simple map stays.',
     mGrid: 'Power grid', grNone: 'The power grid layer is not available yet. The detailed map stays.',
     grNote: 'OpenStreetMap’s power grid, by voltage: it is incomplete, above all at medium and low voltage. Tap a substation or a line to see what OpenStreetMap knows about it. Dashed: underground cable.',
@@ -131,7 +133,7 @@
     dPayNone: 'no community information', dOsm: 'On OpenStreetMap', dHw: 'Charger', dHws: 'Chargers',
     dShared: 'Shared power', sharedTxt: 'up to {kw} kW in total per charger: with another car plugged in, each gets less (OpenStreetMap)',
     dOld: 'Old code', dWc: 'Wheelchair', wc_yes: 'accessible', wc_limited: 'limited access', wc_no: 'not accessible', dFixme: 'To be confirmed on OpenStreetMap', fixmeTell: '(checked it? tell the Telegram group)',
-    fWc: 'Wheelchair accessible', fWcTitle: 'Only the chargers the operator or the community confirmed. Most have no information, which does not mean they are not accessible.', dAccess: 'Access', dFee: 'Paid parking',
+    fWc: 'Wheelchair accessible', fWcTitle: 'Only the chargers the operator or the community confirmed. Most have no information, which does not mean they are not accessible.', wcNote: 'Wheelchair: the filter shows only confirmed chargers. No information does not mean not accessible.', dAccess: 'Access', dFee: 'Paid parking',
     dLoc: 'Location', locWarn: 'The NAP and OpenStreetMap disagree on the location ({d} km apart). We show the OpenStreetMap one.',
     dDoubt: 'Community doubt', directions: 'Directions', share: 'Share', shareCopied: 'Link copied', shareFail: 'Copy this link:', seeOsm: 'View on OpenStreetMap', cost: 'What charging here costs (ohmigo)',
     loadingSockets: 'Loading sockets…',
@@ -183,6 +185,9 @@
   // Motorway stops (paragens.js): by id, and the sites by their NAP id.
   var STOPS = {}, byId = {}, SL = window.NAP_STOPS;
   var here = null, mapArea = false, sheetState = null, shown = PAGE, result = [], listed = [], openExt = null, liveRes = null, dirty = false, opGroup = {};
+  // With nothing searched the list gives way to three ways in; once cards have
+  // been asked for (or opened) they stay, until «Limpar filtros».
+  var showAll = false;
   var $ = function (id) { return document.getElementById(id); };
   // <operator-names> scripts/operator_names.py runs this block as it is: keep it free of the DOM.
   var norm = function (s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
@@ -212,8 +217,9 @@
     var k = norm(n).replace(/[^a-z0-9]+/g, ' ').replace(/\b(lda|s a|sa|ltd|unipessoal|sociedade)\b/g, ' ').replace(/\s+/g, ' ').trim();
     return (OP_ALIAS[k] || k).replace(/ /g, '');  // "HighGreenPower" = "High Green Power"
   }
-  // The NAP leaves the operator out of part of Continente's sites: their id still says CNT.
-  function opOf(s) { return s.op ? opKey(s.op) : /^CNT-/.test(s.oop || '') ? 'continente' : ''; }
+  // Sites the NAP publishes with no operator already carry the one their EVSE code
+  // gives (nap_etl.py, site_operator.py), so `op` is the whole story.
+  function opOf(s) { return s.op ? opKey(s.op) : ''; }
   // </operator-names>
   // Words people type for an operator that the NAP name does not contain.
   var OP_WORDS = [['tesla', 'suc supercharger supercharging destination'],
@@ -278,8 +284,6 @@
 
   function filter() {
     var words = norm(F.q).split(/\s+/).filter(Boolean), alt = words.map(bare), evse = words.map(evseSite);
-    var wcHelp = document.getElementById('wcHelp');
-    if (wcHelp) wcHelp.hidden = !F.wc;
     result = S.filter(function (s) {
       if (F.fast && !(s.kw >= 50)) return false;
       if (F.ultra && !(s.kw >= 150)) return false;
@@ -338,6 +342,10 @@
     var b = $('reset');
     if (!b) return;
     var n = filterCount();
+    // Those under «Mais filtros» show on its summary, open or closed.
+    var inside = ['conn', 'op', 'region', 'dcv'].filter(function (k) { return F[k].length; }).length +
+      (F.life.length !== 1 || F.life[0] !== 'op' ? 1 : 0);
+    $('moreN').textContent = inside ? '(' + t(inside === 1 ? 'active1' : 'activeN', { n: N.nf(inside) }) + ')' : '';
     b.hidden = !n;
     if (n) b.textContent = t('resetN', { n: N.nf(n) });
   }
@@ -701,6 +709,7 @@
       Object.keys(issues).forEach(function (k) { d.appendChild(el('p', { class: 'small muted' }, t('issue_' + k, { ids: issues[k].join(', ') }))); });
     }
 
+    if (P && !s.lc && s.en && window.NAP_ENERGY) { var enb = window.NAP_ENERGY.block(s, pts(s)); if (enb) d.appendChild(enb); }
     if (P && !s.lc && window.NAP_USO) { var uso = window.NAP_USO.section(s, pts(s)); if (uso) d.appendChild(uso); }
     if (!s.lc || s.ph || s.oop) d.appendChild(sitePhotos(s));
     if (!inLoc && locOf(s)) d.appendChild(locPhotoBox(locOf(s), true));
@@ -1078,18 +1087,37 @@
     var same = at < 0 ? null : ctls()[at];
     if (same) same.focus({ preventScroll: true });
   }
+  // The count on screen follows every keystroke; a screen reader hears it from
+  // #countSay, and only once the typing stops (or at Enter / leaving the box).
+  var sayT, sayAgain = false;
+  function sayCount(now) {
+    clearTimeout(sayT);
+    sayT = setTimeout(function () {
+      var say = $('countSay'), text = $('count').textContent;
+      var again = sayAgain;
+      sayAgain = false;
+      if (say.textContent !== text) say.textContent = text;
+      // A new search with the same count is still an answer: blank, then restore.
+      else if (again) { say.textContent = ''; sayT = setTimeout(function () { say.textContent = text; }, 100); }
+    }, now ? 0 : 1200);
+  }
   function render() {
     listed = byMap() ? result.filter(inView) : result;
     var n = listed.length;
     $('count').textContent = n ? t(n === 1 ? 'count1' : 'countN', { n: N.nf(n) }) + (byMap() ? t('inView') : '') + (here ? t('countNear') : '') : t('none');
+    sayCount(document.activeElement !== $('q'));
     $('allRes').hidden = !byMap();
+    $('emptyReset').hidden = n > 0 || !filterCount();
     if ($('useArea')) $('useArea').hidden = !(dirty && here && !mapArea);
     updateReset();
+    if (openExt || openLoc || dirty) showAll = true;
+    var start = !showAll && !filterCount();
+    $('start').hidden = !start; $('sites').hidden = start;
     var ul = N.clear($('sites')), its = items(listed);
     // An open location stays listed when the list is redone (live status, filters).
     if (openLoc) { var oi = its.findIndex(function (x) { return x.loc === openLoc; }); if (oi >= shown && oi < shown + 3 * PAGE) shown = oi + 1; }
     its.slice(0, shown).forEach(function (x) { ul.appendChild(x.loc ? locCard(x) : card(x)); });
-    $('moreBtn').hidden = shown >= its.length;
+    $('moreBtn').hidden = start || shown >= its.length;
     drawMap();
     syncSheet();
     syncOpen();
@@ -1607,22 +1635,36 @@
       var s = p.toString();
       try { history.replaceState(null, '', HOME + (s ? '?' + s : '') + location.hash); } catch (e) {}
     }
-    var timer;
-    $('q').addEventListener('input', function () { $('postoMiss').hidden = true; clearTimeout(timer); timer = setTimeout(function () { F.q = $('q').value; syncUrl(F.q); filter(); }, 180); });
+    var timer = 0;
+    function applyQuery() { clearTimeout(timer); timer = 0; F.q = $('q').value; sayAgain = true; syncUrl(F.q); filter(); }
+    function typed() { if (timer) applyQuery(); if (S.length) { sayAgain = true; sayCount(true); } }
+    // Leaving the box does not apply a pending query: redrawing the list here would
+    // remove the card being pressed. The timer applies it right after.
+    function left() { if (!timer && S.length) sayCount(true); }
+    $('q').addEventListener('input', function () { $('postoMiss').hidden = true; clearTimeout(timer); clearTimeout(sayT); timer = setTimeout(applyQuery, 180); });
+    $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) typed(); });
+    $('q').addEventListener('blur', left);
     document.querySelectorAll('[data-f]').forEach(function (b) {
       b.addEventListener('click', function () { var k = b.getAttribute('data-f'); F[k] = !F[k]; b.setAttribute('aria-pressed', String(F[k])); filter(); });
     });
     if ($('useArea')) $('useArea').addEventListener('click', function () { mapArea = true; $('useArea').hidden = true; shown = PAGE; render(); });
     $('allRes').addEventListener('click', function () { dirty = false; mapArea = false; if ($('useArea')) $('useArea').hidden = true; shown = PAGE; render(); });
     $('reset').addEventListener('click', function () {
-      F = fresh(); here = null; mapArea = false; dirty = false; view = VIEWS.mainland.slice(); $('postoMiss').hidden = true;
+      F = fresh(); here = null; mapArea = false; dirty = false; showAll = false; openExt = openLoc = null; view = VIEWS.mainland.slice(); $('postoMiss').hidden = true;
       hideSheet();
       if ($('useArea')) $('useArea').hidden = true;
       if ($('geoStatus')) { $('geoStatus').hidden = true; $('geoStatus').textContent = ''; }
       $('q').value = ''; syncUrl(''); options();
       document.querySelectorAll('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!F[b.getAttribute('data-f')])); });
       $('near').setAttribute('aria-pressed', 'false'); filter();
+      // The detailed map follows with a camera fit, which reports itself as a move: not one of the user's.
+      clearTimeout(vt); dirty = false;
     });
+    $('startNear').addEventListener('click', function () { $('near').click(); });
+    $('startMap').addEventListener('click', function () { setView('map'); $('mapbox').scrollIntoView({ block: 'start' }); $('mToList').focus({ preventScroll: true }); });
+    $('startCode').addEventListener('click', function () { $('q').scrollIntoView({ block: 'center' }); $('q').focus({ preventScroll: true }); });
+    $('startAll').addEventListener('click', function () { showAll = true; render(); var first = document.querySelector('#sites button'); if (first) first.focus(); });
+    $('emptyReset').addEventListener('click', function () { $('reset').click(); $('q').focus(); });
     $('near').addEventListener('click', function () {
       var gs = $('geoStatus');
       if (here) {
@@ -1642,19 +1684,35 @@
       }, function () { if (gs) { gs.textContent = t('geoFail'); gs.hidden = false; } }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
     });
     $('moreBtn').addEventListener('click', function () { shown += PAGE; render(); });
-    $('vList').addEventListener('click', function () { setView('list'); });
+    $('vList').addEventListener('click', function () { if (!$('mapbox').hidden) showAll = true; setView('list'); });
+    // The marks on the map answer only to a pointer: the keyboard goes on to the list.
+    $('mToList').addEventListener('click', function () {
+      showAll = true;
+      setView('list'); render();
+      var first = (openExt && document.querySelector('#sites .site[data-ext="' + cssId(openExt) + '"] button')) || document.querySelector('#sites .site.sel button') || document.querySelector('#sites button');
+      (first || $('resultsH')).focus();
+    });
     $('vMap').addEventListener('click', function () { setView('map'); });
     N.onLang(function () { if (gl) gl.theme(dark(), N.lang()); gridShow(grid); if (S.length) { options(); legend(); render(); if (P) N.liveNote($('live'), liveRes, snapshot); } });
 
-    N.load('sites').then(function (d) {
+    // Search stays off until there is data: typing before it would answer «none».
+    function searchOn(on) {
+      Array.prototype.forEach.call($('search').querySelectorAll('#q, #near, [data-f], #reset'), function (x) { x.disabled = !on; });
+    }
+    var linked = false;  // ?posto= / ?local= open once, not again on a retry
+    function loadData() {
+    return N.load('sites').then(function (d) {
       S = d.sites; LOCS = d.locs || {};
       S.forEach(function (s) { if (s.oop) byId[s.oop] = s; });
       legend();
       // A location's name finds its sites, also the ones named only by their code.
       var ln = function (k) { var L = k && LOCS[k]; return L ? [L.n, L.en, L.a].filter(Boolean).join(' ') : ''; };
       S.forEach(function (s) { s._g = opOf(s); s._k = norm([s.name, s.ext, s.city, s.op || s._g, s.osm_op, ln(s.sa), ln(s.hub)].concat(s.hw || [], s.old || [], s.codes || []).join(' ')); });
+      searchOn(true);
       options(); filter();
-      if (posto) {
+      if (linked) {
+        // Nothing to reopen: the filters are as the person left them.
+      } else if (posto) {
         // A NAP site first; then a site under construction whose name or ref on
         // OSM carries the code (ALM-00114/155), still outside the NAP. Its state
         // joins the filter, or the list would hide what the link asked for.
@@ -1664,6 +1722,7 @@
         if (hit) openPosto(hit);
         else missing(posto, key);
       } else if (local && LOCS[local]) showLoc(local);
+      linked = true;
       N.load('outline').then(function (o) { outline = o.outline; drawMap(); });
       return Promise.all([N.load('points'), N.load('stats')]);
     }).then(function (r) {
@@ -1676,7 +1735,27 @@
       liveRes = res;
       if (res && !res.stale) { index(); S.forEach(siteStatus); filter(); }
       N.liveNote($('live'), res, snapshot);
-    }).catch(function () { $('count').textContent = t('loadFail'); $('live').hidden = true; });
+    }).catch(function () {
+      // Without the sites there is no list; with them, only sockets and live status are missing.
+      if (!S.length) $('count').textContent = '';
+      $('live').hidden = true;
+      $('loadErr').hidden = false;
+    });
+    }
+    searchOn(false);
+    $('retry').addEventListener('click', function () {
+      var b = $('retry');
+      b.disabled = true;
+      $('live').textContent = t('loading'); $('live').hidden = false;
+      $('loadErr').hidden = true;
+      if (!S.length) $('count').textContent = t('loading');
+      loadData().then(function () {
+        b.disabled = false;
+        // Failed again: the card is back, and so is the keyboard.
+        if (!$('loadErr').hidden) b.focus(); else if (document.activeElement === document.body) $('q').focus();
+      });
+    });
+    loadData();
   }
   // ?posto= that matches nothing says so, and says why when the site joined the
   // NAP in the last 24 h (changes.json is hourly, this search is not).
