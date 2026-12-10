@@ -212,8 +212,9 @@
     var k = norm(n).replace(/[^a-z0-9]+/g, ' ').replace(/\b(lda|s a|sa|ltd|unipessoal|sociedade)\b/g, ' ').replace(/\s+/g, ' ').trim();
     return (OP_ALIAS[k] || k).replace(/ /g, '');  // "HighGreenPower" = "High Green Power"
   }
-  // The NAP leaves the operator out of part of Continente's sites: their id still says CNT.
-  function opOf(s) { return s.op ? opKey(s.op) : /^CNT-/.test(s.oop || '') ? 'continente' : ''; }
+  // Sites the NAP publishes with no operator already carry the one their EVSE code
+  // gives (nap_etl.py, site_operator.py), so `op` is the whole story.
+  function opOf(s) { return s.op ? opKey(s.op) : ''; }
   // </operator-names>
   // Words people type for an operator that the NAP name does not contain.
   var OP_WORDS = [['tesla', 'suc supercharger supercharging destination'],

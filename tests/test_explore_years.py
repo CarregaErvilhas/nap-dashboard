@@ -100,6 +100,31 @@ class ExploreYearsTest(unittest.TestCase):
         self.assertAlmostEqual(self.total(st, 'size', 'ds'), 0.37)
         self.assertFalse(self.ey.fold_model(st, pts, '2027-01-01T00:00:00Z'))   # mês que o arquivo ainda não tem
 
+    def test_rebuild_keeps_the_model_fee_of_past_months(self):
+        pts = [{'operator_name': 'OpA', 'pw_class': 'DC fast 50-150kW', 'region': 'mainland', 'regime': 'mobie',
+                'fees': {'REGULAR': {'energy': [0.2]}}}]
+        old = self.ey.update(self.con, self.ey.empty_state(), D0 + dt.timedelta(days=2), log=lambda *a: None)
+        self.ey.fold_model(old, pts, '2026-11-11T15:20:04Z')
+        old['ops'].insert(0, 'Outro')   # índices de operador diferentes nos dois estados
+        old['size']['combos'] = [[o + 1, pw, r] for o, pw, r in old['size']['combos']]
+        new = self.ey.update(self.con, self.ey.empty_state(), D0 + dt.timedelta(days=2), log=lambda *a: None)
+        self.assertEqual(self.total(new, 'size', 'mn'), 0)
+        self.assertEqual(self.ey.keep_model(old, new), 1)
+        self.assertEqual(self.total(new, 'size', 'mn'), 1)
+        self.assertAlmostEqual(self.total(new, 'size', 'ms'), 0.2)
+        i = next(i for i, c in enumerate(new['size']['combos']) if new['size']['mn'][i][0])
+        self.assertEqual(new['ops'][new['size']['combos'][i][0]], 'OpA')
+        # Um operador sem nome (None em `ops`) também passa; um índice fora de `ops` não.
+        old['ops'][1] = None
+        old['size']['combos'].append([9, -1, -1])
+        for k in old['size']:
+            if k != 'combos':
+                old['size'][k].append([1] * len(old['months']))
+        new = self.ey.update(self.con, self.ey.empty_state(), D0 + dt.timedelta(days=2), log=lambda *a: None)
+        self.ey.keep_model(old, new)
+        self.assertEqual(self.total(new, 'size', 'mn'), 1)
+        self.assertIn(None, new['ops'])
+
     def test_state_without_a_new_key_still_loads(self):
         st = self.ey.update(self.con, self.ey.empty_state(), D0 + dt.timedelta(days=2), log=lambda *a: None)
         del st['size']['an'], st['size']['as']   # um estado escrito antes de a chave existir
