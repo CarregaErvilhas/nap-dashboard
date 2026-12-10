@@ -6,6 +6,7 @@ Analysis of the Portuguese EV charging network. It produces CSVs, a static multi
 | --- | --- |
 | [docs/pipeline.md](docs/pipeline.md) | fetching, pipeline scripts, guards, tracker, deliverables |
 | [docs/network-model.md](docs/network-model.md) | `ohmigo_dataset.py`, `chargers.json`, OSM joins, models, photos |
+| [docs/data-consumers.md](docs/data-consumers.md) | publishing a data file, changing its JSON shape, or `llms.txt` |
 | [docs/site.md](docs/site.md) | `assets/`, `site/`, the front end, live status, the map |
 | [docs/archive.md](docs/archive.md) | AmpereArchive history, last 24 h, per-site usage |
 | [docs/workflows.md](docs/workflows.md) | `.github/workflows/`, secrets, deploy, PR checks, Cloudflare |

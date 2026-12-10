@@ -1,6 +1,6 @@
 # Network model (`chargers.json`)
 
-The producer-side description of the file this repo publishes at `https://proximacentauri.ocarroeletrico.com/chargers.json` (R2, its only public copy). Rules for changing it are in [AGENTS.md](../AGENTS.md).
+The producer-side description of the file this repo publishes at `https://proximacentauri.ocarroeletrico.com/chargers.json` (R2, its only public copy). Rules for changing it are in [AGENTS.md](../AGENTS.md). For fetching and versioning it from another app, see [data-consumers.md](data-consumers.md).
 
 ## Role
 
