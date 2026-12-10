@@ -17,6 +17,7 @@ import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 import dashboard_i18n as i18n
 import archive_panel
+import energy_model
 import build_site
 import motorway_stops
 import nap_static_checks
@@ -905,6 +906,22 @@ except (FileNotFoundError, ValueError):
     _hist = None
 HIST_HTML, HIST_HTML_EN = archive_panel.render(_hist, 'pt'), archive_panel.render(_hist, 'en')
 
+# ---- Rede > Energia and Procurar's energy line (scripts/energy_model.py) ----
+# The charging sessions of the archive window (archive_history.py) priced in kWh
+# with each socket's power from the network model. An estimate, never a
+# measurement. Needs the same run's data/archive_stats.json (its window) and at least
+# MIN_DAYS observed days; otherwise the section and the line stay hidden.
+ENERGY_SESSIONS = 'data/energy_sessions.parquet'
+energy = energy_site = None
+if _hist and os.path.exists(ENERGY_SESSIONS):
+    try:
+        energy, energy_site = energy_model.for_site(_model_sites, sites_map, ENERGY_SESSIONS, _hist.get('coverage'))
+        if energy:
+            print(f"energia: {energy['scopes']['all']['mwh'][1]} MWh/dia em {energy['days']} dias")
+    except Exception as e:  # never break the build for an estimate, but say so in the run
+        energy = energy_site = None
+        print(f'::warning::sem energia estimada: {type(e).__name__}: {e}')
+
 # ---- Rede > Concelhos: CAOP concelhos, card payment at fast chargers, growth ----
 # scripts/territory_stats.py. The concelho is CAOP's (concelho_check.py), not the
 # NAP's free-text `city` of the "15 concelhos" chart. Each key is left out when
@@ -1007,6 +1024,9 @@ data = {
     'news_html_en': i18n.translate_html_blob(NEWS_HTML),
     'sites': sites_map,
     'locs': locs,
+    # Rede > Energia (stats.json) and its per-site counterpart (sites.json).
+    'energy': energy,
+    'energy_site': energy_site,
     'outline': outline,
     'districts': districts,
 }
