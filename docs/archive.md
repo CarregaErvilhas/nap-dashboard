@@ -2,6 +2,8 @@
 
 O que o `nap-dashboard` lê do [AmpereArchive](https://github.com/CarregaErvilhas/AmpereArchive). O estado ao vivo no browser está em [site.md](site.md); o agregado mensal do Explorar também.
 
+Para consumir `changes.json` e os shards de histórico de fora deste repo: [data-consumers.md](data-consumers.md).
+
 ## Estados relidos (`scripts/socket_states.py`)
 
 O que o NAP declara fica no arquivo como está; os consumidores leem-no assim, e a página `estados.html` explica-o ao público:

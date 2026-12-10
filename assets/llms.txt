@@ -26,7 +26,10 @@ Os dados de terceiros mantêm as licenças de origem (ver THIRD-PARTY-NOTICES.md
 ## Dados para máquinas
 
 - [Dados do site](https://postos.ocarroeletrico.com/data/stats.json): JSON que as páginas leem, no mesmo domínio: `stats.json` (KPIs e gráficos), `sites.json` (um registo por local), `points.json` (um por tomada), `opc.json` (operadores), `panels.json` (blocos de texto PT/EN), `outline.json` e `basemap.json` (mapa). Atualizados de 6 em 6 horas (quatro vezes por dia; os resumos em texto acima são semanais); o estado ao vivo vem do AmpereArchive.
-- [Dataset do ohmigo](https://proximacentauri.ocarroeletrico.com/chargers.json): locais, pontos, potência, tensão, corrente, tarifas OPC brutas e cruzamento OSM (~10 MB, JSON, campo `schema`). Alimenta o servidor MCP ohmigo (https://github.com/CarregaErvilhas/ohmigo-mcp), que responde a perguntas de custo de carregamento.
+- [Modelo da rede / dataset do ohmigo](https://proximacentauri.ocarroeletrico.com/chargers.json): locais, pontos, potência, tensão, corrente, tarifas OPC brutas e cruzamento OSM (~17 MB em JSON, campo `schema`). Alimenta o servidor MCP ohmigo (https://github.com/CarregaErvilhas/ohmigo-mcp), que responde a perguntas de custo de carregamento.
+- [Últimas 24 h](https://proximacentauri.ocarroeletrico.com/changes.json): locais e tomadas que entraram ou saíram, mudanças de operador, potência e tarifas, tomadas que avariaram ou voltaram; janela `from`–`to` e `schema`.
+- Histórico por posto: 256 shards gzip em `https://proximacentauri.ocarroeletrico.com/data/sites/<00..ff>.json.gz`, um por hash FNV-1a do id NAP do local; cada local tem as tomadas com janelas horária, diária, mensal e dia da semana × hora.
+- [Guia de consumo](https://github.com/CarregaErvilhas/nap-dashboard/blob/main/docs/data-consumers.md): URLs, CORS, gzip/ETag, versões, campos, shards e atribuição, para ler os ficheiros acima de forma automática.
 
 ## Documentação
 
