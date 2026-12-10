@@ -1084,12 +1084,16 @@
   }
   // The count on screen follows every keystroke; a screen reader hears it from
   // #countSay, and only once the typing stops (or at Enter / leaving the box).
-  var sayT;
+  var sayT, sayAgain = false;
   function sayCount(now) {
     clearTimeout(sayT);
     sayT = setTimeout(function () {
       var say = $('countSay'), text = $('count').textContent;
+      var again = sayAgain;
+      sayAgain = false;
       if (say.textContent !== text) say.textContent = text;
+      // A new search with the same count is still an answer: blank, then restore.
+      else if (again) { say.textContent = ''; sayT = setTimeout(function () { say.textContent = text; }, 100); }
     }, now ? 0 : 1200);
   }
   function render() {
@@ -1624,8 +1628,8 @@
       try { history.replaceState(null, '', HOME + (s ? '?' + s : '') + location.hash); } catch (e) {}
     }
     var timer = 0;
-    function applyQuery() { clearTimeout(timer); timer = 0; F.q = $('q').value; syncUrl(F.q); filter(); }
-    function typed() { if (timer) applyQuery(); if (S.length) sayCount(true); }
+    function applyQuery() { clearTimeout(timer); timer = 0; F.q = $('q').value; sayAgain = true; syncUrl(F.q); filter(); }
+    function typed() { if (timer) applyQuery(); if (S.length) { sayAgain = true; sayCount(true); } }
     // Leaving the box does not apply a pending query: redrawing the list here would
     // remove the card being pressed. The timer applies it right after.
     function left() { if (!timer && S.length) sayCount(true); }
@@ -1670,7 +1674,7 @@
     // The marks on the map answer only to a pointer: the keyboard goes on to the list.
     $('mToList').addEventListener('click', function () {
       setView('list');
-      var first = document.querySelector('#sites .site.sel button') || document.querySelector('#sites button');
+      var first = (openExt && document.querySelector('#sites .site[data-ext="' + cssId(openExt) + '"] button')) || document.querySelector('#sites .site.sel button') || document.querySelector('#sites button');
       (first || $('resultsH')).focus();
     });
     $('vMap').addEventListener('click', function () { setView('map'); });
