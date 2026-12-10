@@ -150,12 +150,20 @@ details.ms label.chk { display: flex; align-items: center; gap: 8px; min-height:
 details.ms input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
 
 /* ---- find: results + map ---- */
+#search :disabled { opacity: .55; cursor: default; }
+.loaderr { margin-top: 12px; }
+.loaderr p { margin: 0 0 10px; }
 .viewswitch { display: flex; gap: 6px; margin: 16px 0 10px; }
 /* minmax(0, 1fr): sem isto a coluna toma a largura do conteúdo (tabela de tomadas, gráficos)
    e o detalhe passa da largura do telemóvel. */
 .findlayout { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 980px) { .viewswitch { display: none; } .findlayout { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: start; }
+@media (min-width: 980px) { .viewswitch, #mToList, #startMap { display: none; } .findlayout { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: start; }
   .findlayout > .mapbox { position: sticky; top: 76px; display: block !important; } .findlayout > .results { display: block !important; } }
+.start { display: grid; gap: 10px; margin-bottom: 12px; }
+.start[hidden], .sites[hidden] { display: none; }
+.start .btn { min-height: 56px; font-size: var(--step-1); justify-content: center; }
+.start .linkbtn { justify-self: center; min-height: 44px; }
+.results > h2 { font-size: var(--step-1); margin: 0 0 4px; }
 .count { font-weight: 700; margin: 0 0 10px; }
 .sites { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
 .site { background: var(--card); border: 1px solid var(--ctl-line); border-radius: var(--r); }
@@ -538,6 +546,8 @@ table.conc { margin-top: 14px; }
 .install-copy code { flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; font-size: var(--step--1); padding: 6px 8px; border-radius: var(--r-s); background: var(--track); }
 .install-actions { margin: 18px 0 0; display: flex; justify-content: flex-end; }
 /* On a narrow phone the banner keeps the title and the button; the dialog says the rest. */
+/* The banner floats over the page: while it shows, the page ends above it. */
+body:has(.install-bar:not([hidden])) { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 @media (max-width: 420px) { .install-bar { gap: 10px; } .install-bar p > strong ~ span { display: none; } }
 @media (max-width: 600px) {
   .install-dlg { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: var(--r) var(--r) 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }

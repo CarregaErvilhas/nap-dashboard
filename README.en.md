@@ -29,6 +29,7 @@ Analysis of Portugal's EV charging network from official public data sources. Th
 - **The group** (`grupo.html`): the other sites of the O Carro Elétrico group, each with its mascot, a description and links to the site and to GitHub.
 - **`facts.md`** — interesting facts about the network.
 - **`errors.md`** — errors worth reporting to the data owners (includes community OSM/umap doubts and operator/payment divergences).
+- **Machine-readable data** — the network model, the last 24 h and the per-site history as public JSON; the consumer guide is [`docs/data-consumers.md`](docs/data-consumers.md).
 
 ## Running
 

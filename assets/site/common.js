@@ -177,8 +177,39 @@
     (root || document).querySelectorAll('[data-i18n-label]').forEach(function (n) { n.setAttribute('aria-label', t(n.getAttribute('data-i18n-label'))); });
     (root || document).querySelectorAll('[data-i18n-title]').forEach(function (n) { n.setAttribute('title', t(n.getAttribute('data-i18n-title'))); });
   }
+  // The footer's snapshot date («7 dez 2026, 06:00»), each language's line in its own.
+  function snapshotDates() {
+    document.querySelectorAll('footer time[datetime]').forEach(function (n) {
+      var d = new Date(n.getAttribute('datetime')), line = n.closest('[data-lang]');
+      if (!line || isNaN(d)) return;
+      n.textContent = d.toLocaleString(line.getAttribute('data-lang') === 'en' ? 'en-GB' : 'pt-PT',
+        { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    });
+  }
   function onLang(fn) { listeners.push(fn); }
-  function refresh() { applyI18n(); syncTools(); listeners.forEach(function (fn) { fn(); }); }
+  // The Portuguese title and description are in each page's HTML (the build reads
+  // them for the link previews); the English ones are here, by <meta nap-page>.
+  var HEAD_EN = {
+    index: ['Postos PT — EV charging map of Portugal', 'Find electric vehicle chargers in Portugal: whether they are free now, power, plugs, ways to pay and operator fee. Official data from the National Access Point.'],
+    explorar: ['Explore the charging network in Portugal', 'Filter the public EV charging network in Portugal by operator, municipality, power, plug, status and payment, and see live occupancy and how it changed over time.'],
+    rede: ['The charging network in Portugal, in numbers', 'Statistics of the public EV charging network in Portugal: sites, sockets, operators, power, occupancy, reliability and what changed in the last 24 hours.'],
+    estados: ['Socket statuses: what the NAP declares and how we read it', 'What each socket status on the NAP means (free, charging, out of order, unknown…), and why we show shared sockets and long unknown differently.'],
+    operadores: ['For operators (CPOs): anomalies in the data published on the NAP', 'Weekly report of anomalies in the data each charging operator (CPO) publishes on the National Access Point: impossible power, addresses, voltages and reportable errors.'],
+    grupo: ['The group: the other O Carro Elétrico sites | Postos PT', 'The sites of the O Carro Elétrico group, made by the same community with open code: the electric mobility guide, ohmigo, Voltaria, the CEME comparator, Postos PT, olh\'o\'posto, Panoramax and AmpereArchive.'],
+    privacidade: ['Privacy — Postos PT', 'What Postos PT keeps in your browser and what it does not collect: no cookies, no traffic analytics, requests to other domains only for live status and, when asked, the street map.'],
+    404: ['Page not found — Postos PT']
+  };
+  var headPt = null;
+  function syncHead() {
+    var page = document.querySelector('meta[name="nap-page"]'), en = page && HEAD_EN[page.getAttribute('content')];
+    if (!en) return;
+    var desc = document.querySelector('meta[name="description"]');
+    if (!headPt) headPt = [document.title, desc && desc.getAttribute('content')];
+    var use = lang() === 'en' && A.chosen && A.chosen() ? en : headPt;
+    document.title = use[0];
+    if (desc && use[1]) desc.setAttribute('content', use[1]);
+  }
+  function refresh() { syncHead(); applyI18n(); syncTools(); listeners.forEach(function (fn) { fn(); }); }
 
   function syncTools() {
     document.querySelectorAll('[data-set]').forEach(function (b) {
@@ -212,6 +243,7 @@
   function initChrome() {
     if (chromeReady) { refresh(); return; }
     chromeReady = true;
+    snapshotDates();
     bindPopover(document.getElementById('appBtn'), document.getElementById('appPanel'));
     var navPanel = document.getElementById('navPanel');
     var closeNav = bindPopover(document.getElementById('navBtn'), navPanel);
@@ -241,6 +273,8 @@
         if (!r.ok) throw new Error(name + ': HTTP ' + r.status);
         return r.json();
       });
+      // A failed load is not remembered: «Tentar de novo» asks again.
+      cache[name].catch(function () { delete cache[name]; });
     }
     return cache[name];
   }

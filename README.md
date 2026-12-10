@@ -29,6 +29,7 @@ Análise de dados da rede de carregamento de veículos elétricos em Portugal, a
 - **O grupo** (`grupo.html`): os outros sites do grupo O Carro Elétrico, cada um com a sua mascote, a descrição e as ligações para o site e para o GitHub.
 - **`facts.md`** — factos interessantes da rede.
 - **`errors.md`** — erros reportáveis aos donos dos dados (inclui dúvidas da comunidade OSM/umap e divergências de operador/pagamento).
+- **Dados para máquinas** — o modelo da rede, as últimas 24 h e o histórico por posto em JSON público; o guia de consumo está em [`docs/data-consumers.md`](docs/data-consumers.md).
 
 ## Como correr
 
