@@ -302,9 +302,7 @@ for _, s in S.iterrows():
         'ext': ext,
         'name': osm_tags.site_name(s['name'], ext, (_m.get('osm') or {}).get('name')),
         'city': s.city,
-        # The NAP's operator, or the network model's when the NAP has none
-        # (site_operator.py: from the operator code in the EVSE ids).
-        'op': s.operator_name if isinstance(s.operator_name, str) and s.operator_name else _m.get('operator'),
+        'op': s.operator_name,
         'region': s.region,
         'lat': lat,
         'lon': lon,
@@ -749,6 +747,14 @@ FACTS_HTML = f"""
 <li><b>Cross-check OSM (comunidade):</b> o dump Overpass do autor do mapa "Postos de Carregamento v2.1" cobre {pt(n_osm_cov)} sites NAP (~{p0(ratio(n_osm_cov, n_sites))}%); {n_osm_adhoc if n_osm_adhoc is not None else 0} têm pagamento ad-hoc por cartão no OSM não refletido no `auth_methods` do NAP.</li>
 </ul>"""
 
+# Locais que o NAP publica sem <operator>; os deduzidos pelo código no EVSE
+# (nap_etl.py -> site_operator.py) levam operator_src 'evse'.
+_osrc = S['operator_src'] if 'operator_src' in S else pd.Series('nap', index=S.index).where(S.operator_id.notna())
+n_noop = int((_osrc != 'nap').sum())
+_inf = S[_osrc == 'evse'].groupby('operator_name').size().sort_values(ascending=False)
+n_noop_inf = int(_inf.sum())
+noop_inf_txt = ', '.join(f'{html_esc.escape(str(k))}: {pt(int(v))}' for k, v in _inf.items())
+
 ERRS_HTML = f"""
 <li>
   <div class="head">1. Tensão / corrente / potência inconsistentes (NAP estático)</div>
@@ -765,6 +771,10 @@ ERRS_HTML = f"""
 <li>
   <div class="head">4. Fragmentação de nomes de operadores (NAP)</div>
   <div class="meta">A mesma entidade legal com múltiplas grafias ({n_frag} operadores afetados): Galp (Galp Power / Galpgeste / Galp Gest), Atlante (6 variantes), Iberdrola (3), REPSOL (maiúsculas/minúsculas). Torna a agregação por operador frágil.</div>
+</li>
+<li>
+  <div class="head">4b. Locais sem operador (NAP estático)</div>
+  <div class="meta">{pt(n_noop)} locais ({p1(ratio(n_noop, n_sites))}%) publicados sem o elemento <code>&lt;operator&gt;</code>.{(' Operador deduzido pelo código no id EVSE das tomadas em ' + pt(n_noop_inf) + ' (' + noop_inf_txt + '): o site, o modelo da rede e quem o lê mostram esse operador, mas o NAP continua sem o publicar.') if n_noop_inf else ''}</div>
 </li>
 <li>
   <div class="head">5. NUTS apenas nível 1</div>

@@ -38,6 +38,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xml_safe import safe_parse_xml  # noqa: E402
+import site_operator  # noqa: E402
 
 XS = 'http://www.w3.org/2001/XMLSchema'
 XSD_PATH = 'assets/schemas/energyInfrastructure.xsd'
@@ -192,7 +193,7 @@ RULES = [
     # BAIXO (sus)
     {'code': 'missing_operator', 'sev': 'BAIXO', 'kind': 'sus', 'unit': 'site', 'src': 'nap',
      'title': 'Site sem `operator_id` declarado no NAP',
-     'rule': '`operator_id` vazio ou nulo'},
+     'rule': '`operator_id` vazio ou nulo no NAP (também quando o site o deduz pelo EVSE)'},
     {'code': 'name_fragmentation', 'sev': 'BAIXO', 'kind': 'sus', 'unit': 'site', 'src': 'nap',
      'title': 'Grafias fragmentadas do nome do operador',
      'rule': 'Mesmo `operator_id` publicado com várias grafias de `operator_name`'},
@@ -767,8 +768,10 @@ def analyze(
         sext = (s.get('external_id') or '').strip() or sid
         skey = f'site:{sid or sext}'
 
-        # Missing operator_id
-        if oid == 'SEM_OPC':
+        # Missing operator_id. A site whose operator nap_etl.py inferred from the
+        # EVSE code (site_operator.py, operator_src 'evse') still lacks it in the
+        # NAP: the finding stays, now under the operator it belongs to.
+        if oid == 'SEM_OPC' or (s.get('operator_src') or '').strip() == 'evse':
             add_finding(oid, 'missing_operator', skey, sext, detail=s.get('name') or sext)
 
         # Name fragmentation (flag non-modal spellings)
@@ -936,12 +939,17 @@ def analyze(
 
     # --- Build per-OPC summaries & evidence rows ---
     prev_dates = _previous_dates(OUT_CSV)
+    # keyed like the evidence: external_id, else site_id
+    inferred = {(s.get('external_id') or '').strip() or (s.get('site_id') or '').strip():
+                ((s.get('operator_id') or '').strip(), (s.get('operator_name') or '').strip())
+                for s in sites if (s.get('operator_src') or '').strip() == 'evse'}
     opcs_out = []
     evidence_rows = []
     census_counts = {}
 
     # Build census counts matching network_news.py (unique external_id sites,
-    # points with usable max_power_w > 0, no empty/SEM_OPC key).
+    # points with a max_power_w, zero included, no empty/SEM_OPC key): the
+    # previous census comes from there, so both sides count the same points.
     census_sites = {}
     for s in sites:
         ext = (s.get('external_id') or '').strip()
@@ -953,8 +961,7 @@ def analyze(
         )
     census_pts_by_site = defaultdict(set)
     for p in points:
-        pw = num(p.get('max_power_w'))
-        if pw is None or pw <= 0:
+        if num(p.get('max_power_w')) is None:
             continue
         sext = p['_site_ext']
         sid = (p.get('site_id') or '').strip()
@@ -1025,6 +1032,9 @@ def analyze(
 
             for _, _, sext, pid, evse, detail, _ in uniq:
                 ds = prev_dates.get((oid, sext, pid, code))
+                if not ds and sext in inferred:
+                    # registado antes sob "sem OPC", quando o operador não era deduzido
+                    ds = prev_dates.get(('SEM_OPC', sext, pid, code))
                 evidence_rows.append({
                     'operator_id': oid,
                     'operator_name': name,
@@ -1057,7 +1067,13 @@ def analyze(
     lu_vals = [s.get('last_updated') or '' for s in sites if s.get('last_updated')]
     snapshot = max(lu_vals) if lu_vals else day
 
-    churn = compute_churn(census_counts, _load_prev_census(prev_census_path))
+    # Locais com operador deduzido pelo EVSE já estavam no censo anterior sem
+    # operador: contam no deduzido também lá (como em network_news.py).
+    prev_census = _load_prev_census(prev_census_path)
+    if prev_census and isinstance(prev_census.get('opcs'), dict):
+        prev_census = dict(prev_census, opcs=site_operator.carry_inferred(
+            prev_census['opcs'], prev_census.get('sites'), inferred))
+    churn = compute_churn(census_counts, prev_census)
 
     report = {
         'schema': 2,

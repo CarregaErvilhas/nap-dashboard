@@ -23,6 +23,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_operator  # noqa: E402
 import socket_states  # noqa: E402
 
 TABLES = ('status_events', 'snapshots', 'polls', 'static_versions')
@@ -207,6 +208,11 @@ def build(con, start_cap=None, end_cap=None, gap_min=GAP_MIN):
     for stmt in part2.split(';'):
         if stmt.strip():
             con.execute(stmt)
+    # Locais que o NAP publicou sem operador: o do código no EVSE, a mesma
+    # regra dos CSVs (site_operator.py), para o Histórico e o Explorar.
+    fill_operators(con)
+    con.execute("""UPDATE sockets SET operator = e.operator FROM site_op_evse e
+                   WHERE sockets.site_id = e.site_id AND sockets.operator = '(sem OPC)'""")
     # A telemetria suspeita (parada, oscila com unknown) é sobre o que o
     # operador declara: os mesmos spans, sem os estados relidos.
     spans_sql = next(x for x in part2.split(';') if 'TEMP TABLE spans AS' in x)
@@ -214,6 +220,25 @@ def build(con, start_cap=None, end_cap=None, gap_min=GAP_MIN):
                 .replace('FROM stream WINDOW', 'FROM stream_raw WINDOW'))
     return coverage(con)
 
+
+def fill_operators(con, sv='static_versions'):
+    """site_operator.fill_archive sobre a última versão de cada local e tomada
+    de `sv`: cria `site_op_evse` (site_id, operator). Devolve quantos.
+    As tomadas são as que o local tem no fim, como no network_24h.py: as vivas
+    de um local que continua, todas as que tinha um local que saiu."""
+    sites = (f"SELECT key AS site_id, arg_max(attrs, valid_from) FILTER (WHERE attrs IS NOT NULL) AS a "
+             f"FROM {sv} WHERE kind = 'site' GROUP BY key")
+    points = f"""
+      WITH pt AS (
+        SELECT split_part(key, '/', 1) AS site_id, arg_max(op, valid_from) AS op,
+               arg_max(attrs, valid_from) FILTER (WHERE attrs IS NOT NULL) AS a
+        FROM {sv} WHERE kind = 'point' GROUP BY key
+      ), st AS (
+        SELECT key AS site_id, arg_max(op, valid_from) AS op FROM {sv} WHERE kind = 'site' GROUP BY key
+      )
+      SELECT pt.site_id, pt.a FROM pt LEFT JOIN st USING (site_id)
+      WHERE pt.op <> 'removed' OR st.op = 'removed'"""
+    return site_operator.fill_archive(con, sites, points)
 
 def coverage(con):
     s, e = con.execute("SELECT epoch(s), epoch(e) FROM win").fetchone()
@@ -580,6 +605,27 @@ def sites_at(con, days=GROWTH_DAYS, bulk_min=BULK_MIN):
                     WHEN op = 'removed' THEN 'none'
                     ELSE 'same' END AS move
         FROM v""")
+    # Um local que o NAP publicou sem operador conta no do código no EVSE
+    # (site_operator.py): a chegada em bloco de um operador inclui-o. Um local
+    # que chegou sem operador e o publicou depois fica com esse. Os dois
+    # caminhos dão o mesmo nome, o de cada operatorId em canonical_names, para
+    # o bloco não se partir entre os que o NAP corrigiu e os deduzidos.
+    fill_operators(con)
+    con.execute("""
+        UPDATE site_moves SET o = f.op FROM (
+          WITH last AS (
+            SELECT key,
+                   arg_max(json_extract_string(attrs, '$.operatorId'), valid_from)
+                     FILTER (WHERE json_extract_string(attrs, '$.operatorId') IS NOT NULL) AS oid,
+                   arg_max(json_extract_string(attrs, '$.operatorName'), valid_from)
+                     FILTER (WHERE json_extract_string(attrs, '$.operatorName') IS NOT NULL) AS name
+            FROM static_versions WHERE kind = 'site' GROUP BY key)
+          SELECT last.key, coalesce(n.operator, last.name, e.operator) AS op
+          FROM last
+          LEFT JOIN site_op_evse_names n ON n.operator_id = last.oid
+          LEFT JOIN site_op_evse e ON e.site_id = last.key
+        ) f
+        WHERE site_moves.key = f.key AND site_moves.o IS NULL AND f.op IS NOT NULL""")
     bulk = con.execute("""
         SELECT d, o, count(*) FILTER (WHERE first) - count(*) FILTER (WHERE move = 'out') AS n
         FROM site_moves

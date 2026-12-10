@@ -39,6 +39,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from archive_history import ARCHIVE_EPOCH, PATH_RE, _get, from_manifest  # noqa: E402
+import site_operator  # noqa: E402
 import socket_states  # noqa: E402
 
 DOWN = ('outOfOrder', 'inoperative')
@@ -196,11 +197,26 @@ def compute(con, start, end):
                'changed': t1 > 0 and h0 != h1}
         (sites if kind == 'site' else pts)[key] = rec
 
+    # Locais publicados sem operador: o do código no EVSE (site_operator.py),
+    # a mesma regra dos CSVs e do Histórico.
+    # Cada local no seu fim: o de agora se continua, o da entrada se saiu,
+    # com as tomadas que tinha nesse instante.
+    when = {sid: 'now' if r['now'] else 'before' for sid, r in sites.items()}
+    evses = {}
+    for key, r in pts.items():
+        sid = key.partition('/')[0]
+        w = when.get(sid, 'now')
+        if r[w]:
+            evses.setdefault(sid, []).append((r['a1' if w == 'now' else 'a0'] or {}).get('externalId'))
+    inferred = site_operator.infer(
+        (sid, a.get('operatorId'), a.get('operatorName'), evses.get(sid))
+        for sid, a in ((sid, (r['a1'] if when[sid] == 'now' else r['a0']) or {}) for sid, r in sites.items()))
+
     def site_info(sid):
         r = sites.get(sid) or {}
         a = r.get('a1') or r.get('a0') or {}
         return {'site': sid, 'name': a.get('name') or None, 'city': a.get('city') or None,
-                'op': a.get('operatorName') or None}
+                'op': a.get('operatorName') or (inferred.get(sid) or (None, None))[1]}
 
     out = {'sites_added': [], 'sites_removed': [], 'points_added': [], 'points_removed': [],
            'op_changes': [], 'power_changes': [], 'fees': [], 'down': [], 'up': []}

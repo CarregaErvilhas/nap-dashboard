@@ -8,7 +8,7 @@ dias novos. O refresh corre-o sobre `data/archive_cache` (28 dias); a
 primeira construção, ou uma reconstrução, corre-se à mão sobre o arquivo todo:
 
     python3 scripts/explore_years.py --download data/archive_full   # ~6 000 ficheiros, uma vez
-    python3 scripts/explore_years.py --root data/archive_full --rebuild
+    python3 scripts/explore_years.py --root data/archive_full --rebuild   # guarda o preço do modelo (keep_model)
     python3 scripts/explore_years.py                                # incremental (o que o refresh faz)
 
 O que guarda, por mês:
@@ -147,6 +147,14 @@ SELECT p.site_id, p.point_id, s.operator, p.w,
             WHEN p.w < 350000 THEN 3 ELSE 4 END AS pw
 FROM p LEFT JOIN s USING (site_id);
 """
+
+
+def fill_operators(con):
+    """Locais que o NAP publicou sem operador: o do código no EVSE, a mesma
+    regra dos CSVs e do Histórico (site_operator.py)."""
+    archive_stats.fill_operators(con, 'static_versions_f')
+    con.execute("""UPDATE xs SET operator = e.operator FROM site_op_evse e
+                   WHERE xs.site_id = e.site_id AND xs.operator IS NULL""")
 
 # Leituras boas do mês, no máximo uma por quarto de hora e por fonte.
 READS_SQL = f"""
@@ -413,6 +421,36 @@ def fold_model(state, points, snapshot):
     return True
 
 
+def keep_model(old, new):
+    """Copia para `new` (uma reconstrução) as `MODEL_KEYS` dos meses que `old`
+    já tinha. O preço do modelo só se guarda no mês de cada refresh e o arquivo
+    não o tem: reconstruir sem isto apagava-o nos meses passados. Devolve
+    quantos meses copiou."""
+    keys = [k for pair in MODEL_KEYS.values() for k in pair]
+    months = [(i, new['months'].index(m)) for i, m in enumerate(old.get('months') or []) if m in new['months']]
+    if not months or not old.get('size', {}).get('combos'):
+        return 0
+    size = Cube(new['size'], SIZE_KEYS, len(new['months']))
+    op_ix = {o: i for i, o in enumerate(new['ops'])}
+    for r, combo in enumerate(old['size']['combos']):
+        rows = {k: (old['size'].get(k) or [])[r] if r < len(old['size'].get(k) or []) else [] for k in keys}
+        if not any(row[i] for row in rows.values() for i, _ in months if i < len(row)):
+            continue
+        o, pw, region = combo
+        if not 0 <= o < len(old['ops']):
+            continue
+        name = old['ops'][o]   # pode ser None: fold_model guarda tomadas sem operador
+        if name not in op_ix:
+            op_ix[name] = len(new['ops'])
+            new['ops'].append(name)
+        j = size.row((op_ix[name], pw, region))
+        for k, row in rows.items():
+            for i, mi in months:
+                if i < len(row):
+                    new['size'][k][j][mi] = row[i]
+    return len(months)
+
+
 def download(url, country, dest, log=print):
     """Copia para `dest` todos os ficheiros do manifest das tabelas usadas."""
     base = url.rstrip('/')
@@ -444,7 +482,8 @@ def main():
     ap.add_argument('--country', default='PT')
     ap.add_argument('--state', default=STATE)
     ap.add_argument('--points', default='site/data/points.json')
-    ap.add_argument('--rebuild', action='store_true', help='ignora o estado e refaz desde o primeiro dia de --root')
+    ap.add_argument('--rebuild', action='store_true',
+                    help='refaz desde o primeiro dia de --root; do estado só guarda o preço do modelo')
     ap.add_argument('--download', metavar='DIR', help='copia o arquivo todo para DIR e sai')
     ap.add_argument('--url', default=os.environ.get('AMPERE_ARCHIVE_URL') or 'https://ohm-age.ocarroeletrico.com')
     a = ap.parse_args()
@@ -455,10 +494,14 @@ def main():
     if not load_views(con, a.root, a.country):
         sys.exit(f'explore_years: {a.root} sem ficheiros do arquivo; {a.state} fica como está')
     con.execute(ATTR_SQL)
+    fill_operators(con)
     load_outside(con, a.points)
     state = empty_state() if a.rebuild else load_state(a.state)
     before = state['through']
     state = update(con, state, datetime.datetime.now(datetime.timezone.utc).date())
+    if a.rebuild:
+        n = keep_model(load_state(a.state), state)
+        print(f'  preço do modelo de {n} meses copiado do estado anterior')
     folded = False
     try:
         with open(a.points, encoding='utf-8') as fh:

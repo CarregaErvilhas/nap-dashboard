@@ -98,6 +98,25 @@ class Net24h(unittest.TestCase):
         self.assertEqual([(x['from'], x['to']) for x in r['op_changes']], [('Op Um', 'Op Quatro')])
         self.assertEqual([(x['point'], x['from'], x['to']) for x in r['power_changes']], [('2', 22.0, 11.0)])
 
+    def test_a_site_without_operator_gets_the_one_of_its_evse_code(self):
+        # O NAP publica locais sem <operator>; as tomadas trazem PT*CNT*.
+        c = self.c
+        ev = lambda e: json.dumps({'externalId': e, 'connectors': [{'powerW': '22000'}]})  # noqa: E731
+        c.executemany("INSERT INTO static_versions VALUES (?, ?, ?, ?, ?, ?)", [
+            (ts(-30), 'site', 'CNT-1', 'added', 'k1', json.dumps({'name': 'Um', 'operatorId': 'CONT', 'operatorName': 'Modelo Continente'})),
+            (ts(-30), 'point', 'CNT-1/1', 'added', 'k2', ev('PT*CNT*E1*1')),
+            # Novo na janela.
+            (ts(2), 'site', 'CNT-2', 'added', 'k3', json.dumps({'name': 'Dois', 'city': 'Porto'})),
+            (ts(2), 'point', 'CNT-2/1', 'added', 'k4', ev('PT*CNT*E2*1')),
+            # Perde na janela a tomada de outro código: no fim só tem PT*CNT*.
+            (ts(-30), 'site', 'CNT-3', 'added', 'k5', json.dumps({'name': 'Tres'})),
+            (ts(-30), 'point', 'CNT-3/1', 'added', 'k6', ev('PT*CNT*E3*1')),
+            (ts(-30), 'point', 'CNT-3/2', 'added', 'k7', ev('PT*XYZ*E3*2')),
+            (ts(2), 'point', 'CNT-3/2', 'removed', None, None)])
+        r = self.n.compute(c, START, END)
+        self.assertEqual({x['site']: x['op'] for x in r['sites_added']}['CNT-2'], 'Modelo Continente')
+        self.assertEqual({x['site']: x['op'] for x in r['points_removed']}['CNT-3'], 'Modelo Continente')
+
     def test_status_is_net(self):
         r = self.r
         self.assertEqual([(x['site'], x['n']) for x in r['down']], [('A', 1)])
