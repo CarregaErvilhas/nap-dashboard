@@ -63,6 +63,8 @@ class FeedSafe(unittest.TestCase):
             gunzip_capped(two, 12)
         with self.assertRaises(ValueError):
             gunzip_capped(gzip.compress(b'{"a": 1}')[:-8], 100)
+        with self.assertRaises(ValueError):
+            gunzip_capped(gzip.compress(b'') * 65, 100)
 
     def test_archive_status_load_uses_the_limits(self):
         path = self.write('status.json.gz', gzip.compress(json.dumps({'points': {}}).encode()))

@@ -183,7 +183,7 @@ def places_for(sites, path=CACHE):
     for pl in cache['places']:
         if not pl.get('name'):
             continue  # só os hubs (hubs.py) usam as áreas sem nome
-        if pl.get('kind') not in RADIUS:
+        if not isinstance(pl.get('kind'), str) or pl['kind'] not in RADIUS:
             continue  # uma cache de outra versão ou estragada: fica de fora, não pára o modelo
         for c in _cells(pl['rings']):
             grid.setdefault(c, []).append(pl)

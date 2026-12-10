@@ -341,6 +341,7 @@ class KeptOop(unittest.TestCase):
         self.assertNotIn('map', k)
         m.update(page=cp.OOP_SITE + 'p/1', map=cp.PANORAMAX_OOP + '/viewer?pic=1')
         self.assertEqual(cp.kept_oop(m)['page'], cp.OOP_SITE + 'p/1')
+        self.assertEqual(cp.kept_oop(m)['map'], cp.PANORAMAX_OOP + '/viewer?pic=1')
         self.assertIsNone(cp.kept_oop({'src': 'https://evil.example/t.jpg'}))
 
 

@@ -7,6 +7,7 @@ import os
 import zlib
 
 MB = 1024 * 1024
+MAX_GZIP_MEMBERS = 64
 
 
 class TooBig(ValueError):
@@ -26,8 +27,8 @@ def gunzip_capped(raw, max_bytes):
     """Gzip bytes decompressed up to `max_bytes` in all, every member of the
     file (gzip allows several back to back); TooBig past it, ValueError for a
     file cut short."""
-    out = b''
-    while raw:
+    out = bytearray()
+    for _ in range(MAX_GZIP_MEMBERS):
         d = zlib.decompressobj(16 + zlib.MAX_WBITS)
         out += d.decompress(raw, max_bytes + 1 - len(out))
         if len(out) > max_bytes or d.unconsumed_tail:
@@ -35,7 +36,11 @@ def gunzip_capped(raw, max_bytes):
         if not d.eof:
             raise ValueError('gzip file is truncated')
         raw = d.unused_data
-    return out
+        if not raw:
+            return bytes(out)
+    # Each member copies the rest of the input: thousands of tiny members
+    # would cost time in proportion to their square. Real files have one.
+    raise ValueError(f'gzip file has more than {MAX_GZIP_MEMBERS} members')
 
 
 def load_json(path, max_bytes=256 * MB):
