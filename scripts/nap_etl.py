@@ -11,6 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xml_safe import safe_iterparse  # noqa: E402
+import site_operator  # noqa: E402
 
 EI = 'http://datex2.eu/schema/3/energyInfrastructure'
 F = 'http://datex2.eu/schema/3/facilities'
@@ -350,6 +351,11 @@ def main():
     outdir = sys.argv[3] if len(sys.argv) > 3 else '.'
     print('Parsing static...')
     sites, points = parse_static(static_path)
+    # Locais sem <operator>: o operador do código no EVSE (site_operator.py),
+    # aqui à entrada para todos os serviços verem o mesmo; `operator_src` diz
+    # se foi publicado ('nap') ou deduzido ('evse').
+    sites, points, n_inf = site_operator.fill_csv(sites, points)
+    print(f'  operador deduzido pelo EVSE em {n_inf} locais sem <operator>')
     print('Parsing dynamic...')
     rows_status, rows_pricing, pub_time = parse_dynamic(dyn_path)
 
@@ -358,7 +364,7 @@ def main():
                'postcode', 'city', 'country', 'address_line', 'nuts1', 'nuts2', 'nuts3',
                'operator_id', 'operator_name', 'operator_website', 'operator_phone',
                'auth_methods', 'applicable_vehicles', 'n_points', 'station_ids',
-               'operating_hours', 'location_description', 'accessibility'],
+               'operating_hours', 'location_description', 'accessibility', 'operator_src'],
               sites)
     write_csv(f'{outdir}/nap_static_points.csv',
               ['point_id', 'point_external_id', 'site_id', 'site_external_id', 'station_id',

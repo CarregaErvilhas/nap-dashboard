@@ -217,8 +217,9 @@
     var k = norm(n).replace(/[^a-z0-9]+/g, ' ').replace(/\b(lda|s a|sa|ltd|unipessoal|sociedade)\b/g, ' ').replace(/\s+/g, ' ').trim();
     return (OP_ALIAS[k] || k).replace(/ /g, '');  // "HighGreenPower" = "High Green Power"
   }
-  // The NAP leaves the operator out of part of Continente's sites: their id still says CNT.
-  function opOf(s) { return s.op ? opKey(s.op) : /^CNT-/.test(s.oop || '') ? 'continente' : ''; }
+  // Sites the NAP publishes with no operator already carry the one their EVSE code
+  // gives (nap_etl.py, site_operator.py), so `op` is the whole story.
+  function opOf(s) { return s.op ? opKey(s.op) : ''; }
   // </operator-names>
   // Words people type for an operator that the NAP name does not contain.
   var OP_WORDS = [['tesla', 'suc supercharger supercharging destination'],
@@ -708,6 +709,7 @@
       Object.keys(issues).forEach(function (k) { d.appendChild(el('p', { class: 'small muted' }, t('issue_' + k, { ids: issues[k].join(', ') }))); });
     }
 
+    if (P && !s.lc && s.en && window.NAP_ENERGY) { var enb = window.NAP_ENERGY.block(s, pts(s)); if (enb) d.appendChild(enb); }
     if (P && !s.lc && window.NAP_USO) { var uso = window.NAP_USO.section(s, pts(s)); if (uso) d.appendChild(uso); }
     if (!s.lc || s.ph || s.oop) d.appendChild(sitePhotos(s));
     if (!inLoc && locOf(s)) d.appendChild(locPhotoBox(locOf(s), true));

@@ -20,6 +20,7 @@ import sys
 BIG = {
     'sites': 'sites.json',
     'locs': 'sites.json',
+    'energy_site': 'sites.json',
     'points': 'points.json',
     'outline': 'outline.json',
     'districts': 'outline.json',

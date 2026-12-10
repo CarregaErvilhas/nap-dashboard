@@ -17,6 +17,7 @@ import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 import dashboard_i18n as i18n
 import archive_panel
+import energy_model
 import build_site
 import motorway_stops
 import nap_static_checks
@@ -746,6 +747,14 @@ FACTS_HTML = f"""
 <li><b>Cross-check OSM (comunidade):</b> o dump Overpass do autor do mapa "Postos de Carregamento v2.1" cobre {pt(n_osm_cov)} sites NAP (~{p0(ratio(n_osm_cov, n_sites))}%); {n_osm_adhoc if n_osm_adhoc is not None else 0} têm pagamento ad-hoc por cartão no OSM não refletido no `auth_methods` do NAP.</li>
 </ul>"""
 
+# Locais que o NAP publica sem <operator>; os deduzidos pelo código no EVSE
+# (nap_etl.py -> site_operator.py) levam operator_src 'evse'.
+_osrc = S['operator_src'] if 'operator_src' in S else pd.Series('nap', index=S.index).where(S.operator_id.notna())
+n_noop = int((_osrc != 'nap').sum())
+_inf = S[_osrc == 'evse'].groupby('operator_name').size().sort_values(ascending=False)
+n_noop_inf = int(_inf.sum())
+noop_inf_txt = ', '.join(f'{html_esc.escape(str(k))}: {pt(int(v))}' for k, v in _inf.items())
+
 ERRS_HTML = f"""
 <li>
   <div class="head">1. Tensão / corrente / potência inconsistentes (NAP estático)</div>
@@ -762,6 +771,10 @@ ERRS_HTML = f"""
 <li>
   <div class="head">4. Fragmentação de nomes de operadores (NAP)</div>
   <div class="meta">A mesma entidade legal com múltiplas grafias ({n_frag} operadores afetados): Galp (Galp Power / Galpgeste / Galp Gest), Atlante (6 variantes), Iberdrola (3), REPSOL (maiúsculas/minúsculas). Torna a agregação por operador frágil.</div>
+</li>
+<li>
+  <div class="head">4b. Locais sem operador (NAP estático)</div>
+  <div class="meta">{pt(n_noop)} locais ({p1(ratio(n_noop, n_sites))}%) publicados sem o elemento <code>&lt;operator&gt;</code>.{(' Operador deduzido pelo código no id EVSE das tomadas em ' + pt(n_noop_inf) + ' (' + noop_inf_txt + '): o site, o modelo da rede e quem o lê mostram esse operador, mas o NAP continua sem o publicar.') if n_noop_inf else ''}</div>
 </li>
 <li>
   <div class="head">5. NUTS apenas nível 1</div>
@@ -893,6 +906,22 @@ except (FileNotFoundError, ValueError):
     _hist = None
 HIST_HTML, HIST_HTML_EN = archive_panel.render(_hist, 'pt'), archive_panel.render(_hist, 'en')
 
+# ---- Rede > Energia and Procurar's energy line (scripts/energy_model.py) ----
+# The charging sessions of the archive window (archive_history.py) priced in kWh
+# with each socket's power from the network model. An estimate, never a
+# measurement. Needs the same run's data/archive_stats.json (its window) and at least
+# MIN_DAYS observed days; otherwise the section and the line stay hidden.
+ENERGY_SESSIONS = 'data/energy_sessions.parquet'
+energy = energy_site = None
+if _hist and os.path.exists(ENERGY_SESSIONS):
+    try:
+        energy, energy_site = energy_model.for_site(_model_sites, sites_map, ENERGY_SESSIONS, _hist.get('coverage'))
+        if energy:
+            print(f"energia: {energy['scopes']['all']['mwh'][1]} MWh/dia em {energy['days']} dias")
+    except Exception as e:  # never break the build for an estimate, but say so in the run
+        energy = energy_site = None
+        print(f'::warning::sem energia estimada: {type(e).__name__}: {e}')
+
 # ---- Rede > Concelhos: CAOP concelhos, card payment at fast chargers, growth ----
 # scripts/territory_stats.py. The concelho is CAOP's (concelho_check.py), not the
 # NAP's free-text `city` of the "15 concelhos" chart. Each key is left out when
@@ -995,6 +1024,9 @@ data = {
     'news_html_en': i18n.translate_html_blob(NEWS_HTML),
     'sites': sites_map,
     'locs': locs,
+    # Rede > Energia (stats.json) and its per-site counterpart (sites.json).
+    'energy': energy,
+    'energy_site': energy_site,
     'outline': outline,
     'districts': districts,
 }

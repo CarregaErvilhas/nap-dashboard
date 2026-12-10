@@ -130,7 +130,7 @@ def card_pay(rows, top=15):
         tot['either'] += nap or osm == 'yes'
         tot['nap_only'] += nap and osm == 'no'
         tot['osm_only'] += (not nap) and osm == 'yes'
-        # NaN from pandas when the NAP has no operator (61 Continente CNT- sites)
+        # NaN from pandas for a site with no operator, even after the EVSE rule (site_operator.py)
         o = ops.setdefault(op if isinstance(op, str) and op else NO_OP, [0, 0, 0, 0])
         o[0] += 1
         o[1] += nap

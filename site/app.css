@@ -612,3 +612,24 @@ body:has(.install-bar:not([hidden])) { padding-bottom: calc(92px + env(safe-area
 .mwt td:nth-child(4) { min-width: 13em; }
 .mwt .shield { background: var(--sign); color: var(--sign-fg); border-color: var(--sign); font-size: .8125rem; }
 .mwt .bad { color: var(--slow); font-weight: 800; }
+/* Energia vendida (energia.js): Rede > Energia and the block in Procurar's detail */
+.enblock { margin: 1rem 0; padding: 12px 14px; border: 1px solid var(--ctl-line); border-radius: var(--r-s); background: var(--bg-alt); }
+.enblock h4 { margin: 0 0 .3rem; }
+.enblock p { margin: .3rem 0; }
+.enbig { font-size: var(--step-1); font-weight: 900; }
+.enrank { display: flex; flex-wrap: wrap; gap: 6px; }
+.enrank:empty { display: none; }
+svg.enconc { display: block; width: 100%; max-width: 260px; height: auto; margin: 8px 0; }
+svg.enconc .diag { stroke: var(--ctl-line); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+svg.enconc .curve { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-linejoin: round; }
+.enhours { display: flex; align-items: stretch; gap: 2px; height: 150px; padding-bottom: 18px; }
+.enhours .cell { flex: 1 0 8px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; }
+.enhours .col { display: flex; flex-direction: column-reverse; height: 100%; }
+.enhours .col i { display: block; height: var(--h, 0); }
+.enhours .col i.ac, .enk.ac { background: var(--s-available); }
+.enhours .col i.dc, .enk.dc { background: var(--ink); }
+.enhours .lab { position: absolute; bottom: -18px; left: 0; font-size: .75rem; color: var(--muted); }
+.enops table.bars td:last-child { white-space: nowrap; }
+.enkey { display: flex; gap: 16px; margin: 6px 0; }
+#energia .card { margin-bottom: var(--gap); }
+.enk { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }

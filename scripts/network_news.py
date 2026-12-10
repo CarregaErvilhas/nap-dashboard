@@ -26,6 +26,9 @@ import subprocess
 import sys
 from collections import Counter
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_operator  # noqa: E402
+
 SITES = 'data/nap_static_sites.csv'
 POINTS = 'data/nap_static_points.csv'
 STATUS = 'data/nap_dynamic_status.csv'
@@ -167,6 +170,8 @@ def main():
             'opname': (s.get('operator_name') or '').strip(),
             'city': (s.get('city') or '').strip(),
         }
+        if (s.get('operator_src') or '').strip() == 'evse':
+            cur_sites[ext]['src'] = 'evse'   # operador deduzido pelo EVSE (site_operator.py)
     site_pts = {}
     for k, d in per_point_max.items():
         site_pts.setdefault(d['site'], []).append(k)
@@ -251,6 +256,13 @@ def main():
     # Reativados: subconjunto das estreias que já existiam.
     reactivated = sorted(e for e in entered if e in p_sites)
     fresh = sorted(e for e in entered if e not in p_sites)
+
+    # Locais que a semana passada não tinham operador e agora o têm deduzido
+    # pelo EVSE (site_operator.py) não mudaram de rede: contam no operador
+    # também na semana anterior, para não parecer que ele cresceu.
+    p_opcs = site_operator.carry_inferred(
+        p_opcs, p_sites, {e: (d['op'], d['opname']) for e, d in cur_sites.items() if d.get('src') == 'evse'},
+        keep_empty='' in cur_opcs)
 
     opc_events = []
     for oid in sorted(set(cur_opcs) | set(p_opcs)):
