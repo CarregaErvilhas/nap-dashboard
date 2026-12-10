@@ -23,6 +23,12 @@ class MdSafe(unittest.TestCase):
         self.assertEqual(md_cell(None), '—')
         self.assertEqual(md_cell('abcdef', limit=3), 'abc')
 
+    def test_cell_keeps_bare_urls_as_text(self):
+        # GFM links a bare https://... or www....; escaped, it shows the same.
+        self.assertEqual(md_cell('ver https://x.invalid e www.x.invalid'),
+                         'ver https\\://x.invalid e www\\.x.invalid')
+        self.assertEqual(md_cell('das 10:30, 3.5 kW'), 'das 10:30, 3.5 kW')
+
     def test_code_cannot_close_its_backticks(self):
         self.assertEqual(md_code('PT`EVO|1‮'), 'PTEVO/1')
         self.assertEqual(md_code(''), '—')
@@ -49,6 +55,14 @@ class FeedSafe(unittest.TestCase):
         with self.assertRaises(TooBig):
             gunzip_capped(bomb, 1024 * 1024)
         self.assertEqual(gunzip_capped(gzip.compress(b'abc'), 10), b'abc')
+
+    def test_gunzip_reads_every_member_and_refuses_a_cut_file(self):
+        two = gzip.compress(b'{"points":') + gzip.compress(b'{}}')
+        self.assertEqual(gunzip_capped(two, 100), b'{"points":{}}')
+        with self.assertRaises(TooBig):
+            gunzip_capped(two, 12)
+        with self.assertRaises(ValueError):
+            gunzip_capped(gzip.compress(b'{"a": 1}')[:-8], 100)
 
     def test_archive_status_load_uses_the_limits(self):
         path = self.write('status.json.gz', gzip.compress(json.dumps({'points': {}}).encode()))

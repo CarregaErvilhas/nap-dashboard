@@ -6,6 +6,10 @@ import re
 
 _CTRL = re.compile(r'[\x00-\x1f\x7f​-‏‪-‮⁦-⁩﻿]')
 _MD = re.compile(r'([\\`*_\[\]<>#!~])')
+# GFM also turns bare https://... and www.... into links. An escaped `:` or
+# `.` shows the same but is no longer a link. (A bare a@b.pt still becomes a
+# mailto: link, whatever is escaped: it opens a mail client, not a site.)
+_AUTOLINK = re.compile(r'(?i)(?<=[a-z0-9])(:)(?=//)|(?<=\bwww)(\.)')
 
 
 def _line(v):
@@ -17,7 +21,8 @@ def md_cell(v, empty='—', limit=None):
     s = _line(v)
     if limit:
         s = s[:limit]
-    return _MD.sub(r'\\\1', s).replace('|', '\\|') or empty
+    s = _MD.sub(r'\\\1', s).replace('|', '\\|')
+    return _AUTOLINK.sub(lambda m: '\\' + m.group(0), s) or empty
 
 
 def md_code(v, empty='—'):

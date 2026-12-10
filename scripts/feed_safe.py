@@ -23,11 +23,18 @@ def read_capped(path, max_bytes):
 
 
 def gunzip_capped(raw, max_bytes):
-    """Gzip bytes decompressed up to `max_bytes`; TooBig past it."""
-    d = zlib.decompressobj(16 + zlib.MAX_WBITS)
-    out = d.decompress(raw, max_bytes + 1)
-    if len(out) > max_bytes or d.unconsumed_tail:
-        raise TooBig(f'gzip expands past {max_bytes} bytes')
+    """Gzip bytes decompressed up to `max_bytes` in all, every member of the
+    file (gzip allows several back to back); TooBig past it, ValueError for a
+    file cut short."""
+    out = b''
+    while raw:
+        d = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        out += d.decompress(raw, max_bytes + 1 - len(out))
+        if len(out) > max_bytes or d.unconsumed_tail:
+            raise TooBig(f'gzip expands past {max_bytes} bytes')
+        if not d.eof:
+            raise ValueError('gzip file is truncated')
+        raw = d.unused_data
     return out
 
 
