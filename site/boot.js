@@ -15,6 +15,10 @@ window.NAPAPP = (function () {
     if (s) return s;
     return /^pt/i.test(navigator.language || '') ? 'pt' : 'en';
   }
+  // Chosen in ?lang= or with the toggle, not just guessed from the browser:
+  // only then do the tab title and the description follow (common.js), so a
+  // crawler with an English browser still indexes the Portuguese ones.
+  var chosen = /[?&]lang=(pt|en)\b/.test(location.search) || !!get('lang');
   var state = { theme: get('theme') || 'auto', vision: get('vision') || 'default', lang: detectLang(), stops: get('stops') || 'full' };
   function apply() {
     var r = document.documentElement;
@@ -27,6 +31,7 @@ window.NAPAPP = (function () {
   function set(k, v) {
     if (!OPT[k] || OPT[k].indexOf(v) < 0) return;
     state[k] = v;
+    if (k === 'lang') chosen = true;
     try { localStorage.setItem('nap-' + k, v); } catch (e) {}
     apply();
   }
@@ -36,11 +41,11 @@ window.NAPAPP = (function () {
       if (k && k !== 'nap-theme' && k !== 'nap-vision' && k !== 'nap-lang') return;
       if (!k || k === 'nap-theme') state.theme = get('theme') || 'auto';
       if (!k || k === 'nap-vision') state.vision = get('vision') || 'default';
-      if (!k || k === 'nap-lang') state.lang = get('lang') || detectLang();
+      if (!k || k === 'nap-lang') { state.lang = get('lang') || detectLang(); chosen = chosen || !!get('lang'); }
       apply();
       if (window.NAP && typeof window.NAP.syncState === 'function') window.NAP.syncState();
     });
   }
   apply();
-  return { state: state, set: set, OPT: OPT };
+  return { state: state, set: set, OPT: OPT, chosen: function () { return chosen; } };
 })();
