@@ -266,6 +266,13 @@ def main(argv=None):
     res['country'] = a.country
     res['source'] = 'NAP (IMT / MOBI.E) via AmpereArchive (não oficial)'
     path = a.output
+    # As sessões são desta corrida ou nenhumas: apagar as antigas antes de
+    # escrever a cobertura nova, para uma falha a meio não as deixar ao lado
+    # de uma janela que não é a delas.
+    try:
+        os.remove(a.energy_output)
+    except FileNotFoundError:
+        pass
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     with open(path, 'w', encoding='utf-8') as fh:
         json.dump(res, fh, ensure_ascii=False, indent=1)
