@@ -1680,7 +1680,7 @@
       }, function () { if (gs) { gs.textContent = t('geoFail'); gs.hidden = false; } }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
     });
     $('moreBtn').addEventListener('click', function () { shown += PAGE; render(); });
-    $('vList').addEventListener('click', function () { setView('list'); });
+    $('vList').addEventListener('click', function () { if (!$('mapbox').hidden) showAll = true; setView('list'); });
     // The marks on the map answer only to a pointer: the keyboard goes on to the list.
     $('mToList').addEventListener('click', function () {
       showAll = true;
