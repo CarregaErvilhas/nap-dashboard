@@ -37,9 +37,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_EVENT: ${{ github.event.workflow_run.event }}
+          RUN_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_REPO_ID: ${{ github.event.workflow_run.head_repository.id }}
+          REPO_ID: ${{ github.repository_id }}
         run: |
           set -euo pipefail
           if [ "$EVENT" = workflow_dispatch ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Só corridas do cron ou lançadas à mão, de main e deste repositório
+          # (como o pick_artifact.sh): uma PR pode trazer um refresh.yml seu
+          # com o mesmo nome e título, e o artifact dela chegava ao push.
+          case "$RUN_EVENT" in schedule|workflow_dispatch) ;; *) RUN_BRANCH="";; esac
+          if [ "$RUN_BRANCH" != main ] || [ "$RUN_REPO_ID" != "$REPO_ID" ]; then
+            echo "::warning::a corrida $RUN_ID não é de confiança (evento $RUN_EVENT, branch ${RUN_BRANCH:-?}): sem agente"
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           ok=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?per_page=100" --jq \
             'any(.jobs[]; .name == "publish" and .conclusion == "success")')
           if [ "$ok" != true ]; then
@@ -303,6 +315,7 @@ jobs:
         with:
           client-id: ${{ vars.PUSH_APP_CLIENT_ID }}
           private-key: ${{ secrets.PUSH_APP_PRIVATE_KEY }}
+          repositories: nap-dashboard
           permission-contents: write
       - name: Commit + push dos insights
         env:
