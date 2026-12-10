@@ -147,7 +147,7 @@ A net summary of the last 24 hours, not an event log:
   "points_removed": [],
   "op_changes": [{"site": "ATL-BRR-00143", "name": "…", "city": "Barreiro", "op": "…", "from": "Atlante", "to": "Atlante Infra Portugal S.A."}],
   "power_changes": [{"site": "GLP-BRG-00039", "name": "BRG-00039", "city": "Braga", "op": "Galp Power OPC", "point": "BRG-00039-02", "from": 11.0, "to": 7.4}],
-  "fees": [{"site": "CNT-0930PR0001", "name": "…", "city": "Aroeira", "op": "…", "n": 2, "from": [...], "to": [...]}],
+  "fees": [{"site": "CNT-0930PR0001", "name": "…", "city": "Aroeira", "op": "…", "n": 2, "from": [{"policy": "pricePerDeliveryUnit", "eur": 0.37}], "to": [{"policy": "pricePerDeliveryUnit", "eur": 0.41}]}],
   "down": [{"site": "TSL-…", "name": "…", "city": "Matosinhos", "op": "Tesla", "n": 13, "t": "2026-12-10T10:15:03Z"}],
   "up": [],
   "totals": {"down": 381, "up": 319, "points_added": 63, "points_removed": 2},
@@ -254,7 +254,7 @@ async function shard(siteId, etag) {
   const text = await new Response(
     res.body.pipeThrough(new DecompressionStream("gzip"))
   ).text();
-  return JSON.parse(text);
+  return {etag: res.headers.get("ETag"), data: JSON.parse(text)};
 }
 ```
 
@@ -268,12 +268,17 @@ def shard(site_id, etag=None):
     req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req) as r:
-            return json.loads(gzip.decompress(r.read()))
+            return {
+                "etag": r.headers.get("ETag"),
+                "data": json.loads(gzip.decompress(r.read())),
+            }
     except urllib.error.HTTPError as e:
         if e.code == 304:
             return None
         raise
 ```
+
+Both helpers return `{etag, data}`: keep `etag` and send it as `If-None-Match` next time. A `304` returns `null`; keep the cached copy then.
 
 Do not set `Accept-Encoding` by hand in a browser (it is a forbidden header); `DecompressionStream` handles the gzip body because the response has no `Content-Encoding`.
 
