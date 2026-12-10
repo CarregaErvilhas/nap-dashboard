@@ -1642,7 +1642,7 @@
     // remove the card being pressed. The timer applies it right after.
     function left() { if (!timer && S.length) sayCount(true); }
     $('q').addEventListener('input', function () { $('postoMiss').hidden = true; clearTimeout(timer); clearTimeout(sayT); timer = setTimeout(applyQuery, 180); });
-    $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') typed(); });
+    $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) typed(); });
     $('q').addEventListener('blur', left);
     document.querySelectorAll('[data-f]').forEach(function (b) {
       b.addEventListener('click', function () { var k = b.getAttribute('data-f'); F[k] = !F[k]; b.setAttribute('aria-pressed', String(F[k])); filter(); });
