@@ -55,7 +55,7 @@ curl -sS https://proximacentauri.ocarroeletrico.com/data/sites/07.json.gz \
 | `changes.json` | 1 hour | 6 hours (`to`) |
 | shards | 1 hour | 6 hours (`until`) |
 
-- There is no SLA. A failed refresh keeps the last good model. The hourly publish is less atomic: shards are uploaded one by one and `changes.json` separately, and one artifact can be published while the other is skipped. After a partial failure you can have old and new shards at once. Compare `changes.json`'s `to` with each shard's `until` before combining them, keep the last good copy per file, and serve it when a fetch fails.
+- There is no SLA. A failed refresh keeps the last good model. The hourly publish is less atomic: shards are uploaded one by one and `changes.json` separately, and one artifact can be published while the other is skipped. After a partial failure you can have old and new shards at once. `changes.json`'s `to` and a shard's `until` are windows, not publication generations: a rerun can rebuild recent cells without advancing `until`. To detect a mixed set, compare the shards' `generatedAt` values (all shards of one run share one); keep the last coherent set and serve it when a fetch fails.
 - Retry network errors and 5xx with backoff; do not hammer. `404` means the path does not exist (for a shard: that shard has no published history file).
 - `chargers.json` can be ~17 MB plain. Read it in a streaming or bounded way; the shards are small individually.
 - A successful HTTP response is not necessarily fresh: check `generatedAt`, `to` or `until` before trusting it.
@@ -125,7 +125,7 @@ Rules a consumer needs:
 - **Position can be OSM's too.** `lat`/`lon` are the linked OSM element's position; `napLat`/`napLon` keep the NAP's when they differ. `region`, `places` and `nearby` follow the OSM position.
 - **Tariffs are raw OPC tariffs, without VAT.** `opc` has the plans (`REGULAR`, `AD_HOC_PAYMENT`, …) with components such as `flat`, `energy` and `time` (tiers with `eur`, `from`, `to`). They are not a final price. Never add or average different kinds of price; the Portuguese NAP prices are all without VAT and VAT differs by region.
 - **No live status.** The model deliberately has no availability or charging state. For status read the NAP dynamic feed (or the AmpereArchive this project uses); for the history use `changes.json` and the shards.
-- **Photos are not copied.** Each `photos[]` entry has `src`, `credit`, `license`, `page` and `map`. The images are CC BY-SA 4.0 (or the photo's own licence): show the attribution next to the image and link the page.
+- **Photos are not copied.** Each `photos[]` entry has `src`; the metadata (`credit`, `license`, `page`, `map`, `published`) is optional and missing values are dropped, so do not reject a photo for lacking them. The images are CC BY-SA 4.0 (or the photo's own licence): if `license` is absent, use CC BY-SA 4.0; show `credit` when present; link `page` (or `map`) only when present and https.
 - **Locations are two levels.** `stationAreas` groups sites at one station area, `hubs` groups units at a named place. A site carries `stationArea` / `hub` ids when it belongs to one. Read [network-model.md](network-model.md) for the full rules.
 
 The complete field reference is [network-model.md](network-model.md). It is long on purpose: read it once before relying on a field.
@@ -156,7 +156,7 @@ A net summary of the last 24 hours, not an event log:
 }
 ```
 
-- `from`/`to` is the window; `gap_min` is missing time inside it, `status_reads` the number of status reads behind it.
+- `from`/`to` is the window; `gap_min` sums only missing-time intervals longer than 15 minutes, so `0` does not prove uninterrupted coverage; `status_reads` is the number of status reads behind it.
 - Every list is net per site or socket: a socket that went down and came back inside the window is not listed.
 - `sites_added`/`sites_removed`/`points_added`/`points_removed` are aggregates: `n` is the number of sockets and `kw` the largest power among them, not one entry per socket.
 - `fees` compares the first snapshot plus events before the window with the end of the window; `from`/`to` are lists of tariff components.
