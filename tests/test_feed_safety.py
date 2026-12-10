@@ -1,0 +1,66 @@
+"""Third-party text in the public reports stays text (md_safe), and
+third-party files have a size limit (feed_safe)."""
+import gzip
+import json
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
+
+import archive_status  # noqa: E402
+from feed_safe import TooBig, gunzip_capped, load_json  # noqa: E402
+from md_safe import md_cell, md_code  # noqa: E402
+
+
+class MdSafe(unittest.TestCase):
+    def test_cell_keeps_links_and_columns_as_text(self):
+        s = md_cell('[x](https://example.invalid) | <b>*y*</b>\n# z')
+        self.assertNotIn('](', s.replace('\\]', ''))
+        self.assertNotIn(' | ', s.replace('\\|', ''))
+        self.assertNotIn('\n', s)
+        self.assertEqual(md_cell(None), '—')
+        self.assertEqual(md_cell('abcdef', limit=3), 'abc')
+
+    def test_code_cannot_close_its_backticks(self):
+        self.assertEqual(md_code('PT`EVO|1‮'), 'PTEVO/1')
+        self.assertEqual(md_code(''), '—')
+
+
+class FeedSafe(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+
+    def write(self, name, data):
+        path = os.path.join(self.dir, name)
+        with open(path, 'wb') as fh:
+            fh.write(data)
+        return path
+
+    def test_load_json_refuses_a_file_past_the_limit(self):
+        path = self.write('big.json', json.dumps({'x': 'y' * 1000}).encode())
+        self.assertEqual(load_json(path)['x'], 'y' * 1000)
+        with self.assertRaises(ValueError):
+            load_json(path, max_bytes=100)
+
+    def test_gunzip_stops_at_the_limit(self):
+        bomb = gzip.compress(b'0' * (10 * 1024 * 1024))
+        with self.assertRaises(TooBig):
+            gunzip_capped(bomb, 1024 * 1024)
+        self.assertEqual(gunzip_capped(gzip.compress(b'abc'), 10), b'abc')
+
+    def test_archive_status_load_uses_the_limits(self):
+        path = self.write('status.json.gz', gzip.compress(json.dumps({'points': {}}).encode()))
+        self.assertEqual(archive_status.load(path), {'points': {}})
+        old = archive_status.MAX_JSON
+        archive_status.MAX_JSON = 4
+        try:
+            with self.assertRaises(ValueError):
+                archive_status.load(path)
+        finally:
+            archive_status.MAX_JSON = old
+
+
+if __name__ == '__main__':
+    unittest.main()

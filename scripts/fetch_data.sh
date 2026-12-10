@@ -41,10 +41,14 @@ check_content() {
   esac
 }
 
+# Largest download: the NAP static XML is ~190 MB. Far past that is not a
+# real file, and curl stops instead of filling the runner's disk.
+MAX_DOWNLOAD=$((1024 * 1024 * 1024))
+
 fetch() {
   local url="$1" dest="$2" expect="$3"
   shift 3
-  curl -fsSL --retry 2 "$@" "$url" -o "${dest}.download"
+  curl -fsSL --retry 2 --max-filesize "${MAX_DOWNLOAD:-1073741824}" "$@" "$url" -o "${dest}.download"
   if [ ! -s "${dest}.download" ]; then
     echo "erro: download vazio para ${dest} ($url)" >&2
     rm -f "${dest}.download"
@@ -71,7 +75,7 @@ fetch_cached() {
   fi
   rm -f "${dest}.download"
   # ${cond[@]+...}: an empty array trips `set -u` on the bash 3.2 of macOS.
-  code=$(curl -fsSL --retry 2 ${cond[@]+"${cond[@]}"} -D "$headers" -w '%{http_code}' \
+  code=$(curl -fsSL --retry 2 --max-filesize "${MAX_DOWNLOAD:-1073741824}" ${cond[@]+"${cond[@]}"} -D "$headers" -w '%{http_code}' \
     "$url" -o "${dest}.download")
   if [ "$code" = 304 ] && [ "${#cond[@]}" -gt 0 ]; then
     echo "${dest}: 304, a origem não mudou; fica a cópia local"

@@ -38,8 +38,10 @@ Stdlib only, so the fetch step does not depend on the pipeline's deps.
 """
 import csv
 import json
+import math
 import re
 import sys
+from feed_safe import MB, load_json
 
 TARIFFS = 'data/mobie_tariffs.json'
 STATIONS = 'data/mobie_stations.json'
@@ -55,6 +57,10 @@ POWER_CLASS = {'normal': 'Normal', 'semiFast': 'Semirrápido', 'fast': 'Rápido'
 CONNECTOR = {'Mennekes': 'MENNEKES', 'CCS': 'CCS', 'CHAdeMO': 'CHADEMO',
              'Industrial': 'INDUSTRIAL'}
 SITE_CODE = re.compile(r'[A-Z]{3}-\d{5}')
+
+
+def _number(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
 
 def num(x):
@@ -120,11 +126,13 @@ def socket_index(stations):
 
 def main():
     try:
-        tariffs = json.load(open(TARIFFS, encoding='utf-8'))
-        stations = json.load(open(STATIONS, encoding='utf-8'))['stations']
-    except (OSError, ValueError, KeyError) as e:
+        tariffs = load_json(TARIFFS, 64 * MB)
+        stations = load_json(STATIONS, 64 * MB)['stations']
+        sets = tariffs['sets']
+        if not isinstance(sets, list) or not isinstance(tariffs['stations'], dict) or not isinstance(stations, list):
+            raise ValueError('forma inesperada (sets/stations)')
+    except (OSError, ValueError, KeyError, TypeError) as e:
         sys.exit(f'erro: {TARIFFS}/{STATIONS} ilegíveis: {e}')
-    sets = tariffs['sets']
     exact, loose = socket_index(stations)
 
     rows, unmatched = [], 0
@@ -150,8 +158,13 @@ def main():
                 # socket's power: left empty rather than published as if it were.
                 'POTENCIA_TOMADA': '',
             }
+            # Um índice que não existe, ou um preço que não é número: essa
+            # tomada fica sem linhas, o resto do ficheiro segue.
+            if not isinstance(set_i, int) or not 0 <= set_i < len(sets) or not isinstance(sets[set_i], list):
+                continue
             for c in sets[set_i]:
-                if c.get('unit') not in UNIT or c.get('price') is None:
+                if (not isinstance(c, dict) or c.get('unit') not in UNIT or not _number(c.get('price'))
+                        or any(c.get(k) is not None and not _number(c[k]) for k in ('after', 'until'))):
                     continue
                 rows.append({**base,
                              'TIPO_TARIFARIO': PLAN.get(c.get('plan'), ''),

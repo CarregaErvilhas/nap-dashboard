@@ -34,6 +34,7 @@ import re
 import sys
 
 import osm_places
+from md_safe import md_code
 
 TODOS = 'data/umap_cache/todos.json'
 PLACES = 'data/umap_cache/places.json'
@@ -456,7 +457,7 @@ def findings_md(result, by_id, path=FINDINGS):
     """O item 15 do errors.md: as áreas cujo `ref` e os nós lá dentro
     discordam, e os postos em duas áreas. Para a comunidade do OSM."""
     f = result['findings']
-    code = lambda sid: (by_id.get(sid) or {}).get('code') or sid
+    code = lambda sid: md_code((by_id.get(sid) or {}).get('code') or sid)
     lines = ['## 15. Estações de carregamento do OSM: `ref` e geometria em desacordo', '',
              'Cada área `amenity=charging_station` do OpenStreetMap agrupa os seus postos de duas '
              'maneiras: pelo `ref` da área (a lista dos códigos) e pelos nós `man_made=charge_point` '
@@ -471,15 +472,15 @@ def findings_md(result, by_id, path=FINDINGS):
                   '| área OSM | no `ref`, sem nó dentro | nó dentro, fora do `ref` | nó dentro, código que o NAP não tem |',
                   '|---|---|---|---|']
         for a in sorted(f['areas'], key=lambda a: a['element']):
-            lines.append(f'| `{a["element"]}` | {", ".join(f"`{code(s)}`" for s in a["missing"]) or "—"} '
+            lines.append(f'| `{md_code(a["element"])}` | {", ".join(f"`{code(s)}`" for s in a["missing"]) or "—"} '
                          f'| {", ".join(f"`{code(s)}`" for s in a["extra"]) or "—"} '
-                         f'| {", ".join(f"`{c}`" for c in a["unknown"]) or "—"} |')
+                         f'| {", ".join(f"`{md_code(c)}`" for c in a["unknown"]) or "—"} |')
         lines.append('')
     if f['overlaps']:
         lines += [f'**{len(f["overlaps"])} postos em duas áreas** (fica na que o tem no `ref`, senão na mais pequena):', '',
                   '| posto | também dentro de |', '|---|---|']
         for sid, aid in f['overlaps']:
-            lines.append(f'| `{code(sid)}` | `way/{aid[5:]}` |')
+            lines.append(f'| `{code(sid)}` | `way/{md_code(aid[5:])}` |')
         lines.append('')
     with open(path, 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(lines))

@@ -40,6 +40,8 @@ import sys
 
 import numpy as np
 import pandas as pd
+from md_safe import md_code
+from feed_safe import load_json
 
 DUMP = 'data/umap_cache/todos.json'
 OUT = 'data/osm_planned.csv'
@@ -137,7 +139,7 @@ def conns_of(tags):
 
 
 def load():
-    els = json.load(open(DUMP))['elements']
+    els = load_json(DUMP)['elements']
     nodes = {e['id']: (e['lat'], e['lon']) for e in els if e['type'] == 'node' and 'lat' in e}
     items = []
     for e in els:
@@ -268,13 +270,13 @@ def operating_findings_md(rows, path=FINDINGS_OPERATING):
               'Saíram do NAP ou nunca lá entraram; ou o código no OSM está errado.', '']
     if coded:
         lines += ['| código | elemento OSM | operador | acesso |', '|---|---|---|---|']
-        lines += [f'| {", ".join(f"`{c}`" for c in r["codes"])} | `{r["osm"]["element"]}` | {cell(r.get("operator"))} '
+        lines += [f'| {", ".join(f"`{md_code(c)}`" for c in r["codes"])} | `{md_code(r["osm"]["element"])}` | {cell(r.get("operator"))} '
                   f'| {cell(r.get("access"))} |' for r in coded]
         lines.append('')
     lines += [f'### 16b. Públicos, sem código ({len(public)})', '']
     if public:
         lines += ['| elemento OSM | nome | operador | concelho |', '|---|---|---|---|']
-        lines += [f'| `{r["osm"]["element"]}` | {cell(r.get("name"))} | {cell(r.get("operator"))} | {cell(r.get("city"))} |'
+        lines += [f'| `{md_code(r["osm"]["element"])}` | {cell(r.get("name"))} | {cell(r.get("operator"))} | {cell(r.get("city"))} |'
                   for r in public]
         lines.append('')
     with open(path + '.tmp', 'w', encoding='utf-8') as fh:

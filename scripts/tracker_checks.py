@@ -48,6 +48,7 @@ import sys
 from collections import Counter, defaultdict
 
 import pandas as pd
+from md_safe import md_cell, md_code
 
 REGISTRY_CSV = 'data/opc_registry_authority.csv'
 ERRORS_CSV = 'data/tracker_errors.csv'
@@ -253,8 +254,7 @@ def main():
         L.append('| ' + ' | '.join(['severidade', 'identificador', 'evidência']) + ' |')
         L.append('|---|---|---|')
         for r in rows[:40]:
-            det = str(r['detail']).replace('|', '\\|')
-            L.append(f'| {r["severity"]} | `{r["entity"]}` | {det} |')
+            L.append(f'| {md_cell(r["severity"])} | `{md_code(r["entity"])}` | {md_cell(r["detail"])} |')
         if len(rows) > 40:
             L.append(f'\n_(+{len(rows) - 40} linhas em `{OUT_CSV}`)_')
         L.append('')

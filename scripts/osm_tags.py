@@ -10,6 +10,7 @@ import math
 import re
 import urllib.parse
 from collections import Counter
+from feed_safe import load_json
 
 # --- OpenStreetMap ------------------------------------------------------------
 # O dump Overpass do autor do mapa "Postos de Carregamento v2.1" (ver
@@ -333,7 +334,7 @@ def osm_by_code(sites_by_code, dump=OSM_DUMP, evse_to_code=None, far_ok=None):
     `pos` é a posição do elemento escolhido para o link, quando é só deste
     local (um "A;B;C" é de vários e não é posição de nenhum)."""
     try:
-        els = json.load(open(dump))['elements']
+        els = load_json(dump)['elements']
     except (OSError, ValueError, KeyError) as e:
         print(f'aviso: sem dados OSM ({dump}: {e}); os locais saem sem `osm`')
         return {}
