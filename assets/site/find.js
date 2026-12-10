@@ -1626,9 +1626,12 @@
     var timer = 0;
     function applyQuery() { clearTimeout(timer); timer = 0; F.q = $('q').value; syncUrl(F.q); filter(); }
     function typed() { if (timer) applyQuery(); if (S.length) sayCount(true); }
+    // Leaving the box does not apply a pending query: redrawing the list here would
+    // remove the card being pressed. The timer applies it right after.
+    function left() { if (!timer && S.length) sayCount(true); }
     $('q').addEventListener('input', function () { $('postoMiss').hidden = true; clearTimeout(timer); clearTimeout(sayT); timer = setTimeout(applyQuery, 180); });
     $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') typed(); });
-    $('q').addEventListener('blur', typed);
+    $('q').addEventListener('blur', left);
     document.querySelectorAll('[data-f]').forEach(function (b) {
       b.addEventListener('click', function () { var k = b.getAttribute('data-f'); F[k] = !F[k]; b.setAttribute('aria-pressed', String(F[k])); filter(); });
     });

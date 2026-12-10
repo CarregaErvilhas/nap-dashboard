@@ -300,7 +300,8 @@ def render(data, outdir='site', archive_url=None):
             shutil.copyfile(src, os.path.join(outdir, rel))
     # common.js writes the date in the page's language; the day alone is the no-script text.
     iso = html_esc.escape(str(data.get('snapshot', '')))
-    snap = f'<time datetime="{iso}" title="{iso}">{iso[:10]}</time>'
+    # Without a publication time the snapshot is a sentence, shown whole.
+    snap = f'<time datetime="{iso}" title="{iso}">{iso[:10]}</time>' if re.match(r'\d{4}-\d{2}-\d{2}T', iso) else iso
 
     def _apply_chrome(tmpl, page):
         for part in ('head', 'header', 'footer'):
