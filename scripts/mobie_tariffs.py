@@ -65,7 +65,7 @@ def _number(x):
         return False
     try:
         return math.isfinite(float(x))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return False
 
 
@@ -177,16 +177,17 @@ def main():
                              'TIPO_TARIFA': UNIT[c['unit']][0],
                              'TARIFA': tarifa(c)})
 
-    with open(OUT, 'w', newline='', encoding='utf-8') as fh:
-        w = csv.DictWriter(fh, fieldnames=COLS, delimiter=';')
-        w.writeheader()
-        w.writerows(rows)
     n_sock = sum(len(v) for v in tariffs['stations'].values())
     print(f"mobie_tariffs: {len(rows)} linhas, {len(tariffs['stations'])} locais, "
           f"{n_sock} tomadas ({unmatched} sem posto em stations.json); "
           f"fonte {tariffs.get('source', {}).get('fetchedAt', '?')}")
+    # Antes de abrir o OUT: um ficheiro sem nada convertido não substitui o anterior.
     if not rows:
         sys.exit('erro: nenhuma tarifa convertida')
+    with open(OUT, 'w', newline='', encoding='utf-8') as fh:
+        w = csv.DictWriter(fh, fieldnames=COLS, delimiter=';')
+        w.writeheader()
+        w.writerows(rows)
     return 0
 
 

@@ -65,6 +65,7 @@ class FeedSafe(unittest.TestCase):
             gunzip_capped(gzip.compress(b'{"a": 1}')[:-8], 100)
         with self.assertRaises(ValueError):
             gunzip_capped(gzip.compress(b'') * 65, 100)
+        self.assertEqual(gunzip_capped(gzip.compress(b'{}') + b'\0' * 8, 100), b'{}')
 
     def test_archive_status_load_uses_the_limits(self):
         path = self.write('status.json.gz', gzip.compress(json.dumps({'points': {}}).encode()))
@@ -76,6 +77,17 @@ class FeedSafe(unittest.TestCase):
                 archive_status.load(path)
         finally:
             archive_status.MAX_JSON = old
+
+
+
+class MobieNumbers(unittest.TestCase):
+    def test_number_refuses_what_float_cannot_hold(self):
+        import mobie_tariffs as mt
+        self.assertTrue(mt._number('0.25'))
+        self.assertTrue(mt._number(10 ** 300))
+        self.assertFalse(mt._number(10 ** 400))
+        self.assertFalse(mt._number('nan'))
+        self.assertFalse(mt._number(True))
 
 
 if __name__ == '__main__':

@@ -35,7 +35,8 @@ def gunzip_capped(raw, max_bytes):
             raise TooBig(f'gzip expands past {max_bytes} bytes')
         if not d.eof:
             raise ValueError('gzip file is truncated')
-        raw = d.unused_data
+        # gzip -c, tar and some servers pad the end with zero bytes.
+        raw = d.unused_data.lstrip(b'\0')
         if not raw:
             return bytes(out)
     # Each member copies the rest of the input: thousands of tiny members
