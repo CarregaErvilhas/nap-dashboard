@@ -134,8 +134,13 @@ esac
 # JSON files (its map's "Exportar CSV" joins them in the browser);
 # mobie_tariffs.py rebuilds data/mobie_tarifas.csv in the old layout from them.
 # Not in the new source: NIVELTENSAO (BTN/BTE/MT) and PARKING_TIME.
-fetch "https://data.mobie.pt/data/tariffs.json" data/mobie_tariffs.json json:sets
-fetch "https://data.mobie.pt/data/stations.json" data/mobie_stations.json json:stations
+# The two files are one generation: both download and pass the check before
+# either replaces the copy in data/, so the converter never pairs a new file
+# with an old one.
+fetch "https://data.mobie.pt/data/tariffs.json" data/mobie_tariffs.json.new json:sets
+fetch "https://data.mobie.pt/data/stations.json" data/mobie_stations.json.new json:stations
+mv data/mobie_tariffs.json.new data/mobie_tariffs.json
+mv data/mobie_stations.json.new data/mobie_stations.json
 python3 scripts/mobie_tariffs.py
 
 # DGEG — registered OPC list (HTML table)
