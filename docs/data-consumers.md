@@ -55,7 +55,7 @@ curl -sS https://proximacentauri.ocarroeletrico.com/data/sites/07.json.gz \
 | `changes.json` | 1 hour | 6 hours (`to`) |
 | shards | 1 hour | 6 hours (`until`) |
 
-- There is no SLA. A failed hourly job publishes nothing: the previous file stays. A failed refresh keeps the last good model. Always keep the last good copy and serve it when a fetch fails.
+- There is no SLA. A failed refresh keeps the last good model. The hourly publish is less atomic: shards are uploaded one by one and `changes.json` separately, and one artifact can be published while the other is skipped. After a partial failure you can have old and new shards at once. Compare `changes.json`'s `to` with each shard's `until` before combining them, keep the last good copy per file, and serve it when a fetch fails.
 - Retry network errors and 5xx with backoff; do not hammer. `404` means the path does not exist (for a shard: that shard has no published history file).
 - `chargers.json` can be ~17 MB plain. Read it in a streaming or bounded way; the shards are small individually.
 - A successful HTTP response is not necessarily fresh: check `generatedAt`, `to` or `until` before trusting it.
