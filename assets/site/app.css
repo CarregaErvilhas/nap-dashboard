@@ -157,8 +157,12 @@ details.ms input[type="checkbox"] { width: 20px; height: 20px; flex: none; }
 /* minmax(0, 1fr): sem isto a coluna toma a largura do conteúdo (tabela de tomadas, gráficos)
    e o detalhe passa da largura do telemóvel. */
 .findlayout { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 980px) { .viewswitch, #mToList { display: none; } .findlayout { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: start; }
+@media (min-width: 980px) { .viewswitch, #mToList, #startMap { display: none; } .findlayout { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: start; }
   .findlayout > .mapbox { position: sticky; top: 76px; display: block !important; } .findlayout > .results { display: block !important; } }
+.start { display: grid; gap: 10px; margin-bottom: 12px; }
+.start[hidden], .sites[hidden] { display: none; }
+.start .btn { min-height: 56px; font-size: var(--step-1); justify-content: center; }
+.start .linkbtn { justify-self: center; min-height: 44px; }
 .results > h2 { font-size: var(--step-1); margin: 0 0 4px; }
 .count { font-weight: 700; margin: 0 0 10px; }
 .sites { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }

@@ -19,7 +19,7 @@
     loadRetryMsg: 'Não foi possível carregar os dados. Verifica a ligação e tenta de novo.', retry: 'Tentar de novo',
     reset: 'Limpar filtros', resetN: 'Limpar filtros ({n})', useArea: 'Pesquisar nesta área',
     mapSheetAria: 'Resumo do posto selecionado', seeDetail: 'Ver detalhe', closeSheet: 'Fechar resumo',
-    techMeta: 'Ficha técnica e notas', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos', resultsH: 'Resultados', mToList: 'Ver em lista',
+    techMeta: 'Ficha técnica e notas', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos', resultsH: 'Resultados', mToList: 'Ver em lista', startMap: 'Ver no mapa', startCode: 'Procurar por código', startAll: 'Ver a lista completa',
     zIn: 'Aproximar', zOut: 'Afastar', mDetail: 'Mapa detalhado', mWide: 'Expandir mapa', mLoading: 'A carregar o mapa detalhado…', mFail: 'Não foi possível abrir o mapa detalhado. Fica o mapa simples.',
     mGrid: 'Rede elétrica', grNone: 'A camada da rede elétrica ainda não está disponível. Fica o mapa detalhado.',
     grNote: 'Rede elétrica do OpenStreetMap, por tensão: está incompleta, sobretudo na média e na baixa tensão. Toca numa subestação ou numa linha para ver o que o OpenStreetMap sabe dela. Tracejado: cabo subterrâneo.',
@@ -103,7 +103,7 @@
     loadRetryMsg: 'Could not load the data. Check your connection and try again.', retry: 'Try again',
     reset: 'Clear filters', resetN: 'Clear filters ({n})', useArea: 'Search this area',
     mapSheetAria: 'Selected charger summary', seeDetail: 'View detail', closeSheet: 'Close summary',
-    techMeta: 'Technical details and notes', view: 'View', vList: 'List', vMap: 'Map', showMore: 'Show more', mapH: 'Charger map', resultsH: 'Results', mToList: 'View as list',
+    techMeta: 'Technical details and notes', view: 'View', vList: 'List', vMap: 'Map', showMore: 'Show more', mapH: 'Charger map', resultsH: 'Results', mToList: 'View as list', startMap: 'View the map', startCode: 'Search by code', startAll: 'See the full list',
     zIn: 'Zoom in', zOut: 'Zoom out', mDetail: 'Detailed map', mWide: 'Expand map', mLoading: 'Loading the detailed map…', mFail: 'Could not open the detailed map. The simple map stays.',
     mGrid: 'Power grid', grNone: 'The power grid layer is not available yet. The detailed map stays.',
     grNote: 'OpenStreetMap’s power grid, by voltage: it is incomplete, above all at medium and low voltage. Tap a substation or a line to see what OpenStreetMap knows about it. Dashed: underground cable.',
@@ -185,6 +185,9 @@
   // Motorway stops (paragens.js): by id, and the sites by their NAP id.
   var STOPS = {}, byId = {}, SL = window.NAP_STOPS;
   var here = null, mapArea = false, sheetState = null, shown = PAGE, result = [], listed = [], openExt = null, liveRes = null, dirty = false, opGroup = {};
+  // With nothing searched the list gives way to three ways in; once cards have
+  // been asked for (or opened) they stay, until «Limpar filtros».
+  var showAll = false;
   var $ = function (id) { return document.getElementById(id); };
   // <operator-names> scripts/operator_names.py runs this block as it is: keep it free of the DOM.
   var norm = function (s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
@@ -1105,11 +1108,14 @@
     $('emptyReset').hidden = n > 0 || !filterCount();
     if ($('useArea')) $('useArea').hidden = !(dirty && here && !mapArea);
     updateReset();
+    if (openExt || openLoc || dirty) showAll = true;
+    var start = !showAll && !filterCount();
+    $('start').hidden = !start; $('sites').hidden = start;
     var ul = N.clear($('sites')), its = items(listed);
     // An open location stays listed when the list is redone (live status, filters).
     if (openLoc) { var oi = its.findIndex(function (x) { return x.loc === openLoc; }); if (oi >= shown && oi < shown + 3 * PAGE) shown = oi + 1; }
     its.slice(0, shown).forEach(function (x) { ul.appendChild(x.loc ? locCard(x) : card(x)); });
-    $('moreBtn').hidden = shown >= its.length;
+    $('moreBtn').hidden = start || shown >= its.length;
     drawMap();
     syncSheet();
     syncOpen();
@@ -1642,7 +1648,7 @@
     if ($('useArea')) $('useArea').addEventListener('click', function () { mapArea = true; $('useArea').hidden = true; shown = PAGE; render(); });
     $('allRes').addEventListener('click', function () { dirty = false; mapArea = false; if ($('useArea')) $('useArea').hidden = true; shown = PAGE; render(); });
     $('reset').addEventListener('click', function () {
-      F = fresh(); here = null; mapArea = false; dirty = false; view = VIEWS.mainland.slice(); $('postoMiss').hidden = true;
+      F = fresh(); here = null; mapArea = false; dirty = false; showAll = false; openExt = openLoc = null; view = VIEWS.mainland.slice(); $('postoMiss').hidden = true;
       hideSheet();
       if ($('useArea')) $('useArea').hidden = true;
       if ($('geoStatus')) { $('geoStatus').hidden = true; $('geoStatus').textContent = ''; }
@@ -1650,6 +1656,10 @@
       document.querySelectorAll('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!F[b.getAttribute('data-f')])); });
       $('near').setAttribute('aria-pressed', 'false'); filter();
     });
+    $('startNear').addEventListener('click', function () { $('near').click(); });
+    $('startMap').addEventListener('click', function () { setView('map'); $('mapbox').scrollIntoView({ block: 'start' }); $('mToList').focus({ preventScroll: true }); });
+    $('startCode').addEventListener('click', function () { $('q').scrollIntoView({ block: 'center' }); $('q').focus({ preventScroll: true }); });
+    $('startAll').addEventListener('click', function () { showAll = true; render(); var first = document.querySelector('#sites button'); if (first) first.focus(); });
     $('emptyReset').addEventListener('click', function () { $('reset').click(); $('q').focus(); });
     $('near').addEventListener('click', function () {
       var gs = $('geoStatus');
@@ -1673,7 +1683,8 @@
     $('vList').addEventListener('click', function () { setView('list'); });
     // The marks on the map answer only to a pointer: the keyboard goes on to the list.
     $('mToList').addEventListener('click', function () {
-      setView('list');
+      showAll = true;
+      setView('list'); render();
       var first = (openExt && document.querySelector('#sites .site[data-ext="' + cssId(openExt) + '"] button')) || document.querySelector('#sites .site.sel button') || document.querySelector('#sites button');
       (first || $('resultsH')).focus();
     });
