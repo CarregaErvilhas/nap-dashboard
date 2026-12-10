@@ -1657,6 +1657,8 @@
       $('q').value = ''; syncUrl(''); options();
       document.querySelectorAll('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!F[b.getAttribute('data-f')])); });
       $('near').setAttribute('aria-pressed', 'false'); filter();
+      // The detailed map follows with a camera fit, which reports itself as a move: not one of the user's.
+      clearTimeout(vt); dirty = false;
     });
     $('startNear').addEventListener('click', function () { $('near').click(); });
     $('startMap').addEventListener('click', function () { setView('map'); $('mapbox').scrollIntoView({ block: 'start' }); $('mToList').focus({ preventScroll: true }); });
