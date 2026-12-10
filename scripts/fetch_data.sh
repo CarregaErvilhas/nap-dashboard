@@ -34,17 +34,24 @@ check_content() {
   case "$expect" in
     xml)        head -c 100 "$file" | grep -q '<?xml' ;;
     csv:*)      head -n 1 "$file" | grep -qF "${expect#csv:}" ;;
-    json:*)     python3 -c 'import json,sys; sys.exit(0 if sys.argv[2] in json.load(open(sys.argv[1])) else 1)' "$file" "${expect#json:}" 2>/dev/null ;;
+    # The same 64 MiB cap mobie_tariffs.py reads them with: a bigger file is
+    # refused here, before it is installed beside the old CSV.
+    json:*)     [ "$(wc -c < "$file")" -le $((64 * 1024 * 1024)) ] &&
+                python3 -c 'import json,sys; sys.exit(0 if sys.argv[2] in json.load(open(sys.argv[1])) else 1)' "$file" "${expect#json:}" 2>/dev/null ;;
     html-table) grep -qi '<table' "$file" ;;
     archive-status) python3 scripts/archive_status.py --check "$file" --max-age-min "$ARCHIVE_MAX_AGE_MIN" >&2 ;;
     *) echo "erro interno: expect desconhecido '$expect'" >&2; return 1 ;;
   esac
 }
 
+# Largest download: the NAP static XML is ~190 MB. Far past that is not a
+# real file, and curl stops instead of filling the runner's disk.
+MAX_DOWNLOAD=$((1024 * 1024 * 1024))
+
 fetch() {
   local url="$1" dest="$2" expect="$3"
   shift 3
-  curl -fsSL --retry 2 "$@" "$url" -o "${dest}.download"
+  curl -fsSL --retry 2 --max-filesize "${MAX_DOWNLOAD:-1073741824}" "$@" "$url" -o "${dest}.download"
   if [ ! -s "${dest}.download" ]; then
     echo "erro: download vazio para ${dest} ($url)" >&2
     rm -f "${dest}.download"
@@ -71,7 +78,7 @@ fetch_cached() {
   fi
   rm -f "${dest}.download"
   # ${cond[@]+...}: an empty array trips `set -u` on the bash 3.2 of macOS.
-  code=$(curl -fsSL --retry 2 ${cond[@]+"${cond[@]}"} -D "$headers" -w '%{http_code}' \
+  code=$(curl -fsSL --retry 2 --max-filesize "${MAX_DOWNLOAD:-1073741824}" ${cond[@]+"${cond[@]}"} -D "$headers" -w '%{http_code}' \
     "$url" -o "${dest}.download")
   if [ "$code" = 304 ] && [ "${#cond[@]}" -gt 0 ]; then
     echo "${dest}: 304, a origem não mudou; fica a cópia local"
@@ -127,8 +134,13 @@ esac
 # JSON files (its map's "Exportar CSV" joins them in the browser);
 # mobie_tariffs.py rebuilds data/mobie_tarifas.csv in the old layout from them.
 # Not in the new source: NIVELTENSAO (BTN/BTE/MT) and PARKING_TIME.
-fetch "https://data.mobie.pt/data/tariffs.json" data/mobie_tariffs.json json:sets
-fetch "https://data.mobie.pt/data/stations.json" data/mobie_stations.json json:stations
+# The two files are one generation: both download and pass the check before
+# either replaces the copy in data/, so the converter never pairs a new file
+# with an old one.
+fetch "https://data.mobie.pt/data/tariffs.json" data/mobie_tariffs.json.new json:sets
+fetch "https://data.mobie.pt/data/stations.json" data/mobie_stations.json.new json:stations
+mv data/mobie_tariffs.json.new data/mobie_tariffs.json
+mv data/mobie_stations.json.new data/mobie_stations.json
 python3 scripts/mobie_tariffs.py
 
 # DGEG — registered OPC list (HTML table)

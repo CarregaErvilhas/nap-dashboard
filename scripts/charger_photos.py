@@ -195,6 +195,24 @@ def kept(m):
     return out
 
 
+OOP_SITE = 'https://olhaoposto.ocarroeletrico.com/'
+
+
+def kept_oop(m):
+    """kept(), mais o que vale só para as fotos do olh'o'posto: `src` num dos
+    dois hosts dele, `page` no site dele e `map` no Panoramax dele. Um produtor
+    estragado (ou uma cópia antiga) não põe no site uma ligação para outro
+    lado. None quando a foto não fica."""
+    out = kept(m)
+    if not str(out.get('src', '')).startswith(OOP_THUMBS):
+        return None
+    if not str(out.get('page', OOP_SITE)).startswith(OOP_SITE):
+        out.pop('page')
+    if not str(out.get('map', PANORAMAX_OOP + '/')).startswith(PANORAMAX_OOP + '/'):
+        out.pop('map')
+    return out
+
+
 def olhaoposto():
     """'olhaoposto:<id do posto>' -> {src, credit, license, page, map, published}.
 
@@ -270,11 +288,13 @@ def main():
     index = {}
     for prefix, fetch in (('olhaoposto:', olhaoposto), ('olhaoposto-photo:', olhaoposto_others)):
         try:
-            index.update({r: kept(m) for r, m in fetch().items()})
+            index.update({r: k for r, m in fetch().items() if (k := kept_oop(m)) is not None})
         except Exception as e:  # noqa: BLE001 — um pedido em baixo não pára o outro
             print(f"aviso: olh'o'posto ({prefix}) falhou ({e})")
-            index.update({r: o for r, o in old.items()
-                          if r.startswith(prefix) and str(o.get('src', '')).startswith(OOP_THUMBS)})
+            # A cópia da última vez passa outra vez pelas mesmas regras: não
+            # se confia na validação de uma corrida antiga.
+            index.update({r: k for r, o in old.items()
+                          if r.startswith(prefix) and isinstance(o, dict) and (k := kept_oop(o)) is not None})
     index = {k: index[k] for k in sorted(index)}
     with open(INDEX, 'w', encoding='utf-8') as f:
         json.dump(index, f, ensure_ascii=False, indent=1)

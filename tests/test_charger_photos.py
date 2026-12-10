@@ -333,5 +333,18 @@ class SafeFetchTest(unittest.TestCase):
         self.assertEqual(cp.kept(m)['page'], m['page'])
 
 
+class KeptOop(unittest.TestCase):
+    def test_page_and_map_stay_on_the_olhaoposto_hosts(self):
+        m = {'src': cp.OOP_THUMBS[0] + 'X.jpg', 'page': 'https://evil.example/x', 'map': 'https://evil.example/m', 'credit': 'Ana'}
+        k = cp.kept_oop(m)
+        self.assertNotIn('page', k)
+        self.assertNotIn('map', k)
+        m.update(page=cp.OOP_SITE + 'p/1', map=cp.PANORAMAX_OOP + '/viewer?pic=1')
+        self.assertEqual(cp.kept_oop(m)['page'], cp.OOP_SITE + 'p/1')
+        self.assertEqual(cp.kept_oop(m)['map'], cp.PANORAMAX_OOP + '/viewer?pic=1')
+        self.assertIsNone(cp.kept_oop({'src': 'https://evil.example/t.jpg'}))
+
+
 if __name__ == '__main__':
     unittest.main()
+
