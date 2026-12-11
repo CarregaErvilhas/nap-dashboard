@@ -81,9 +81,11 @@ jobs:
   # Verde conta pelo job que faz o trabalho, não pela corrida: uma corrida
   # saltada aqui também fica verde, e um relatório com o publish verde mas o
   # publish_r2 ou o deploy vermelhos fica vermelho. Por isso lista as corridas
-  # acabadas (status=completed), não só as verdes. Dados: o job refresh;
-  # relatório: o job publish (o commit). A própria corrida ainda não acabou e
-  # a concorrência por grupo garante que a anterior do mesmo tipo já acabou.
+  # acabadas (status=completed), não só as verdes. Dados: os jobs refresh e
+  # publish_r2 (se o upload do modelo ao R2 falhou, a corrida não conta:
+  # repetir é o que se quer); relatório: o job publish (o commit). A própria
+  # corrida ainda não acabou e a concorrência por grupo garante que a anterior
+  # do mesmo tipo já acabou.
   # Uma falha da API não trava: corre.
   gate:
     runs-on: ubuntu-latest
@@ -104,10 +106,10 @@ jobs:
           now=$(date -u +%s); run=true
           if [ "$REPORT" = true ]; then
             # Segunda-feira 00:00 UTC desta semana.
-            title="Weekly report"; job=publish
+            title="Weekly report"; jobs="publish"
             since=$(( now - now % 86400 - ($(date -u -d "@$now" +%u) - 1) * 86400 ))
           else
-            title="Network data"; job=refresh; since=$(( now - 5 * 3600 ))
+            title="Network data"; jobs="refresh publish_r2"; since=$(( now - 5 * 3600 ))
           fi
           runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/runs?branch=main&status=completed&per_page=100" --jq \
             ".workflow_runs[] | select(.display_title == \"$title\"
@@ -117,9 +119,10 @@ jobs:
             started=$(date -u -d "$t" +%s)
             [ "$started" -ge "$since" ] || continue
             ok=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$rid/jobs?per_page=100" --jq \
-              "any(.jobs[]; .name == \"$job\" and .conclusion == \"success\")") || ok=""
+              "(\"$jobs\" | split(\" \")) as \$want
+                | (\$want - [.jobs[] | select(.conclusion == \"success\") | .name]) | length == 0") || ok=""
             if [ "$ok" = true ]; then
-              echo "::notice::$title: a corrida $rid fez o job $job há $(( (now - started) / 60 )) min; esta sai sem trabalho"
+              echo "::notice::$title: a corrida $rid fez os jobs $jobs há $(( (now - started) / 60 )) min; esta sai sem trabalho"
               run=false; break
             fi
           done <<< "$runs"
