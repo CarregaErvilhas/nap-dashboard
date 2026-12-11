@@ -126,17 +126,6 @@ def main():
             print(f'FAIL  data/archive_stats.json ilegível ({e})', file=sys.stderr)
             ok = False
 
-    # --- hubs com o mesmo nome a menos de 1 km (hubs.py): só avisa, nunca
-    # falha. Resolve-se no OSM ou no assets/hubs_manual.json. As duas faixas
-    # de uma autoestrada com o mesmo nome são o caso normal. ---
-    try:
-        with open('data/hubs_warnings.txt', encoding='utf-8') as f:
-            for line in f:
-                if line.strip():
-                    print(f'WARN  {line.strip()}')
-    except FileNotFoundError:
-        pass
-
     print()
     if ok:
         print('GUARD OK — dados plausíveis, pode commitar/deployar')

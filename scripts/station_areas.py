@@ -1,32 +1,30 @@
-"""Estações e hubs: agrupar os postos do NAP por sítio.
+"""Estações: agrupar os postos do NAP por sítio.
 
 As regras estão no Architecture, Docs/hubs.md (a cópia única do grupo); este
-script é a parte do nap-dashboard, o único que decide os dois níveis.
+script é a parte do nap-dashboard, o único que decide as estações.
 
-  - Estação (`EST-w…`): a área `amenity=charging_station` que os mapeadores do
-    OSM desenham à volta dos carregadores de um operador. Membros pelo `ref` da
-    área e pelos nós `man_made=charge_point` dentro do contorno. Só agrupa com
-    dois ou mais postos do NAP.
-  - Hub (`HUB-w…`): um lugar do OSM (centro comercial, área de serviço,
-    parque...) que contém duas ou mais unidades. Uma unidade é uma estação, ou
-    um posto que não está em nenhuma estação.
+Uma estação (`EST-w…`) é a área `amenity=charging_station` que os mapeadores
+do OSM desenham à volta dos carregadores de um operador. Membros pelo `ref` da
+área e pelos nós `man_made=charge_point` dentro do contorno. Só agrupa com dois
+ou mais postos do NAP. É o local dos seus postos; não há nível acima (os hubs,
+lugares do OSM com várias estações, saíram do modelo). O lugar do OSM onde a
+estação está continua a dar-lhe o nome.
 
 Importado pelo ohmigo_dataset.py, depois de as posições dos postos serem as do
-OSM: build() devolve as `stationAreas`, os `hubs` e, por posto, o `stationArea`
-e o `hub`. Lê o dump do Overpass (data/umap_cache/todos.json, do osm_umap.py),
-os contornos dos lugares (data/umap_cache/places.json, do osm_places.py) e as
-exceções à mão (assets/hubs_manual.json). Sem o dump ou sem os lugares,
-build() devolve None e o modelo sai sem as chaves: quem lê fica com o que
-tinha. Só estações, sem hubs, seria pior do que nada: o olh'o'posto e o ohmigo
-mudariam milhares de postos de local, e voltariam a mudá-los na corrida
-seguinte (e cada mudança gasta escritas da D1 do olh'o'posto).
+OSM: build() devolve as `stationAreas` e, por posto, o `stationArea`. Lê o dump
+do Overpass (data/umap_cache/todos.json, do osm_umap.py), os contornos dos
+lugares (data/umap_cache/places.json, do osm_places.py) e as exceções à mão
+(assets/station_areas_manual.json). Sem o dump ou sem os lugares, build()
+devolve None e o modelo sai sem a chave: quem lê fica com o que tinha. Sem os
+lugares as estações perderiam o nome do sítio numa corrida e voltariam a tê-lo
+na seguinte (e cada mudança gasta escritas da D1 do olh'o'posto).
 
 As discordâncias entre o `ref` de uma área e os nós dentro dela vão para
 data/station_area_findings.md (item 15 do errors.md), para a comunidade do
 OSM. Nunca se corrigem aqui.
 
 Uso à mão, sobre um modelo já publicado:
-    python scripts/hubs.py data/ohmigo_chargers.json
+    python scripts/station_areas.py data/ohmigo_chargers.json
 """
 import json
 import math
@@ -38,15 +36,8 @@ from md_safe import md_code
 
 TODOS = 'data/umap_cache/todos.json'
 PLACES = 'data/umap_cache/places.json'
-MANUAL = 'assets/hubs_manual.json'
+MANUAL = 'assets/station_areas_manual.json'
 FINDINGS = 'data/station_area_findings.md'
-
-# Uma unidade dentro de um lugar grande (campus, aeroporto) cujas unidades
-# fiquem a mais do que isto umas das outras passa para o lugar seguinte, mais
-# pequeno, quando o há.
-SPREAD_M = 300
-# Dois hubs com o mesmo nome a menos disto: o pipeline_guard.py avisa.
-SAME_NAME_M = 1000
 
 LIFECYCLE = ('', 'disused:', 'construction:')
 # A forma de um código MOBI.E (a mesma do osm_umap.CODE_RE).
@@ -63,11 +54,6 @@ def loc_id(level, element):
 
 def _xy(lat, lon, lat0):
     return (lon * 111320 * math.cos(math.radians(lat0)), lat * 110540)
-
-
-def metres(a, b):
-    """Distância (m) entre dois (lat, lon), à escala de um sítio."""
-    return math.dist(_xy(*a, a[0]), _xy(*b, a[0]))
 
 
 def centroid(ring):
@@ -124,7 +110,7 @@ class Lookup:
 
 
 def load_manual(path):
-    """{'names': {id: nome}, 'exclude': {id do local: {ids de postos}}}.
+    """{'names': {id: nome}, 'exclude': {id da estação: {ids de postos}}}.
     Cada entrada leva `source` e `checkedAt`; sem eles não conta."""
     try:
         with open(path, encoding='utf-8') as f:
@@ -232,25 +218,24 @@ def places_at(grid, pt):
 
 
 def build(sites, todos_path=TODOS, places_path=PLACES, manual_path=MANUAL, planned=None):
-    """{'stationAreas', 'hubs', 'of', 'findings', 'warnings'}, ou None sem o
-    dump ou sem os lugares.
+    """{'stationAreas', 'of', 'findings'}, ou None sem o dump ou sem os
+    lugares.
 
     `sites`: os postos do modelo (id, code, lat, lon, operator, name, address,
-    osm, points). `of`: {id do posto: {'stationArea': …, 'hub': …}}, só com o que
-    existe. `planned`: os postos em construção do modelo (OSM-…), que ficam
-    listados onde caem mas não contam para os dois postos nem para as duas
-    unidades."""
+    osm, points). `of`: {id do posto: {'stationArea': …}}, só dos que estão
+    numa estação. `planned`: os postos em construção do modelo (OSM-…), que
+    ficam listados na estação onde caem mas não contam para os dois postos."""
     try:
         with open(todos_path, encoding='utf-8') as f:
             els = json.load(f)['elements']
     except (OSError, ValueError, KeyError) as e:
-        print(f'aviso: sem estações nem hubs ({todos_path}: {e})')
+        print(f'aviso: sem estações ({todos_path}: {e})')
         return None
     try:
         with open(places_path, encoding='utf-8') as f:
             places = json.load(f)['places']
     except (OSError, ValueError, KeyError) as e:
-        print(f'aviso: sem estações nem hubs, por faltarem os lugares do OSM ({places_path}: {e})')
+        print(f'aviso: sem estações, por faltarem os lugares do OSM ({places_path}: {e})')
         return None
     manual = load_manual(manual_path)
     by_id = {s['id']: s for s in sites}
@@ -288,52 +273,7 @@ def build(sites, todos_path=TODOS, places_path=PLACES, manual_path=MANUAL, plann
         aid = loc_id('EST', a['element'])
         areas[aid] = {**a, 'id': aid, 'sites': sorted(sids), 'centre': centroid(a['ring'])}
 
-    # --- Unidades e lugares --------------------------------------------------
     in_area = {sid: aid for aid, a in areas.items() for sid in a['sites']}
-    units = [{'key': aid, 'pt': a['centre'], 'area': aid} for aid, a in areas.items()]
-    units += [{'key': s['id'], 'pt': (s['lat'], s['lon']), 'site': s['id']}
-              for s in sites if s['id'] not in in_area]
-    for u in units:
-        u['cands'] = places_at(pgrid, u['pt'])
-
-    # Um lugar grande (campus, aeroporto) com unidades a mais de SPREAD_M umas
-    # das outras perde as que estão também num lugar mais pequeno.
-    while True:
-        at = {}
-        for u in units:
-            if u['cands']:
-                at.setdefault(u['cands'][0]['id'], []).append(u)
-        moved = False
-        for us in at.values():
-            if len(us) < 2:
-                continue
-            spread = max(metres(a['pt'], b['pt']) for i, a in enumerate(us) for b in us[i + 1:])
-            if spread > SPREAD_M:
-                for u in us:
-                    if len(u['cands']) > 1:
-                        u['cands'] = u['cands'][1:]
-                        moved = True
-        if not moved:
-            break
-    place_of = {pl['id']: pl for u in units for pl in u['cands'][:1]}
-
-    # --- Hubs --------------------------------------------------------------
-    hubs = {}
-    for pid, us in at.items():
-        hid = loc_id('HUB', pid)
-        # Excluir de um hub um posto que está numa estação tira a estação
-        # inteira (a estação é a unidade); para tirar só o posto da estação,
-        # exclui-se da estação.
-        ex = manual['exclude'].get(hid, set())
-        us = [u for u in us if u.get('site') not in ex
-              and not ('area' in u and ex & set(areas[u['area']]['sites']))]
-        if len(us) < 2:
-            continue
-        hubs[hid] = {'place': place_of[pid], 'units': us}
-    hub_of = {}
-    for hid, h in hubs.items():
-        for u in h['units']:
-            hub_of[u['key']] = hid
 
     # --- Saída -------------------------------------------------------------
     def stats(sids):
@@ -370,11 +310,6 @@ def build(sites, todos_path=TODOS, places_path=PLACES, manual_path=MANUAL, plann
             if osm_places.inside([a['ring']], *pt):
                 planned_at.setdefault(aid, []).append(p['id'])
                 break
-        else:
-            for u in [{'cands': places_at(pgrid, pt)}]:
-                pl = next((c for c in u['cands'] if loc_id('HUB', c['id']) in hubs), None)
-                if pl:
-                    planned_at.setdefault(loc_id('HUB', pl['id']), []).append(p['id'])
 
     out_areas = []
     for aid, a in sorted(areas.items()):
@@ -401,56 +336,14 @@ def build(sites, todos_path=TODOS, places_path=PLACES, manual_path=MANUAL, plann
             e['nameEn'] = pl['en']
         if a['tags'].get('level'):
             e['level'] = a['tags']['level']
-        if aid in hub_of:
-            e['hub'] = hub_of[aid]
         if planned_at.get(aid):
             e['planned'] = sorted(planned_at[aid])
         out_areas.append(e)
 
-    out_hubs = []
-    for hid, h in sorted(hubs.items()):
-        pl = h['place']
-        sids = sorted(sid for u in h['units']
-                      for sid in (areas[u['area']]['sites'] if 'area' in u else [u['site']]))
-        pts = [u['pt'] for u in h['units']]
-        name = manual['names'].get(hid) or pl.get('name')
-        e = {'id': hid, 'name': name, 'kind': pl['kind'], 'osm': {'element': pl['id']},
-             'lat': round(sum(p[0] for p in pts) / len(pts), 6),
-             'lon': round(sum(p[1] for p in pts) / len(pts), 6),
-             'stationAreas': sorted(u['area'] for u in h['units'] if 'area' in u),
-             'sites': sids, **stats(sids),
-             'stalls': sum(areas[u['area']]['stalls'] for u in h['units'] if 'area' in u)}
-        if pl.get('en') and not manual['names'].get(hid):
-            e['nameEn'] = pl['en']
-        if not name:
-            # Sem nome no OSM: mostra-se pelo tipo e pela morada, com um link
-            # para lhe pôr o nome no OSM.
-            s0 = by_id[sids[0]]
-            e['address'] = s0.get('address')
-            e['city'] = s0.get('city')
-        if planned_at.get(hid):
-            e['planned'] = sorted(planned_at[hid])
-        out_hubs.append(e)
+    of = {sid: {'stationArea': aid} for sid, aid in in_area.items()}
 
-    of = {}
-    for sid in by_id:
-        aid = in_area.get(sid)
-        hid = hub_of.get(aid) if aid else hub_of.get(sid)
-        if aid or hid:
-            of[sid] = {k: v for k, v in (('stationArea', aid), ('hub', hid)) if v}
-
-    # Dois hubs com o mesmo nome a menos de 1 km: alguém resolve no OSM ou no
-    # ficheiro à mão (o pipeline_guard.py avisa).
-    warnings = []
-    named = [h for h in out_hubs if h['name']]
-    for i, a in enumerate(named):
-        for b in named[i + 1:]:
-            if (a['name'].casefold() == b['name'].casefold()
-                    and metres((a['lat'], a['lon']), (b['lat'], b['lon'])) < SAME_NAME_M):
-                warnings.append(f'dois hubs «{a["name"]}» a menos de 1 km: {a["id"]} e {b["id"]}')
-
-    return {'stationAreas': out_areas, 'hubs': out_hubs, 'of': of,
-            'findings': {'areas': findings, 'overlaps': overlaps}, 'warnings': warnings}
+    return {'stationAreas': out_areas, 'of': of,
+            'findings': {'areas': findings, 'overlaps': overlaps}}
 
 
 def findings_md(result, by_id, path=FINDINGS):
@@ -496,7 +389,4 @@ if __name__ == '__main__':
     n_sa = sum(len(a['sites']) for a in r['stationAreas'])
     multi = sum(1 for a in r['stationAreas'] if len(a['ops']) > 1)
     print(f'{len(r["stationAreas"])} estações ({n_sa} postos, {multi} com mais de um operador), '
-          f'{len(r["hubs"])} hubs ({sum(len(h["sites"]) for h in r["hubs"])} postos), '
           f'{len(r["findings"]["areas"])} áreas em desacordo, {len(r["findings"]["overlaps"])} sobreposições')
-    for w in r['warnings']:
-        print('aviso:', w)

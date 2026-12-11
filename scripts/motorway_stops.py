@@ -86,7 +86,7 @@ def chargers_of(site):
 
 
 def rate(sites):
-    """A nota de um conjunto de locais (um lado da área de serviço, um hub)."""
+    """A nota de um conjunto de locais (um lado da área de serviço, uma estação)."""
     ch = sorted((c for s in sites for c in chargers_of(s)), key=lambda c: -c['kw'])
     if not ch:
         dc = any(p.get('dc') for s in sites for p in s['points'])
@@ -518,13 +518,13 @@ def _history(sites):
 
 
 def locations(sites, side_of):
-    """Os locais candidatos: o lado da área de serviço, a estação ou o hub do
+    """Os locais candidatos: o lado da área de serviço ou a estação do
     modelo, ou o posto sozinho. Só com os postos abertos a todos."""
     loc = defaultdict(list)
     for s in sites:
         if (s.get('region') == 'CONT' and s.get('lat') is not None
                 and (s.get('osm') or {}).get('access') in (None, 'yes', 'public', 'permissive')):
-            loc[side_of.get(s['id']) or s.get('hub') or s.get('stationArea') or s['id']].append(s)
+            loc[side_of.get(s['id']) or s.get('stationArea') or s['id']].append(s)
     return {k: v for k, v in loc.items() if good_place(v)}
 
 

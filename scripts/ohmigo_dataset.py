@@ -63,7 +63,7 @@ import pandas as pd
 
 import charger_models
 import nap_static_checks
-import hubs
+import station_areas
 import motorway_stops
 import osm_places
 import osm_planned
@@ -73,7 +73,7 @@ from osm_tags import OSM_NUMBERS, evse_key, evse_sites, osm_by_code, osm_for_poi
 
 # Sobe quando o formato do JSON mudar de forma incompatível; o ohmigo recusa
 # versões que não conhece em vez de ler dados errados.
-SCHEMA = 1
+SCHEMA = 2  # 2: no `hubs` (docs/data-consumers.md); readers must accept it first
 
 DATA = sys.argv[1] if len(sys.argv) > 1 else 'data'
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'data/ohmigo_chargers.json'
@@ -400,7 +400,7 @@ except (OSError, ValueError):
     photo_index = {}
 # As outras fotos do olh'o'posto (do posto e das tomadas) por posto, pela data.
 # As de um local (`location`) vão para o local, a principal primeiro, depois
-# das estações e dos hubs (mais abaixo); fica só o que quem mostra precisa.
+# das estações (mais abaixo); fica só o que quem mostra precisa.
 oop_others, loc_photos = {}, {}
 PHOTO_KEYS = ('src', 'credit', 'license', 'page', 'taken', 'map', 'published')
 for r, e in sorted(photo_index.items(), key=lambda kv: (not kv[1].get('main'), kv[1].get('published') or '', kv[0])):
@@ -566,27 +566,25 @@ if operating is not None:
     print(f'{len(operating)} postos ao serviço no OSM e fora do NAP '
           f'({sum(1 for p in operating if p.get("access") == "customers")} só para clientes, '
           f'{sum(1 for p in operating if p["codes"])} com código MOBI.E que o NAP não publica)')
-# Estações e hubs (scripts/hubs.py, docs/network-model.md#stationareas-and-hubs). Aqui, e não
+# Estações (scripts/station_areas.py, docs/network-model.md#stationareas). Aqui, e não
 # num passo à parte, porque precisa das posições finais (as do OSM). Sem o dump
-# do Overpass ou sem os lugares do Geofabrik as chaves ficam de fora: quem lê
-# fica com o que tinha (hubs.build).
-locs = hubs.build(out['sites'], f'{DATA}/umap_cache/todos.json',
-                  f'{DATA}/umap_cache/places.json', 'assets/hubs_manual.json', planned)
+# do Overpass ou sem os lugares do Geofabrik a chave fica de fora: quem lê
+# fica com o que tinha (station_areas.build). Sem `hubs`: os hubs saíram do
+# modelo, e é a falta da chave que o diz ao olh'o'posto.
+locs = station_areas.build(out['sites'], f'{DATA}/umap_cache/todos.json',
+                           f'{DATA}/umap_cache/places.json', 'assets/station_areas_manual.json', planned)
 if locs is not None:
     for s in out['sites']:
         s.update(locs['of'].get(s['id'], {}))
     out['stationAreas'] = locs['stationAreas']
-    out['hubs'] = locs['hubs']
-    hubs.findings_md(locs, {s['id']: s for s in out['sites']}, f'{DATA}/station_area_findings.md')
-    with open(f'{DATA}/hubs_warnings.txt', 'w', encoding='utf-8') as f:
-        f.write(''.join(w + '\n' for w in locs['warnings']))
-    print(f'{len(locs["stationAreas"])} estações, {len(locs["hubs"])} hubs, '
+    station_areas.findings_md(locs, {s['id']: s for s in out['sites']}, f'{DATA}/station_area_findings.md')
+    print(f'{len(locs["stationAreas"])} estações, '
           f'{len(locs["findings"]["areas"])} áreas do OSM em desacordo')
 # Áreas de serviço de autoestrada (scripts/motorway_stops.py, docs/network-model.md#motorwaystops):
-# onde parar para carregar é um erro, e onde parar em vez disso. Depois dos
-# hubs, porque as alternativas são locais inteiros. Sem o grafo das estradas a
+# onde parar para carregar é um erro, e onde parar em vez disso. Depois das
+# estações, porque as alternativas são locais inteiros. Sem o grafo das estradas a
 # chave fica de fora.
-stops = motorway_stops.build(out['sites'], out.get('stationAreas', []) + out.get('hubs', []),
+stops = motorway_stops.build(out['sites'], out.get('stationAreas', []),
                              path=f'{DATA}/geofabrik/roads.json.gz')
 if stops is not None:
     out['motorwayStops'] = stops
@@ -597,10 +595,10 @@ if stops is not None:
     n_tier = {t: sum(1 for st in stops if st['tier'] == t) for t in ('slow', 'tight', 'good')}
     print(f'{len(stops)} lados de área de serviço de autoestrada: {n_tier["slow"]} lentos, {n_tier["tight"]} apertados, '
           f'{n_tier["good"]} bons; {sum(1 for st in stops if st.get("alternatives"))} lentos com alternativa')
-# As fotos de cada local («Local» no olh'o'posto): `photos` da estação ou do
-# hub, como as de um posto. Um local que o modelo já não tem (desfeito, ou sem
-# o extrato do OSM nesta corrida) deixa-as no posto onde foram tiradas.
-by_loc = {x['id']: x for x in out.get('stationAreas', []) + out.get('hubs', [])}
+# As fotos de cada local («Local» no olh'o'posto): `photos` da estação, como as
+# de um posto. Um local que o modelo já não tem (desfeito, um dos antigos hubs,
+# ou sem o extrato do OSM nesta corrida) deixa-as no posto onde foram tiradas.
+by_loc = {x['id']: x for x in out.get('stationAreas', [])}
 by_site = {s['id']: s for s in out['sites']}
 n_loc = n_back = 0
 for lid, found in loc_photos.items():

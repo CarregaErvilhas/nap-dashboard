@@ -107,7 +107,7 @@ python3 scripts/check_agents.py
 | `scripts/stage_network.py`, `scripts/share_pages.py`, `scripts/pick_artifact.sh` | Stage the `network` artifact, build `/posto-*.html` and `/local-*.html` share pages, and pick trusted CI artifacts |
 | `scripts/archive_stats.py`, `scripts/explore_history.py`, `scripts/explore_years.py` | AmpereArchive stats, Explorar time series (`site/data/history.json`), and monthly aggregate (`site/data/years.json`) |
 | `scripts/network_24h.py`, `scripts/site_history.py` | Last 24 h changes (`hourly.yml`) and per-site history in 256 shards (`hourly.yml`) |
-| `scripts/charger_photos.py`, `scripts/hubs.py` | Photo index/thumbnails and location/hub grouping |
+| `scripts/charger_photos.py`, `scripts/station_areas.py` | Photo index/thumbnails and grouping sites into station areas |
 | `scripts/validate_site.py` | Validates `site/` (JSON, schema, JS, CSP, no `innerHTML`) |
 | `assets/site/` | Site source: pages, partials, CSS, JS |
 | `brand/` | The group's kit ([Brand](https://github.com/CarregaErvilhas/Brand) submodule): mascots, `install.js`, Nunito font and the group page's text. `git submodule update --init` |

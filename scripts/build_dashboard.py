@@ -364,12 +364,10 @@ for _, s in S.iterrows():
             rec['hb'] = enc(h['busy']['wd']) + enc(h['busy']['we'])
     if ext in caca_by_site:
         rec['doubt'] = '; '.join(caca_by_site[ext])
-    # The site's location (hubs.py, docs/network-model.md): `sa` its station
-    # area, `hub` its hub. Procurar groups by `hub`, else `sa`.
+    # The site's location (station_areas.py, docs/network-model.md): `sa` its
+    # station area. Procurar groups by it.
     if ms.get('stationArea'):
         rec['sa'] = ms['stationArea']
-    if ms.get('hub'):
-        rec['hub'] = ms['hub']
     # On a motorway service area where one car ahead costs over an hour
     # (motorway_stops.py): the id of its stop in stats.json `motorway`.
     if ms.get('motorwayStop') in _slow_stops:
@@ -377,32 +375,24 @@ for _, s in S.iterrows():
     sites_map.append(rec)
 
 # The locations themselves, for Procurar's cards and the /local-<id>.html pages:
-# id -> {n: name (null for an unnamed hub), a: address of an unnamed hub, c: city,
-# k: the OSM place kind (hubs), lv: level (station areas), z: a hub's station
-# areas, st: stalls the NAP does not have, osm: the OSM element, ph: its own
-# photos, olh'o'posto's «Local», as a site's `ph`}. The member sites are the
-# ones whose `sa`/`hub` says so.
+# id -> {n: name, en: English name, c: city, lv: OSM level, st: stalls the NAP
+# does not have, osm: the OSM element, ph: its own photos, olh'o'posto's
+# «Local», as a site's `ph`}. The member sites are the ones whose `sa` says so.
 _by_model_id = {s['id']: s for s in _model_sites}
-def _loc(x, hub):
+def _loc(x):
     city = next((_by_model_id[i].get('city') for i in x['sites'] if _by_model_id.get(i, {}).get('city')), None)
     o = {'n': x.get('name'), 'c': x.get('city') or city, 'lat': x['lat'], 'lon': x['lon'],
          'osm': x['osm']['element']}
-    if x.get('address'):
-        o['a'] = x['address']
     if x.get('nameEn'):
         o['en'] = x['nameEn']
-    if hub:
-        o['k'] = x['kind']
-        o['z'] = x['stationAreas']
-    elif x.get('level'):
+    if x.get('level'):
         o['lv'] = x['level']
     if x.get('stalls'):
         o['st'] = x['stalls']
     if x.get('photos'):
         o['ph'] = x['photos']
     return o
-locs = {x['id']: _loc(x, False) for x in _model.get('stationAreas', [])}
-locs.update({x['id']: _loc(x, True) for x in _model.get('hubs', [])})
+locs = {x['id']: _loc(x) for x in _model.get('stationAreas', [])}
 
 # Sites OSM says are planned or under construction (scripts/osm_planned.py), from the
 # network model's `planned`, the same list olh'o'posto reads. They are not in the NAP,

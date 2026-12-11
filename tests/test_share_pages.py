@@ -81,26 +81,28 @@ class SharePages(unittest.TestCase):
         open(os.path.join(self.public, 'posto.js'), 'w').close()
         open(os.path.join(self.public, 'local.js'), 'w').close()
         open(os.path.join(self.public, 'posto-OLD-1.html'), 'w').close()  # a site that left
-        open(os.path.join(self.public, 'local-HUB-old.html'), 'w').close()
+        open(os.path.join(self.public, 'local-EST-old.html'), 'w').close()
         share_pages.write(sdir, self.public)
         self.assertEqual(sorted(f for f in os.listdir(self.public) if f.startswith('posto')),
                          ['posto-EZC-AMD-00051.html', 'posto.js'])
         self.assertEqual([f for f in os.listdir(self.public) if f.startswith('local-')], [])  # no locs
 
     def test_location_pages(self):
-        locs = {'HUB-r1': {'n': 'Colombo', 'c': 'Lisboa'}, 'EST-w2': {'a': 'Rua A', 'c': 'Porto'},
+        locs = {'EST-w1': {'n': 'Colombo', 'c': 'Lisboa'}, 'EST-w2': {'a': 'Rua A', 'c': 'Porto'},
                 'EST-w3': {'n': 'Só um'}, '../x': {'n': 'mau'}}
-        sites = [site(ext='A-1', hub='HUB-r1', sa='EST-w9', op='Galp', npts=4, kw=150.0, ph=[]),
-                 site(ext='A-2', hub='HUB-r1', op='EDP', npts=2, kw=22.0),
+        sites = [site(ext='A-1', sa='EST-w1', op='Galp', npts=4, kw=150.0, ph=[]),
+                 site(ext='A-2', sa='EST-w1', op='EDP', npts=2, kw=22.0),
+                 # A site whose old hub is gone: nothing groups it any more.
+                 site(ext='Z-1', hub='HUB-r9'), site(ext='Z-2', hub='HUB-r9'),
                  site(ext='B-1', sa='EST-w2', ph=[]), site(ext='B-2', sa='EST-w2', ph=[]),
                  site(ext='C-1', sa='EST-w3'), site(ext='D-1', sa='../x'), site(ext='D-2', sa='../x'),
                  site(ext='E-1', sa='EST-nope'), site(ext='E-2', sa='EST-nope')]
         made = share_pages.loc_pages(sites, locs)
-        self.assertEqual(sorted(made), ['EST-w2', 'HUB-r1'])
-        page = made['HUB-r1']
+        self.assertEqual(sorted(made), ['EST-w1', 'EST-w2'])
+        page = made['EST-w1']
         self.assertIn('<title>Colombo · Postos PT</title>', page)
         self.assertIn('content="Lisboa · 2 postos · 6 tomadas · até 150 kW · EDP, Galp"', page)
-        self.assertIn('<a href="/?local=HUB-r1">', page)
+        self.assertIn('<a href="/?local=EST-w1">', page)
         self.assertIn('<script src="/local.js"></script>', page)
         self.assertIn('content="Colombo: Foto do posto A-2 · © Ana, CC BY-SA 4.0"', page)
         self.assertEqual(share_pages.check('l', page, share_pages.LOC_SCRIPT), [])

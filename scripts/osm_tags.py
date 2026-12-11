@@ -467,7 +467,7 @@ def osm_by_code(sites_by_code, dump=OSM_DUMP, evse_to_code=None, far_ok=None):
         if cards is not None:
             o['cards'] = cards
         out[code] = o
-    # Todos os carregadores do local, o mais comum primeiro: um hub com
+    # Todos os carregadores do local, o mais comum primeiro: uma estação com
     # Alpitronic e Efacec mostra os dois. "Alpitronic" sozinho sai quando outro
     # elemento diz o modelo ("Alpitronic HYC_400").
     for code, cnt in hardware.items():
