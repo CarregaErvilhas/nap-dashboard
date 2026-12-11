@@ -217,9 +217,9 @@ class Alternatives(unittest.TestCase):
         self.assertNotIn('alternatives', self.build([self.slow(), *bad])['MWS-w1'])
 
     def test_ac_neighbours_do_not_vouch_for_the_ccs(self):
-        # Um AC público ou sem avarias, no mesmo hub, não abre nem arranja o CCS.
-        ac = [self.good(f'AC{i}', ccs=(), down=0.0, hub='H') for i in range(3)]
-        for bad in (self.good('PRIVATE', access='private', hub='H'), self.good('BROKEN', down=60.0, hub='H')):
+        # Um AC público ou sem avarias, na mesma estação, não abre nem arranja o CCS.
+        ac = [self.good(f'AC{i}', ccs=(), down=0.0, stationArea='EST-w1') for i in range(3)]
+        for bad in (self.good('PRIVATE', access='private', stationArea='EST-w1'), self.good('BROKEN', down=60.0, stationArea='EST-w1')):
             self.assertNotIn('alternatives', self.build([self.slow(), bad, *ac])['MWS-w1'])
 
     def test_zero_detour_is_kept(self):

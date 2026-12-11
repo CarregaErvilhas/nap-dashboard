@@ -64,7 +64,7 @@ curl -sS https://proximacentauri.ocarroeletrico.com/data/sites/07.json.gz \
 
 - `chargers.json` has a top-level integer `schema`; each shard has `v`. The producer bumps the model's `SCHEMA` only on an incompatible change. Additive fields do **not** bump it.
 - Readers must ignore unknown fields. Never fail because a field you did not expect appeared.
-- Optional blocks are omitted when the producer had no data for them, and omitted is **not** the same as empty. For the network blocks (`planned`, `operating`, `hubs`, `stationAreas`, `motorwayStops`), absent means "no new information this run": a reader keeps what it had. An empty list `[]` means "there are none". `modelsSource` and `historySource` are simply absent when there is no credit or window to publish.
+- Optional blocks are omitted when the producer had no data for them, and omitted is **not** the same as empty. For the network blocks (`planned`, `operating`, `stationAreas`, `motorwayStops`), absent means "no new information this run": a reader keeps what it had. An empty list `[]` means "there are none". `modelsSource` and `historySource` are simply absent when there is no credit or window to publish.
 - There is no formal deprecation window. The `schema`/`v` value is the signal; the producer's history is in this repository's git log.
 - Do not scrape the HTML pages for data. They are bilingual, visual and change often; the JSON files are the interface.
 
@@ -80,7 +80,6 @@ Top-level keys:
 | `planned` | array? | OSM says planned/under construction and the NAP lacks it; absent when OSM was not read |
 | `operating` | array? | OSM says operating and no NAP site has it; absent when OSM was not read |
 | `stationAreas` | array? | Grouping of sites inside one station area |
-| `hubs` | array? | Larger places (shopping centres, hospitals, …) holding two or more units |
 | `motorwayStops` | array? | Motorway service areas, one per side, with alternatives |
 | `modelsSource` | object? | Credit for the charger-model catalogue |
 | `historySource` | object? | Window and source of the per-site history |
@@ -126,7 +125,8 @@ Rules a consumer needs:
 - **Tariffs are raw OPC tariffs, without VAT.** `opc` has the plans (`REGULAR`, `AD_HOC_PAYMENT`, …) with components such as `flat`, `energy` and `time` (tiers with `eur`, `from`, `to`). They are not a final price. Never add or average different kinds of price; the Portuguese NAP prices are all without VAT and VAT differs by region.
 - **No live status.** The model deliberately has no availability or charging state. For status read the NAP dynamic feed (or the AmpereArchive this project uses); for the history use `changes.json` and the shards.
 - **Photos are not copied.** Each `photos[]` entry has `src`; the metadata (`credit`, `license`, `page`, `map`, `published`) is optional and missing values are dropped, so do not reject a photo for lacking them. The images are CC BY-SA 4.0 (or the photo's own licence): if `license` is absent, use CC BY-SA 4.0; show `credit` when present; link `page` (or `map`) only when present and https.
-- **Locations are two levels.** `stationAreas` groups sites at one station area, `hubs` groups units at a named place. A site carries `stationArea` / `hub` ids when it belongs to one. Read [network-model.md](network-model.md) for the full rules.
+- **Locations are one level.** `stationAreas` groups sites at one station area, and a site carries its `stationArea` id when it belongs to one. Read [network-model.md](network-model.md) for the full rules.
+- **`hubs` was removed.** The model used to publish `hubs` (places such as a shopping centre holding several station areas) and a per-site `hub`. They are no longer published, and will not come back: unlike the blocks above, its absence now means "there are no hubs", so a reader drops any it kept. The station areas inside such a place still take its name. The `schema` stays `1`: readers already had to cope with the key missing.
 
 The complete field reference is [network-model.md](network-model.md). It is long on purpose: read it once before relying on a field.
 

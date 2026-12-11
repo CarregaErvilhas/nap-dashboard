@@ -20,7 +20,7 @@ olh'o'posto uses. Pages go to the deploy folder only, never to
 site/: they follow the data, and site/ is a closed, committed list. Each page is
 checked with validate_site's scanner before anything is written.
 
-A location (sites.json `locs`: a hub `HUB-…` or a station area `EST-…`) gets a
+A location (sites.json `locs`: a station area `EST-…`) gets a
 page when two or more sites have it as their location, the same rule as
 find.js's location card: its name, the counts of sites and sockets, the top
 power and the operators, and the first own photo of one of its sites. Then
@@ -114,7 +114,7 @@ def render(site):
 
 
 def loc_name(loc):
-    """An unnamed hub (a car park) goes by its address, as in find.js locName."""
+    """A location without a name goes by its city, as in find.js locName."""
     return loc.get('n') or ', '.join(x for x in (loc.get('a'), loc.get('c')) if x) or 'Local de carregamento'
 
 
@@ -200,10 +200,10 @@ def pages(sites):
 
 def loc_pages(sites, locs):
     """{location id: html} for every location two or more sites have as theirs
-    (their hub, else their station area, when sites.json describes it)."""
+    (their station area, when sites.json describes it)."""
     by = {}
     for s in sites:
-        k = s.get('hub') or s.get('sa')
+        k = s.get('sa')
         if k and k in locs:
             by.setdefault(k, []).append(s)
     out, skipped = {}, 0

@@ -265,17 +265,17 @@ jobs:
         continue-on-error: true
         run: python scripts/charger_photos.py
       # Centros comerciais, hospitais, parques... do OSM, para o ohmigo saber em
-      # que local fica cada posto e para os hubs (hubs.py). Lê o extrato de
+      # que local fica cada posto e para o nome das estações (station_areas.py). Lê o extrato de
       # Portugal do Geofabrik (~400 MB, ~10 s a processar); o Overpass dava
       # timeout. O Geofabrik refaz o extrato uma vez por dia: fica em cache, e
       # só a primeira corrida de cada dia (UTC) o descarrega (~4 min).
       #
-      # Um download que falha não pode tirar os hubs ao modelo: a cache volta
+      # Um download que falha não pode tirar as estações ao modelo: a cache volta
       # com o extrato mais recente (restore-keys), mesmo de outro dia, e é esse
       # que se usa quando o Geofabrik não responde. O ficheiro `day` diz de
       # que dia é o extrato; a cache só se grava com um download novo, para um
       # extrato velho nunca ficar como o de hoje. Sem nenhum extrato, o
-      # places.json falta e o hubs.py deixa as estações e os hubs de fora do
+      # places.json falta e o station_areas.py deixa as estações de fora do
       # modelo (quem lê fica com o que tinha), por isso uma falha aqui não
       # pára o refresh.
       - name: Day (UTC)
@@ -309,7 +309,7 @@ jobs:
             else
               rm -f -- "$pbf.part"
               if [ ! -s "$pbf" ]; then
-                echo "::error::Geofabrik sem resposta e sem extrato em cache: o modelo sai sem estações nem hubs"
+                echo "::error::Geofabrik sem resposta e sem extrato em cache: o modelo sai sem estações"
                 exit 1
               fi
               echo "::warning::Geofabrik sem resposta: usa-se o extrato de $(cat "$stamp" 2>/dev/null || echo 'um dia anterior')"
@@ -317,7 +317,7 @@ jobs:
           fi
           python scripts/osm_places.py "$pbf"
           # À parte: sem o grafo das estradas o modelo só perde as paragens de
-          # autoestrada, não os lugares nem os hubs.
+          # autoestrada, não os lugares nem as estações.
           python scripts/motorway_stops.py "$pbf" || echo "::warning::Sem o grafo das estradas: o modelo sai sem motorwayStops"
       - name: Save Geofabrik extract
         if: steps.geofabrik.outputs.fresh == 'true'

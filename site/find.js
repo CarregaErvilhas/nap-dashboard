@@ -84,8 +84,8 @@
     postoMiss: 'Não encontrámos o posto {c}. Se entrou no NAP há pouco, aparece aqui na próxima atualização dos dados.',
     postoNew: 'O posto {c} entrou no NAP nas últimas 24 horas e ainda não está nesta pesquisa: aparece aqui na próxima atualização dos dados.',
     fGroup: 'Juntar por local', fGroupTitle: 'Os postos no mesmo sítio (um centro comercial, uma área de serviço, uma estação de carregamento) aparecem num só cartão.',
-    locHub: 'Hub com {z} zonas', locHub1: 'Hub', locSa: 'Estação de carregamento', locShow: 'Ver os {n} postos', locHide: 'Esconder os postos',
-    locStalls: 'mais {n} lugares de carregamento que o NAP não publica (OpenStreetMap)', locLevel: 'piso {l}', locLoose: 'Outros postos no local',
+    locSa: 'Estação de carregamento', locShow: 'Ver os {n} postos', locHide: 'Esconder os postos',
+    locStalls: 'mais {n} lugares de carregamento que o NAP não publica (OpenStreetMap)', locLevel: 'piso {l}',
     loOps: 'Operadores no local', loOp: 'Operador', loSites: 'Postos', loFree: 'Livres', loKw: 'Até (kW)', loFee: 'Taxa do operador', loHour: '1 h a carregar',
     loDirect: 'preço único, fora da MOBI.E (ver o posto)', loNapfee: 'sem tarifa na MOBI.E (ver o posto)', loFees: '{n} taxas diferentes',
     loHourNote: '«1 h a carregar» é só a taxa do operador, sem IVA, por uma hora ligado à potência da tomada, até {ac} kW em AC e {dc} kW em DC (é o carro que limita). A energia paga-se à parte ao teu comercializador (CEME). Com taxas ou potências diferentes entre tomadas, vai da mais barata à mais cara.',
@@ -168,8 +168,8 @@
     postoMiss: 'We could not find charger {c}. If it joined the NAP recently, it shows up here at the next data update.',
     postoNew: 'Charger {c} joined the NAP in the last 24 hours and is not in this search yet: it shows up here at the next data update.',
     fGroup: 'Group by location', fGroupTitle: 'Chargers at the same place (a shopping centre, a service area, a charging station) show on one card.',
-    locHub: 'Hub with {z} zones', locHub1: 'Hub', locSa: 'Charging station', locShow: 'See the {n} chargers', locHide: 'Hide the chargers',
-    locStalls: 'plus {n} charging bays the NAP does not publish (OpenStreetMap)', locLevel: 'level {l}', locLoose: 'Other chargers here',
+    locSa: 'Charging station', locShow: 'See the {n} chargers', locHide: 'Hide the chargers',
+    locStalls: 'plus {n} charging bays the NAP does not publish (OpenStreetMap)', locLevel: 'level {l}',
     loOps: 'Operators here', loOp: 'Operator', loSites: 'Sites', loFree: 'Free', loKw: 'Up to (kW)', loFee: 'Operator fee', loHour: '1 h charging',
     loDirect: 'single price, outside MOBI.E (see the site)', loNapfee: 'no MOBI.E tariff (see the site)', loFees: '{n} different fees',
     loHourNote: '"1 h charging" is the operator fee alone, without VAT, for an hour plugged in at the socket\'s power, up to {ac} kW on AC and {dc} kW on DC (the car is the limit). Energy is paid separately to your supplier (CEME). Where sockets have different fees or power, it runs from the cheapest to the dearest.',
@@ -595,13 +595,10 @@
     return box;
   }
   // A location's own photos (olh'o'posto's «Local»: the way in, the overview;
-  // sites.json locs[k].ph, then live), main first. A hub also shows its
-  // station areas' (in the hub's JSON too).
+  // sites.json locs[k].ph, then live), main first.
   function locPhotos(k) {
     var L = LOCS[k];
-    if (!L) return [];
-    return [].concat(L.ph || [], [].concat.apply([], (L.z || []).map(function (z) { return (LOCS[z] && LOCS[z].ph) || []; })))
-      .filter(function (p) { return p.src; });
+    return ((L && L.ph) || []).filter(function (p) { return p.src; });
   }
   // `named`: shown in a site's detail, so the caption says which location,
   // and nothing at all when the location has no photo.
@@ -809,10 +806,10 @@
     var li = openExt && document.querySelector('.site[data-ext="' + cssId(openExt) + '"]');
     if (li) { var b = li.querySelector('button'); b.focus({ preventScroll: !scroll }); if (scroll) li.scrollIntoView({ block: 'start' }); }
   }
-  // "Juntar por local": the sites of one location (hubs.py: its hub, else its
+  // "Juntar por local": the sites of one location (station_areas.py: its
   // station area) become one card, where the first of them is in the result.
   // A location with a single site left after the filters stays a site card.
-  function locOf(s) { var k = s.hub || s.sa; return k && LOCS[k] ? k : null; }
+  function locOf(s) { var k = s.sa; return k && LOCS[k] ? k : null; }
   function items(list) {
     if (!F.group) return list;
     var out = [], at = {};
@@ -824,27 +821,8 @@
     });
     return out.map(function (x) { return x.loc && x.sites.length < 2 ? x.sites[0] : x; });
   }
-  // An unnamed hub (a car park, a retail park) goes by its address.
-  function locName(L) { return L.n || [L.a, L.c].filter(Boolean).join(', ') || t('locHub1'); }
-  // A hub's zones: its station areas, in the model's order, then each loose site.
-  function zones(x) {
-    var L = LOCS[x.loc], by = {}, loose = [];
-    x.sites.forEach(function (s) { if (L.z && s.sa && L.z.indexOf(s.sa) >= 0) (by[s.sa] = by[s.sa] || []).push(s); else loose.push(s); });
-    if (!L.z) return [[null, x.sites]];
-    return L.z.filter(function (z) { return by[z]; }).map(function (z) { return [z, by[z]]; })
-      .concat(loose.map(function (s) { return [s, [s]]; }));
-  }
-  // A zone is told apart by its own name when it has one the hub does not,
-  // then by who runs it and the floor: inside a mall every zone tends to carry
-  // the mall's name.
-  function zoneLabel(z, list, L) {
-    if (!z) return null;
-    var ops = Array.from(new Set(list.map(function (s) { return s.op; }).filter(Boolean))).join(' · ');
-    var Z = typeof z === 'string' ? LOCS[z] : null;
-    var own = Z ? Z.n : (z.name && z.name !== z.ext ? z.name : null);
-    var lb = [own && own !== L.n ? own : null, ops].filter(Boolean).join(' · ') || (Z ? z : z.ext);
-    return Z && Z.lv ? lb + ' (' + t('locLevel', { l: Z.lv }) + ')' : lb;
-  }
+  // A location without a name goes by its city.
+  function locName(L) { return L.n || [L.a, L.c].filter(Boolean).join(', ') || t('locSa'); }
   function zoneRow(list) {
     var ps = [].concat.apply([], list.map(pts));
     if (!P) return el('span', { class: 'st' }, list.reduce(function (n, s) { return n + (s.npts || 0); }, 0) + ' ' + t('sockets'));
@@ -907,7 +885,7 @@
     pickLoc(k);
   }
   function locCard(x) {
-    var L = LOCS[x.loc], open = openLoc === x.loc, id = 'l-' + x.loc.replace(/[^\w-]/g, '_'), zs = zones(x);
+    var L = LOCS[x.loc], open = openLoc === x.loc, id = 'l-' + x.loc.replace(/[^\w-]/g, '_');
     var kw = Math.max.apply(null, x.sites.map(function (s) { return s.kw || 0; }));
     var ops = Array.from(new Set(x.sites.map(function (s) { return s.op; }).filter(Boolean)));
     var d0 = x.sites[0]._d;
@@ -915,8 +893,8 @@
       el('span', { class: 'nm' }, locName(L)),
       el('span', { class: 'kw' }, kw ? N.nf(kw, 1) + ' kW' : '—', el('small', null, t('upTo'))),
       el('span', { class: 'where' }, [L.n ? L.c : null, ops.join(' · ')].filter(Boolean).join(', '), here && d0 != null ? ' (' + t('km', { d: N.nf(d0, d0 < 10 ? 1 : 0) }) + ')' : ''),
-      zs.map(function (z) { var lb = zoneLabel(z[0], z[1], L); return el('span', { class: 'line zone' }, lb ? el('span', { class: 'zn' }, lb) : null, zoneRow(z[1])); }),
-      el('span', { class: 'line' }, el('span', { class: 'tag' }, L.z ? t('locHub', { z: zs.length }) : t('locSa')),
+      el('span', { class: 'line zone' }, zoneRow(x.sites)),
+      el('span', { class: 'line' }, el('span', { class: 'tag' }, L.lv ? t('locSa') + ' (' + t('locLevel', { l: L.lv }) + ')' : t('locSa')),
         x.sites.every(function (s) { return s.slow; }) ? SL.tag() : null,
         el('span', { class: 'more' }, t(open ? 'locHide' : 'locShow', { n: x.sites.length }))));
     var li = el('li', { class: 'site loc' + (open ? ' sel' : ''), 'data-loc': x.loc }, btn);
@@ -924,17 +902,7 @@
       var d = el('div', { class: 'detail', id: id });
       locOps(d, x);
       d.appendChild(locPhotoBox(x.loc, false));
-      // Station areas under their label; the hub's loose sites together, last.
-      var loose = [];
-      zs.forEach(function (z) {
-        if (z[0] && typeof z[0] !== 'string') { loose.push(z[0]); return; }
-        if (z[0]) d.appendChild(el('h3', { class: 'zh' }, zoneLabel(z[0], z[1], L)));
-        d.appendChild(el('ul', { class: 'sites' }, z[1].map(inLocCard)));
-      });
-      if (loose.length) {
-        if (loose.length < x.sites.length) d.appendChild(el('h3', { class: 'zh' }, t('locLoose')));
-        d.appendChild(el('ul', { class: 'sites' }, loose.map(inLocCard)));
-      }
+      d.appendChild(el('ul', { class: 'sites' }, x.sites.map(inLocCard)));
       if (L.st) d.appendChild(el('p', { class: 'small muted' }, t('locStalls', { n: L.st })));
       if (P && window.NAP_USO) { var uso = window.NAP_USO.locSection(x.loc, x.sites, pts); if (uso) d.appendChild(uso); }
       locNear(d, x, L);
@@ -1621,7 +1589,7 @@
     // ?posto= opens one site: its NAP code (AMD-00051) or NAP site id (EZC-AMD-00051),
     // as olh'o'posto links here. Unknown, it is just a search.
     var posto = (qs.get('posto') || '').trim().slice(0, 64);
-    // ?local= opens one location's card (HUB-…, EST-…), as /local-<id>.html sends.
+    // ?local= opens one location's card (EST-…), as /local-<id>.html sends.
     var local = posto ? '' : (qs.get('local') || '').trim().slice(0, 64);
     if (posto) q0 = posto;
     if (q0) { F.q = q0; $('q').value = q0; }
@@ -1707,7 +1675,7 @@
       legend();
       // A location's name finds its sites, also the ones named only by their code.
       var ln = function (k) { var L = k && LOCS[k]; return L ? [L.n, L.en, L.a].filter(Boolean).join(' ') : ''; };
-      S.forEach(function (s) { s._g = opOf(s); s._k = norm([s.name, s.ext, s.city, s.op || s._g, s.osm_op, ln(s.sa), ln(s.hub)].concat(s.hw || [], s.old || [], s.codes || []).join(' ')); });
+      S.forEach(function (s) { s._g = opOf(s); s._k = norm([s.name, s.ext, s.city, s.op || s._g, s.osm_op, ln(s.sa)].concat(s.hw || [], s.old || [], s.codes || []).join(' ')); });
       searchOn(true);
       options(); filter();
       if (linked) {

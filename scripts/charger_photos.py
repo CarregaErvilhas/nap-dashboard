@@ -17,7 +17,8 @@ licença e a página de origem (o crédito que a licença pede). O
 ohmigo_dataset.py liga-as aos locais. Vêm do /api/v1/main-photos (ref
 `olhaoposto:<id do posto>`, a principal do posto) e do /api/v1/photos.json
 (ref `olhaoposto-photo:<id da foto>`, com `site` = o id do posto). Uma foto de
-um local (categoria «Local»: um hub HUB-… ou uma estação EST-… como um todo)
+um local (categoria «Local»: uma estação EST-… como um todo, ou um dos antigos
+hubs HUB-…, que o olh'o'posto guarda desfeitos)
 leva também `location` = o id do local, e `main` quando é a principal dele: o
 ohmigo_dataset.py põe-na no local, não no posto onde foi tirada.
 

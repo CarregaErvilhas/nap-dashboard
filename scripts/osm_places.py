@@ -61,7 +61,8 @@ RANK = {kind: i for i, (_, _, kind, _) in enumerate(KINDS)}
 RADIUS = {kind: r for _, _, kind, r in KINDS}
 MAX_PLACES = 3
 # Uma bomba mapeada como nó é só o ponto da loja: não contém nada, e há
-# milhares. Como área conta, para os hubs (hubs.py) e para `places`.
+# milhares. Como área conta, para o nome das estações (station_areas.py) e
+# para `places`.
 AREA_ONLY = {'fuel'}
 
 
@@ -78,9 +79,9 @@ def fetch(pbf, path=CACHE):
     e multipolígonos como anéis exteriores (os buracos não interessam: um posto
     no pátio de um centro comercial está no centro comercial).
 
-    Ficam também as áreas sem nome (`name` null): um parque sem nome com
-    postos de dois operadores é um hub (hubs.py), que se mostra pelo tipo e
-    pela morada. `places_for` só usa as que têm nome. Um nó sem nome não
+    Ficam também as áreas sem nome (`name` null), que serviam aos hubs (já
+    fora do modelo); `places_for` e o station_areas.py só usam as que têm
+    nome. Um nó sem nome não
     serve a ninguém e fica de fora. Cada local leva `en` (name:en) quando o
     tem."""
     import osmium  # só aqui: places_for() corre sem ele
@@ -182,7 +183,7 @@ def places_for(sites, path=CACHE):
     grid = {}
     for pl in cache['places']:
         if not pl.get('name'):
-            continue  # só os hubs (hubs.py) usam as áreas sem nome
+            continue  # uma área sem nome não dá nome a nada
         if not isinstance(pl.get('kind'), str) or pl['kind'] not in RADIUS:
             continue  # uma cache de outra versão ou estragada: fica de fora, não pára o modelo
         for c in _cells(pl['rings']):

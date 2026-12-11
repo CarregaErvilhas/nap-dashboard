@@ -1,0 +1,4 @@
+{
+  "about": "Exceções à mão às estações (scripts/station_areas.py). Só duas: um nome ({id, name}) e postos a excluir ({id, exclude: [ids de postos]}). Cada entrada leva source e checkedAt, senão é ignorada. Tudo o resto corrige-se no OpenStreetMap: Architecture, Docs/hubs.md.",
+  "entries": []
+}
