@@ -73,7 +73,7 @@ from osm_tags import OSM_NUMBERS, evse_key, evse_sites, osm_by_code, osm_for_poi
 
 # Sobe quando o formato do JSON mudar de forma incompatível; o ohmigo recusa
 # versões que não conhece em vez de ler dados errados.
-SCHEMA = 1
+SCHEMA = 2  # 2: no `hubs` (docs/data-consumers.md); readers must accept it first
 
 DATA = sys.argv[1] if len(sys.argv) > 1 else 'data'
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'data/ohmigo_chargers.json'

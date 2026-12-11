@@ -41,7 +41,7 @@ def fake_get(overrides=None):
         f'{hc.PANORAMAX}/api/configuration': hc.Fetched(200, b'{}'),
         # Como o R2 os serve: os JSON em gzip (Accept-Encoding), o shard sempre.
         f'{hc.PROXIMA}/chargers.json': hc.Fetched(200, gzip.compress(json.dumps(
-            {'schema': 1, 'generatedAt': '2026-12-01T14:55:00+00:00', 'sites': []}).encode())),
+            {'schema': 2, 'generatedAt': '2026-12-01T14:55:00+00:00', 'sites': []}).encode())),
         f'{hc.PROXIMA}/changes.json': hc.Fetched(200, gzip.compress(json.dumps(
             {'schema': 1, 'from': '2026-11-30T19:00:00Z', 'to': '2026-12-01T19:00:00Z'}).encode())),
         f'{hc.PROXIMA}/data/sites/00.json.gz': hc.Fetched(200, gzip.compress(json.dumps(
@@ -157,7 +157,7 @@ class Proxima(unittest.TestCase):
 
     def test_stale_model(self):
         old = hc.Fetched(200, gzip.compress(json.dumps(
-            {'schema': 1, 'generatedAt': '2026-11-30T20:49:00Z'}).encode()))
+            {'schema': 2, 'generatedAt': '2026-11-30T20:49:00Z'}).encode()))
         results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/chargers.json': old}))
         self.assertEqual(failing(results), {'R2 proximacentauri': ['chargers.json: generatedAt 22 h old']})
 
@@ -173,12 +173,12 @@ class Proxima(unittest.TestCase):
 
     def test_wrong_schema_and_bad_body(self):
         results = hc.run(NOW, fake_get({
-            f'{hc.PROXIMA}/chargers.json': hc.Fetched(200, b'{"schema": 2}'),
+            f'{hc.PROXIMA}/chargers.json': hc.Fetched(200, b'{"schema": 1}'),
             f'{hc.PROXIMA}/changes.json': hc.Fetched(200, b'\x1f\x8bnot gzip'),
             f'{hc.PROXIMA}/data/sites/00.json.gz': None,
         }))
         self.assertEqual(failing(results), {'R2 proximacentauri': [
-            'chargers.json: schema is not 1', 'changes.json: not valid JSON',
+            'chargers.json: schema is not 2', 'changes.json: not valid JSON',
             'data/sites/00.json.gz: no answer']})
 
     def test_boolean_schema_is_not_1(self):
@@ -299,6 +299,13 @@ class Fetch(unittest.TestCase):
             hc.urllib.request.urlopen = real
         self.assertEqual(len(calls), 3)
 
+
+class SchemaInStep(unittest.TestCase):
+    def test_healthz_expects_the_model_schema(self):
+        # healthz_check can't import ohmigo_dataset (it runs the pipeline): read its constant.
+        import re
+        src = open(os.path.join(os.path.dirname(__file__), '..', 'scripts', 'ohmigo_dataset.py'), encoding='utf-8').read()
+        self.assertEqual(int(re.search(r'^SCHEMA = (\d+)', src, re.M).group(1)), hc.CHARGERS_SCHEMA)
 
 if __name__ == '__main__':
     unittest.main()

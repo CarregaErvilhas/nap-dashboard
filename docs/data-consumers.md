@@ -74,7 +74,7 @@ Top-level keys:
 
 | Key | Type | Notes |
 | --- | --- | --- |
-| `schema` | integer | `1` today |
+| `schema` | integer | `2` today |
 | `generatedAt` | ISO 8601 UTC string | Build time, not a NAP timestamp |
 | `sites` | array | One record per NAP site with at least one socket |
 | `planned` | array? | OSM says planned/under construction and the NAP lacks it; absent when OSM was not read |
@@ -126,7 +126,7 @@ Rules a consumer needs:
 - **No live status.** The model deliberately has no availability or charging state. For status read the NAP dynamic feed (or the AmpereArchive this project uses); for the history use `changes.json` and the shards.
 - **Photos are not copied.** Each `photos[]` entry has `src`; the metadata (`credit`, `license`, `page`, `map`, `published`) is optional and missing values are dropped, so do not reject a photo for lacking them. The images are CC BY-SA 4.0 (or the photo's own licence): if `license` is absent, use CC BY-SA 4.0; show `credit` when present; link `page` (or `map`) only when present and https.
 - **Locations are one level.** `stationAreas` groups sites at one station area, and a site carries its `stationArea` id when it belongs to one. Read [network-model.md](network-model.md) for the full rules.
-- **`hubs` was removed.** The model used to publish `hubs` (places such as a shopping centre holding several station areas) and a per-site `hub`. They are no longer published, and will not come back: unlike the blocks above, its absence now means "there are no hubs", so a reader drops any it kept. The station areas inside such a place still take its name. The `schema` stays `1`: readers already had to cope with the key missing.
+- **Schema 2: no hubs.** Schema 1 also published `hubs` (places such as a shopping centre holding several station areas) and a per-site `hub`. Schema 2 drops both, for good. A schema 1 reader would take the missing key as "no new information" and keep its old hubs, so the change bumps `schema`: a reader of schema 2 drops any hubs it kept. The station areas inside such a place still take its name. Nothing else changed between 1 and 2.
 
 The complete field reference is [network-model.md](network-model.md). It is long on purpose: read it once before relying on a field.
 

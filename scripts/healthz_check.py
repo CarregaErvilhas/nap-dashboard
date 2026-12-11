@@ -65,6 +65,9 @@ HOURLY_TABLE = 'polls'
 # corridas seguidas perdidas. O hourly.yml publica de hora a hora, e o `to` e o
 # `until` ficam na hora fechada: 6 h são cinco corridas perdidas.
 CHARGERS_MAX_AGE = dt.timedelta(hours=18)
+# O SCHEMA do ohmigo_dataset.py (não se importa: o módulo corre o pipeline).
+# Entre o merge de um bump e o primeiro refresh, o R2 ainda tem o anterior.
+CHARGERS_SCHEMA = 2
 HOURLY_MAX_AGE = dt.timedelta(hours=6)
 # Uma hora no futuro além disto é um relógio ou um ficheiro errado, não frescura.
 MAX_FUTURE = dt.timedelta(minutes=10)
@@ -276,7 +279,7 @@ def run(now=None, get=fetch):
                 + check_alive(get(f'{PANORAMAX}/api/configuration'), '/api/configuration')))
     out.append(('R2 proximacentauri',
                 check_fresh(get(f'{PROXIMA}/chargers.json'), 'chargers.json',
-                            'schema', 1, 'generatedAt', CHARGERS_MAX_AGE, now)
+                            'schema', CHARGERS_SCHEMA, 'generatedAt', CHARGERS_MAX_AGE, now)
                 + check_fresh(get(f'{PROXIMA}/changes.json'), 'changes.json',
                               'schema', 1, 'to', HOURLY_MAX_AGE, now)
                 + check_fresh(get(f'{PROXIMA}/data/sites/00.json.gz'), 'data/sites/00.json.gz',
