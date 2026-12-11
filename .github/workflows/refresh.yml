@@ -562,7 +562,8 @@ jobs:
           raw = open(src, 'rb').read()
           assert len(raw) < 40_000_000, f'chargers.json com {len(raw)} bytes'
           d = json.loads(raw, parse_constant=no_nan)
-          assert isinstance(d, dict) and d.get('schema') == 1, f'schema {d.get("schema")!r}'
+          # O SCHEMA do ohmigo_dataset.py (tests/test_healthz_check.py SchemaInStep).
+          assert isinstance(d, dict) and d.get('schema') == 2, f'schema {d.get("schema")!r}'
           assert isinstance(d.get('sites'), list) and len(d['sites']) >= 5000, 'menos de 5000 sites'
           assert d.get('generatedAt'), 'sem generatedAt'
           with open(dst, 'wb') as fh:

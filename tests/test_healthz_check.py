@@ -306,6 +306,9 @@ class SchemaInStep(unittest.TestCase):
         import re
         src = open(os.path.join(os.path.dirname(__file__), '..', 'scripts', 'ohmigo_dataset.py'), encoding='utf-8').read()
         self.assertEqual(int(re.search(r'^SCHEMA = (\d+)', src, re.M).group(1)), hc.CHARGERS_SCHEMA)
+        # And refresh.yml's publish_r2 refuses any other schema before the upload.
+        wf = open(os.path.join(os.path.dirname(__file__), '..', '.github', 'workflows', 'refresh.yml'), encoding='utf-8').read()
+        self.assertEqual(re.findall(r"d\.get\('schema'\) == (\d+)", wf), [str(hc.CHARGERS_SCHEMA)])
 
 if __name__ == '__main__':
     unittest.main()
