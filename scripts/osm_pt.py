@@ -290,22 +290,27 @@ class IncompleteWay(Exception):
     """Uma way sem geometria nenhuma e sem resposta da API: não se decide."""
 
 
-def recheck_ways(elements, outline, moved):
-    """Uma way não é editada quando um nó dela se move: se todos os nós
-    conhecidos saíram de PT e não falta nenhum, a way também sai."""
+def recheck_moved(elements, outline, moved):
+    """Uma way não é editada quando um nó dela se move.
+
+    Se todos os nós conhecidos saíram de PT, a way fica inativa no estado (fora
+    do export, mas com tags e geometria) para poder voltar se um nó regressar.
+    Devolve quantas ficaram inativas agora."""
     if not moved:
         return 0
-    dropped = 0
-    for key, way in list(elements.items()):
+    deactivated = 0
+    for key, way in elements.items():
         if not key.startswith('way/') or not moved.intersection(way['nodes']):
             continue
         known = [(elements[f'node/{n}']['lon'], elements[f'node/{n}']['lat'])
                  for n in way['nodes'] if f'node/{n}' in elements]
-        if (way['nodes'] and known and all(f'node/{n}' in elements for n in way['nodes'])
-                and not any(outline.contains(lon, lat) for lon, lat in known)):
-            del elements[key]
-            dropped += 1
-    return dropped
+        complete = all(f'node/{n}' in elements for n in way['nodes'])
+        if any(outline.contains(lon, lat) for lon, lat in known):
+            way.pop('inactive', None)
+        elif complete and known and not way.get('inactive'):
+            way['inactive'] = True
+            deactivated += 1
+    return deactivated
 
 
 def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
@@ -396,7 +401,7 @@ def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
                 stats['incomplete'] += 1
         else:
             stats['relations_ignored'] += 1
-    stats['ways_dropped_moved'] = recheck_ways(elements, outline, moved)
+    stats['ways_deactivated'] = recheck_moved(elements, outline, moved)
     stats['pruned'] = prune(elements)
     return stats
 
@@ -431,10 +436,21 @@ def update(state, base=REPLICATION, max_diffs=2000, outline=None):
 # --- Export ----------------------------------------------------------------
 
 def export_elements(elements):
-    """JSON da Overpass como o do umap_postos: nós (com ou sem tags) e ways."""
+    """JSON da Overpass como o do umap_postos: nós (com ou sem tags) e ways.
+
+    As ways inativas (saíram de PT por movimento de nós) ficam no estado mas não
+    saem, e os nós que só elas referenciam também não."""
+    active_refs = set()
+    for key, el in elements.items():
+        if key.startswith('way/') and not el.get('inactive'):
+            active_refs.update(el.get('nodes', ()))
     out = []
     for key, el in elements.items():
         kind, sid = key.split('/')
+        if kind == 'way' and el.get('inactive'):
+            continue
+        if kind == 'node' and 'tags' not in el and int(sid) not in active_refs:
+            continue
         item = {'type': kind, 'id': int(sid), 'version': el['v']}
         if kind == 'node':
             item.update({'lat': el['lat'], 'lon': el['lon']})

@@ -176,8 +176,12 @@ class Apply(unittest.TestCase):
         # mover os dois nós para fora não edita a way, mas ela deixa de ser de PT
         apply_change(self.els, change(modify=node(1, 40.4, -3.7, version=2)
                                       + node(2, 40.5, -3.6, version=2)), self.o)
-        self.assertNotIn('way/10', self.els)
-        self.assertNotIn('node/1', self.els)
+        self.assertTrue(self.els['way/10'].get('inactive'))
+        self.assertNotIn(10, [e['id'] for e in export_elements(self.els) if e['type'] == 'way'])
+        # um nó volta a entrar: a way volta sozinha (com as tags que já tinha)
+        apply_change(self.els, change(modify=node(1, 38.7, -9.1, version=3)), self.o)
+        self.assertNotIn('inactive', self.els['way/10'])
+        self.assertIn(10, [e['id'] for e in export_elements(self.els) if e['type'] == 'way'])
 
     def test_every_action_block_is_processed(self):
         raw = ('<osmChange version="0.6">'
