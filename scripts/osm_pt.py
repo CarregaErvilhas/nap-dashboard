@@ -1,15 +1,15 @@
 """OSM de Portugal: bootstrap pelo PBF do Geofabrik + diffs de replicação.
 
-Substitui o dump do avataranedotas/umap_postos (12-26 h de atraso) por um
-Cópia própria do OSM de Portugal, atualizada ao minuto. O estado guarda os elementos com tags de
-carregamento que estão em Portugal (polígono de assets/pt_area.json, o mesmo
-recorte do PBF do Geofabrik) e os nós referenciados pelas ways mantidas, para a
-geometria sobreviver aos diffs.
+Substitui o dump do avataranedotas/umap_postos (12-26 h de atraso) por uma
+cópia própria do OSM de Portugal, atualizada ao minuto. O estado guarda os
+elementos com tags de carregamento que estão em Portugal (polígono de
+assets/pt_area.json, o mesmo recorte do PBF do Geofabrik) e os nós
+referenciados pelas ways mantidas, para a geometria sobreviver aos diffs.
 
 O export tem o mesmo formato do dump do Alexandre (JSON da Overpass:
-{"elements": [...]}) para o osm_umap.py não mudar. Só nós e ways: é o que o
-osm_umap.py consome, e as relations de carregamento são raras (1 em 24 h no
-spike).
+{"elements": [...]}) para o osm_umap.py e os restantes consumidores não
+mudarem. Só nós e ways: é o que o pipeline consome, e as relations de
+carregamento são raras (1 em 24 h no spike).
 
 Uso (da raiz do repo):
   python scripts/osm_pt.py bootstrap --pbf data/geofabrik/portugal.osm.pbf
@@ -26,7 +26,8 @@ Sem estado, corrompido ou atrasado mais de --max-diffs minutos, o update recusa
 e pede um bootstrap novo (o PBF do Geofabrik já está em cache no refresh.yml).
 """
 import argparse
-import gzip
+import datetime as dt
+import http.client
 import json
 import os
 import sys
@@ -37,6 +38,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter
 
+from feed_safe import TooBig, gunzip_capped
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 AREA = os.path.join(ROOT, 'assets', 'pt_area.json')
@@ -45,14 +48,31 @@ REPLICATION = 'https://planet.openstreetmap.org/replication/minute'
 OSM_API = 'https://api.openstreetmap.org/api/0.6'
 USER_AGENT = 'nap-dashboard/1.0 (OSM PT; github.com/CarregaErvilhas/nap-dashboard)'
 
-# As mesmas tags de carregamento da query do umap_postos e do osm_umap.py.
+# Tetos de segurança para downloads e diffs descomprimidos (alinhado com feed_safe.py).
+MAX_HTTP_BODY = 64 * 1024 * 1024
+MAX_OSC_BYTES = 256 * 1024 * 1024
+# Folga em graus fora da bbox de PT para sondar ways desconhecidas (~50 km).
+OUTLINE_NEAR_PAD = 0.5
+# Margem de sobreposição (em diffs de 1 min) ao ancorar o bootstrap no planeta:
+# o apply é idempotente pela version, por isso repetir 5 min garante zero lacunas.
+BOOTSTRAP_OVERLAP = 5
+# Mínimo de elementos com tags num bootstrap válido (Portugal tem >13 000).
+MIN_BOOTSTRAP_ELEMENTS = 1000
+NODE_FETCH_BATCH = 100
+
+# Tags de carregamento consumidas pelo osm_umap.py, osm_tags.py, station_areas.py
+# e osm_planned.py (inclui planned:/proposed: além das do dump umap_postos).
 CHARGER_TAGS = {
     'amenity': 'charging_station',
     'construction:amenity': 'charging_station',
+    'planned:amenity': 'charging_station',
+    'proposed:amenity': 'charging_station',
     'disused:amenity': 'charging_station',
     'removed:amenity': 'charging_station',
     'man_made': 'charge_point',
     'construction:man_made': 'charge_point',
+    'planned:man_made': 'charge_point',
+    'proposed:man_made': 'charge_point',
     'disused:man_made': 'charge_point',
     'removed:man_made': 'charge_point',
 }
@@ -70,20 +90,44 @@ class Outline:
     É o mesmo polígono com que o PBF de Portugal é cortado, por isso o estado do
     bootstrap e os diffs usam exatamente o mesmo critério. Cobre a costa (e os
     pontões, que a CAOP deixa de fora) e não apanha Espanha nem o mar alto entre
-    ilhas. Regra par-ímpar, como osm_places.inside."""
+    ilhas. Regra par-ímpar com pré-filtro pela bounding box."""
 
     def __init__(self, path=AREA):
-        with open(path) as fh:
+        with open(path, encoding='utf-8') as fh:
             data = json.load(fh)
-        self.rings = [[(float(p[0]), float(p[1])) for p in data['ring']]]
+        ring = [(float(p[0]), float(p[1])) for p in data['ring']]
+        self.rings = [ring]
+        self._edges = []
+        lons, lats = [], []
+        for r in self.rings:
+            if len(r) < 4:
+                continue
+            pts = r[:-1] if r[0] == r[-1] else r
+            edges = tuple(
+                (x1, y1, x2, y2)
+                for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1])
+                if y1 != y2
+            )
+            self._edges.append(edges)
+            lons.extend(p[0] for p in pts)
+            lats.extend(p[1] for p in pts)
+        if lons:
+            self.bbox = (min(lons), min(lats), max(lons), max(lats))
+        else:
+            self.bbox = (0.0, 0.0, -1.0, -1.0)
+
+    def near(self, lon, lat, pad=OUTLINE_NEAR_PAD):
+        x0, y0, x1, y1 = self.bbox
+        return x0 - pad <= lon <= x1 + pad and y0 - pad <= lat <= y1 + pad
 
     def contains(self, lon, lat):
-        for ring in self.rings:
-            if len(ring) < 4:
-                continue
+        x0, y0, x1, y1 = self.bbox
+        if not (x0 <= lon <= x1 and y0 <= lat <= y1):
+            return False
+        for edges in self._edges:
             hit = False
-            for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
-                if (y1 > lat) != (y2 > lat) and lon < (x2 - x1) * (lat - y1) / (y2 - y1) + x1:
+            for ax, ay, bx, by in edges:
+                if (ay > lat) != (by > lat) and lon < (bx - ax) * (lat - ay) / (by - ay) + ax:
                     hit = not hit
             if hit:
                 return True
@@ -101,24 +145,33 @@ def now_iso():
     return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
 
 
+def parse_iso(value):
+    t = dt.datetime.fromisoformat(value.replace('Z', '+00:00'))
+    return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+
+
 def load_state(path):
-    with open(path) as fh:
+    with open(path, encoding='utf-8') as fh:
         return json.load(fh)
 
 
-def save_state(state, path):
-    """Escrita atómica: um leitor nunca vê um estado a meio."""
+def save_json_atomic(obj, path, sort_keys=False):
+    """Escrita atómica: um leitor nunca vê um ficheiro a meio."""
     d = os.path.dirname(path) or '.'
     os.makedirs(d, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=d, prefix='.osm_pt_state.')
+    fd, tmp = tempfile.mkstemp(dir=d, prefix='.osm_pt.')
     try:
-        with os.fdopen(fd, 'w') as fh:
-            json.dump(state, fh, ensure_ascii=False, separators=(',', ':'))
+        with os.fdopen(fd, 'w', encoding='utf-8') as fh:
+            json.dump(obj, fh, ensure_ascii=False, separators=(',', ':'), sort_keys=sort_keys)
         os.replace(tmp, path)
     except BaseException:
         if os.path.exists(tmp):
             os.unlink(tmp)
         raise
+
+
+def save_state(state, path):
+    save_json_atomic(state, path)
 
 
 def prune(elements):
@@ -136,7 +189,7 @@ def prune(elements):
 
 # --- Bootstrap -------------------------------------------------------------
 
-def bootstrap(pbf, outline, source=None):
+def bootstrap(pbf, outline):
     """Lê o PBF e devolve (elements, timestamp). O pyosmium só é usado aqui."""
     import osmium  # no caminho bootstrap, como o osm_places.py
 
@@ -151,7 +204,7 @@ def bootstrap(pbf, outline, source=None):
         if not is_charger(tags):
             continue
         if o.is_node():
-            if not outline.contains(o.location.lon, o.location.lat):
+            if not o.location.valid() or not outline.contains(o.location.lon, o.location.lat):
                 continue
             elements[f'node/{o.id}'] = {'v': o.version, 'lat': o.location.lat,
                                         'lon': o.location.lon, 'tags': tags}
@@ -167,7 +220,8 @@ def bootstrap(pbf, outline, source=None):
                     elements.setdefault(f'node/{nr.ref}', {
                         'v': 0, 'lat': nr.location.lat, 'lon': nr.location.lon})
             kept['ways'] += 1
-    header = osmium.io.Reader(pbf).header()
+    with osmium.io.Reader(pbf) as reader:
+        header = reader.header()
     timestamp = header.get('osmosis_replication_timestamp') or header.get('timestamp') or None
     print(f'bootstrap: {kept["nodes"]} nós e {kept["ways"]} ways de carregamento em PT '
           f'(estado {len(elements)} elementos, header {timestamp})')
@@ -176,20 +230,40 @@ def bootstrap(pbf, outline, source=None):
 
 # --- Replicação ------------------------------------------------------------
 
-def fetch(url, retries=3, timeout=120):
+def _retry_delay(err, attempt):
+    if isinstance(err, urllib.error.HTTPError) and err.code == 429:
+        ra = err.headers.get('Retry-After') if err.headers else None
+        if ra and ra.isdigit():
+            return min(max(int(ra), 1), 60)
+    return 5 * (attempt + 1)
+
+
+def fetch(url, retries=3, timeout=120, retry_404=False, max_bytes=MAX_HTTP_BODY):
     last = None
     for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read()
+                body = r.read(max_bytes + 1)
+                if len(body) > max_bytes:
+                    raise TooBig(f'{url}: resposta passa de {max_bytes} bytes')
+                if getattr(r, 'length', None):
+                    raise http.client.IncompleteRead(body, r.length)
+                return body
         except urllib.error.HTTPError as e:
             last = e
-            if e.code == 404 and attempt + 1 < retries:
-                time.sleep(5)  # a sequência ainda pode estar a ser publicada
+            try:
+                e.close()
+            except Exception:
+                pass
+            retryable = e.code in (429, 500, 502, 503, 504) or (retry_404 and e.code == 404)
+            if retryable and attempt + 1 < retries:
+                time.sleep(_retry_delay(e, attempt))
                 continue
             raise
-        except OSError as e:
+        except TooBig:
+            raise
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError) as e:
             last = e
             if attempt + 1 < retries:
                 time.sleep(5 * (attempt + 1))
@@ -222,22 +296,35 @@ def state_url(base, seq):
     return f'{base}/{n[:3]}/{n[3:6]}/{n[6:]}.state.txt'
 
 
-def sequence_at(timestamp, base=REPLICATION):
-    """Última sequência de replicação com timestamp <= ao dado (busca binária).
+def sequence_at(timestamp, base=REPLICATION, overlap=BOOTSTRAP_OVERLAP):
+    """Última sequência de replicação com timestamp <= ao dado, menos `overlap`.
 
     O header do PBF do Geofabrik traz a sequência dele, não a do planeta; só o
-    timestamp é comparável. ~23 pedidos, uma vez por bootstrap."""
-    latest, _ = latest_state(base)
-    target = timestamp.rstrip('Z')
-    lo, hi = 1, latest
+    timestamp é comparável. Pesquisa exponencial para trás a partir de `latest`
+    seguida de busca binária (~12 pedidos em vez de ~23, sem tocar em ficheiros
+    de 2012). A margem de sobreposição garante zero lacunas na fronteira do PBF."""
+    latest, latest_ts = latest_state(base)
+    target = parse_iso(timestamp)
+    if parse_iso(latest_ts) <= target:
+        return max(1, latest - overlap)
+    hi = latest
+    step = 64
+    lo = max(1, latest - step)
+    while lo > 1:
+        _, ts = parse_state_txt(fetch(state_url(base, lo)).decode())
+        if parse_iso(ts) <= target:
+            break
+        hi = lo
+        step *= 2
+        lo = max(1, latest - step)
     while lo < hi:
         mid = (lo + hi + 1) // 2
         _, ts = parse_state_txt(fetch(state_url(base, mid)).decode())
-        if ts.rstrip('Z') <= target:
+        if parse_iso(ts) <= target:
             lo = mid
         else:
             hi = mid - 1
-    return lo
+    return max(1, lo - overlap)
 
 
 # --- Apply -----------------------------------------------------------------
@@ -249,7 +336,9 @@ def parse_change(raw):
     create...): itera-se cada bloco, nunca só o primeiro.
     """
     if raw[:2] == b'\x1f\x8b':
-        raw = gzip.decompress(raw)
+        raw = gunzip_capped(raw, MAX_OSC_BYTES)
+    elif len(raw) > MAX_OSC_BYTES:
+        raise TooBig(f'osmChange passa de {MAX_OSC_BYTES} bytes')
     root = ET.fromstring(raw)
     for block in root:
         if block.tag not in ('create', 'modify', 'delete'):
@@ -262,117 +351,294 @@ def tags_of(el):
     return {t.get('k'): t.get('v') for t in el.findall('tag')}
 
 
-def fetch_nodes(ids):
-    """Coordenadas em falta via API do OSM (lotes de 50).
+def _fetch_nodes_batch(batch):
+    """Obtém um lote de nós da API do OSM. Devolve dict ou None se a API falhou.
 
-    None quando nenhum lote respondeu (API em baixo): quem chama não pode
-    decidir e tem de repetir. Um dicionário (mesmo parcial) quando houve resposta.
+    A API devolve 404 se algum id do lote nunca existiu (ou foi redigido):
+    divide-se o lote para um id inexistente não esconder os restantes.
     """
-    out = {}
-    ids = [i for i in ids if i]
-    answered = False
-    for i in range(0, len(ids), 50):
-        url = f'{OSM_API}/nodes?nodes={",".join(str(n) for n in ids[i:i + 50])}'
+    url = f'{OSM_API}/nodes?nodes={",".join(str(n) for n in batch)}'
+    try:
+        raw = fetch(url, retry_404=False)
+    except urllib.error.HTTPError as e:
         try:
-            root = ET.fromstring(fetch(url))
-        except (OSError, ET.ParseError):
+            e.close()
+        except Exception:
+            pass
+        if e.code in (404, 410):
+            if len(batch) == 1:
+                return {}
+            mid = len(batch) // 2
+            left = _fetch_nodes_batch(batch[:mid])
+            if left is None:
+                return None
+            right = _fetch_nodes_batch(batch[mid:])
+            if right is None:
+                return None
+            left.update(right)
+            return left
+        return None
+    except (OSError, TooBig):
+        return None
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        return None
+    out = {}
+    for node in root.findall('node'):
+        # Um nó apagado vem com visible="false" e sem coordenadas.
+        if node.get('visible') == 'false' or node.get('lon') is None or node.get('lat') is None:
             continue
-        answered = True
-        for node in root.findall('node'):
-            # Um nó apagado vem com visible="false" e sem coordenadas.
-            if node.get('visible') == 'false' or node.get('lon') is None or node.get('lat') is None:
-                continue
-            out[int(node.get('id'))] = (float(node.get('lon')), float(node.get('lat')))
-    return out if answered else None
+        out[int(node.get('id'))] = (
+            float(node.get('lon')),
+            float(node.get('lat')),
+            int(node.get('version') or 0),
+        )
+    return out
+
+
+def fetch_nodes(ids):
+    """Coordenadas e versão em falta via API do OSM (lotes de 100).
+
+    Devolve dict {id: (lon, lat, version)}, ou None se algum lote falhou
+    transitoriamente (rede, 429, 5xx): quem chama não decide e repete o diff.
+    """
+    unique = list(dict.fromkeys(i for i in ids if i))
+    if not unique:
+        return {}
+    out = {}
+    for i in range(0, len(unique), NODE_FETCH_BATCH):
+        got = _fetch_nodes_batch(unique[i:i + NODE_FETCH_BATCH])
+        if got is None:
+            return None
+        out.update(got)
+    return out
+
+
+def _unpack_coord(val):
+    if len(val) == 2:
+        return (val[0], val[1], 0)
+    return val
 
 
 class IncompleteWay(Exception):
-    """Uma way sem geometria nenhuma e sem resposta da API: não se decide."""
+    """Uma way com geometria em falta e sem resposta da API: não se decide."""
 
 
 def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
-    """Aplica um osmChange ao dicionário do estado (mutação), devolve contagens.
+    """Aplica um osmChange ao dicionário do estado (mutação atómica por diff).
 
-    Idempotente pela version: repetir um diff já aplicado não muda nada. Um
-    delete vem sem tags e só pode ser casado por id contra o estado."""
+    Idempotente pela version (incluindo deletes): repetir um diff já aplicado
+    não muda nada. Processa nós antes de ways (suporta ways antes dos seus nós
+    no mesmo diff), guarda coordenadas de todos os nós do diff para evitar
+    pedidos à API em ways criadas fora de PT, e sonda um único nó por way
+    desconhecida antes de pedir o resto da geometria."""
     stats = Counter()
+    node_ops = []
+    way_ops = []
     for action, el in parse_change(raw):
         kind = el.tag
-        key = f'{kind}/{el.get("id")}'
-        version = int(el.get('version') or 0)
-        tags = tags_of(el)
+        if kind == 'node':
+            nid = int(el.get('id'))
+            version = int(el.get('version') or 0)
+            if action == 'delete':
+                node_ops.append((action, nid, version, None, None, None))
+            else:
+                node_ops.append((action, nid, version,
+                                 float(el.get('lon')), float(el.get('lat')), tags_of(el)))
+        elif kind == 'way':
+            wid = int(el.get('id'))
+            version = int(el.get('version') or 0)
+            if action == 'delete':
+                way_ops.append((action, wid, version, None, None))
+            else:
+                nodes = [int(nd.get('ref')) for nd in el.findall('nd')]
+                way_ops.append((action, wid, version, nodes, tags_of(el)))
+        else:
+            stats['relations_ignored'] += 1
+
+    # Estado simulado dos nós após este diff (para resolver ways sem mutar
+    # `elements` antes de todos os pedidos à API sucederem).
+    diff_nodes = {}
+    deleted_nodes = set()
+    for action, nid, version, lon, lat, _ in node_ops:
+        if nid in diff_nodes:
+            cur_v = diff_nodes[nid][2]
+        elif nid not in deleted_nodes and f'node/{nid}' in elements:
+            cur_v = elements[f'node/{nid}']['v']
+        else:
+            cur_v = -1
         if action == 'delete':
-            if key in elements:
+            if version and cur_v >= version:
+                continue
+            diff_nodes.pop(nid, None)
+            deleted_nodes.add(nid)
+        else:
+            if cur_v >= version:
+                continue
+            deleted_nodes.discard(nid)
+            diff_nodes[nid] = (lon, lat, version)
+
+    def lookup_node(nid):
+        if nid in diff_nodes:
+            return diff_nodes[nid]
+        if nid in deleted_nodes:
+            return None
+        el = elements.get(f'node/{nid}')
+        if el is not None and 'lon' in el:
+            return (el['lon'], el['lat'], el['v'])
+        return None
+
+    # Identifica as ways de carregamento que sobrevivem no fim do diff.
+    final_ways = {}
+    way_v = {}
+    for action, wid, version, nodes, tags in way_ops:
+        cur_v = way_v.get(wid, elements[f'way/{wid}']['v'] if f'way/{wid}' in elements else -1)
+        if action == 'delete':
+            if version and cur_v >= version:
+                continue
+            way_v[wid] = version or cur_v
+            final_ways.pop(wid, None)
+        else:
+            if cur_v >= version:
+                continue
+            way_v[wid] = version
+            if is_charger(tags):
+                final_ways[wid] = nodes
+            else:
+                final_ways.pop(wid, None)
+
+    # Fase de obtenção de nós em falta (em lote, antes de qualquer mutação).
+    fetched = {}
+    need_full = []
+    probe_ways = []
+    for wid, nodes in final_ways.items():
+        known = []
+        missing = []
+        seen = set()
+        for n in nodes:
+            if n in seen:
+                continue
+            seen.add(n)
+            c = lookup_node(n)
+            if c is not None:
+                known.append(c)
+            else:
+                missing.append(n)
+        if not missing:
+            continue
+        if any(outline.contains(lon, lat) for lon, lat, _ in known):
+            need_full.extend(missing)
+        elif any(not outline.near(lon, lat) for lon, lat, _ in known):
+            continue
+        else:
+            probe_ways.append((wid, missing))
+
+    if probe_ways:
+        probes = list(dict.fromkeys(m[0] for _, m in probe_ways))
+        got = node_fetch(probes)
+        if got is None:
+            raise IncompleteWay(f'API indisponível ao sondar {len(probes)} nós para {len(probe_ways)} ways')
+        for nid, val in got.items():
+            fetched[nid] = _unpack_coord(val)
+        for _, missing in probe_ways:
+            probe = fetched.get(missing[0])
+            if probe is not None and not outline.near(probe[0], probe[1]):
+                continue
+            need_full.extend(missing[1:])
+
+    need = list(dict.fromkeys(n for n in need_full if n not in fetched))
+    if need:
+        got = node_fetch(need)
+        if got is None:
+            raise IncompleteWay(f'API indisponível ao obter {len(need)} nós de geometria')
+        for nid, val in got.items():
+            fetched[nid] = _unpack_coord(val)
+
+    # Mutação: nós primeiro, depois ways, depois prune.
+    for action, nid, version, lon, lat, tags in node_ops:
+        key = f'node/{nid}'
+        old = elements.get(key)
+        if action == 'delete':
+            if old is not None:
+                if version and old['v'] >= version:
+                    stats['stale'] += 1
+                    continue
                 del elements[key]
                 stats['deleted'] += 1
             else:
                 stats['deleted_unseen'] += 1
             continue
-        old = elements.get(key)
         if old is not None and old['v'] >= version:
             stats['stale'] += 1
             continue
-        if kind == 'node':
-            lon, lat = float(el.get('lon')), float(el.get('lat'))
-            if is_charger(tags):
-                if outline.contains(lon, lat):
-                    elements[key] = {'v': version, 'lat': lat, 'lon': lon, 'tags': tags}
-                    stats['kept'] += 1
-                else:
-                    # fora de PT: perde as tags, mas as coordenadas ficam enquanto
-                    # uma way mantida o referenciar (o prune no fim do diff decide).
-                    if old is not None:
-                        old.pop('tags', None)
-                        old.update({'v': version, 'lat': lat, 'lon': lon})
-                    stats['outside'] += 1
-            elif old is not None:
-                # nó de geometria de uma way: perde as tags e só mudam as coordenadas
-                old.pop('tags', None)
-                old.update({'v': version, 'lat': lat, 'lon': lon})
-                stats['moved'] += 1
-            elif outline.contains(lon, lat):
-                # sem tags: fica só como geometria até ao prune do fim do diff (pode
-                # ser um nó de uma way que vem no mesmo bloco, antes ou depois)
-                elements[key] = {'v': version, 'lat': lat, 'lon': lon}
-                stats['geometry'] += 1
-        elif kind == 'way':
-            if not is_charger(tags):
-                if key in elements:
-                    del elements[key]
-                    stats['dropped'] += 1
-                continue
-            nodes = [int(nd.get('ref')) for nd in el.findall('nd')]
-            coords = {int(k.split('/')[1]): (e['lon'], e['lat'])
-                      for k, e in elements.items()
-                      if k.startswith('node/') and 'lon' in e}
-            missing = [n for n in nodes if n not in coords]
-            if missing:
-                got = node_fetch(missing)
-                if got is None and not any(n in coords for n in nodes):
-                    # sem geometria nenhuma e a API falhou: não dá para decidir
-                    # se a way é de PT. Falha o update (sem checkpoint) para o
-                    # diff ser repetido na próxima corrida.
-                    raise IncompleteWay(f'way/{el.get("id")}: sem coordenadas para {len(missing)} nós')
-                coords.update(got or {})
-            inside = any(outline.contains(lon, lat) for lon, lat in
-                         (coords[n] for n in nodes if n in coords))
-            if inside:
-                # chega um nó dentro: a way é de PT mesmo que falte geometria
-                elements[key] = {'v': version, 'nodes': nodes, 'tags': tags}
-                for n in nodes:
-                    if n in coords:
-                        elements.setdefault(f'node/{n}', {'v': 0, 'lon': coords[n][0],
-                                                          'lat': coords[n][1]})
+        if is_charger(tags):
+            if outline.contains(lon, lat):
+                elements[key] = {'v': version, 'lat': lat, 'lon': lon, 'tags': tags}
                 stats['kept'] += 1
-            elif all(n in coords for n in nodes):
-                if key in elements:
-                    del elements[key]
-                stats['outside'] += 1
             else:
-                # fora, mas com nós por resolver: não apaga uma decisão anterior
-                stats['incomplete'] += 1
+                # fora de PT: perde as tags, mas as coordenadas ficam enquanto
+                # uma way mantida o referenciar (o prune no fim do diff decide).
+                if old is not None:
+                    old.pop('tags', None)
+                    old.update({'v': version, 'lat': lat, 'lon': lon})
+                stats['outside'] += 1
+        elif old is not None:
+            # nó de geometria de uma way: perde as tags e só mudam as coordenadas
+            old.pop('tags', None)
+            old.update({'v': version, 'lat': lat, 'lon': lon})
+            stats['moved'] += 1
+        elif outline.contains(lon, lat):
+            # sem tags: fica só como geometria até ao prune do fim do diff
+            elements[key] = {'v': version, 'lat': lat, 'lon': lon}
+            stats['geometry'] += 1
+
+    for action, wid, version, nodes, tags in way_ops:
+        key = f'way/{wid}'
+        old = elements.get(key)
+        if action == 'delete':
+            if old is not None:
+                if version and old['v'] >= version:
+                    stats['stale'] += 1
+                    continue
+                del elements[key]
+                stats['deleted'] += 1
+            else:
+                stats['deleted_unseen'] += 1
+            continue
+        if old is not None and old['v'] >= version:
+            stats['stale'] += 1
+            continue
+        if not is_charger(tags):
+            if key in elements:
+                del elements[key]
+                stats['dropped'] += 1
+            continue
+        resolved = {}
+        for n in nodes:
+            if n in resolved:
+                continue
+            el = elements.get(f'node/{n}')
+            if el is not None and 'lon' in el:
+                resolved[n] = (el['lon'], el['lat'], el['v'])
+            elif n in diff_nodes:
+                resolved[n] = diff_nodes[n]
+            elif n in fetched:
+                resolved[n] = fetched[n]
+        inside = any(outline.contains(lon, lat) for lon, lat, _ in resolved.values())
+        if inside:
+            elements[key] = {'v': version, 'nodes': nodes, 'tags': tags}
+            for n, (lon, lat, nv) in resolved.items():
+                elements.setdefault(f'node/{n}', {'v': nv, 'lon': lon, 'lat': lat})
+            stats['kept'] += 1
+        elif len(resolved) == len(set(nodes)) or any(not outline.near(lon, lat) for lon, lat, _ in resolved.values()):
+            if key in elements:
+                del elements[key]
+            stats['outside'] += 1
         else:
-            stats['relations_ignored'] += 1
+            # fora, mas com nós por resolver (ex. nós apagados): não apaga decisão anterior
+            stats['incomplete'] += 1
+
     stats['pruned'] = prune(elements)
     return stats
 
@@ -395,7 +661,7 @@ def update(state, base=REPLICATION, max_diffs=2000, outline=None):
         sys.exit(3)  # código próprio: o workflow faz bootstrap só neste caso
     stats = Counter()
     for seq in range(start + 1, latest + 1):
-        stats.update(apply_change(state['elements'], fetch(diff_url(base, seq)), outline))
+        stats.update(apply_change(state['elements'], fetch(diff_url(base, seq), retry_404=True), outline))
         state['sequence'] = seq
         if seq % 100 == 0 or seq == latest:
             print(f'  {seq - start}/{gap} diffs, {len(state["elements"])} elementos')
@@ -407,11 +673,14 @@ def update(state, base=REPLICATION, max_diffs=2000, outline=None):
 # --- Export ----------------------------------------------------------------
 
 def export_elements(elements):
-    """JSON da Overpass como o do umap_postos: nós (com ou sem tags) e ways."""
+    """JSON da Overpass como o do umap_postos: nós (com ou sem tags) e ways.
+
+    Sem `version`: nenhum consumidor a lê, e omiti-la evita que edições sem
+    efeito em nós de geometria mudem o hash do export."""
     out = []
     for key, el in elements.items():
         kind, sid = key.split('/')
-        item = {'type': kind, 'id': int(sid), 'version': el['v']}
+        item = {'type': kind, 'id': int(sid)}
         if kind == 'node':
             item.update({'lat': el['lat'], 'lon': el['lon']})
         else:
@@ -431,6 +700,10 @@ def cmd_bootstrap(args):
     if not timestamp:
         sys.exit('FAIL: o PBF não traz osmosis_replication_timestamp; sem âncora '
                  'para os diffs.')
+    tagged = sum(1 for el in elements.values() if 'tags' in el)
+    if tagged < args.min_elements:
+        sys.exit(f'FAIL: só {tagged} elementos com tags no PBF (mín {args.min_elements}); '
+                 f'o estado não é escrito.')
     seq = sequence_at(timestamp, args.replication)
     save_state(new_state(seq, timestamp, f'geofabrik:{os.path.basename(args.pbf)}', elements),
                args.state)
@@ -449,9 +722,7 @@ def cmd_update(args):
 def cmd_export(args):
     state = load_state(args.state)
     out = {'elements': export_elements(state['elements'])}
-    os.makedirs(os.path.dirname(args.out) or '.', exist_ok=True)
-    with open(args.out, 'w') as fh:
-        json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
+    save_json_atomic(out, args.out, sort_keys=True)
     tagged = sum(1 for e in out['elements'] if 'tags' in e)
     print(f'{tagged} elementos com tags ({len(out["elements"])} no total) em {args.out}')
 
@@ -473,6 +744,8 @@ def main(argv=None):
     b = sub.add_parser('bootstrap', help='ler o PBF do Geofabrik e criar o estado')
     b.add_argument('--pbf', required=True)
     b.add_argument('--replication', default=REPLICATION)
+    b.add_argument('--min-elements', type=int, default=MIN_BOOTSTRAP_ELEMENTS,
+                   help=f'mínimo de elementos com tags (default {MIN_BOOTSTRAP_ELEMENTS})')
     b.set_defaults(func=cmd_bootstrap)
 
     u = sub.add_parser('update', help='aplicar os diffs de replicação em falta')

@@ -35,6 +35,7 @@ import urllib.request
 
 import numpy as np
 import pandas as pd
+from feed_safe import load_json
 from md_safe import md_cell, md_code
 
 CACHE = 'data/umap_cache'
@@ -104,11 +105,11 @@ def osm_raw_features():
     (always downloaded, never the local copy). A local file older than a day
     is not trusted: the remote dump is fetched and replaces it."""
     path = os.path.join(CACHE, 'todos.json')
-    if os.environ.get('OSM_SOURCE', 'local') == 'alexandre':
+    src = (os.environ.get('OSM_SOURCE') or 'local').strip()
+    if src == 'alexandre':
         o = fetch(OSM_RAW, 'todos.json', ttl=0)
     elif os.path.exists(path) and time.time() - os.path.getmtime(path) < 86400:
-        with open(path) as fh:
-            o = json.load(fh)
+        o = load_json(path)
     else:
         o = fetch(OSM_RAW, 'todos.json', ttl=86400)
     els = o['elements']
