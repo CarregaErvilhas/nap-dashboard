@@ -13,8 +13,8 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
-from osm_pt import (Outline, apply_change, diff_url, export_elements, is_charger,  # noqa: E402
-                    parse_state_txt, prune, state_url)
+from osm_pt import (IncompleteWay, Outline, apply_change, diff_url, export_elements,  # noqa: E402
+                    is_charger, parse_state_txt, prune, state_url)
 
 # Quadrado que cobre o continente (lon -10..-8, lat 37..40); tudo o resto fora.
 SQUARE = {'ring': [[-10, 37], [-8, 37], [-8, 40], [-10, 40], [-10, 37]]}
@@ -144,8 +144,43 @@ class Apply(unittest.TestCase):
 
     def test_way_outside_is_dropped(self):
         xml = change(create=node(1, 40.4, -3.7) + node(2, 40.5, -3.6) + way(10, [1, 2]))
-        apply_change(self.els, xml, self.o)
+        apply_change(self.els, xml, self.o,
+                     node_fetch=lambda ids: {1: (-3.7, 40.4), 2: (-3.6, 40.5)})
         self.assertNotIn('way/10', self.els)
+
+    def test_way_with_one_known_node_inside_is_kept_even_if_incomplete(self):
+        # chega um nó dentro: a way é de PT, mesmo sem o resto da geometria
+        xml = change(create=node(1, 38.7, -9.1) + way(10, [1, 99]))
+        stats = apply_change(self.els, xml, self.o, node_fetch=lambda ids: None)
+        self.assertEqual(stats['kept'], 1)
+        self.assertIn('way/10', self.els)
+        self.assertNotIn('node/99', self.els)
+
+    def test_undecidable_way_fails_instead_of_being_lost(self):
+        # sem geometria e sem API: o update tem de repetir o diff, não o saltar
+        with self.assertRaises(IncompleteWay):
+            apply_change(self.els, change(create=way(10, [7, 8])), self.o,
+                         node_fetch=lambda ids: None)
+
+    def test_every_action_block_is_processed(self):
+        raw = ('<osmChange version="0.6">'
+               f'<create>{node(1, 38.7, -9.1, tags=CHARGER)}</create>'
+               f'<modify>{node(1, 38.8, -9.2, version=2, tags=CHARGER)}</modify>'
+               f'<create>{node(3, 38.9, -9.3, tags=CHARGER)}</create>'
+               '</osmChange>').encode()
+        apply_change(self.els, raw, self.o)
+        self.assertEqual(self.els['node/1']['v'], 2)  # o modify aplicou-se
+        self.assertIn('node/3', self.els)              # o segundo <create> não se perde
+
+    def test_charger_node_leaving_pt_keeps_geometry_of_a_kept_way(self):
+        apply_change(self.els, change(create=node(1, 38.7, -9.1, tags=CHARGER) + way(10, [1])),
+                     self.o)
+        apply_change(self.els, change(modify=node(1, 40.4, -3.7, version=2, tags=CHARGER)),
+                     self.o)
+        # perdeu as tags, mas a way 10 ainda o referencia
+        self.assertIn('node/1', self.els)
+        self.assertNotIn('tags', self.els['node/1'])
+        self.assertEqual((self.els['node/1']['lat'], self.els['node/1']['lon']), (40.4, -3.7))
 
     def test_way_without_geometry_waits_instead_of_guessing(self):
         # nenhum nó conhecido: não dá para decidir a área

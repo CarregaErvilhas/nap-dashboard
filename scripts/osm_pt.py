@@ -243,15 +243,19 @@ def sequence_at(timestamp, base=REPLICATION):
 # --- Apply -----------------------------------------------------------------
 
 def parse_change(raw):
-    """Elementos de um osmChange, por ação. Suporta .osc e .osc.gz."""
+    """Elementos de um osmChange, pela ordem do documento. Suporta .osc e .osc.gz.
+
+    Um osmChange pode ter mais do que um bloco da mesma ação (create, modify,
+    create...): itera-se cada bloco, nunca só o primeiro.
+    """
     if raw[:2] == b'\x1f\x8b':
         raw = gzip.decompress(raw)
     root = ET.fromstring(raw)
-    for action in ('create', 'modify', 'delete'):
-        block = root.find(action)
-        if block is not None:
-            for el in block:
-                yield action, el
+    for block in root:
+        if block.tag not in ('create', 'modify', 'delete'):
+            continue
+        for el in block:
+            yield block.tag, el
 
 
 def tags_of(el):
@@ -259,18 +263,28 @@ def tags_of(el):
 
 
 def fetch_nodes(ids):
-    """Coordenadas em falta via API do OSM (lotes de 50). Falha -> {}."""
+    """Coordenadas em falta via API do OSM (lotes de 50).
+
+    None quando nenhum lote respondeu (API em baixo): quem chama não pode
+    decidir e tem de repetir. Um dicionário (mesmo parcial) quando houve resposta.
+    """
     out = {}
     ids = [i for i in ids if i]
+    answered = False
     for i in range(0, len(ids), 50):
         url = f'{OSM_API}/nodes?nodes={",".join(str(n) for n in ids[i:i + 50])}'
         try:
             root = ET.fromstring(fetch(url))
         except (OSError, ET.ParseError):
-            return out
+            continue
+        answered = True
         for node in root.findall('node'):
             out[int(node.get('id'))] = (float(node.get('lon')), float(node.get('lat')))
-    return out
+    return out if answered else None
+
+
+class IncompleteWay(Exception):
+    """Uma way sem geometria nenhuma e sem resposta da API: não se decide."""
 
 
 def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
@@ -302,7 +316,11 @@ def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
                     elements[key] = {'v': version, 'lat': lat, 'lon': lon, 'tags': tags}
                     stats['kept'] += 1
                 else:
-                    elements.pop(key, None)
+                    # fora de PT: perde as tags, mas as coordenadas ficam enquanto
+                    # uma way mantida o referenciar (o prune no fim do diff decide).
+                    if old is not None:
+                        old.pop('tags', None)
+                        old.update({'v': version, 'lat': lat, 'lon': lon})
                     stats['outside'] += 1
             elif old is not None:
                 # nó de geometria de uma way: perde as tags e só mudam as coordenadas
@@ -326,25 +344,30 @@ def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
                       if k.startswith('node/') and 'lon' in e}
             missing = [n for n in nodes if n not in coords]
             if missing:
-                coords.update(node_fetch(missing))
+                got = node_fetch(missing)
+                if got is None and not any(n in coords for n in nodes):
+                    # sem geometria nenhuma e a API falhou: não dá para decidir
+                    # se a way é de PT. Falha o update (sem checkpoint) para o
+                    # diff ser repetido na próxima corrida.
+                    raise IncompleteWay(f'way/{el.get("id")}: sem coordenadas para {len(missing)} nós')
+                coords.update(got or {})
             inside = any(outline.contains(lon, lat) for lon, lat in
                          (coords[n] for n in nodes if n in coords))
-            complete = all(n in coords for n in nodes)
-            if not inside and not complete:
-                # sem geometria suficiente para decidir: mantém a decisão anterior
-                stats['incomplete'] += 1
-                continue
             if inside:
+                # chega um nó dentro: a way é de PT mesmo que falte geometria
                 elements[key] = {'v': version, 'nodes': nodes, 'tags': tags}
                 for n in nodes:
                     if n in coords:
                         elements.setdefault(f'node/{n}', {'v': 0, 'lon': coords[n][0],
                                                           'lat': coords[n][1]})
                 stats['kept'] += 1
-            else:
+            elif all(n in coords for n in nodes):
                 if key in elements:
                     del elements[key]
                 stats['outside'] += 1
+            else:
+                # fora, mas com nós por resolver: não apaga uma decisão anterior
+                stats['incomplete'] += 1
         else:
             stats['relations_ignored'] += 1
     stats['pruned'] = prune(elements)

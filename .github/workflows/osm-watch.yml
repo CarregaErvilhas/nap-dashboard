@@ -122,8 +122,6 @@ jobs:
           elif time.time() - last < 600:
               print(f'sem dispatch: debounce ({int(600 - (time.time() - last))}s)')
           else:
-              st['dispatched_hash'] = h
-              st['last_dispatch_at'] = int(time.time())
               print(f'dispatch ({h})')
               marker = 'yes'
           json.dump(st, open(state_path, 'w'), ensure_ascii=False, separators=(',', ':'))
@@ -153,13 +151,33 @@ jobs:
           aws s3 cp state.json.gz "s3://$R2/$R2_PREFIX/state.json.gz" --endpoint-url "$ep" \
             --content-encoding gzip --content-type application/json --only-show-errors
 
+      # O marcador (dispatched_hash/last_dispatch_at) só é gravado depois de o
+      # GitHub aceitar o dispatch: se falhar, a próxima corrida tenta outra vez.
       - name: Dispatch build if the OSM changed
         if: steps.export.outputs.dispatch == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.ENTROPY_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.ENTROPY_R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
         run: |
+          set -euo pipefail
           gh workflow run refresh.yml --repo "$GITHUB_REPOSITORY" -f osm_only=true
           echo "refresh.yml disparado em modo osm_only"
+          python3 - "$STATE" <<'PY'
+          import json, sys, time
+          st = json.load(open(sys.argv[1]))
+          st['dispatched_hash'] = st['hash']
+          st['last_dispatch_at'] = int(time.time())
+          json.dump(st, open(sys.argv[1], 'w'), ensure_ascii=False, separators=(',', ':'))
+          PY
+          gzip -9 -n -c "$STATE" > state.json.gz
+          aws s3 cp state.json.gz "s3://$R2/$R2_PREFIX/state.json.gz" \
+            --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --content-encoding gzip --content-type application/json --only-show-errors
 
       - name: Lag check (2 h)
         run: |

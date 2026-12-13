@@ -45,6 +45,10 @@ deploy do Pages (`site.published.json`) e o dispatch do import do olh'o'posto
 (job `oop`, com a App `DISPATCH_APP_CLIENT_ID`/`DISPATCH_APP_PRIVATE_KEY`; sem
 ela, o cron do `import-stations.yml` importa em até 2 h).
 
+Se o `pages.yml` falhar depois de o ponteiro do site já ter sido gravado, nenhum
+conteúdo novo volta a disparar o deploy: uma corrida manual com `force` (ou um
+push para a `main`) republica.
+
 ## Área de Portugal
 
 O filtro é `assets/pt_area.json`, o polígono de recorte do Geofabrik

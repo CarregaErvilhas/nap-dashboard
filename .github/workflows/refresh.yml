@@ -93,7 +93,7 @@ env:
 # conteúdo; duas corridas sobrepostas podem publicar as duas (nunca o mesmo
 # conteúdo duas vezes seguidas).
 concurrency:
-  group: refresh-${{ (github.event.schedule == '37 * * * *' || inputs.osm_only) && 'osm' || ((github.event.schedule == '0 6 * * 1' || inputs.report) && 'report' || 'data') }}
+  group: refresh-${{ (github.event.schedule == '0 6 * * 1' || inputs.report) && 'report' || ((github.event.schedule == '37 * * * *' || inputs.osm_only) && 'osm' || 'data') }}
   cancel-in-progress: false
 
 jobs:
@@ -124,7 +124,8 @@ jobs:
           set -uo pipefail
           if [ "$FORCE" = true ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           # As corridas OSM são baratas e já vêm limitadas pelo osm-watch: sem gate.
-          if [ "$OSM_ONLY" = true ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # (Com report=true o relatório manda: mantém a proteção contra relatório repetido.)
+          if [ "$OSM_ONLY" = true ] && [ "$REPORT" != true ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           now=$(date -u +%s); run=true
           if [ "$REPORT" = true ]; then
             # Segunda-feira 00:00 UTC desta semana.
@@ -213,13 +214,14 @@ jobs:
       # publish_r2 fica com tokens R2). Sem ele (primeira vez, R2 em baixo), o
       # osm_umap.py usa o dump do umap_postos como antes.
       - name: OSM file from our PT copy
+        if: env.OSM_SOURCE != 'alexandre'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
         with:
           name: osm-pt
           path: data/umap_cache
       - name: Require the OSM file in OSM mode
-        if: env.OSM_ONLY == 'true'
+        if: env.OSM_ONLY == 'true' && env.OSM_SOURCE != 'alexandre'
         run: test -s data/umap_cache/todos.json
       # O inventário estático (~190 MB) muda cerca de uma vez por dia: fica em
       # cache com o ETag, o fetch_data.sh envia-o em If-None-Match e um 304 usa
@@ -590,8 +592,10 @@ jobs:
   deploy:
     needs: [gate, refresh, publish, publish_r2]
     # Só quando os dados do site mudaram (site_changed do publish_r2): um build
-    # OSM de hora a hora que não muda o site não volta a publicar o Pages.
-    if: ${{ !cancelled() && needs.gate.outputs.run == 'true' && needs.refresh.result == 'success' && needs.publish.outputs.pushed_pages != 'true' && needs.publish_r2.outputs.site_changed == 'true' }}
+    # OSM de hora a hora que não muda o site não volta a publicar o Pages. force
+    # repete o deploy (ex.: o pages.yml anterior falhou depois de o ponteiro já
+    # ter sido gravado e nenhum conteúdo mudou desde então).
+    if: ${{ !cancelled() && needs.gate.outputs.run == 'true' && needs.refresh.result == 'success' && needs.publish.outputs.pushed_pages != 'true' && (needs.publish_r2.outputs.site_changed == 'true' || inputs.force == true) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -616,7 +620,7 @@ jobs:
   # hash decide o deploy do site (site_changed) e o dispatch do import.
   publish_r2:
     needs: [gate, refresh]
-    if: needs.gate.outputs.run == 'true'
+    if: ${{ !cancelled() && needs.gate.outputs.run == 'true' && needs.refresh.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: {}
@@ -684,14 +688,15 @@ jobs:
 
           now = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
           changed = {}
-          for key, h in (('model', model), ('site', site)):
+          # key = nome do output; name = ficheiro do ponteiro no R2.
+          for key, name, h in (('model', 'chargers', model), ('site', 'site', site)):
               try:
-                  prev = json.load(open(os.path.join(tmp, f'{key}.published.json')))
+                  prev = json.load(open(os.path.join(tmp, f'{name}.published.json')))
               except (OSError, ValueError):
                   prev = {}
               changed[key] = prev.get('hash') != h
-              json.dump({'at': now, 'hash': h}, open(os.path.join(tmp, f'{key}.published.json'), 'w'))
-              print(f'{key}: {h[:16]} (mudou: {changed[key]})')
+              json.dump({'at': now, 'hash': h}, open(os.path.join(tmp, f'{name}.published.json'), 'w'))
+              print(f'{name}: {h[:16]} (mudou: {changed[key]})')
           with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
               for key, ch in changed.items():
                   fh.write(f'{key}_changed={"true" if ch else "false"}\n')
@@ -811,7 +816,7 @@ jobs:
     needs: [gate, refresh]
     # Só o relatório semanal faz commit (a mesma condição do REPORT acima: o
     # contexto env não existe no if de um job).
-    if: needs.gate.outputs.run == 'true' && (github.event.schedule == '0 6 * * 1' || inputs.report == true)
+    if: ${{ !cancelled() && needs.gate.outputs.run == 'true' && needs.refresh.result == 'success' && (github.event.schedule == '0 6 * * 1' || inputs.report == true) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
