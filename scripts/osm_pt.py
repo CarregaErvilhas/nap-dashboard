@@ -425,6 +425,29 @@ class IncompleteWay(Exception):
     """Uma way com geometria em falta e sem resposta da API: não se decide."""
 
 
+def recheck_moved(elements, outline, moved):
+    """Uma way não é editada quando um nó dela se move.
+
+    Se todos os nós conhecidos saíram de PT, a way fica inativa no estado (fora
+    do export, mas com tags e geometria) para poder voltar se um nó regressar.
+    Devolve quantas ficaram inativas agora."""
+    if not moved:
+        return 0
+    deactivated = 0
+    for key, way in elements.items():
+        if not key.startswith('way/') or not moved.intersection(way['nodes']):
+            continue
+        known = [(elements[f'node/{n}']['lon'], elements[f'node/{n}']['lat'])
+                 for n in way['nodes'] if f'node/{n}' in elements]
+        complete = all(f'node/{n}' in elements for n in way['nodes'])
+        if any(outline.contains(lon, lat) for lon, lat in known):
+            way.pop('inactive', None)
+        elif complete and known and not way.get('inactive'):
+            way['inactive'] = True
+            deactivated += 1
+    return deactivated
+
+
 def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
     """Aplica um osmChange ao dicionário do estado (mutação atómica por diff).
 
@@ -436,6 +459,7 @@ def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
     stats = Counter()
     node_ops = []
     way_ops = []
+    moved = set()
     for action, el in parse_change(raw):
         kind = el.tag
         if kind == 'node':
@@ -575,6 +599,8 @@ def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
         if is_charger(tags):
             if outline.contains(lon, lat):
                 elements[key] = {'v': version, 'lat': lat, 'lon': lon, 'tags': tags}
+                if old is not None:
+                    moved.add(nid)
                 stats['kept'] += 1
             else:
                 # fora de PT: perde as tags, mas as coordenadas ficam enquanto
@@ -582,11 +608,13 @@ def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
                 if old is not None:
                     old.pop('tags', None)
                     old.update({'v': version, 'lat': lat, 'lon': lon})
+                    moved.add(nid)
                 stats['outside'] += 1
         elif old is not None:
             # nó de geometria de uma way: perde as tags e só mudam as coordenadas
             old.pop('tags', None)
             old.update({'v': version, 'lat': lat, 'lon': lon})
+            moved.add(nid)
             stats['moved'] += 1
         elif outline.contains(lon, lat):
             # sem tags: fica só como geometria até ao prune do fim do diff
@@ -643,6 +671,7 @@ def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
             # fora, mas com nós por resolver (ex. nós apagados): não apaga decisão anterior
             stats['incomplete'] += 1
 
+    stats['ways_deactivated'] = recheck_moved(elements, outline, moved)
     stats['pruned'] = prune(elements)
     return stats
 
@@ -679,11 +708,21 @@ def update(state, base=REPLICATION, max_diffs=2000, outline=None):
 def export_elements(elements):
     """JSON da Overpass como o do umap_postos: nós (com ou sem tags) e ways.
 
-    Sem `version`: nenhum consumidor a lê, e omiti-la evita que edições sem
-    efeito em nós de geometria mudem o hash do export."""
+    As ways inativas (saíram de PT por movimento de nós) ficam no estado mas não
+    saem, e os nós que só elas referenciam também não. Sem `version`: nenhum
+    consumidor a lê, e omiti-la evita que edições sem efeito em nós de geometria
+    mudem o hash do export."""
+    active_refs = set()
+    for key, el in elements.items():
+        if key.startswith('way/') and not el.get('inactive'):
+            active_refs.update(el.get('nodes', ()))
     out = []
     for key, el in elements.items():
         kind, sid = key.split('/')
+        if kind == 'way' and el.get('inactive'):
+            continue
+        if kind == 'node' and 'tags' not in el and int(sid) not in active_refs:
+            continue
         item = {'type': kind, 'id': int(sid)}
         if kind == 'node':
             item.update({'lat': el['lat'], 'lon': el['lon']})
