@@ -39,7 +39,7 @@ env:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       actions: write   # gh workflow run refresh.yml
       issues: write    # a issue de falha
@@ -66,13 +66,26 @@ jobs:
           set -uo pipefail
           mkdir -p data/osm
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          if aws s3 cp "s3://$R2/$R2_PREFIX/state.json.gz" - --endpoint-url "$ep" --only-show-errors 2>/dev/null | gunzip > "$STATE" \
-             && python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$STATE"; then
-            echo "estado restaurado ($(python3 -c "import json;d=json.load(open('$STATE'));print(d['sequence'])"))"
-          else
+          # Só um 404 (objeto inexistente) é "sem estado": um token expirado, uma
+          # falha de rede ou do R2 não pode apagar o estado bom e disparar um
+          # bootstrap de 411 MB por cima dele.
+          if aws s3 cp "s3://$R2/$R2_PREFIX/state.json.gz" "$STATE.gz" --endpoint-url "$ep" \
+               --only-show-errors 2>r2.err; then
+            if gunzip -c "$STATE.gz" > "$STATE" \
+               && python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$STATE"; then
+              echo "estado restaurado ($(python3 -c "import json;d=json.load(open('$STATE'));print(d['sequence'])"))"
+            else
+              echo "estado corrompido no R2: bootstrap"
+              rm -f "$STATE"
+            fi
+          elif grep -qE '404|Not Found|NoSuchKey|does not exist' r2.err; then
+            echo "sem estado no R2: bootstrap"
             rm -f "$STATE"
-            echo "sem estado válido no R2: bootstrap"
+          else
+            cat r2.err >&2
+            exit 1
           fi
+          rm -f "$STATE.gz" r2.err
           aws s3 cp "s3://$R2/$R2_PREFIX/osm_pt.json.gz" - --endpoint-url "$ep" --only-show-errors 2>/dev/null | gunzip > "$EXPORT" || rm -f "$EXPORT"
           [ -s "$STATE" ] && echo "have=true" >> "$GITHUB_OUTPUT" || echo "have=false" >> "$GITHUB_OUTPUT"
 
@@ -93,6 +106,9 @@ jobs:
             exit "$code"
           fi
 
+      # O PBF do Geofabrik é regenerado ~1×/dia: o bootstrap fica na data dele,
+      # por isso aplicam-se logo os diffs até agora (senão o export saía com um
+      # dia de atraso e o próximo update podia voltar a pedir bootstrap).
       - name: Bootstrap (PBF do Geofabrik)
         if: steps.restore.outputs.have != 'true' || steps.update.outputs.rebootstrap == 'true'
         run: |
@@ -103,6 +119,7 @@ jobs:
           mv -- "$PBF.part" "$PBF"
           pip install osmium==4.3.2
           python scripts/osm_pt.py --state "$STATE" bootstrap --pbf "$PBF"
+          python scripts/osm_pt.py --state "$STATE" update --max-diffs 2160
 
       - name: Export and hash
         id: export
@@ -185,9 +202,14 @@ jobs:
           python3 - "$STATE" <<'PY'
           import json, sys, urllib.request
           st = json.load(open(sys.argv[1]))
-          req = urllib.request.Request('https://planet.openstreetmap.org/replication/minute/state.txt',
-                                       headers={'User-Agent': 'nap-dashboard/1.0 (OSM PT)'})
-          txt = urllib.request.urlopen(req, timeout=60).read().decode()
+          try:
+              req = urllib.request.Request('https://planet.openstreetmap.org/replication/minute/state.txt',
+                                           headers={'User-Agent': 'nap-dashboard/1.0 (OSM PT)'})
+              txt = urllib.request.urlopen(req, timeout=60).read().decode()
+          except OSError as e:
+              # diagnóstico apenas: não pode falhar a corrida
+              print(f'::warning::sem state.txt da replicação para medir o atraso ({e})')
+              raise SystemExit
           fields = dict(l.split('=', 1) for l in txt.splitlines() if '=' in l and not l.startswith('#'))
           latest = int(fields['sequenceNumber'])
           lag = latest - st['sequence']

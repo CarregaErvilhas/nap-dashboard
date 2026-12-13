@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
 from osm_pt import (IncompleteWay, Outline, apply_change, diff_url, export_elements,  # noqa: E402
                     is_charger, parse_state_txt, prune, state_url)
+import osm_pt  # noqa: E402
 
 # Quadrado que cobre o continente (lon -10..-8, lat 37..40); tudo o resto fora.
 SQUARE = {'ring': [[-10, 37], [-8, 37], [-8, 40], [-10, 40], [-10, 37]]}
@@ -225,6 +226,21 @@ class Apply(unittest.TestCase):
         rel = '<relation id="5" version="1"><tag k="amenity" v="charging_station"/></relation>'
         stats = apply_change(self.els, change(create=rel), self.o)
         self.assertEqual(stats['relations_ignored'], 1)
+
+
+class FetchNodes(unittest.TestCase):
+    def test_deleted_node_is_skipped(self):
+        # o multi fetch devolve os apagados com visible="false" e sem coordenadas
+        xml = (b'<osm version="0.6">'
+               b'<node id="1" version="2" lat="38.7" lon="-9.1"/>'
+               b'<node id="2" version="3" visible="false"/>'
+               b'</osm>')
+        orig = osm_pt.fetch
+        osm_pt.fetch = lambda url, **kw: xml
+        try:
+            self.assertEqual(osm_pt.fetch_nodes([1, 2]), {1: (-9.1, 38.7)})
+        finally:
+            osm_pt.fetch = orig
 
 
 class Export(unittest.TestCase):

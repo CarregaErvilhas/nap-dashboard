@@ -279,6 +279,9 @@ def fetch_nodes(ids):
             continue
         answered = True
         for node in root.findall('node'):
+            # Um nó apagado vem com visible="false" e sem coordenadas.
+            if node.get('visible') == 'false' or node.get('lon') is None or node.get('lat') is None:
+                continue
             out[int(node.get('id'))] = (float(node.get('lon')), float(node.get('lat')))
     return out if answered else None
 
