@@ -378,7 +378,7 @@ def _fetch_nodes_batch(batch):
             left.update(right)
             return left
         return None
-    except (OSError, TooBig):
+    except (OSError, http.client.HTTPException, TooBig):
         return None
     try:
         root = ET.fromstring(raw)

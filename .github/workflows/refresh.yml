@@ -272,7 +272,7 @@ jobs:
           name: osm-pt
           path: data/umap_cache
       - name: Require the OSM file in OSM mode
-        if: env.OSM_ONLY == 'true' && env.OSM_SOURCE != 'alexandre'
+        if: env.OSM_ONLY == 'true' && env.REPORT != 'true' && env.OSM_SOURCE != 'alexandre'
         run: test -s data/umap_cache/todos.json
       # O inventário estático (~190 MB) muda cerca de uma vez por dia: fica em
       # cache com o ETag, o fetch_data.sh envia-o em If-None-Match e um 304 usa
@@ -808,7 +808,6 @@ jobs:
       # avançar o hash publicado. Não confirma a frescura (a query string está
       # fora da chave da cache).
       - name: Check the public endpoint
-        if: steps.hash.outputs.model_changed == 'true'
         run: |
           set -euo pipefail
           url=https://proximacentauri.ocarroeletrico.com/chargers.json
