@@ -96,8 +96,18 @@ def norm_code(c, ext=()):
 
 
 def osm_raw_features():
-    """Return list of dicts: {refs, lon, lat, tags} from the Overpass dump."""
-    o = fetch(OSM_RAW, 'todos.json', ttl=86400)
+    """Return list of dicts: {refs, lon, lat, tags} from the OSM JSON.
+
+    The dump comes from OSM_SOURCE: 'local' (default) uses
+    data/umap_cache/todos.json, which refresh.yml fills with our own PT OSM
+    copy (updated every 15 min); 'alexandre' forces the umap_postos dump. With
+    no local file it downloads the dump, as before."""
+    path = os.path.join(CACHE, 'todos.json')
+    if os.environ.get('OSM_SOURCE', 'local') != 'alexandre' and os.path.exists(path):
+        with open(path) as fh:
+            o = json.load(fh)
+    else:
+        o = fetch(OSM_RAW, 'todos.json', ttl=86400)
     els = o['elements']
     node_xy = {e['id']: (e['lon'], e['lat']) for e in els if e['type'] == 'node' and e.get('lat')}
     out = []

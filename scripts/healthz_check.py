@@ -20,8 +20,9 @@ O que se verifica, e porquê assim:
   - Panoramax: /healthz (vivo) e /api/configuration, que lê o Postgres.
   - R2 proximacentauri: os ficheiros voláteis que este repo publica
     (refresh.yml e hourly.yml, jobs publish_r2) e que o site, o ohmigo e o
-    olh'o'posto leem. `chargers.json` com `generatedAt` recente,
-    `changes.json` com `to` recente e o shard `data/sites/00.json.gz` com
+    olh'o'posto leem. `chargers.published.json` com `at` recente (o
+    `generatedAt` do modelo fica parado quando nada muda), `changes.json` com
+    `to` recente e o shard `data/sites/00.json.gz` com
     `until` recente. Pede-se gzip: o modelo tem ~17 MB em claro.
   Nunca se pede o sitemap nem a lista de fotos da API do olh'o'posto: são
   leituras da tabela inteira na D1.
@@ -173,7 +174,10 @@ def json_sniff(body):
 
 
 def check_fresh(res, what, schema_key, schema, time_key, max_age, now):
-    """Problemas de um ficheiro do R2 proximacentauri ([] = ok)."""
+    """Problemas de um ficheiro do R2 proximacentauri ([] = ok).
+
+    max_age None só valida o documento e o time_key (a frescura é medida noutro
+    sítio, ver check_published)."""
     if res is None:
         return [f'{what}: no answer']
     if res.status != 200:
@@ -188,11 +192,37 @@ def check_fresh(res, what, schema_key, schema, time_key, max_age, now):
     t = parse_time(doc.get(time_key))
     if t is None:
         return [f'{what}: no {time_key}']
+    if max_age is None:
+        return []
     age = now - t
     if age < -MAX_FUTURE:
         return [f'{what}: {time_key} {int(-age.total_seconds() // 60)} min in the future']
     if age > max_age:
         return [f'{what}: {time_key} {int(age.total_seconds() // 3600)} h old']
+    return []
+
+
+def check_published(res, what, max_age, now):
+    """Frescura do ponteiro da última publicação do modelo (chargers.published.json).
+
+    O generatedAt do chargers.json fica parado de propósito quando o conteúdo
+    não muda (senão o olh'o'posto importava na mesma); o `at` do ponteiro é
+    escrito em cada corrida do publish_r2 e é o que diz se o pipeline está vivo."""
+    if res is None:
+        return [f'{what}: no answer']
+    if res.status != 200:
+        return [f'{what}: HTTP {res.status}']
+    doc = json_sniff(res.body)
+    if not isinstance(doc, dict):
+        return [f'{what}: not valid JSON']
+    t = parse_time(doc.get('at'))
+    if t is None:
+        return [f'{what}: no at']
+    age = now - t
+    if age < -MAX_FUTURE:
+        return [f'{what}: at {int(-age.total_seconds() // 60)} min in the future']
+    if age > max_age:
+        return [f'{what}: at {int(age.total_seconds() // 3600)} h old']
     return []
 
 
@@ -277,9 +307,20 @@ def run(now=None, get=fetch):
     out.append(('CEME', check_alive(get(CEME), '/healthz')))
     out.append(('Panoramax', check_alive(get(f'{PANORAMAX}/healthz'), '/healthz')
                 + check_alive(get(f'{PANORAMAX}/api/configuration'), '/api/configuration')))
+    # O chargers.json pode ficar dias sem mudar (só se publica quando o
+    # conteúdo muda), por isso a frescura lê-se do ponteiro; sem ponteiro
+    # (antes do primeiro publish_r2 com este código) vale o generatedAt.
+    chargers = get(f'{PROXIMA}/chargers.json')
+    pointer = get(f'{PROXIMA}/chargers.published.json')
+    if pointer is not None and pointer.status == 200:
+        r2 = (check_fresh(chargers, 'chargers.json', 'schema', CHARGERS_SCHEMA,
+                          'generatedAt', None, now)
+              + check_published(pointer, 'chargers.published.json', CHARGERS_MAX_AGE, now))
+    else:
+        r2 = check_fresh(chargers, 'chargers.json', 'schema', CHARGERS_SCHEMA,
+                         'generatedAt', CHARGERS_MAX_AGE, now)
     out.append(('R2 proximacentauri',
-                check_fresh(get(f'{PROXIMA}/chargers.json'), 'chargers.json',
-                            'schema', CHARGERS_SCHEMA, 'generatedAt', CHARGERS_MAX_AGE, now)
+                r2
                 + check_fresh(get(f'{PROXIMA}/changes.json'), 'changes.json',
                               'schema', 1, 'to', HOURLY_MAX_AGE, now)
                 + check_fresh(get(f'{PROXIMA}/data/sites/00.json.gz'), 'data/sites/00.json.gz',

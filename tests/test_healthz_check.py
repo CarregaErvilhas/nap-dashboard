@@ -42,6 +42,8 @@ def fake_get(overrides=None):
         # Como o R2 os serve: os JSON em gzip (Accept-Encoding), o shard sempre.
         f'{hc.PROXIMA}/chargers.json': hc.Fetched(200, gzip.compress(json.dumps(
             {'schema': 2, 'generatedAt': '2026-12-01T14:55:00+00:00', 'sites': []}).encode())),
+        f'{hc.PROXIMA}/chargers.published.json': hc.Fetched(200, json.dumps(
+            {'at': '2026-12-01T19:35:00Z', 'hash': 'sha256:x'}).encode()),
         f'{hc.PROXIMA}/changes.json': hc.Fetched(200, gzip.compress(json.dumps(
             {'schema': 1, 'from': '2026-11-30T19:00:00Z', 'to': '2026-12-01T19:00:00Z'}).encode())),
         f'{hc.PROXIMA}/data/sites/00.json.gz': hc.Fetched(200, gzip.compress(json.dumps(
@@ -155,10 +157,17 @@ class Proxima(unittest.TestCase):
         results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/changes.json': plain}))
         self.assertEqual(failing(results), {})
 
-    def test_stale_model(self):
+    def test_stale_model_pointer(self):
+        # O generatedAt pode ser velho; o que conta é a última publicação.
+        old = hc.Fetched(200, json.dumps({'at': '2026-11-30T21:00:00Z', 'hash': 'x'}).encode())
+        results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/chargers.published.json': old}))
+        self.assertEqual(failing(results), {'R2 proximacentauri': ['chargers.published.json: at 22 h old']})
+
+    def test_stale_model_without_a_pointer(self):
         old = hc.Fetched(200, gzip.compress(json.dumps(
             {'schema': 2, 'generatedAt': '2026-11-30T20:49:00Z'}).encode()))
-        results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/chargers.json': old}))
+        results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/chargers.json': old,
+                                       f'{hc.PROXIMA}/chargers.published.json': hc.Fetched(404, b'')}))
         self.assertEqual(failing(results), {'R2 proximacentauri': ['chargers.json: generatedAt 22 h old']})
 
     def test_stale_shard_and_missing_list(self):

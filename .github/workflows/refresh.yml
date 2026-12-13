@@ -1,13 +1,17 @@
 name: Network refresh
-run-name: ${{ (github.event.schedule == '0 6 * * 1' || inputs.report) && 'Weekly report' || 'Network data' }}
+run-name: ${{ (github.event.schedule == '0 6 * * 1' || inputs.report) && 'Weekly report' || (github.event.schedule == '37 * * * *' || inputs.osm_only) && 'OSM build' || 'Network data' }}
 
-# Quatro vezes por dia (02:49, 08:49, 14:49 e 20:49 UTC; o Todos.json do OSM
-# muda às 00:49 e 12:49): saca dados frescos do NAP/MOBI.E/DGEG/OSM, corre o
-# pipeline completo com os três guardas e publica o artifact "network", que o
-# pages.yml põe no site: os dados de Procurar, Rede e Explorar. O publish_r2
-# envia o modelo da rede (chargers.json, que o ohmigo e o olh'o'posto leem)
-# para o R2.
+# Quatro vezes por dia (02:49, 08:49, 14:49 e 20:49 UTC): saca dados frescos
+# do NAP/MOBI.E/DGEG/OSM, corre o pipeline completo com os três guardas e
+# publica o artifact "network", que o pages.yml põe no site: os dados de
+# Procurar, Rede e Explorar. O publish_r2 envia o modelo da rede (chargers.json,
+# que o ohmigo e o olh'o'posto leem) para o R2.
 # Estas corridas ("Network data") não fazem commit.
+#
+# De hora a hora (:37) corre a mesma coisa em modo OSM ("OSM build", osm_only):
+# o OSM vem do nosso OSM de Portugal (R2 entropy-of-the-map, atualizado ao
+# minuto pelo osm-watch.yml) em vez do dump do umap_postos, e a publicação só
+# acontece quando o modelo ou o site mudaram de conteúdo (ver o publish_r2).
 #
 # À segunda às 06:00 UTC, o relatório semanal ("Weekly report"): o mesmo
 # pipeline, mais o tracker PCVE (errors.md item 13) e as novidades da semana
@@ -21,15 +25,21 @@ run-name: ${{ (github.event.schedule == '0 6 * * 1' || inputs.report) && 'Weekly
 # menos de 5 h, relatório desde segunda às 00:00 UTC desta semana. Sem ele,
 # um relatório repetido comparava com o censo acabado de commitar, reescrevia
 # o novidades.md quase vazio e voltava a disparar o agents.yml. O input force
-# passa por cima.
+# passa por cima. As corridas OSM não passam pelo gate: o osm-watch já as
+# limita a uma por 10 min e a concorrência aguenta as atrasadas.
 on:
   schedule:
     - cron: "49 2,8,14,20 * * *"
     - cron: "0 6 * * 1"
+    - cron: "37 * * * *"
   workflow_dispatch:
     inputs:
       report:
         description: "Relatório semanal: tracker, novidades e commit dos deliverables"
+        type: boolean
+        default: false
+      osm_only:
+        description: "Build do OSM: usa o OSM próprio e publica só se o modelo/site mudaram"
         type: boolean
         default: false
       force:
@@ -56,6 +66,12 @@ permissions: {}
 env:
   # true no relatório semanal (cron de segunda às 06:00 ou input report).
   REPORT: ${{ github.event.schedule == '0 6 * * 1' || inputs.report == true }}
+  # true no cron horário ou no input osm_only.
+  OSM_ONLY: ${{ github.event.schedule == '37 * * * *' || inputs.osm_only == true }}
+  # local (omissão): o OSM de Portugal do R2, quando data/umap_cache/todos.json
+  # existe; alexandre: força o dump do umap_postos. Variável do repo, para o
+  # kill switch ser imediato e sem merge.
+  OSM_SOURCE: ${{ vars.OSM_SOURCE }}
   SITE_FILES: >-
     index.html rede.html explorar.html operadores.html grupo.html estados.html privacidade.html 404.html
     app.css boot.js common.js install.js find.js posto.js local.js uso.js energia.js paragens.js rede.js operadores.js estados.js explorar.js explorar.css grupo.js grupo.css
@@ -71,10 +87,13 @@ env:
 
 # Um grupo por modo: o GitHub guarda no máximo uma corrida pendente por grupo
 # e uma nova cancela a pendente, por isso, com um grupo só, uma corrida de
-# dados atrasada podia cancelar o relatório de segunda. As duas podem correr
-# ao mesmo tempo: ambas publicam o network, e o pages.yml usa o mais recente.
+# dados atrasada podia cancelar o relatório de segunda. As três podem correr
+# ao mesmo tempo: todas publicam o network, e o pages.yml usa o mais recente.
+# O grupo OSM é à parte porque corre de hora a hora. A publicação decide pelo
+# conteúdo; duas corridas sobrepostas podem publicar as duas (nunca o mesmo
+# conteúdo duas vezes seguidas).
 concurrency:
-  group: refresh-${{ (github.event.schedule == '0 6 * * 1' || inputs.report) && 'report' || 'data' }}
+  group: refresh-${{ (github.event.schedule == '37 * * * *' || inputs.osm_only) && 'osm' || ((github.event.schedule == '0 6 * * 1' || inputs.report) && 'report' || 'data') }}
   cancel-in-progress: false
 
 jobs:
@@ -100,9 +119,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO_ID: ${{ github.repository_id }}
           FORCE: ${{ inputs.force && 'true' || 'false' }}
+          OSM_ONLY: ${{ github.event.schedule == '37 * * * *' || inputs.osm_only == true }}
         run: |
           set -uo pipefail
           if [ "$FORCE" = true ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # As corridas OSM são baratas e já vêm limitadas pelo osm-watch: sem gate.
+          if [ "$OSM_ONLY" = true ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           now=$(date -u +%s); run=true
           if [ "$REPORT" = true ]; then
             # Segunda-feira 00:00 UTC desta semana.
@@ -128,9 +150,44 @@ jobs:
           done <<< "$runs"
           echo "run=$run" >> "$GITHUB_OUTPUT"
 
-  refresh:
+  # O OSM de Portugal que o refresh consome, do R2 entropy-of-the-map. Num
+  # runner próprio, com o token desse bucket: o do proximacentauri continua só
+  # no publish_r2. Sem checkout, só descarrega e entrega como artifact.
+  # O refresh corre mesmo que este falhe (!cancelled()): sem o ficheiro, o
+  # osm_umap.py cai para o dump do umap_postos (ou falha, em modo OSM).
+  osm:
     needs: gate
     if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - name: Download the OSM file
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.ENTROPY_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.ENTROPY_R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$AWS_ACCESS_KEY_ID" || { echo "::error::faltam ENTROPY_R2_*"; exit 1; }
+          aws s3 cp "s3://entropy-of-the-map/osm/osm_pt.json.gz" osm_pt.json.gz \
+            --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" --only-show-errors
+          gunzip osm_pt.json.gz
+          mv osm_pt.json todos.json
+          echo "$(python3 -c "import json;print(len(json.load(open('todos.json'))['elements']))") elementos OSM"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: osm-pt
+          path: todos.json
+          retention-days: 1
+          if-no-files-found: error
+
+  refresh:
+    needs: [gate, osm]
+    if: ${{ !cancelled() && needs.gate.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     permissions:
@@ -151,6 +208,19 @@ jobs:
           python-version: "3.15"
       - name: Install deps
         run: pip install -r requirements.txt
+      # O OSM de Portugal que o osm-watch.yml mantém no R2 entropy-of-the-map.
+      # Vem como artifact para não dar o token desse bucket a este job (só o
+      # publish_r2 fica com tokens R2). Sem ele (primeira vez, R2 em baixo), o
+      # osm_umap.py usa o dump do umap_postos como antes.
+      - name: OSM file from our PT copy
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: osm-pt
+          path: data/umap_cache
+      - name: Require the OSM file in OSM mode
+        if: env.OSM_ONLY == 'true'
+        run: test -s data/umap_cache/todos.json
       # O inventário estático (~190 MB) muda cerca de uma vez por dia: fica em
       # cache com o ETag, o fetch_data.sh envia-o em If-None-Match e um 304 usa
       # a cópia. Sem cache, descarrega tudo. A chave exata nunca existe, por
@@ -518,8 +588,10 @@ jobs:
   # faz push de alterações que já disparam o pages.yml (site/**, facts.md,
   # errors.md, novidades.md).
   deploy:
-    needs: [gate, refresh, publish]
-    if: ${{ !cancelled() && needs.gate.outputs.run == 'true' && needs.refresh.result == 'success' && needs.publish.outputs.pushed_pages != 'true' }}
+    needs: [gate, refresh, publish, publish_r2]
+    # Só quando os dados do site mudaram (site_changed do publish_r2): um build
+    # OSM de hora a hora que não muda o site não volta a publicar o Pages.
+    if: ${{ !cancelled() && needs.gate.outputs.run == 'true' && needs.refresh.result == 'success' && needs.publish.outputs.pushed_pages != 'true' && needs.publish_r2.outputs.site_changed == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -535,28 +607,56 @@ jobs:
   # o olh'o'posto leem. Num runner novo: sem checkout, sem pip, sem parsers,
   # só o python3 do runner (stdlib) a revalidar o artifact network, que já
   # passou os três guardas no job refresh. É o único job com os segredos do
-  # R2, e só no step do upload. Uma falha aqui deixa no R2 o último
+  # R2, e só nos steps que falam com ele. Uma falha aqui deixa no R2 o último
   # publicado e o job fica vermelho, sem issue.
+  #
+  # Só publica quando o conteúdo mudou (hash sem o generatedAt, que muda em
+  # cada corrida): sem isto, um build OSM de hora a hora reescrevia o
+  # chargers.json e o olh'o'posto importava-o para a D1 de hora a hora. O mesmo
+  # hash decide o deploy do site (site_changed) e o dispatch do import.
   publish_r2:
     needs: [gate, refresh]
     if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: {}
+    outputs:
+      model_changed: ${{ steps.hash.outputs.model_changed }}
+      site_changed: ${{ steps.hash.outputs.site_changed }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: network
           path: ${{ runner.temp }}/network
-      # gzip sem nome nem data (mtime=0): o mesmo conteúdo dá os mesmos bytes e
-      # o mesmo ETag, e o If-None-Match do ohmigo continua a dar 304.
-      - name: Validate
+      # Os ponteiros da última publicação (hash de cada um). Não existem na
+      # primeira vez: sem eles, publica-se.
+      - name: Download the published pointers
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.PROXIMACENTAURI_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.PROXIMACENTAURI_R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+        run: |
+          set -uo pipefail
+          ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          for f in chargers site; do
+            aws s3 cp "s3://proximacentauri/$f.published.json" "$RUNNER_TEMP/$f.published.json" \
+              --endpoint-url "$ep" --only-show-errors 2>/dev/null || rm -f "$RUNNER_TEMP/$f.published.json"
+          done
+      # Valida e calcula os dois hashes; gzip sem nome nem data (mtime=0): o
+      # mesmo conteúdo dá os mesmos bytes e o mesmo ETag, e o If-None-Match do
+      # ohmigo continua a dar 304.
+      - name: Validate and hash
+        id: hash
         run: |
           set -euo pipefail
-          python3 -I - "$RUNNER_TEMP/network/ohmigo/chargers.json" "$RUNNER_TEMP/chargers.json.gz" <<'PY'
-          import gzip, json, os, stat, sys
+          python3 -I - "$RUNNER_TEMP/network" "$RUNNER_TEMP" <<'PY'
+          import gzip, hashlib, json, os, stat, sys, time
 
-          src, dst = sys.argv[1:3]
+          artifact, tmp = sys.argv[1:3]
+          src = os.path.join(artifact, 'ohmigo', 'chargers.json')
 
           def no_nan(c):
               raise ValueError(c)
@@ -569,11 +669,38 @@ jobs:
           assert isinstance(d, dict) and d.get('schema') == 2, f'schema {d.get("schema")!r}'
           assert isinstance(d.get('sites'), list) and len(d['sites']) >= 5000, 'menos de 5000 sites'
           assert d.get('generatedAt'), 'sem generatedAt'
-          with open(dst, 'wb') as fh:
+
+          # O hash ignora o generatedAt (muda em cada corrida): só o conteúdo conta.
+          model = hashlib.sha256(json.dumps({k: v for k, v in d.items() if k != 'generatedAt'},
+                                           sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+          # Os dados do site que o pages.yml publica, com o nome de cada ficheiro.
+          data = os.path.join(artifact, 'data')
+          sh = hashlib.sha256()
+          for name in sorted(os.listdir(data)):
+              if name.endswith('.json'):
+                  sh.update(name.encode())
+                  sh.update(open(os.path.join(data, name), 'rb').read())
+          site = sh.hexdigest()
+
+          now = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+          changed = {}
+          for key, h in (('model', model), ('site', site)):
+              try:
+                  prev = json.load(open(os.path.join(tmp, f'{key}.published.json')))
+              except (OSError, ValueError):
+                  prev = {}
+              changed[key] = prev.get('hash') != h
+              json.dump({'at': now, 'hash': h}, open(os.path.join(tmp, f'{key}.published.json'), 'w'))
+              print(f'{key}: {h[:16]} (mudou: {changed[key]})')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+              for key, ch in changed.items():
+                  fh.write(f'{key}_changed={"true" if ch else "false"}\n')
+          with open(os.path.join(tmp, 'chargers.json.gz'), 'wb') as fh:
               fh.write(gzip.compress(raw, compresslevel=9, mtime=0))
           print(f'chargers.json: ok, {len(d["sites"])} sites, generatedAt={d["generatedAt"]}')
           PY
-      - name: Upload to R2
+      - name: Upload chargers.json
+        if: steps.hash.outputs.model_changed == 'true'
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.PROXIMACENTAURI_R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.PROXIMACENTAURI_R2_SECRET_ACCESS_KEY }}
@@ -590,9 +717,30 @@ jobs:
             --content-encoding gzip --content-type application/json \
             --cache-control "public, max-age=300, s-maxage=900" --only-show-errors
           echo "chargers.json enviado"
+      # Sempre, mesmo quando o modelo não mudou: o `at` é a última publicação
+      # confirmada (o healthz lê-o em vez da idade do generatedAt, que fica
+      # parado de propósito quando não há mudanças) e o `hash` é o que o
+      # próximo build compara.
+      - name: Upload the published pointers
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.PROXIMACENTAURI_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.PROXIMACENTAURI_R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          for f in chargers site; do
+            aws s3 cp "$RUNNER_TEMP/$f.published.json" "s3://proximacentauri/$f.published.json" \
+              --endpoint-url "$ep" --content-type application/json \
+              --cache-control "public, max-age=60, s-maxage=60" --only-show-errors
+          done
       # Pelo CDN, como os consumidores o leem: cabeçalhos, CORS e o 304 do ETag.
       # Não confirma a frescura (a query string está fora da chave da cache).
       - name: Check the public endpoint
+        if: steps.hash.outputs.model_changed == 'true'
         run: |
           set -euo pipefail
           url=https://proximacentauri.ocarroeletrico.com/chargers.json
@@ -614,6 +762,39 @@ jobs:
             [ "$try" = 4 ] && { echo "::error::If-None-Match deu $code, não 304"; exit 1; }
             sleep 15
           done
+
+  # Dispara o import do olh'o'posto quando o modelo mudou, para os dois lados
+  # ficarem em ~1 h. Reutiliza a App do Worker gh-dispatch
+  # (DISPATCH_APP_CLIENT_ID / DISPATCH_APP_PRIVATE_KEY), que já tem Actions
+  # write no OlhaOPosto. Sem a chave, salta com aviso: o cron do
+  # import-stations.yml (:23) faz o mesmo em até 2 h. Sem checkout nem pip.
+  oop:
+    needs: [gate, publish_r2]
+    if: ${{ needs.gate.outputs.run == 'true' && needs.publish_r2.outputs.model_changed == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Dispatch credentials
+        id: check
+        env:
+          KEY: ${{ secrets.DISPATCH_APP_PRIVATE_KEY }}
+        run: |
+          if [ -n "$KEY" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "::warning::sem DISPATCH_APP_PRIVATE_KEY: o olh'o'posto importa no cron dele (até 2 h)"; fi
+      - name: "App token (OlhaOPosto, actions: write)"
+        if: steps.check.outputs.ok == 'true'
+        id: token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.DISPATCH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.DISPATCH_APP_PRIVATE_KEY }}
+          repositories: OlhaOPosto
+          permission-actions: write
+      - name: Trigger import-stations.yml
+        if: steps.check.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        run: gh workflow run import-stations.yml --repo CarregaErvilhas/OlhaOPosto
 
   # O commit, num runner novo: aqui não corre pip nem nenhum script do repo
   # sobre dados de terceiros, e o checkout é novo. Só passam os ficheiros da

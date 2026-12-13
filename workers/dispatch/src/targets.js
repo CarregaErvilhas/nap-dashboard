@@ -9,6 +9,8 @@ export const REF = "main";
 export const TARGETS = [
   { repo: "nap-dashboard", workflow: "hourly.yml", minutes: [7] },
   { repo: "nap-dashboard", workflow: "healthz.yml", minutes: [7, 22, 37, 52] },
+  // O OSM de Portugal, ao minuto. O workflow tem o mesmo cron como reserva.
+  { repo: "nap-dashboard", workflow: "osm-watch.yml", minutes: [0, 15, 30, 45] },
   { repo: "OlhaOPosto", workflow: "import-stations.yml", minutes: [23] },
   { repo: "nap-dashboard", workflow: "refresh.yml", minutes: [49], hours: [2, 8, 14, 20] },
   // Weekly report. refresh.yml keeps this slot in its own cron too: its gate job
