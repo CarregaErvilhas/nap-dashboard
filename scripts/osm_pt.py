@@ -290,12 +290,31 @@ class IncompleteWay(Exception):
     """Uma way sem geometria nenhuma e sem resposta da API: não se decide."""
 
 
+def recheck_ways(elements, outline, moved):
+    """Uma way não é editada quando um nó dela se move: se todos os nós
+    conhecidos saíram de PT e não falta nenhum, a way também sai."""
+    if not moved:
+        return 0
+    dropped = 0
+    for key, way in list(elements.items()):
+        if not key.startswith('way/') or not moved.intersection(way['nodes']):
+            continue
+        known = [(elements[f'node/{n}']['lon'], elements[f'node/{n}']['lat'])
+                 for n in way['nodes'] if f'node/{n}' in elements]
+        if (way['nodes'] and known and all(f'node/{n}' in elements for n in way['nodes'])
+                and not any(outline.contains(lon, lat) for lon, lat in known)):
+            del elements[key]
+            dropped += 1
+    return dropped
+
+
 def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
     """Aplica um osmChange ao dicionário do estado (mutação), devolve contagens.
 
     Idempotente pela version: repetir um diff já aplicado não muda nada. Um
     delete vem sem tags e só pode ser casado por id contra o estado."""
     stats = Counter()
+    moved = set()
     for action, el in parse_change(raw):
         kind = el.tag
         key = f'{kind}/{el.get("id")}'
@@ -324,11 +343,13 @@ def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
                     if old is not None:
                         old.pop('tags', None)
                         old.update({'v': version, 'lat': lat, 'lon': lon})
+                        moved.add(int(el.get('id')))
                     stats['outside'] += 1
             elif old is not None:
                 # nó de geometria de uma way: perde as tags e só mudam as coordenadas
                 old.pop('tags', None)
                 old.update({'v': version, 'lat': lat, 'lon': lon})
+                moved.add(int(el.get('id')))
                 stats['moved'] += 1
             elif outline.contains(lon, lat):
                 # sem tags: fica só como geometria até ao prune do fim do diff (pode
@@ -346,13 +367,10 @@ def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
                       for k, e in elements.items()
                       if k.startswith('node/') and 'lon' in e}
             missing = [n for n in nodes if n not in coords]
+            failed = False
             if missing:
                 got = node_fetch(missing)
-                if got is None and not any(n in coords for n in nodes):
-                    # sem geometria nenhuma e a API falhou: não dá para decidir
-                    # se a way é de PT. Falha o update (sem checkpoint) para o
-                    # diff ser repetido na próxima corrida.
-                    raise IncompleteWay(f'way/{el.get("id")}: sem coordenadas para {len(missing)} nós')
+                failed = got is None
                 coords.update(got or {})
             inside = any(outline.contains(lon, lat) for lon, lat in
                          (coords[n] for n in nodes if n in coords))
@@ -368,11 +386,17 @@ def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
                 if key in elements:
                     del elements[key]
                 stats['outside'] += 1
+            elif failed:
+                # sem resposta da API e sem nenhum nó dentro não dá para decidir:
+                # falha o update (sem checkpoint) para o diff ser repetido
+                raise IncompleteWay(f'way/{el.get("id")}: sem coordenadas para {len(missing)} nós')
             else:
-                # fora, mas com nós por resolver: não apaga uma decisão anterior
+                # a API respondeu mas não conhece alguns nós: não apaga uma
+                # decisão anterior com geometria a menos
                 stats['incomplete'] += 1
         else:
             stats['relations_ignored'] += 1
+    stats['ways_dropped_moved'] = recheck_ways(elements, outline, moved)
     stats['pruned'] = prune(elements)
     return stats
 

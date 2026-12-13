@@ -163,6 +163,12 @@ class Proxima(unittest.TestCase):
         results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/chargers.published.json': old}))
         self.assertEqual(failing(results), {'R2 proximacentauri': ['chargers.published.json: at 22 h old']})
 
+    def test_future_model_time_still_fails_without_max_age(self):
+        # com ponteiro presente a idade do generatedAt não conta, mas o futuro sim
+        res = hc.Fetched(200, json.dumps({'schema': 2, 'generatedAt': '2026-12-01T22:00:00Z'}).encode())
+        (p,) = hc.check_fresh(res, 'chargers.json', 'schema', 2, 'generatedAt', None, NOW)
+        self.assertIn('in the future', p)
+
     def test_stale_model_without_a_pointer(self):
         old = hc.Fetched(200, gzip.compress(json.dumps(
             {'schema': 2, 'generatedAt': '2026-11-30T20:49:00Z'}).encode()))

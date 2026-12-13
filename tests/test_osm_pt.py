@@ -163,6 +163,22 @@ class Apply(unittest.TestCase):
             apply_change(self.els, change(create=way(10, [7, 8])), self.o,
                          node_fetch=lambda ids: None)
 
+    def test_partially_known_way_with_failed_fetch_also_retries(self):
+        # um nó conhecido (fora) e outro por resolver: sem a API não se classifica
+        self.els['node/1'] = {'v': 1, 'lat': 40.4, 'lon': -3.7}
+        with self.assertRaises(IncompleteWay):
+            apply_change(self.els, change(create=way(10, [1, 99])), self.o,
+                         node_fetch=lambda ids: None)
+
+    def test_retained_way_is_rechecked_when_its_nodes_move_out(self):
+        apply_change(self.els, change(create=node(1, 38.7, -9.1) + node(2, 38.8, -9.2)
+                                      + way(10, [1, 2])), self.o)
+        # mover os dois nós para fora não edita a way, mas ela deixa de ser de PT
+        apply_change(self.els, change(modify=node(1, 40.4, -3.7, version=2)
+                                      + node(2, 40.5, -3.6, version=2)), self.o)
+        self.assertNotIn('way/10', self.els)
+        self.assertNotIn('node/1', self.els)
+
     def test_every_action_block_is_processed(self):
         raw = ('<osmChange version="0.6">'
                f'<create>{node(1, 38.7, -9.1, tags=CHARGER)}</create>'
@@ -174,14 +190,14 @@ class Apply(unittest.TestCase):
         self.assertIn('node/3', self.els)              # o segundo <create> não se perde
 
     def test_charger_node_leaving_pt_keeps_geometry_of_a_kept_way(self):
-        apply_change(self.els, change(create=node(1, 38.7, -9.1, tags=CHARGER) + way(10, [1])),
-                     self.o)
-        apply_change(self.els, change(modify=node(1, 40.4, -3.7, version=2, tags=CHARGER)),
-                     self.o)
-        # perdeu as tags, mas a way 10 ainda o referencia
-        self.assertIn('node/1', self.els)
-        self.assertNotIn('tags', self.els['node/1'])
-        self.assertEqual((self.els['node/1']['lat'], self.els['node/1']['lon']), (40.4, -3.7))
+        apply_change(self.els, change(create=node(1, 38.7, -9.1) + node(2, 38.8, -9.2)
+                                      + way(10, [1, 2])), self.o)
+        # o nó 2 sai de PT: a way continua de PT (nó 1 dentro) e guarda a geometria
+        apply_change(self.els, change(modify=node(2, 40.4, -3.7, version=2)), self.o)
+        self.assertIn('way/10', self.els)
+        self.assertIn('node/2', self.els)
+        self.assertNotIn('tags', self.els['node/2'])
+        self.assertEqual((self.els['node/2']['lat'], self.els['node/2']['lon']), (40.4, -3.7))
 
     def test_way_without_geometry_waits_instead_of_guessing(self):
         # nenhum nó conhecido: não dá para decidir a área

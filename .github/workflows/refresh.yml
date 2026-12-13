@@ -678,12 +678,19 @@ jobs:
           model = hashlib.sha256(json.dumps({k: v for k, v in d.items() if k != 'generatedAt'},
                                            sort_keys=True, separators=(',', ':')).encode()).hexdigest()
           # Os dados do site que o pages.yml publica, com o nome de cada ficheiro.
+          # O 'generated' do history.json (e qualquer generatedAt) é a hora do
+          # build, não conteúdo: fora do hash, senão o site parecia mudar sempre.
           data = os.path.join(artifact, 'data')
           sh = hashlib.sha256()
           for name in sorted(os.listdir(data)):
-              if name.endswith('.json'):
-                  sh.update(name.encode())
-                  sh.update(open(os.path.join(data, name), 'rb').read())
+              if not name.endswith('.json'):
+                  continue
+              doc = json.load(open(os.path.join(data, name)))
+              if isinstance(doc, dict):
+                  for volatile in ('generated', 'generatedAt'):
+                      doc.pop(volatile, None)
+              sh.update(name.encode())
+              sh.update(json.dumps(doc, sort_keys=True, separators=(',', ':')).encode())
           site = sh.hexdigest()
 
           now = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())

@@ -192,12 +192,10 @@ def check_fresh(res, what, schema_key, schema, time_key, max_age, now):
     t = parse_time(doc.get(time_key))
     if t is None:
         return [f'{what}: no {time_key}']
-    if max_age is None:
-        return []
     age = now - t
     if age < -MAX_FUTURE:
         return [f'{what}: {time_key} {int(-age.total_seconds() // 60)} min in the future']
-    if age > max_age:
+    if max_age is not None and age > max_age:
         return [f'{what}: {time_key} {int(age.total_seconds() // 3600)} h old']
     return []
 
