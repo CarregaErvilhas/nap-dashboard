@@ -176,6 +176,12 @@ class Proxima(unittest.TestCase):
                                        f'{hc.PROXIMA}/chargers.published.json': hc.Fetched(404, b'')}))
         self.assertEqual(failing(results), {'R2 proximacentauri': ['chargers.json: generatedAt 22 h old']})
 
+    def test_pointer_error_is_reported_not_masked(self):
+        results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/chargers.published.json': hc.Fetched(503, b'')}))
+        self.assertEqual(failing(results), {'R2 proximacentauri': ['chargers.published.json: HTTP 503']})
+        results = hc.run(NOW, fake_get({f'{hc.PROXIMA}/chargers.published.json': None}))
+        self.assertEqual(failing(results), {'R2 proximacentauri': ['chargers.published.json: no answer']})
+
     def test_stale_shard_and_missing_list(self):
         old = hc.Fetched(200, gzip.compress(json.dumps(
             {'v': 1, 'until': '2026-12-01T12:00:00Z', 'sites': {}}).encode()))

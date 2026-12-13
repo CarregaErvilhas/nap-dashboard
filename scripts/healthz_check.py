@@ -81,7 +81,7 @@ MAX_BODY = 64 * 1024 * 1024
 MAX_JSON = 64 * 1024 * 1024
 
 USER_AGENT = 'nap-dashboard-healthz (+https://github.com/CarregaErvilhas/nap-dashboard)'
-# Pior caso por pedido: 3 × 15 s + 2 × 10 s = 65 s; nove pedidos, ~10 min,
+# Pior caso por pedido: 3 × 15 s + 2 × 10 s = 65 s; dez pedidos, ~11 min,
 # dentro dos 15 min do job, com tempo para a issue.
 TIMEOUT = 15
 ATTEMPTS = 3
@@ -306,17 +306,18 @@ def run(now=None, get=fetch):
     out.append(('Panoramax', check_alive(get(f'{PANORAMAX}/healthz'), '/healthz')
                 + check_alive(get(f'{PANORAMAX}/api/configuration'), '/api/configuration')))
     # O chargers.json pode ficar dias sem mudar (só se publica quando o
-    # conteúdo muda), por isso a frescura lê-se do ponteiro; sem ponteiro
-    # (antes do primeiro publish_r2 com este código) vale o generatedAt.
+    # conteúdo muda), por isso a frescura lê-se do ponteiro; só um 404 (antes
+    # do primeiro publish_r2 com este código) cai para o generatedAt. Um 5xx ou
+    # timeout no ponteiro reporta-se no próprio ponteiro.
     chargers = get(f'{PROXIMA}/chargers.json')
     pointer = get(f'{PROXIMA}/chargers.published.json')
-    if pointer is not None and pointer.status == 200:
+    if pointer is not None and pointer.status == 404:
+        r2 = check_fresh(chargers, 'chargers.json', 'schema', CHARGERS_SCHEMA,
+                         'generatedAt', CHARGERS_MAX_AGE, now)
+    else:
         r2 = (check_fresh(chargers, 'chargers.json', 'schema', CHARGERS_SCHEMA,
                           'generatedAt', None, now)
               + check_published(pointer, 'chargers.published.json', CHARGERS_MAX_AGE, now))
-    else:
-        r2 = check_fresh(chargers, 'chargers.json', 'schema', CHARGERS_SCHEMA,
-                         'generatedAt', CHARGERS_MAX_AGE, now)
     out.append(('R2 proximacentauri',
                 r2
                 + check_fresh(get(f'{PROXIMA}/changes.json'), 'changes.json',
