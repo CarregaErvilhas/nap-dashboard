@@ -209,8 +209,23 @@ jobs:
 
           raw_export = gunzip_capped('osm_pt.json.gz', 64 * 1024 * 1024)
           doc = json.loads(raw_export)
+          assert isinstance(doc, dict), 'osm_pt.json não é um objeto'
           els = doc.get('elements')
           assert isinstance(els, list) and len(els) >= 1000, f'elementos OSM insuficientes: {len(els) if isinstance(els, list) else type(els)}'
+          for el in els:
+              assert isinstance(el, dict), 'elemento OSM não é objeto'
+              t = el.get('type')
+              assert type(el.get('id')) is int, 'elemento OSM sem id inteiro'
+              if t == 'node':
+                  assert isinstance(el.get('lat'), (int, float)) and not isinstance(el.get('lat'), bool), 'nó OSM sem lat'
+                  assert isinstance(el.get('lon'), (int, float)) and not isinstance(el.get('lon'), bool), 'nó OSM sem lon'
+              elif t == 'way':
+                  ns = el.get('nodes')
+                  assert isinstance(ns, list) and all(type(n) is int for n in ns), 'way OSM sem nodes válidos'
+              else:
+                  raise AssertionError(f'tipo OSM inesperado: {t!r}')
+              if 'tags' in el:
+                  assert isinstance(el['tags'], dict), 'tags OSM inválidas'
           with open('todos.json', 'wb') as fh:
               fh.write(raw_export)
           print(f'{len(els)} elementos OSM (sequência {st.get("sequence")}, {ts_raw}, {age.total_seconds() / 60:.0f} min atrás)')
@@ -348,21 +363,23 @@ jobs:
           path: data/site_history.json
           key: site-history-${{ github.run_id }}
           restore-keys: site-history-
-      # Em modo osm_only reutilizam-se os derivados do último Network data (em
-      # cache), para o historySource e o site_history não mudarem a cada corrida
-      # OSM e o hash do modelo em publish_r2 refletir só mudanças reais. Sem
-      # cache (primeira vez ou expirada), corre o archive_history normalmente.
+      # Em modo osm_only reutiliza-se o pacote completo dos derivados do arquivo
+      # (incluindo data/site_history.json, tudo da mesma geração) para o
+      # historySource e o histórico por posto não mudarem entre corridas OSM e
+      # nunca misturar gerações.
+      # Sem cache (primeira vez ou expirada), corre o archive_history normalmente.
       - name: Restore derived archive outputs (OSM mode)
         if: env.OSM_ONLY == 'true' && env.REPORT != 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
+            data/site_history.json
             data/archive_stats.json
             data/explore_history.json
             data/energy_sessions.parquet
             site/data/years.json
-          key: archive-derived-latest
-          restore-keys: archive-derived-
+          key: archive-derived-v2-latest
+          restore-keys: archive-derived-v2-
       - name: Archive history stats
         id: archive-history
         continue-on-error: true
@@ -387,15 +404,16 @@ jobs:
           python scripts/explore_years.py
           echo "fresh=true" >> "$GITHUB_OUTPUT"
       - name: Save derived archive outputs
-        if: (env.OSM_ONLY != 'true' || env.REPORT == 'true') && steps.archive-history.outputs.fresh == 'true'
+        if: steps.archive-history.outputs.fresh == 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
+            data/site_history.json
             data/archive_stats.json
             data/explore_history.json
             data/energy_sessions.parquet
             site/data/years.json
-          key: archive-derived-${{ github.run_id }}
+          key: archive-derived-v2-${{ github.run_id }}
       # Modelos de carregador: o catálogo público que o Alexandre Moleiro mantém
       # num Google Doc (fetch_charger_models.sh -> data/charger_models.txt), lido
       # fresco em cada corrida. Lêem-no o dataset (charger_models.py: quanto cada
@@ -690,6 +708,9 @@ jobs:
   publish_r2:
     needs: [gate, refresh]
     if: ${{ !cancelled() && needs.gate.outputs.run == 'true' && needs.refresh.result == 'success' }}
+    concurrency:
+      group: proximacentauri-chargers
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: {}
@@ -750,6 +771,8 @@ jobs:
           now = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
           try:
               prev = json.load(open(os.path.join(tmp, 'chargers.published.json')))
+              if not isinstance(prev, dict):
+                  prev = {}
           except (OSError, ValueError):
               prev = {}
           force = os.environ.get('FORCE') == 'true'

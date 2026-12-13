@@ -629,7 +629,11 @@ def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
         if inside:
             elements[key] = {'v': version, 'nodes': nodes, 'tags': tags}
             for n, (lon, lat, nv) in resolved.items():
-                elements.setdefault(f'node/{n}', {'v': nv, 'lon': lon, 'lat': lat})
+                # Nós obtidos da API ao vivo ficam com v=0: a API pode estar
+                # à frente da sequência de replicação e gravar a versão dela
+                # faria um diff posterior com tags ser ignorado como stale.
+                v = nv if n in diff_nodes else 0
+                elements.setdefault(f'node/{n}', {'v': v, 'lon': lon, 'lat': lat})
             stats['kept'] += 1
         elif len(resolved) == len(set(nodes)) or any(not outline.near(lon, lat) for lon, lat, _ in resolved.values()):
             if key in elements:

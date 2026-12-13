@@ -190,7 +190,7 @@ class Apply(unittest.TestCase):
 
     def test_way_before_its_nodes_in_same_diff_needs_no_api(self):
         calls = []
-        xml = change(modify=way(10, [1, 2]), create=node(1, 38.7, -9.1) + node(2, 38.8, -9.2))
+        xml = change(create=way(10, [1, 2]) + node(1, 38.7, -9.1) + node(2, 38.8, -9.2))
         stats = apply_change(self.els, xml, self.o, node_fetch=lambda ids: calls.append(ids) or {})
         self.assertEqual(stats['kept'], 1)
         self.assertEqual(calls, [])
@@ -278,13 +278,20 @@ class Apply(unittest.TestCase):
         self.assertEqual(stats['incomplete'], 1)
         self.assertNotIn('way/10', self.els)
 
-    def test_missing_nodes_are_fetched_with_version(self):
+    def test_missing_nodes_are_fetched_without_blocking_future_tags(self):
+        # A API ao vivo pode devolver uma versão à frente da replicação (v=4);
+        # gravar v=0 no nó só de geometria garante que o diff seguinte com v=4
+        # e tags de carregamento não é ignorado como stale.
         xml = change(create=way(10, [7, 8]))
         stats = apply_change(self.els, xml, self.o,
                              node_fetch=lambda ids: {7: (-9.0, 38.0, 4), 8: (-9.1, 38.1, 5)})
         self.assertEqual(stats['kept'], 1)
         self.assertEqual(self.els['node/7']['lon'], -9.0)
+        self.assertEqual(self.els['node/7']['v'], 0)
+        stats2 = apply_change(self.els, change(modify=node(7, 38.0, -9.0, version=4, tags=CHARGER)), self.o)
+        self.assertEqual(stats2['kept'], 1)
         self.assertEqual(self.els['node/7']['v'], 4)
+        self.assertEqual(self.els['node/7']['tags'], {'amenity': 'charging_station'})
 
     def test_untagged_node_updates_geometry_of_a_kept_way(self):
         apply_change(self.els, change(create=node(1, 38.7, -9.1) + way(10, [1])), self.o)

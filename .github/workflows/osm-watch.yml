@@ -164,7 +164,10 @@ jobs:
           seq_changed = bootstrapped or (str(st['sequence']) != os.environ.get('PREV_SEQ', ''))
           state_changed = export_changed or seq_changed
           st['hash'] = h
-          last = st.get('last_dispatch_at') or 0
+          raw_last = st.get('last_dispatch_at')
+          last = raw_last if isinstance(raw_last, (int, float)) and not isinstance(raw_last, bool) else 0
+          if raw_last is not None and raw_last != last:
+              st['last_dispatch_at'] = 0
           debounce = 2700  # 45 min: primeira edição dispara em <=15 min; rajadas agrupam-se em ~1 build/h
           marker = ''
           if h == st.get('dispatched_hash'):
@@ -244,14 +247,14 @@ jobs:
         run: |
           set -euo pipefail
           python3 - "$STATE" <<'PY'
-          import sys
+          import http.client, sys
           sys.path.insert(0, 'scripts')
           import osm_pt
 
           st = osm_pt.load_state(sys.argv[1])
           try:
               latest, ts = osm_pt.latest_state()
-          except (OSError, KeyError, ValueError) as e:
+          except (OSError, http.client.HTTPException, KeyError, ValueError) as e:
               # diagnóstico apenas: não pode falhar a corrida
               print(f'::warning::sem state.txt da replicação para medir o atraso ({e})')
               raise SystemExit
