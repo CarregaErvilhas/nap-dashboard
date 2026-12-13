@@ -181,7 +181,7 @@ jobs:
           aws s3 cp "s3://entropy-of-the-map/osm/osm_pt.json.gz" osm_pt.json.gz \
             --endpoint-url "$ep" --only-show-errors
           python3 -I - <<'PY'
-          import datetime as dt, json, sys, zlib
+          import datetime as dt, hashlib, json, sys, zlib
 
           def gunzip_capped(path, limit):
               raw = open(path, 'rb').read(limit + 1)
@@ -208,6 +208,10 @@ jobs:
               sys.exit(1)
 
           raw_export = gunzip_capped('osm_pt.json.gz', 64 * 1024 * 1024)
+          expected_hash = st.get('hash')
+          if isinstance(expected_hash, str) and expected_hash.startswith('sha256:'):
+              actual_hash = 'sha256:' + hashlib.sha256(raw_export).hexdigest()
+              assert actual_hash == expected_hash, f'osm_pt.json hash {actual_hash} != state {expected_hash}'
           doc = json.loads(raw_export)
           assert isinstance(doc, dict), 'osm_pt.json não é um objeto'
           els = doc.get('elements')
@@ -721,9 +725,10 @@ jobs:
         with:
           name: network
           path: ${{ runner.temp }}/network
-      # O ponteiro da última publicação (hash do modelo). Não existe na primeira
-      # vez: sem ele, publica-se.
+      # O ponteiro da última publicação (hash do modelo) e a metadata `model-hash`
+      # do objeto real no R2 (para reconciliar um upload parcial anterior).
       - name: Download the published pointer
+        id: pointer
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.PROXIMACENTAURI_R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.PROXIMACENTAURI_R2_SECRET_ACCESS_KEY }}
@@ -736,6 +741,10 @@ jobs:
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
           aws s3 cp "s3://proximacentauri/chargers.published.json" "$RUNNER_TEMP/chargers.published.json" \
             --endpoint-url "$ep" --only-show-errors 2>/dev/null || rm -f "$RUNNER_TEMP/chargers.published.json"
+          r2_hash=$(aws s3api head-object --bucket proximacentauri --key chargers.json \
+            --endpoint-url "$ep" --query 'Metadata."model-hash"' --output text 2>/dev/null || echo "")
+          [ "$r2_hash" = "None" ] && r2_hash=""
+          echo "r2_hash=$r2_hash" >> "$GITHUB_OUTPUT"
       # Valida e calcula o hash do modelo; gzip sem nome nem data (mtime=0): o
       # mesmo conteúdo dá os mesmos bytes e o mesmo ETag, e o If-None-Match do
       # ohmigo continua a dar 304.
@@ -743,6 +752,7 @@ jobs:
         id: hash
         env:
           FORCE: ${{ inputs.force && 'true' || 'false' }}
+          R2_MODEL_HASH: ${{ steps.pointer.outputs.r2_hash }}
         run: |
           set -euo pipefail
           python3 -I - "$RUNNER_TEMP/network" "$RUNNER_TEMP" <<'PY'
@@ -776,11 +786,13 @@ jobs:
           except (OSError, ValueError):
               prev = {}
           force = os.environ.get('FORCE') == 'true'
-          changed = force or (prev.get('hash') != model)
+          r2_hash = os.environ.get('R2_MODEL_HASH', '')
+          changed = force or (prev.get('hash') != model) or (r2_hash != model)
           json.dump({'at': now, 'hash': model}, open(os.path.join(tmp, 'chargers.published.json'), 'w'))
-          print(f'chargers: {model[:23]} (mudou: {changed}, force: {force})')
+          print(f'chargers: {model[:23]} (mudou: {changed}, force: {force}, r2_match: {r2_hash == model})')
           with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
               fh.write(f'model_changed={"true" if changed else "false"}\n')
+              fh.write(f'model_hash={model}\n')
           with open(os.path.join(tmp, 'chargers.json.gz'), 'wb') as fh:
               fh.write(gzip.compress(raw, compresslevel=9, mtime=0))
           print(f'chargers.json: ok, {len(d["sites"])} sites, generatedAt={d["generatedAt"]}')
@@ -795,13 +807,15 @@ jobs:
           AWS_REQUEST_CHECKSUM_CALCULATION: when_required
           AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          MODEL_HASH: ${{ steps.hash.outputs.model_hash }}
         run: |
           set -euo pipefail
           test -n "$R2_ACCOUNT_ID" && test -n "$AWS_ACCESS_KEY_ID" || { echo "::error::faltam R2_ACCOUNT_ID / PROXIMACENTAURI_R2_*"; exit 1; }
           aws s3 cp "$RUNNER_TEMP/chargers.json.gz" s3://proximacentauri/chargers.json \
             --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
             --content-encoding gzip --content-type application/json \
-            --cache-control "public, max-age=300, s-maxage=900" --only-show-errors
+            --cache-control "public, max-age=300, s-maxage=900" \
+            --metadata "model-hash=$MODEL_HASH" --only-show-errors
           echo "chargers.json enviado"
       # Pelo CDN, como os consumidores o leem: cabeçalhos, CORS e o 304 do ETag.
       # Corre antes de atualizar o ponteiro, para uma falha no upload/CDN nunca

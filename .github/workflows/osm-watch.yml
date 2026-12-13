@@ -180,14 +180,15 @@ jobs:
           osm_pt.save_state(st, state_path)
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as fh:
               fh.write(f'dispatch={marker}\n')
+              fh.write(f'hash={h}\n')
               fh.write(f'export_changed={"true" if export_changed else "false"}\n')
               fh.write(f'state_changed={"true" if state_changed else "false"}\n')
           PY
 
       # Dados primeiro, estado depois; o dispatch só no fim, quando o refresh.yml
       # já encontra o estado novo no R2. Um upload cortado nunca deixa o estado
-      # a apontar para um export que não está lá. Só grava o export quando o hash
-      # mudou (ou após bootstrap).
+      # a apontar para um export que não está lá. Confirma a metadata `hash` do
+      # objeto no R2 antes de saltar o upload do export.
       - name: Save mirror state
         if: steps.export.outputs.export_changed == 'true' || steps.export.outputs.state_changed == 'true'
         env:
@@ -198,14 +199,22 @@ jobs:
           AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           EXPORT_CHANGED: ${{ steps.export.outputs.export_changed }}
+          EXPORT_HASH: ${{ steps.export.outputs.hash }}
         run: |
           set -euo pipefail
           test -n "$R2_ACCOUNT_ID" && test -n "$AWS_ACCESS_KEY_ID" || { echo "::error::faltam R2_ACCOUNT_ID / ENTROPY_R2_*"; exit 1; }
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          if [ "$EXPORT_CHANGED" = "true" ]; then
+          need_export="$EXPORT_CHANGED"
+          if [ "$need_export" != "true" ]; then
+            r2_hash=$(aws s3api head-object --bucket "$R2" --key "$R2_PREFIX/osm_pt.json.gz" \
+              --endpoint-url "$ep" --query 'Metadata.hash' --output text 2>/dev/null || echo "")
+            [ "$r2_hash" = "$EXPORT_HASH" ] || need_export="true"
+          fi
+          if [ "$need_export" = "true" ]; then
             gzip -9 -n -c "$EXPORT" > export.json.gz
             aws s3 cp export.json.gz "s3://$R2/$R2_PREFIX/osm_pt.json.gz" --endpoint-url "$ep" \
-              --content-encoding gzip --content-type application/json --only-show-errors
+              --content-encoding gzip --content-type application/json \
+              --metadata "hash=$EXPORT_HASH" --only-show-errors
           fi
           gzip -9 -n -c "$STATE" > state.json.gz
           aws s3 cp state.json.gz "s3://$R2/$R2_PREFIX/state.json.gz" --endpoint-url "$ep" \
