@@ -51,8 +51,10 @@ reutiliza os derivados em cache do AmpereArchive do último `Network data`, para
 que o `historySource` e o `site_history` não causem diffs artificiais, e só
 publica o modelo no R2 quando o conteúdo mudou: o `publish_r2` compara o sha256
 do `chargers.json` sem o `generatedAt` com o do ponteiro
-`chargers.published.json` (gravado só depois do check ao CDN). O mesmo decide o
-deploy do Pages em modo `osm_only` e o dispatch do import do olh'o'posto (job
+`chargers.published.json` (gravado só depois do check ao CDN). O deploy do
+Pages em modo `osm_only` corre quando esse hash ou o do `sites.json` (sem o
+estado ao vivo, `siteHash` no mesmo ponteiro) muda. O do modelo decide o
+dispatch do import do olh'o'posto (job
 `oop`, com a App `DISPATCH_APP_CLIENT_ID`/`DISPATCH_APP_PRIVATE_KEY`; sem ela,
 o `import-stations.yml` corre de hora a hora às `:23` via `gh-dispatch`). Em
 `Network data` (4×/dia) e `Weekly report`, o deploy do Pages corre sempre que o

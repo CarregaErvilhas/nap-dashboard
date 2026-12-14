@@ -684,8 +684,9 @@ jobs:
     needs: [gate, refresh, publish, publish_r2]
     # Network data e Weekly report (quando o commit não tocou no site) fazem
     # sempre deploy mesmo se o publish_r2 falhar (o Pages não depende do R2).
-    # Em modo OSM (osm_only), só faz deploy quando o modelo mudou (ou force).
-    if: ${{ !cancelled() && needs.gate.outputs.run == 'true' && needs.refresh.result == 'success' && needs.publish.outputs.pushed_pages != 'true' && (inputs.osm_only != true || inputs.report == true || inputs.force == true || needs.publish_r2.outputs.model_changed == 'true') }}
+    # Em modo OSM (osm_only), só faz deploy quando o modelo ou os dados dos
+    # postos (sites.json) mudaram (ou force).
+    if: ${{ !cancelled() && needs.gate.outputs.run == 'true' && needs.refresh.result == 'success' && needs.publish.outputs.pushed_pages != 'true' && (inputs.osm_only != true || inputs.report == true || inputs.force == true || needs.publish_r2.outputs.model_changed == 'true' || needs.publish_r2.outputs.site_changed == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -707,8 +708,9 @@ jobs:
   # Só publica quando o conteúdo mudou (hash sem o generatedAt, que muda em
   # cada corrida; force força a publicação): sem isto, uma corrida OSM que não
   # altera o modelo reescrevia o chargers.json e disparava um import da D1 do
-  # olh'o'posto sem necessidade. O mesmo hash decide o deploy em modo OSM e o
-  # dispatch do import.
+  # olh'o'posto sem necessidade. O mesmo hash decide o dispatch do import e,
+  # com o hash do sites.json (sem o estado ao vivo), o deploy em modo OSM: o
+  # Postos mostra campos do OSM que o modelo não tem.
   publish_r2:
     needs: [gate, refresh]
     if: ${{ !cancelled() && needs.gate.outputs.run == 'true' && needs.refresh.result == 'success' }}
@@ -720,6 +722,7 @@ jobs:
     permissions: {}
     outputs:
       model_changed: ${{ steps.hash.outputs.model_changed }}
+      site_changed: ${{ steps.hash.outputs.site_changed }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -788,11 +791,25 @@ jobs:
           force = os.environ.get('FORCE') == 'true'
           r2_hash = os.environ.get('R2_MODEL_HASH', '')
           changed = force or (prev.get('hash') != model) or (r2_hash != model)
-          json.dump({'at': now, 'hash': model}, open(os.path.join(tmp, 'chargers.published.json'), 'w'))
+          sites_src = os.path.join(artifact, 'data', 'sites.json')
+          assert stat.S_ISREG(os.lstat(sites_src).st_mode), 'sites.json não é um ficheiro normal'
+          sites_raw = open(sites_src, 'rb').read()
+          assert len(sites_raw) < 20_000_000, f'sites.json com {len(sites_raw)} bytes'
+          page = json.loads(sites_raw, parse_constant=no_nan)
+          for s in page['sites']:
+              s.pop('status', None)  # estado ao vivo: muda em cada corrida
+          site = 'sha256:' + hashlib.sha256(
+              json.dumps(page, sort_keys=True, separators=(',', ':')).encode()
+          ).hexdigest()
+          site_changed = force or prev.get('siteHash') != site
+          json.dump({'at': now, 'hash': model, 'siteHash': site},
+                    open(os.path.join(tmp, 'chargers.published.json'), 'w'))
+          print(f'sites: {site[:23]} (mudou: {site_changed})')
           print(f'chargers: {model[:23]} (mudou: {changed}, force: {force}, r2_match: {r2_hash == model})')
           with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
               fh.write(f'model_changed={"true" if changed else "false"}\n')
               fh.write(f'model_hash={model}\n')
+              fh.write(f'site_changed={"true" if site_changed else "false"}\n')
           with open(os.path.join(tmp, 'chargers.json.gz'), 'wb') as fh:
               fh.write(gzip.compress(raw, compresslevel=9, mtime=0))
           print(f'chargers.json: ok, {len(d["sites"])} sites, generatedAt={d["generatedAt"]}')

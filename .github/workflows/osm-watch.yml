@@ -42,9 +42,12 @@ jobs:
   watch:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    permissions:
-      actions: write   # gh workflow run refresh.yml
-      issues: write    # a issue de falha
+    # Sem permissões: este runner instala o osmium e lê dados remotos. O dispatch
+    # e a issue vão em jobs à parte.
+    permissions: {}
+    outputs:
+      dispatch: ${{ steps.export.outputs.dispatch }}
+      hash: ${{ steps.export.outputs.hash }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -220,38 +223,6 @@ jobs:
           aws s3 cp state.json.gz "s3://$R2/$R2_PREFIX/state.json.gz" --endpoint-url "$ep" \
             --content-encoding gzip --content-type application/json --only-show-errors
 
-      # O marcador (dispatched_hash/last_dispatch_at) só é gravado depois de o
-      # GitHub aceitar o dispatch: se falhar, a próxima corrida tenta outra vez.
-      - name: Dispatch build if the OSM changed
-        if: steps.export.outputs.dispatch == 'yes'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.ENTROPY_R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.ENTROPY_R2_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: auto
-          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
-          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
-          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
-        run: |
-          set -euo pipefail
-          test -n "$R2_ACCOUNT_ID" && test -n "$AWS_ACCESS_KEY_ID" || { echo "::error::faltam R2_ACCOUNT_ID / ENTROPY_R2_*"; exit 1; }
-          gh workflow run refresh.yml --repo "$GITHUB_REPOSITORY" -f osm_only=true
-          echo "refresh.yml disparado em modo osm_only"
-          python3 - "$STATE" <<'PY'
-          import sys, time
-          sys.path.insert(0, 'scripts')
-          import osm_pt
-
-          st = osm_pt.load_state(sys.argv[1])
-          st['dispatched_hash'] = st['hash']
-          st['last_dispatch_at'] = int(time.time())
-          osm_pt.save_state(st, sys.argv[1])
-          PY
-          gzip -9 -n -c "$STATE" > state.json.gz
-          aws s3 cp state.json.gz "s3://$R2/$R2_PREFIX/state.json.gz" \
-            --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
-            --content-encoding gzip --content-type application/json --only-show-errors
-
       - name: Lag check (2 h)
         run: |
           set -euo pipefail
@@ -275,8 +246,57 @@ jobs:
               print(f'::warning::o OSM está {lag} diffs atrás da replicação')
           PY
 
+  # O único job com actions: write. Sem checkout, sem pip e sem dados do OSM:
+  # só dispara o build e marca o estado.
+  dispatch:
+    needs: watch
+    if: needs.watch.outputs.dispatch == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write   # gh workflow run refresh.yml
+    steps:
+      # O marcador (dispatched_hash/last_dispatch_at) só é gravado depois de o
+      # GitHub aceitar o dispatch: se falhar, a próxima corrida tenta outra vez.
+      - name: Dispatch build if the OSM changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run refresh.yml --repo "$GITHUB_REPOSITORY" -f osm_only=true
+      - name: Mark the dispatched hash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.ENTROPY_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.ENTROPY_R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          DISPATCHED_HASH: ${{ needs.watch.outputs.hash }}
+        run: |
+          set -euo pipefail
+          ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          aws s3 cp "s3://$R2/$R2_PREFIX/state.json.gz" state.json.gz --endpoint-url "$ep" --only-show-errors
+          python3 -I - <<'PY'
+          import gzip, json, os, time
+
+          with gzip.open('state.json.gz', 'rt', encoding='utf-8') as fh:
+              st = json.load(fh)
+          st['dispatched_hash'] = os.environ['DISPATCHED_HASH']
+          st['last_dispatch_at'] = int(time.time())
+          with open('state.json.gz', 'wb') as fh:
+              fh.write(gzip.compress(json.dumps(st, separators=(',', ':')).encode(), 9, mtime=0))
+          PY
+          aws s3 cp state.json.gz "s3://$R2/$R2_PREFIX/state.json.gz" --endpoint-url "$ep" \
+            --content-encoding gzip --content-type application/json --only-show-errors
+
+  notify:
+    needs: [watch, dispatch]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
       - name: Notify on failure
-        if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
