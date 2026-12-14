@@ -461,6 +461,13 @@ table.conc { margin-top: 14px; }
 .detail .comment-list p { margin: 0; }
 .detail .comment-text { white-space: pre-line; overflow-wrap: anywhere; }
 .detail .comments > p { margin: .4rem 0 0; }
+.detail .feedback h4 { margin: 1rem 0 .4rem; }
+.detail .feedback > p { margin: .35rem 0 0; }
+.detail .fb-score { font-weight: 700; font-size: 1rem; }
+.detail .fb-tags { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: .35rem 0 0; padding: 0; }
+.detail .fb-tag { font-size: .8rem; padding: .15rem .55rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); }
+.detail .fb-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
+.detail .fb-btn { text-decoration: none; }
 .detail .photo { margin: 0; flex: 0 1 15rem; max-width: 100%; }
 .detail .photo img { display: block; width: 100%; height: 12rem; object-fit: cover; border-radius: .5rem; background: var(--line, #ddd); }
 .detail .photo figcaption { margin-top: .25rem; }

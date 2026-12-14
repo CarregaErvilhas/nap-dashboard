@@ -65,6 +65,17 @@
     phMap: 'Ver a foto no mapa do Panoramax', phOop: 'Fotos e links estáticos deste posto no olh\'o\'posto',
     cmTitle: 'Comentários', cmNone: 'Ainda não há comentários.', cmWrite: 'Comentar no olh\'o\'posto',
     cmAll: 'Ver os {n} comentários e comentar no olh\'o\'posto', cmSrc: 'Comentários de quem usa o posto, escritos e moderados no olh\'o\'posto.',
+    fbTitle: 'Avaliações e relatos', fbNone: 'Ainda não há avaliações nem relatos recentes.',
+    fbStars: '{v} ★ / 5 ({n})', fbCheckins: '{pct}% sem problemas ({ok} bem, {issue} com problemas nos últimos {d} dias)',
+    fbTags: 'Problemas mais reportados:', fbBtnOk: 'Carreguei bem', fbBtnIssue: 'Reportar problema', fbBtnRate: 'Avaliar no olh\'o\'posto',
+    fbSrc: 'Avaliações e relatos da comunidade no olh\'o\'posto (com conta OpenStreetMap).',
+    fbTag_rfid_failed: 'Cartão CEME / RFID falhou', fbTag_app_failed: 'App remota falhou',
+    fbTag_adhoc_failed: 'Pagamento QR / Web falhou', fbTag_contactless_failed: 'Cartão bancário falhou',
+    fbTag_unresponsive: 'Posto não responde', fbTag_low_power: 'Potência abaixo do anunciado',
+    fbTag_power_sharing: 'Queda com outro carro', fbTag_session_cutoff: 'Corte inesperado',
+    fbTag_hardware_damaged: 'Conector ou ecrã danificado', fbTag_bay_blocked: 'Lugar bloqueado / acesso difícil',
+    fbTag_poor_amenities: 'Sem ou más comodidades', fbTag_no_shelter: 'Sem cobertura',
+    fbTag_poor_lighting: 'Má iluminação à noite',
     phLocOop: 'Fotos e link estático deste local no olh\'o\'posto', phLocAdd: 'Tens uma foto deste local (a entrada, a vista geral)? Envia-a no olh\'o\'posto',
     dUg: 'Parque subterrâneo', ugTxt: 'Pode não haver rede móvel lá dentro: abre a app ou tem o cartão à mão antes de entrares.',
     ugOsm: '(OpenStreetMap)', ugNap: '(descrição do operador no NAP)',
@@ -149,6 +160,17 @@
     phMap: 'See the photo on the Panoramax map', phOop: 'Photos and static links for this charger on olh\'o\'posto',
     cmTitle: 'Comments', cmNone: 'No comments yet.', cmWrite: 'Comment on olh\'o\'posto',
     cmAll: 'See all {n} comments and comment on olh\'o\'posto', cmSrc: 'Comments from people who use this charger, written and moderated on olh\'o\'posto.',
+    fbTitle: 'Ratings and reports', fbNone: 'No ratings or recent reports yet.',
+    fbStars: '{v} ★ / 5 ({n})', fbCheckins: '{pct}% successful ({ok} ok, {issue} with issues in the last {d} days)',
+    fbTags: 'Most reported issues:', fbBtnOk: 'Charged successfully', fbBtnIssue: 'Report issue', fbBtnRate: 'Rate on olh\'o\'posto',
+    fbSrc: 'Community ratings and reports on olh\'o\'posto (with an OpenStreetMap account).',
+    fbTag_rfid_failed: 'RFID / CEME card failed', fbTag_app_failed: 'Remote app failed',
+    fbTag_adhoc_failed: 'Ad-hoc QR / web failed', fbTag_contactless_failed: 'Bank card failed',
+    fbTag_unresponsive: 'Unresponsive charger', fbTag_low_power: 'Lower power than advertised',
+    fbTag_power_sharing: 'Power drop with another car', fbTag_session_cutoff: 'Unexpected session cutoff',
+    fbTag_hardware_damaged: 'Damaged connector or screen', fbTag_bay_blocked: 'Bay blocked / poor access',
+    fbTag_poor_amenities: 'Missing or poor amenities', fbTag_no_shelter: 'No shelter',
+    fbTag_poor_lighting: 'Poor lighting at night',
     phLocOop: 'Photos and static link for this location on olh\'o\'posto', phLocAdd: 'Got a photo of this location (the way in, the overview)? Send it to olh\'o\'posto',
     dUg: 'Underground car park', ugTxt: 'There may be no mobile signal inside: open the app or have the card at hand before you drive in.',
     ugOsm: '(OpenStreetMap)', ugNap: '(operator\'s description on the NAP)',
@@ -569,6 +591,49 @@
     }, 'stations/' + encodeURIComponent(s.oop), stationLive);
   }
 
+  // Ratings and structured issue reports: kept and submitted on olh'o'posto
+  // (OSM account, no cookies on this site). Reads the public CORS JSON API and
+  // deep-links straight into olh'o'posto's modal (?avaliar=ok|issue|rate).
+  function feedback(s) {
+    var base = OOP + (N.lang() === 'en' ? '/en/stations/' : '/postos/') + encodeURIComponent(s.oop);
+    var box = el('div', { class: 'feedback', hidden: true });
+    N.fetchJson(OOP + '/api/v1/stations/' + encodeURIComponent(s.oop) + '/feedback').then(function (r) {
+      if (!r || typeof r !== 'object') { if (box.parentNode) box.parentNode.removeChild(box); return; }
+      var st = r.stars || {}, ch = r.checkins || {}, tags = Array.isArray(r.top_tags) ? r.top_tags : [];
+      var ok = Number(ch.ok) || 0, issue = Number(ch.issue) || 0, total = ok + issue;
+      var count = Number(st.count) || 0, avg = st.average != null ? Number(st.average) : null;
+      var days = Number(r.window_days) || 90;
+      var parts = [el('h4', null, t('fbTitle'))];
+      if (count > 0 && avg != null) {
+        parts.push(el('p', { class: 'fb-score' }, t('fbStars', { v: N.nf(avg, 1), n: N.nf(count) })));
+      }
+      if (total > 0) {
+        var pct = Math.round((ok / total) * 100);
+        parts.push(el('p', { class: 'small' }, t('fbCheckins', { pct: pct, ok: N.nf(ok), issue: N.nf(issue), d: days })));
+      }
+      if (tags.length) {
+        parts.push(el('p', { class: 'small muted' }, t('fbTags')));
+        parts.push(el('ul', { class: 'fb-tags' }, tags.slice(0, 5).map(function (x) {
+          var key = 'fbTag_' + String(x.tag || '');
+          var label = t(key);
+          if (label === key) label = String(x.tag || '');
+          return el('li', { class: 'fb-tag' }, label + ' (' + N.nf(Number(x.count) || 0) + ')');
+        })));
+      }
+      if (count === 0 && total === 0) {
+        parts.push(el('p', { class: 'small muted' }, t('fbNone')));
+      }
+      parts.push(el('div', { class: 'fb-actions' },
+        el('a', { class: 'btn fb-btn', href: base + '?avaliar=ok#avaliacoes', target: '_blank', rel: 'noopener noreferrer' }, t('fbBtnOk')),
+        el('a', { class: 'btn fb-btn', href: base + '?avaliar=issue#avaliacoes', target: '_blank', rel: 'noopener noreferrer' }, t('fbBtnIssue')),
+        el('a', { class: 'btn fb-btn', href: base + '?avaliar=rate#avaliacoes', target: '_blank', rel: 'noopener noreferrer' }, t('fbBtnRate'))));
+      parts.push(el('p', { class: 'small muted' }, t('fbSrc')));
+      N.add(box, parts);
+      box.hidden = false;
+    }).catch(function () { if (box.parentNode) box.parentNode.removeChild(box); });
+    return box;
+  }
+
   // Comments: written and moderated on olh'o'posto, which keeps the accounts;
   // here only the latest three (its public API, CORS *, cached 5 min there).
   // Plain text: el() makes text nodes, CSS keeps the line breaks. Any error,
@@ -710,6 +775,7 @@
     if (P && !s.lc && window.NAP_USO) { var uso = window.NAP_USO.section(s, pts(s)); if (uso) d.appendChild(uso); }
     if (!s.lc || s.ph || s.oop) d.appendChild(sitePhotos(s));
     if (!inLoc && locOf(s)) d.appendChild(locPhotoBox(locOf(s), true));
+    if (s.oop && !s.lc) d.appendChild(feedback(s));
     if (s.oop && !s.lc) d.appendChild(comments(s));
 
     var dl = el('dl', null,
