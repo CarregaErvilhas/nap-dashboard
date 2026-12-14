@@ -1,45 +1,44 @@
-# Anomalias — dados multi-fonte (2026-12-07, snapshot 2026-12-07T03:00:03.473Z)
+# Anomalias — dados multi-fonte (2026-12-14, snapshot 2026-12-14T03:00:03.632Z)
 
-Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes ativas: `nap, hardware, caop, dynamic, archive`. Totais: **8960 sites**, **19917 pontos distintos** (19961 conectores), **92 OPCs**, **1754 entidades impossíveis** e **10458 suspeitas**. Evidência completa em [anomalias-evidence.csv](./anomalias-evidence.csv) e [anomalias-details.md](./anomalias-details.md).
+Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes ativas: `nap, hardware, caop, dynamic, archive`. Totais: **8995 sites**, **19990 pontos distintos** (20035 conectores), **92 OPCs**, **1664 entidades impossíveis** e **10542 suspeitas**. Evidência completa em [anomalias-evidence.csv](./anomalias-evidence.csv) e [anomalias-details.md](./anomalias-details.md).
 
 ## Resumo por OPC
 
 | OPC (id — nome) | sites | pontos | impossíveis | suspeitos | categorias |
 |---|---|---|---|---|---|
+| CONT — Modelo Continente Hipermercados, S.A. | 585 | 1239 | 420 | 1700 | ohm_over, vi_nonpositive, dc_800v_class, outside_pt, ohm_under, fake_3p (+5) |
 | ATLA — Atlante | 604 | 1392 | 417 | 934 | ohm_over, mode_connector, dc_800v_class, dc_placeholder_v, ohm_under, plug_cap_dc (+8) |
-| EPKS — Telpark | 44 | 437 | 373 | 447 | ohm_over, dc_800v_class, ohm_under, usage_missing |
-| CONT — Modelo Continente Hipermercados, S.A. | 442 | 938 | 284 | 1199 | ohm_over, vi_nonpositive, dc_800v_class, outside_pt, ohm_under, fake_3p (+4) |
-| REPS — REPSOL Portuguesa Lda | 226 | 586 | 187 | 429 | ohm_over, mode_connector, plug_cap_ac, dc_800v_class, dc_placeholder_v, ohm_under (+7) |
-| GLPP — Galp Power OPC | 1637 | 3500 | 149 | 1361 | ohm_over, mode_connector, dup_connector, dc_800v_class, caop_district, ohm_under (+8) |
-| SEM_OPC — Sem OPC no NAP | 139 | 292 | 136 | 492 | ohm_over, vi_nonpositive, dc_800v_class, outside_pt, ohm_under, dc_missing_v (+4) |
-| TRUE — WOWPLUG | 788 | 1577 | 48 | 96 | ohm_over, ohm_under, caop_concelho, prolonged_outage, usage_missing, dc_voltage_diff |
-| HORZ — Powerdot, S.A | 809 | 2219 | 36 | 855 | ohm_over, voltage_impossible, dc_800v_class, dc_placeholder_v, ohm_under, caop_concelho (+4) |
+| EPKS — Telpark | 44 | 441 | 375 | 453 | ohm_over, dup_connector, dc_800v_class, ohm_under, counts_mismatch, usage_missing |
+| REPS — REPSOL Portuguesa Lda | 229 | 592 | 187 | 436 | ohm_over, mode_connector, plug_cap_ac, dc_800v_class, dc_placeholder_v, ohm_under (+7) |
+| TRUE — WOWPLUG | 796 | 1593 | 64 | 110 | ohm_over, dc_800v_class, ohm_under, caop_concelho, prolonged_outage, usage_missing (+1) |
+| GLPP — Galp Power OPC | 1649 | 3524 | 45 | 1369 | ohm_over, mode_connector, dup_connector, dc_800v_class, caop_district, ohm_under (+8) |
+| HORZ — Powerdot, S.A | 810 | 2222 | 36 | 856 | ohm_over, voltage_impossible, dc_800v_class, dc_placeholder_v, ohm_under, caop_concelho (+4) |
 | HEXA — HEXAGONAL OCEAN, LDA | 38 | 76 | 34 | 2 | ohm_over, name_fragmentation |
 | EMEL — EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. | 94 | 206 | 32 | 42 | ohm_over, caop_concelho, prolonged_outage, name_fragmentation, usage_missing |
-| EDPC — EDP Comercial | 1692 | 3561 | 13 | 992 | ohm_over, dc_800v_class, caop_district, ohm_under, fake_3p, caop_concelho (+3) |
+| EDPC — EDP Comercial | 1683 | 3535 | 10 | 981 | ohm_over, dc_800v_class, caop_district, ohm_under, fake_3p, caop_concelho (+3) |
 | TSLA — Tesla | 9 | 192 | 8 | 387 | mode_connector, plug_cap_ac, ohm_under, usage_missing, postcode_format, metadata_missing (+1) |
 | MOON — MOON | 26 | 48 | 8 | 33 | ohm_over, dc_800v_class, ohm_under, prolonged_outage, dc_voltage_diff |
-| MLTR — Galp \| Mobiletric | 108 | 222 | 5 | 48 | ohm_over, dc_800v_class, ohm_under, caop_concelho, prolonged_outage, name_fragmentation (+1) |
+| MLTR — Galp \| Mobiletric | 108 | 222 | 5 | 53 | ohm_over, dc_800v_class, ohm_under, caop_concelho, prolonged_outage, name_fragmentation (+1) |
 | CEPS — Moeve | 38 | 77 | 4 | 85 | ohm_over, voltage_impossible, dc_800v_class, dc_placeholder_v, caop_district, ohm_under (+5) |
-| ACCI — ACCIONA | 16 | 29 | 3 | 39 | ohm_over, dc_800v_class, ohm_under, prolonged_outage, name_fragmentation, usage_missing (+2) |
+| ACCI — ACCIONA | 16 | 30 | 4 | 39 | ohm_over, dc_800v_class, ohm_under, prolonged_outage, name_fragmentation, usage_missing (+2) |
 | NRGS — Original Sunenergy, Lda | 7 | 16 | 3 | 7 | ohm_over, ohm_under, dc_voltage_diff |
-| GLPG — Galpgeste | 116 | 298 | 2 | 162 | ohm_over, dc_800v_class, ohm_under, prolonged_outage, dc_voltage_diff |
-| ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda | 62 | 155 | 2 | 69 | ohm_over, dc_placeholder_v, ohm_under, fake_3p, caop_concelho, prolonged_outage (+3) |
+| ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda | 63 | 157 | 2 | 65 | ohm_over, dc_800v_class, ohm_under, fake_3p, caop_concelho, prolonged_outage (+3) |
 | GOLD — Gold Energy | 11 | 20 | 2 | 6 | ohm_over, prolonged_outage, name_fragmentation, usage_missing |
 | ALFA — Alfa Energia | 13 | 25 | 2 | 3 | dup_connector, ohm_under, prolonged_outage |
 | EVGR — Green Evolut, LDA | 6 | 10 | 2 | 0 | dup_connector |
-| FCTO — Iberdrola \| BP Pulse | 341 | 800 | 1 | 1350 | mode_connector, plug_cap_ac, ohm_under, plug_cap_dc, prolonged_outage, emi3_suffix (+2) |
-| KLCS — KLC | 89 | 110 | 1 | 26 | ohm_over, ohm_under, fake_3p, caop_concelho, prolonged_outage, emi3_suffix (+1) |
+| FCTO — Iberdrola \| BP Pulse | 346 | 810 | 1 | 1378 | mode_connector, plug_cap_ac, ohm_under, plug_cap_dc, prolonged_outage, emi3_suffix (+2) |
+| KLCS — KLC | 91 | 112 | 1 | 29 | ohm_over, ohm_under, fake_3p, caop_concelho, prolonged_outage, emi3_suffix (+1) |
 | EVIO — EVIO - Electrical Mobility | 20 | 31 | 1 | 25 | ohm_over, dc_800v_class, ohm_under, fake_3p, usage_missing, dc_voltage_diff |
 | PARI — Parinox Energia | 7 | 8 | 1 | 4 | ohm_over, dc_800v_class, ohm_under |
-| PRIO — Prio.E Mobility Solutions, Lda | 162 | 294 | 0 | 285 | dc_800v_class, dc_placeholder_v, ohm_under, caop_concelho, prolonged_outage, usage_missing (+1) |
-| MOTA — Mota-Engil Renewing | 208 | 378 | 0 | 242 | dc_800v_class, ohm_under, caop_concelho, prolonged_outage, usage_missing, dc_voltage_diff |
-| HELX — Helexia II Energy Services, Lda. | 238 | 457 | 0 | 224 | dc_800v_class, ohm_under, prolonged_outage, usage_missing, dc_voltage_diff |
-| IONY — IONITY GmbH | 20 | 106 | 0 | 115 | postcode_format, dc_voltage_diff |
+| PRIO — Prio.E Mobility Solutions, Lda | 162 | 294 | 0 | 288 | dc_800v_class, dc_placeholder_v, ohm_under, caop_concelho, prolonged_outage, usage_missing (+1) |
+| MOTA — Mota-Engil Renewing | 210 | 382 | 0 | 246 | dc_800v_class, ohm_under, caop_concelho, prolonged_outage, usage_missing, dc_voltage_diff |
+| HELX — Helexia II Energy Services, Lda. | 239 | 459 | 0 | 223 | dc_800v_class, ohm_under, prolonged_outage, usage_missing, dc_voltage_diff |
+| GLPG — Galpgeste | 116 | 298 | 0 | 162 | dc_800v_class, ohm_under, prolonged_outage, dc_voltage_diff |
+| IONY — IONITY GmbH | 20 | 112 | 0 | 121 | postcode_format, dc_voltage_diff |
 | DTEI — DTE, Instalacoes Especiais | 87 | 205 | 0 | 105 | dc_800v_class, dc_placeholder_v, ohm_under, prolonged_outage, usage_missing, dc_voltage_diff |
 | IBRD — Iberdrola Clientes Portugal, Unipessoal, Lda | 197 | 392 | 0 | 51 | dc_800v_class, ohm_under, prolonged_outage, usage_missing |
 | REMO — REMO | 16 | 38 | 0 | 40 | dc_800v_class, ohm_under, caop_concelho |
-| ENBL — Enable Mobility Solutions, S.A. | 24 | 53 | 0 | 29 | dc_800v_class, dc_placeholder_v, ohm_under, usage_missing, dc_voltage_diff |
+| ENBL — Enable Mobility Solutions, S.A. | 28 | 61 | 0 | 33 | dc_800v_class, dc_placeholder_v, ohm_under, usage_missing, dc_voltage_diff |
 | ZUNP — Zunder Portugal | 13 | 25 | 0 | 25 | prolonged_outage, usage_missing |
 | EVCE — EVCE POWER, LDA. / MOBISMART | 53 | 93 | 0 | 21 | dc_800v_class, ohm_under, fake_3p, prolonged_outage, dc_voltage_diff |
 | VIAV — Via Verde Transição Energética, S.A. | 12 | 29 | 0 | 20 | ohm_under, usage_missing |
@@ -47,13 +46,13 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | LOUL — Loulé Concelho Global, EM | 33 | 70 | 0 | 16 | ohm_under, prolonged_outage, name_fragmentation, dc_voltage_diff |
 | SEGM — SEGMA - Serviços de Engenharia Gestão e Manutenção Lda | 73 | 134 | 0 | 16 | prolonged_outage, name_fragmentation |
 | LOGI — uCharge | 26 | 35 | 0 | 13 | dc_800v_class, ohm_under, prolonged_outage |
+| VEIM — Veimonte Lda | 20 | 35 | 0 | 11 | ohm_under, prolonged_outage, dc_voltage_diff |
+| EVPW — EVpower, Charging Solutions Lda | 22 | 46 | 0 | 10 | dc_800v_class, prolonged_outage |
 | FRTR — FRONTROW, LDA | 5 | 8 | 0 | 10 | ohm_under, caop_concelho, prolonged_outage, dc_voltage_diff |
-| VEIM — Veimonte Lda | 20 | 35 | 0 | 10 | ohm_under, prolonged_outage, dc_voltage_diff |
-| CMEL — CME | 22 | 23 | 0 | 9 | dc_800v_class, prolonged_outage, usage_missing |
-| EVPW — EVpower, Charging Solutions Lda | 22 | 46 | 0 | 9 | dc_800v_class, prolonged_outage |
 | GREE — GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA | 16 | 17 | 0 | 9 | prolonged_outage, name_fragmentation |
-| CIRC — Circuitos Energy Solutions, Lda. | 12 | 22 | 0 | 8 | dc_800v_class, ohm_under, fake_3p, name_fragmentation, dc_voltage_diff |
+| CMEL — CME | 22 | 23 | 0 | 8 | dc_800v_class, prolonged_outage, usage_missing |
 | PLUG — e-Plug, Lda | 31 | 62 | 0 | 8 | prolonged_outage |
+| CIRC — Circuitos Energy Solutions, Lda. | 12 | 22 | 0 | 7 | ohm_under, fake_3p, name_fragmentation, dc_voltage_diff |
 | CAPW — Capwatt Services | 14 | 74 | 0 | 6 | name_fragmentation |
 | EMAC — EMACOM - Telecomunicações da Madeira, Unipessoal, Lda | 25 | 45 | 0 | 6 | dc_800v_class, ohm_under, dc_voltage_diff |
 | IHOM — iHome Lda | 6 | 10 | 0 | 6 | ohm_under, dc_voltage_diff |
@@ -63,13 +62,14 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | MOBI — MOBIE | 6 | 11 | 0 | 5 | prolonged_outage, usage_missing |
 | AUCH — Auchan | 3 | 3 | 0 | 3 | prolonged_outage |
 | CARG — Cargga Inteligente | 6 | 12 | 0 | 3 | prolonged_outage |
+| FACT — FactorENERGIA | 38 | 76 | 0 | 3 | prolonged_outage |
 | WENE — WENEA SERVICES SPAIN S.L. | 2 | 4 | 0 | 3 | ohm_under, prolonged_outage |
 | BINT — Bluint | 2 | 4 | 0 | 2 | caop_concelho |
 | BRIG — Brightcity S.A. | 2 | 4 | 0 | 2 | ohm_under |
 | CSCP — Cascais Proxima | 8 | 16 | 0 | 2 | name_fragmentation |
 | EPOC — EPOCH | 2 | 5 | 0 | 2 | prolonged_outage |
-| FACT — FactorENERGIA | 38 | 76 | 0 | 2 | prolonged_outage |
 | INVP — Intervilapraia | 1 | 3 | 0 | 2 | dc_voltage_diff |
+| MOBA — MOBI A - Mobilidade e Ambiente, Lda | 5 | 10 | 0 | 2 | prolonged_outage |
 | PQTJ — Parques Tejo, E.M. | 2 | 2 | 0 | 2 | usage_missing |
 | SARE — Superareosa Supermercados, Lda | 1 | 3 | 0 | 2 | dc_voltage_diff |
 | SCRZ — Município de Santa Cruz | 3 | 3 | 0 | 2 | prolonged_outage |
@@ -77,15 +77,14 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | SFAF — Superfafe- supermercados,lda | 2 | 6 | 0 | 2 | ohm_under |
 | SGMR — Superguimarães - Supermercados,lda | 2 | 6 | 0 | 2 | ohm_under |
 | ZUND — Zunder | 1 | 2 | 0 | 2 | ohm_under |
-| BBGE — Morenergy | 3 | 4 | 0 | 1 | name_fragmentation |
+| BBGE — Morenergy | 4 | 6 | 0 | 1 | name_fragmentation |
 | BELM — Blk Mobility, LDA | 7 | 17 | 0 | 1 | prolonged_outage |
 | EZC3 — EZ - CHARG3, Lda | 15 | 15 | 0 | 1 | prolonged_outage |
 | EZUR — Ezu Energia | 2 | 4 | 0 | 1 | dc_800v_class |
 | GRCA — GRCAPP | 1 | 2 | 0 | 1 | prolonged_outage |
-| MOBA — MOBI A - Mobilidade e Ambiente, Lda | 5 | 10 | 0 | 1 | prolonged_outage |
+| IMAG — Image4all - Eficiência Energética, Comunicação e Imagem | 5 | 9 | 0 | 1 | prolonged_outage |
 | NEUR — Neureifen - Electric Mobility, Lda | 4 | 8 | 0 | 1 | prolonged_outage |
 | SOLX — SOLX | 4 | 8 | 0 | 1 | prolonged_outage |
-| VISA — VISACASA - SERVIÇOS DE ASSISTÊNCIA E MANUTENÇÃO GLOBAL S.A. | 6 | 14 | 0 | 1 | prolonged_outage |
 | BLUE — Bluecharge, Lda | 5 | 10 | 0 | 0 |  |
 | CEVE — CEVE | 4 | 10 | 0 | 0 |  |
 | CONM — ConectaMais, Lda | 3 | 6 | 0 | 0 |  |
@@ -93,51 +92,50 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | EVAE — EVAZ Energy | 4 | 9 | 0 | 0 |  |
 | FRIO — Distrifrio Supermercados, Lda | 1 | 2 | 0 | 0 |  |
 | GASF — GASFOMENTO - Sistemas e Instalações de Gás, S.A. | 5 | 16 | 0 | 0 |  |
-| IMAG — Image4all - Eficiência Energética, Comunicação e Imagem | 5 | 9 | 0 | 0 |  |
 | KPMS — KPM Serviços de Engenheria, Unip Lda | 1 | 3 | 0 | 0 |  |
 | MEOE — MEO Energia - Comercialização de Energia, SA | 1 | 2 | 0 | 0 |  |
 | PACO — PACORP, LDA | 1 | 1 | 0 | 0 |  |
 | PROP — PROPEL - PRODUTOS DE PETRÓLEO, LDA | 2 | 6 | 0 | 0 |  |
 | SILV — Silver Ridge - Asset Management | 2 | 4 | 0 | 0 |  |
+| VISA — VISACASA - SERVIÇOS DE ASSISTÊNCIA E MANUTENÇÃO GLOBAL S.A. | 6 | 14 | 0 | 0 |  |
 
 <a id="indice"></a>
 
 ## Índice
 
+- [CONT — Modelo Continente Hipermercados, S.A. (585 sites, 1239 pontos)](#opc-CONT) · 2 CRÍTICO, 2 ALTO, 4 MÉDIO, 3 BAIXO
 - [ATLA — Atlante (604 sites, 1392 pontos)](#opc-ATLA) · 2 CRÍTICO, 2 ALTO, 6 MÉDIO, 4 BAIXO
-- [EPKS — Telpark (44 sites, 437 pontos)](#opc-EPKS) · 1 CRÍTICO, 1 ALTO, 1 MÉDIO, 1 BAIXO
-- [CONT — Modelo Continente Hipermercados, S.A. (442 sites, 938 pontos)](#opc-CONT) · 2 CRÍTICO, 2 ALTO, 4 MÉDIO, 2 BAIXO
-- [REPS — REPSOL Portuguesa Lda (226 sites, 586 pontos)](#opc-REPS) · 3 CRÍTICO, 2 ALTO, 5 MÉDIO, 3 BAIXO
-- [GLPP — Galp Power OPC (1637 sites, 3500 pontos)](#opc-GLPP) · 3 CRÍTICO, 2 ALTO, 5 MÉDIO, 4 BAIXO
-- [SEM_OPC — Sem OPC no NAP (139 sites, 292 pontos)](#opc-SEM_OPC) · 2 CRÍTICO, 2 ALTO, 3 MÉDIO, 3 BAIXO
-- [TRUE — WOWPLUG (788 sites, 1577 pontos)](#opc-TRUE) · 1 CRÍTICO, 3 MÉDIO, 2 BAIXO
-- [HORZ — Powerdot, S.A (809 sites, 2219 pontos)](#opc-HORZ) · 2 CRÍTICO, 2 ALTO, 3 MÉDIO, 3 BAIXO
+- [EPKS — Telpark (44 sites, 441 pontos)](#opc-EPKS) · 2 CRÍTICO, 1 ALTO, 2 MÉDIO, 1 BAIXO
+- [REPS — REPSOL Portuguesa Lda (229 sites, 592 pontos)](#opc-REPS) · 3 CRÍTICO, 2 ALTO, 5 MÉDIO, 3 BAIXO
+- [TRUE — WOWPLUG (796 sites, 1593 pontos)](#opc-TRUE) · 1 CRÍTICO, 1 ALTO, 3 MÉDIO, 2 BAIXO
+- [GLPP — Galp Power OPC (1649 sites, 3524 pontos)](#opc-GLPP) · 3 CRÍTICO, 2 ALTO, 5 MÉDIO, 4 BAIXO
+- [HORZ — Powerdot, S.A (810 sites, 2222 pontos)](#opc-HORZ) · 2 CRÍTICO, 2 ALTO, 3 MÉDIO, 3 BAIXO
 - [HEXA — HEXAGONAL OCEAN, LDA (38 sites, 76 pontos)](#opc-HEXA) · 1 CRÍTICO, 1 BAIXO
 - [EMEL — EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. (94 sites, 206 pontos)](#opc-EMEL) · 1 CRÍTICO, 2 MÉDIO, 2 BAIXO
-- [EDPC — EDP Comercial (1692 sites, 3561 pontos)](#opc-EDPC) · 1 CRÍTICO, 2 ALTO, 4 MÉDIO, 2 BAIXO
+- [EDPC — EDP Comercial (1683 sites, 3535 pontos)](#opc-EDPC) · 1 CRÍTICO, 2 ALTO, 4 MÉDIO, 2 BAIXO
 - [TSLA — Tesla (9 sites, 192 pontos)](#opc-TSLA) · 2 CRÍTICO, 1 MÉDIO, 4 BAIXO
 - [MOON — MOON (26 sites, 48 pontos)](#opc-MOON) · 1 CRÍTICO, 1 ALTO, 2 MÉDIO, 1 BAIXO
 - [MLTR — Galp | Mobiletric (108 sites, 222 pontos)](#opc-MLTR) · 1 CRÍTICO, 1 ALTO, 3 MÉDIO, 2 BAIXO
 - [CEPS — Moeve (38 sites, 77 pontos)](#opc-CEPS) · 2 CRÍTICO, 3 ALTO, 4 MÉDIO, 2 BAIXO
-- [ACCI — ACCIONA (16 sites, 29 pontos)](#opc-ACCI) · 1 CRÍTICO, 1 ALTO, 2 MÉDIO, 4 BAIXO
+- [ACCI — ACCIONA (16 sites, 30 pontos)](#opc-ACCI) · 1 CRÍTICO, 1 ALTO, 2 MÉDIO, 4 BAIXO
 - [NRGS — Original Sunenergy, Lda (7 sites, 16 pontos)](#opc-NRGS) · 1 CRÍTICO, 1 MÉDIO, 1 BAIXO
-- [GLPG — Galpgeste (116 sites, 298 pontos)](#opc-GLPG) · 1 CRÍTICO, 1 ALTO, 2 MÉDIO, 1 BAIXO
-- [ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (62 sites, 155 pontos)](#opc-ECOI) · 1 CRÍTICO, 1 ALTO, 4 MÉDIO, 3 BAIXO
+- [ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (63 sites, 157 pontos)](#opc-ECOI) · 1 CRÍTICO, 1 ALTO, 4 MÉDIO, 3 BAIXO
 - [GOLD — Gold Energy (11 sites, 20 pontos)](#opc-GOLD) · 1 CRÍTICO, 1 MÉDIO, 2 BAIXO
 - [ALFA — Alfa Energia (13 sites, 25 pontos)](#opc-ALFA) · 1 CRÍTICO, 2 MÉDIO
 - [EVGR — Green Evolut, LDA (6 sites, 10 pontos)](#opc-EVGR) · 1 CRÍTICO
-- [FCTO — Iberdrola | BP Pulse (341 sites, 800 pontos)](#opc-FCTO) · 2 CRÍTICO, 4 MÉDIO, 2 BAIXO
-- [KLCS — KLC (89 sites, 110 pontos)](#opc-KLCS) · 1 CRÍTICO, 5 MÉDIO, 1 BAIXO
+- [FCTO — Iberdrola | BP Pulse (346 sites, 810 pontos)](#opc-FCTO) · 2 CRÍTICO, 4 MÉDIO, 2 BAIXO
+- [KLCS — KLC (91 sites, 112 pontos)](#opc-KLCS) · 1 CRÍTICO, 5 MÉDIO, 1 BAIXO
 - [EVIO — EVIO - Electrical Mobility (20 sites, 31 pontos)](#opc-EVIO) · 1 CRÍTICO, 1 ALTO, 2 MÉDIO, 2 BAIXO
 - [PARI — Parinox Energia (7 sites, 8 pontos)](#opc-PARI) · 1 CRÍTICO, 1 ALTO, 1 MÉDIO
 - [PRIO — Prio.E Mobility Solutions, Lda (162 sites, 294 pontos)](#opc-PRIO) · 2 ALTO, 3 MÉDIO, 2 BAIXO
-- [MOTA — Mota-Engil Renewing (208 sites, 378 pontos)](#opc-MOTA) · 1 ALTO, 3 MÉDIO, 2 BAIXO
-- [HELX — Helexia II Energy Services, Lda. (238 sites, 457 pontos)](#opc-HELX) · 1 ALTO, 2 MÉDIO, 2 BAIXO
-- [IONY — IONITY GmbH (20 sites, 106 pontos)](#opc-IONY) · 2 BAIXO
+- [MOTA — Mota-Engil Renewing (210 sites, 382 pontos)](#opc-MOTA) · 1 ALTO, 3 MÉDIO, 2 BAIXO
+- [HELX — Helexia II Energy Services, Lda. (239 sites, 459 pontos)](#opc-HELX) · 1 ALTO, 2 MÉDIO, 2 BAIXO
+- [GLPG — Galpgeste (116 sites, 298 pontos)](#opc-GLPG) · 1 ALTO, 2 MÉDIO, 1 BAIXO
+- [IONY — IONITY GmbH (20 sites, 112 pontos)](#opc-IONY) · 2 BAIXO
 - [DTEI — DTE, Instalacoes Especiais (87 sites, 205 pontos)](#opc-DTEI) · 2 ALTO, 2 MÉDIO, 2 BAIXO
 - [IBRD — Iberdrola Clientes Portugal, Unipessoal, Lda (197 sites, 392 pontos)](#opc-IBRD) · 1 ALTO, 2 MÉDIO, 1 BAIXO
 - [REMO — REMO (16 sites, 38 pontos)](#opc-REMO) · 1 ALTO, 2 MÉDIO
-- [ENBL — Enable Mobility Solutions, S.A. (24 sites, 53 pontos)](#opc-ENBL) · 2 ALTO, 1 MÉDIO, 2 BAIXO
+- [ENBL — Enable Mobility Solutions, S.A. (28 sites, 61 pontos)](#opc-ENBL) · 2 ALTO, 1 MÉDIO, 2 BAIXO
 - [ZUNP — Zunder Portugal (13 sites, 25 pontos)](#opc-ZUNP) · 1 MÉDIO, 1 BAIXO
 - [EVCE — EVCE POWER, LDA. / MOBISMART (53 sites, 93 pontos)](#opc-EVCE) · 1 ALTO, 3 MÉDIO, 1 BAIXO
 - [VIAV — Via Verde Transição Energética, S.A. (12 sites, 29 pontos)](#opc-VIAV) · 1 MÉDIO, 1 BAIXO
@@ -145,13 +143,13 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 - [LOUL — Loulé Concelho Global, EM (33 sites, 70 pontos)](#opc-LOUL) · 2 MÉDIO, 2 BAIXO
 - [SEGM — SEGMA - Serviços de Engenharia Gestão e Manutenção Lda (73 sites, 134 pontos)](#opc-SEGM) · 1 MÉDIO, 1 BAIXO
 - [LOGI — uCharge (26 sites, 35 pontos)](#opc-LOGI) · 1 ALTO, 2 MÉDIO
-- [FRTR — FRONTROW, LDA (5 sites, 8 pontos)](#opc-FRTR) · 3 MÉDIO, 1 BAIXO
 - [VEIM — Veimonte Lda (20 sites, 35 pontos)](#opc-VEIM) · 2 MÉDIO, 1 BAIXO
-- [CMEL — CME (22 sites, 23 pontos)](#opc-CMEL) · 1 ALTO, 1 MÉDIO, 1 BAIXO
 - [EVPW — EVpower, Charging Solutions Lda (22 sites, 46 pontos)](#opc-EVPW) · 1 ALTO, 1 MÉDIO
+- [FRTR — FRONTROW, LDA (5 sites, 8 pontos)](#opc-FRTR) · 3 MÉDIO, 1 BAIXO
 - [GREE — GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA (16 sites, 17 pontos)](#opc-GREE) · 1 MÉDIO, 1 BAIXO
-- [CIRC — Circuitos Energy Solutions, Lda. (12 sites, 22 pontos)](#opc-CIRC) · 1 ALTO, 2 MÉDIO, 2 BAIXO
+- [CMEL — CME (22 sites, 23 pontos)](#opc-CMEL) · 1 ALTO, 1 MÉDIO, 1 BAIXO
 - [PLUG — e-Plug, Lda (31 sites, 62 pontos)](#opc-PLUG) · 1 MÉDIO
+- [CIRC — Circuitos Energy Solutions, Lda. (12 sites, 22 pontos)](#opc-CIRC) · 2 MÉDIO, 2 BAIXO
 - [CAPW — Capwatt Services (14 sites, 74 pontos)](#opc-CAPW) · 1 BAIXO
 - [EMAC — EMACOM - Telecomunicações da Madeira, Unipessoal, Lda (25 sites, 45 pontos)](#opc-EMAC) · 1 ALTO, 1 MÉDIO, 1 BAIXO
 - [IHOM — iHome Lda (6 sites, 10 pontos)](#opc-IHOM) · 1 MÉDIO, 1 BAIXO
@@ -161,13 +159,14 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 - [MOBI — MOBIE (6 sites, 11 pontos)](#opc-MOBI) · 1 MÉDIO, 1 BAIXO
 - [AUCH — Auchan (3 sites, 3 pontos)](#opc-AUCH) · 1 MÉDIO
 - [CARG — Cargga Inteligente (6 sites, 12 pontos)](#opc-CARG) · 1 MÉDIO
+- [FACT — FactorENERGIA (38 sites, 76 pontos)](#opc-FACT) · 1 MÉDIO
 - [WENE — WENEA SERVICES SPAIN S.L. (2 sites, 4 pontos)](#opc-WENE) · 2 MÉDIO
 - [BINT — Bluint (2 sites, 4 pontos)](#opc-BINT) · 1 MÉDIO
 - [BRIG — Brightcity S.A. (2 sites, 4 pontos)](#opc-BRIG) · 1 MÉDIO
 - [CSCP — Cascais Proxima (8 sites, 16 pontos)](#opc-CSCP) · 1 BAIXO
 - [EPOC — EPOCH (2 sites, 5 pontos)](#opc-EPOC) · 1 MÉDIO
-- [FACT — FactorENERGIA (38 sites, 76 pontos)](#opc-FACT) · 1 MÉDIO
 - [INVP — Intervilapraia (1 sites, 3 pontos)](#opc-INVP) · 1 BAIXO
+- [MOBA — MOBI A - Mobilidade e Ambiente, Lda (5 sites, 10 pontos)](#opc-MOBA) · 1 MÉDIO
 - [PQTJ — Parques Tejo, E.M. (2 sites, 2 pontos)](#opc-PQTJ) · 1 BAIXO
 - [SARE — Superareosa Supermercados, Lda (1 sites, 3 pontos)](#opc-SARE) · 1 BAIXO
 - [SCRZ — Município de Santa Cruz (3 sites, 3 pontos)](#opc-SCRZ) · 1 MÉDIO
@@ -175,15 +174,198 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 - [SFAF — Superfafe- supermercados,lda (2 sites, 6 pontos)](#opc-SFAF) · 1 MÉDIO
 - [SGMR — Superguimarães - Supermercados,lda (2 sites, 6 pontos)](#opc-SGMR) · 1 MÉDIO
 - [ZUND — Zunder (1 sites, 2 pontos)](#opc-ZUND) · 1 MÉDIO
-- [BBGE — Morenergy (3 sites, 4 pontos)](#opc-BBGE) · 1 BAIXO
+- [BBGE — Morenergy (4 sites, 6 pontos)](#opc-BBGE) · 1 BAIXO
 - [BELM — Blk Mobility, LDA (7 sites, 17 pontos)](#opc-BELM) · 1 MÉDIO
 - [EZC3 — EZ - CHARG3, Lda (15 sites, 15 pontos)](#opc-EZC3) · 1 MÉDIO
 - [EZUR — Ezu Energia (2 sites, 4 pontos)](#opc-EZUR) · 1 ALTO
 - [GRCA — GRCAPP (1 sites, 2 pontos)](#opc-GRCA) · 1 MÉDIO
-- [MOBA — MOBI A - Mobilidade e Ambiente, Lda (5 sites, 10 pontos)](#opc-MOBA) · 1 MÉDIO
+- [IMAG — Image4all - Eficiência Energética, Comunicação e Imagem (5 sites, 9 pontos)](#opc-IMAG) · 1 MÉDIO
 - [NEUR — Neureifen - Electric Mobility, Lda (4 sites, 8 pontos)](#opc-NEUR) · 1 MÉDIO
 - [SOLX — SOLX (4 sites, 8 pontos)](#opc-SOLX) · 1 MÉDIO
-- [VISA — VISACASA - SERVIÇOS DE ASSISTÊNCIA E MANUTENÇÃO GLOBAL S.A. (6 sites, 14 pontos)](#opc-VISA) · 1 MÉDIO
+
+<a id="opc-CONT"></a>
+
+<details open>
+<summary><b>CONT — Modelo Continente Hipermercados, S.A. (585 sites, 1239 pontos)</b> · 2 CRÍTICO, 2 ALTO, 4 MÉDIO, 3 BAIXO</summary>
+
+### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
+- **Regra (`ohm_over`, `nap`):** `ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25
+- **Afetados:** 364 de 1239 (29.4%). Exemplos: `PT*CNT*E0001PL0002*1`, `PT*CNT*E0001PL0002*2`, `PT*CNT*E0001PL0003*1`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `0001PL0002` | `PT*CNT*E0001PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `0001PL0002` | `PT*CNT*E0001PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `0001PL0003` | `PT*CNT*E0001PL0003*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `0001PL0003` | `PT*CNT*E0001PL0003*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `0001PL0004` | `PT*CNT*E0001PL0004*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `0001PL0004` | `PT*CNT*E0001PL0004*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `0001PL0005` | `PT*CNT*E0001PL0005*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `0001PL0005` | `PT*CNT*E0001PL0005*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| … | … | +356 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
+
+### [CRÍTICO] Tensão, corrente ou potência zero ou negativa
+- **Regra (`vi_nonpositive`, `nap`):** `voltage <= 0`, `max_current <= 0` ou `max_power_w <= 0`
+- **Afetados:** 56 de 1239 (4.5%). Exemplos: `PT*CNT*E0001PR0013*1`, `PT*CNT*E0001PR0013*2`, `PT*CNT*E0002PR0020*1`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `0001PR0013` | `PT*CNT*E0001PR0013*1` | V=0.0 I=0.0 P=120000.0 |
+| `0001PR0013` | `PT*CNT*E0001PR0013*2` | V=0.0 I=0.0 P=120000.0 |
+| `0002PR0020` | `PT*CNT*E0002PR0020*1` | V=0.0 I=0.0 P=120000.0 |
+| `0002PR0020` | `PT*CNT*E0002PR0020*2` | V=0.0 I=0.0 P=120000.0 |
+| `0004PR0004` | `PT*CNT*E0004PR0004*1` | V=0.0 I=0.0 P=120000.0 |
+| `0004PR0004` | `PT*CNT*E0004PR0004*2` | V=0.0 I=0.0 P=120000.0 |
+| `0004PR0005` | `PT*CNT*E0004PR0005*1` | V=0.0 I=0.0 P=120000.0 |
+| `0004PR0005` | `PT*CNT*E0004PR0005*2` | V=0.0 I=0.0 P=120000.0 |
+| … | … | +48 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
+
+### [ALTO] Classe de tensão DC errada para carros de 800 V
+- **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
+- **Afetados:** 229 de 1239 (18.5%). Exemplos: `0001PR0035.01`, `0001PR0035.02`, `0001PR0036.01`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `0001PR0035` | `0001PR0035.01` | OSM 1000 V |
+| `0001PR0035` | `0001PR0035.02` | OSM 1000 V |
+| `0001PR0036` | `0001PR0036.01` | OSM 1000 V |
+| `0001PR0036` | `0001PR0036.02` | OSM 1000 V |
+| `0001PR0037` | `0001PR0037.01` | OSM 1000 V |
+| `0001PR0037` | `0001PR0037.02` | OSM 1000 V |
+| `0001PR0038` | `0001PR0038.01` | OSM 1000 V |
+| `0001PR0038` | `0001PR0038.02` | OSM 1000 V |
+| … | … | +221 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
+
+### [ALTO] Coordenadas fora dos limites de Portugal
+- **Regra (`outside_pt`, `caop`):** Latitude/longitude fora das caixas de Continente, Açores e Madeira
+- **Afetados:** 36 de 585 (6.2%). Exemplos: `0001PR0009`, `0107PR0005`, `0460PL0001`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `0001PR0009` | `` | lat=50.407738 lon=-24.63867 |
+| `0107PR0005` | `` | lat=18.54839 lon=-68.35124 |
+| `0460PL0001` | `` | lat=36.847584 lon=10.337498 |
+| `E071PL0001` | `` | lat=32.325184 lon=-64.713554 |
+| `E071PL0002` | `` | lat=40.182636 lon=-64.713554 |
+| `E071PL0003` | `` | lat=40.182636 lon=-64.713554 |
+| `E071PL0004` | `` | lat=32.325184 lon=-64.713554 |
+| `E071PL0006` | `` | lat=32.325184 lon=-64.713554 |
+| … | … | +28 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
+- **Afetados:** 284 de 1239 (22.9%). Exemplos: `PT*CNT*E1704PR0002*1`, `PT*CNT*E1704PR0003*1`, `PT*CNT*E0211PR0002*1`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `1704PR0002` | `PT*CNT*E1704PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 133 A / 40 kW (ratio 0,30) |
+| `1704PR0003` | `PT*CNT*E1704PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 133 A / 40 kW (ratio 0,30) |
+| `0211PR0002` | `PT*CNT*E0211PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
+| `0211PR0002` | `PT*CNT*E0211PR0002*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
+| `0279PR0002` | `PT*CNT*E0279PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
+| `0279PR0002` | `PT*CNT*E0279PR0002*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
+| `0280PR0002` | `PT*CNT*E0280PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
+| `0280PR0002` | `PT*CNT*E0280PR0002*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
+| … | … | +276 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
+
+### [MÉDIO] Ponto declarado trifásico sem potência trifásica
+- **Regra (`fake_3p`, `nap`):** `mode3AC3p` com tensão 230/240 V e potência declarada `< 11 kW`
+- **Afetados:** 8 de 1239 (0.6%). Exemplos: `PT*CNT*EA0116PL0001*1`, `PT*CNT*EON03PL0015*1`, `PT*CNT*EON03PL0016*1`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `A0116PL0001` | `PT*CNT*EA0116PL0001*1` | 7 kW a 230 V em mode3AC3p |
+| `ON03PL0015` | `PT*CNT*EON03PL0015*1` | 7 kW a 230 V em mode3AC3p |
+| `ON03PL0016` | `PT*CNT*EON03PL0016*1` | 7 kW a 230 V em mode3AC3p |
+| `ON03PL0017` | `PT*CNT*EON03PL0017*1` | 7 kW a 230 V em mode3AC3p |
+| `ON03PL0018` | `PT*CNT*EON03PL0018*1` | 7 kW a 230 V em mode3AC3p |
+| `ON03PL0019` | `PT*CNT*EON03PL0019*1` | 7 kW a 230 V em mode3AC3p |
+| `ON03PL0020` | `PT*CNT*EON03PL0020*1` | 7 kW a 230 V em mode3AC3p |
+| `ON03PL0025` | `PT*CNT*EON03PL0025*1` | 7 kW a 230 V em mode3AC3p |
+
+### [MÉDIO] Conector DC sem tensão declarada
+- **Regra (`dc_missing_v`, `nap`):** Conector DC sem `voltage` numérico positivo
+- **Afetados:** 56 de 1239 (4.5%). Exemplos: `PT*CNT*E0001PR0013*1`, `PT*CNT*E0001PR0013*2`, `PT*CNT*E0002PR0020*1`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `0001PR0013` | `PT*CNT*E0001PR0013*1` | iec62196T2COMBO: sem tensão |
+| `0001PR0013` | `PT*CNT*E0001PR0013*2` | iec62196T2COMBO: sem tensão |
+| `0002PR0020` | `PT*CNT*E0002PR0020*1` | iec62196T2COMBO: sem tensão |
+| `0002PR0020` | `PT*CNT*E0002PR0020*2` | iec62196T2COMBO: sem tensão |
+| `0004PR0004` | `PT*CNT*E0004PR0004*1` | iec62196T2COMBO: sem tensão |
+| `0004PR0004` | `PT*CNT*E0004PR0004*2` | iec62196T2COMBO: sem tensão |
+| `0004PR0005` | `PT*CNT*E0004PR0005*1` | iec62196T2COMBO: sem tensão |
+| `0004PR0005` | `PT*CNT*E0004PR0005*2` | iec62196T2COMBO: sem tensão |
+| … | … | +48 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
+
+### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
+- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
+- **Afetados:** 61 de 585 (10.4%). Exemplos: `0001PL0002`, `0001PL0003`, `0001PL0004`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `0001PL0002` | `` | 100,0% avariado em 25.57 dias |
+| `0001PL0003` | `` | 100,0% avariado em 25.57 dias |
+| `0001PL0004` | `` | 100,0% avariado em 25.57 dias |
+| `0001PL0005` | `` | 100,0% avariado em 25.57 dias |
+| `0001PL0006` | `` | 100,0% avariado em 25.57 dias |
+| `0001PL0007` | `` | 100,0% avariado em 25.57 dias |
+| `0001PL0008` | `` | 100,0% avariado em 25.57 dias |
+| `0001PR0030` | `` | 100,0% avariado em 25.57 dias |
+| … | … | +53 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
+
+### [BAIXO] Site sem `operator_id` declarado no NAP
+- **Regra (`missing_operator`, `nap`):** `operator_id` vazio ou nulo no NAP (também quando o site o deduz pelo EVSE)
+- **Afetados:** 143 de 585 (24.4%). Exemplos: `0001PL0002`, `0001PL0003`, `0001PL0004`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `0001PL0002` | `` | 0001PL0002 |
+| `0001PL0003` | `` | 0001PL0003 |
+| `0001PL0004` | `` | 0001PL0004 |
+| `0001PL0005` | `` | 0001PL0005 |
+| `0001PL0006` | `` | 0001PL0006 |
+| `0001PL0007` | `` | 0001PL0007 |
+| `0001PL0008` | `` | 0001PL0008 |
+| `0001PL0014` | `` | 0001PL0014 |
+| … | … | +135 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
+
+### [BAIXO] `usage_type` em falta
+- **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
+- **Afetados:** 1239 de 1239 (100.0%). Exemplos: `PT*CNT*E0001PL0002*1`, `PT*CNT*E0001PL0002*2`, `PT*CNT*E0001PL0003*1`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `0001PL0002` | `PT*CNT*E0001PL0002*1` | iec62196T2: usage_type vazio |
+| `0001PL0002` | `PT*CNT*E0001PL0002*2` | iec62196T2: usage_type vazio |
+| `0001PL0003` | `PT*CNT*E0001PL0003*1` | iec62196T2: usage_type vazio |
+| `0001PL0003` | `PT*CNT*E0001PL0003*2` | iec62196T2: usage_type vazio |
+| `0001PL0004` | `PT*CNT*E0001PL0004*1` | iec62196T2: usage_type vazio |
+| `0001PL0004` | `PT*CNT*E0001PL0004*2` | iec62196T2: usage_type vazio |
+| `0001PL0005` | `PT*CNT*E0001PL0005*1` | iec62196T2: usage_type vazio |
+| `0001PL0005` | `PT*CNT*E0001PL0005*2` | iec62196T2: usage_type vazio |
+| … | … | +1231 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
+
+### [BAIXO] Código postal fora do formato CP7 ou cidade em falta
+- **Regra (`postcode_format`, `nap`):** `city` vazia, `postcode` vazio ou fora do formato `NNNN-NNN`
+- **Afetados:** 68 de 585 (11.6%). Exemplos: `0001PL0014`, `0107PR0005`, `0213PL0001`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `0001PL0014` | `` | city=— postcode=— |
+| `0107PR0005` | `` | city=— postcode=— |
+| `0213PL0001` | `` | city=— postcode=2350-537 |
+| `0232PL0001` | `` | city=— postcode=2725-537 |
+| `0232PL0002` | `` | city=— postcode=2725-537 |
+| `0232PR0003` | `` | city=— postcode=2725-537 |
+| `0246PR0003` | `` | city=— postcode=2710-140 |
+| `0250PR0002` | `` | city=— postcode=— |
+| … | … | +60 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
+
+[↑ índice](#indice)
+
+</details>
 
 <a id="opc-ATLA"></a>
 
@@ -217,7 +399,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [ALTO] Classe de tensão DC errada para carros de 800 V
 - **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 47 de 1392 (3.4%). Exemplos: `ALM-00092-01`, `ALM-00092-02`, `AMD-00095-01`
+- **Afetados:** 49 de 1392 (3.5%). Exemplos: `ALM-00092-01`, `ALM-00092-02`, `AMD-00095-01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -229,7 +411,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `AMD-00096` | `AMD-00096-02` | OSM 500 V |
 | `ARC-00006` | `ARC-00006-01` | OSM 500 V |
 | `ARC-00006` | `ARC-00006-02` | OSM 500 V; Volt-E ST36STAT (500 V) |
-| … | … | +39 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ATLA)) |
+| … | … | +41 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ATLA)) |
 
 ### [ALTO] Tensão placeholder (750 V / 600 V) em conector DC
 - **Regra (`dc_placeholder_v`, `nap`):** Conector DC com `voltage` 750 V ou 600 V (valor legado CHAdeMO)
@@ -310,23 +492,23 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 23 de 604 (3.8%). Exemplos: `ALM-80024`, `LSB-00661`, `NZR-00034`
+- **Afetados:** 23 de 604 (3.8%). Exemplos: `ALM-80024`, `ASL-80003`, `BRB-00003`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `ALM-80024` | `` | 98,3% avariado em 26.47 dias |
-| `LSB-00661` | `` | 98,3% avariado em 26.47 dias |
-| `NZR-00034` | `` | 98,3% avariado em 26.47 dias |
-| `VRS-00008` | `` | 98,3% avariado em 26.47 dias |
-| `VVR-00004` | `` | 98,3% avariado em 26.47 dias |
-| `VVR-00005` | `` | 98,3% avariado em 26.47 dias |
-| `LRS-80005` | `` | 95,2% avariado em 26.47 dias |
-| `LSB-01002` | `` | 93,2% avariado em 26.47 dias |
+| `ALM-80024` | `` | 100,0% avariado em 25.57 dias |
+| `ASL-80003` | `` | 100,0% avariado em 25.57 dias |
+| `BRB-00003` | `` | 100,0% avariado em 25.57 dias |
+| `ETZ-00023` | `` | 100,0% avariado em 25.57 dias |
+| `LRS-80005` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00661` | `` | 100,0% avariado em 25.57 dias |
+| `NZR-00034` | `` | 100,0% avariado em 25.57 dias |
+| `ODV-00042` | `` | 100,0% avariado em 25.57 dias |
 | … | … | +15 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ATLA)) |
 
 ### [BAIXO] Grafias fragmentadas do nome do operador
 - **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
-- **Afetados:** 89 de 604 (14.7%). Exemplos: `ABT-00034`, `ACH-00024`, `ACH-00029`
+- **Afetados:** 102 de 604 (16.9%). Exemplos: `ABT-00034`, `ACH-00024`, `ACH-00029`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -338,7 +520,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `AMT-00042` | `` | «Atlante Infra Portugal, S.A» (modal: «Atlante») |
 | `ARV-00013` | `` | «Atlante Infra Portugal, S.A» (modal: «Atlante») |
 | `ASL-80003` | `` | «Atlante Infra Portugal, S.A» (modal: «Atlante») |
-| … | … | +81 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ATLA)) |
+| … | … | +94 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ATLA)) |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
@@ -366,19 +548,19 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
 - **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 579 de 1392 (41.6%). Exemplos: `ABF-00109-01`, `ABF-00109-02`, `ABT-00030-01`
+- **Afetados:** 565 de 1392 (40.6%). Exemplos: `ABF-00109-01`, `ABF-00109-02`, `ACB-00015-01`
 
 | site | tomada | detalhe |
 |---|---|---|
 | `ABF-00109` | `ABF-00109-01` | OSM 500 V |
 | `ABF-00109` | `ABF-00109-02` | OSM 500 V |
-| `ABT-00030` | `ABT-00030-01` | OSM 500 V |
-| `ABT-00030` | `ABT-00030-02` | OSM 500 V |
-| `ABT-00034` | `ABT-00034-01` | OSM 500 V |
-| `ABT-00034` | `ABT-00034-02` | OSM 500 V |
 | `ACB-00015` | `ACB-00015-01` | OSM 500 V |
 | `ACB-00015` | `ACB-00015-02` | OSM 500 V |
-| … | … | +571 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ATLA)) |
+| `ACH-00026` | `ACH-00026-01` | OSM 500 V |
+| `ACH-00026` | `ACH-00026-02` | OSM 500 V |
+| `ACH-00027` | `ACH-00027-01` | OSM 500 V |
+| `ACH-00027` | `ACH-00027-02` | OSM 500 V |
+| … | … | +557 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ATLA)) |
 
 [↑ índice](#indice)
 
@@ -387,11 +569,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 <a id="opc-EPKS"></a>
 
 <details open>
-<summary><b>EPKS — Telpark (44 sites, 437 pontos)</b> · 1 CRÍTICO, 1 ALTO, 1 MÉDIO, 1 BAIXO</summary>
+<summary><b>EPKS — Telpark (44 sites, 441 pontos)</b> · 2 CRÍTICO, 1 ALTO, 2 MÉDIO, 1 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
 - **Regra (`ohm_over`, `nap`):** `ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25
-- **Afetados:** 373 de 437 (85.4%). Exemplos: `PT*EPK*ELSB00918*2`, `PT*EPK*ELSB00917*2`, `PT*EPK*ELSB00918*1`
+- **Afetados:** 373 de 442 (84.4%). Exemplos: `PT*EPK*ELSB00918*2`, `PT*EPK*ELSB00917*2`, `PT*EPK*ELSB00918*1`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -405,9 +587,17 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `LSB-01482` | `PT*EPK*ELSB00917*1` | iec62196T2COMBO mode4DC: 400 V / 144 A / 100 kW (ratio 1,74) |
 | … | … | +365 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EPKS)) |
 
+### [CRÍTICO] Conector duplicado no mesmo ponto
+- **Regra (`dup_connector`, `nap`):** Chave `(site_id, point_id, connector_type)` repetida
+- **Afetados:** 1 de 442 (0.2%). Exemplos: `PT*EPK*ELALF002*1`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `LSB-01476` | `PT*EPK*ELALF002*1` | iec62196T2COMBO repetido 2x no ponto |
+
 ### [ALTO] Classe de tensão DC errada para carros de 800 V
 - **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 10 de 437 (2.3%). Exemplos: `4BEA03A0-2E2D-478C-803E-A9DC57426666`, `83CF5F97-F4A1-4FAD-AC09-8E374B559F3A`, `08930350-7946-4048-AD20-A5C5770681FE`
+- **Afetados:** 10 de 441 (2.3%). Exemplos: `4BEA03A0-2E2D-478C-803E-A9DC57426666`, `83CF5F97-F4A1-4FAD-AC09-8E374B559F3A`, `08930350-7946-4048-AD20-A5C5770681FE`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -423,7 +613,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
 - **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 32 de 437 (7.3%). Exemplos: `PT*EPK*ECBR00163*1`, `PT*EPK*ECBR00162*1`, `PT*EPK*ECSC00065*1`
+- **Afetados:** 37 de 442 (8.4%). Exemplos: `PT*EPK*ECBR00163*1`, `PT*EPK*ECBR00162*1`, `PT*EPK*ECSC00065*1`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -435,11 +625,19 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `LSB-01470` | `PT*EPK*ELSB01236*1` | iec62196T2COMBO mode4DC: 1000 V / 80 A / 30 kW (ratio 0,38) |
 | `LSB-01470` | `PT*EPK*ELSB01145*1` | iec62196T2COMBO mode4DC: 1000 V / 80 A / 30 kW (ratio 0,38) |
 | `LSB-01482` | `PT*EPK*ELSB00920*1` | iec62196T2COMBO mode4DC: 1000 V / 80 A / 30 kW (ratio 0,38) |
-| … | … | +24 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EPKS)) |
+| … | … | +29 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EPKS)) |
+
+### [MÉDIO] Contagem `n_points` incoerente com os pontos publicados
+- **Regra (`counts_mismatch`, `nap`):** `n_points = 0`, sem linhas de ponto ou diferente de `point_id` distintos
+- **Afetados:** 1 de 44 (2.3%). Exemplos: `LSB-01476`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `LSB-01476` | `` | n_points=13 vs reais=12 |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 437 de 437 (100.0%). Exemplos: `PT*EPK*EAMD00044*1`, `PT*EPK*EAMD00043*1`, `PT*EPK*EAMD00042*1`
+- **Afetados:** 442 de 442 (100.0%). Exemplos: `PT*EPK*EAMD00044*1`, `PT*EPK*EAMD00043*1`, `PT*EPK*EAMD00042*1`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -451,175 +649,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `AVR-00111` | `PT*EPK*EAVR00072*1` | iec62196T2: usage_type vazio |
 | `AVR-00111` | `PT*EPK*EAVR00081*1` | iec62196T2COMBO: usage_type vazio |
 | `AVR-00111` | `PT*EPK*EAVR00079*1` | iec62196T2: usage_type vazio |
-| … | … | +429 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EPKS)) |
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-CONT"></a>
-
-<details open>
-<summary><b>CONT — Modelo Continente Hipermercados, S.A. (442 sites, 938 pontos)</b> · 2 CRÍTICO, 2 ALTO, 4 MÉDIO, 2 BAIXO</summary>
-
-### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra (`ohm_over`, `nap`):** `ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25
-- **Afetados:** 236 de 938 (25.2%). Exemplos: `PT*CNT*E0002PL0007*1`, `PT*CNT*E0002PL0007*2`, `PT*CNT*E0002PL0008*1`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0002PL0007` | `PT*CNT*E0002PL0007*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `0002PL0007` | `PT*CNT*E0002PL0007*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `0002PL0008` | `PT*CNT*E0002PL0008*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `0002PL0008` | `PT*CNT*E0002PL0008*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `0002PL0011` | `PT*CNT*E0002PL0011*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `0002PL0011` | `PT*CNT*E0002PL0011*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `0002PL0012` | `PT*CNT*E0002PL0012*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `0002PL0012` | `PT*CNT*E0002PL0012*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| … | … | +228 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-
-### [CRÍTICO] Tensão, corrente ou potência zero ou negativa
-- **Regra (`vi_nonpositive`, `nap`):** `voltage <= 0`, `max_current <= 0` ou `max_power_w <= 0`
-- **Afetados:** 48 de 938 (5.1%). Exemplos: `PT*CNT*E0001PR0013*1`, `PT*CNT*E0001PR0013*2`, `PT*CNT*E0002PR0020*1`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0001PR0013` | `PT*CNT*E0001PR0013*1` | V=0.0 I=0.0 P=120000.0 |
-| `0001PR0013` | `PT*CNT*E0001PR0013*2` | V=0.0 I=0.0 P=120000.0 |
-| `0002PR0020` | `PT*CNT*E0002PR0020*1` | V=0.0 I=0.0 P=120000.0 |
-| `0002PR0020` | `PT*CNT*E0002PR0020*2` | V=0.0 I=0.0 P=120000.0 |
-| `0004PR0004` | `PT*CNT*E0004PR0004*1` | V=0.0 I=0.0 P=120000.0 |
-| `0004PR0004` | `PT*CNT*E0004PR0004*2` | V=0.0 I=0.0 P=120000.0 |
-| `0004PR0005` | `PT*CNT*E0004PR0005*1` | V=0.0 I=0.0 P=120000.0 |
-| `0004PR0005` | `PT*CNT*E0004PR0005*2` | V=0.0 I=0.0 P=120000.0 |
-| … | … | +40 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-
-### [ALTO] Classe de tensão DC errada para carros de 800 V
-- **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 169 de 938 (18.0%). Exemplos: `0001PR0030.01`, `0001PR0030.02`, `0002PR0021.01`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0001PR0030` | `0001PR0030.01` | OSM 1000 V |
-| `0001PR0030` | `0001PR0030.02` | OSM 1000 V |
-| `0002PR0021` | `0002PR0021.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `0002PR0021` | `0002PR0021.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `0002PR0022` | `0002PR0022.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `0002PR0022` | `0002PR0022.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `0002PR0023` | `0002PR0023.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `0002PR0023` | `0002PR0023.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| … | … | +161 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-
-### [ALTO] Coordenadas fora dos limites de Portugal
-- **Regra (`outside_pt`, `caop`):** Latitude/longitude fora das caixas de Continente, Açores e Madeira
-- **Afetados:** 35 de 442 (7.9%). Exemplos: `0107PR0005`, `0460PL0001`, `E071PL0001`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0107PR0005` | `` | lat=18.54839 lon=-68.35124 |
-| `0460PL0001` | `` | lat=36.847584 lon=10.337498 |
-| `E071PL0001` | `` | lat=32.325184 lon=-64.713554 |
-| `E071PL0002` | `` | lat=40.182636 lon=-64.713554 |
-| `E071PL0003` | `` | lat=40.182636 lon=-64.713554 |
-| `E071PL0004` | `` | lat=32.325184 lon=-64.713554 |
-| `E071PL0006` | `` | lat=32.325184 lon=-64.713554 |
-| `E071PL0007` | `` | lat=32.325184 lon=-64.713554 |
-| … | … | +27 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 234 de 938 (24.9%). Exemplos: `PT*CNT*E1704PR0002*1`, `PT*CNT*E1704PR0003*1`, `PT*CNT*E0211PR0002*1`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `1704PR0002` | `PT*CNT*E1704PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 133 A / 40 kW (ratio 0,30) |
-| `1704PR0003` | `PT*CNT*E1704PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 133 A / 40 kW (ratio 0,30) |
-| `0211PR0002` | `PT*CNT*E0211PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
-| `0211PR0002` | `PT*CNT*E0211PR0002*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
-| `0279PR0002` | `PT*CNT*E0279PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
-| `0279PR0002` | `PT*CNT*E0279PR0002*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
-| `0280PR0002` | `PT*CNT*E0280PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
-| `0280PR0002` | `PT*CNT*E0280PR0002*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
-| … | … | +226 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-
-### [MÉDIO] Ponto declarado trifásico sem potência trifásica
-- **Regra (`fake_3p`, `nap`):** `mode3AC3p` com tensão 230/240 V e potência declarada `< 11 kW`
-- **Afetados:** 8 de 938 (0.9%). Exemplos: `PT*CNT*EA0116PL0001*1`, `PT*CNT*EON03PL0015*1`, `PT*CNT*EON03PL0016*1`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `A0116PL0001` | `PT*CNT*EA0116PL0001*1` | 7 kW a 230 V em mode3AC3p |
-| `ON03PL0015` | `PT*CNT*EON03PL0015*1` | 7 kW a 230 V em mode3AC3p |
-| `ON03PL0016` | `PT*CNT*EON03PL0016*1` | 7 kW a 230 V em mode3AC3p |
-| `ON03PL0017` | `PT*CNT*EON03PL0017*1` | 7 kW a 230 V em mode3AC3p |
-| `ON03PL0018` | `PT*CNT*EON03PL0018*1` | 7 kW a 230 V em mode3AC3p |
-| `ON03PL0019` | `PT*CNT*EON03PL0019*1` | 7 kW a 230 V em mode3AC3p |
-| `ON03PL0020` | `PT*CNT*EON03PL0020*1` | 7 kW a 230 V em mode3AC3p |
-| `ON03PL0025` | `PT*CNT*EON03PL0025*1` | 7 kW a 230 V em mode3AC3p |
-
-### [MÉDIO] Conector DC sem tensão declarada
-- **Regra (`dc_missing_v`, `nap`):** Conector DC sem `voltage` numérico positivo
-- **Afetados:** 48 de 938 (5.1%). Exemplos: `PT*CNT*E0001PR0013*1`, `PT*CNT*E0001PR0013*2`, `PT*CNT*E0002PR0020*1`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0001PR0013` | `PT*CNT*E0001PR0013*1` | iec62196T2COMBO: sem tensão |
-| `0001PR0013` | `PT*CNT*E0001PR0013*2` | iec62196T2COMBO: sem tensão |
-| `0002PR0020` | `PT*CNT*E0002PR0020*1` | iec62196T2COMBO: sem tensão |
-| `0002PR0020` | `PT*CNT*E0002PR0020*2` | iec62196T2COMBO: sem tensão |
-| `0004PR0004` | `PT*CNT*E0004PR0004*1` | iec62196T2COMBO: sem tensão |
-| `0004PR0004` | `PT*CNT*E0004PR0004*2` | iec62196T2COMBO: sem tensão |
-| `0004PR0005` | `PT*CNT*E0004PR0005*1` | iec62196T2COMBO: sem tensão |
-| `0004PR0005` | `PT*CNT*E0004PR0005*2` | iec62196T2COMBO: sem tensão |
-| … | … | +40 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-
-### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
-- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 48 de 442 (10.9%). Exemplos: `0460PL0001`, `0494PR0001`, `0494PR0002`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0460PL0001` | `` | 100,0% avariado em 26.47 dias |
-| `0494PR0001` | `` | 100,0% avariado em 26.47 dias |
-| `0494PR0002` | `` | 100,0% avariado em 26.47 dias |
-| `0494PR0003` | `` | 100,0% avariado em 26.47 dias |
-| `1504PR0002` | `` | 100,0% avariado em 26.47 dias |
-| `2632PR0001` | `` | 100,0% avariado em 26.47 dias |
-| `2632PR0002` | `` | 100,0% avariado em 26.47 dias |
-| `2864PR0009` | `` | 100,0% avariado em 26.47 dias |
-| … | … | +40 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-
-### [BAIXO] `usage_type` em falta
-- **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 938 de 938 (100.0%). Exemplos: `PT*CNT*E0001PR0013*1`, `PT*CNT*E0001PR0013*2`, `PT*CNT*E0001PR0030*1`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0001PR0013` | `PT*CNT*E0001PR0013*1` | iec62196T2COMBO: usage_type vazio |
-| `0001PR0013` | `PT*CNT*E0001PR0013*2` | iec62196T2COMBO: usage_type vazio |
-| `0001PR0030` | `PT*CNT*E0001PR0030*1` | iec62196T2COMBO: usage_type vazio |
-| `0001PR0030` | `PT*CNT*E0001PR0030*2` | iec62196T2COMBO: usage_type vazio |
-| `0001PR0031` | `PT*CNT*E0001PR0031*1` | iec62196T2COMBO: usage_type vazio |
-| `0001PR0031` | `PT*CNT*E0001PR0031*2` | iec62196T2COMBO: usage_type vazio |
-| `0001PR0032` | `PT*CNT*E0001PR0032*1` | iec62196T2COMBO: usage_type vazio |
-| `0001PR0032` | `PT*CNT*E0001PR0032*2` | iec62196T2COMBO: usage_type vazio |
-| … | … | +930 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
-
-### [BAIXO] Código postal fora do formato CP7 ou cidade em falta
-- **Regra (`postcode_format`, `nap`):** `city` vazia, `postcode` vazio ou fora do formato `NNNN-NNN`
-- **Afetados:** 61 de 442 (13.8%). Exemplos: `0107PR0005`, `0213PL0001`, `0232PL0001`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0107PR0005` | `` | city=— postcode=— |
-| `0213PL0001` | `` | city=— postcode=2350-537 |
-| `0232PL0001` | `` | city=— postcode=2725-537 |
-| `0232PL0002` | `` | city=— postcode=2725-537 |
-| `0232PR0003` | `` | city=— postcode=2725-537 |
-| `0246PR0003` | `` | city=— postcode=2710-140 |
-| `0250PR0002` | `` | city=— postcode=— |
-| `0261PL0001` | `` | city=— postcode=— |
-| … | … | +53 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-CONT)) |
+| … | … | +434 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EPKS)) |
 
 [↑ índice](#indice)
 
@@ -628,11 +658,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 <a id="opc-REPS"></a>
 
 <details open>
-<summary><b>REPS — REPSOL Portuguesa Lda (226 sites, 586 pontos)</b> · 3 CRÍTICO, 2 ALTO, 5 MÉDIO, 3 BAIXO</summary>
+<summary><b>REPS — REPSOL Portuguesa Lda (229 sites, 592 pontos)</b> · 3 CRÍTICO, 2 ALTO, 5 MÉDIO, 3 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
 - **Regra (`ohm_over`, `nap`):** `ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25
-- **Afetados:** 187 de 586 (31.9%). Exemplos: `PT*REP*E*AVR*00038*03`, `PT*REP*E*AVR*00038*01`, `PT*REP*E*AVR*00038*02`
+- **Afetados:** 187 de 592 (31.6%). Exemplos: `PT*REP*E*AVR*00038*03`, `PT*REP*E*AVR*00038*01`, `PT*REP*E*AVR*00038*02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -648,7 +678,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [CRÍTICO] Conector incompatível com o modo de carga (AC/DC)
 - **Regra (`mode_connector`, `nap`):** Tomada só-AC em `mode4DC`/`ccs` ou só-DC em `mode1`/`mode2`/`mode3`
-- **Afetados:** 1 de 586 (0.2%). Exemplos: `PT*REP*E18366*2`
+- **Afetados:** 1 de 592 (0.2%). Exemplos: `PT*REP*E18366*2`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -656,7 +686,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [CRÍTICO] Teto físico da tomada AC excedido
 - **Regra (`plug_cap_ac`, `nap`):** Potência declarada excede o máximo físico da família de tomada AC
-- **Afetados:** 1 de 586 (0.2%). Exemplos: `PT*REP*E*AVR*00038*03`
+- **Afetados:** 1 de 592 (0.2%). Exemplos: `PT*REP*E*AVR*00038*03`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -664,7 +694,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [ALTO] Classe de tensão DC errada para carros de 800 V
 - **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 44 de 586 (7.5%). Exemplos: `ALD-00012-02`, `ALM-00042-02`, `ARC-00010-01`
+- **Afetados:** 43 de 592 (7.3%). Exemplos: `ALD-00012-02`, `ALM-00042-02`, `ARC-00010-01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -676,11 +706,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `AVR-00046` | `AVR-00046-02` | OSM 500 V; Volt-E ST36STAT (500 V) |
 | `BGC-00007` | `BGC-00007-02` | OSM 1000 V |
 | `BRG-00118` | `BRG-00118-02` | OSM 500 V; Volt-E ST36STAT (500 V) |
-| … | … | +36 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REPS)) |
+| … | … | +35 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REPS)) |
 
 ### [ALTO] Tensão placeholder (750 V / 600 V) em conector DC
 - **Regra (`dc_placeholder_v`, `nap`):** Conector DC com `voltage` 750 V ou 600 V (valor legado CHAdeMO)
-- **Afetados:** 8 de 586 (1.4%). Exemplos: `PT*REP*E*ALD*00012*02`, `PT*REP*E*AVR*00046*02`, `PT*REP*E*BRG*00118*02`
+- **Afetados:** 8 de 592 (1.4%). Exemplos: `PT*REP*E*ALD*00012*02`, `PT*REP*E*AVR*00046*02`, `PT*REP*E*BRG*00118*02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -695,7 +725,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
 - **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 26 de 586 (4.4%). Exemplos: `PT*REP*E17436*2`, `PT*REP*E*PRT*00140*02`, `PT*REP*E*SNT*00073*02`
+- **Afetados:** 27 de 592 (4.6%). Exemplos: `PT*REP*E17436*2`, `PT*REP*E*PRT*00140*02`, `PT*REP*E*SNT*00073*02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -707,11 +737,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `SCR-00026` | `PT*REP*E17532*2` | iec62196T2COMBO mode4DC: 800 V / 325 A / 120 kW (ratio 0,46) |
 | `VRL-00067` | `PT*REP*E18367*1` | iec62196T2COMBO mode4DC: 800 V / 325 A / 120 kW (ratio 0,46) |
 | `VRL-00067` | `PT*REP*E18367*2` | iec62196T2COMBO mode4DC: 800 V / 325 A / 120 kW (ratio 0,46) |
-| … | … | +18 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REPS)) |
+| … | … | +19 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REPS)) |
 
 ### [MÉDIO] Teto de potência da tomada DC excedido
 - **Regra (`plug_cap_dc`, `nap`):** Potência declarada acima do limite da família de tomada DC
-- **Afetados:** 2 de 586 (0.3%). Exemplos: `PT*REP*E*AVR*00038*01`, `PT*REP*E*AVR*00038*02`
+- **Afetados:** 2 de 592 (0.3%). Exemplos: `PT*REP*E*AVR*00038*01`, `PT*REP*E*AVR*00038*02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -720,7 +750,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Coordenadas noutro concelho do mesmo distrito
 - **Regra (`caop_concelho`, `caop`):** Polígono oficial CAOP diverge do concelho do código (mesmo distrito)
-- **Afetados:** 1 de 226 (0.4%). Exemplos: `CBR-00084`
+- **Afetados:** 1 de 229 (0.4%). Exemplos: `CBR-00084`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -728,23 +758,23 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 17 de 226 (7.5%). Exemplos: `ABF-00035`, `ELV-00006`, `LRS-00094`
+- **Afetados:** 18 de 229 (7.9%). Exemplos: `ABF-00035`, `ALQ-00011`, `ELV-00006`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `ABF-00035` | `` | 100,0% avariado em 26.47 dias |
-| `ELV-00006` | `` | 100,0% avariado em 26.47 dias |
-| `LRS-00094` | `` | 100,0% avariado em 26.47 dias |
-| `STR-00025` | `` | 100,0% avariado em 26.47 dias |
-| `VGS-00010` | `` | 100,0% avariado em 26.47 dias |
-| `PLM-00011` | `` | 98,8% avariado em 26.47 dias |
-| `RBR-00003` | `` | 98,8% avariado em 26.47 dias |
-| `SNT-00073` | `` | 98,8% avariado em 26.47 dias |
-| … | … | +9 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REPS)) |
+| `ABF-00035` | `` | 100,0% avariado em 25.57 dias |
+| `ALQ-00011` | `` | 100,0% avariado em 25.57 dias |
+| `ELV-00006` | `` | 100,0% avariado em 25.57 dias |
+| `EVR-00052` | `` | 100,0% avariado em 25.57 dias |
+| `LRS-00093` | `` | 100,0% avariado em 25.57 dias |
+| `LRS-00094` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00408` | `` | 100,0% avariado em 25.57 dias |
+| `MGR-00018` | `` | 100,0% avariado em 25.57 dias |
+| … | … | +10 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REPS)) |
 
 ### [MÉDIO] Sufixo de tomada eMI3 diverge do `point_id`
 - **Regra (`emi3_suffix`, `nap`):** Último segmento de `point_external_id` difere do sufixo numérico de `point_id`
-- **Afetados:** 2 de 586 (0.3%). Exemplos: `PT*REP*E17563*2`, `PT*REP*E17563*1`
+- **Afetados:** 2 de 592 (0.3%). Exemplos: `PT*REP*E17563*2`, `PT*REP*E17563*1`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -753,7 +783,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [BAIXO] Grafias fragmentadas do nome do operador
 - **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
-- **Afetados:** 30 de 226 (13.3%). Exemplos: `ABT-00037`, `ALD-00012`, `ALQ-00011`
+- **Afetados:** 30 de 229 (13.1%). Exemplos: `ABT-00037`, `ALD-00012`, `ALQ-00011`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -769,23 +799,23 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 18 de 586 (3.1%). Exemplos: `PT*REP*E18623*1`, `PT*REP*E18623*2`, `PT*REP*E18337*1`
+- **Afetados:** 24 de 592 (4.1%). Exemplos: `PT*REP*E18870*1`, `PT*REP*E18870*2`, `PT*REP*E18871*1`
 
 | site | tomada | detalhe |
 |---|---|---|
+| `LRA-00231` | `PT*REP*E18870*1` | iec62196T2COMBO: usage_type vazio |
+| `LRA-00231` | `PT*REP*E18870*2` | iec62196T2COMBO: usage_type vazio |
+| `LRA-00232` | `PT*REP*E18871*1` | chademo: usage_type vazio |
+| `LRA-00232` | `PT*REP*E18871*2` | iec62196T2COMBO: usage_type vazio |
+| `LRA-00233` | `PT*REP*E18872*1` | iec62196T2COMBO: usage_type vazio |
+| `LRA-00233` | `PT*REP*E18872*2` | iec62196T2COMBO: usage_type vazio |
 | `MCV-00011` | `PT*REP*E18623*1` | iec62196T2: usage_type vazio |
 | `MCV-00011` | `PT*REP*E18623*2` | iec62196T2: usage_type vazio |
-| `STR-00078` | `PT*REP*E18337*1` | iec62196T2: usage_type vazio |
-| `STR-00078` | `PT*REP*E18337*2` | iec62196T2COMBO: usage_type vazio |
-| `STR-00078` | `PT*REP*E18337*3` | chademo: usage_type vazio |
-| `VCT-00076` | `PT*REP*E18378*1` | iec62196T2: usage_type vazio |
-| `VCT-00076` | `PT*REP*E18378*2` | iec62196T2COMBO: usage_type vazio |
-| `VCT-00076` | `PT*REP*E18378*3` | chademo: usage_type vazio |
-| … | … | +10 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REPS)) |
+| … | … | +16 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REPS)) |
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
 - **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 301 de 586 (51.4%). Exemplos: `ABT-00036-02`, `ABT-00036-03`, `ABT-00037-02`
+- **Afetados:** 302 de 592 (51.0%). Exemplos: `ABT-00036-02`, `ABT-00036-03`, `ABT-00037-02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -797,7 +827,114 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `ACH-00008` | `ACH-00008-02` | OSM 500 V |
 | `ALM-00042` | `ALM-00042-01` | OSM 500 V |
 | `AMD-00121` | `AMD-00121-02` | OSM 500 V |
-| … | … | +293 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REPS)) |
+| … | … | +294 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-REPS)) |
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-TRUE"></a>
+
+<details open>
+<summary><b>TRUE — WOWPLUG (796 sites, 1593 pontos)</b> · 1 CRÍTICO, 1 ALTO, 3 MÉDIO, 2 BAIXO</summary>
+
+### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
+- **Regra (`ohm_over`, `nap`):** `ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25
+- **Afetados:** 64 de 1594 (4.0%). Exemplos: `PT*TRK*E*CSC*00432*01`, `PT*TRK*E*CSC*00432*02`, `PT*TRK*E*CSC*00552*01`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `CSC-00432` | `PT*TRK*E*CSC*00432*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `CSC-00432` | `PT*TRK*E*CSC*00432*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `CSC-00552` | `PT*TRK*E*CSC*00552*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `CSC-00552` | `PT*TRK*E*CSC*00552*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `CSC-00557` | `PT*TRK*E*CSC*00557*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `CSC-00557` | `PT*TRK*E*CSC*00557*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `CSC-00567` | `PT*TRK*E*CSC*00567*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `CSC-00567` | `PT*TRK*E*CSC*00567*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| … | … | +56 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TRUE)) |
+
+### [ALTO] Classe de tensão DC errada para carros de 800 V
+- **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
+- **Afetados:** 3 de 1593 (0.2%). Exemplos: `SJM-00035-03`, `VNT-00006-01`, `VNT-00006-02`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `SJM-00035` | `SJM-00035-03` | OSM 1000 V; Hellonext H2 60 (1000 V) |
+| `VNT-00006` | `VNT-00006-01` | OSM 1000 V |
+| `VNT-00006` | `VNT-00006-02` | OSM 1000 V |
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
+- **Afetados:** 10 de 1594 (0.6%). Exemplos: `PT*TRK*E*OFR*00008*01`, `PT*TRK*E*OFR*00008*02`, `PT*TRK*E*PCV*00006*01`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `OFR-00008` | `PT*TRK*E*OFR*00008*01` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) |
+| `OFR-00008` | `PT*TRK*E*OFR*00008*02` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) |
+| `PCV-00006` | `PT*TRK*E*PCV*00006*01` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) |
+| `PCV-00006` | `PT*TRK*E*PCV*00006*02` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) |
+| `STC-00012` | `PT*TRK*E*STC*00012*01` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) |
+| `STC-00012` | `PT*TRK*E*STC*00012*02` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) |
+| `SRN-00003` | `PT*TRK*E*SRN*00003*01` | iec62196T2COMBO mode4DC: 950 V / 288 A / 150 kW (ratio 0,55) |
+| `SRN-00003` | `PT*TRK*E*SRN*00003*02` | iec62196T2COMBO mode4DC: 950 V / 288 A / 150 kW (ratio 0,55) |
+| … | … | +2 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TRUE)) |
+
+### [MÉDIO] Coordenadas noutro concelho do mesmo distrito
+- **Regra (`caop_concelho`, `caop`):** Polígono oficial CAOP diverge do concelho do código (mesmo distrito)
+- **Afetados:** 1 de 796 (0.1%). Exemplos: `CSC-00465`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `CSC-00465` | `` | Cascais -> Sintra (10.0 km) |
+
+### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
+- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
+- **Afetados:** 10 de 796 (1.3%). Exemplos: `CSC-00343`, `LSB-01413`, `SJM-00041`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `CSC-00343` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-01413` | `` | 100,0% avariado em 25.57 dias |
+| `SJM-00041` | `` | 100,0% avariado em 25.57 dias |
+| `VNH-00004` | `` | 97,7% avariado em 25.57 dias |
+| `LSA-00012` | `` | 94,4% avariado em 25.57 dias |
+| `VNH-00003` | `` | 92,1% avariado em 25.57 dias |
+| `SRP-00008` | `` | 86,6% avariado em 25.57 dias |
+| `CNF-00011` | `` | 85,0% avariado em 25.57 dias |
+| … | … | +2 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TRUE)) |
+
+### [BAIXO] `usage_type` em falta
+- **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
+- **Afetados:** 76 de 1594 (4.8%). Exemplos: `PT*TRK*E*BJA*00071*01`, `PT*TRK*E*BJA*00071*02`, `PT*TRK*E*BJA*00072*01`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `BJA-00071` | `PT*TRK*E*BJA*00071*01` | iec62196T2: usage_type vazio |
+| `BJA-00071` | `PT*TRK*E*BJA*00071*02` | iec62196T2: usage_type vazio |
+| `BJA-00072` | `PT*TRK*E*BJA*00072*01` | iec62196T2: usage_type vazio |
+| `BJA-00072` | `PT*TRK*E*BJA*00072*02` | iec62196T2: usage_type vazio |
+| `BJA-00073` | `PT*TRK*E*BJA*00073*01` | iec62196T2: usage_type vazio |
+| `BJA-00073` | `PT*TRK*E*BJA*00073*02` | iec62196T2: usage_type vazio |
+| `CSC-00573` | `PT*TRK*E*CSC*00573*01` | iec62196T2: usage_type vazio |
+| `CSC-00573` | `PT*TRK*E*CSC*00573*02` | iec62196T2: usage_type vazio |
+| … | … | +68 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TRUE)) |
+
+### [BAIXO] Tensão DC difere do OSM na mesma classe
+- **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
+- **Afetados:** 10 de 1593 (0.6%). Exemplos: `LSB-01076-01`, `LSB-01076-02`, `PCV-00005-01`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `LSB-01076` | `LSB-01076-01` | OSM 500 V |
+| `LSB-01076` | `LSB-01076-02` | OSM 500 V |
+| `PCV-00005` | `PCV-00005-01` | OSM 500 V |
+| `SJM-00022` | `SJM-00022-01` | OSM 500 V |
+| `SJM-00022` | `SJM-00022-03` | OSM 500 V |
+| `SJM-00034` | `SJM-00034-01` | OSM 500 V |
+| `SJM-00034` | `SJM-00034-03` | OSM 500 V |
+| `SJM-00035` | `SJM-00035-01` | OSM 500 V |
+| … | … | +2 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TRUE)) |
 
 [↑ índice](#indice)
 
@@ -805,12 +942,12 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 <a id="opc-GLPP"></a>
 
-<details open>
-<summary><b>GLPP — Galp Power OPC (1637 sites, 3500 pontos)</b> · 3 CRÍTICO, 2 ALTO, 5 MÉDIO, 4 BAIXO</summary>
+<details>
+<summary><b>GLPP — Galp Power OPC (1649 sites, 3524 pontos)</b> · 3 CRÍTICO, 2 ALTO, 5 MÉDIO, 4 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
 - **Regra (`ohm_over`, `nap`):** `ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25
-- **Afetados:** 142 de 3502 (4.1%). Exemplos: `PT*GLP*ELGS*00013*02`, `PT*GLP*ELGS*00014*02`, `PT*GLP*ETVD*00028*02`
+- **Afetados:** 39 de 3526 (1.1%). Exemplos: `PT*GLP*ELGS*00013*02`, `PT*GLP*ELGS*00014*02`, `PT*GLP*ETVD*00028*02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -820,29 +957,24 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `TVD-00029` | `PT*GLP*ETVD*00029*02` | iec62196T2COMBO mode4DC: 500 V / 120 A / 120 kW (ratio 2,00) |
 | `TVD-00030` | `PT*GLP*ETVD*00030*02` | iec62196T2COMBO mode4DC: 500 V / 120 A / 120 kW (ratio 2,00) |
 | `LLE-00256` | `PT*GLP*ELLE*00256*01` | iec62196T2 mode3AC3p: 400 V / 16 A / 22 kW (ratio 1,98) |
-| `PRT-00098` | `PT*GLP*EPRT*00098*03` | iec62196T2 mode3AC3p: 400 V / 32 A / 43 kW (ratio 1,94) |
-| `PRT-00099` | `PT*GLP*EPRT*00099*03` | iec62196T2 mode3AC3p: 400 V / 32 A / 43 kW (ratio 1,94) |
-| … | … | +134 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
+| `LLE-00204` | `PT*GLP*ELLE*00204*01` | iec62196T2COMBO mode4DC: 500 V / 125 A / 120 kW (ratio 1,92) |
+| `LLE-00207` | `PT*GLP*ELLE*00207*01` | iec62196T2COMBO mode4DC: 500 V / 125 A / 120 kW (ratio 1,92) |
+| … | … | +31 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
 
 ### [CRÍTICO] Conector incompatível com o modo de carga (AC/DC)
 - **Regra (`mode_connector`, `nap`):** Tomada só-AC em `mode4DC`/`ccs` ou só-DC em `mode1`/`mode2`/`mode3`
-- **Afetados:** 10 de 3502 (0.3%). Exemplos: `PT*GLP*EAMD*00110*01`, `PT*GLP*ECSC*00413*01`, `PT*GLP*ECTB*00057*01`
+- **Afetados:** 4 de 3526 (0.1%). Exemplos: `PT*GLP*ECSC*00413*01`, `PT*GLP*EODV*00047*01`, `PT*GLP*EPVL*00007*03`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `AMD-00110` | `PT*GLP*EAMD*00110*01` | iec62196T2 em mode4DC |
 | `CSC-00413` | `PT*GLP*ECSC*00413*01` | chademo em mode3AC3p |
-| `CTB-00057` | `PT*GLP*ECTB*00057*01` | iec62196T2 em mode4DC |
-| `LSB-00655` | `PT*GLP*ELSB*00655*01` | chademo em mode3AC3p |
 | `ODV-00047` | `PT*GLP*EODV*00047*01` | iec62196T2 em mode4DC |
-| `OVR-00032` | `PT*GLP*EOVR*00032*01` | iec62196T2 em mode4DC |
+| `PVL-00007` | `PT*GLP*EPVL*00007*03` | chademo em mode3AC3p |
 | `SSB-00009` | `PT*GLP*ESSB*00009*01` | chademo em mode3AC3p |
-| `STB-00035` | `PT*GLP*ESTB*00035*01` | chademo em mode3AC3p |
-| … | … | +2 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
 
 ### [CRÍTICO] Conector duplicado no mesmo ponto
 - **Regra (`dup_connector`, `nap`):** Chave `(site_id, point_id, connector_type)` repetida
-- **Afetados:** 1 de 3502 (0.0%). Exemplos: `PT*GLP*EABF*00061*01`
+- **Afetados:** 1 de 3526 (0.0%). Exemplos: `PT*GLP*EABF*00061*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -850,7 +982,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [ALTO] Classe de tensão DC errada para carros de 800 V
 - **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 32 de 3500 (0.9%). Exemplos: `ALB-00011-01`, `ALB-00011-02`, `LLE-00114-02`
+- **Afetados:** 30 de 3524 (0.9%). Exemplos: `ALB-00011-01`, `ALB-00011-02`, `LLE-00114-02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -862,11 +994,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `LLE-00117` | `LLE-00117-02` | OSM 500 V |
 | `LLE-00119` | `LLE-00119-02` | OSM 500 V |
 | `LLE-00120` | `LLE-00120-02` | OSM 500 V |
-| … | … | +24 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
+| … | … | +22 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
 
 ### [ALTO] Coordenadas fora do distrito implicado pelo código do posto
 - **Regra (`caop_district`, `caop`):** Polígono oficial CAOP pertence a outro distrito que o código do `site_id`
-- **Afetados:** 1 de 1637 (0.1%). Exemplos: `TNV-00004`
+- **Afetados:** 1 de 1649 (0.1%). Exemplos: `TNV-00004`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -874,7 +1006,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
 - **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 492 de 3502 (14.0%). Exemplos: `PT*GLP*ELSB*01124*01`, `PT*GLP*ELSB*01124*02`, `PT*GLP*ECBR*00164*01`
+- **Afetados:** 496 de 3526 (14.1%). Exemplos: `PT*GLP*ELSB*01124*01`, `PT*GLP*ELSB*01124*02`, `PT*GLP*ECBR*00164*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -886,11 +1018,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `GDM-00078` | `PT*GLP*EGDM*00078*02` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 100 kW (ratio 0,20) |
 | `LOU-00025` | `PT*GLP*ELOU*00025*01` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 100 kW (ratio 0,20) |
 | `LOU-00025` | `PT*GLP*ELOU*00025*02` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 100 kW (ratio 0,20) |
-| … | … | +484 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
+| … | … | +488 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
 
 ### [MÉDIO] Ponto declarado trifásico sem potência trifásica
 - **Regra (`fake_3p`, `nap`):** `mode3AC3p` com tensão 230/240 V e potência declarada `< 11 kW`
-- **Afetados:** 9 de 3502 (0.3%). Exemplos: `PT*GLP*ELSB*00954*01`, `PT*GLP*ELSB*00954*02`, `PT*GLP*ELSB*00955*01`
+- **Afetados:** 7 de 3526 (0.2%). Exemplos: `PT*GLP*ELSB*00954*01`, `PT*GLP*ELSB*00954*02`, `PT*GLP*ELSB*00955*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -900,13 +1032,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `LSB-00955` | `PT*GLP*ELSB*00955*02` | 3,70 kW a 240 V em mode3AC3p |
 | `LSB-00956` | `PT*GLP*ELSB*00956*01` | 3,70 kW a 240 V em mode3AC3p |
 | `LSB-00956` | `PT*GLP*ELSB*00956*02` | 3,70 kW a 240 V em mode3AC3p |
-| `LSB-80149` | `PT*GLP*ELSB*80149*01` | 7,40 kW a 240 V em mode3AC3p |
-| `LSB-80149` | `PT*GLP*ELSB*80149*02` | 7,40 kW a 240 V em mode3AC3p |
-| … | … | +1 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
+| `MOBI-OER-00220` | `PT*GLP*EMOBI*OER*00220*01` | 7,40 kW a 240 V em mode3AC3p |
 
 ### [MÉDIO] Formato `socket` em carregamento DC
 - **Regra (`format_mode`, `nap`):** `connector_format = socket` em `mode4DC` ou `ccs`
-- **Afetados:** 2 de 3502 (0.1%). Exemplos: `PT*GLP*EVFX*00066*01`, `PT*GLP*EVFX*00067*01`
+- **Afetados:** 2 de 3526 (0.1%). Exemplos: `PT*GLP*EVFX*00066*01`, `PT*GLP*EVFX*00067*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -915,7 +1045,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Coordenadas noutro concelho do mesmo distrito
 - **Regra (`caop_concelho`, `caop`):** Polígono oficial CAOP diverge do concelho do código (mesmo distrito)
-- **Afetados:** 8 de 1637 (0.5%). Exemplos: `AVR-00091`, `FLG-00034`, `LRS-90023`
+- **Afetados:** 8 de 1649 (0.5%). Exemplos: `AVR-00091`, `FLG-00034`, `LRS-90023`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -930,39 +1060,39 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 86 de 1637 (5.3%). Exemplos: `ALM-00101`, `CSC-00427`, `PLM-00049`
+- **Afetados:** 89 de 1649 (5.4%). Exemplos: `ACH-00037`, `ALB-00030`, `ALM-00084`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `ALM-00101` | `` | 100,0% avariado em 26.47 dias |
-| `CSC-00427` | `` | 100,0% avariado em 26.47 dias |
-| `PLM-00049` | `` | 100,0% avariado em 26.47 dias |
-| `SSB-00020` | `` | 100,0% avariado em 26.47 dias |
-| `STB-00100` | `` | 100,0% avariado em 26.47 dias |
-| `SXL-00069` | `` | 100,0% avariado em 26.47 dias |
-| `TVD-00026` | `` | 100,0% avariado em 26.47 dias |
-| `VFX-00056` | `` | 100,0% avariado em 26.47 dias |
-| … | … | +78 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
+| `ACH-00037` | `` | 100,0% avariado em 25.57 dias |
+| `ALB-00030` | `` | 100,0% avariado em 25.57 dias |
+| `ALM-00084` | `` | 100,0% avariado em 25.57 dias |
+| `ALM-00101` | `` | 100,0% avariado em 25.57 dias |
+| `ALQ-00028` | `` | 100,0% avariado em 25.57 dias |
+| `ALQ-00030` | `` | 100,0% avariado em 25.57 dias |
+| `AMD-00124` | `` | 100,0% avariado em 25.57 dias |
+| `CSC-00427` | `` | 100,0% avariado em 25.57 dias |
+| … | … | +81 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
 
 ### [BAIXO] Grafias fragmentadas do nome do operador
 - **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
-- **Afetados:** 104 de 1637 (6.4%). Exemplos: `ACB-00028`, `ALB-90002`, `ALM-00016`
+- **Afetados:** 93 de 1649 (5.6%). Exemplos: `ALM-00016`, `AMD-90017`, `AMR-90001`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `ACB-00028` | `` | «Galp Power» (modal: «Galp Power OPC») |
-| `ALB-90002` | `` | «Galp Power» (modal: «Galp Power OPC») |
 | `ALM-00016` | `` | «Galp Power» (modal: «Galp Power OPC») |
 | `AMD-90017` | `` | «Galp Power» (modal: «Galp Power OPC») |
 | `AMR-90001` | `` | «Galp Power» (modal: «Galp Power OPC») |
 | `AND-90002` | `` | «Galp Power» (modal: «Galp Power OPC») |
 | `AVV-90001` | `` | «Galp Power» (modal: «Galp Power OPC») |
 | `AZB-90003` | `` | «Galp Power» (modal: «Galp Power OPC») |
-| … | … | +96 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
+| `BGC-90003` | `` | «Galp Power» (modal: «Galp Power OPC») |
+| `BJA-90001` | `` | «Galp Power» (modal: «Galp Power OPC») |
+| … | … | +85 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 140 de 3502 (4.0%). Exemplos: `PT*GLP*EACB*00058*01`, `PT*GLP*EACB*00058*02`, `PT*GLP*EACB*00059*01`
+- **Afetados:** 158 de 3526 (4.5%). Exemplos: `PT*GLP*EACB*00058*01`, `PT*GLP*EACB*00058*02`, `PT*GLP*EACB*00059*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -974,11 +1104,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `AMD-00124` | `PT*GLP*EAMD*00124*02` | iec62196T2COMBO: usage_type vazio |
 | `BBR-00012` | `PT*GLP*EBBR*00012*01` | iec62196T2COMBO: usage_type vazio |
 | `BBR-00012` | `PT*GLP*EBBR*00012*02` | iec62196T2COMBO: usage_type vazio |
-| … | … | +132 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
+| … | … | +150 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPP)) |
 
 ### [BAIXO] Código postal fora do formato CP7 ou cidade em falta
 - **Regra (`postcode_format`, `nap`):** `city` vazia, `postcode` vazio ou fora do formato `NNNN-NNN`
-- **Afetados:** 3 de 1637 (0.2%). Exemplos: `LNH-00037`, `OER-00064`, `OVR-00054`
+- **Afetados:** 3 de 1649 (0.2%). Exemplos: `LNH-00037`, `OER-00064`, `OVR-00054`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -988,7 +1118,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
 - **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 568 de 3500 (16.2%). Exemplos: `ABF-00061-01`, `ABF-00061-02`, `ABF-00164-01`
+- **Afetados:** 568 de 3524 (16.1%). Exemplos: `ABF-00061-01`, `ABF-00061-02`, `ABF-00164-01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1006,268 +1136,14 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 </details>
 
-<a id="opc-SEM_OPC"></a>
-
-<details>
-<summary><b>SEM_OPC — Sem OPC no NAP (139 sites, 292 pontos)</b> · 2 CRÍTICO, 2 ALTO, 3 MÉDIO, 3 BAIXO</summary>
-
-### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra (`ohm_over`, `nap`):** `ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25
-- **Afetados:** 128 de 292 (43.8%). Exemplos: `PT*CNT*E0001PL0002*1`, `PT*CNT*E0001PL0002*2`, `PT*CNT*E0001PL0003*1`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0001PL0002` | `PT*CNT*E0001PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `0001PL0002` | `PT*CNT*E0001PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `0001PL0003` | `PT*CNT*E0001PL0003*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `0001PL0003` | `PT*CNT*E0001PL0003*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `0001PL0004` | `PT*CNT*E0001PL0004*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `0001PL0004` | `PT*CNT*E0001PL0004*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `0001PL0005` | `PT*CNT*E0001PL0005*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `0001PL0005` | `PT*CNT*E0001PL0005*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| … | … | +120 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-SEM_OPC)) |
-
-### [CRÍTICO] Tensão, corrente ou potência zero ou negativa
-- **Regra (`vi_nonpositive`, `nap`):** `voltage <= 0`, `max_current <= 0` ou `max_power_w <= 0`
-- **Afetados:** 8 de 292 (2.7%). Exemplos: `PT*CNT*E0281PR0002*1`, `PT*CNT*E0281PR0002*2`, `PT*CNT*E0289PR0003*1`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0281PR0002` | `PT*CNT*E0281PR0002*1` | V=0.0 I=0.0 P=120000.0 |
-| `0281PR0002` | `PT*CNT*E0281PR0002*2` | V=0.0 I=0.0 P=120000.0 |
-| `0289PR0003` | `PT*CNT*E0289PR0003*1` | V=0.0 I=0.0 P=120000.0 |
-| `0289PR0003` | `PT*CNT*E0289PR0003*2` | V=0.0 I=0.0 P=120000.0 |
-| `1057PR0003` | `PT*CNT*E1057PR0003*1` | V=0.0 I=0.0 P=120000.0 |
-| `1057PR0003` | `PT*CNT*E1057PR0003*2` | V=0.0 I=0.0 P=120000.0 |
-| `1415PR0002` | `PT*CNT*E1415PR0002*1` | V=0.0 I=0.0 P=120000.0 |
-| `1415PR0002` | `PT*CNT*E1415PR0002*2` | V=0.0 I=0.0 P=120000.0 |
-
-### [ALTO] Classe de tensão DC errada para carros de 800 V
-- **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 61 de 292 (20.9%). Exemplos: `0001PR0035.01`, `0001PR0035.02`, `0001PR0036.01`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0001PR0035` | `0001PR0035.01` | OSM 1000 V |
-| `0001PR0035` | `0001PR0035.02` | OSM 1000 V |
-| `0001PR0036` | `0001PR0036.01` | OSM 1000 V |
-| `0001PR0036` | `0001PR0036.02` | OSM 1000 V |
-| `0001PR0037` | `0001PR0037.01` | OSM 1000 V |
-| `0001PR0037` | `0001PR0037.02` | OSM 1000 V |
-| `0001PR0038` | `0001PR0038.01` | OSM 1000 V |
-| `0001PR0038` | `0001PR0038.02` | OSM 1000 V |
-| … | … | +53 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-SEM_OPC)) |
-
-### [ALTO] Coordenadas fora dos limites de Portugal
-- **Regra (`outside_pt`, `caop`):** Latitude/longitude fora das caixas de Continente, Açores e Madeira
-- **Afetados:** 1 de 139 (0.7%). Exemplos: `0001PR0009`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0001PR0009` | `` | lat=50.407738 lon=-24.63867 |
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 48 de 292 (16.4%). Exemplos: `PT*CNT*E0461PR0003*1`, `PT*CNT*E0461PR0003*2`, `PT*CNT*E3194PR0005*1`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0461PR0003` | `PT*CNT*E0461PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
-| `0461PR0003` | `PT*CNT*E0461PR0003*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
-| `3194PR0005` | `PT*CNT*E3194PR0005*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
-| `3194PR0005` | `PT*CNT*E3194PR0005*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) |
-| `1504PR0003` | `PT*CNT*E1504PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) |
-| `1504PR0003` | `PT*CNT*E1504PR0003*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) |
-| `1504PR0005` | `PT*CNT*E1504PR0005*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) |
-| `1504PR0005` | `PT*CNT*E1504PR0005*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) |
-| … | … | +40 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-SEM_OPC)) |
-
-### [MÉDIO] Conector DC sem tensão declarada
-- **Regra (`dc_missing_v`, `nap`):** Conector DC sem `voltage` numérico positivo
-- **Afetados:** 8 de 292 (2.7%). Exemplos: `PT*CNT*E0281PR0002*1`, `PT*CNT*E0281PR0002*2`, `PT*CNT*E0289PR0003*1`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0281PR0002` | `PT*CNT*E0281PR0002*1` | iec62196T2COMBO: sem tensão |
-| `0281PR0002` | `PT*CNT*E0281PR0002*2` | iec62196T2COMBO: sem tensão |
-| `0289PR0003` | `PT*CNT*E0289PR0003*1` | iec62196T2COMBO: sem tensão |
-| `0289PR0003` | `PT*CNT*E0289PR0003*2` | iec62196T2COMBO: sem tensão |
-| `1057PR0003` | `PT*CNT*E1057PR0003*1` | iec62196T2COMBO: sem tensão |
-| `1057PR0003` | `PT*CNT*E1057PR0003*2` | iec62196T2COMBO: sem tensão |
-| `1415PR0002` | `PT*CNT*E1415PR0002*1` | iec62196T2COMBO: sem tensão |
-| `1415PR0002` | `PT*CNT*E1415PR0002*2` | iec62196T2COMBO: sem tensão |
-
-### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
-- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 16 de 139 (11.5%). Exemplos: `1504PR0005`, `7678PL0001`, `0001PL0002`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `1504PR0005` | `` | 100,0% avariado em 26.47 dias |
-| `7678PL0001` | `` | 100,0% avariado em 26.47 dias |
-| `0001PL0002` | `` | 98,3% avariado em 26.47 dias |
-| `0001PL0003` | `` | 98,3% avariado em 26.47 dias |
-| `0001PL0006` | `` | 98,3% avariado em 26.47 dias |
-| `0001PL0004` | `` | 97,3% avariado em 26.47 dias |
-| `0001PL0005` | `` | 97,3% avariado em 26.47 dias |
-| `0001PL0007` | `` | 97,3% avariado em 26.47 dias |
-| … | … | +8 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-SEM_OPC)) |
-
-### [BAIXO] Site sem `operator_id` declarado no NAP
-- **Regra (`missing_operator`, `nap`):** `operator_id` vazio ou nulo
-- **Afetados:** 139 de 139 (100.0%). Exemplos: `0001PL0002`, `0001PL0003`, `0001PL0004`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0001PL0002` | `` | 0001PL0002 |
-| `0001PL0003` | `` | 0001PL0003 |
-| `0001PL0004` | `` | 0001PL0004 |
-| `0001PL0005` | `` | 0001PL0005 |
-| `0001PL0006` | `` | 0001PL0006 |
-| `0001PL0007` | `` | 0001PL0007 |
-| `0001PL0008` | `` | 0001PL0008 |
-| `0001PL0014` | `` | 0001PL0014 |
-| … | … | +131 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-SEM_OPC)) |
-
-### [BAIXO] `usage_type` em falta
-- **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 292 de 292 (100.0%). Exemplos: `PT*CNT*E0001PL0002*1`, `PT*CNT*E0001PL0002*2`, `PT*CNT*E0001PL0003*1`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0001PL0002` | `PT*CNT*E0001PL0002*1` | iec62196T2: usage_type vazio |
-| `0001PL0002` | `PT*CNT*E0001PL0002*2` | iec62196T2: usage_type vazio |
-| `0001PL0003` | `PT*CNT*E0001PL0003*1` | iec62196T2: usage_type vazio |
-| `0001PL0003` | `PT*CNT*E0001PL0003*2` | iec62196T2: usage_type vazio |
-| `0001PL0004` | `PT*CNT*E0001PL0004*1` | iec62196T2: usage_type vazio |
-| `0001PL0004` | `PT*CNT*E0001PL0004*2` | iec62196T2: usage_type vazio |
-| `0001PL0005` | `PT*CNT*E0001PL0005*1` | iec62196T2: usage_type vazio |
-| `0001PL0005` | `PT*CNT*E0001PL0005*2` | iec62196T2: usage_type vazio |
-| … | … | +284 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-SEM_OPC)) |
-
-### [BAIXO] Código postal fora do formato CP7 ou cidade em falta
-- **Regra (`postcode_format`, `nap`):** `city` vazia, `postcode` vazio ou fora do formato `NNNN-NNN`
-- **Afetados:** 7 de 139 (5.0%). Exemplos: `0001PL0014`, `0446PR0003`, `3387PL0001`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `0001PL0014` | `` | city=— postcode=— |
-| `0446PR0003` | `` | city=Loulé postcode=— |
-| `3387PL0001` | `` | city=— postcode=2580-351 |
-| `3778PL0001` | `` | city=— postcode=— |
-| `3778PR0002` | `` | city=— postcode=— |
-| `4873PL0001` | `` | city=Montemor-O-Velho postcode=— |
-| `4873PR0002` | `` | city=Montemor-O-Velho postcode=— |
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-TRUE"></a>
-
-<details>
-<summary><b>TRUE — WOWPLUG (788 sites, 1577 pontos)</b> · 1 CRÍTICO, 3 MÉDIO, 2 BAIXO</summary>
-
-### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra (`ohm_over`, `nap`):** `ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25
-- **Afetados:** 48 de 1578 (3.0%). Exemplos: `PT*TRK*E*CSC*00552*01`, `PT*TRK*E*CSC*00552*02`, `PT*TRK*E*CSC*00557*01`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `CSC-00552` | `PT*TRK*E*CSC*00552*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `CSC-00552` | `PT*TRK*E*CSC*00552*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `CSC-00557` | `PT*TRK*E*CSC*00557*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `CSC-00557` | `PT*TRK*E*CSC*00557*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `CSC-00567` | `PT*TRK*E*CSC*00567*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `CSC-00567` | `PT*TRK*E*CSC*00567*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `LSA-00012` | `PT*TRK*E*LSA*00012*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `LSA-00012` | `PT*TRK*E*LSA*00012*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| … | … | +40 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TRUE)) |
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 10 de 1578 (0.6%). Exemplos: `PT*TRK*E*OFR*00008*01`, `PT*TRK*E*OFR*00008*02`, `PT*TRK*E*PCV*00006*01`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `OFR-00008` | `PT*TRK*E*OFR*00008*01` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) |
-| `OFR-00008` | `PT*TRK*E*OFR*00008*02` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) |
-| `PCV-00006` | `PT*TRK*E*PCV*00006*01` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) |
-| `PCV-00006` | `PT*TRK*E*PCV*00006*02` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) |
-| `STC-00012` | `PT*TRK*E*STC*00012*01` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) |
-| `STC-00012` | `PT*TRK*E*STC*00012*02` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) |
-| `SRN-00003` | `PT*TRK*E*SRN*00003*01` | iec62196T2COMBO mode4DC: 950 V / 288 A / 150 kW (ratio 0,55) |
-| `SRN-00003` | `PT*TRK*E*SRN*00003*02` | iec62196T2COMBO mode4DC: 950 V / 288 A / 150 kW (ratio 0,55) |
-| … | … | +2 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TRUE)) |
-
-### [MÉDIO] Coordenadas noutro concelho do mesmo distrito
-- **Regra (`caop_concelho`, `caop`):** Polígono oficial CAOP diverge do concelho do código (mesmo distrito)
-- **Afetados:** 1 de 788 (0.1%). Exemplos: `CSC-00465`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `CSC-00465` | `` | Cascais -> Sintra (10.0 km) |
-
-### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
-- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 10 de 788 (1.3%). Exemplos: `CSC-00343`, `LSB-01413`, `SJM-00041`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `CSC-00343` | `` | 98,3% avariado em 26.47 dias |
-| `LSB-01413` | `` | 98,3% avariado em 26.47 dias |
-| `SJM-00041` | `` | 98,3% avariado em 26.47 dias |
-| `SRP-00008` | `` | 98,3% avariado em 26.47 dias |
-| `VNH-00003` | `` | 98,3% avariado em 26.47 dias |
-| `VNH-00004` | `` | 96,8% avariado em 26.47 dias |
-| `CNF-00011` | `` | 94,4% avariado em 26.47 dias |
-| `CNF-00012` | `` | 94,4% avariado em 26.47 dias |
-| … | … | +2 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TRUE)) |
-
-### [BAIXO] `usage_type` em falta
-- **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 62 de 1578 (3.9%). Exemplos: `PT*TRK*E*BJA*00071*01`, `PT*TRK*E*BJA*00071*02`, `PT*TRK*E*BJA*00072*01`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `BJA-00071` | `PT*TRK*E*BJA*00071*01` | iec62196T2: usage_type vazio |
-| `BJA-00071` | `PT*TRK*E*BJA*00071*02` | iec62196T2: usage_type vazio |
-| `BJA-00072` | `PT*TRK*E*BJA*00072*01` | iec62196T2: usage_type vazio |
-| `BJA-00072` | `PT*TRK*E*BJA*00072*02` | iec62196T2: usage_type vazio |
-| `BJA-00073` | `PT*TRK*E*BJA*00073*01` | iec62196T2: usage_type vazio |
-| `BJA-00073` | `PT*TRK*E*BJA*00073*02` | iec62196T2: usage_type vazio |
-| `CSC-00573` | `PT*TRK*E*CSC*00573*01` | iec62196T2: usage_type vazio |
-| `CSC-00573` | `PT*TRK*E*CSC*00573*02` | iec62196T2: usage_type vazio |
-| … | … | +54 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TRUE)) |
-
-### [BAIXO] Tensão DC difere do OSM na mesma classe
-- **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 13 de 1577 (0.8%). Exemplos: `LSB-01076-01`, `LSB-01076-02`, `PCV-00005-01`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `LSB-01076` | `LSB-01076-01` | OSM 500 V |
-| `LSB-01076` | `LSB-01076-02` | OSM 500 V |
-| `PCV-00005` | `PCV-00005-01` | OSM 500 V |
-| `SJM-00022` | `SJM-00022-01` | OSM 500 V |
-| `SJM-00022` | `SJM-00022-03` | OSM 500 V |
-| `SJM-00034` | `SJM-00034-01` | OSM 500 V |
-| `SJM-00034` | `SJM-00034-03` | OSM 500 V |
-| `SJM-00035` | `SJM-00035-01` | OSM 500 V |
-| … | … | +5 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-TRUE)) |
-
-[↑ índice](#indice)
-
-</details>
-
 <a id="opc-HORZ"></a>
 
 <details>
-<summary><b>HORZ — Powerdot, S.A (809 sites, 2219 pontos)</b> · 2 CRÍTICO, 2 ALTO, 3 MÉDIO, 3 BAIXO</summary>
+<summary><b>HORZ — Powerdot, S.A (810 sites, 2222 pontos)</b> · 2 CRÍTICO, 2 ALTO, 3 MÉDIO, 3 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
 - **Regra (`ohm_over`, `nap`):** `ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25
-- **Afetados:** 35 de 2219 (1.6%). Exemplos: `PT*HRZ*E*PMS*00003*01`, `PT*HRZ*E*PMS*00003*02`, `PT*HRZ*E*ALM*00062*01`
+- **Afetados:** 35 de 2222 (1.6%). Exemplos: `PT*HRZ*E*PMS*00003*01`, `PT*HRZ*E*PMS*00003*02`, `PT*HRZ*E*ALM*00062*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1283,7 +1159,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [CRÍTICO] Tensão acima de 1500 V (limite da baixa tensão)
 - **Regra (`voltage_impossible`, `nap`):** `voltage > 1500 V`
-- **Afetados:** 1 de 2219 (0.0%). Exemplos: `PT*HRZ*E*ASL*00037*01`
+- **Afetados:** 1 de 2222 (0.0%). Exemplos: `PT*HRZ*E*ASL*00037*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1291,23 +1167,23 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [ALTO] Classe de tensão DC errada para carros de 800 V
 - **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 13 de 2219 (0.6%). Exemplos: `ABF-00055-04`, `ABF-00055-05`, `CHV-00011-02`
+- **Afetados:** 10 de 2222 (0.5%). Exemplos: `ABF-00055-02`, `CHV-00011-02`, `LRA-00061-03`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `ABF-00055` | `ABF-00055-04` | OSM 1000 V |
-| `ABF-00055` | `ABF-00055-05` | OSM 1000 V |
+| `ABF-00055` | `ABF-00055-02` | OSM 500 V |
 | `CHV-00011` | `CHV-00011-02` | OSM 1000 V |
 | `LRA-00061` | `LRA-00061-03` | OSM 500 V |
 | `MTS-00109` | `MTS-00109-01` | OSM 500 V |
 | `MTS-00109` | `MTS-00109-03` | OSM 500 V |
-| `PBL-00017` | `PBL-00017-01` | OSM 500 V |
-| `PBL-00017` | `PBL-00017-03` | OSM 500 V |
-| … | … | +5 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
+| `SNS-00009` | `SNS-00009-03` | OSM 500 V |
+| `SNS-00011` | `SNS-00011-01` | OSM 1000 V; Delta Slim 100 (1000 V) |
+| `VNG-00128` | `VNG-00128-02` | OSM 500 V |
+| … | … | +2 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
 
 ### [ALTO] Tensão placeholder (750 V / 600 V) em conector DC
 - **Regra (`dc_placeholder_v`, `nap`):** Conector DC com `voltage` 750 V ou 600 V (valor legado CHAdeMO)
-- **Afetados:** 1 de 2219 (0.0%). Exemplos: `PT*HRZ*E*BCL*00020*01`
+- **Afetados:** 1 de 2222 (0.0%). Exemplos: `PT*HRZ*E*BCL*00020*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1315,7 +1191,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
 - **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 454 de 2219 (20.5%). Exemplos: `PT*HRZ*E*ASL*00037*01`, `PT*HRZ*E*MTA*00025*01`, `PT*HRZ*E*MTA*00025*03`
+- **Afetados:** 456 de 2222 (20.5%). Exemplos: `PT*HRZ*E*ASL*00037*01`, `PT*HRZ*E*MTA*00025*01`, `PT*HRZ*E*MTA*00025*03`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1327,11 +1203,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `ORM-00043` | `PT*HRZ*E*ORM*00043*03` | iec62196T2COMBO mode4DC: 920 V / 400 A / 60 kW (ratio 0,16) |
 | `OFR-00009` | `PT*HRZ*E*OFR*00009*04` | iec62196T2COMBO mode4DC: 800 V / 400 A / 60 kW (ratio 0,19) |
 | `FIG-00036` | `PT*HRZ*E*FIG*00036*01` | iec62196T2COMBO mode4DC: 1000 V / 400 A / 80 kW (ratio 0,20) |
-| … | … | +446 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
+| … | … | +448 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
 
 ### [MÉDIO] Coordenadas noutro concelho do mesmo distrito
 - **Regra (`caop_concelho`, `caop`):** Polígono oficial CAOP diverge do concelho do código (mesmo distrito)
-- **Afetados:** 11 de 809 (1.4%). Exemplos: `AMD-00092`, `AMD-00093`, `AVR-00036`
+- **Afetados:** 11 de 810 (1.4%). Exemplos: `AMD-00092`, `AMD-00093`, `AVR-00036`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1347,23 +1223,23 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 18 de 809 (2.2%). Exemplos: `LRA-00074`, `PTM-00042`, `AGD-00007`
+- **Afetados:** 16 de 810 (2.0%). Exemplos: `AGD-00007`, `BCL-00022`, `BTC-90001`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `LRA-00074` | `` | 100,0% avariado em 26.47 dias |
-| `PTM-00042` | `` | 100,0% avariado em 26.47 dias |
-| `AGD-00007` | `` | 99,1% avariado em 26.47 dias |
-| `BCL-00022` | `` | 98,3% avariado em 26.47 dias |
-| `BTC-90001` | `` | 98,3% avariado em 26.47 dias |
-| `LSB-00953` | `` | 98,3% avariado em 26.47 dias |
-| `LSB-90056` | `` | 98,3% avariado em 26.47 dias |
-| `PRT-90082` | `` | 98,3% avariado em 26.47 dias |
-| … | … | +10 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
+| `AGD-00007` | `` | 100,0% avariado em 25.57 dias |
+| `BCL-00022` | `` | 100,0% avariado em 25.57 dias |
+| `BTC-90001` | `` | 100,0% avariado em 25.57 dias |
+| `LRA-00074` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00953` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-90056` | `` | 100,0% avariado em 25.57 dias |
+| `PRT-90082` | `` | 100,0% avariado em 25.57 dias |
+| `PTM-00042` | `` | 100,0% avariado em 25.57 dias |
+| … | … | +8 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 136 de 2219 (6.1%). Exemplos: `PT*HRZ*E*ACB*00057*01`, `PT*HRZ*E*ACB*00057*02`, `PT*HRZ*E*ACB*00057*03`
+- **Afetados:** 136 de 2222 (6.1%). Exemplos: `PT*HRZ*E*ACB*00057*01`, `PT*HRZ*E*ACB*00057*02`, `PT*HRZ*E*ACB*00057*03`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1379,7 +1255,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [BAIXO] `auth_methods` vazio ou `last_updated` inválido
 - **Regra (`metadata_missing`, `nap`):** `auth_methods` vazio ou `last_updated` omisso, futuro ou anterior a 2020
-- **Afetados:** 3 de 809 (0.4%). Exemplos: `NLS-00005`, `NLS-00006`, `NLS-00007`
+- **Afetados:** 3 de 810 (0.4%). Exemplos: `NLS-00005`, `NLS-00006`, `NLS-00007`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1389,11 +1265,10 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
 - **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 299 de 2219 (13.5%). Exemplos: `ABF-00055-02`, `ACB-00021-02`, `ACB-00041-01`
+- **Afetados:** 302 de 2222 (13.6%). Exemplos: `ACB-00021-02`, `ACB-00041-01`, `ACB-00041-03`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `ABF-00055` | `ABF-00055-02` | OSM 1000 V |
 | `ACB-00021` | `ACB-00021-02` | OSM 500 V |
 | `ACB-00041` | `ACB-00041-01` | OSM 1000 V |
 | `ACB-00041` | `ACB-00041-03` | OSM 1000 V |
@@ -1401,7 +1276,8 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `ALD-00004` | `ALD-00004-03` | OSM 1000 V; Delta UFC 200 (1000 V) |
 | `ALD-00017` | `ALD-00017-01` | OSM 1000 V; Delta UFC 200 (1000 V) |
 | `ALD-00017` | `ALD-00017-03` | OSM 1000 V; Delta UFC 200 (1000 V) |
-| … | … | +291 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
+| `ALQ-00014` | `ALQ-00014-01` | OSM 1000 V; Delta UFC 200 (1000 V) |
+| … | … | +294 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HORZ)) |
 
 [↑ índice](#indice)
 
@@ -1477,18 +1353,18 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 9 de 94 (9.6%). Exemplos: `LSB-00394`, `LSB-00395`, `LSB-00397`
+- **Afetados:** 9 de 94 (9.6%). Exemplos: `LSB-00353`, `LSB-00360`, `LSB-00394`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `LSB-00394` | `` | 100,0% avariado em 26.47 dias |
-| `LSB-00395` | `` | 100,0% avariado em 26.47 dias |
-| `LSB-00397` | `` | 100,0% avariado em 26.47 dias |
-| `LSB-00398` | `` | 100,0% avariado em 26.47 dias |
-| `LSB-00455` | `` | 100,0% avariado em 26.47 dias |
-| `LSB-00456` | `` | 100,0% avariado em 26.47 dias |
-| `LSB-00360` | `` | 98,8% avariado em 26.47 dias |
-| `LSB-00353` | `` | 98,3% avariado em 26.47 dias |
+| `LSB-00353` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00360` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00394` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00395` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00396` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00397` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00398` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00455` | `` | 100,0% avariado em 25.57 dias |
 | … | … | +1 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EMEL)) |
 
 ### [BAIXO] Grafias fragmentadas do nome do operador
@@ -1524,11 +1400,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 <a id="opc-EDPC"></a>
 
 <details>
-<summary><b>EDPC — EDP Comercial (1692 sites, 3561 pontos)</b> · 1 CRÍTICO, 2 ALTO, 4 MÉDIO, 2 BAIXO</summary>
+<summary><b>EDPC — EDP Comercial (1683 sites, 3535 pontos)</b> · 1 CRÍTICO, 2 ALTO, 4 MÉDIO, 2 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
 - **Regra (`ohm_over`, `nap`):** `ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25
-- **Afetados:** 13 de 3561 (0.4%). Exemplos: `PT*EDP*EALM*00165*1`, `PT*EDP*EALM*00165*2`, `PT*EDP*EALM*00180*1`
+- **Afetados:** 10 de 3535 (0.3%). Exemplos: `PT*EDP*EALM*00165*1`, `PT*EDP*EALM*00165*2`, `PT*EDP*EALM*00180*1`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1536,15 +1412,15 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `ALM-00165` | `PT*EDP*EALM*00165*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
 | `ALM-00180` | `PT*EDP*EALM*00180*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
 | `ALM-00180` | `PT*EDP*EALM*00180*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `ALM-00186` | `PT*EDP*EALM*00186*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| `ALM-00186` | `PT*EDP*EALM*00186*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
 | `FIG-00074` | `PT*EDP*EFIG*00074*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
 | `FIG-00074` | `PT*EDP*EFIG*00074*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
-| … | … | +5 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
+| `LMG-00030` | `PT*EDP*ELMG*00030*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `LMG-00030` | `PT*EDP*ELMG*00030*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| … | … | +2 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
 
 ### [ALTO] Classe de tensão DC errada para carros de 800 V
 - **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 26 de 3561 (0.7%). Exemplos: `PT-EDP-EACH-00041-1`, `PT-EDP-EACH-00041-2`, `PT-EDP-EBJA-00068-1`
+- **Afetados:** 27 de 3535 (0.8%). Exemplos: `PT-EDP-EACH-00041-1`, `PT-EDP-EACH-00041-2`, `PT-EDP-EBJA-00068-1`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1556,11 +1432,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `CTM-00012` | `PT-EDP-ECTM-00012-1` | OSM 1000 V; Starcharge Jupiter V3 (1000 V) |
 | `CTM-00012` | `PT-EDP-ECTM-00012-2` | OSM 1000 V; Starcharge Jupiter V3 (1000 V) |
 | `LLE-00255` | `PT-EDP-ELLE-00255-1` | OSM 1000 V |
-| … | … | +18 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
+| … | … | +19 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
 
 ### [ALTO] Coordenadas fora do distrito implicado pelo código do posto
 - **Regra (`caop_district`, `caop`):** Polígono oficial CAOP pertence a outro distrito que o código do `site_id`
-- **Afetados:** 3 de 1692 (0.2%). Exemplos: `AGD-00015`, `MMN-00011`, `VFX-00029`
+- **Afetados:** 3 de 1683 (0.2%). Exemplos: `AGD-00015`, `MMN-00011`, `VFX-00029`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1570,7 +1446,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
 - **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 771 de 3561 (21.7%). Exemplos: `PT*EDP*EBRG*00143*1`, `PT*EDP*EBRG*00143*2`, `PT*EDP*EABF*00115*1`
+- **Afetados:** 759 de 3535 (21.5%). Exemplos: `PT*EDP*EBRG*00143*1`, `PT*EDP*EBRG*00143*2`, `PT*EDP*EABF*00115*1`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1580,13 +1456,13 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `ABF-00115` | `PT*EDP*EABF*00115*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) |
 | `ABF-00178` | `PT*EDP*EABF*00178*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) |
 | `ABF-00178` | `PT*EDP*EABF*00178*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) |
-| `ABF-00188` | `PT*EDP*EABF*00188*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) |
-| `ABF-00188` | `PT*EDP*EABF*00188*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) |
-| … | … | +763 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
+| `ALM-00094` | `PT*EDP*EALM*00094*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) |
+| `ALM-00094` | `PT*EDP*EALM*00094*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) |
+| … | … | +751 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
 
 ### [MÉDIO] Ponto declarado trifásico sem potência trifásica
 - **Regra (`fake_3p`, `nap`):** `mode3AC3p` com tensão 230/240 V e potência declarada `< 11 kW`
-- **Afetados:** 4 de 3561 (0.1%). Exemplos: `PT*EDP*E*CSC*00512*01`, `PT*EDP*E*CSC*00513*01`, `PT*EDP*E*EPS*90001*01`
+- **Afetados:** 4 de 3535 (0.1%). Exemplos: `PT*EDP*E*CSC*00512*01`, `PT*EDP*E*CSC*00513*01`, `PT*EDP*E*EPS*90001*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1597,7 +1473,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Coordenadas noutro concelho do mesmo distrito
 - **Regra (`caop_concelho`, `caop`):** Polígono oficial CAOP diverge do concelho do código (mesmo distrito)
-- **Afetados:** 23 de 1692 (1.4%). Exemplos: `ALM-00072`, `ALM-00083`, `ARC-00004`
+- **Afetados:** 23 de 1683 (1.4%). Exemplos: `ALM-00072`, `ALM-00083`, `ARC-00004`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1613,23 +1489,23 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 119 de 1692 (7.0%). Exemplos: `ABF-00094`, `ABF-00160`, `EVR-90004`
+- **Afetados:** 117 de 1683 (7.0%). Exemplos: `ABF-00066`, `ABF-00094`, `ABF-00160`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `ABF-00094` | `` | 100,0% avariado em 26.47 dias |
-| `ABF-00160` | `` | 100,0% avariado em 26.47 dias |
-| `EVR-90004` | `` | 100,0% avariado em 26.47 dias |
-| `LRA-00078` | `` | 100,0% avariado em 26.47 dias |
-| `LSB-90058` | `` | 100,0% avariado em 26.47 dias |
-| `STB-90006` | `` | 100,0% avariado em 26.47 dias |
-| `VRS-90001` | `` | 100,0% avariado em 26.47 dias |
-| `TMR-00040` | `` | 99,9% avariado em 26.47 dias |
-| … | … | +111 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
+| `ABF-00066` | `` | 100,0% avariado em 25.57 dias |
+| `ABF-00094` | `` | 100,0% avariado em 25.57 dias |
+| `ABF-00160` | `` | 100,0% avariado em 25.57 dias |
+| `ABF-00196` | `` | 100,0% avariado em 25.57 dias |
+| `ADL-90001` | `` | 100,0% avariado em 25.57 dias |
+| `ALM-00034` | `` | 100,0% avariado em 25.57 dias |
+| `ALM-00072` | `` | 100,0% avariado em 25.57 dias |
+| `ALM-00093` | `` | 100,0% avariado em 25.57 dias |
+| … | … | +109 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 111 de 3561 (3.1%). Exemplos: `PT*EDP*EABF*00190*1`, `PT*EDP*EABF*00190*2`, `PT*EDP*EABF*00191*1`
+- **Afetados:** 102 de 3535 (2.9%). Exemplos: `PT*EDP*EABF*00190*1`, `PT*EDP*EABF*00190*2`, `PT*EDP*EABF*00191*1`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1639,13 +1515,13 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `ABF-00191` | `PT*EDP*EABF*00191*2` | iec62196T2: usage_type vazio |
 | `ABF-00192` | `PT*EDP*EABF*00192*1` | iec62196T2: usage_type vazio |
 | `ABF-00192` | `PT*EDP*EABF*00192*2` | iec62196T2: usage_type vazio |
-| `ABF-00195` | `PT*EDP*EABF*00195*1` | iec62196T2COMBO: usage_type vazio |
-| `ABF-00195` | `PT*EDP*EABF*00195*2` | iec62196T2COMBO: usage_type vazio |
-| … | … | +103 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
+| `ABF-00196` | `PT*EDP*EABF*00196*1` | iec62196T2COMBO: usage_type vazio |
+| `ABF-00196` | `PT*EDP*EABF*00196*2` | iec62196T2COMBO: usage_type vazio |
+| … | … | +94 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EDPC)) |
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
 - **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 14 de 3561 (0.4%). Exemplos: `PT-EDP-ELRA-00077-2`, `PT-EDP-ELRA-00080-2`, `PT-EDP-ELRS-00056-2`
+- **Afetados:** 14 de 3535 (0.4%). Exemplos: `PT-EDP-ELRA-00077-2`, `PT-EDP-ELRA-00080-2`, `PT-EDP-ELRS-00056-2`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -1836,16 +1712,16 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 6 de 26 (23.1%). Exemplos: `AMT-00007`, `AMT-00008`, `PNF-00017`
+- **Afetados:** 6 de 26 (23.1%). Exemplos: `AMT-00007`, `AMT-00008`, `LSB-00409`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `AMT-00007` | `` | 100,0% avariado em 26.47 dias |
-| `AMT-00008` | `` | 100,0% avariado em 26.47 dias |
-| `PNF-00017` | `` | 100,0% avariado em 26.47 dias |
-| `STC-00007` | `` | 100,0% avariado em 26.47 dias |
-| `PTM-00026` | `` | 98,3% avariado em 26.47 dias |
-| `LSB-00409` | `` | 88,8% avariado em 26.47 dias |
+| `AMT-00007` | `` | 100,0% avariado em 25.57 dias |
+| `AMT-00008` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00409` | `` | 100,0% avariado em 25.57 dias |
+| `PNF-00017` | `` | 100,0% avariado em 25.57 dias |
+| `PTM-00026` | `` | 100,0% avariado em 25.57 dias |
+| `STC-00007` | `` | 100,0% avariado em 25.57 dias |
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
 - **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
@@ -1880,7 +1756,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `CSC-00086` | `PT*MLT*ECSC*00086*01` | iec62196T2 mode2AC1p: 240 V / 16 A / 11 kW (ratio 2,86) |
 | `TVD-00017` | `PT*MLT*ETVD*00017*01` | iec62196T2 mode2AC1p: 240 V / 32 A / 22 kW (ratio 2,86) |
 | `TVD-00018` | `PT*MLT*ETVD*00018*01` | iec62196T2 mode2AC1p: 240 V / 32 A / 22 kW (ratio 2,86) |
-| `LSB-00296` | `PT*MLT*ELSB*00296*02` | iec62196T2 mode3AC3p: 400 V / 16 A / 22 kW (ratio 1,98) |
+| `LSB-00296` | `PT*MLT*ELSB*00296*01` | iec62196T2 mode3AC3p: 400 V / 16 A / 22 kW (ratio 1,98) |
 | `OER-00088` | `PT*MLT*EOER*00088*01` | iec62196T2COMBO mode4DC: 500 V / 200 A / 180 kW (ratio 1,80) |
 
 ### [ALTO] Classe de tensão DC errada para carros de 800 V
@@ -1918,27 +1794,31 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 10 de 108 (9.3%). Exemplos: `OER-00037`, `STB-00016`, `VPT-00001`
+- **Afetados:** 11 de 108 (10.2%). Exemplos: `OER-00037`, `SNT-00011`, `SNT-00012`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `OER-00037` | `` | 98,3% avariado em 26.47 dias |
-| `STB-00016` | `` | 98,3% avariado em 26.47 dias |
-| `VPT-00001` | `` | 98,3% avariado em 26.47 dias |
-| `LSB-00090` | `` | 94,4% avariado em 26.47 dias |
-| `SNT-00019` | `` | 91,4% avariado em 26.47 dias |
-| `VLS-00001` | `` | 85,4% avariado em 26.47 dias |
-| `SNT-00011` | `` | 84,3% avariado em 26.47 dias |
-| `SNT-00012` | `` | 84,3% avariado em 26.47 dias |
-| … | … | +2 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-MLTR)) |
+| `OER-00037` | `` | 100,0% avariado em 25.57 dias |
+| `SNT-00011` | `` | 100,0% avariado em 25.57 dias |
+| `SNT-00012` | `` | 100,0% avariado em 25.57 dias |
+| `SNT-00019` | `` | 100,0% avariado em 25.57 dias |
+| `SNT-00022` | `` | 100,0% avariado em 25.57 dias |
+| `STB-00016` | `` | 100,0% avariado em 25.57 dias |
+| `VLS-00001` | `` | 100,0% avariado em 25.57 dias |
+| `VPT-00001` | `` | 100,0% avariado em 25.57 dias |
+| … | … | +3 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-MLTR)) |
 
 ### [BAIXO] Grafias fragmentadas do nome do operador
 - **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
-- **Afetados:** 3 de 108 (2.8%). Exemplos: `MRA-00002`, `OER-00099`, `PNF-00005`
+- **Afetados:** 7 de 108 (6.5%). Exemplos: `FUN-00004`, `LSB-00296`, `LSB-00351`
 
 | site | tomada | detalhe |
 |---|---|---|
+| `FUN-00004` | `` | «Mobiletric» (modal: «Galp \| Mobiletric») |
+| `LSB-00296` | `` | «Mobiletric» (modal: «Galp \| Mobiletric») |
+| `LSB-00351` | `` | «Mobiletric» (modal: «Galp \| Mobiletric») |
 | `MRA-00002` | `` | «Mobiletric» (modal: «Galp \| Mobiletric») |
+| `OER-00038` | `` | «Mobiletric» (modal: «Galp \| Mobiletric») |
 | `OER-00099` | `` | «Mobiletric» (modal: «Galp \| Mobiletric») |
 | `PNF-00005` | `` | «Mobiletric» (modal: «Galp \| Mobiletric») |
 
@@ -2053,8 +1933,8 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `CSC-00186` | `` | 89,9% avariado em 26.47 dias |
-| `PRD-00020` | `` | 89,9% avariado em 26.47 dias |
+| `CSC-00186` | `` | 90,8% avariado em 25.57 dias |
+| `PRD-00020` | `` | 88,2% avariado em 25.57 dias |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
@@ -2088,21 +1968,22 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 <a id="opc-ACCI"></a>
 
 <details>
-<summary><b>ACCI — ACCIONA (16 sites, 29 pontos)</b> · 1 CRÍTICO, 1 ALTO, 2 MÉDIO, 4 BAIXO</summary>
+<summary><b>ACCI — ACCIONA (16 sites, 30 pontos)</b> · 1 CRÍTICO, 1 ALTO, 2 MÉDIO, 4 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
 - **Regra (`ohm_over`, `nap`):** `ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25
-- **Afetados:** 3 de 29 (10.3%). Exemplos: `PT*ACC*E8521`, `PT*ACC*E7479`, `PT*ACC*E2551`
+- **Afetados:** 4 de 30 (13.3%). Exemplos: `PT*ACC*E8521`, `PT*ACC*E7479`, `PT*ACC*E3490`
 
 | site | tomada | detalhe |
 |---|---|---|
 | `CBR-00175` | `PT*ACC*E8521` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
 | `CBR-00176` | `PT*ACC*E7479` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
+| `SJP-00004` | `PT*ACC*E3490` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
 | `VLG-00064` | `PT*ACC*E2551` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) |
 
 ### [ALTO] Classe de tensão DC errada para carros de 800 V
 - **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 1 de 29 (3.4%). Exemplos: `10`
+- **Afetados:** 1 de 30 (3.3%). Exemplos: `10`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2110,7 +1991,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
 - **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 10 de 29 (34.5%). Exemplos: `PT*ACC*E8585`, `PT*ACC*E2395`, `PT*ACC*E5841`
+- **Afetados:** 10 de 30 (33.3%). Exemplos: `PT*ACC*E8585`, `PT*ACC*E2395`, `PT*ACC*E5841`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2126,19 +2007,17 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 9 de 16 (56.2%). Exemplos: `CRS-00005`, `CRS-00006`, `SJP-00004`
+- **Afetados:** 7 de 16 (43.8%). Exemplos: `CRS-00005`, `CRS-00006`, `SJP-00005`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `CRS-00005` | `` | 100,0% avariado em 26.47 dias |
-| `CRS-00006` | `` | 100,0% avariado em 26.47 dias |
-| `SJP-00004` | `` | 100,0% avariado em 26.47 dias |
-| `SJP-00005` | `` | 100,0% avariado em 26.47 dias |
-| `TBU-00011` | `` | 100,0% avariado em 26.47 dias |
-| `TBU-00012` | `` | 100,0% avariado em 26.47 dias |
-| `VLG-00064` | `` | 96,9% avariado em 26.47 dias |
-| `CBR-00176` | `` | 95,3% avariado em 26.47 dias |
-| … | … | +1 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ACCI)) |
+| `CRS-00005` | `` | 100,0% avariado em 25.57 dias |
+| `CRS-00006` | `` | 100,0% avariado em 25.57 dias |
+| `SJP-00005` | `` | 100,0% avariado em 25.57 dias |
+| `TBU-00011` | `` | 100,0% avariado em 25.57 dias |
+| `TBU-00012` | `` | 100,0% avariado em 25.57 dias |
+| `SJP-00004` | `` | 99,9% avariado em 25.57 dias |
+| `VLG-00064` | `` | 96,8% avariado em 25.57 dias |
 
 ### [BAIXO] Grafias fragmentadas do nome do operador
 - **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
@@ -2150,7 +2029,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 16 de 29 (55.2%). Exemplos: `PT*ACC*E8521`, `PT*ACC*E7479`, `PT*ACC*E3486`
+- **Afetados:** 17 de 30 (56.7%). Exemplos: `PT*ACC*E8521`, `PT*ACC*E7479`, `PT*ACC*E3486`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2161,8 +2040,8 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `CRS-00006` | `PT*ACC*E2451` | iec62196T2: usage_type vazio |
 | `CRS-00006` | `PT*ACC*E8414` | iec62196T2: usage_type vazio |
 | `SJP-00004` | `PT*ACC*E7473` | iec62196T2: usage_type vazio |
-| `SJP-00005` | `PT*ACC*E3836` | iec62196T2: usage_type vazio |
-| … | … | +8 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ACCI)) |
+| `SJP-00004` | `PT*ACC*E3490` | iec62196T2: usage_type vazio |
+| … | … | +9 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ACCI)) |
 
 ### [BAIXO] Código postal fora do formato CP7 ou cidade em falta
 - **Regra (`postcode_format`, `nap`):** `city` vazia, `postcode` vazio ou fora do formato `NNNN-NNN`
@@ -2175,7 +2054,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
 - **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 3 de 29 (10.3%). Exemplos: `11`, `20`, `19`
+- **Afetados:** 3 de 30 (10.0%). Exemplos: `11`, `20`, `19`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2227,116 +2106,32 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 </details>
 
-<a id="opc-GLPG"></a>
-
-<details>
-<summary><b>GLPG — Galpgeste (116 sites, 298 pontos)</b> · 1 CRÍTICO, 1 ALTO, 2 MÉDIO, 1 BAIXO</summary>
-
-### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
-- **Regra (`ohm_over`, `nap`):** `ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25
-- **Afetados:** 2 de 298 (0.7%). Exemplos: `PT*GLG*EVCT*00029*01`, `PT*GLG*EVCT*00030*01`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `VCT-00029` | `PT*GLG*EVCT*00029*01` | iec62196T2COMBO mode4DC: 500 V / 120 A / 120 kW (ratio 2,00) |
-| `VCT-00030` | `PT*GLG*EVCT*00030*01` | iec62196T2COMBO mode4DC: 500 V / 120 A / 120 kW (ratio 2,00) |
-
-### [ALTO] Classe de tensão DC errada para carros de 800 V
-- **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 7 de 298 (2.3%). Exemplos: `AVR-00039-01`, `AVR-00040-01`, `MTS-00093-01`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `AVR-00039` | `AVR-00039-01` | OSM 1000 V; Hellonext H2 120 (1000 V) |
-| `AVR-00040` | `AVR-00040-01` | OSM 1000 V; Hellonext H2 120 (1000 V) |
-| `MTS-00093` | `MTS-00093-01` | OSM 1000 V |
-| `VCD-00016` | `VCD-00016-01` | OSM 1000 V |
-| `VCD-00016` | `VCD-00016-02` | OSM 1000 V |
-| `VCT-00029` | `VCT-00029-01` | OSM 1000 V; Hellonext H2 120 (1000 V) |
-| `VCT-00030` | `VCT-00030-01` | OSM 1000 V |
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 69 de 298 (23.2%). Exemplos: `PT*GLG*EMTS*00092*01`, `PT*GLG*EMAI*00034*01`, `PT*GLG*EMAI*00034*02`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `MTS-00092` | `PT*GLG*EMTS*00092*01` | iec62196T2COMBO mode4DC: 950 V / 250 A / 90 kW (ratio 0,38) |
-| `MAI-00034` | `PT*GLG*EMAI*00034*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) |
-| `MAI-00034` | `PT*GLG*EMAI*00034*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) |
-| `MTS-00047` | `PT*GLG*EMTS*00047*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) |
-| `MTS-00047` | `PT*GLG*EMTS*00047*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) |
-| `MTS-00048` | `PT*GLG*EMTS*00048*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) |
-| `MTS-00048` | `PT*GLG*EMTS*00048*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) |
-| `MTS-00092` | `PT*GLG*EMTS*00092*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) |
-| … | … | +61 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPG)) |
-
-### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
-- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 7 de 116 (6.0%). Exemplos: `AMD-00032`, `CSC-00046`, `CSC-00059`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `AMD-00032` | `` | 98,3% avariado em 26.47 dias |
-| `CSC-00046` | `` | 98,3% avariado em 26.47 dias |
-| `CSC-00059` | `` | 98,3% avariado em 26.47 dias |
-| `LGF-00001` | `` | 98,3% avariado em 26.47 dias |
-| `MAD-00001` | `` | 98,3% avariado em 26.47 dias |
-| `SNT-00046` | `` | 98,3% avariado em 26.47 dias |
-| `TVR-00012` | `` | 98,3% avariado em 26.47 dias |
-
-### [BAIXO] Tensão DC difere do OSM na mesma classe
-- **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 79 de 298 (26.5%). Exemplos: `ACB-00009-01`, `ACB-00009-02`, `ACH-00010-01`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `ACB-00009` | `ACB-00009-01` | OSM 1000 V; Hellonext H2 180 (1000 V) |
-| `ACB-00009` | `ACB-00009-02` | OSM 1000 V; Hellonext H2 180 (1000 V) |
-| `ACH-00010` | `ACH-00010-01` | OSM 1000 V |
-| `ACH-00010` | `ACH-00010-02` | OSM 1000 V |
-| `AVR-00039` | `AVR-00039-02` | OSM 1000 V; Hellonext H2 120 (1000 V) |
-| `AVR-00040` | `AVR-00040-02` | OSM 1000 V; Hellonext H2 120 (1000 V) |
-| `BRG-00080` | `BRG-00080-01` | OSM 1000 V |
-| `BRG-00080` | `BRG-00080-02` | OSM 1000 V |
-| … | … | +71 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPG)) |
-
-[↑ índice](#indice)
-
-</details>
-
 <a id="opc-ECOI"></a>
 
 <details>
-<summary><b>ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (62 sites, 155 pontos)</b> · 1 CRÍTICO, 1 ALTO, 4 MÉDIO, 3 BAIXO</summary>
+<summary><b>ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (63 sites, 157 pontos)</b> · 1 CRÍTICO, 1 ALTO, 4 MÉDIO, 3 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
 - **Regra (`ohm_over`, `nap`):** `ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25
-- **Afetados:** 2 de 155 (1.3%). Exemplos: `PT*ECI*E*ORM*00046*01`, `PT*ECI*E*ORM*00046*02`
+- **Afetados:** 2 de 157 (1.3%). Exemplos: `PT*ECI*E*ORM*00046*01`, `PT*ECI*E*ORM*00046*02`
 
 | site | tomada | detalhe |
 |---|---|---|
 | `ORM-00046` | `PT*ECI*E*ORM*00046*01` | iec62196T2COMBO mode4DC: 400 V / 193 A / 120 kW (ratio 1,55) |
 | `ORM-00046` | `PT*ECI*E*ORM*00046*02` | iec62196T2COMBO mode4DC: 400 V / 193 A / 120 kW (ratio 1,55) |
 
-### [ALTO] Tensão placeholder (750 V / 600 V) em conector DC
-- **Regra (`dc_placeholder_v`, `nap`):** Conector DC com `voltage` 750 V ou 600 V (valor legado CHAdeMO)
-- **Afetados:** 8 de 155 (5.2%). Exemplos: `PT*ECI*E*PVZ*00030*01`, `PT*ECI*E*PVZ*00030*02`, `PT*ECI*E*PVZ*00031*01`
+### [ALTO] Classe de tensão DC errada para carros de 800 V
+- **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
+- **Afetados:** 2 de 157 (1.3%). Exemplos: `ORM-00046-01`, `ORM-00046-02`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `PVZ-00030` | `PT*ECI*E*PVZ*00030*01` | iec62196T2COMBO: 750 V |
-| `PVZ-00030` | `PT*ECI*E*PVZ*00030*02` | iec62196T2COMBO: 750 V |
-| `PVZ-00031` | `PT*ECI*E*PVZ*00031*01` | iec62196T2COMBO: 750 V |
-| `PVZ-00031` | `PT*ECI*E*PVZ*00031*02` | iec62196T2COMBO: 750 V |
-| `PVZ-00032` | `PT*ECI*E*PVZ*00032*01` | iec62196T2COMBO: 750 V |
-| `PVZ-00032` | `PT*ECI*E*PVZ*00032*02` | iec62196T2COMBO: 750 V |
-| `PVZ-00033` | `PT*ECI*E*PVZ*00033*01` | iec62196T2COMBO: 750 V |
-| `PVZ-00033` | `PT*ECI*E*PVZ*00033*02` | iec62196T2COMBO: 750 V |
+| `ORM-00046` | `ORM-00046-01` | OSM 1000 V |
+| `ORM-00046` | `ORM-00046-02` | OSM 1000 V |
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
 - **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 25 de 155 (16.1%). Exemplos: `PT*ECI*E*ACN*00013*01`, `PT*ECI*E*ACN*00013*03`, `PT*ECI*E*MGR*00025*01`
+- **Afetados:** 25 de 157 (15.9%). Exemplos: `PT*ECI*E*ACN*00013*01`, `PT*ECI*E*ACN*00013*03`, `PT*ECI*E*MGR*00025*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2346,13 +2141,13 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `MGR-00025` | `PT*ECI*E*MGR*00025*02` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 100 kW (ratio 0,40) |
 | `RMZ-00003` | `PT*ECI*E*RMZ*00003*01` | iec62196T2COMBO mode4DC: 920 V / 150 A / 60 kW (ratio 0,43) |
 | `RMZ-00003` | `PT*ECI*E*RMZ*00003*02` | iec62196T2COMBO mode4DC: 920 V / 150 A / 60 kW (ratio 0,43) |
-| `CLD-00025` | `PT*ECI*E*CLD*00025*01` | iec62196T2COMBO mode4DC: 920 V / 125 A / 60 kW (ratio 0,52) |
-| `CLD-00025` | `PT*ECI*E*CLD*00025*02` | iec62196T2COMBO mode4DC: 920 V / 125 A / 60 kW (ratio 0,52) |
+| `PVZ-00030` | `PT*ECI*E*PVZ*00030*01` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 100 kW (ratio 0,50) |
+| `PVZ-00030` | `PT*ECI*E*PVZ*00030*02` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 100 kW (ratio 0,50) |
 | … | … | +17 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ECOI)) |
 
 ### [MÉDIO] Ponto declarado trifásico sem potência trifásica
 - **Regra (`fake_3p`, `nap`):** `mode3AC3p` com tensão 230/240 V e potência declarada `< 11 kW`
-- **Afetados:** 1 de 155 (0.6%). Exemplos: `PT*ECI*E*RMZ*00004*02`
+- **Afetados:** 1 de 157 (0.6%). Exemplos: `PT*ECI*E*RMZ*00004*02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2360,7 +2155,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Coordenadas noutro concelho do mesmo distrito
 - **Regra (`caop_concelho`, `caop`):** Polígono oficial CAOP diverge do concelho do código (mesmo distrito)
-- **Afetados:** 2 de 62 (3.2%). Exemplos: `BRG-00090`, `BRG-00093`
+- **Afetados:** 2 de 63 (3.2%). Exemplos: `BRG-00090`, `BRG-00093`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2369,17 +2164,17 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 3 de 62 (4.8%). Exemplos: `ORM-00046`, `ACN-00013`, `MLD-00029`
+- **Afetados:** 3 de 63 (4.8%). Exemplos: `ACN-00013`, `MLD-00029`, `MLD-00031`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `ORM-00046` | `` | 100,0% avariado em 26.47 dias |
-| `ACN-00013` | `` | 98,3% avariado em 26.47 dias |
-| `MLD-00029` | `` | 96,8% avariado em 26.47 dias |
+| `ACN-00013` | `` | 100,0% avariado em 25.57 dias |
+| `MLD-00029` | `` | 96,7% avariado em 25.57 dias |
+| `MLD-00031` | `` | 82,2% avariado em 25.57 dias |
 
 ### [BAIXO] Grafias fragmentadas do nome do operador
 - **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
-- **Afetados:** 2 de 62 (3.2%). Exemplos: `RMZ-00003`, `RMZ-00004`
+- **Afetados:** 2 de 63 (3.2%). Exemplos: `RMZ-00003`, `RMZ-00004`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2388,7 +2183,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 14 de 155 (9.0%). Exemplos: `PT*ECI*E*ACN*00016*01`, `PT*ECI*E*ACN*00016*02`, `PT*ECI*E*ACN*00017*01`
+- **Afetados:** 16 de 157 (10.2%). Exemplos: `PT*ECI*E*ACN*00016*01`, `PT*ECI*E*ACN*00016*02`, `PT*ECI*E*ACN*00017*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2400,11 +2195,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `ACN-00018` | `PT*ECI*E*ACN*00018*02` | iec62196T2: usage_type vazio |
 | `ORM-00046` | `PT*ECI*E*ORM*00046*01` | iec62196T2COMBO: usage_type vazio |
 | `ORM-00046` | `PT*ECI*E*ORM*00046*02` | iec62196T2COMBO: usage_type vazio |
-| … | … | +6 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ECOI)) |
+| … | … | +8 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ECOI)) |
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
 - **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 23 de 155 (14.8%). Exemplos: `ACN-00013-01`, `ACN-00013-03`, `BRG-00090-01`
+- **Afetados:** 15 de 157 (9.6%). Exemplos: `ACN-00013-01`, `ACN-00013-03`, `BRG-00090-01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2416,7 +2211,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `BRG-00091` | `BRG-00091-02` | OSM 1000 V; Hellonext H2 60 (1000 V) |
 | `CLD-00025` | `CLD-00025-01` | OSM 1000 V; Hellonext H2 60 (1000 V) |
 | `CLD-00025` | `CLD-00025-02` | OSM 1000 V; Hellonext H2 60 (1000 V) |
-| … | … | +15 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ECOI)) |
+| … | … | +7 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ECOI)) |
 
 [↑ índice](#indice)
 
@@ -2442,8 +2237,8 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `VRL-00072` | `` | 100,0% avariado em 26.47 dias |
-| `VRL-00073` | `` | 100,0% avariado em 26.47 dias |
+| `VRL-00072` | `` | 100,0% avariado em 25.57 dias |
+| `VRL-00073` | `` | 100,0% avariado em 25.57 dias |
 
 ### [BAIXO] Grafias fragmentadas do nome do operador
 - **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
@@ -2497,7 +2292,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `AND-00014` | `` | 98,3% avariado em 26.47 dias |
+| `AND-00014` | `` | 100,0% avariado em 25.57 dias |
 
 [↑ índice](#indice)
 
@@ -2523,11 +2318,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 <a id="opc-FCTO"></a>
 
 <details>
-<summary><b>FCTO — Iberdrola | BP Pulse (341 sites, 800 pontos)</b> · 2 CRÍTICO, 4 MÉDIO, 2 BAIXO</summary>
+<summary><b>FCTO — Iberdrola | BP Pulse (346 sites, 810 pontos)</b> · 2 CRÍTICO, 4 MÉDIO, 2 BAIXO</summary>
 
 ### [CRÍTICO] Conector incompatível com o modo de carga (AC/DC)
 - **Regra (`mode_connector`, `nap`):** Tomada só-AC em `mode4DC`/`ccs` ou só-DC em `mode1`/`mode2`/`mode3`
-- **Afetados:** 1 de 800 (0.1%). Exemplos: `PT*FCT*E*VFX*00152*02`
+- **Afetados:** 1 de 810 (0.1%). Exemplos: `PT*FCT*E*VFX*00152*02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2535,7 +2330,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [CRÍTICO] Teto físico da tomada AC excedido
 - **Regra (`plug_cap_ac`, `nap`):** Potência declarada excede o máximo físico da família de tomada AC
-- **Afetados:** 1 de 800 (0.1%). Exemplos: `PT*FCT*E*VFX*00152*02`
+- **Afetados:** 1 de 810 (0.1%). Exemplos: `PT*FCT*E*VFX*00152*02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2543,7 +2338,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
 - **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 418 de 800 (52.2%). Exemplos: `PT*FCT*E*STS*00026*01`, `PT*FCT*E*STS*00026*03`, `PT*FCT*E*ACB*00033*03`
+- **Afetados:** 424 de 810 (52.3%). Exemplos: `PT*FCT*E*STS*00026*01`, `PT*FCT*E*STS*00026*03`, `PT*FCT*E*ACB*00033*03`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2555,11 +2350,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `ACB-00034` | `PT*FCT*E*ACB*00034*03` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 150 kW (ratio 0,30) |
 | `ACB-00046` | `PT*FCT*E*ACB*00046*01` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 150 kW (ratio 0,30) |
 | `ACB-00046` | `PT*FCT*E*ACB*00046*03` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 150 kW (ratio 0,30) |
-| … | … | +410 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
+| … | … | +416 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
 
 ### [MÉDIO] Teto de potência da tomada DC excedido
 - **Regra (`plug_cap_dc`, `nap`):** Potência declarada acima do limite da família de tomada DC
-- **Afetados:** 26 de 800 (3.2%). Exemplos: `PT*FCT*E*SXL*00076*01`, `PT*FCT*E*SXL*00076*02`, `PT*FCT*E*SXL*00077*01`
+- **Afetados:** 26 de 810 (3.2%). Exemplos: `PT*FCT*E*SXL*00076*01`, `PT*FCT*E*SXL*00076*02`, `PT*FCT*E*SXL*00077*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2575,23 +2370,23 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 15 de 341 (4.4%). Exemplos: `LLE-00229`, `SMG-00013`, `MGL-00024`
+- **Afetados:** 18 de 346 (5.2%). Exemplos: `ELV-00017`, `LLE-00229`, `MGL-00024`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `LLE-00229` | `` | 100,0% avariado em 26.47 dias |
-| `SMG-00013` | `` | 100,0% avariado em 26.47 dias |
-| `MGL-00024` | `` | 98,3% avariado em 26.47 dias |
-| `STR-00080` | `` | 98,3% avariado em 26.47 dias |
-| `NZR-00053` | `` | 97,0% avariado em 26.47 dias |
-| `PLM-00041` | `` | 93,0% avariado em 26.47 dias |
-| `FAF-00031` | `` | 91,9% avariado em 26.47 dias |
-| `AVR-00114` | `` | 91,8% avariado em 26.47 dias |
-| … | … | +7 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
+| `ELV-00017` | `` | 100,0% avariado em 25.57 dias |
+| `LLE-00229` | `` | 100,0% avariado em 25.57 dias |
+| `MGL-00024` | `` | 100,0% avariado em 25.57 dias |
+| `SXL-00091` | `` | 98,9% avariado em 25.57 dias |
+| `SXL-00092` | `` | 98,9% avariado em 25.57 dias |
+| `NZR-00053` | `` | 96,9% avariado em 25.57 dias |
+| `AVR-00114` | `` | 94,6% avariado em 25.57 dias |
+| `AVR-00115` | `` | 94,6% avariado em 25.57 dias |
+| … | … | +10 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
 
 ### [MÉDIO] Sufixo de tomada eMI3 diverge do `point_id`
 - **Regra (`emi3_suffix`, `nap`):** Último segmento de `point_external_id` difere do sufixo numérico de `point_id`
-- **Afetados:** 800 de 800 (100.0%). Exemplos: `PT*FCT*E*ACB*00027*01`, `PT*FCT*E*ACB*00027*02`, `PT*FCT*E*ACB*00033*02`
+- **Afetados:** 810 de 810 (100.0%). Exemplos: `PT*FCT*E*ACB*00027*01`, `PT*FCT*E*ACB*00027*02`, `PT*FCT*E*ACB*00033*02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2603,11 +2398,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `ACB-00034` | `PT*FCT*E*ACB*00034*01` | PT*FCT*E*ACB*00034*01 vs 102 |
 | `ACB-00034` | `PT*FCT*E*ACB*00034*02` | PT*FCT*E*ACB*00034*02 vs 103 |
 | `ACB-00034` | `PT*FCT*E*ACB*00034*03` | PT*FCT*E*ACB*00034*03 vs 104 |
-| … | … | +792 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
+| … | … | +802 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
 
 ### [BAIXO] Grafias fragmentadas do nome do operador
 - **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
-- **Afetados:** 14 de 341 (4.1%). Exemplos: `CBR-00168`, `CBR-00169`, `CBR-00170`
+- **Afetados:** 20 de 346 (5.8%). Exemplos: `CBR-00168`, `CBR-00169`, `CBR-00170`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2619,11 +2414,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `GDM-00074` | `` | «Iberdrola \| bp pulse» (modal: «Iberdrola \| BP Pulse») |
 | `GDM-00075` | `` | «Iberdrola \| bp pulse» (modal: «Iberdrola \| BP Pulse») |
 | `GDM-00076` | `` | «Iberdrola \| bp pulse» (modal: «Iberdrola \| BP Pulse») |
-| … | … | +6 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
+| … | … | +12 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 139 de 800 (17.4%). Exemplos: `PT*FCT*E*AND*00033*03`, `PT*FCT*E*AND*00033*01`, `PT*FCT*E*AND*00033*02`
+- **Afetados:** 149 de 810 (18.4%). Exemplos: `PT*FCT*E*AND*00033*03`, `PT*FCT*E*AND*00033*01`, `PT*FCT*E*AND*00033*02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2635,7 +2430,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `AND-00034` | `PT*FCT*E*AND*00034*03` | iec62196T2COMBO: usage_type vazio |
 | `AND-00035` | `PT*FCT*E*AND*00035*02` | chademo: usage_type vazio |
 | `AND-00035` | `PT*FCT*E*AND*00035*03` | iec62196T2COMBO: usage_type vazio |
-| … | … | +131 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
+| … | … | +141 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-FCTO)) |
 
 [↑ índice](#indice)
 
@@ -2644,11 +2439,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 <a id="opc-KLCS"></a>
 
 <details>
-<summary><b>KLCS — KLC (89 sites, 110 pontos)</b> · 1 CRÍTICO, 5 MÉDIO, 1 BAIXO</summary>
+<summary><b>KLCS — KLC (91 sites, 112 pontos)</b> · 1 CRÍTICO, 5 MÉDIO, 1 BAIXO</summary>
 
 ### [CRÍTICO] Potência declarada acima da física (sobre-declaração)
 - **Regra (`ohm_over`, `nap`):** `ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25
-- **Afetados:** 1 de 110 (0.9%). Exemplos: `PT*KLS*E281*1`
+- **Afetados:** 1 de 112 (0.9%). Exemplos: `PT*KLS*E281*1`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2656,7 +2451,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
 - **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 1 de 110 (0.9%). Exemplos: `PT*KLS*E*CLB*00010*01`
+- **Afetados:** 1 de 112 (0.9%). Exemplos: `PT*KLS*E*CLB*00010*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2664,7 +2459,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Ponto declarado trifásico sem potência trifásica
 - **Regra (`fake_3p`, `nap`):** `mode3AC3p` com tensão 230/240 V e potência declarada `< 11 kW`
-- **Afetados:** 1 de 110 (0.9%). Exemplos: `PT*KLS*E281*1`
+- **Afetados:** 1 de 112 (0.9%). Exemplos: `PT*KLS*E281*1`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2672,7 +2467,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Coordenadas noutro concelho do mesmo distrito
 - **Regra (`caop_concelho`, `caop`):** Polígono oficial CAOP diverge do concelho do código (mesmo distrito)
-- **Afetados:** 1 de 89 (1.1%). Exemplos: `FAR-00100`
+- **Afetados:** 1 de 91 (1.1%). Exemplos: `FAR-00100`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2680,23 +2475,23 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 11 de 89 (12.4%). Exemplos: `LOU-00023`, `LSB-01442`, `LOU-00022`
+- **Afetados:** 12 de 91 (13.2%). Exemplos: `CBR-00098`, `CLB-00010`, `CLB-00011`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `LOU-00023` | `` | 100,0% avariado em 26.47 dias |
-| `LSB-01442` | `` | 100,0% avariado em 26.47 dias |
-| `LOU-00022` | `` | 99,8% avariado em 26.47 dias |
-| `CBR-00098` | `` | 98,3% avariado em 26.47 dias |
-| `CLB-00010` | `` | 98,3% avariado em 26.47 dias |
-| `CLB-00011` | `` | 98,3% avariado em 26.47 dias |
-| `FND-00037` | `` | 98,3% avariado em 26.47 dias |
-| `FND-00038` | `` | 98,3% avariado em 26.47 dias |
-| … | … | +3 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-KLCS)) |
+| `CBR-00098` | `` | 100,0% avariado em 25.57 dias |
+| `CLB-00010` | `` | 100,0% avariado em 25.57 dias |
+| `CLB-00011` | `` | 100,0% avariado em 25.57 dias |
+| `FND-00037` | `` | 100,0% avariado em 25.57 dias |
+| `FND-00038` | `` | 100,0% avariado em 25.57 dias |
+| `LOU-00023` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-01442` | `` | 100,0% avariado em 25.57 dias |
+| `OER-00214` | `` | 100,0% avariado em 25.57 dias |
+| … | … | +4 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-KLCS)) |
 
 ### [MÉDIO] Sufixo de tomada eMI3 diverge do `point_id`
 - **Regra (`emi3_suffix`, `nap`):** Último segmento de `point_external_id` difere do sufixo numérico de `point_id`
-- **Afetados:** 1 de 110 (0.9%). Exemplos: `PT*KLS*E281*1`
+- **Afetados:** 1 de 112 (0.9%). Exemplos: `PT*KLS*E281*1`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2704,7 +2499,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 12 de 110 (10.9%). Exemplos: `PT*KLS*E*ALJ*00005*01`, `PT*KLS*E*ALJ*00006*01`, `PT*KLS*E*CPV*00007*01`
+- **Afetados:** 14 de 112 (12.5%). Exemplos: `PT*KLS*E*ALJ*00005*01`, `PT*KLS*E*ALJ*00006*01`, `PT*KLS*E*CPV*00007*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2716,7 +2511,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `LOU-00023` | `PT*KLS*E*LOU*00023*01` | iec62196T2: usage_type vazio |
 | `LOU-00024` | `PT*KLS*E*LOU*00024*01` | iec62196T2: usage_type vazio |
 | `LSB-01442` | `PT*KLS*E*LSB*01442*01` | iec62196T2: usage_type vazio |
-| … | … | +4 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-KLCS)) |
+| … | … | +6 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-KLCS)) |
 
 [↑ índice](#indice)
 
@@ -2843,19 +2638,18 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [ALTO] Classe de tensão DC errada para carros de 800 V
 - **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 10 de 294 (3.4%). Exemplos: `CBR-00080-02`, `CRS-00004-02`, `GRD-00027-02`
+- **Afetados:** 8 de 294 (2.7%). Exemplos: `CBR-00107-02`, `GRD-00027-02`, `RMR-00002-02`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `CBR-00080` | `CBR-00080-02` | OSM 1000 V |
-| `CRS-00004` | `CRS-00004-02` | OSM 1000 V |
+| `CBR-00107` | `CBR-00107-02` | OSM 1000 V; Hellonext H2 60 (1000 V) |
 | `GRD-00027` | `GRD-00027-02` | OSM 1000 V |
-| `MGR-00009` | `MGR-00009-01` | OSM 1000 V |
 | `RMR-00002` | `RMR-00002-02` | OSM 1000 V |
 | `SAT-00002` | `SAT-00002-01` | OSM 500 V |
 | `SAT-00002` | `SAT-00002-02` | OSM 500 V; Volt-E ST36STAT (500 V) |
-| `TND-00007` | `TND-00007-02` | OSM 1000 V |
-| … | … | +2 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-PRIO)) |
+| `VNF-00026` | `VNF-00026-02` | OSM 1000 V |
+| `VNP-00002` | `VNP-00002-01` | OSM 500 V |
+| `VNP-00002` | `VNP-00002-02` | OSM 500 V; Volt-E ST36STAT (500 V) |
 
 ### [ALTO] Tensão placeholder (750 V / 600 V) em conector DC
 - **Regra (`dc_placeholder_v`, `nap`):** Conector DC com `voltage` 750 V ou 600 V (valor legado CHAdeMO)
@@ -2870,7 +2664,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
 - **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 133 de 321 (41.4%). Exemplos: `PT*PRI*E*GMR*00168*01`, `PT*PRI*E*GMR*00168*02`, `PT*PRI*E*OHP*00021*02`
+- **Afetados:** 136 de 321 (42.4%). Exemplos: `PT*PRI*E*GMR*00168*01`, `PT*PRI*E*GMR*00168*02`, `PT*PRI*E*OHP*00021*02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2882,7 +2676,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `LSB-00862` | `PT*PRI*E*LSB*00862*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 60 kW (ratio 0,32) |
 | `PRT-00358` | `PT*PRI*E*PRT*00358*01` | iec62196T2COMBO mode4DC: 950 V / 300 A / 90 kW (ratio 0,32) |
 | `PRT-00358` | `PT*PRI*E*PRT*00358*02` | iec62196T2COMBO mode4DC: 950 V / 300 A / 90 kW (ratio 0,32) |
-| … | … | +125 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-PRIO)) |
+| … | … | +128 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-PRIO)) |
 
 ### [MÉDIO] Coordenadas noutro concelho do mesmo distrito
 - **Regra (`caop_concelho`, `caop`):** Polígono oficial CAOP diverge do concelho do código (mesmo distrito)
@@ -2897,12 +2691,12 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 2 de 162 (1.2%). Exemplos: `VIS-00003`, `TNV-00022`
+- **Afetados:** 2 de 162 (1.2%). Exemplos: `TNV-00022`, `VIS-00003`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `VIS-00003` | `` | 100,0% avariado em 26.47 dias |
-| `TNV-00022` | `` | 98,3% avariado em 26.47 dias |
+| `TNV-00022` | `` | 100,0% avariado em 25.57 dias |
+| `VIS-00003` | `` | 100,0% avariado em 25.57 dias |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
@@ -2915,7 +2709,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
 - **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 136 de 294 (46.3%). Exemplos: `ACB-00032-01`, `ACB-00032-02`, `ALD-00007-02`
+- **Afetados:** 138 de 294 (46.9%). Exemplos: `ACB-00032-01`, `ACB-00032-02`, `ALD-00007-02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2927,7 +2721,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `ARL-00004` | `ARL-00004-01` | OSM 1000 V |
 | `ARL-00004` | `ARL-00004-02` | OSM 1000 V |
 | `AVR-00097` | `AVR-00097-01` | OSM 1000 V |
-| … | … | +128 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-PRIO)) |
+| … | … | +130 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-PRIO)) |
 
 [↑ índice](#indice)
 
@@ -2936,11 +2730,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 <a id="opc-MOTA"></a>
 
 <details>
-<summary><b>MOTA — Mota-Engil Renewing (208 sites, 378 pontos)</b> · 1 ALTO, 3 MÉDIO, 2 BAIXO</summary>
+<summary><b>MOTA — Mota-Engil Renewing (210 sites, 382 pontos)</b> · 1 ALTO, 3 MÉDIO, 2 BAIXO</summary>
 
 ### [ALTO] Classe de tensão DC errada para carros de 800 V
 - **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 2 de 378 (0.5%). Exemplos: `MTJ-00008-01`, `MTJ-00009-1`
+- **Afetados:** 2 de 382 (0.5%). Exemplos: `MTJ-00008-01`, `MTJ-00009-1`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2949,7 +2743,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
 - **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 194 de 378 (51.3%). Exemplos: `PT*MOT*E*CBC*00021*02`, `PT*MOT*E*GDM*00054*02`, `PT*MOT*E*GMR*00142*01`
+- **Afetados:** 198 de 382 (51.8%). Exemplos: `PT*MOT*E*CBC*00021*02`, `PT*MOT*E*GDM*00054*02`, `PT*MOT*E*GMR*00142*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2961,11 +2755,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `TVD-00054` | `PT*MOT*E*TVD*00054*01` | iec62196T2COMBO mode4DC: 1000 V / 400 A / 90 kW (ratio 0,23) |
 | `TVD-00054` | `PT*MOT*E*TVD*00054*02` | iec62196T2COMBO mode4DC: 1000 V / 400 A / 90 kW (ratio 0,23) |
 | `TVD-00056` | `PT*MOT*E*TVD*00056*01` | iec62196T2COMBO mode4DC: 1000 V / 400 A / 90 kW (ratio 0,23) |
-| … | … | +186 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-MOTA)) |
+| … | … | +190 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-MOTA)) |
 
 ### [MÉDIO] Coordenadas noutro concelho do mesmo distrito
 - **Regra (`caop_concelho`, `caop`):** Polígono oficial CAOP diverge do concelho do código (mesmo distrito)
-- **Afetados:** 1 de 208 (0.5%). Exemplos: `FLG-00028`
+- **Afetados:** 1 de 210 (0.5%). Exemplos: `FLG-00028`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -2973,23 +2767,23 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 15 de 208 (7.2%). Exemplos: `ALM-00199`, `ALM-00200`, `ALM-00201`
+- **Afetados:** 15 de 210 (7.1%). Exemplos: `ALM-00199`, `ALM-00200`, `ALM-00201`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `ALM-00199` | `` | 100,0% avariado em 26.47 dias |
-| `ALM-00200` | `` | 100,0% avariado em 26.47 dias |
-| `ALM-00201` | `` | 100,0% avariado em 26.47 dias |
-| `LRS-00163` | `` | 100,0% avariado em 26.47 dias |
-| `TVD-00053` | `` | 100,0% avariado em 26.47 dias |
-| `TVD-00056` | `` | 100,0% avariado em 26.47 dias |
-| `TVD-00062` | `` | 100,0% avariado em 26.47 dias |
-| `TVD-00070` | `` | 100,0% avariado em 26.47 dias |
+| `ALM-00199` | `` | 100,0% avariado em 25.57 dias |
+| `ALM-00200` | `` | 100,0% avariado em 25.57 dias |
+| `ALM-00201` | `` | 100,0% avariado em 25.57 dias |
+| `LRS-00163` | `` | 100,0% avariado em 25.57 dias |
+| `MTJ-00025` | `` | 100,0% avariado em 25.57 dias |
+| `TVD-00053` | `` | 100,0% avariado em 25.57 dias |
+| `TVD-00056` | `` | 100,0% avariado em 25.57 dias |
+| `TVD-00062` | `` | 100,0% avariado em 25.57 dias |
 | … | … | +7 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-MOTA)) |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 31 de 378 (8.2%). Exemplos: `PT*MOT*E*ALM*00199*01`, `PT*MOT*E*ALM*00199*02`, `PT*MOT*E*ALM*00200*01`
+- **Afetados:** 31 de 382 (8.1%). Exemplos: `PT*MOT*E*ALM*00199*01`, `PT*MOT*E*ALM*00199*02`, `PT*MOT*E*ALM*00200*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -3005,7 +2799,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
 - **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 26 de 378 (6.9%). Exemplos: `ALM-00150-01`, `ALM-00150-02`, `CBR-00044-01`
+- **Afetados:** 26 de 382 (6.8%). Exemplos: `ALM-00150-01`, `ALM-00150-02`, `CBR-00044-01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -3026,11 +2820,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 <a id="opc-HELX"></a>
 
 <details>
-<summary><b>HELX — Helexia II Energy Services, Lda. (238 sites, 457 pontos)</b> · 1 ALTO, 2 MÉDIO, 2 BAIXO</summary>
+<summary><b>HELX — Helexia II Energy Services, Lda. (239 sites, 459 pontos)</b> · 1 ALTO, 2 MÉDIO, 2 BAIXO</summary>
 
 ### [ALTO] Classe de tensão DC errada para carros de 800 V
 - **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 11 de 457 (2.4%). Exemplos: `BRG-00145-01`, `BRG-00145-02`, `BRG-00145-03`
+- **Afetados:** 11 de 459 (2.4%). Exemplos: `BRG-00145-01`, `BRG-00145-02`, `BRG-00145-03`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -3046,7 +2840,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
 - **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 174 de 457 (38.1%). Exemplos: `PT*HLX*E*OBD*00010*01`, `PT*HLX*E*STR*00046*01`, `PT*HLX*E*OBD*00013*01`
+- **Afetados:** 176 de 459 (38.3%). Exemplos: `PT*HLX*E*OBD*00010*01`, `PT*HLX*E*STR*00046*01`, `PT*HLX*E*OBD*00013*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -3058,27 +2852,27 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `TVD-00089` | `PT*HLX*E*TVD*00089*02` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 60 kW (ratio 0,24) |
 | `GDL-00059` | `PT*HLX*E*GDL*00059*01` | iec62196T2COMBO mode4DC: 1000 V / 375 A / 100 kW (ratio 0,27) |
 | `GDL-00059` | `PT*HLX*E*GDL*00059*02` | iec62196T2COMBO mode4DC: 1000 V / 375 A / 100 kW (ratio 0,27) |
-| … | … | +166 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HELX)) |
+| … | … | +168 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HELX)) |
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 12 de 238 (5.0%). Exemplos: `PLM-00008`, `VFX-00007`, `VFX-00008`
+- **Afetados:** 13 de 239 (5.4%). Exemplos: `BCL-00019`, `BRR-00014`, `LLE-00241`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `PLM-00008` | `` | 100,0% avariado em 26.47 dias |
-| `VFX-00007` | `` | 100,0% avariado em 26.47 dias |
-| `VFX-00008` | `` | 99,4% avariado em 26.47 dias |
-| `BCL-00019` | `` | 98,3% avariado em 26.47 dias |
-| `BRR-00014` | `` | 98,3% avariado em 26.47 dias |
-| `LLE-00241` | `` | 98,3% avariado em 26.47 dias |
-| `LLE-00242` | `` | 98,3% avariado em 26.47 dias |
-| `OAZ-00016` | `` | 98,3% avariado em 26.47 dias |
-| … | … | +4 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HELX)) |
+| `BCL-00019` | `` | 100,0% avariado em 25.57 dias |
+| `BRR-00014` | `` | 100,0% avariado em 25.57 dias |
+| `LLE-00241` | `` | 100,0% avariado em 25.57 dias |
+| `LLE-00242` | `` | 100,0% avariado em 25.57 dias |
+| `OAZ-00016` | `` | 100,0% avariado em 25.57 dias |
+| `OAZ-00018` | `` | 100,0% avariado em 25.57 dias |
+| `OAZ-00020` | `` | 100,0% avariado em 25.57 dias |
+| `PLM-00008` | `` | 100,0% avariado em 25.57 dias |
+| … | … | +5 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HELX)) |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 17 de 457 (3.7%). Exemplos: `PT*HLX*E*BTC*00002*01`, `PT*HLX*E*BTC*00002*02`, `PT*HLX*E*CHV*00035*01`
+- **Afetados:** 19 de 459 (4.1%). Exemplos: `PT*HLX*E*BTC*00002*01`, `PT*HLX*E*BTC*00002*02`, `PT*HLX*E*CHV*00035*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -3090,23 +2884,94 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `FZZ-00006` | `PT*HLX*E*FZZ*00006*02` | iec62196T2COMBO: usage_type vazio |
 | `MTR-00013` | `PT*HLX*E*MTR*00013*01` | iec62196T2COMBO: usage_type vazio |
 | `MTR-00013` | `PT*HLX*E*MTR*00013*02` | iec62196T2COMBO: usage_type vazio |
-| … | … | +9 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HELX)) |
+| … | … | +11 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HELX)) |
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
 - **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 23 de 457 (5.0%). Exemplos: `ABF-00086-01`, `ABF-00086-02`, `FNC-00045-01`
+- **Afetados:** 19 de 459 (4.1%). Exemplos: `ABF-00086-02`, `FNC-00045-01`, `FNC-00045-02`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `ABF-00086` | `ABF-00086-01` | OSM 500 V |
 | `ABF-00086` | `ABF-00086-02` | OSM 500 V |
 | `FNC-00045` | `FNC-00045-01` | OSM 500 V |
 | `FNC-00045` | `FNC-00045-02` | OSM 500 V |
-| `LRA-00096` | `LRA-00096-01` | OSM 500 V |
-| `LRA-00096` | `LRA-00096-02` | OSM 500 V |
 | `LSB-00705` | `LSB-00705-01` | OSM 1000 V; Hellonext H2 120 (1000 V) |
 | `LSB-00705` | `LSB-00705-02` | OSM 1000 V; Hellonext H2 120 (1000 V) |
-| … | … | +15 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HELX)) |
+| `LSB-00708` | `LSB-00708-01` | OSM 1000 V |
+| `MTS-00135` | `MTS-00135-02` | OSM 500 V |
+| `PPS-00002` | `PPS-00002-01` | OSM 1000 V |
+| … | … | +11 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-HELX)) |
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-GLPG"></a>
+
+<details>
+<summary><b>GLPG — Galpgeste (116 sites, 298 pontos)</b> · 1 ALTO, 2 MÉDIO, 1 BAIXO</summary>
+
+### [ALTO] Classe de tensão DC errada para carros de 800 V
+- **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
+- **Afetados:** 7 de 298 (2.3%). Exemplos: `AVR-00039-01`, `AVR-00040-01`, `MTS-00093-01`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `AVR-00039` | `AVR-00039-01` | OSM 1000 V; Hellonext H2 120 (1000 V) |
+| `AVR-00040` | `AVR-00040-01` | OSM 1000 V; Hellonext H2 120 (1000 V) |
+| `MTS-00093` | `MTS-00093-01` | OSM 1000 V |
+| `VCD-00016` | `VCD-00016-01` | OSM 1000 V |
+| `VCD-00016` | `VCD-00016-02` | OSM 1000 V |
+| `VCT-00029` | `VCT-00029-01` | OSM 1000 V; Hellonext H2 120 (1000 V) |
+| `VCT-00030` | `VCT-00030-01` | OSM 1000 V |
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
+- **Afetados:** 67 de 298 (22.5%). Exemplos: `PT*GLG*EMTS*00092*01`, `PT*GLG*EMAI*00034*01`, `PT*GLG*EMAI*00034*02`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `MTS-00092` | `PT*GLG*EMTS*00092*01` | iec62196T2COMBO mode4DC: 950 V / 250 A / 90 kW (ratio 0,38) |
+| `MAI-00034` | `PT*GLG*EMAI*00034*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) |
+| `MAI-00034` | `PT*GLG*EMAI*00034*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) |
+| `MTS-00047` | `PT*GLG*EMTS*00047*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) |
+| `MTS-00047` | `PT*GLG*EMTS*00047*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) |
+| `MTS-00048` | `PT*GLG*EMTS*00048*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) |
+| `MTS-00048` | `PT*GLG*EMTS*00048*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) |
+| `MTS-00092` | `PT*GLG*EMTS*00092*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) |
+| … | … | +59 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPG)) |
+
+### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
+- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
+- **Afetados:** 9 de 116 (7.8%). Exemplos: `AMD-00032`, `CSC-00046`, `CSC-00059`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `AMD-00032` | `` | 100,0% avariado em 25.57 dias |
+| `CSC-00046` | `` | 100,0% avariado em 25.57 dias |
+| `CSC-00059` | `` | 100,0% avariado em 25.57 dias |
+| `LGF-00001` | `` | 100,0% avariado em 25.57 dias |
+| `MAD-00001` | `` | 100,0% avariado em 25.57 dias |
+| `SNT-00046` | `` | 100,0% avariado em 25.57 dias |
+| `TVR-00012` | `` | 100,0% avariado em 25.57 dias |
+| `GMR-00017` | `` | 83,9% avariado em 25.57 dias |
+| … | … | +1 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPG)) |
+
+### [BAIXO] Tensão DC difere do OSM na mesma classe
+- **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
+- **Afetados:** 79 de 298 (26.5%). Exemplos: `ACB-00009-01`, `ACB-00009-02`, `ACH-00010-01`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `ACB-00009` | `ACB-00009-01` | OSM 1000 V; Hellonext H2 180 (1000 V) |
+| `ACB-00009` | `ACB-00009-02` | OSM 1000 V; Hellonext H2 180 (1000 V) |
+| `ACH-00010` | `ACH-00010-01` | OSM 1000 V |
+| `ACH-00010` | `ACH-00010-02` | OSM 1000 V |
+| `AVR-00039` | `AVR-00039-02` | OSM 1000 V; Hellonext H2 120 (1000 V) |
+| `AVR-00040` | `AVR-00040-02` | OSM 1000 V; Hellonext H2 120 (1000 V) |
+| `BRG-00080` | `BRG-00080-01` | OSM 1000 V |
+| `BRG-00080` | `BRG-00080-02` | OSM 1000 V |
+| … | … | +71 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GLPG)) |
 
 [↑ índice](#indice)
 
@@ -3115,7 +2980,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 <a id="opc-IONY"></a>
 
 <details>
-<summary><b>IONY — IONITY GmbH (20 sites, 106 pontos)</b> · 2 BAIXO</summary>
+<summary><b>IONY — IONITY GmbH (20 sites, 112 pontos)</b> · 2 BAIXO</summary>
 
 ### [BAIXO] Código postal fora do formato CP7 ou cidade em falta
 - **Regra (`postcode_format`, `nap`):** `city` vazia, `postcode` vazio ou fora do formato `NNNN-NNN`
@@ -3135,7 +3000,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
 - **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 106 de 106 (100.0%). Exemplos: `ABF-00168-01`, `ABF-00168-02`, `ABF-00168-71`
+- **Afetados:** 112 de 112 (100.0%). Exemplos: `ABF-00168-01`, `ABF-00168-02`, `ABF-00168-71`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -3147,7 +3012,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `ABF-00168` | `ABF-00168-74` | OSM 1000 V |
 | `ABF-00168` | `ABF-00168-75` | OSM 1000 V |
 | `ABF-00168` | `ABF-00168-76` | OSM 1000 V |
-| … | … | +98 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-IONY)) |
+| … | … | +104 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-IONY)) |
 
 [↑ índice](#indice)
 
@@ -3196,7 +3061,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `CRZ-00004` | `` | 95,5% avariado em 26.47 dias |
+| `CRZ-00004` | `` | 90,0% avariado em 25.57 dias |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
@@ -3220,10 +3085,10 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `CVL-00020` | `CVL-00020-03` | OSM 1000 V |
-| `CVL-00021` | `CVL-00021-03` | OSM 1000 V |
+| `CVL-00020` | `CVL-00020-03` | OSM 1000 V; Hellonext H2 60 (1000 V) |
+| `CVL-00021` | `CVL-00021-03` | OSM 1000 V; Hellonext H2 60 (1000 V) |
 | `CVL-00022` | `CVL-00022-02` | OSM 1000 V |
-| `CVL-00023` | `CVL-00023-03` | OSM 1000 V |
+| `CVL-00023` | `CVL-00023-03` | OSM 1000 V; Hellonext H2 60 (1000 V) |
 | `CVL-00024` | `CVL-00024-02` | OSM 1000 V |
 | `CVL-00025` | `CVL-00025-01` | OSM 1000 V |
 | `CVL-00025` | `CVL-00025-02` | OSM 1000 V |
@@ -3271,7 +3136,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `VNG-00206` | `` | 80,5% avariado em 26.47 dias |
+| `VNG-00206` | `` | 87,5% avariado em 25.57 dias |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
@@ -3337,11 +3202,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 <a id="opc-ENBL"></a>
 
 <details>
-<summary><b>ENBL — Enable Mobility Solutions, S.A. (24 sites, 53 pontos)</b> · 2 ALTO, 1 MÉDIO, 2 BAIXO</summary>
+<summary><b>ENBL — Enable Mobility Solutions, S.A. (28 sites, 61 pontos)</b> · 2 ALTO, 1 MÉDIO, 2 BAIXO</summary>
 
 ### [ALTO] Classe de tensão DC errada para carros de 800 V
 - **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 2 de 53 (3.8%). Exemplos: `FIG-00042-01`, `FIG-00042-02`
+- **Afetados:** 2 de 61 (3.3%). Exemplos: `FIG-00042-01`, `FIG-00042-02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -3350,7 +3215,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [ALTO] Tensão placeholder (750 V / 600 V) em conector DC
 - **Regra (`dc_placeholder_v`, `nap`):** Conector DC com `voltage` 750 V ou 600 V (valor legado CHAdeMO)
-- **Afetados:** 2 de 53 (3.8%). Exemplos: `PT*ENB*E*SNT*00187*01`, `PT*ENB*E*SNT*00187*02`
+- **Afetados:** 2 de 61 (3.3%). Exemplos: `PT*ENB*E*SNT*00187*01`, `PT*ENB*E*SNT*00187*02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -3359,7 +3224,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
 - **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 24 de 53 (45.3%). Exemplos: `PT*ENB*E*AVR*00101*01`, `PT*ENB*E*AVR*00101*02`, `PT*ENB*E*AVR*00102*01`
+- **Afetados:** 28 de 61 (45.9%). Exemplos: `PT*ENB*E*AVR*00101*01`, `PT*ENB*E*AVR*00101*02`, `PT*ENB*E*AVR*00102*01`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -3371,11 +3236,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | `AVR-00103` | `PT*ENB*E*AVR*00103*02` | iec62196T2COMBO mode4DC: 1000 V / 375 A / 150 kW (ratio 0,40) |
 | `AVR-00104` | `PT*ENB*E*AVR*00104*01` | iec62196T2COMBO mode4DC: 1000 V / 375 A / 150 kW (ratio 0,40) |
 | `AVR-00104` | `PT*ENB*E*AVR*00104*02` | iec62196T2COMBO mode4DC: 1000 V / 375 A / 150 kW (ratio 0,40) |
-| … | … | +16 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ENBL)) |
+| … | … | +20 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-ENBL)) |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
-- **Afetados:** 2 de 53 (3.8%). Exemplos: `PT*ENB*E*SNT*00237*01`, `PT*ENB*E*SNT*00237*02`
+- **Afetados:** 2 de 61 (3.3%). Exemplos: `PT*ENB*E*SNT*00237*01`, `PT*ENB*E*SNT*00237*02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -3384,7 +3249,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
 - **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 1 de 53 (1.9%). Exemplos: `SNT-00187-02`
+- **Afetados:** 1 de 61 (1.6%). Exemplos: `SNT-00187-02`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -3405,7 +3270,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `ABF-00184` | `` | 94,5% avariado em 26.47 dias |
+| `ABF-00184` | `` | 95,9% avariado em 25.57 dias |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
@@ -3462,18 +3327,18 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 14 de 53 (26.4%). Exemplos: `BRG-00055`, `CMN-00008`, `ORQ-00004`
+- **Afetados:** 14 de 53 (26.4%). Exemplos: `BRG-00048`, `BRG-00054`, `BRG-00055`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `BRG-00055` | `` | 100,0% avariado em 26.47 dias |
-| `CMN-00008` | `` | 100,0% avariado em 26.47 dias |
-| `ORQ-00004` | `` | 100,0% avariado em 26.47 dias |
-| `PRT-00159` | `` | 100,0% avariado em 26.47 dias |
-| `VNG-00245` | `` | 100,0% avariado em 26.47 dias |
-| `BRG-00048` | `` | 98,3% avariado em 26.47 dias |
-| `BRG-00054` | `` | 98,3% avariado em 26.47 dias |
-| `GMR-00008` | `` | 98,3% avariado em 26.47 dias |
+| `BRG-00048` | `` | 100,0% avariado em 25.57 dias |
+| `BRG-00054` | `` | 100,0% avariado em 25.57 dias |
+| `BRG-00055` | `` | 100,0% avariado em 25.57 dias |
+| `CMN-00008` | `` | 100,0% avariado em 25.57 dias |
+| `GMR-00008` | `` | 100,0% avariado em 25.57 dias |
+| `ORQ-00004` | `` | 100,0% avariado em 25.57 dias |
+| `PRT-00030` | `` | 100,0% avariado em 25.57 dias |
+| `PRT-00159` | `` | 100,0% avariado em 25.57 dias |
 | … | … | +6 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EVCE)) |
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
@@ -3536,14 +3401,13 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 4 de 39 (10.3%). Exemplos: `CTM-00005`, `CTM-00006`, `LRA-00036`
+- **Afetados:** 3 de 39 (7.7%). Exemplos: `CTM-00005`, `CTM-00006`, `LRA-00036`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `CTM-00005` | `` | 98,3% avariado em 26.47 dias |
-| `CTM-00006` | `` | 98,3% avariado em 26.47 dias |
-| `LRA-00036` | `` | 98,3% avariado em 26.47 dias |
-| `GRD-00032` | `` | 96,0% avariado em 26.47 dias |
+| `CTM-00005` | `` | 100,0% avariado em 25.57 dias |
+| `CTM-00006` | `` | 100,0% avariado em 25.57 dias |
+| `LRA-00036` | `` | 100,0% avariado em 25.57 dias |
 
 ### [BAIXO] Grafias fragmentadas do nome do operador
 - **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
@@ -3590,17 +3454,17 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 7 de 33 (21.2%). Exemplos: `LLE-00059`, `LLE-00058`, `LLE-00063`
+- **Afetados:** 7 de 33 (21.2%). Exemplos: `LLE-00058`, `LLE-00059`, `LLE-00063`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `LLE-00059` | `` | 99,1% avariado em 26.47 dias |
-| `LLE-00058` | `` | 98,3% avariado em 26.47 dias |
-| `LLE-00063` | `` | 98,3% avariado em 26.47 dias |
-| `LLE-00065` | `` | 98,3% avariado em 26.47 dias |
-| `LLE-00067` | `` | 98,3% avariado em 26.47 dias |
-| `LLE-00068` | `` | 98,3% avariado em 26.47 dias |
-| `LLE-00070` | `` | 98,3% avariado em 26.47 dias |
+| `LLE-00058` | `` | 100,0% avariado em 25.57 dias |
+| `LLE-00059` | `` | 100,0% avariado em 25.57 dias |
+| `LLE-00063` | `` | 100,0% avariado em 25.57 dias |
+| `LLE-00065` | `` | 100,0% avariado em 25.57 dias |
+| `LLE-00067` | `` | 100,0% avariado em 25.57 dias |
+| `LLE-00068` | `` | 100,0% avariado em 25.57 dias |
+| `LLE-00070` | `` | 100,0% avariado em 25.57 dias |
 
 ### [BAIXO] Grafias fragmentadas do nome do operador
 - **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
@@ -3620,7 +3484,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `LLE-00196` | `LLE-00196-01` | OSM 1000 V; Circutor Raption 100 (1000 V) |
+| `LLE-00196` | `LLE-00196-01` | OSM 1000 V; Circutor Raption 100 (920 V) |
 
 [↑ índice](#indice)
 
@@ -3633,12 +3497,12 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 2 de 73 (2.7%). Exemplos: `VPT-00004`, `VPT-00003`
+- **Afetados:** 2 de 73 (2.7%). Exemplos: `PDL-00024`, `VPT-00004`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `VPT-00004` | `` | 83,1% avariado em 26.47 dias |
-| `VPT-00003` | `` | 81,3% avariado em 26.47 dias |
+| `PDL-00024` | `` | 95,1% avariado em 25.57 dias |
+| `VPT-00004` | `` | 81,6% avariado em 25.57 dias |
 
 ### [BAIXO] Grafias fragmentadas do nome do operador
 - **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
@@ -3684,19 +3548,93 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 10 de 26 (38.5%). Exemplos: `VVR-00006`, `LSB-00202`, `LSB-00203`
+- **Afetados:** 10 de 26 (38.5%). Exemplos: `LSB-00202`, `LSB-00203`, `LSB-00204`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `VVR-00006` | `` | 100,0% avariado em 26.47 dias |
-| `LSB-00202` | `` | 99,1% avariado em 26.47 dias |
-| `LSB-00203` | `` | 98,3% avariado em 26.47 dias |
-| `LSB-00204` | `` | 98,3% avariado em 26.47 dias |
-| `LSB-00475` | `` | 98,3% avariado em 26.47 dias |
-| `LSB-00476` | `` | 98,3% avariado em 26.47 dias |
-| `LSB-00477` | `` | 98,3% avariado em 26.47 dias |
-| `ODV-00053` | `` | 98,3% avariado em 26.47 dias |
+| `LSB-00202` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00203` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00204` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00475` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00476` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00477` | `` | 100,0% avariado em 25.57 dias |
+| `ODV-00053` | `` | 100,0% avariado em 25.57 dias |
+| `VVR-00006` | `` | 100,0% avariado em 25.57 dias |
 | … | … | +2 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-LOGI)) |
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-VEIM"></a>
+
+<details>
+<summary><b>VEIM — Veimonte Lda (20 sites, 35 pontos)</b> · 2 MÉDIO, 1 BAIXO</summary>
+
+### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
+- **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
+- **Afetados:** 1 de 35 (2.9%). Exemplos: `PT*VEI*E*MMN*00004*03`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `MMN-00004` | `PT*VEI*E*MMN*00004*03` | iec62196T2 mode3AC3p: 400 V / 125 A / 43 kW (ratio 0,50) |
+
+### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
+- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
+- **Afetados:** 2 de 20 (10.0%). Exemplos: `EVR-00016`, `RDD-00004`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `EVR-00016` | `` | 100,0% avariado em 25.57 dias |
+| `RDD-00004` | `` | 98,7% avariado em 25.57 dias |
+
+### [BAIXO] Tensão DC difere do OSM na mesma classe
+- **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
+- **Afetados:** 8 de 35 (22.9%). Exemplos: `EPS-00005-01`, `EPS-00005-02`, `PRT-00211-01`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `EPS-00005` | `EPS-00005-01` | OSM 500 V |
+| `EPS-00005` | `EPS-00005-02` | OSM 500 V; Volt-E ST36STAT (500 V) |
+| `PRT-00211` | `PRT-00211-01` | OSM 500 V |
+| `PRT-00211` | `PRT-00211-02` | OSM 500 V |
+| `VCD-00040` | `VCD-00040-01` | OSM 500 V |
+| `VCD-00040` | `VCD-00040-02` | OSM 500 V; Volt-E ST36STAT (500 V) |
+| `VND-00005` | `VND-00005-01` | OSM 500 V |
+| `VND-00005` | `VND-00005-02` | OSM 500 V |
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-EVPW"></a>
+
+<details>
+<summary><b>EVPW — EVpower, Charging Solutions Lda (22 sites, 46 pontos)</b> · 1 ALTO, 1 MÉDIO</summary>
+
+### [ALTO] Classe de tensão DC errada para carros de 800 V
+- **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
+- **Afetados:** 1 de 46 (2.2%). Exemplos: `MFR-00025-01`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `MFR-00025` | `MFR-00025-01` | OSM 1000 V |
+
+### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
+- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
+- **Afetados:** 9 de 22 (40.9%). Exemplos: `FND-00005`, `FND-00006`, `LGA-00035`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `FND-00005` | `` | 100,0% avariado em 25.57 dias |
+| `FND-00006` | `` | 100,0% avariado em 25.57 dias |
+| `LGA-00035` | `` | 100,0% avariado em 25.57 dias |
+| `OER-00014` | `` | 100,0% avariado em 25.57 dias |
+| `PTM-00003` | `` | 100,0% avariado em 25.57 dias |
+| `PTM-00071` | `` | 100,0% avariado em 25.57 dias |
+| `PTM-00072` | `` | 100,0% avariado em 25.57 dias |
+| `FIG-00002` | `` | 97,7% avariado em 25.57 dias |
+| … | … | +1 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-EVPW)) |
 
 [↑ índice](#indice)
 
@@ -3732,7 +3670,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `CNT-00038` | `` | 98,3% avariado em 26.47 dias |
+| `CNT-00038` | `` | 100,0% avariado em 25.57 dias |
 
 ### [BAIXO] Tensão DC difere do OSM na mesma classe
 - **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
@@ -3749,41 +3687,34 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 </details>
 
-<a id="opc-VEIM"></a>
+<a id="opc-GREE"></a>
 
 <details>
-<summary><b>VEIM — Veimonte Lda (20 sites, 35 pontos)</b> · 2 MÉDIO, 1 BAIXO</summary>
-
-### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
-- **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
-- **Afetados:** 1 de 35 (2.9%). Exemplos: `PT*VEI*E*MMN*00004*03`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `MMN-00004` | `PT*VEI*E*MMN*00004*03` | iec62196T2 mode3AC3p: 400 V / 125 A / 43 kW (ratio 0,50) |
+<summary><b>GREE — GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA (16 sites, 17 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 1 de 20 (5.0%). Exemplos: `EVR-00016`
+- **Afetados:** 9 de 16 (56.2%). Exemplos: `LRS-00064`, `OER-00146`, `OER-00152`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `EVR-00016` | `` | 98,3% avariado em 26.47 dias |
+| `LRS-00064` | `` | 100,0% avariado em 25.57 dias |
+| `OER-00146` | `` | 100,0% avariado em 25.57 dias |
+| `OER-00152` | `` | 100,0% avariado em 25.57 dias |
+| `OER-00159` | `` | 100,0% avariado em 25.57 dias |
+| `OER-00160` | `` | 100,0% avariado em 25.57 dias |
+| `OER-00162` | `` | 100,0% avariado em 25.57 dias |
+| `OER-00164` | `` | 100,0% avariado em 25.57 dias |
+| `OER-00154` | `` | 99,8% avariado em 25.57 dias |
+| … | … | +1 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GREE)) |
 
-### [BAIXO] Tensão DC difere do OSM na mesma classe
-- **Regra (`dc_voltage_diff`, `hardware`):** Mesma classe (<500 V ou >500 V), mas valor distinto do registado no OSM
-- **Afetados:** 8 de 35 (22.9%). Exemplos: `EPS-00005-01`, `EPS-00005-02`, `PRT-00211-01`
+### [BAIXO] Grafias fragmentadas do nome do operador
+- **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
+- **Afetados:** 1 de 16 (6.2%). Exemplos: `OER-00159`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `EPS-00005` | `EPS-00005-01` | OSM 500 V |
-| `EPS-00005` | `EPS-00005-02` | OSM 500 V; Volt-E ST36STAT (500 V) |
-| `PRT-00211` | `PRT-00211-01` | OSM 500 V |
-| `PRT-00211` | `PRT-00211-02` | OSM 500 V |
-| `VCD-00040` | `VCD-00040-01` | OSM 500 V |
-| `VCD-00040` | `VCD-00040-02` | OSM 500 V; Volt-E ST36STAT (500 V) |
-| `VND-00005` | `VND-00005-01` | OSM 500 V |
-| `VND-00005` | `VND-00005-02` | OSM 500 V |
+| `OER-00159` | `` | «Green Charge - Mobilidade Eletrica» (modal: «GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA») |
 
 [↑ índice](#indice)
 
@@ -3804,16 +3735,15 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 6 de 22 (27.3%). Exemplos: `LRA-00160`, `LRA-00161`, `LRA-00162`
+- **Afetados:** 5 de 22 (22.7%). Exemplos: `LRA-00160`, `LRA-00161`, `LRA-00162`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `LRA-00160` | `` | 98,3% avariado em 26.47 dias |
-| `LRA-00161` | `` | 98,3% avariado em 26.47 dias |
-| `LRA-00162` | `` | 98,3% avariado em 26.47 dias |
-| `TND-00017` | `` | 98,3% avariado em 26.47 dias |
-| `TND-00019` | `` | 98,3% avariado em 26.47 dias |
-| `SNT-00213` | `` | 85,4% avariado em 26.47 dias |
+| `LRA-00160` | `` | 100,0% avariado em 25.57 dias |
+| `LRA-00161` | `` | 100,0% avariado em 25.57 dias |
+| `LRA-00162` | `` | 100,0% avariado em 25.57 dias |
+| `TND-00017` | `` | 100,0% avariado em 25.57 dias |
+| `TND-00019` | `` | 100,0% avariado em 25.57 dias |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
@@ -3828,66 +3758,25 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 </details>
 
-<a id="opc-EVPW"></a>
+<a id="opc-PLUG"></a>
 
 <details>
-<summary><b>EVPW — EVpower, Charging Solutions Lda (22 sites, 46 pontos)</b> · 1 ALTO, 1 MÉDIO</summary>
-
-### [ALTO] Classe de tensão DC errada para carros de 800 V
-- **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 1 de 46 (2.2%). Exemplos: `MFR-00025-01`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `MFR-00025` | `MFR-00025-01` | OSM 1000 V |
+<summary><b>PLUG — e-Plug, Lda (31 sites, 62 pontos)</b> · 1 MÉDIO</summary>
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 8 de 22 (36.4%). Exemplos: `FND-00005`, `FND-00006`, `LGA-00035`
+- **Afetados:** 8 de 31 (25.8%). Exemplos: `ARV-00005`, `LGA-00014`, `LGS-00008`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `FND-00005` | `` | 98,3% avariado em 26.47 dias |
-| `FND-00006` | `` | 98,3% avariado em 26.47 dias |
-| `LGA-00035` | `` | 98,3% avariado em 26.47 dias |
-| `OER-00014` | `` | 98,3% avariado em 26.47 dias |
-| `PTM-00003` | `` | 98,3% avariado em 26.47 dias |
-| `PTM-00071` | `` | 98,3% avariado em 26.47 dias |
-| `PTM-00072` | `` | 98,3% avariado em 26.47 dias |
-| `FIG-00002` | `` | 96,1% avariado em 26.47 dias |
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-GREE"></a>
-
-<details>
-<summary><b>GREE — GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA (16 sites, 17 pontos)</b> · 1 MÉDIO, 1 BAIXO</summary>
-
-### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
-- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 9 de 16 (56.2%). Exemplos: `OER-00146`, `OER-00159`, `OER-00160`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `OER-00146` | `` | 100,0% avariado em 26.47 dias |
-| `OER-00159` | `` | 100,0% avariado em 26.47 dias |
-| `OER-00160` | `` | 100,0% avariado em 26.47 dias |
-| `OER-00163` | `` | 100,0% avariado em 26.47 dias |
-| `OER-00164` | `` | 100,0% avariado em 26.47 dias |
-| `LRS-00064` | `` | 98,3% avariado em 26.47 dias |
-| `OER-00152` | `` | 98,3% avariado em 26.47 dias |
-| `OER-00162` | `` | 98,0% avariado em 26.47 dias |
-| … | … | +1 restantes ([CSV](./anomalias-evidence.csv) · [detalhe](./anomalias-details.md#opc-GREE)) |
-
-### [BAIXO] Grafias fragmentadas do nome do operador
-- **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
-- **Afetados:** 1 de 16 (6.2%). Exemplos: `OER-00159`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `OER-00159` | `` | «Green Charge - Mobilidade Eletrica» (modal: «GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA») |
+| `ARV-00005` | `` | 100,0% avariado em 25.57 dias |
+| `LGA-00014` | `` | 100,0% avariado em 25.57 dias |
+| `LGS-00008` | `` | 100,0% avariado em 25.57 dias |
+| `LLE-00053` | `` | 100,0% avariado em 25.57 dias |
+| `MTJ-00012` | `` | 100,0% avariado em 25.57 dias |
+| `SNT-00064` | `` | 100,0% avariado em 25.57 dias |
+| `TMR-00007` | `` | 100,0% avariado em 25.57 dias |
+| `TMR-00009` | `` | 100,0% avariado em 25.57 dias |
 
 [↑ índice](#indice)
 
@@ -3896,15 +3785,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 <a id="opc-CIRC"></a>
 
 <details>
-<summary><b>CIRC — Circuitos Energy Solutions, Lda. (12 sites, 22 pontos)</b> · 1 ALTO, 2 MÉDIO, 2 BAIXO</summary>
-
-### [ALTO] Classe de tensão DC errada para carros de 800 V
-- **Regra (`dc_800v_class`, `hardware`):** NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V
-- **Afetados:** 1 de 22 (4.5%). Exemplos: `PRD-00007-01`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `PRD-00007` | `PRD-00007-01` | OSM 500 V |
+<summary><b>CIRC — Circuitos Energy Solutions, Lda. (12 sites, 22 pontos)</b> · 2 MÉDIO, 2 BAIXO</summary>
 
 ### [MÉDIO] Potência declarada abaixo da física (sub-declaração)
 - **Regra (`ohm_under`, `nap`):** `ratio = max_power_w / esperada < 0,75`
@@ -3940,31 +3821,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `MDB-00003` | `MDB-00003-1` | OSM 1000 V |
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-PLUG"></a>
-
-<details>
-<summary><b>PLUG — e-Plug, Lda (31 sites, 62 pontos)</b> · 1 MÉDIO</summary>
-
-### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
-- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 8 de 31 (25.8%). Exemplos: `LGA-00014`, `SNT-00064`, `ARV-00005`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `LGA-00014` | `` | 100,0% avariado em 26.47 dias |
-| `SNT-00064` | `` | 100,0% avariado em 26.47 dias |
-| `ARV-00005` | `` | 98,3% avariado em 26.47 dias |
-| `LLE-00053` | `` | 98,3% avariado em 26.47 dias |
-| `MTJ-00012` | `` | 98,3% avariado em 26.47 dias |
-| `TMR-00007` | `` | 98,3% avariado em 26.47 dias |
-| `TMR-00009` | `` | 98,3% avariado em 26.47 dias |
-| `LGS-00008` | `` | 92,0% avariado em 26.47 dias |
+| `MDB-00003` | `MDB-00003-1` | OSM 1000 V; Circutor Urban Master CCS2 (1000 V) |
 
 [↑ índice](#indice)
 
@@ -4132,11 +3989,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 1 de 21 (4.8%). Exemplos: `GMR-00098`
+- **Afetados:** 1 de 21 (4.8%). Exemplos: `GMR-00104`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `GMR-00098` | `` | 94,9% avariado em 26.47 dias |
+| `GMR-00104` | `` | 100,0% avariado em 25.57 dias |
 
 ### [BAIXO] Grafias fragmentadas do nome do operador
 - **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
@@ -4161,10 +4018,10 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `BRG-00006` | `` | 98,3% avariado em 26.47 dias |
-| `CLD-00004` | `` | 98,3% avariado em 26.47 dias |
-| `GMR-00016` | `` | 98,3% avariado em 26.47 dias |
-| `MOBI-LSB-01610` | `` | 94,3% avariado em 26.47 dias |
+| `BRG-00006` | `` | 100,0% avariado em 25.57 dias |
+| `CLD-00004` | `` | 100,0% avariado em 25.57 dias |
+| `GMR-00016` | `` | 100,0% avariado em 25.57 dias |
+| `MOBI-LSB-01610` | `` | 84,6% avariado em 25.57 dias |
 
 ### [BAIXO] `usage_type` em falta
 - **Regra (`usage_missing`, `nap`):** `usage_type` vazio ou nulo
@@ -4189,9 +4046,9 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `CSC-00422` | `` | 98,3% avariado em 26.47 dias |
-| `CSC-00423` | `` | 98,3% avariado em 26.47 dias |
-| `CSC-00424` | `` | 98,3% avariado em 26.47 dias |
+| `CSC-00422` | `` | 100,0% avariado em 25.57 dias |
+| `CSC-00423` | `` | 100,0% avariado em 25.57 dias |
+| `CSC-00424` | `` | 100,0% avariado em 25.57 dias |
 
 [↑ índice](#indice)
 
@@ -4208,9 +4065,28 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `PTL-00006` | `` | 99,1% avariado em 26.47 dias |
-| `VCT-00026` | `` | 99,1% avariado em 26.47 dias |
-| `VLN-00005` | `` | 98,3% avariado em 26.47 dias |
+| `PTL-00006` | `` | 100,0% avariado em 25.57 dias |
+| `VCT-00026` | `` | 100,0% avariado em 25.57 dias |
+| `VLN-00005` | `` | 100,0% avariado em 25.57 dias |
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-FACT"></a>
+
+<details>
+<summary><b>FACT — FactorENERGIA (38 sites, 76 pontos)</b> · 1 MÉDIO</summary>
+
+### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
+- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
+- **Afetados:** 3 de 38 (7.9%). Exemplos: `MCH-00003`, `PMZ-00006`, `PTS-00001`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `MCH-00003` | `` | 100,0% avariado em 25.57 dias |
+| `PMZ-00006` | `` | 100,0% avariado em 25.57 dias |
+| `PTS-00001` | `` | 86,0% avariado em 25.57 dias |
 
 [↑ índice](#indice)
 
@@ -4236,7 +4112,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `LSB-00611` | `` | 98,3% avariado em 26.47 dias |
+| `LSB-00611` | `` | 100,0% avariado em 25.57 dias |
 
 [↑ índice](#indice)
 
@@ -4307,26 +4183,8 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `LSB-00814` | `` | 100,0% avariado em 26.47 dias |
-| `LSB-00816` | `` | 98,3% avariado em 26.47 dias |
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-FACT"></a>
-
-<details>
-<summary><b>FACT — FactorENERGIA (38 sites, 76 pontos)</b> · 1 MÉDIO</summary>
-
-### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
-- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 2 de 38 (5.3%). Exemplos: `MCH-00003`, `PMZ-00006`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `MCH-00003` | `` | 98,3% avariado em 26.47 dias |
-| `PMZ-00006` | `` | 98,3% avariado em 26.47 dias |
+| `LSB-00814` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-00816` | `` | 100,0% avariado em 25.57 dias |
 
 [↑ índice](#indice)
 
@@ -4344,7 +4202,25 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | site | tomada | detalhe |
 |---|---|---|
 | `CMN-00022` | `CMN-00022-01` | OSM 500 V |
-| `CMN-00022` | `CMN-00022-02` | OSM 500 V |
+| `CMN-00022` | `CMN-00022-02` | OSM 500 V; Volt-E ST36STAT (500 V) |
+
+[↑ índice](#indice)
+
+</details>
+
+<a id="opc-MOBA"></a>
+
+<details>
+<summary><b>MOBA — MOBI A - Mobilidade e Ambiente, Lda (5 sites, 10 pontos)</b> · 1 MÉDIO</summary>
+
+### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
+- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
+- **Afetados:** 2 de 5 (40.0%). Exemplos: `AMD-00116`, `LSB-01016`
+
+| site | tomada | detalhe |
+|---|---|---|
+| `AMD-00116` | `` | 100,0% avariado em 25.57 dias |
+| `LSB-01016` | `` | 100,0% avariado em 25.57 dias |
 
 [↑ índice](#indice)
 
@@ -4380,7 +4256,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 | site | tomada | detalhe |
 |---|---|---|
 | `VCT-00042` | `VCT-00042-01` | OSM 500 V |
-| `VCT-00042` | `VCT-00042-02` | OSM 500 V |
+| `VCT-00042` | `VCT-00042-02` | OSM 500 V; Volt-E ST36STAT (500 V) |
 
 [↑ índice](#indice)
 
@@ -4393,12 +4269,12 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 2 de 3 (66.7%). Exemplos: `SCR-00019`, `SCR-00018`
+- **Afetados:** 2 de 3 (66.7%). Exemplos: `SCR-00018`, `SCR-00019`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `SCR-00019` | `` | 98,3% avariado em 26.47 dias |
-| `SCR-00018` | `` | 88,1% avariado em 26.47 dias |
+| `SCR-00018` | `` | 100,0% avariado em 25.57 dias |
+| `SCR-00019` | `` | 100,0% avariado em 25.57 dias |
 
 [↑ índice](#indice)
 
@@ -4479,11 +4355,11 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 <a id="opc-BBGE"></a>
 
 <details>
-<summary><b>BBGE — Morenergy (3 sites, 4 pontos)</b> · 1 BAIXO</summary>
+<summary><b>BBGE — Morenergy (4 sites, 6 pontos)</b> · 1 BAIXO</summary>
 
 ### [BAIXO] Grafias fragmentadas do nome do operador
 - **Regra (`name_fragmentation`, `nap`):** Mesmo `operator_id` publicado com várias grafias de `operator_name`
-- **Afetados:** 1 de 3 (33.3%). Exemplos: `VVRPUB1`
+- **Afetados:** 1 de 4 (25.0%). Exemplos: `VVRPUB1`
 
 | site | tomada | detalhe |
 |---|---|---|
@@ -4504,7 +4380,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `MMV-00009` | `` | 99,1% avariado em 26.47 dias |
+| `MMV-00009` | `` | 100,0% avariado em 25.57 dias |
 
 [↑ índice](#indice)
 
@@ -4521,7 +4397,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `AMD-00051` | `` | 100,0% avariado em 26.47 dias |
+| `AMD-00051` | `` | 100,0% avariado em 25.57 dias |
 
 [↑ índice](#indice)
 
@@ -4555,24 +4431,24 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `BCL-00003` | `` | 98,3% avariado em 26.47 dias |
+| `BCL-00003` | `` | 100,0% avariado em 25.57 dias |
 
 [↑ índice](#indice)
 
 </details>
 
-<a id="opc-MOBA"></a>
+<a id="opc-IMAG"></a>
 
 <details>
-<summary><b>MOBA — MOBI A - Mobilidade e Ambiente, Lda (5 sites, 10 pontos)</b> · 1 MÉDIO</summary>
+<summary><b>IMAG — Image4all - Eficiência Energética, Comunicação e Imagem (5 sites, 9 pontos)</b> · 1 MÉDIO</summary>
 
 ### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
 - **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 1 de 5 (20.0%). Exemplos: `AMD-00116`
+- **Afetados:** 1 de 5 (20.0%). Exemplos: `LSB-00797`
 
 | site | tomada | detalhe |
 |---|---|---|
-| `AMD-00116` | `` | 100,0% avariado em 26.47 dias |
+| `LSB-00797` | `` | 93,2% avariado em 25.57 dias |
 
 [↑ índice](#indice)
 
@@ -4589,7 +4465,7 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `LSB-00447` | `` | 92,0% avariado em 26.47 dias |
+| `LSB-00447` | `` | 93,5% avariado em 25.57 dias |
 
 [↑ índice](#indice)
 
@@ -4606,30 +4482,13 @@ Gerado deterministicamente por `scripts/opc_anomalies.py` a partir das fontes at
 
 | site | tomada | detalhe |
 |---|---|---|
-| `RPN-00004` | `` | 98,3% avariado em 26.47 dias |
+| `RPN-00004` | `` | 100,0% avariado em 25.57 dias |
 
 [↑ índice](#indice)
 
 </details>
 
-<a id="opc-VISA"></a>
-
-<details>
-<summary><b>VISA — VISACASA - SERVIÇOS DE ASSISTÊNCIA E MANUTENÇÃO GLOBAL S.A. (6 sites, 14 pontos)</b> · 1 MÉDIO</summary>
-
-### [MÉDIO] Posto com avaria prolongada no AmpereArchive (>= 80%)
-- **Regra (`prolonged_outage`, `archive`):** Percentagem observada em `outOfOrder`/`inoperative` >= 80% na janela
-- **Afetados:** 1 de 6 (16.7%). Exemplos: `VIS-00021`
-
-| site | tomada | detalhe |
-|---|---|---|
-| `VIS-00021` | `` | 92,7% avariado em 26.47 dias |
-
-[↑ índice](#indice)
-
-</details>
-
-## Mudanças de OPCs (desde 2026-12-03)
+## Mudanças de OPCs (desde 2026-12-07)
 
 Sem alterações significativas de OPCs desde o censo anterior.
 
