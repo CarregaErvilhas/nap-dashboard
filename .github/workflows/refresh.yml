@@ -690,7 +690,9 @@ jobs:
     # sempre deploy mesmo se o publish_r2 falhar (o Pages não depende do R2).
     # Em modo OSM (osm_only), só faz deploy quando o modelo ou os dados dos
     # postos (sites.json) mudaram (ou force).
-    if: ${{ !cancelled() && needs.gate.outputs.run == 'true' && needs.refresh.result == 'success' && needs.publish.outputs.pushed_pages != 'true' && (inputs.osm_only != true || inputs.report == true || inputs.force == true || needs.publish_r2.outputs.model_changed == 'true' || needs.publish_r2.outputs.site_changed == 'true') }}
+    # Uma corrida com inputs mais antigos que os publicados (stale) não faz
+    # deploy: o Pages iria buscar o artifact dela, o mais recente.
+    if: ${{ !cancelled() && needs.gate.outputs.run == 'true' && needs.refresh.result == 'success' && needs.publish.outputs.pushed_pages != 'true' && needs.publish_r2.outputs.stale != 'true' && (inputs.osm_only != true || inputs.report == true || inputs.force == true || needs.publish_r2.outputs.model_changed == 'true' || needs.publish_r2.outputs.site_changed == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -727,6 +729,7 @@ jobs:
     outputs:
       model_changed: ${{ steps.hash.outputs.model_changed }}
       site_changed: ${{ steps.hash.outputs.site_changed }}
+      stale: ${{ steps.hash.outputs.stale }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -746,16 +749,22 @@ jobs:
         run: |
           set -uo pipefail
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          aws s3 cp "s3://proximacentauri/chargers.published.json" "$RUNNER_TEMP/chargers.published.json" \
-            --endpoint-url "$ep" --only-show-errors 2>/dev/null || rm -f "$RUNNER_TEMP/chargers.published.json"
-          r2_hash=$(aws s3api head-object --bucket proximacentauri --key chargers.json \
-            --endpoint-url "$ep" --query 'Metadata."model-hash"' --output text 2>/dev/null || echo "")
-          [ "$r2_hash" = "None" ] && r2_hash=""
-          echo "r2_hash=$r2_hash" >> "$GITHUB_OUTPUT"
-          r2_inputs_at=$(aws s3api head-object --bucket proximacentauri --key chargers.json \
-            --endpoint-url "$ep" --query 'Metadata."inputs-at"' --output text 2>/dev/null || echo "")
-          [ "$r2_inputs_at" = "None" ] && r2_inputs_at=""
-          echo "r2_inputs_at=$r2_inputs_at" >> "$GITHUB_OUTPUT"
+          # Só um 404 quer dizer "ainda não existe". Outra falha pára a publicação:
+          # sem a hora dos inputs publicados, uma corrida antiga podia sobrepor-se.
+          absent() { grep -qE '\(404\)|NoSuchKey' "$RUNNER_TEMP/r2.err"; }
+          fail() { cat "$RUNNER_TEMP/r2.err" >&2; echo "::error::falha a ler $1 no R2: não publica"; exit 1; }
+          if ! aws s3api get-object --bucket proximacentauri --key chargers.published.json \
+            --endpoint-url "$ep" "$RUNNER_TEMP/chargers.published.json" >/dev/null 2>"$RUNNER_TEMP/r2.err"; then
+            absent || fail chargers.published.json
+            rm -f "$RUNNER_TEMP/chargers.published.json"
+          fi
+          if ! meta=$(aws s3api head-object --bucket proximacentauri --key chargers.json \
+            --endpoint-url "$ep" --query Metadata --output json 2>"$RUNNER_TEMP/r2.err"); then
+            absent || fail chargers.json
+            meta='{}'
+          fi
+          echo "r2_hash=$(jq -r '."model-hash" // ""' <<< "$meta")" >> "$GITHUB_OUTPUT"
+          echo "r2_inputs_at=$(jq -r '."inputs-at" // ""' <<< "$meta")" >> "$GITHUB_OUTPUT"
       # Valida e calcula o hash do modelo; gzip sem nome nem data (mtime=0): o
       # mesmo conteúdo dá os mesmos bytes e o mesmo ETag, e o If-None-Match do
       # ohmigo continua a dar 304.
