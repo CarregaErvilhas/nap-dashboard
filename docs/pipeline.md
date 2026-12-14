@@ -61,7 +61,7 @@ The same script writes `data/osm_operating.csv`: the sites OSM maps as open and 
 
 ## OSM cross-reference (`osm_umap.py`)
 
-`scripts/osm_umap.py` cross-references NAP sites against community OSM data: the Overpass dump `Todos.json` from the author of the "Postos de Carregamento v2.1" umap map (both `amenity=charging_station` and `man_made=charge_point` elements) and the "Caça aos Postos" umap doubt layers. Fetches are cached in `data/umap_cache/`. Matches by MOBI.E `ref` code (strips a `MOBI-` prefix, expands multi-code refs "A;B;C", way polygons use the centroid). Writes `data/osm_umap.csv` (deduped per NAP code, preferring the row with the most payment/auth tags, tie-break: nearest), `data/osm_caca.csv` and `data/osm_umap_findings.md` (errors.md item 12).
+`scripts/osm_umap.py` cross-references NAP sites against community OSM data: the OSM dump `data/umap_cache/todos.json` (both `amenity=charging_station` and `man_made=charge_point` elements) and the "Caça aos Postos" umap doubt layers. The dump is our PT OSM copy when `refresh.yml` put it there ([osm-pt.md](osm-pt.md)); otherwise it downloads `Todos.json` from the author of the "Postos de Carregamento v2.1" umap map, as before (`OSM_SOURCE=alexandre` forces that). Fetches are cached in `data/umap_cache/`. Matches by MOBI.E `ref` code (strips a `MOBI-` prefix, expands multi-code refs "A;B;C", way polygons use the centroid). Writes `data/osm_umap.csv` (deduped per NAP code, preferring the row with the most payment/auth tags, tie-break: nearest), `data/osm_caca.csv` and `data/osm_umap_findings.md` (errors.md item 12).
 
 ## PT outline (`make_pt_outline.py`)
 

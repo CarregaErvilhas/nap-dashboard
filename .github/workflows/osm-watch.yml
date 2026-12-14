@@ -1,0 +1,312 @@
+name: OSM PT
+run-name: OSM PT
+
+# Mantém o OSM de Portugal (R2 entropy-of-the-map) ao minuto, a partir dos diffs
+# de replicação do planeta, e pede um build quando o conteúdo mudou.
+#
+# Cada corrida (a cada 15 min):
+#   1. restaura o estado do R2 (entropy-of-the-map/osm/state.json.gz);
+#   2. sem estado, corrompido ou atrasado > 24 h: bootstrap pelo PBF do
+#      Geofabrik (o mesmo extrato do refresh.yml) + catch-up de diffs até agora;
+#      senão aplica os diffs em falta;
+#   3. exporta o JSON da Overpass, calcula o hash e grava no R2 só o que mudou
+#      (dados primeiro, estado depois: um erro a meio só repete diffs, que são
+#      idempotentes pela version);
+#   4. se o hash mudou desde o último dispatch e passaram 45 min, dispara o
+#      refresh.yml em modo osm_only (coalesce bursts de edições num ~1 build/h,
+#      mantendo latência de ~15–25 min na primeira edição após período calmo).
+#
+# O R2 entropy-of-the-map é privado e tem token próprio: o OSM não partilha acesso com os
+# ficheiros públicos do proximacentauri. O dump do Alexandre continua no
+# refresh.yml como fallback (OSM_SOURCE=alexandre).
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: osm-watch
+  cancel-in-progress: false
+
+env:
+  STATE: data/osm/state.json
+  EXPORT: data/osm/osm_pt.json
+  PBF: data/geofabrik/portugal.osm.pbf
+  R2: entropy-of-the-map
+  R2_PREFIX: osm
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # Sem permissões: este runner instala o osmium e lê dados remotos. O dispatch
+    # e a issue vão em jobs à parte.
+    permissions: {}
+    outputs:
+      dispatch: ${{ steps.export.outputs.dispatch }}
+      hash: ${{ steps.export.outputs.hash }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+
+      # Sem estado (primeira vez, bucket novo) o 404 é o sinal para fazer
+      # bootstrap. Qualquer outra falha do R2 trava.
+      - name: Restore mirror state
+        id: restore
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.ENTROPY_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.ENTROPY_R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+        run: |
+          set -uo pipefail
+          test -n "$R2_ACCOUNT_ID" && test -n "$AWS_ACCESS_KEY_ID" || { echo "::error::faltam R2_ACCOUNT_ID / ENTROPY_R2_*"; exit 1; }
+          mkdir -p data/osm
+          ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          prev_seq=""
+          # Só um 404 (objeto inexistente) é "sem estado": um token expirado, uma
+          # falha de rede ou do R2 não pode apagar o estado bom e disparar um
+          # bootstrap de 411 MB por cima dele.
+          if aws s3 cp "s3://$R2/$R2_PREFIX/state.json.gz" "$STATE.gz" --endpoint-url "$ep" \
+               --only-show-errors 2>r2.err; then
+            if gunzip -c "$STATE.gz" > "$STATE" \
+               && prev_seq=$(python3 - "$STATE" <<'PY'
+          import json, sys
+          d = json.load(open(sys.argv[1], encoding='utf-8'))
+          assert isinstance(d, dict)
+          assert type(d.get('sequence')) is int and d['sequence'] >= 0
+          assert isinstance(d.get('elements'), dict)
+          print(d['sequence'])
+          PY
+               ); then
+              echo "estado restaurado (sequência $prev_seq)"
+            else
+              echo "estado corrompido no R2: bootstrap"
+              rm -f "$STATE"
+              prev_seq=""
+            fi
+          elif grep -qE '404|Not Found|NoSuchKey|does not exist' r2.err; then
+            echo "sem estado no R2: bootstrap"
+            rm -f "$STATE"
+          else
+            cat r2.err >&2
+            exit 1
+          fi
+          rm -f "$STATE.gz" r2.err
+          if [ -s "$STATE" ]; then
+            echo "have=true" >> "$GITHUB_OUTPUT"
+            echo "prev_seq=$prev_seq" >> "$GITHUB_OUTPUT"
+          else
+            echo "have=false" >> "$GITHUB_OUTPUT"
+            echo "prev_seq=" >> "$GITHUB_OUTPUT"
+          fi
+
+      # 1440 diffs = 24 h. Acima disso o osm_pt.py sai com o código 3 e faz-se
+      # bootstrap (o PBF do Geofabrik já traz o estado recente).
+      - name: Apply replication diffs
+        id: update
+        if: steps.restore.outputs.have == 'true'
+        run: |
+          set +e
+          python scripts/osm_pt.py --state "$STATE" update --max-diffs 1440
+          code=$?
+          set -e
+          if [ "$code" = 3 ]; then
+            echo "rebootstrap=true" >> "$GITHUB_OUTPUT"
+          elif [ "$code" != 0 ]; then
+            echo "::warning::update falhou ($code): o estado fica como está e a próxima corrida repete"
+            exit "$code"
+          fi
+
+      # O PBF do Geofabrik é regenerado ~1×/dia: o bootstrap fica na data dele,
+      # por isso aplicam-se logo os diffs até agora (senão o export saía com um
+      # dia de atraso e o próximo update podia voltar a pedir bootstrap).
+      - name: Bootstrap (PBF do Geofabrik)
+        id: bootstrap
+        if: steps.restore.outputs.have != 'true' || steps.update.outputs.rebootstrap == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p data/geofabrik
+          curl -fsSL --connect-timeout 30 --max-filesize 1073741824 \
+            --retry 5 --retry-delay 30 --retry-all-errors \
+            -o "$PBF.part" https://download.geofabrik.de/europe/portugal-latest.osm.pbf
+          mv -- "$PBF.part" "$PBF"
+          pip install "$(grep -E '^osmium==' requirements.txt)"
+          python scripts/osm_pt.py --state "$STATE" bootstrap --pbf "$PBF"
+          python scripts/osm_pt.py --state "$STATE" update --max-diffs 4320
+          echo "ran=true" >> "$GITHUB_OUTPUT"
+
+      - name: Export and hash
+        id: export
+        env:
+          PREV_SEQ: ${{ steps.restore.outputs.prev_seq }}
+          BOOTSTRAPPED: ${{ steps.bootstrap.outputs.ran == 'true' && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          python scripts/osm_pt.py --state "$STATE" export --out "$EXPORT"
+          python3 - "$STATE" "$EXPORT" <<'PY'
+          import hashlib, json, os, sys, time
+          sys.path.insert(0, 'scripts')
+          import osm_pt
+
+          state_path, export = sys.argv[1:3]
+          st = osm_pt.load_state(state_path)
+          prev_hash = st.get('hash')
+          h = 'sha256:' + hashlib.sha256(open(export, 'rb').read()).hexdigest()
+          bootstrapped = os.environ.get('BOOTSTRAPPED') == 'true'
+          export_changed = bootstrapped or (h != prev_hash)
+          seq_changed = bootstrapped or (str(st['sequence']) != os.environ.get('PREV_SEQ', ''))
+          state_changed = export_changed or seq_changed
+          st['hash'] = h
+          raw_last = st.get('last_dispatch_at')
+          last = raw_last if isinstance(raw_last, (int, float)) and not isinstance(raw_last, bool) else 0
+          if raw_last is not None and raw_last != last:
+              st['last_dispatch_at'] = 0
+          debounce = 2700  # 45 min: primeira edição dispara em <=15 min; rajadas agrupam-se em ~1 build/h
+          marker = ''
+          if h == st.get('dispatched_hash'):
+              print('sem dispatch: o hash já foi despachado')
+          elif time.time() - last < debounce:
+              print(f'sem dispatch: debounce ({int(debounce - (time.time() - last))}s)')
+          else:
+              print(f'dispatch ({h})')
+              marker = 'yes'
+          osm_pt.save_state(st, state_path)
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as fh:
+              fh.write(f'dispatch={marker}\n')
+              fh.write(f'hash={h}\n')
+              fh.write(f'export_changed={"true" if export_changed else "false"}\n')
+              fh.write(f'state_changed={"true" if state_changed else "false"}\n')
+          PY
+
+      # Dados primeiro, estado depois; o dispatch só no fim, quando o refresh.yml
+      # já encontra o estado novo no R2. Um upload cortado nunca deixa o estado
+      # a apontar para um export que não está lá. Confirma a metadata `hash` do
+      # objeto no R2 antes de saltar o upload do export.
+      - name: Save mirror state
+        if: steps.export.outputs.export_changed == 'true' || steps.export.outputs.state_changed == 'true'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.ENTROPY_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.ENTROPY_R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          EXPORT_CHANGED: ${{ steps.export.outputs.export_changed }}
+          EXPORT_HASH: ${{ steps.export.outputs.hash }}
+        run: |
+          set -euo pipefail
+          test -n "$R2_ACCOUNT_ID" && test -n "$AWS_ACCESS_KEY_ID" || { echo "::error::faltam R2_ACCOUNT_ID / ENTROPY_R2_*"; exit 1; }
+          ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          need_export="$EXPORT_CHANGED"
+          if [ "$need_export" != "true" ]; then
+            r2_hash=$(aws s3api head-object --bucket "$R2" --key "$R2_PREFIX/osm_pt.json.gz" \
+              --endpoint-url "$ep" --query 'Metadata.hash' --output text 2>/dev/null || echo "")
+            [ "$r2_hash" = "$EXPORT_HASH" ] || need_export="true"
+          fi
+          if [ "$need_export" = "true" ]; then
+            gzip -9 -n -c "$EXPORT" > export.json.gz
+            aws s3 cp export.json.gz "s3://$R2/$R2_PREFIX/osm_pt.json.gz" --endpoint-url "$ep" \
+              --content-encoding gzip --content-type application/json \
+              --metadata "hash=$EXPORT_HASH" --only-show-errors
+          fi
+          gzip -9 -n -c "$STATE" > state.json.gz
+          aws s3 cp state.json.gz "s3://$R2/$R2_PREFIX/state.json.gz" --endpoint-url "$ep" \
+            --content-encoding gzip --content-type application/json --only-show-errors
+
+      - name: Lag check (2 h)
+        run: |
+          set -euo pipefail
+          python3 - "$STATE" <<'PY'
+          import http.client, sys
+          sys.path.insert(0, 'scripts')
+          import osm_pt
+
+          st = osm_pt.load_state(sys.argv[1])
+          try:
+              latest, ts = osm_pt.latest_state()
+          except (OSError, http.client.HTTPException, KeyError, ValueError) as e:
+              # diagnóstico apenas: não pode falhar a corrida
+              print(f'::warning::sem state.txt da replicação para medir o atraso ({e})')
+              raise SystemExit
+          lag = latest - st['sequence']
+          print(f'sequência {st["sequence"]}, planeta {latest} ({lag} diffs atrás), {ts}')
+          # O estado acompanha a replicação; se ela parar, ambos param e não é atraso
+          # nosso. Só um buraco real entre nós e o planeta merece aviso.
+          if lag > 120:
+              print(f'::warning::o OSM está {lag} diffs atrás da replicação')
+          PY
+
+  # O único job com actions: write. Sem checkout, sem pip e sem dados do OSM:
+  # só dispara o build e marca o estado.
+  dispatch:
+    needs: watch
+    if: needs.watch.outputs.dispatch == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write   # gh workflow run refresh.yml
+    steps:
+      # O marcador (dispatched_hash/last_dispatch_at) só é gravado depois de o
+      # GitHub aceitar o dispatch: se falhar, a próxima corrida tenta outra vez.
+      - name: Dispatch build if the OSM changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run refresh.yml --repo "$GITHUB_REPOSITORY" -f osm_only=true
+      - name: Mark the dispatched hash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.ENTROPY_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.ENTROPY_R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          DISPATCHED_HASH: ${{ needs.watch.outputs.hash }}
+        run: |
+          set -euo pipefail
+          ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          aws s3 cp "s3://$R2/$R2_PREFIX/state.json.gz" state.json.gz --endpoint-url "$ep" --only-show-errors
+          python3 -I - <<'PY'
+          import gzip, json, os, time
+
+          with gzip.open('state.json.gz', 'rt', encoding='utf-8') as fh:
+              st = json.load(fh)
+          st['dispatched_hash'] = os.environ['DISPATCHED_HASH']
+          st['last_dispatch_at'] = int(time.time())
+          with open('state.json.gz', 'wb') as fh:
+              fh.write(gzip.compress(json.dumps(st, separators=(',', ':')).encode(), 9, mtime=0))
+          PY
+          aws s3 cp state.json.gz "s3://$R2/$R2_PREFIX/state.json.gz" --endpoint-url "$ep" \
+            --content-encoding gzip --content-type application/json --only-show-errors
+
+  notify:
+    needs: [watch, dispatch]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Notify on failure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="OSM PT failed"
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" \
+                   --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            echo "issue #$open já aberta; esta corrida: $run"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
+              --body "O OSM de Portugal falhou. O refresh continua com a última cópia boa (ou com o dump do Alexandre, se OSM_SOURCE=alexandre ou se a cópia passar de 24 h). Run: $run"
+          fi

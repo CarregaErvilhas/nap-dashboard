@@ -9,11 +9,15 @@ import { TARGETS } from "../src/targets.js";
 const at = (day, hour, minute) => Date.UTC(2001, 0, day, hour, minute);
 const due = (time) => dueTargets(TARGETS, time).map(describe);
 const REPORT = 'nap-dashboard/refresh.yml {"report":"true"}';
+const OSM = 'nap-dashboard/osm-watch.yml';
 
 test("each slot dispatches its targets", () => {
   assert.deepEqual(due(at(2, 5, 7)), ["nap-dashboard/hourly.yml", "nap-dashboard/healthz.yml"]);
   for (const minute of [22, 37, 52]) {
     assert.deepEqual(due(at(2, 5, minute)), ["nap-dashboard/healthz.yml"]);
+  }
+  for (const minute of [0, 15, 30, 45]) {
+    assert.deepEqual(due(at(2, 5, minute)), [OSM]);
   }
   assert.deepEqual(due(at(2, 5, 23)), ["OlhaOPosto/import-stations.yml"]);
   assert.deepEqual(due(at(2, 8, 49)), ["nap-dashboard/refresh.yml"]);
@@ -22,9 +26,9 @@ test("each slot dispatches its targets", () => {
 });
 
 test("the weekly report is Monday 06:00 only", () => {
-  assert.deepEqual(due(at(1, 6, 0)), [REPORT]);
-  assert.deepEqual(due(at(2, 6, 0)), []);
-  assert.deepEqual(due(at(1, 7, 0)), []);
+  assert.deepEqual(due(at(1, 6, 0)), [OSM, REPORT]);
+  assert.deepEqual(due(at(2, 6, 0)), [OSM]);
+  assert.deepEqual(due(at(1, 7, 0)), [OSM]);
 });
 
 test("a late start inside the slot's minute still matches", () => {
@@ -58,6 +62,7 @@ test("a week of cron slots gives the expected number of runs", () => {
   assert.deepEqual(count, {
     "nap-dashboard/hourly.yml": 168,
     "nap-dashboard/healthz.yml": 672,
+    "nap-dashboard/osm-watch.yml": 672,
     "OlhaOPosto/import-stations.yml": 168,
     "nap-dashboard/refresh.yml": 28,
     [REPORT]: 1,
