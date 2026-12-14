@@ -113,6 +113,7 @@ jobs:
       actions: read
     outputs:
       run: ${{ steps.gate.outputs.run }}
+      inputs_at: ${{ steps.gate.outputs.inputs_at }}
     steps:
       - id: gate
         env:
@@ -121,6 +122,9 @@ jobs:
           FORCE: ${{ inputs.force && 'true' || 'false' }}
         run: |
           set -uo pipefail
+          # Antes de qualquer input ser lido: o publish_r2 recusa uma corrida com
+          # inputs mais antigos do que os já publicados.
+          echo "inputs_at=$(date -u +%s)" >> "$GITHUB_OUTPUT"
           if [ "$FORCE" = true ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           # As corridas OSM são baratas e já vêm limitadas pelo osm-watch: sem gate.
           # (Com report=true o relatório manda: mantém a proteção contra relatório repetido.)
@@ -748,6 +752,10 @@ jobs:
             --endpoint-url "$ep" --query 'Metadata."model-hash"' --output text 2>/dev/null || echo "")
           [ "$r2_hash" = "None" ] && r2_hash=""
           echo "r2_hash=$r2_hash" >> "$GITHUB_OUTPUT"
+          r2_inputs_at=$(aws s3api head-object --bucket proximacentauri --key chargers.json \
+            --endpoint-url "$ep" --query 'Metadata."inputs-at"' --output text 2>/dev/null || echo "")
+          [ "$r2_inputs_at" = "None" ] && r2_inputs_at=""
+          echo "r2_inputs_at=$r2_inputs_at" >> "$GITHUB_OUTPUT"
       # Valida e calcula o hash do modelo; gzip sem nome nem data (mtime=0): o
       # mesmo conteúdo dá os mesmos bytes e o mesmo ETag, e o If-None-Match do
       # ohmigo continua a dar 304.
@@ -756,6 +764,8 @@ jobs:
         env:
           FORCE: ${{ inputs.force && 'true' || 'false' }}
           R2_MODEL_HASH: ${{ steps.pointer.outputs.r2_hash }}
+          R2_INPUTS_AT: ${{ steps.pointer.outputs.r2_inputs_at }}
+          INPUTS_AT: ${{ needs.gate.outputs.inputs_at }}
         run: |
           set -euo pipefail
           python3 -I - "$RUNNER_TEMP/network" "$RUNNER_TEMP" <<'PY'
@@ -802,13 +812,24 @@ jobs:
               json.dumps(page, sort_keys=True, separators=(',', ':')).encode()
           ).hexdigest()
           site_changed = force or prev.get('siteHash') != site
-          json.dump({'at': now, 'hash': model, 'siteHash': site},
+          # Os modos correm em paralelo: uma corrida que começou antes pode chegar
+          # depois. Não escreve por cima de inputs mais recentes (force passa).
+          # A metadata do objeto cobre um upload cujo ponteiro não chegou a subir.
+          inputs_at = int(os.environ['INPUTS_AT'])
+          seen = [prev.get('inputsAt'), os.environ.get('R2_INPUTS_AT')]
+          newest = max((int(v) for v in seen if str(v).isdigit()), default=0)
+          stale = not force and inputs_at < newest
+          if stale:
+              changed = site_changed = False
+              print(f'::notice::inputs de {inputs_at}, mais antigos que os publicados ({newest}): não publica')
+          json.dump({'at': now, 'hash': model, 'siteHash': site, 'inputsAt': inputs_at},
                     open(os.path.join(tmp, 'chargers.published.json'), 'w'))
           print(f'sites: {site[:23]} (mudou: {site_changed})')
           print(f'chargers: {model[:23]} (mudou: {changed}, force: {force}, r2_match: {r2_hash == model})')
           with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
               fh.write(f'model_changed={"true" if changed else "false"}\n')
               fh.write(f'model_hash={model}\n')
+              fh.write(f'stale={"true" if stale else "false"}\n')
               fh.write(f'site_changed={"true" if site_changed else "false"}\n')
           with open(os.path.join(tmp, 'chargers.json.gz'), 'wb') as fh:
               fh.write(gzip.compress(raw, compresslevel=9, mtime=0))
@@ -825,6 +846,7 @@ jobs:
           AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           MODEL_HASH: ${{ steps.hash.outputs.model_hash }}
+          INPUTS_AT: ${{ needs.gate.outputs.inputs_at }}
         run: |
           set -euo pipefail
           test -n "$R2_ACCOUNT_ID" && test -n "$AWS_ACCESS_KEY_ID" || { echo "::error::faltam R2_ACCOUNT_ID / PROXIMACENTAURI_R2_*"; exit 1; }
@@ -832,7 +854,7 @@ jobs:
             --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
             --content-encoding gzip --content-type application/json \
             --cache-control "public, max-age=300, s-maxage=900" \
-            --metadata "model-hash=$MODEL_HASH" --only-show-errors
+            --metadata "model-hash=$MODEL_HASH,inputs-at=$INPUTS_AT" --only-show-errors
           echo "chargers.json enviado"
       # Pelo CDN, como os consumidores o leem: cabeçalhos, CORS e o 304 do ETag.
       # Corre antes de atualizar o ponteiro, para uma falha no upload/CDN nunca
@@ -865,6 +887,7 @@ jobs:
       # generatedAt, que fica parado de propósito quando não há mudanças) e o
       # `hash` é o que o próximo build compara.
       - name: Upload the published pointer
+        if: steps.hash.outputs.stale != 'true'
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.PROXIMACENTAURI_R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.PROXIMACENTAURI_R2_SECRET_ACCESS_KEY }}
