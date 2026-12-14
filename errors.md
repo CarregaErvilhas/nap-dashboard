@@ -1,31 +1,34 @@
 # Erros reportáveis (dados NAP / MOBI.E / DGEG)
 
 ## 1. Tensão / corrente / potência inconsistentes (NAP estático)
-27,2% das tomadas (5.417/19.893) têm potência declarada que não bate com V×I (&gt;25% de diferença). Destas, 1.675 (8,4%) declaram potência acima da capacidade elétrica (fisicamente impossível), ex. 1200 V × 600 A = 720 kW declarados como 200 kW. Valores suspeitos no dataset: tensões de 1200 V e 3600 V, correntes de 600 A.
+26,8% das tomadas (5.345/19.972) têm potência declarada que não bate com V×I (&gt;25% de diferença). Destas, 1.584 (7,9%) declaram potência acima da capacidade elétrica (fisicamente impossível), ex. 1200 V × 600 A = 720 kW declarados como 200 kW. Valores suspeitos no dataset: tensões de 1200 V e 3600 V, correntes de 600 A.
 
 ## 2. Potência NAP vs MOBI.E em contradição (sem dados)
 O MOBI.Data publica a potência máxima do posto repetida em todas as tomadas, por isso deixou de haver uma potência por tomada para comparar com o NAP.
 
 ## 3. Estado duplicado / contraditório no feed dinâmico
-Nenhum ponto repetido dentro do mesmo site. Ids de ponto reutilizados entre sites: 74 ids (ex. `160`) identificam 148 pontos distintos em sites diferentes, no estático e no dinâmico. O id só é único dentro do site.
+Nenhum ponto repetido dentro do mesmo site. Ids de ponto reutilizados entre sites: 75 ids (ex. `160`) identificam 150 pontos distintos em sites diferentes, no estático e no dinâmico. O id só é único dentro do site.
 
 ## 4. Fragmentação de nomes de operadores (NAP)
 A mesma entidade legal com múltiplas grafias (19 operadores afetados): Galp (Galp Power / Galpgeste / Galp Gest), Atlante (6 variantes), Iberdrola (3), REPSOL (maiúsculas/minúsculas). Torna a agregação por operador frágil.
+
+## 4b. Locais sem operador (NAP estático)
+143 locais (1,6%) publicados sem o elemento &lt;operator&gt;. Operador deduzido pelo código no id EVSE das tomadas em 143 (Modelo Continente Hipermercados, S.A.: 143): o site, o modelo da rede e quem o lê mostram esse operador, mas o NAP continua sem o publicar.
 
 ## 5. NUTS apenas nível 1
 Só NUTS1 (PT1/PT2/PT3) no estático; sem NUTS2/NUTS3, que o esquema DATEX II suporta e o enquadramento AFIR/INSPIRE prevê.
 
 ## 6. usage_type em falta
-2.764 tomadas (13,9%) sem tipo de utilização.
+2.823 tomadas (14,1%) sem tipo de utilização.
 
 ## 7. Ids de tomada (EVSE) MOBI.E inconsistentes
-886 tomadas com ids só numéricos ('97', '98'…), fora de qualquer formato; mistura de formatos com e sem prefixo PT-/operador e com e sem zero à esquerda no número da tomada.
+899 tomadas com ids só numéricos ('97', '98'…), fora de qualquer formato; mistura de formatos com e sem prefixo PT-/operador e com e sem zero à esquerda no número da tomada.
 
 ## 8. Tensões placeholder, em falta ou impossíveis e falso trifásico (NAP estático)
-53 tomadas DC declaram 750 V ou 600 V, valores de reserva da era CHAdeMO; 33 tomadas declaradas mode3AC3p têm tensão monofásica e menos de 11 kW, quando um trifásico real tem pelo menos 12 kW. Os próprios operadores já assinalaram ambas as classes como erro no tracker PCVE (171 e 199 linhas). Mais 56 tomadas DC sem tensão declarada e 3 acima de 1500 V, o limite da baixa tensão em DC. Lista por tomada em errors.md, secções 8a a 8d.
+45 tomadas DC declaram 750 V ou 600 V, valores de reserva da era CHAdeMO; 31 tomadas declaradas mode3AC3p têm tensão monofásica e menos de 11 kW, quando um trifásico real tem pelo menos 12 kW. Os próprios operadores já assinalaram ambas as classes como erro no tracker PCVE (171 e 199 linhas). Mais 56 tomadas DC sem tensão declarada e 3 acima de 1500 V, o limite da baixa tensão em DC. Lista por tomada em errors.md, secções 8a a 8d.
 
 ## 9. Preços anómalos
-Taxa fixa até 2,50 €/carga; no NAP dinâmico pricePerChargingTime até 1,54 €/min (4 pontos &gt;1 €/min, provável erro de unidade €/min vs €/hora); energia a 0 €/kWh combinada com taxa fixa &gt;0 em 1.908 pontos (suspeito de dados incompletos).
+Taxa fixa até 2,50 €/carga; no NAP dinâmico pricePerChargingTime até 1,54 €/min (6 pontos &gt;1 €/min, provável erro de unidade €/min vs €/hora); energia a 0 €/kWh combinada com taxa fixa &gt;0 em 1.920 pontos (suspeito de dados incompletos).
 
 ## 10. Pontos 'removed' ainda no inventário estático
 0 pontos (0%) marcados 'removed' no dinâmico continuam listados como infraestrutura ativa no estático.
@@ -36,7 +39,7 @@ Verificação contra os limites oficiais de concelho (CAOP + spot-check Nominati
 ## 12. Dúvidas da comunidade OSM/umap (cross-check externo)
 O mapa "Caça aos Postos de Carregamento" (umap, OSM) lista pontos onde a comunidade não confirma a existência/localização de carregadores; vários "nada no local" ficam a ≤500 m de sites listados como ativos no NAP. Lista completa e operadores divergentes no mapa OSM v2.1 em data/osm_umap_findings.md (gerado por scripts/osm_umap.py).
 
-### 8a. [ALTO] Tensões placeholder (750 V / 600 V) em conectores DC (53)
+### 8a. [ALTO] Tensões placeholder (750 V / 600 V) em conectores DC (45)
 
 | severidade | point_id | evidência |
 |---|---|---|
@@ -50,14 +53,6 @@ O mapa "Caça aos Postos de Carregamento" (umap, OSM) lista pontos onde a comuni
 | ALTO | `TNV-00008-02` | TNV-00008 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
 | ALTO | `ODV-00012-02` | ODV-00012 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
 | ALTO | `AVR-00046-02` | AVR-00046 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `PVZ-00030-01` | PVZ-00030 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `PVZ-00030-02` | PVZ-00030 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `PVZ-00032-01` | PVZ-00032 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `PVZ-00032-02` | PVZ-00032 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `PVZ-00031-01` | PVZ-00031 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `PVZ-00031-02` | PVZ-00031 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `PVZ-00033-01` | PVZ-00033 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `PVZ-00033-02` | PVZ-00033 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
 | ALTO | `BNV-00008-01` | BNV-00008 / chademo: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
 | ALTO | `BNV-00008-02` | BNV-00008 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
 | ALTO | `LSB-00651-01` | LSB-00651 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
@@ -80,16 +75,22 @@ O mapa "Caça aos Postos de Carregamento" (umap, OSM) lista pontos onde a comuni
 | ALTO | `AMD-00104-01` | AMD-00104 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
 | ALTO | `VVR-00004-01` | VVR-00004 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
 | ALTO | `VVR-00004-02` | VVR-00004 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
+| ALTO | `VVR-00005-01` | VVR-00005 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
+| ALTO | `VVR-00005-02` | VVR-00005 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
+| ALTO | `TND-00011-01` | TND-00011 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
+| ALTO | `TND-00011-02` | TND-00011 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
+| ALTO | `TND-00012-01` | TND-00012 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
+| ALTO | `TND-00012-02` | TND-00012 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
+| ALTO | `ALD-00012-02` | ALD-00012 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
+| ALTO | `SNT-00187-01` | SNT-00187 / chademo: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
 
-_(+13 linhas em `data/nap_static_findings.csv`)_
+_(+5 linhas em `data/nap_static_findings.csv`)_
 
-### 8b. [MÉDIO] Pontos declarados trifásicos sem potência trifásica (33)
+### 8b. [MÉDIO] Pontos declarados trifásicos sem potência trifásica (31)
 
 | severidade | point_id | evidência |
 |---|---|---|
 | MÉDIO | `RMZ-00004-02` | RMZ-00004 / ECOI: 7400 W a 240 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `LSB-80149-01` | LSB-80149 / GLPP: 7400 W a 240 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `LSB-80149-02` | LSB-80149 / GLPP: 7400 W a 240 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
 | MÉDIO | `LSB-00273-1` | LSB-00273 / CIRC: 7400 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
 | MÉDIO | `PVL-00005-1` | PVL-00005 / EVCE: 3700 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
 | MÉDIO | `MOBI-OER-00220-01` | MOBI-OER-00220 / GLPP: 7400 W a 240 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
@@ -259,21 +260,22 @@ _(+16 linhas em `data/nap_static_findings.csv`)_
 | `GLP-VIS-00067` | VIS | Viseu | Mortágua | 45 |
 ## 12. Dúvidas da comunidade OSM/umap perto de sites ativos do NAP
 
-O mapa "Caça aos Postos de Carregamento" (umap, OSM) registou **153 pontos** de dúvida da comunidade. Destes, **33** são "nada no local" a ≤500 m de um site que o NAP lista como infraestrutura ativa — sinal de coordenadas erradas, site inexistente ou ainda não inaugurado:
+O mapa "Caça aos Postos de Carregamento" (umap, OSM) registou **153 pontos** de dúvida da comunidade. Destes, **35** são "nada no local" a ≤500 m de um site que o NAP lista como infraestrutura ativa — sinal de coordenadas erradas, site inexistente ou ainda não inaugurado:
 
 | ponto umap | dúvida | site NAP próximo | distância |
 |---|---|---|---|
 | `QVJdP` | Possível novo posto além do PCN existente da Galp, nada no local em 2026-09-19 | `ALM-90027` (Almada, GLPP) | 6 m |
+| `F8Dmk` | Em projecto mais 2 postos EDP, nada no local em 2026-12-05 | `ABF-00196` (Albufeira, EDPC) | 9 m |
+| `gXe6I` | Em projecto novo posto rápido, nada no local em 2026-12-05 | `ABF-00072` (Albufeira, EDPC) | 11 m |
 | `jWH43` | Possíveis novos postos além do PCN Galp existente, nada no local em 2026-09-19 | `ALM-00017` (Almada, GLPP) | 18 m |
 | `9AWmV` | Possível novo posto além do PCN existente da Atlante, nada no local em 2026-10-07 | `ALM-80021` (Almada, ATLA) | 21 m |
 | `34Ieo` | Possível novo posto lento, nada no local em 2026-08-04 | `VNH-00004` (Vinhais, TRUE) | 30 m |
 | `3jmsI` | Possível novo Tesla Supercharger segundo o site da Tesla, nada no local em 2026-07-08 | `PTM-00032` (Portimão, EDPC) | 38 m |
-| `72jYl` | Possível novo posto no Aldi, nada no local em 2026-10-12 | `OLH-00039` (Olhão, ATLA) | 45 m |
+| `UbsBt` | Nada no local em 2026-12-05 | `OLH-00020` (Olhão, TRUE) | 58 m |
 | `NClvg` | Possível local para futuro Tesla Supercharger, nada no local em 2026-10-24 | `STR-00080` (Santarém, FCTO) | 67 m |
 | `IsqBO` | Possível posto novo no Aldi, nada no local em 2026-07-12 | `MFR-00041` (Mafra, FCTO) | 69 m |
 | `UEdrg` | Possível local para futuro Tesla Supercharger, nada no local em 2026-08-06 | `ALB-00004` (Albergaria-a-Velha, HORZ) | 79 m |
-| `amhWW` | Possível posto novo, nada no local em 2026-10-28 | `STB-00049` (Setúbal, EDPC) | 92 m |
-| `FRilW` | Procurar novo posto, nada no local em 2026-07-05 | `OLH-00050` (Olhão, TRUE) | 100 m |
+| `FRilW` | Procurar novo posto, nada no local em 2026-12-05 | `OLH-00050` (Olhão, TRUE) | 100 m |
 | `YhX96` | Possível novo posto no Burger King, nada no local em 2026-10-24 | `1498PR0002` (Alcácer do Sal, CONT) | 103 m |
 | `xiUGo` | Procurar novo posto, sem ser o MTA-00082, na Rua Fernando Pessoa, nada no local em 31-Jul- | `MTA-00082` (Moita, TRUE) | 121 m |
 | `IchZ9` | Possível novo posto, nada no local em 2026-10-25 | `ALM-00116` (Almada, MOTA) | 129 m |
@@ -286,8 +288,9 @@ O mapa "Caça aos Postos de Carregamento" (umap, OSM) registou **153 pontos** de
 | `FgpQJ` | Procurar novo posto, nada no local em 2026-06-27 | `OLH-00030` (Olhão, TRUE) | 193 m |
 | `e0VRy` | Possível novo posto, nada no local em 2026-10-07 | `ALM-00115` (Almada, MOTA) | 197 m |
 | `tczNY` | Possível novo posto, nada no local em 2026-08-23 | `ALM-00124` (Almada, EZC3) | 215 m |
+| `amhWW` | Possível posto novo, nada no local em 2026-10-28 | `STB-80007` (Setúbal, EDPC) | 220 m |
 | `nWkHf` | Possível posto novo, nada no local em 2026-09-10 | `ALM-90004` (Almada, HORZ) | 257 m |
-| `goqF9` | Procurar novo posto, nada no local em 2026-07-05 | `OLH-00045` (Olhão, LUSI) | 257 m |
+| `goqF9` | Procurar novo posto, nada no local em 2026-12-05 | `OLH-00045` (Olhão, LUSI) | 257 m |
 | `44UZz` | Possível novo posto, nada no local em 2026-10-07 | `ALM-90028` (Almada, HORZ) | 290 m |
 | `BU0LJ` | Possível novo posto rápido, , nada no local em 2026-10-07 | `6174PL0001` (nan, CONT) | 296 m |
 | `ZBJkE` | Possível posto novo, nada no local em 2026-09-10 | `ALM-90004` (Almada, HORZ) | 314 m |
@@ -299,34 +302,34 @@ O mapa "Caça aos Postos de Carregamento" (umap, OSM) registou **153 pontos** de
 
 > Nota: o umap é curado pela comunidade, não é fonte oficial; serve como pista para verificação no terreno.
 
-O mesmo mapa tem ainda **5** postos em construção/obra e **4** para verificar (lista completa em `data/osm_caca.csv`).
+O mesmo mapa tem ainda **5** postos em construção/obra e **2** para verificar (lista completa em `data/osm_caca.csv`).
 
-Pagamento ad-hoc: em **238** sites o OSM indica pagamento por cartão ou sem autenticação, mas o `auth_methods` do NAP só lista app/rfid (ex. `BRR-00159`, `VFX-00136`, `ABT-00017`). Pode ser um posto novo com cartão ativo não registado, ou desatualização num dos lados.
+Pagamento ad-hoc: em **243** sites o OSM indica pagamento por cartão ou sem autenticação, mas o `auth_methods` do NAP só lista app/rfid (ex. `BRR-00159`, `VFX-00136`, `ABT-00017`). Pode ser um posto novo com cartão ativo não registado, ou desatualização num dos lados.
 
-Operador: **1624** sites com correspondência código-a-código têm operador OSM diferente do NAP. A maioria é variante de grafia ou rebranding; os pares mais frequentes:
+Operador: **1646** sites com correspondência código-a-código têm operador OSM diferente do NAP. A maioria é variante de grafia ou rebranding; os pares mais frequentes:
 
 | sites | operador NAP | operador OSM |
 |---|---|---|
-| 776 | WOWPLUG | True Kare |
-| 307 | Iberdrola | BP Pulse | Charging Together |
-| 189 | Mota-Engil Renewing | Mota Engil II |
+| 786 | WOWPLUG | True Kare |
+| 309 | Iberdrola \| BP Pulse | Charging Together |
+| 191 | Mota-Engil Renewing | Mota Engil II |
 | 106 | Galpgeste | Galp Geste |
 | 37 | Moeve | Cepsa |
 | 36 | FactorENERGIA | Factor Energia |
 | 22 | uCharge | Logical Gravity |
+| 19 | Iberdrola \| bp pulse | Charging Together |
 | 17 | EVpower, Charging Solutions Lda | EV Power |
-| 15 | LUSIADAENERGIA, S.A. | Luzigás |
 | 15 | EZ - CHARG3, Lda | EZ-Charg3 |
+| 15 | LUSIADAENERGIA, S.A. | Luzigás |
 | 14 | Galp Power OPC | Galp Geste |
-| 12 | Iberdrola | bp pulse | Charging Together |
-| 10 | GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA | GreenCharge |
+| 11 | GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA | GreenCharge |
 | 9 | Gold Energy | Goldenergy |
 | 6 | Blk Mobility, LDA | Bel Mobility |
 
-Cobertura OSM (dump do autor do mapa v2.1): **8072 sites NAP** (90%) com código MOBI.E; 59 divergências de localização >150 m em correspondências de código único.
+Cobertura OSM (dump do autor do mapa v2.1): **8093 sites NAP** (89%) com código MOBI.E; 59 divergências de localização >150 m em correspondências de código único.
 ## 13. Tracker de erros PCVE (cross-check externo)
 
-O tracker de erros dos operadores (`pt-pcve-errors.xlsx`) é a única fonte atual da identidade dos OPC (PartyId/PartyCode) e a única lista positiva de assets que o operador declarou removidos. Sincronizado em 2026-12-07; 99 CPO, 2528 erros reportados. Gerado por `scripts/tracker_checks.py` a partir de `data/opc_registry_authority.csv`/`data/tracker_errors.csv`.
+O tracker de erros dos operadores (`pt-pcve-errors.xlsx`) é a única fonte atual da identidade dos OPC (PartyId/PartyCode) e a única lista positiva de assets que o operador declarou removidos. Sincronizado em 2026-12-14; 99 CPO, 2570 erros reportados. Gerado por `scripts/tracker_checks.py` a partir de `data/opc_registry_authority.csv`/`data/tracker_errors.csv`.
 
 ### 13a. [MÉDIO] Operadores NAP sem PartyId no tracker (9)
 
@@ -335,8 +338,8 @@ O tracker de erros dos operadores (`pt-pcve-errors.xlsx`) é a única fonte atua
 | MÉDIO | `CEPS` | 38 sites, nome «Moeve» não corresponde a nenhum CPO do tracker |
 | MÉDIO | `CEVE` | 4 sites, nome «CEVE» não corresponde a nenhum CPO do tracker |
 | MÉDIO | `CIRC` | 12 sites, nome «Circuitos Energy Solutions, Lda.» não corresponde a nenhum CPO do tracker |
-| MÉDIO | `CONT` | 442 sites, nome «Modelo Continente Hipermercados, S.A.» não corresponde a nenhum CPO do tracker |
-| MÉDIO | `KLCS` | 89 sites, nome «KLC» não corresponde a nenhum CPO do tracker |
+| MÉDIO | `CONT` | 585 sites, nome «Modelo Continente Hipermercados, S.A.» não corresponde a nenhum CPO do tracker |
+| MÉDIO | `KLCS` | 91 sites, nome «KLC» não corresponde a nenhum CPO do tracker |
 | MÉDIO | `MLTR` | 108 sites, nome «Galp \| Mobiletric» não corresponde a nenhum CPO do tracker |
 | MÉDIO | `MOON` | 26 sites, nome «MOON» não corresponde a nenhum CPO do tracker |
 | MÉDIO | `REMO` | 16 sites, nome «REMO» não corresponde a nenhum CPO do tracker |
@@ -347,73 +350,73 @@ O tracker de erros dos operadores (`pt-pcve-errors.xlsx`) é a única fonte atua
 | severidade | identificador | evidência |
 |---|---|---|
 | BAIXO | `ACCI` | 16 sites, 2 grafias: ACCIONA (15) / Acciona Recarga Portugal (1) — canónico no tracker: «ACCIONA RECARGA PORTUGAL,UNIPESSOAL LDA» |
-| BAIXO | `ATLA` | 604 sites, 6 grafias: Atlante (515) / Atlante Infra Portugal, S.A (79) / Atlante Infra Portugal S.A. (4) / Atlante Portugal (4) / Atlante Infra Portugal S.a. (1) / Atlante Infra Portugal S.a (1) — canónico no tracker: «Atlante Infra Portugal, S.A» |
-| BAIXO | `BBGE` | 3 sites, 2 grafias: Morenergy (2) / BBG Energia Unipessoal, Lda (1) — canónico no tracker: «Morenergy» |
+| BAIXO | `ATLA` | 604 sites, 6 grafias: Atlante (502) / Atlante Infra Portugal, S.A (91) / Atlante Infra Portugal S.A. (5) / Atlante Portugal (4) / Atlante Infra Portugal S.a. (1) / Atlante Infra Portugal S.a (1) — canónico no tracker: «Atlante Infra Portugal, S.A» |
+| BAIXO | `BBGE` | 4 sites, 2 grafias: Morenergy (3) / BBG Energia Unipessoal, Lda (1) — canónico no tracker: «Morenergy» |
 | BAIXO | `CAPW` | 14 sites, 2 grafias: Capwatt Services (8) / Capwatt Services, S.A. (6) — canónico no tracker: «Capwatt Services» |
 | BAIXO | `CIRC` | 12 sites, 2 grafias: Circuitos Energy Solutions, Lda. (10) / Circuitos de Inovação (2) |
 | BAIXO | `CSCP` | 8 sites, 2 grafias: Cascais Proxima (6) / Cascais Próxima (2) — canónico no tracker: «Cascais Proxima» |
-| BAIXO | `ECOI` | 62 sites, 2 grafias: Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (60) / ECOINSIDE (2) — canónico no tracker: «Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda» |
+| BAIXO | `ECOI` | 63 sites, 2 grafias: Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (61) / ECOINSIDE (2) — canónico no tracker: «Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda» |
 | BAIXO | `EMEL` | 94 sites, 2 grafias: EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. (91) / EMEL (3) — canónico no tracker: «EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.» |
-| BAIXO | `FCTO` | 341 sites, 2 grafias: Iberdrola \| BP Pulse (327) / Iberdrola \| bp pulse (14) — canónico no tracker: «Iberdrola bp pulse» |
+| BAIXO | `FCTO` | 346 sites, 2 grafias: Iberdrola \| BP Pulse (326) / Iberdrola \| bp pulse (20) — canónico no tracker: «Iberdrola bp pulse» |
 | BAIXO | `GENJ` | 21 sites, 2 grafias: Generation Journey Lda (20) / Generation Journey (1) — canónico no tracker: «Generation Journey Lda» |
-| BAIXO | `GLPP` | 1637 sites, 2 grafias: Galp Power OPC (1533) / Galp Power (104) — canónico no tracker: «Galp Power OPC» |
+| BAIXO | `GLPP` | 1649 sites, 2 grafias: Galp Power OPC (1556) / Galp Power (93) — canónico no tracker: «Galp Power OPC» |
 | BAIXO | `GOLD` | 11 sites, 2 grafias: Gold Energy (9) / Goldenergy (2) — canónico no tracker: «Gold Energy» |
 | BAIXO | `GREE` | 16 sites, 2 grafias: GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA (15) / Green Charge - Mobilidade Eletrica (1) — canónico no tracker: «GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA» |
 | BAIXO | `HEXA` | 38 sites, 2 grafias: HEXAGONAL OCEAN, LDA (36) / Hexagonal Ocean (2) — canónico no tracker: «HEXAGONAL OCEAN, LDA» |
 | BAIXO | `HIGH` | 39 sites, 2 grafias: HighGreenPower (24) / High Green Power, Unipessoal Lda. (15) — canónico no tracker: «HighGreenPower» |
 | BAIXO | `LOUL` | 33 sites, 2 grafias: Loulé Concelho Global, EM (28) / Loulé Concelho Global (5) — canónico no tracker: «Loulé Concelho Global, EM» |
-| BAIXO | `MLTR` | 108 sites, 2 grafias: Galp \| Mobiletric (105) / Mobiletric (3) |
-| BAIXO | `REPS` | 226 sites, 2 grafias: REPSOL Portuguesa Lda (196) / REPSOL PORTUGUESA LDA (30) — canónico no tracker: «REPSOL Portuguesa Lda» |
+| BAIXO | `MLTR` | 108 sites, 2 grafias: Galp \| Mobiletric (101) / Mobiletric (7) |
+| BAIXO | `REPS` | 229 sites, 2 grafias: REPSOL Portuguesa Lda (199) / REPSOL PORTUGUESA LDA (30) — canónico no tracker: «REPSOL Portuguesa Lda» |
 | BAIXO | `SEGM` | 73 sites, 3 grafias: SEGMA - Serviços de Engenharia Gestão e Manutenção Lda (59) / Segma (9) / SEGMA – Serviços de Engenharia Gestão e Manutenção Lda (5) — canónico no tracker: «SEGMA - Serviços de Engenharia Gestão e Manutenção Lda» |
 
 ### 13c. [BAIXO] NAP publica com o PartyCode em vez do PartyId (9)
 
 | severidade | identificador | evidência |
 |---|---|---|
-| BAIXO | `CEPS` | operator_id=«CEPS» é o party_code do CPO CPS («Cepsa Portuguesa Petroleos»), cujo PartyId é CPS; nome publicado «Moeve» (38 sites) |
-| BAIXO | `CEVE` | operator_id=«CEVE» é o party_code do CPO CEV («CEVE - Cooperativa Eléctrica do Vale D’Este C.R.L.»), cujo PartyId é CEV; nome publicado «CEVE» (4 sites) |
-| BAIXO | `CIRC` | operator_id=«CIRC» é o party_code do CPO CIR («Circuitos de Inovação»), cujo PartyId é CIR; nome publicado «Circuitos Energy Solutions, Lda.» (12 sites) |
-| BAIXO | `CONT` | operator_id=«CONT» é o party_code do CPO CNT («Continente Plug & Charge»), cujo PartyId é CNT; nome publicado «Modelo Continente Hipermercados, S.A.» (442 sites) |
-| BAIXO | `KLCS` | operator_id=«KLCS» é o party_code do CPO KLS («Kilometer Low Cost II Serviços, SA»), cujo PartyId é KLS; nome publicado «KLC» (89 sites) |
-| BAIXO | `MLTR` | operator_id=«MLTR» é o party_code do CPO MLT («Mobiletric, LDA»), cujo PartyId é MLT; nome publicado «Galp \| Mobiletric» (108 sites) |
-| BAIXO | `MOON` | operator_id=«MOON» é o party_code do CPO MOO («Siva - Sociedade de Importação de Veículos Automóveis / (sub-CEME da Iberdola)»), cujo PartyId é MOO; nome publicado «MOON» (26 sites) |
-| BAIXO | `REMO` | operator_id=«REMO» é o party_code do CPO REM («MOTA-ENGIL REMO CHARGING S.A»), cujo PartyId é REM; nome publicado «REMO» (16 sites) |
-| BAIXO | `ZUNP` | operator_id=«ZUNP» é o party_code do CPO ZUP («Zunder - Grupo Easycharger, SL»), cujo PartyId é ZUP; nome publicado «Zunder Portugal» (13 sites) |
+| BAIXO | `CEPS` | operator\_id=«CEPS» é o party\_code do CPO CPS («Cepsa Portuguesa Petroleos»), cujo PartyId é CPS; nome publicado «Moeve» (38 sites) |
+| BAIXO | `CEVE` | operator\_id=«CEVE» é o party\_code do CPO CEV («CEVE - Cooperativa Eléctrica do Vale D’Este C.R.L.»), cujo PartyId é CEV; nome publicado «CEVE» (4 sites) |
+| BAIXO | `CIRC` | operator\_id=«CIRC» é o party\_code do CPO CIR («Circuitos de Inovação»), cujo PartyId é CIR; nome publicado «Circuitos Energy Solutions, Lda.» (12 sites) |
+| BAIXO | `CONT` | operator\_id=«CONT» é o party\_code do CPO CNT («Continente Plug & Charge»), cujo PartyId é CNT; nome publicado «Modelo Continente Hipermercados, S.A.» (585 sites) |
+| BAIXO | `KLCS` | operator\_id=«KLCS» é o party\_code do CPO KLS («Kilometer Low Cost II Serviços, SA»), cujo PartyId é KLS; nome publicado «KLC» (91 sites) |
+| BAIXO | `MLTR` | operator\_id=«MLTR» é o party\_code do CPO MLT («Mobiletric, LDA»), cujo PartyId é MLT; nome publicado «Galp \| Mobiletric» (108 sites) |
+| BAIXO | `MOON` | operator\_id=«MOON» é o party\_code do CPO MOO («Siva - Sociedade de Importação de Veículos Automóveis / (sub-CEME da Iberdola)»), cujo PartyId é MOO; nome publicado «MOON» (26 sites) |
+| BAIXO | `REMO` | operator\_id=«REMO» é o party\_code do CPO REM («MOTA-ENGIL REMO CHARGING S.A»), cujo PartyId é REM; nome publicado «REMO» (16 sites) |
+| BAIXO | `ZUNP` | operator\_id=«ZUNP» é o party\_code do CPO ZUP («Zunder - Grupo Easycharger, SL»), cujo PartyId é ZUP; nome publicado «Zunder Portugal» (13 sites) |
 ## 14. Tensão DC declarada vs equipamento instalado (OSM + catálogo de modelos)
 
 Compara a tensão máxima que o NAP declara em cada tomada DC com o equipamento que lá está: a tensão da tomada no OpenStreetMap (muitas vezes lida na chapa pela comunidade) e a tensão nominal do modelo de carregador mapeado no OSM (`manufacturer` + `model`), segundo o catálogo "Modelos de Carregadores usados em Portugal" que o Alexandre Moleiro mantém (só nas fichas CCS). Só entra quando nada do equipamento confirma o NAP. A classe é a do filtro "Tensão DC" do site e do ohmigo: acima de 500 V um carro de 800 V carrega à potência máxima, até 500 V não. Tensões em falta ou acima de 1500 V estão no item 8.
 
-Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 locais DC com carregador mapeado no OSM, 1474 têm uma só tensão nominal segundo ele. Modelo da rede de 2026-12-07T06:05:35+00:00.
+Catálogo: 160 modelos (113 DC com tensão), sha256 `70e6b1fe0710`; dos 1749 locais DC com carregador mapeado no OSM, 1567 têm uma só tensão nominal segundo ele. Modelo da rede de 2026-12-14T06:06:00+00:00.
 
-### 14a. [ALTO] Classe de tensão errada para carros de 800 V (478 tomadas em 297 locais)
+### 14a. [ALTO] Classe de tensão errada para carros de 800 V (476 tomadas em 293 locais)
 
 | operador | locais | tomadas |
 |---|---:|---:|
-| Modelo Continente Hipermercados, S.A. | 85 | 169 |
-| (sem operador no NAP) | 31 | 61 |
+| Modelo Continente Hipermercados, S.A. | 115 | 229 |
 | Atlante | 27 | 40 |
 | REPSOL Portuguesa Lda | 29 | 35 |
-| Galp Power OPC | 27 | 32 |
-| EDP Comercial | 15 | 26 |
-| Powerdot, S.A | 8 | 13 |
+| Galp Power OPC | 26 | 30 |
+| EDP Comercial | 15 | 27 |
 | Helexia II Energy Services, Lda. | 6 | 11 |
+| Powerdot, S.A | 7 | 10 |
 | MOON | 7 | 10 |
-| Prio.E Mobility Solutions, Lda | 9 | 10 |
 | Telpark | 2 | 10 |
-| REPSOL PORTUGUESA LDA | 9 | 9 |
+| REPSOL PORTUGUESA LDA | 8 | 8 |
+| Prio.E Mobility Solutions, Lda | 6 | 8 |
 | EVIO - Electrical Mobility | 4 | 8 |
+| Atlante Infra Portugal, S.A | 5 | 8 |
 | Galpgeste | 6 | 7 |
-| Atlante Infra Portugal, S.A | 4 | 6 |
 | Moeve | 4 | 4 |
 | Iberdrola Clientes Portugal, Unipessoal, Lda | 3 | 3 |
 | EVCE POWER, LDA. / MOBISMART | 3 | 3 |
+| WOWPLUG | 2 | 3 |
 | Parinox Energia | 2 | 3 |
 | Mota-Engil Renewing | 2 | 2 |
 | Galp \| Mobiletric | 1 | 2 |
 | SodiBraga - Supermercados Lda | 2 | 2 |
 | Enable Mobility Solutions, S.A. | 1 | 2 |
+| Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda | 1 | 2 |
 | uCharge | 1 | 1 |
-| Circuitos Energy Solutions, Lda. | 1 | 1 |
 | EVpower, Charging Solutions Lda | 1 | 1 |
 | Atlante Infra Portugal S.A. | 1 | 1 |
 | Ezu Energia | 1 | 1 |
@@ -425,7 +428,15 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 
 | local | operador | tomadas | ficha | NAP | equipamento |
 |---|---|---|---|---:|---|
-| `CNT-0001PR0030` | Modelo Continente Hipermercados, S.A. | `0001PR0030.01`, `0001PR0030.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-0001PR0035` | Modelo Continente Hipermercados, S.A. | `0001PR0035.01`, `0001PR0035.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-0001PR0036` | Modelo Continente Hipermercados, S.A. | `0001PR0036.01`, `0001PR0036.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-0001PR0037` | Modelo Continente Hipermercados, S.A. | `0001PR0037.01`, `0001PR0037.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-0001PR0038` | Modelo Continente Hipermercados, S.A. | `0001PR0038.01`, `0001PR0038.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-0001PR0039` | Modelo Continente Hipermercados, S.A. | `0001PR0039.01`, `0001PR0039.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-0001PR0040` | Modelo Continente Hipermercados, S.A. | `0001PR0040.01`, `0001PR0040.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-0001PR0041` | Modelo Continente Hipermercados, S.A. | `0001PR0041.01`, `0001PR0041.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-0001PR0042` | Modelo Continente Hipermercados, S.A. | `0001PR0042.01`, `0001PR0042.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-0001PR0043` | Modelo Continente Hipermercados, S.A. | `0001PR0043.01`, `0001PR0043.02` | CCS | 500 V | OSM 1000 V |
 | `CNT-0002PR0021` | Modelo Continente Hipermercados, S.A. | `0002PR0021.01`, `0002PR0021.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0002PR0022` | Modelo Continente Hipermercados, S.A. | `0002PR0022.01`, `0002PR0022.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0002PR0023` | Modelo Continente Hipermercados, S.A. | `0002PR0023.01`, `0002PR0023.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
@@ -433,11 +444,17 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 | `CNT-0002PR0025` | Modelo Continente Hipermercados, S.A. | `0002PR0025.01`, `0002PR0025.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0002PR0026` | Modelo Continente Hipermercados, S.A. | `0002PR0026.01`, `0002PR0026.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0002PR0027` | Modelo Continente Hipermercados, S.A. | `0002PR0027.01`, `0002PR0027.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-0004PR0006` | Modelo Continente Hipermercados, S.A. | `0004PR0006.01`, `0004PR0006.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-0004PR0007` | Modelo Continente Hipermercados, S.A. | `0004PR0007.01`, `0004PR0007.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-0004PR0008` | Modelo Continente Hipermercados, S.A. | `0004PR0008.01`, `0004PR0008.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-0004PR0009` | Modelo Continente Hipermercados, S.A. | `0004PR0009.01`, `0004PR0009.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-0004PR0010` | Modelo Continente Hipermercados, S.A. | `0004PR0010.01`, `0004PR0010.02` | CCS | 500 V | OSM 1000 V |
 | `CNT-0203PR0004` | Modelo Continente Hipermercados, S.A. | `0203PR0004.01`, `0203PR0004.02` | CCS | 500 V | OSM 1000 V |
 | `CNT-0203PR0005` | Modelo Continente Hipermercados, S.A. | `0203PR0005.01`, `0203PR0005.02` | CCS | 500 V | OSM 1000 V |
 | `CNT-0204PR0004` | Modelo Continente Hipermercados, S.A. | `0204PR0004.01`, `0204PR0004.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0211PR0001` | Modelo Continente Hipermercados, S.A. | `0211PR0001.01`, `0211PR0001.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0215PR0004` | Modelo Continente Hipermercados, S.A. | `0215PR0004.01`, `0215PR0004.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-0217PR0005` | Modelo Continente Hipermercados, S.A. | `0217PR0005.01`, `0217PR0005.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0223PR0003` | Modelo Continente Hipermercados, S.A. | `0223PR0003.01`, `0223PR0003.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0230PR0002` | Modelo Continente Hipermercados, S.A. | `0230PR0002.01`, `0230PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0246PR0003` | Modelo Continente Hipermercados, S.A. | `0246PR0003.01`, `0246PR0003.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
@@ -445,6 +462,7 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 | `CNT-0256PR0002` | Modelo Continente Hipermercados, S.A. | `0256PR0002.01`, `0256PR0002.02` | CCS | 500 V | OSM 1000 V |
 | `CNT-0275PR0002` | Modelo Continente Hipermercados, S.A. | `0275PR0002.01` | CCS | 500 V | OSM 1000 V; Efacec QC60 (1000 V) |
 | `CNT-0280PR0001` | Modelo Continente Hipermercados, S.A. | `0280PR0001.01`, `0280PR0001.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-0289PR0002` | Modelo Continente Hipermercados, S.A. | `0289PR0002.01`, `0289PR0002.02` | CCS | 500 V | OSM 1000 V; Starcharge Athena (1000 V) |
 | `CNT-0291PR0002` | Modelo Continente Hipermercados, S.A. | `0291PR0002.01`, `0291PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0294PR0003` | Modelo Continente Hipermercados, S.A. | `0294PR0003.01`, `0294PR0003.02` | CCS | 500 V | OSM 1000 V |
 | `CNT-0297PR0002` | Modelo Continente Hipermercados, S.A. | `0297PR0002.01`, `0297PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
@@ -461,26 +479,35 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 | `CNT-0459PR0002` | Modelo Continente Hipermercados, S.A. | `0459PR0002.01`, `0459PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0460PR0002` | Modelo Continente Hipermercados, S.A. | `0460PR0002.01`, `0460PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0460PR0003` | Modelo Continente Hipermercados, S.A. | `0460PR0003.01`, `0460PR0003.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-0461PR0001` | Modelo Continente Hipermercados, S.A. | `0461PR0001.01`, `0461PR0001.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-0461PR0002` | Modelo Continente Hipermercados, S.A. | `0461PR0002.01`, `0461PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0464PR0001` | Modelo Continente Hipermercados, S.A. | `0464PR0001.01`, `0464PR0001.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0464PR0002` | Modelo Continente Hipermercados, S.A. | `0464PR0002.01`, `0464PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0468PR0001` | Modelo Continente Hipermercados, S.A. | `0468PR0001.01`, `0468PR0001.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0468PR0002` | Modelo Continente Hipermercados, S.A. | `0468PR0002.01`, `0468PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0468PR0003` | Modelo Continente Hipermercados, S.A. | `0468PR0003.01`, `0468PR0003.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0480PR0001` | Modelo Continente Hipermercados, S.A. | `0480PR0001.01`, `0480PR0001.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-0842PR0002` | Modelo Continente Hipermercados, S.A. | `0842PR0002.01`, `0842PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0867PR0002` | Modelo Continente Hipermercados, S.A. | `0867PR0002.01`, `0867PR0002.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-0930PR0001` | Modelo Continente Hipermercados, S.A. | `0930PR0001.01`, `0930PR0001.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0940PR0003` | Modelo Continente Hipermercados, S.A. | `0940PR0003.01`, `0940PR0003.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-0940PR0004` | Modelo Continente Hipermercados, S.A. | `0940PR0004.01`, `0940PR0004.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-1004PR0002` | Modelo Continente Hipermercados, S.A. | `1004PR0002.01`, `1004PR0002.02` | CCS | 500 V | OSM 1000 V; Starcharge Athena (1000 V) |
 | `CNT-1008PR0002` | Modelo Continente Hipermercados, S.A. | `1008PR0002.01`, `1008PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-1056PR0002` | Modelo Continente Hipermercados, S.A. | `1056PR0002.01`, `1056PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-1057PR0002` | Modelo Continente Hipermercados, S.A. | `1057PR0002.01`, `1057PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-1059PR0002` | Modelo Continente Hipermercados, S.A. | `1059PR0002.01`, `1059PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-1391PR0002` | Modelo Continente Hipermercados, S.A. | `1391PR0002.01`, `1391PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-1393PR0002` | Modelo Continente Hipermercados, S.A. | `1393PR0002.01`, `1393PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-1397PR0001` | Modelo Continente Hipermercados, S.A. | `1397PR0001.01`, `1397PR0001.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-1501PR0002` | Modelo Continente Hipermercados, S.A. | `1501PR0002.01`, `1501PR0002.02` | CCS | 500 V | OSM 1000 V; Starcharge Athena (1000 V) |
 | `CNT-1617PR0002` | Modelo Continente Hipermercados, S.A. | `1617PR0002.01`, `1617PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-1700PR0002` | Modelo Continente Hipermercados, S.A. | `1700PR0002.01`, `1700PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-1985PR0002` | Modelo Continente Hipermercados, S.A. | `1985PR0002.01`, `1985PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-2082PR0001` | Modelo Continente Hipermercados, S.A. | `2082PR0001.01`, `2082PR0001.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-2085PR0002` | Modelo Continente Hipermercados, S.A. | `2085PR0002.01`, `2085PR0002.02` | CCS | 500 V | OSM 1000 V |
 | `CNT-2086PR0002` | Modelo Continente Hipermercados, S.A. | `2086PR0002.01`, `2086PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-2087PR0002` | Modelo Continente Hipermercados, S.A. | `2087PR0002.01`, `2087PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-2393PR0002` | Modelo Continente Hipermercados, S.A. | `2393PR0002.01`, `2393PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-2402PR0001` | Modelo Continente Hipermercados, S.A. | `2402PR0001.01`, `2402PR0001.02` | CCS | 500 V | OSM 1000 V; Starcharge Athena (1000 V) |
 | `CNT-2409PR0002` | Modelo Continente Hipermercados, S.A. | `2409PR0002.01`, `2409PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
@@ -489,8 +516,13 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 | `CNT-2864PR0007` | Modelo Continente Hipermercados, S.A. | `2864PR0007.01`, `2864PR0007.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-2864PR0008` | Modelo Continente Hipermercados, S.A. | `2864PR0008.01`, `2864PR0008.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-2864PR0009` | Modelo Continente Hipermercados, S.A. | `2864PR0009.01`, `2864PR0009.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-3194PR0003` | Modelo Continente Hipermercados, S.A. | `3194PR0003.01`, `3194PR0003.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-3194PR0004` | Modelo Continente Hipermercados, S.A. | `3194PR0004.01`, `3194PR0004.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-3212PR0003` | Modelo Continente Hipermercados, S.A. | `3212PR0003.01`, `3212PR0003.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `CNT-3341PR0003` | Modelo Continente Hipermercados, S.A. | `3341PR0003.01`, `3341PR0003.02` | CCS | 500 V | OSM 1000 V |
 | `CNT-3386PR0002` | Modelo Continente Hipermercados, S.A. | `3386PR0002.01`, `3386PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-3589PR0002` | Modelo Continente Hipermercados, S.A. | `3589PR0002.01`, `3589PR0002.02` | CCS | 500 V | OSM 1000 V; Starcharge Athena (1000 V) |
+| `CNT-3589PR0004` | Modelo Continente Hipermercados, S.A. | `3589PR0004.01`, `3589PR0004.02` | CCS | 500 V | OSM 1000 V |
 | `CNT-3605PR0004` | Modelo Continente Hipermercados, S.A. | `3605PR0004.01`, `3605PR0004.02` | CCS | 500 V | OSM 1000 V |
 | `CNT-4290PR0002` | Modelo Continente Hipermercados, S.A. | `4290PR0002.01`, `4290PR0002.02` | CCS | 500 V | OSM 1000 V |
 | `CNT-4321PR0002` | Modelo Continente Hipermercados, S.A. | `4321PR0002.01`, `4321PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
@@ -499,6 +531,7 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 | `CNT-5750PR0001` | Modelo Continente Hipermercados, S.A. | `5750PR0001.01`, `5750PR0001.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-5750PR0002` | Modelo Continente Hipermercados, S.A. | `5750PR0002.01`, `5750PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-5766PR0002` | Modelo Continente Hipermercados, S.A. | `5766PR0002.01`, `5766PR0002.02` | CCS | 500 V | OSM 1000 V |
+| `CNT-5767PR0002` | Modelo Continente Hipermercados, S.A. | `5767PR0002.01`, `5767PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-6318PR0002` | Modelo Continente Hipermercados, S.A. | `6318PR0002.01`, `6318PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-7031PR0002` | Modelo Continente Hipermercados, S.A. | `7031PR0002.01`, `7031PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-7320PR0002` | Modelo Continente Hipermercados, S.A. | `7320PR0002.01`, `7320PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
@@ -510,37 +543,6 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 | `CNT-9622PR0002` | Modelo Continente Hipermercados, S.A. | `9622PR0002.01`, `9622PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-9665PR0001` | Modelo Continente Hipermercados, S.A. | `9665PR0001.01`, `9665PR0001.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `CNT-A0103PR0001` | Modelo Continente Hipermercados, S.A. | `A0103PR0001.01`, `A0103PR0001.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `CNT-0001PR0035` | (sem operador no NAP) | `0001PR0035.01`, `0001PR0035.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-0001PR0036` | (sem operador no NAP) | `0001PR0036.01`, `0001PR0036.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-0001PR0037` | (sem operador no NAP) | `0001PR0037.01`, `0001PR0037.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-0001PR0038` | (sem operador no NAP) | `0001PR0038.01`, `0001PR0038.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-0001PR0039` | (sem operador no NAP) | `0001PR0039.01`, `0001PR0039.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-0001PR0040` | (sem operador no NAP) | `0001PR0040.01`, `0001PR0040.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-0001PR0041` | (sem operador no NAP) | `0001PR0041.01`, `0001PR0041.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-0001PR0042` | (sem operador no NAP) | `0001PR0042.01`, `0001PR0042.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-0001PR0043` | (sem operador no NAP) | `0001PR0043.01`, `0001PR0043.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-0004PR0006` | (sem operador no NAP) | `0004PR0006.01`, `0004PR0006.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-0004PR0007` | (sem operador no NAP) | `0004PR0007.01`, `0004PR0007.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-0004PR0008` | (sem operador no NAP) | `0004PR0008.01`, `0004PR0008.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-0004PR0009` | (sem operador no NAP) | `0004PR0009.01`, `0004PR0009.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-0004PR0010` | (sem operador no NAP) | `0004PR0010.01`, `0004PR0010.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-0217PR0005` | (sem operador no NAP) | `0217PR0005.01`, `0217PR0005.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `CNT-0218PR0003` | (sem operador no NAP) | `0218PR0003.01` | CCS | 500 V | OSM 1000 V; Efacec QC120 (1000 V) |
-| `CNT-0289PR0002` | (sem operador no NAP) | `0289PR0002.01`, `0289PR0002.02` | CCS | 500 V | OSM 1000 V; Starcharge Athena (1000 V) |
-| `CNT-0461PR0001` | (sem operador no NAP) | `0461PR0001.01`, `0461PR0001.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `CNT-0461PR0002` | (sem operador no NAP) | `0461PR0002.01`, `0461PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `CNT-0842PR0002` | (sem operador no NAP) | `0842PR0002.01`, `0842PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `CNT-1057PR0002` | (sem operador no NAP) | `1057PR0002.01`, `1057PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `CNT-1391PR0002` | (sem operador no NAP) | `1391PR0002.01`, `1391PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `CNT-1393PR0002` | (sem operador no NAP) | `1393PR0002.01`, `1393PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `CNT-1501PR0002` | (sem operador no NAP) | `1501PR0002.01`, `1501PR0002.02` | CCS | 500 V | OSM 1000 V; Starcharge Athena (1000 V) |
-| `CNT-2087PR0002` | (sem operador no NAP) | `2087PR0002.01`, `2087PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `CNT-3194PR0003` | (sem operador no NAP) | `3194PR0003.01`, `3194PR0003.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `CNT-3194PR0004` | (sem operador no NAP) | `3194PR0004.01`, `3194PR0004.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `CNT-3212PR0003` | (sem operador no NAP) | `3212PR0003.01`, `3212PR0003.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `CNT-3341PR0003` | (sem operador no NAP) | `3341PR0003.01`, `3341PR0003.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-3589PR0004` | (sem operador no NAP) | `3589PR0004.01`, `3589PR0004.02` | CCS | 500 V | OSM 1000 V |
-| `CNT-5767PR0002` | (sem operador no NAP) | `5767PR0002.01`, `5767PR0002.02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `ATL-ALM-00092` | Atlante | `ALM-00092-01`, `ALM-00092-02` | CCS | 400 V | OSM 1000 V |
 | `ATL-AMD-00095` | Atlante | `AMD-00095-02` | CCS | 750 V | OSM 500 V |
 | `ATL-AMD-00095` | Atlante | `AMD-00095-01` | CHADEMO | 750 V | OSM 500 V |
@@ -548,10 +550,10 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 | `ATL-AMD-00096` | Atlante | `AMD-00096-01` | CHADEMO | 750 V | OSM 500 V |
 | `ATL-ARC-00006` | Atlante | `ARC-00006-02` | CCS | 750 V | OSM 500 V; Volt-E ST36STAT (500 V) |
 | `ATL-ARC-00006` | Atlante | `ARC-00006-01` | CHADEMO | 750 V | OSM 500 V |
-| `ATL-BGC-00028` | Atlante | `BGC-00028-01`, `BGC-00028-02` | CCS | 400 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
-| `ATL-BNV-00008` | Atlante | `BNV-00008-02` | CCS | 750 V | OSM 500 V |
+| `ATL-BNV-00008` | Atlante | `BNV-00008-02` | CCS | 750 V | OSM 500 V; Volt-E ST36STAT (500 V) |
 | `ATL-BNV-00008` | Atlante | `BNV-00008-01` | CHADEMO | 750 V | OSM 500 V |
 | `ATL-BTL-00006` | Atlante | `BTL-00006-02` | CCS | 400 V | OSM 1000 V |
+| `ATL-CSC-00280` | Atlante | `CSC-00280-01`, `CSC-00280-02` | CCS | 400 V | OSM 1000 V |
 | `ATL-FAR-00098` | Atlante | `FAR-00098-01`, `FAR-00098-02` | CCS | 400 V | OSM 1000 V |
 | `ATL-FAR-00099` | Atlante | `FAR-00099-01`, `FAR-00099-02` | CCS | 400 V | OSM 1000 V |
 | `ATL-GMR-00116` | Atlante | `GMR-00116-02` | CCS | 800 V | OSM 500 V |
@@ -559,11 +561,11 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 | `ATL-LLE-00169` | Atlante | `LLE-00169-02` | CCS | 400 V | OSM 1000 V |
 | `ATL-LLE-00171` | Atlante | `LLE-00171-02` | CCS | 400 V | OSM 1000 V |
 | `ATL-LLE-00175` | Atlante | `LLE-00175-02` | CCS | 500 V | OSM 1000 V |
-| `ATL-LNH-00041` | Atlante | `LNH-00041-01`, `LNH-00041-02` | CCS | 400 V | OSM 1000 V |
+| `ATL-LNH-00041` | Atlante | `LNH-00041-01`, `LNH-00041-02` | CCS | 400 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
 | `ATL-LSB-01000` | Atlante | `LSB-01000-01` | CCS | 300 V | OSM 1000 V |
 | `ATL-LSB-01233` | Atlante | `LSB-01233-01`, `LSB-01233-02` | CCS | 400 V | OSM 1000 V |
-| `ATL-MAI-00046` | Atlante | `MAI-00046-02` | CCS | 920 V | OSM 500 V |
-| `ATL-MFR-00034` | Atlante | `MFR-00034-02` | CCS | 400 V | OSM 1000 V |
+| `ATL-MAI-00046` | Atlante | `MAI-00046-02` | CCS | 920 V | OSM 500 V; Volt-E ST36STAT (500 V) |
+| `ATL-MFR-00034` | Atlante | `MFR-00034-02` | CCS | 400 V | OSM 1000 V; Hellonext H2 60 (1000 V) |
 | `ATL-NZR-00045` | Atlante | `NZR-00045-01` | CCS | 400 V | OSM 1000 V |
 | `ATL-OER-00192` | Atlante | `OER-00192-02` | CCS | 750 V | OSM 500 V |
 | `ATL-PTG-00021` | Atlante | `PTG-00021-02` | CCS | 750 V | OSM 500 V; Volt-E ST36STAT (500 V) |
@@ -621,8 +623,6 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 | `GLP-LRA-00136` | Galp Power OPC | `LRA-00136-01` | CCS | 400 V | OSM 1000 V |
 | `GLP-LRA-00137` | Galp Power OPC | `LRA-00137-01` | CCS | 400 V | OSM 1000 V |
 | `GLP-MTS-00074` | Galp Power OPC | `MTS-00074-01` | CCS | 500 V | OSM 1000 V; Hellonext H2 60 (1000 V) |
-| `GLP-OBR-00011` | Galp Power OPC | `OBR-00011-02` | CCS | 800 V | OSM 500 V; Volt-E ST36STAT (500 V) |
-| `GLP-OBR-00011` | Galp Power OPC | `OBR-00011-01` | CHADEMO | 800 V | OSM 500 V |
 | `GLP-PLM-00014` | Galp Power OPC | `PLM-00014-01` | CHADEMO | 550 V | OSM 500 V |
 | `GLP-STS-00014` | Galp Power OPC | `STS-00014-01`, `STS-00014-02` | CCS | 500 V | OSM 1000 V |
 | `GLP-SXL-00024` | Galp Power OPC | `SXL-00024-01`, `SXL-00024-02` | CCS | 500 V | OSM 1000 V |
@@ -641,24 +641,23 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 | `EDP-MGR-00027` | EDP Comercial | `PT-EDP-EMGR-00027-1`, `PT-EDP-EMGR-00027-2` | CCS | 500 V | OSM 1000 V; Efacec QC60 (1000 V) |
 | `EDP-ORM-00017` | EDP Comercial | `PT-EDP-EORM-00017-1`, `PT-EDP-EORM-00017-2` | CCS | 500 V | OSM 1000 V; Starcharge Titan V3 (1000 V) |
 | `EDP-SNT-00227` | EDP Comercial | `PT-EDP-ESNT-00227-1`, `PT-EDP-ESNT-00227-2` | CCS | 500 V | OSM 1000 V |
-| `EDP-SNT-00231` | EDP Comercial | `PT-EDP-ESNT-00231-2` | CCS | 500 V | OSM 1000 V |
+| `EDP-SNT-00231` | EDP Comercial | `PT-EDP-ESNT-00231-1`, `PT-EDP-ESNT-00231-2` | CCS | 500 V | OSM 1000 V |
 | `EDP-TVR-00034` | EDP Comercial | `PT-EDP-ETVR-00034-1`, `PT-EDP-ETVR-00034-2` | CCS | 500 V | OSM 1000 V; Starcharge Jupiter V3 (1000 V) |
 | `EDP-VND-00008` | EDP Comercial | `PT-EDP-EVND-00008-2` | CCS | 500 V | OSM 1000 V |
 | `EDP-VRL-00013` | EDP Comercial | `PT-EDP-EVRL-00013-1`, `PT-EDP-EVRL-00013-2` | CCS | 500 V | OSM 1000 V; Starcharge Titan V3 (1000 V) |
-| `HRZ-ABF-00055` | Powerdot, S.A | `ABF-00055-04`, `ABF-00055-05` | CCS | 500 V | OSM 1000 V |
-| `HRZ-CHV-00011` | Powerdot, S.A | `CHV-00011-02` | CCS | 500 V | OSM 1000 V |
-| `HRZ-LRA-00061` | Powerdot, S.A | `LRA-00061-03` | CCS | 1000 V | OSM 500 V |
-| `HRZ-MTS-00109` | Powerdot, S.A | `MTS-00109-01`, `MTS-00109-03` | CCS | 1000 V | OSM 500 V |
-| `HRZ-PBL-00017` | Powerdot, S.A | `PBL-00017-01`, `PBL-00017-03` | CCS | 920 V | OSM 500 V |
-| `HRZ-SNS-00009` | Powerdot, S.A | `SNS-00009-03` | CCS | 800 V | OSM 500 V |
-| `HRZ-SNS-00011` | Powerdot, S.A | `SNS-00011-01` | CCS | 500 V | OSM 1000 V; Delta Slim 100 (1000 V) |
-| `HRZ-VNG-00128` | Powerdot, S.A | `VNG-00128-02`, `VNG-00128-04`, `VNG-00128-05` | CCS | 1000 V | OSM 500 V |
 | `HLX-BRG-00145` | Helexia II Energy Services, Lda. | `BRG-00145-01`, `BRG-00145-02`, `BRG-00145-03`, `BRG-00145-04` | CCS | 400 V | OSM 1000 V; i-charging blueberry CLUSTER + i-charging blueberry PLUS (1000 V) |
 | `HLX-CBC-00018` | Helexia II Energy Services, Lda. | `CBC-00018-01`, `CBC-00018-02` | CCS | 400 V | OSM 1000 V; i-charging blueberry Fusion (1000 V) |
 | `HLX-CBR-00110` | Helexia II Energy Services, Lda. | `CBR-00110-02` | CCS | 400 V | OSM 1000 V |
 | `HLX-OBD-00013` | Helexia II Energy Services, Lda. | `OBD-00013-02` | CCS | 500 V | OSM 1000 V; i-charging blueberry PLUS (1000 V) |
 | `HLX-OBD-00016` | Helexia II Energy Services, Lda. | `OBD-00016-02` | CCS | 500 V | OSM 1000 V; i-charging blueberry Fusion (1000 V) |
 | `HLX-PRD-00034` | Helexia II Energy Services, Lda. | `PRD-00034-01`, `PRD-00034-02` | CCS | 400 V | OSM 1000 V; i-charging blueberry Fusion (1000 V) |
+| `HRZ-ABF-00055` | Powerdot, S.A | `ABF-00055-02` | CCS | 900 V | OSM 500 V |
+| `HRZ-CHV-00011` | Powerdot, S.A | `CHV-00011-02` | CCS | 500 V | OSM 1000 V |
+| `HRZ-LRA-00061` | Powerdot, S.A | `LRA-00061-03` | CCS | 1000 V | OSM 500 V |
+| `HRZ-MTS-00109` | Powerdot, S.A | `MTS-00109-01`, `MTS-00109-03` | CCS | 1000 V | OSM 500 V |
+| `HRZ-SNS-00009` | Powerdot, S.A | `SNS-00009-03` | CCS | 800 V | OSM 500 V |
+| `HRZ-SNS-00011` | Powerdot, S.A | `SNS-00011-01` | CCS | 500 V | OSM 1000 V; Delta Slim 100 (1000 V) |
+| `HRZ-VNG-00128` | Powerdot, S.A | `VNG-00128-02`, `VNG-00128-04`, `VNG-00128-05` | CCS | 1000 V | OSM 500 V |
 | `MOO-CBR-00053` | MOON | `CBR-00053-01`, `CBR-00053-02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_150 (1000 V) |
 | `MOO-CTB-00073` | MOON | `CTB-00073-01`, `CTB-00073-02` | CCS | 400 V | OSM 1000 V |
 | `MOO-EVR-00022` | MOON | `EVR-00022-01`, `EVR-00022-02` | CCS | 500 V | OSM 1000 V |
@@ -666,41 +665,39 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 | `MOO-MOBI-PRT-00089` | MOON | `MOBI-PRT-00089-01` | CCS | 400 V | OSM 1000 V; Alpitronic HYC_150 (1000 V) |
 | `MOO-PRT-00160` | MOON | `PRT-00160-01` | CCS | 500 V | OSM 1000 V |
 | `MOO-STC-00007` | MOON | `STC-00007-1` | CCS | 500 V | OSM 1000 V |
-| `PRI-CBR-00080` | Prio.E Mobility Solutions, Lda | `CBR-00080-02` | CCS | 500 V | OSM 1000 V |
-| `PRI-CRS-00004` | Prio.E Mobility Solutions, Lda | `CRS-00004-02` | CCS | 500 V | OSM 1000 V |
-| `PRI-GRD-00027` | Prio.E Mobility Solutions, Lda | `GRD-00027-02` | CCS | 500 V | OSM 1000 V |
-| `PRI-MGR-00009` | Prio.E Mobility Solutions, Lda | `MGR-00009-01` | CCS | 500 V | OSM 1000 V |
-| `PRI-RMR-00002` | Prio.E Mobility Solutions, Lda | `RMR-00002-02` | CCS | 500 V | OSM 1000 V |
-| `PRI-SAT-00002` | Prio.E Mobility Solutions, Lda | `SAT-00002-02` | CCS | 750 V | OSM 500 V; Volt-E ST36STAT (500 V) |
-| `PRI-SAT-00002` | Prio.E Mobility Solutions, Lda | `SAT-00002-01` | CHADEMO | 750 V | OSM 500 V |
-| `PRI-TND-00007` | Prio.E Mobility Solutions, Lda | `TND-00007-02` | CCS | 500 V | OSM 1000 V |
-| `PRI-VNF-00026` | Prio.E Mobility Solutions, Lda | `VNF-00026-02` | CCS | 500 V | OSM 1000 V |
-| `PRI-VNP-00002` | Prio.E Mobility Solutions, Lda | `VNP-00002-01` | CHADEMO | 750 V | OSM 500 V |
 | `EPK-AVR-00111` | Telpark | `4BEA03A0-2E2D-478C-803E-A9DC57426666`, `83CF5F97-F4A1-4FAD-AC09-8E374B559F3A` | CCS | 400 V | OSM 1000 V; Power Electronics NB 60 (1000 V) |
 | `EPK-LSB-01482` | Telpark | `38B59398-023C-4D04-B5CC-3F1F7BC6D5D2`, `E38DE958-887D-4961-B903-14366B95607F`, `BC3A73AD-65C6-4C53-AB92-B223254FF1F4`, `9DB3D8F0-76BF-4385-8D00-BC63F7BED40B`, `5EBE8A0A-BC75-4C9B-900D-08387AEE9892`, `08930350-7946-4048-AD20-A5C5770681FE`, `BBDEEE91-B585-47C7-BF34-BED48982EA9A`, `D9196257-78DA-4AE1-BA8B-6A03A6C67174` | CCS | 400 V | OSM 1000 V; Alpitronic HYC_300 + Power Electronics NBw30 (1000 V) |
 | `REP-ALD-00012` | REPSOL PORTUGUESA LDA | `ALD-00012-02` | CCS | 750 V | OSM 500 V; Volt-E ST36STAT (500 V) |
 | `REP-AVR-00046` | REPSOL PORTUGUESA LDA | `AVR-00046-02` | CCS | 750 V | OSM 500 V; Volt-E ST36STAT (500 V) |
 | `REP-BRG-00118` | REPSOL PORTUGUESA LDA | `BRG-00118-02` | CCS | 750 V | OSM 500 V; Volt-E ST36STAT (500 V) |
 | `REP-GRD-00019` | REPSOL PORTUGUESA LDA | `GRD-00019-02` | CCS | 750 V | OSM 500 V; Volt-E ST36STAT (500 V) |
-| `REP-LRA-00182` | REPSOL PORTUGUESA LDA | `LRA-00182-02` | CCS | 750 V | OSM 500 V; Volt-E ST36STAT (500 V) |
 | `REP-ODV-00012` | REPSOL PORTUGUESA LDA | `ODV-00012-02` | CCS | 750 V | OSM 500 V; Volt-E ST30STAT (500 V) |
 | `REP-PRT-00333` | REPSOL PORTUGUESA LDA | `PRT-00333-02` | CCS | 400 V | OSM 1000 V; Hellonext H2 120 (1000 V) |
 | `REP-TNV-00008` | REPSOL PORTUGUESA LDA | `TNV-00008-02` | CCS | 750 V | OSM 500 V; Volt-E ST30STAT (500 V) |
 | `REP-VRL-00066` | REPSOL PORTUGUESA LDA | `VRL-00066-01` | CCS | 400 V | OSM 1000 V; Hellonext H2 60 (1000 V) |
+| `PRI-CBR-00107` | Prio.E Mobility Solutions, Lda | `CBR-00107-02` | CCS | 500 V | OSM 1000 V; Hellonext H2 60 (1000 V) |
+| `PRI-GRD-00027` | Prio.E Mobility Solutions, Lda | `GRD-00027-02` | CCS | 500 V | OSM 1000 V |
+| `PRI-RMR-00002` | Prio.E Mobility Solutions, Lda | `RMR-00002-02` | CCS | 500 V | OSM 1000 V |
+| `PRI-SAT-00002` | Prio.E Mobility Solutions, Lda | `SAT-00002-02` | CCS | 750 V | OSM 500 V; Volt-E ST36STAT (500 V) |
+| `PRI-SAT-00002` | Prio.E Mobility Solutions, Lda | `SAT-00002-01` | CHADEMO | 750 V | OSM 500 V |
+| `PRI-VNF-00026` | Prio.E Mobility Solutions, Lda | `VNF-00026-02` | CCS | 500 V | OSM 1000 V |
+| `PRI-VNP-00002` | Prio.E Mobility Solutions, Lda | `VNP-00002-02` | CCS | 750 V | OSM 500 V; Volt-E ST36STAT (500 V) |
+| `PRI-VNP-00002` | Prio.E Mobility Solutions, Lda | `VNP-00002-01` | CHADEMO | 750 V | OSM 500 V |
 | `EVI-CBC-00011` | EVIO - Electrical Mobility | `CBC-00011-01`, `CBC-00011-02` | CCS | 480 V | OSM 1000 V; Hellonext H2 120 (1000 V) |
 | `EVI-FAR-00073` | EVIO - Electrical Mobility | `FAR-00073-01`, `FAR-00073-02` | CCS | 480 V | OSM 1000 V; Hellonext H2 120 (1000 V) |
 | `EVI-SNT-00153` | EVIO - Electrical Mobility | `SNT-00153-01`, `SNT-00153-02` | CCS | 480 V | OSM 1000 V; Hellonext H2 120 (1000 V) |
 | `EVI-TNV-00026` | EVIO - Electrical Mobility | `TNV-00026-01`, `TNV-00026-02` | CCS | 480 V | OSM 1000 V |
+| `ATL-CSC-00279` | Atlante Infra Portugal, S.A | `CSC-00279-01`, `CSC-00279-02` | CCS | 400 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `ATL-ESP-00014` | Atlante Infra Portugal, S.A | `ESP-00014-01`, `ESP-00014-02` | CCS | 400 V | OSM 1000 V |
+| `ATL-PRT-00295` | Atlante Infra Portugal, S.A | `PRT-00295-01`, `PRT-00295-02` | CCS | 400 V | OSM 1000 V; Alpitronic HYC_50 (1000 V) |
+| `ATL-VIS-00089` | Atlante Infra Portugal, S.A | `VIS-00089-02` | CCS | 400 V | OSM 1000 V |
+| `ATL-VIS-00090` | Atlante Infra Portugal, S.A | `VIS-00090-02` | CCS | 400 V | OSM 1000 V |
 | `GLG-AVR-00039` | Galpgeste | `AVR-00039-01` | CCS | 500 V | OSM 1000 V; Hellonext H2 120 (1000 V) |
 | `GLG-AVR-00040` | Galpgeste | `AVR-00040-01` | CCS | 500 V | OSM 1000 V; Hellonext H2 120 (1000 V) |
 | `GLG-MTS-00093` | Galpgeste | `MTS-00093-01` | CCS | 500 V | OSM 1000 V |
 | `GLG-VCD-00016` | Galpgeste | `VCD-00016-01`, `VCD-00016-02` | CCS | 500 V | OSM 1000 V |
 | `GLG-VCT-00029` | Galpgeste | `VCT-00029-01` | CCS | 500 V | OSM 1000 V; Hellonext H2 120 (1000 V) |
 | `GLG-VCT-00030` | Galpgeste | `VCT-00030-01` | CCS | 500 V | OSM 1000 V |
-| `ATL-ESP-00014` | Atlante Infra Portugal, S.A | `ESP-00014-01`, `ESP-00014-02` | CCS | 400 V | OSM 1000 V |
-| `ATL-PRT-00295` | Atlante Infra Portugal, S.A | `PRT-00295-01`, `PRT-00295-02` | CCS | 400 V | OSM 1000 V |
-| `ATL-VIS-00089` | Atlante Infra Portugal, S.A | `VIS-00089-02` | CCS | 400 V | OSM 1000 V |
-| `ATL-VIS-00090` | Atlante Infra Portugal, S.A | `VIS-00090-02` | CCS | 400 V | OSM 1000 V |
 | `CPS-LSB-01325` | Moeve | `LSB-01325-01` | CCS | 375 V | OSM 1000 V; Alpitronic HYC_150 (1000 V) |
 | `CPS-MTJ-00139` | Moeve | `MTJ-00139-01` | CCS | 400 V | OSM 1000 V; Alpitronic HYC_300 (1000 V) |
 | `CPS-TVD-00096` | Moeve | `TVD-00096-01` | CCS | 375 V | OSM 1000 V; Alpitronic HYC_150 (1000 V) |
@@ -711,6 +708,8 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 | `EVC-AVV-00003` | EVCE POWER, LDA. / MOBISMART | `AVV-00003-01` | CCS | 500 V | OSM 1000 V; i-charging blueberry (1000 V) |
 | `EVC-ORM-00014` | EVCE POWER, LDA. / MOBISMART | `ORM-00014-01` | CCS | 400 V | OSM 1000 V; i-charging blueberry (1000 V) |
 | `EVC-ORM-00015` | EVCE POWER, LDA. / MOBISMART | `ORM-00015-01` | CCS | 400 V | OSM 1000 V; i-charging blueberry (1000 V) |
+| `TRK-SJM-00035` | WOWPLUG | `SJM-00035-03` | CCS | 400 V | OSM 1000 V; Hellonext H2 60 (1000 V) |
+| `TRK-VNT-00006` | WOWPLUG | `VNT-00006-01`, `VNT-00006-02` | CCS | 400 V | OSM 1000 V |
 | `PAR-AGD-00044` | Parinox Energia | `AGD-00044-01`, `AGD-00044-02` | CCS | 300 V | OSM 1000 V; Beny BBDC60-D (1000 V) |
 | `PAR-VFX-00165` | Parinox Energia | `VFX-00165-01` | CCS | 400 V | OSM 1000 V; Beny BBDC30 (1000 V) |
 | `MOT-MTJ-00008` | Mota-Engil Renewing | `MTJ-00008-01` | CCS | 500 V | OSM 1000 V; ABB Terra DC Wallbox (1000 V) |
@@ -720,8 +719,8 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 | `SDB-BRG-00081` | SodiBraga - Supermercados Lda | `BRG-00081-02` | CCS | 500 V | OSM 1000 V |
 | `SDB-BRG-00083` | SodiBraga - Supermercados Lda | `BRG-00083-02` | CCS | 500 V | OSM 1000 V |
 | `ENB-FIG-00042` | Enable Mobility Solutions, S.A. | `FIG-00042-01`, `FIG-00042-02` | CCS | 500 V | OSM 1000 V |
+| `ECI-ORM-00046` | Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda | `ORM-00046-01`, `ORM-00046-02` | CCS | 400 V | OSM 1000 V |
 | `LOG-CSC-00125` | uCharge | `CSC-00125-01` | CCS | 500 V | OSM 1000 V |
-| `CIR-PRD-00007` | Circuitos Energy Solutions, Lda. | `PRD-00007-01` | CCS | 920 V | OSM 500 V |
 | `EVP-MFR-00025` | EVpower, Charging Solutions Lda | `MFR-00025-01` | CCS | 500 V | OSM 1000 V |
 | `ATL-LSB-00651` | Atlante Infra Portugal S.A. | `LSB-00651-01` | CCS | 750 V | OSM 500 V |
 | `EZU-MLD-00013` | Ezu Energia | `MLD-00013-02` | CCS | 500 V | OSM 1000 V |
@@ -731,7 +730,7 @@ Catálogo: 157 modelos (113 DC com tensão), sha256 `d2955d985840`; dos 1641 loc
 | `REM-BCL-00050` | REMO | `BCL-00050-02` | CCS | 500 V | OSM 1000 V; Alpitronic HYC_150 (1000 V) |
 | `DTE-BMT-00008` | DTE, Instalacoes Especiais | `BMT-00008-01` | CHADEMO | 600 V | OSM 500 V |
 
-### 14b. [BAIXO] Mesma classe, tensão diferente da da tomada no OSM (2456 tomadas em 1226 locais)
+### 14b. [BAIXO] Mesma classe, tensão diferente da da tomada no OSM (2439 tomadas em 1217 locais)
 
 Por operador e padrão (o valor do NAP e o da tomada no OSM); a lista por tomada fica em `data/hardware_findings.csv`.
 
@@ -739,56 +738,54 @@ Por operador e padrão (o valor do NAP e o da tomada no OSM); a lista por tomada
 |---|---:|---:|---:|---:|---|
 | Galp Power OPC | 950 V | 1000 V | 463 | 240 | `GLP-ABF-00061`, `GLP-ABF-00164`, `GLP-ABT-00012` |
 | Galp Power OPC | 400 V | 500 V | 63 | 58 | `GLP-ACB-00038`, `GLP-ACB-00039`, `GLP-ACN-00012` |
-| Galp Power OPC | 550 V | 1000 V | 25 | 13 | `GLP-ARV-00009`, `GLP-EPS-00020`, `GLP-EPS-00023` |
+| Galp Power OPC | 550 V | 1000 V | 27 | 14 | `GLP-ARV-00009`, `GLP-EPS-00020`, `GLP-EPS-00023` |
 | Galp Power OPC | 900 V | 1000 V | 8 | 4 | `GLP-GMR-00113`, `GLP-MMN-00014`, `GLP-PNF-00028` |
 | Galp Power OPC | 920 V | 1000 V | 5 | 4 | `GLP-LRA-00134`, `GLP-OER-00082`, `GLP-OER-00085` |
-| Atlante | 400 V | 500 V | 482 | 253 | `ATL-ABF-00109`, `ATL-ABT-00030`, `ATL-ACB-00015` |
+| Atlante | 400 V | 500 V | 460 | 242 | `ATL-ABF-00109`, `ATL-ACB-00015`, `ATL-ACH-00026` |
 | Atlante | 800 V | 1000 V | 8 | 5 | `ATL-BRR-00131`, `ATL-LLE-00177`, `ATL-LLE-00178` |
 | Atlante | 600 V | 1000 V | 4 | 2 | `ATL-BGC-00017`, `ATL-BGC-00018` |
 | Atlante | 750 V | 1000 V | 2 | 2 | `ATL-TRF-00016`, `ATL-VNF-00041` |
 | Atlante | 920 V | 1000 V | 1 | 1 | `ATL-ALQ-00017` |
 | Powerdot, S.A | 800 V | 1000 V | 160 | 66 | `HRZ-ACB-00041`, `HRZ-ASL-00037`, `HRZ-CSC-00581` |
-| Powerdot, S.A | 920 V | 1000 V | 100 | 57 | `HRZ-ALD-00004`, `HRZ-ALD-00017`, `HRZ-ALQ-00014` |
+| Powerdot, S.A | 920 V | 1000 V | 104 | 59 | `HRZ-ALD-00004`, `HRZ-ALD-00017`, `HRZ-ALQ-00014` |
 | Powerdot, S.A | 400 V | 500 V | 30 | 30 | `HRZ-ACB-00021`, `HRZ-AVR-00070`, `HRZ-AVR-00071` |
 | Powerdot, S.A | 950 V | 1000 V | 4 | 2 | `HRZ-CLD-00021`, `HRZ-SXL-00019` |
-| Powerdot, S.A | 900 V | 1000 V | 2 | 2 | `HRZ-ABF-00055`, `HRZ-CTB-00030` |
 | Powerdot, S.A | 925 V | 1000 V | 2 | 1 | `HRZ-VNG-00094` |
 | Powerdot, S.A | 750 V | 1000 V | 1 | 1 | `HRZ-BCL-00020` |
-| REPSOL Portuguesa Lda | 400 V | 500 V | 255 | 141 | `REP-ABT-00036`, `REP-ACH-00008`, `REP-ALM-00042` |
-| REPSOL Portuguesa Lda | 800 V | 1000 V | 30 | 18 | `REP-CBR-00150`, `REP-FAR-00086`, `REP-FAR-00087` |
+| Powerdot, S.A | 900 V | 1000 V | 1 | 1 | `HRZ-CTB-00030` |
+| REPSOL Portuguesa Lda | 400 V | 500 V | 253 | 140 | `REP-ABT-00036`, `REP-ACH-00008`, `REP-ALM-00042` |
+| REPSOL Portuguesa Lda | 800 V | 1000 V | 35 | 21 | `REP-CBR-00150`, `REP-FAR-00086`, `REP-FAR-00087` |
 | Tesla | 470 V | 500 V | 176 | 7 | `TSL-24a78962-ea22-4aa2-ad71-7413f8a68166`, `TSL-381a4acf-82a3-4799-bd23-291aa7c319a6`, `TSL-85086418-c731-4784-86cc-e0d004445db5` |
 | Tesla | 464 V | 500 V | 2 | 1 | `TSL-fff4f058-9075-4833-96f5-e021cb263344` |
-| Prio.E Mobility Solutions, Lda | 950 V | 1000 V | 101 | 59 | `PRI-ALD-00007`, `PRI-AMT-00037`, `PRI-ARL-00004` |
+| Prio.E Mobility Solutions, Lda | 950 V | 1000 V | 104 | 62 | `PRI-ALD-00007`, `PRI-AMT-00037`, `PRI-ARL-00004` |
 | Prio.E Mobility Solutions, Lda | 920 V | 1000 V | 30 | 17 | `PRI-ACB-00032`, `PRI-CBR-00061`, `PRI-CBR-00062` |
 | Prio.E Mobility Solutions, Lda | 450 V | 500 V | 4 | 2 | `PRI-LLE-00193`, `PRI-TRF-00017` |
-| Prio.E Mobility Solutions, Lda | 750 V | 1000 V | 1 | 1 | `PRI-VNP-00002` |
-| IONITY GmbH | 920 V | 1000 V | 106 | 20 | `IOY-ABF-00168`, `IOY-ABT-00039`, `IOY-ADV-00017` |
+| IONITY GmbH | 920 V | 1000 V | 112 | 20 | `IOY-ABF-00168`, `IOY-ABT-00039`, `IOY-ADV-00017` |
+| Atlante Infra Portugal, S.A | 400 V | 500 V | 82 | 42 | `ATL-AJT-00011`, `ATL-ARV-00013`, `ATL-BCL-00046` |
+| Atlante Infra Portugal, S.A | 600 V | 1000 V | 4 | 2 | `ATL-TND-00011`, `ATL-TND-00012` |
 | Galpgeste | 950 V | 1000 V | 67 | 36 | `GLG-ACH-00010`, `GLG-AVR-00039`, `GLG-AVR-00040` |
 | Galpgeste | 400 V | 500 V | 4 | 4 | `GLG-CLB-00001`, `GLG-CLB-00002`, `GLG-GRD-00007` |
 | Galpgeste | 550 V | 1000 V | 4 | 2 | `GLG-MGL-00006`, `GLG-VNF-00035` |
 | Galpgeste | 800 V | 1000 V | 2 | 1 | `GLG-VIS-00059` |
 | Galpgeste | 900 V | 1000 V | 2 | 1 | `GLG-ACB-00009` |
-| Atlante Infra Portugal, S.A | 400 V | 500 V | 74 | 38 | `ATL-AJT-00011`, `ATL-ARV-00013`, `ATL-BCL-00046` |
-| Atlante Infra Portugal, S.A | 600 V | 1000 V | 4 | 2 | `ATL-TND-00011`, `ATL-TND-00012` |
 | DTE, Instalacoes Especiais | 950 V | 1000 V | 45 | 39 | `DTE-CVL-00020`, `DTE-CVL-00021`, `DTE-CVL-00022` |
 | Mota-Engil Renewing | 950 V | 1000 V | 19 | 10 | `MOT-EVR-00059`, `MOT-LLE-00217`, `MOT-LLE-00218` |
 | Mota-Engil Renewing | 920 V | 1000 V | 7 | 6 | `MOT-ALM-00150`, `MOT-CBR-00044`, `MOT-FAR-00012` |
-| Helexia II Energy Services, Lda. | 400 V | 500 V | 10 | 6 | `HLX-ABF-00086`, `HLX-FNC-00045`, `HLX-LRA-00096` |
 | Helexia II Energy Services, Lda. | 950 V | 1000 V | 8 | 4 | `HLX-LSB-00705`, `HLX-PPS-00002`, `HLX-SEI-00009` |
+| Helexia II Energy Services, Lda. | 400 V | 500 V | 6 | 5 | `HLX-ABF-00086`, `HLX-FNC-00045`, `HLX-MTS-00135` |
 | Helexia II Energy Services, Lda. | 920 V | 1000 V | 5 | 5 | `HLX-LSB-00708`, `HLX-PRT-00257`, `HLX-STR-00046` |
-| Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda | 920 V | 1000 V | 9 | 5 | `ECI-ACN-00013`, `ECI-CLD-00025`, `ECI-MTS-00045` |
-| Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda | 750 V | 1000 V | 8 | 4 | `ECI-PVZ-00030`, `ECI-PVZ-00031`, `ECI-PVZ-00032` |
-| Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda | 950 V | 1000 V | 4 | 2 | `ECI-BRG-00090`, `ECI-BRG-00091` |
 | REPSOL PORTUGUESA LDA | 400 V | 500 V | 10 | 7 | `REP-ABT-00037`, `REP-AVR-00046`, `REP-CBR-00151` |
-| REPSOL PORTUGUESA LDA | 950 V | 1000 V | 3 | 2 | `REP-CBR-00151`, `REP-LRA-00183` |
 | REPSOL PORTUGUESA LDA | 800 V | 1000 V | 2 | 1 | `REP-LOU-00014` |
 | REPSOL PORTUGUESA LDA | 920 V | 1000 V | 1 | 1 | `REP-PRT-00140` |
+| REPSOL PORTUGUESA LDA | 950 V | 1000 V | 1 | 1 | `REP-CBR-00151` |
 | EDP Comercial | 920 V | 1000 V | 10 | 10 | `EDP-LRA-00077`, `EDP-LRA-00080`, `EDP-LRS-00056` |
 | EDP Comercial | 400 V | 500 V | 4 | 4 | `EDP-LSB-00400`, `EDP-MCD-00003`, `EDP-MDL-00006` |
-| WOWPLUG | 400 V | 500 V | 11 | 6 | `TRK-LSB-01076`, `TRK-PCV-00005`, `TRK-SJM-00022` |
-| WOWPLUG | 950 V | 1000 V | 2 | 1 | `TRK-SRN-00003` |
-| Galp \| Mobiletric | 920 V | 1000 V | 8 | 6 | `MLT-OER-00038`, `MLT-OER-00057`, `MLT-PRT-00136` |
+| Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda | 920 V | 1000 V | 9 | 5 | `ECI-ACN-00013`, `ECI-CLD-00025`, `ECI-MTS-00045` |
+| Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda | 950 V | 1000 V | 4 | 2 | `ECI-BRG-00090`, `ECI-BRG-00091` |
+| Galp \| Mobiletric | 920 V | 1000 V | 7 | 5 | `MLT-OER-00057`, `MLT-PRT-00136`, `MLT-PRT-00137` |
 | Galp \| Mobiletric | 950 V | 1000 V | 4 | 3 | `MLT-MTA-00004`, `MLT-MTA-00005`, `MLT-PRT-00136` |
+| WOWPLUG | 400 V | 500 V | 8 | 5 | `TRK-LSB-01076`, `TRK-PCV-00005`, `TRK-SJM-00022` |
+| WOWPLUG | 950 V | 1000 V | 2 | 1 | `TRK-SRN-00003` |
 | MOON | 400 V | 500 V | 4 | 3 | `MOO-LRS-00060`, `MOO-MOBI-CTB-00004`, `MOO-MOBI-PRT-00089` |
 | MOON | 800 V | 1000 V | 2 | 1 | `MOO-LRA-00047` |
 | MOON | 380 V | 500 V | 2 | 2 | `MOO-AZB-00016`, `MOO-AZB-00021` |
@@ -797,18 +794,19 @@ Por operador e padrão (o valor do NAP e o da tomada no OSM); a lista por tomada
 | EVIO - Electrical Mobility | 480 V | 500 V | 2 | 1 | `EVI-LGS-00033` |
 | EVIO - Electrical Mobility | 720 V | 1000 V | 2 | 1 | `EVI-FAR-00072` |
 | EVIO - Electrical Mobility | 800 V | 1000 V | 1 | 1 | `EVI-TNV-00027` |
-| Galp Power | 950 V | 1000 V | 4 | 2 | `GLP-ACB-00028`, `GLP-LNH-00014` |
 | FRONTROW, LDA | 950 V | 1000 V | 4 | 2 | `FRR-BJA-00065`, `FRR-CNT-00038` |
+| Mobiletric | 950 V | 1000 V | 2 | 1 | `MLT-OER-00099` |
+| Mobiletric | 920 V | 1000 V | 1 | 1 | `MLT-OER-00038` |
 | EMACOM - Telecomunicações da Madeira, Unipessoal, Lda | 950 V | 1000 V | 3 | 2 | `EMA-FNC-00040`, `EMA-MCH-00002` |
 | PETROTERMICA ENERGIA, S.A. | 950 V | 1000 V | 3 | 2 | `PTE-EPS-00040`, `PTE-VFR-00078` |
 | ACCIONA | 920 V | 1000 V | 2 | 2 | `ACC-LSB-01319`, `ACC-PRT-00361` |
 | ACCIONA | 400 V | 500 V | 1 | 1 | `ACC-GRD-00044` |
 | iHome Lda | 920 V | 1000 V | 2 | 2 | `IHM-ABF-00050`, `IHM-ABF-00051` |
 | ECOINSIDE | 920 V | 1000 V | 2 | 1 | `ECI-RMZ-00003` |
-| Mobiletric | 950 V | 1000 V | 2 | 1 | `MLT-OER-00099` |
 | Superareosa Supermercados, Lda | 400 V | 500 V | 2 | 1 | `SAR-VCT-00042` |
 | Intervilapraia | 400 V | 500 V | 2 | 1 | `IVP-CMN-00022` |
-| Atlante Infra Portugal S.A. | 400 V | 500 V | 2 | 1 | `ATL-ABT-00034` |
+| Galp Power | 950 V | 1000 V | 2 | 1 | `GLP-LNH-00014` |
+| Atlante Infra Portugal S.A. | 400 V | 500 V | 2 | 1 | `ATL-BRR-00143` |
 | Atlante Infra Portugal S.a | 400 V | 500 V | 2 | 1 | `ATL-CHV-00024` |
 | Moeve | 600 V | 1000 V | 2 | 1 | `CPS-ADV-00019` |
 | Circuitos de Inovação | 920 V | 1000 V | 1 | 1 | `CIR-MDB-00003` |
@@ -820,9 +818,9 @@ Por operador e padrão (o valor do NAP e o da tomada no OSM); a lista por tomada
 
 | local | operador | tomadas | ficha | NAP | equipamento |
 |---|---|---|---|---:|---|
-| `EDP-ASL-00018` | EDP Comercial | `PT-EDP-EASL-00018-2` | CCS | 500 V | OSM 1000 V; Volt-E ST36STAT (500 V) |
-| `EDP-FND-00022` | EDP Comercial | `PT-EDP-EFND-00022-2` | CCS | 500 V | OSM 1000 V; Volt-E ST36STAT (500 V) |
-| `EDP-PRD-00028` | EDP Comercial | `PT-EDP-EPRD-00028-2` | CCS | 500 V | OSM 1000 V; Volt-E ST36STAT (500 V) |
+| `HLX-ABF-00086` | Helexia II Energy Services, Lda. | `ABF-00086-01` | CCS | 400 V | OSM 500 V; i-charging blueberry (1000 V) |
+| `HLX-AVR-00043` | Helexia II Energy Services, Lda. | `AVR-00043-01` | CCS | 500 V | OSM 500 V; i-charging blueberry (1000 V) |
+| `HLX-MTS-00135` | Helexia II Energy Services, Lda. | `MTS-00135-01` | CCS | 400 V | OSM 500 V; i-charging blueberry (1000 V) |
 | `VIS-VIS-00021` | VISACASA - SERVIÇOS DE ASSISTÊNCIA E MANUTENÇÃO GLOBAL S.A. | `VIS-00021-02` | CCS | 500 V | OSM 1000 V; Volt-E ST36STAT (500 V) |
 | `VIS-VIS-00022` | VISACASA - SERVIÇOS DE ASSISTÊNCIA E MANUTENÇÃO GLOBAL S.A. | `VIS-00022-02` | CCS | 500 V | OSM 1000 V; Volt-E ST36STAT (500 V) |
 | `PRI-CSC-00082` | Prio.E Mobility Solutions, Lda | `CSC-00082-02` | CCS | 500 V | OSM 500 V; Hellonext H2 60 (1000 V) |
@@ -846,10 +844,10 @@ Cada área `amenity=charging_station` do OpenStreetMap agrupa os seus postos de 
 | `way/1360891646` | — | — | `LSB-00485`, `LSB-00486`, `LSB-00487` |
 | `way/1367993159` | — | `LSB-00104`, `LSB-91101` | — |
 | `way/1367995220` | — | `LSB-00393`, `LSB-00394` | — |
+| `way/1370974373` | — | — | `ABF-00102`, `ABF-00105` |
 | `way/1387803291` | — | — | `IPS-00001`, `IPS-00002` |
 | `way/1390987798` | `ALM-00087` | `ALM-00097` | — |
 | `way/1408845399` | — | — | `MOBI-LGA-00001`, `MOBI-LGA-00002`, `MOBI-LGA-00003` |
-| `way/1408852725` | — | — | `PTM-00063` |
 | `way/1417720008` | — | — | `MOBI-LSB-00031`, `MOBI-LSB-00032` |
 | `way/1417846612` | — | — | `MOBI-FIG-00003` |
 | `way/1419725715` | — | `SNT-00036` | — |
@@ -872,7 +870,6 @@ Cada área `amenity=charging_station` do OpenStreetMap agrupa os seus postos de 
 | `way/1462096855` | — | — | `MOBI-BRG-00028` |
 | `way/1462106463` | — | — | `MOBI-LSB-00002`, `MOBI-LSB-00003` |
 | `way/1462124087` | `LSB-00613`, `LSB-00614` | — | `MOBI-LSB-00612`, `MOBI-LSB-00615` |
-| `way/1462150315` | — | — | `VNG-00072` |
 | `way/1466292748` | — | — | `MFR-00005`, `MFR-00006` |
 | `way/1468980904` | — | — | `VFX-00110`, `VFX-00111`, `VFX-00112`, `VFX-00113`, `VFX-00114`, `VFX-00115`, `VFX-00116`, `VFX-00117`, `VFX-00118`, `VFX-00119`, `VFX-00120`, `VFX-00121` |
 | `way/1482695745` | — | — | `MOBI-OER-00005`, `MOBI-OER-00006` |
@@ -889,6 +886,7 @@ Cada área `amenity=charging_station` do OpenStreetMap agrupa os seus postos de 
 | `way/1548145554` | — | — | `GRD-00022`, `GRD-00023` |
 | `way/1567672593` | `0845PL0001`, `0845PR0002` | `2087PL0001`, `2087PR0002` | — |
 | `way/1570056840` | — | — | `OBD-00027`, `OBD-00028` |
+| `way/1584450688` | — | — | `FIG-00075` |
 | `way/1588417994` | — | — | `BRG-00152`, `BRG-00153` |
 
 **35 postos em duas áreas** (fica na que o tem no `ref`, senão na mais pequena):
@@ -932,7 +930,7 @@ Cada área `amenity=charging_station` do OpenStreetMap agrupa os seus postos de 
 | `LSB-00611` | `way/1462124087` |
 ## 16. Postos ao serviço no OSM que o NAP não publica
 
-Postos que o OpenStreetMap mapeia como abertos e ao serviço (`amenity=charging_station` com `access=yes` ou `customers` e `motorcar=yes`; uma área só com um `man_made=charge_point` ao serviço lá dentro) e que nenhum local do NAP tem, nem pelo código nem pelo elemento OSM. Mais 356 só para clientes e sem código (hotéis, Tesla Destination), que aqui só se contam.
+Postos que o OpenStreetMap mapeia como abertos e ao serviço (`amenity=charging_station` com `access=yes` ou `customers` e `motorcar=yes`; uma área só com um `man_made=charge_point` ao serviço lá dentro) e que nenhum local do NAP tem, nem pelo código nem pelo elemento OSM. Mais 355 só para clientes e sem código (hotéis, Tesla Destination), que aqui só se contam.
 
 ### 16a. Com código MOBI.E que o NAP não publica (18)
 
@@ -940,6 +938,7 @@ Saíram do NAP ou nunca lá entraram; ou o código no OSM está errado.
 
 | código | elemento OSM | operador | acesso |
 |---|---|---|---|
+| `ABF-00100`, `ABF-00101`, `ABF-00102`, `ABF-00103`, `ABF-00104`, `ABF-00105`, `ABF-00106`, `ABF-00107`, `ABF-00108` | `way/1370974373` | Charging Together | yes |
 | `BRG-00152`, `BRG-00153` | `way/1588417994` | Bluint | customers |
 | `CSC-00011` | `way/1432132717` | Câmara Municipal de Cascais | customers |
 | `FGR-00001`, `FGR-00002` | `way/1495908570` | Go Charge | customers |
@@ -952,7 +951,6 @@ Saíram do NAP ou nunca lá entraram; ou o código no OSM está errado.
 | `LSB-00001`, `LSB-00002` | `way/1462100528` | Mobi.E | customers |
 | `MAI-00086`, `MAI-00087` | `way/1495907098` | Veimonte | customers |
 | `ODM-00005` | `node/9458654673` | Repsol | yes |
-| `PNF-00027` | `node/12102487897` | Galp Power | yes |
 | `PTL-00007` | `node/9045571734` | Powerdot | yes |
 | `STB-00082` | `node/11813592525` | Charging Together | yes |
 | `TCS-00002` | `node/11548088246` | EDP | customers |
@@ -983,7 +981,7 @@ Saíram do NAP ou nunca lá entraram; ou o código no OSM está errado.
 | `way/1414260599` | — | GAPREI | Tavira |
 | `way/1551585252` | Navegantes | Seeligg | Oeiras |
 | `way/1226341011` | Alcantarilha Supercharger | Tesla | Faro |
-| `node/11813592526` | — | unknown | — |
+| `node/11813592526` | Estacionamento Largo da Relva | unknown | — |
 | `node/11861626515` | — | unknown | — |
 | `node/11861626516` | — | unknown | Idanha-a-Nova |
 | `node/11861626517` | — | unknown | Idanha-a-Nova |

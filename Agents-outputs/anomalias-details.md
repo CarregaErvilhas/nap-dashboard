@@ -1,6 +1,6 @@
-# Anomalias — evidência exaustiva (2026-12-07)
+# Anomalias — evidência exaustiva (2026-12-14)
 
-13391 registos de anomalia em 80 OPCs. Gerado por `scripts/opc_anomalies.py`.
+13377 registos de anomalia em 79 OPCs. Gerado por `scripts/opc_anomalies.py`.
 
 [← voltar ao resumo](./anomalias-results.md) · máquina: [anomalias-evidence.csv](./anomalias-evidence.csv)
 
@@ -10,7 +10,7 @@
 
 - [ACCI — ACCIONA (45)](#opc-ACCI)
 - [ALFA — Alfa Energia (4)](#opc-ALFA)
-- [ATLA — Atlante (1433)](#opc-ATLA)
+- [ATLA — Atlante (1434)](#opc-ATLA)
 - [AUCH — Auchan (3)](#opc-AUCH)
 - [BBGE — Morenergy (1)](#opc-BBGE)
 - [BELM — Blk Mobility, LDA (1)](#opc-BELM)
@@ -19,72 +19,71 @@
 - [CAPW — Capwatt Services (6)](#opc-CAPW)
 - [CARG — Cargga Inteligente (3)](#opc-CARG)
 - [CEPS — Moeve (103)](#opc-CEPS)
-- [CIRC — Circuitos Energy Solutions, Lda. (9)](#opc-CIRC)
-- [CMEL — CME (9)](#opc-CMEL)
-- [CONT — Modelo Continente Hipermercados, S.A. (1825)](#opc-CONT)
+- [CIRC — Circuitos Energy Solutions, Lda. (8)](#opc-CIRC)
+- [CMEL — CME (8)](#opc-CMEL)
+- [CONT — Modelo Continente Hipermercados, S.A. (2544)](#opc-CONT)
 - [CSCP — Cascais Proxima (2)](#opc-CSCP)
 - [DTEI — DTE, Instalacoes Especiais (112)](#opc-DTEI)
-- [ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (80)](#opc-ECOI)
-- [EDPC — EDP Comercial (1084)](#opc-EDPC)
+- [ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (68)](#opc-ECOI)
+- [EDPC — EDP Comercial (1059)](#opc-EDPC)
 - [EMAC — EMACOM - Telecomunicações da Madeira, Unipessoal, Lda (6)](#opc-EMAC)
 - [EMEL — EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. (76)](#opc-EMEL)
-- [ENBL — Enable Mobility Solutions, S.A. (31)](#opc-ENBL)
-- [EPKS — Telpark (852)](#opc-EPKS)
+- [ENBL — Enable Mobility Solutions, S.A. (35)](#opc-ENBL)
+- [EPKS — Telpark (864)](#opc-EPKS)
 - [EPOC — EPOCH (2)](#opc-EPOC)
 - [EVCE — EVCE POWER, LDA. / MOBISMART (22)](#opc-EVCE)
 - [EVGR — Green Evolut, LDA (1)](#opc-EVGR)
 - [EVIO — EVIO - Electrical Mobility (28)](#opc-EVIO)
-- [EVPW — EVpower, Charging Solutions Lda (9)](#opc-EVPW)
+- [EVPW — EVpower, Charging Solutions Lda (10)](#opc-EVPW)
 - [EZC3 — EZ - CHARG3, Lda (1)](#opc-EZC3)
 - [EZUR — Ezu Energia (1)](#opc-EZUR)
-- [FACT — FactorENERGIA (2)](#opc-FACT)
-- [FCTO — Iberdrola | BP Pulse (1414)](#opc-FCTO)
+- [FACT — FactorENERGIA (3)](#opc-FACT)
+- [FCTO — Iberdrola | BP Pulse (1449)](#opc-FCTO)
 - [FRTR — FRONTROW, LDA (10)](#opc-FRTR)
 - [GENJ — Generation Journey Lda (5)](#opc-GENJ)
-- [GLPG — Galpgeste (164)](#opc-GLPG)
-- [GLPP — Galp Power OPC (1598)](#opc-GLPP)
+- [GLPG — Galpgeste (162)](#opc-GLPG)
+- [GLPP — Galp Power OPC (1499)](#opc-GLPP)
 - [GOLD — Gold Energy (10)](#opc-GOLD)
 - [GRCA — GRCAPP (1)](#opc-GRCA)
 - [GREE — GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA (10)](#opc-GREE)
-- [HELX — Helexia II Energy Services, Lda. (237)](#opc-HELX)
+- [HELX — Helexia II Energy Services, Lda. (238)](#opc-HELX)
 - [HEXA — HEXAGONAL OCEAN, LDA (36)](#opc-HEXA)
-- [HIGH — HighGreenPower (20)](#opc-HIGH)
+- [HIGH — HighGreenPower (19)](#opc-HIGH)
 - [HORZ — Powerdot, S.A (971)](#opc-HORZ)
 - [IBRD — Iberdrola Clientes Portugal, Unipessoal, Lda (55)](#opc-IBRD)
 - [IHOM — iHome Lda (6)](#opc-IHOM)
+- [IMAG — Image4all - Eficiência Energética, Comunicação e Imagem (1)](#opc-IMAG)
 - [INVP — Intervilapraia (2)](#opc-INVP)
-- [IONY — IONITY GmbH (115)](#opc-IONY)
-- [KLCS — KLC (28)](#opc-KLCS)
+- [IONY — IONITY GmbH (121)](#opc-IONY)
+- [KLCS — KLC (31)](#opc-KLCS)
 - [LOGI — uCharge (13)](#opc-LOGI)
 - [LOUL — Loulé Concelho Global, EM (16)](#opc-LOUL)
 - [LUSI — LUSIADAENERGIA, S.A. (6)](#opc-LUSI)
-- [MLTR — Galp | Mobiletric (54)](#opc-MLTR)
-- [MOBA — MOBI A - Mobilidade e Ambiente, Lda (1)](#opc-MOBA)
+- [MLTR — Galp | Mobiletric (59)](#opc-MLTR)
+- [MOBA — MOBI A - Mobilidade e Ambiente, Lda (2)](#opc-MOBA)
 - [MOBI — MOBIE (5)](#opc-MOBI)
 - [MOON — MOON (41)](#opc-MOON)
-- [MOTA — Mota-Engil Renewing (269)](#opc-MOTA)
+- [MOTA — Mota-Engil Renewing (273)](#opc-MOTA)
 - [NEUR — Neureifen - Electric Mobility, Lda (1)](#opc-NEUR)
 - [NRGS — Original Sunenergy, Lda (10)](#opc-NRGS)
 - [PARI — Parinox Energia (5)](#opc-PARI)
 - [PLUG — e-Plug, Lda (8)](#opc-PLUG)
 - [PQTJ — Parques Tejo, E.M. (2)](#opc-PQTJ)
-- [PRIO — Prio.E Mobility Solutions, Lda (291)](#opc-PRIO)
+- [PRIO — Prio.E Mobility Solutions, Lda (294)](#opc-PRIO)
 - [PTER — PETROTERMICA ENERGIA, S.A. (6)](#opc-PTER)
 - [REMO — REMO (40)](#opc-REMO)
-- [REPS — REPSOL Portuguesa Lda (638)](#opc-REPS)
+- [REPS — REPSOL Portuguesa Lda (646)](#opc-REPS)
 - [SARE — Superareosa Supermercados, Lda (2)](#opc-SARE)
 - [SCRZ — Município de Santa Cruz (2)](#opc-SCRZ)
 - [SDBR — SodiBraga - Supermercados Lda (2)](#opc-SDBR)
 - [SEGM — SEGMA - Serviços de Engenharia Gestão e Manutenção Lda (16)](#opc-SEGM)
-- [SEM_OPC — Sem OPC no NAP (708)](#opc-SEM_OPC)
 - [SFAF — Superfafe- supermercados,lda (2)](#opc-SFAF)
 - [SGMR — Superguimarães - Supermercados,lda (2)](#opc-SGMR)
 - [SOLX — SOLX (1)](#opc-SOLX)
-- [TRUE — WOWPLUG (144)](#opc-TRUE)
+- [TRUE — WOWPLUG (174)](#opc-TRUE)
 - [TSLA — Tesla (596)](#opc-TSLA)
-- [VEIM — Veimonte Lda (10)](#opc-VEIM)
+- [VEIM — Veimonte Lda (11)](#opc-VEIM)
 - [VIAV — Via Verde Transição Energética, S.A. (32)](#opc-VIAV)
-- [VISA — VISACASA - SERVIÇOS DE ASSISTÊNCIA E MANUTENÇÃO GLOBAL S.A. (1)](#opc-VISA)
 - [WENE — WENEA SERVICES SPAIN S.L. (3)](#opc-WENE)
 - [ZUND — Zunder (2)](#opc-ZUND)
 - [ZUNP — Zunder Portugal (25)](#opc-ZUNP)
@@ -98,6 +97,7 @@
 |---|---|---|---|---|---|
 | CRÍTICO | `ohm_over` | `CBR-00175` | `PT*ACC*E8521` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-21 |
 | CRÍTICO | `ohm_over` | `CBR-00176` | `PT*ACC*E7479` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-03 |
+| CRÍTICO | `ohm_over` | `SJP-00004` | `PT*ACC*E3490` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
 | CRÍTICO | `ohm_over` | `VLG-00064` | `PT*ACC*E2551` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-31 |
 | ALTO | `dc_800v_class` | `GRD-00044` | `10` | OSM 1000 V | 2026-12-07 |
 | MÉDIO | `ohm_under` | `VRL-00064` | `PT*ACC*E8585` | iec62196T2COMBO mode4DC: 1000 V / 400 A / 200 kW (ratio 0,50) | 2026-09-12 |
@@ -110,15 +110,13 @@
 | MÉDIO | `ohm_under` | `VRL-00061` | `PT*ACC*E8972` | iec62196T2COMBO mode4DC: 1000 V / 215 A / 150 kW (ratio 0,70) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VRL-00063` | `PT*ACC*E8221` | iec62196T2COMBO mode4DC: 1000 V / 215 A / 150 kW (ratio 0,70) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VRL-00063` | `PT*ACC*E8428` | iec62196T2COMBO mode4DC: 1000 V / 215 A / 150 kW (ratio 0,70) | 2026-09-12 |
-| MÉDIO | `prolonged_outage` | `CRS-00005` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CRS-00006` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SJP-00004` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SJP-00005` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TBU-00011` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TBU-00012` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VLG-00064` | `—` | 96,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CBR-00176` | `—` | 95,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CBR-00175` | `—` | 90,9% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CRS-00005` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CRS-00006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SJP-00005` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TBU-00011` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TBU-00012` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SJP-00004` | `—` | 99,9% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VLG-00064` | `—` | 96,8% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `CBR-00176` | `—` | «Acciona Recarga Portugal» (modal: «ACCIONA») | 2026-12-07 |
 | BAIXO | `usage_missing` | `CBR-00175` | `PT*ACC*E8521` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `CBR-00176` | `PT*ACC*E7479` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -127,6 +125,7 @@
 | BAIXO | `usage_missing` | `CRS-00006` | `PT*ACC*E2451` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `CRS-00006` | `PT*ACC*E8414` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `SJP-00004` | `PT*ACC*E7473` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `SJP-00004` | `PT*ACC*E3490` | iec62196T2: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `SJP-00005` | `PT*ACC*E3836` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `SJP-00005` | `PT*ACC*E7917` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `TBU-00011` | `PT*ACC*E6077` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -156,7 +155,7 @@
 | CRÍTICO | `dup_connector` | `FLG-00022` | `PT*ALF*E*FLG*00022*01` | iec62196T2 repetido 2x no ponto | 2026-12-07 |
 | MÉDIO | `ohm_under` | `AND-00014` | `PT*ALF*E*AND*00014*01` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 40 kW (ratio 0,20) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `AND-00014` | `PT*ALF*E*AND*00014*02` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 40 kW (ratio 0,20) | 2026-09-12 |
-| MÉDIO | `prolonged_outage` | `AND-00014` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `AND-00014` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -165,7 +164,7 @@
 <a id="opc-ATLA"></a>
 
 <details open>
-<summary><b>ATLA — Atlante (1433)</b></summary>
+<summary><b>ATLA — Atlante (1434)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
@@ -596,11 +595,13 @@
 | ALTO | `dc_800v_class` | `AMD-00096` | `AMD-00096-02` | OSM 500 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `ARC-00006` | `ARC-00006-01` | OSM 500 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `ARC-00006` | `ARC-00006-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `BGC-00028` | `BGC-00028-01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `BGC-00028` | `BGC-00028-02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `BNV-00008` | `BNV-00008-01` | OSM 500 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `BNV-00008` | `BNV-00008-02` | OSM 500 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `BNV-00008` | `BNV-00008-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `BTL-00006` | `BTL-00006-02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `CSC-00279` | `CSC-00279-01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-14 |
+| ALTO | `dc_800v_class` | `CSC-00279` | `CSC-00279-02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-14 |
+| ALTO | `dc_800v_class` | `CSC-00280` | `CSC-00280-01` | OSM 1000 V | 2026-12-14 |
+| ALTO | `dc_800v_class` | `CSC-00280` | `CSC-00280-02` | OSM 1000 V | 2026-12-14 |
 | ALTO | `dc_800v_class` | `ESP-00014` | `ESP-00014-01` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `ESP-00014` | `ESP-00014-02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `FAR-00098` | `FAR-00098-01` | OSM 1000 V | 2026-12-07 |
@@ -612,18 +613,18 @@
 | ALTO | `dc_800v_class` | `LLE-00169` | `LLE-00169-02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `LLE-00171` | `LLE-00171-02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `LLE-00175` | `LLE-00175-02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `LNH-00041` | `LNH-00041-01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `LNH-00041` | `LNH-00041-02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `LNH-00041` | `LNH-00041-01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `LNH-00041` | `LNH-00041-02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `LSB-00651` | `LSB-00651-01` | OSM 500 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `LSB-01000` | `LSB-01000-01` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `LSB-01233` | `LSB-01233-01` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `LSB-01233` | `LSB-01233-02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `MAI-00046` | `MAI-00046-02` | OSM 500 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `MFR-00034` | `MFR-00034-02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `MAI-00046` | `MAI-00046-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `MFR-00034` | `MFR-00034-02` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `NZR-00045` | `NZR-00045-01` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `OER-00192` | `OER-00192-02` | OSM 500 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `PRT-00295` | `PRT-00295-01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `PRT-00295` | `PRT-00295-02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `PRT-00295` | `PRT-00295-01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `PRT-00295` | `PRT-00295-02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `PTG-00021` | `PTG-00021-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `SXL-00093` | `SXL-00093-01` | OSM 1000 V; Alpitronic HYC_200 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `SXL-00093` | `SXL-00093-02` | OSM 1000 V; Alpitronic HYC_200 (1000 V) | 2026-12-07 |
@@ -861,29 +862,29 @@
 | MÉDIO | `format_mode` | `PRT-00228` | `PT*ATL*EPRT*00228*2` | socket em mode4DC | 2026-12-07 |
 | MÉDIO | `format_mode` | `SNS-00014` | `PT*ATL*ESNS*00014*1` | socket em mode4DC | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `LSB-00661` | `—` | Lisboa -> Amadora (6.0 km) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-80024` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00661` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `NZR-00034` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRS-00008` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VVR-00004` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VVR-00005` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRS-80005` | `—` | 95,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-01002` | `—` | 93,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PBL-00044` | `—` | 91,6% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ORM-00011` | `—` | 91,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PBL-00043` | `—` | 90,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PBL-00046` | `—` | 90,7% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PBL-00045` | `—` | 90,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRS-00110` | `—` | 88,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ABT-00030` | `—` | 87,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ASL-80003` | `—` | 87,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ODV-00042` | `—` | 87,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PNI-80002` | `—` | 87,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ETZ-00023` | `—` | 86,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `AMT-00042` | `—` | 86,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-80007` | `—` | 85,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-00570` | `—` | 81,6% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `BRB-00003` | `—` | 80,5% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALM-80024` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ASL-80003` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BRB-00003` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ETZ-00023` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRS-80005` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00661` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `NZR-00034` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ODV-00042` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PNI-80002` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRS-00008` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VVR-00004` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VVR-00005` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ABT-00030` | `—` | 96,1% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PBL-00044` | `—` | 94,9% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ABT-00034` | `—` | 94,3% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `PBL-00045` | `—` | 94,3% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PBL-00043` | `—` | 94,1% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PBL-00046` | `—` | 94,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TMR-00051` | `—` | 92,7% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `LRS-00110` | `—` | 85,8% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ORM-00011` | `—` | 83,8% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PNF-00022` | `—` | 81,1% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `AMT-00042` | `—` | 80,3% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `ABT-00034` | `—` | «Atlante Infra Portugal S.A.» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `ACH-00024` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `ACH-00029` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
@@ -896,8 +897,13 @@
 | BAIXO | `name_fragmentation` | `BRB-00003` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `BRG-00109` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `BRG-00110` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
+| BAIXO | `name_fragmentation` | `BRG-00120` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-14 |
+| BAIXO | `name_fragmentation` | `BRR-00143` | `—` | «Atlante Infra Portugal S.A.» (modal: «Atlante») | 2026-12-14 |
+| BAIXO | `name_fragmentation` | `CBR-00085` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-14 |
 | BAIXO | `name_fragmentation` | `CBR-00115` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `CBR-00116` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
+| BAIXO | `name_fragmentation` | `CCH-00004` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-14 |
+| BAIXO | `name_fragmentation` | `CDN-00004` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-14 |
 | BAIXO | `name_fragmentation` | `CHV-00024` | `—` | «Atlante Infra Portugal S.a» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `CPR-80001` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `CSC-00279` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
@@ -913,10 +919,12 @@
 | BAIXO | `name_fragmentation` | `IDN-00009` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `IDN-00010` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `ILH-00009` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
+| BAIXO | `name_fragmentation` | `LLE-00157` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-14 |
 | BAIXO | `name_fragmentation` | `LLE-00163` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LLE-00166` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LLE-00167` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LLE-00168` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
+| BAIXO | `name_fragmentation` | `LLE-00170` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-14 |
 | BAIXO | `name_fragmentation` | `LLE-00172` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LNH-00013` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LRA-00099` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
@@ -924,12 +932,14 @@
 | BAIXO | `name_fragmentation` | `LRS-00110` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LSB-00642` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LSB-00651` | `—` | «Atlante Infra Portugal S.A.» (modal: «Atlante») | 2026-12-07 |
+| BAIXO | `name_fragmentation` | `LSB-00660` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-14 |
 | BAIXO | `name_fragmentation` | `LSB-00661` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LSB-01002` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `MAI-00041` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `MAI-00090` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `MNC-00008` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `OBR-00006` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
+| BAIXO | `name_fragmentation` | `ODV-00027` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-14 |
 | BAIXO | `name_fragmentation` | `ODV-00042` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `OHP-00011` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `ORM-00011` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
@@ -948,11 +958,14 @@
 | BAIXO | `name_fragmentation` | `PRT-00295` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `PRT-00366` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `PRT-00367` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
+| BAIXO | `name_fragmentation` | `PSR-00021` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-14 |
+| BAIXO | `name_fragmentation` | `RMZ-00007` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-14 |
 | BAIXO | `name_fragmentation` | `RMZ-00010` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `RMZ-00011` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `SAT-00004` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `STR-00039` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `SVV-00003` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
+| BAIXO | `name_fragmentation` | `SXL-00050` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-14 |
 | BAIXO | `name_fragmentation` | `TBC-80002` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `TMR-00051` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `TMR-00052` | `—` | «Atlante Infra Portugal S.A.» (modal: «Atlante») | 2026-12-07 |
@@ -964,6 +977,7 @@
 | BAIXO | `name_fragmentation` | `TVR-00022` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `VCD-00048` | `—` | «Atlante Infra Portugal S.A.» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `VCD-00053` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
+| BAIXO | `name_fragmentation` | `VCD-00056` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-14 |
 | BAIXO | `name_fragmentation` | `VIS-00089` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `VIS-00090` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `VIS-00092` | `—` | «Atlante Infra Portugal, S.A» (modal: «Atlante») | 2026-12-07 |
@@ -1025,10 +1039,6 @@
 | BAIXO | `postcode_format` | `ALQ-00017` | `—` | city=Alenquer postcode=2580 | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ABF-00109` | `ABF-00109-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ABF-00109` | `ABF-00109-02` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `ABT-00030` | `ABT-00030-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `ABT-00030` | `ABT-00030-02` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `ABT-00034` | `ABT-00034-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `ABT-00034` | `ABT-00034-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ACB-00015` | `ACB-00015-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ACB-00015` | `ACB-00015-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ACH-00026` | `ACH-00026-01` | OSM 500 V | 2026-12-07 |
@@ -1096,10 +1106,10 @@
 | BAIXO | `dc_voltage_diff` | `BGC-00017` | `BGC-00017-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `BGC-00018` | `BGC-00018-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `BGC-00018` | `BGC-00018-02` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `BGC-00028` | `BGC-00028-01` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `BGC-00028` | `BGC-00028-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-14 |
 | BAIXO | `dc_voltage_diff` | `BJA-00028` | `BJA-00028-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `BJA-00028` | `BJA-00028-02` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `BRB-00003` | `BRB-00003-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `BRB-00003` | `BRB-00003-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `BRG-00109` | `BRG-00109-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `BRG-00109` | `BRG-00109-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `BRG-00110` | `BRG-00110-01` | OSM 500 V | 2026-12-07 |
@@ -1119,8 +1129,6 @@
 | BAIXO | `dc_voltage_diff` | `BRR-00143` | `BRR-00143-01` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `BRR-00143` | `BRR-00143-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `BTL-00006` | `BTL-00006-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `CBR-00085` | `CBR-00085-02` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `CBR-00085` | `CBR-00085-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CBR-00090` | `CBR-00090-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CBR-00090` | `CBR-00090-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CBR-00091` | `CBR-00091-01` | OSM 500 V | 2026-12-07 |
@@ -1153,10 +1161,6 @@
 | BAIXO | `dc_voltage_diff` | `CSC-00169` | `CSC-00169-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CSC-00170` | `CSC-00170-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CSC-00170` | `CSC-00170-02` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `CSC-00279` | `CSC-00279-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `CSC-00279` | `CSC-00279-02` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `CSC-00280` | `CSC-00280-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `CSC-00280` | `CSC-00280-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CSC-00419` | `CSC-00419-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CSC-00419` | `CSC-00419-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CTB-00034` | `CTB-00034-01` | OSM 500 V | 2026-12-07 |
@@ -1168,8 +1172,6 @@
 | BAIXO | `dc_voltage_diff` | `ESP-00011` | `ESP-00011-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ETR-00014` | `ETR-00014-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ETR-00014` | `ETR-00014-02` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `ETZ-00023` | `ETZ-00023-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `ETZ-00023` | `ETZ-00023-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `EVR-00037` | `EVR-00037-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `EVR-00037` | `EVR-00037-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `EVR-00038` | `EVR-00038-02` | OSM 500 V; ABB Terra 54 (500 V) | 2026-12-07 |
@@ -1228,7 +1230,7 @@
 | BAIXO | `dc_voltage_diff` | `LGS-00046` | `LGS-00046-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LGS-00046` | `LGS-00046-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LLE-00157` | `LLE-00157-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `LLE-00157` | `LLE-00157-02` | OSM 500 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `LLE-00157` | `LLE-00157-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LLE-00158` | `LLE-00158-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LLE-00158` | `LLE-00158-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LLE-00159` | `LLE-00159-02` | OSM 500 V; ABB Terra 54 (500 V) | 2026-12-07 |
@@ -1296,7 +1298,7 @@
 | BAIXO | `dc_voltage_diff` | `MAI-00041` | `MAI-00041-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MAI-00042` | `MAI-00042-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MAI-00042` | `MAI-00042-03` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `MAI-00043` | `MAI-00043-02` | OSM 500 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `MAI-00043` | `MAI-00043-02` | OSM 500 V; ABB Terra 54 (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MAI-00043` | `MAI-00043-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MAI-00090` | `MAI-00090-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MAI-00090` | `MAI-00090-02` | OSM 500 V | 2026-12-07 |
@@ -1337,8 +1339,6 @@
 | BAIXO | `dc_voltage_diff` | `OBR-00006` | `OBR-00006-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ODV-00019` | `ODV-00019-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ODV-00019` | `ODV-00019-02` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `ODV-00042` | `ODV-00042-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `ODV-00042` | `ODV-00042-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ODV-00043` | `ODV-00043-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ODV-00043` | `ODV-00043-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ODV-00059` | `ODV-00059-01` | OSM 500 V | 2026-12-07 |
@@ -1359,6 +1359,8 @@
 | BAIXO | `dc_voltage_diff` | `OHP-00011` | `OHP-00011-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `OLH-00039` | `OLH-00039-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `OLH-00039` | `OLH-00039-02` | OSM 500 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `ORM-00011` | `ORM-00011-01` | OSM 500 V | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `ORM-00011` | `ORM-00011-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-14 |
 | BAIXO | `dc_voltage_diff` | `ORM-00018` | `ORM-00018-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ORM-00018` | `ORM-00018-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ORM-00023` | `ORM-00023-01` | OSM 500 V | 2026-12-07 |
@@ -1383,11 +1385,11 @@
 | BAIXO | `dc_voltage_diff` | `PMS-00008` | `PMS-00008-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PMS-00008` | `PMS-00008-02` | OSM 500 V; Efacec QC45 (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PNF-00022` | `PNF-00022-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PNF-00022` | `PNF-00022-02` | OSM 500 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `PNF-00022` | `PNF-00022-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PNF-00036` | `PNF-00036-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PNF-00036` | `PNF-00036-02` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PNF-00042` | `PNF-00042-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PNF-00042` | `PNF-00042-02` | OSM 500 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `PNF-00042` | `PNF-00042-01` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `PNF-00042` | `PNF-00042-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PRD-00019` | `PRD-00019-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PRD-00019` | `PRD-00019-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PRD-00021` | `PRD-00021-01` | OSM 500 V | 2026-12-07 |
@@ -1444,8 +1446,6 @@
 | BAIXO | `dc_voltage_diff` | `SBA-00006` | `SBA-00006-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SJM-00019` | `SJM-00019-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SJM-00019` | `SJM-00019-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `SLV-00012` | `SLV-00012-02` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `SLV-00012` | `SLV-00012-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SNS-00014` | `SNS-00014-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SNS-00014` | `SNS-00014-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SNT-00126` | `SNT-00126-01` | OSM 500 V; ABB Terra 54 (500 V) | 2026-12-07 |
@@ -1474,9 +1474,9 @@
 | BAIXO | `dc_voltage_diff` | `STR-00035` | `STR-00035-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `STR-00035` | `STR-00035-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `STR-00039` | `STR-00039-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `STR-00039` | `STR-00039-02` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `STR-00045` | `STR-00045-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `STR-00045` | `STR-00045-02` | OSM 500 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `STR-00039` | `STR-00039-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `STR-00045` | `STR-00045-01` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `STR-00045` | `STR-00045-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `STS-00022` | `STS-00022-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `STS-00022` | `STS-00022-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `STS-00023` | `STS-00023-02` | OSM 500 V | 2026-12-07 |
@@ -1514,11 +1514,11 @@
 | BAIXO | `dc_voltage_diff` | `TVR-00022` | `TVR-00022-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `TVR-00022` | `TVR-00022-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VCD-00056` | `VCD-00056-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `VCD-00056` | `VCD-00056-02` | OSM 500 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `VCD-00056` | `VCD-00056-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VCT-00053` | `VCT-00053-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VCT-00053` | `VCT-00053-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VFR-00080` | `VFR-00080-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `VFR-00080` | `VFR-00080-02` | OSM 500 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `VFR-00080` | `VFR-00080-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VFR-00081` | `VFR-00081-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VFR-00081` | `VFR-00081-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VFX-00037` | `VFX-00037-01` | OSM 500 V | 2026-12-07 |
@@ -1614,9 +1614,9 @@
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `CSC-00422` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-00423` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-00424` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-00422` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-00423` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-00424` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -1642,7 +1642,7 @@
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `MMV-00009` | `—` | 99,1% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MMV-00009` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -1701,9 +1701,9 @@
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `PTL-00006` | `—` | 99,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VCT-00026` | `—` | 99,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VLN-00005` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PTL-00006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VCT-00026` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VLN-00005` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -1795,8 +1795,8 @@
 | MÉDIO | `caop_concelho` | `FAR-00063` | `—` | Faro -> Lagoa (42.0 km) | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `LGA-00037` | `—` | Lagoa -> Silves (7.0 km) | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `LSB-01077` | `—` | Lisboa -> Loures (6.0 km) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-00186` | `—` | 89,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PRD-00020` | `—` | 89,9% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-00186` | `—` | 90,8% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PRD-00020` | `—` | 88,2% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `usage_missing` | `ADV-00019` | `PT*CPS*E*ADV*00019*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ADV-00019` | `PT*CPS*E*ADV*00019*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ADV-00019` | `PT*CPS*E*ADV*00019*03` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -1827,11 +1827,10 @@
 <a id="opc-CIRC"></a>
 
 <details>
-<summary><b>CIRC — Circuitos Energy Solutions, Lda. (9)</b></summary>
+<summary><b>CIRC — Circuitos Energy Solutions, Lda. (8)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| ALTO | `dc_800v_class` | `PRD-00007` | `PRD-00007-01` | OSM 500 V | 2026-12-07 |
 | MÉDIO | `ohm_under` | `PRD-00007` | `PT*CIR*E*PRD*00007*01` | iec62196T2COMBO mode4DC: 920 V / 250 A / 50 kW (ratio 0,22) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `MDB-00003` | `PT*CIR*E*MDB*00003*1` | iec62196T2COMBO mode4DC: 920 V / 72 A / 24 kW (ratio 0,36) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `PRD-00007` | `PT*CIR*E*PRD*00007*02` | chademo mode4DC: 500 V / 250 A / 50 kW (ratio 0,40) | 2026-09-12 |
@@ -1839,7 +1838,7 @@
 | MÉDIO | `fake_3p` | `LSB-00273` | `PT*CIR*E*LSB*00273*1` | 7,40 kW a 230 V em mode3AC3p | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `MDB-00003` | `—` | «Circuitos de Inovação» (modal: «Circuitos Energy Solutions, Lda.») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `PRD-00016` | `—` | «Circuitos de Inovação» (modal: «Circuitos Energy Solutions, Lda.») | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `MDB-00003` | `MDB-00003-1` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `MDB-00003` | `MDB-00003-1` | OSM 1000 V; Circutor Urban Master CCS2 (1000 V) | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -1848,17 +1847,16 @@
 <a id="opc-CMEL"></a>
 
 <details>
-<summary><b>CMEL — CME (9)</b></summary>
+<summary><b>CMEL — CME (8)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
 | ALTO | `dc_800v_class` | `STR-00070` | `STR-00070-01` | OSM 1000 V; Ingeteam Rapid 60 (1000 V) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRA-00160` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRA-00161` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRA-00162` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TND-00017` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TND-00019` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00213` | `—` | 85,4% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRA-00160` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRA-00161` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRA-00162` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TND-00017` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TND-00019` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `usage_missing` | `OER-00300` | `PT*CME*E*OER*00300*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `OER-00301` | `PT*CME*E*OER*00301*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 
@@ -1869,10 +1867,28 @@
 <a id="opc-CONT"></a>
 
 <details>
-<summary><b>CONT — Modelo Continente Hipermercados, S.A. (1825)</b></summary>
+<summary><b>CONT — Modelo Continente Hipermercados, S.A. (2544)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
+| CRÍTICO | `ohm_over` | `0001PL0002` | `PT*CNT*E0001PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0002` | `PT*CNT*E0001PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0003` | `PT*CNT*E0001PL0003*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0003` | `PT*CNT*E0001PL0003*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0004` | `PT*CNT*E0001PL0004*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0004` | `PT*CNT*E0001PL0004*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0005` | `PT*CNT*E0001PL0005*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0005` | `PT*CNT*E0001PL0005*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0006` | `PT*CNT*E0001PL0006*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0006` | `PT*CNT*E0001PL0006*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0007` | `PT*CNT*E0001PL0007*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0007` | `PT*CNT*E0001PL0007*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0008` | `PT*CNT*E0001PL0008*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0008` | `PT*CNT*E0001PL0008*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0014` | `PT*CNT*E0001PL0014*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0001PL0014` | `PT*CNT*E0001PL0014*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0002PL0003` | `PT*CNT*E0002PL0003*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0002PL0003` | `PT*CNT*E0002PL0003*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `0002PL0007` | `PT*CNT*E0002PL0007*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0002PL0007` | `PT*CNT*E0002PL0007*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0002PL0008` | `PT*CNT*E0002PL0008*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
@@ -1899,8 +1915,28 @@
 | CRÍTICO | `ohm_over` | `0004PL0002` | `PT*CNT*E0004PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0204PL0001` | `PT*CNT*E0204PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0204PL0001` | `PT*CNT*E0204PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `0205PL0001` | `PT*CNT*E0205PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0205PL0001` | `PT*CNT*E0205PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0207PL0001` | `PT*CNT*E0207PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0207PL0001` | `PT*CNT*E0207PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0207PL0002` | `PT*CNT*E0207PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0207PL0002` | `PT*CNT*E0207PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0209PL0001` | `PT*CNT*E0209PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0209PL0001` | `PT*CNT*E0209PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0209PL0002` | `PT*CNT*E0209PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0209PL0002` | `PT*CNT*E0209PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0210PL0001` | `PT*CNT*E0210PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0210PL0001` | `PT*CNT*E0210PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0210PL0002` | `PT*CNT*E0210PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0210PL0002` | `PT*CNT*E0210PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `0213PL0001` | `PT*CNT*E0213PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0213PL0001` | `PT*CNT*E0213PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `0215PL0002` | `PT*CNT*E0215PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0215PL0002` | `PT*CNT*E0215PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0217PL0002` | `PT*CNT*E0217PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0217PL0002` | `PT*CNT*E0217PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0218PL0001` | `PT*CNT*E0218PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0218PL0001` | `PT*CNT*E0218PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `0232PL0001` | `PT*CNT*E0232PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0232PL0001` | `PT*CNT*E0232PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0232PL0002` | `PT*CNT*E0232PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
@@ -1909,6 +1945,8 @@
 | CRÍTICO | `ohm_over` | `0234PL0001` | `PT*CNT*E0234PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0235PL0001` | `PT*CNT*E0235PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0235PL0001` | `PT*CNT*E0235PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `0239PL0001` | `PT*CNT*E0239PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0239PL0001` | `PT*CNT*E0239PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `0240PL0001` | `PT*CNT*E0240PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0240PL0001` | `PT*CNT*E0240PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0241PL0001` | `PT*CNT*E0241PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
@@ -1937,14 +1975,20 @@
 | CRÍTICO | `ohm_over` | `0275PL0001` | `PT*CNT*E0275PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0277PL0001` | `PT*CNT*E0277PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0277PL0001` | `PT*CNT*E0277PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `0278PL0001` | `PT*CNT*E0278PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0278PL0001` | `PT*CNT*E0278PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `0279PL0001` | `PT*CNT*E0279PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0279PL0001` | `PT*CNT*E0279PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `0281PL0001` | `PT*CNT*E0281PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0281PL0001` | `PT*CNT*E0281PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `0284PL0001` | `PT*CNT*E0284PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0284PL0001` | `PT*CNT*E0284PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0288PL0001` | `PT*CNT*E0288PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0288PL0001` | `PT*CNT*E0288PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0293PL0001` | `PT*CNT*E0293PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0293PL0001` | `PT*CNT*E0293PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `0295PL0001` | `PT*CNT*E0295PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0295PL0001` | `PT*CNT*E0295PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `0296PL0001` | `PT*CNT*E0296PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0296PL0001` | `PT*CNT*E0296PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0299PL0001` | `PT*CNT*E0299PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
@@ -1955,15 +1999,27 @@
 | CRÍTICO | `ohm_over` | `0323PL0001` | `PT*CNT*E0323PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0333PL0001` | `PT*CNT*E0333PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0333PL0001` | `PT*CNT*E0333PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `0375PL0001` | `PT*CNT*E0375PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0375PL0001` | `PT*CNT*E0375PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `0379PL0001` | `PT*CNT*E0379PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0379PL0001` | `PT*CNT*E0379PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `0446PL0001` | `PT*CNT*E0446PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0446PL0001` | `PT*CNT*E0446PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0446PL0002` | `PT*CNT*E0446PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0446PL0002` | `PT*CNT*E0446PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `0460PL0001` | `PT*CNT*E0460PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `0842PL0001` | `PT*CNT*E0842PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0842PL0001` | `PT*CNT*E0842PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0845PL0001` | `PT*CNT*E0845PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0845PL0001` | `PT*CNT*E0845PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `0867PL0001` | `PT*CNT*E0867PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0867PL0001` | `PT*CNT*E0867PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0927PL0001` | `PT*CNT*E0927PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0927PL0001` | `PT*CNT*E0927PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0927PL0002` | `PT*CNT*E0927PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0927PL0002` | `PT*CNT*E0927PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `0940PL0001` | `PT*CNT*E0940PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `0940PL0001` | `PT*CNT*E0940PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `0965PL0001` | `PT*CNT*E0965PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0965PL0001` | `PT*CNT*E0965PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `0976PL0001` | `PT*CNT*E0976PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
@@ -1974,8 +2030,16 @@
 | CRÍTICO | `ohm_over` | `1054PL0001` | `PT*CNT*E1054PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1055PL0001` | `PT*CNT*E1055PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1055PL0001` | `PT*CNT*E1055PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `1057PL0001` | `PT*CNT*E1057PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `1057PL0001` | `PT*CNT*E1057PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `1415PL0001` | `PT*CNT*E1415PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1415PL0001` | `PT*CNT*E1415PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `1484PL0001` | `PT*CNT*E1484PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `1484PL0001` | `PT*CNT*E1484PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `1493PL0001` | `PT*CNT*E1493PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `1493PL0001` | `PT*CNT*E1493PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `1498PL0001` | `PT*CNT*E1498PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `1498PL0001` | `PT*CNT*E1498PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `1499PL0001` | `PT*CNT*E1499PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1499PL0001` | `PT*CNT*E1499PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1504PL0001` | `PT*CNT*E1504PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
@@ -1986,44 +2050,82 @@
 | CRÍTICO | `ohm_over` | `1618PL0001` | `PT*CNT*E1618PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1691PL0001` | `PT*CNT*E1691PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1691PL0001` | `PT*CNT*E1691PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `1715PL0001` | `PT*CNT*E1715PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `1715PL0001` | `PT*CNT*E1715PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `1902PL0001` | `PT*CNT*E1902PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1902PL0001` | `PT*CNT*E1902PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1905PL0001` | `PT*CNT*E1905PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1905PL0001` | `PT*CNT*E1905PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1910PL0001` | `PT*CNT*E1910PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1910PL0001` | `PT*CNT*E1910PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `1911PL0001` | `PT*CNT*E1911PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `1911PL0001` | `PT*CNT*E1911PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `1943PL0001` | `PT*CNT*E1943PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1943PL0001` | `PT*CNT*E1943PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `1978PL0001` | `PT*CNT*E1978PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `1978PL0001` | `PT*CNT*E1978PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `1978PL0002` | `PT*CNT*E1978PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `1978PL0002` | `PT*CNT*E1978PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `1981PL0001` | `PT*CNT*E1981PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1981PL0001` | `PT*CNT*E1981PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1984PL0001` | `PT*CNT*E1984PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `1984PL0001` | `PT*CNT*E1984PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `2087PL0001` | `PT*CNT*E2087PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `2087PL0001` | `PT*CNT*E2087PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `2143PL0001` | `PT*CNT*E2143PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `2143PL0001` | `PT*CNT*E2143PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `2210PL0001` | `PT*CNT*E2210PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `2210PL0001` | `PT*CNT*E2210PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `2252PL0001` | `PT*CNT*E2252PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `2252PL0001` | `PT*CNT*E2252PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `2253PL0001` | `PT*CNT*E2253PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `2253PL0001` | `PT*CNT*E2253PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `2257PL0001` | `PT*CNT*E2257PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `2257PL0001` | `PT*CNT*E2257PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `2403PL0001` | `PT*CNT*E2403PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `2403PL0001` | `PT*CNT*E2403PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `2608PL0001` | `PT*CNT*E2608PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `2608PL0001` | `PT*CNT*E2608PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `2754PL0001` | `PT*CNT*E2754PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `2754PL0001` | `PT*CNT*E2754PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `2864PL0003` | `PT*CNT*E2864PL0003*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `2864PL0003` | `PT*CNT*E2864PL0003*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `3191PL0001` | `PT*CNT*E3191PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `3191PL0001` | `PT*CNT*E3191PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `3341PL0002` | `PT*CNT*E3341PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `3341PL0002` | `PT*CNT*E3341PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `3366PL0001` | `PT*CNT*E3366PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `3366PL0001` | `PT*CNT*E3366PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `3368PL0001` | `PT*CNT*E3368PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `3368PL0001` | `PT*CNT*E3368PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `3387PL0001` | `PT*CNT*E3387PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `3387PL0001` | `PT*CNT*E3387PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `3466PL0001` | `PT*CNT*E3466PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `3466PL0001` | `PT*CNT*E3466PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `3590PL0001` | `PT*CNT*E3590PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `3590PL0001` | `PT*CNT*E3590PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `3594PL0001` | `PT*CNT*E3594PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `3594PL0001` | `PT*CNT*E3594PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `3594PL0002` | `PT*CNT*E3594PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `3594PL0002` | `PT*CNT*E3594PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `3603PL0001` | `PT*CNT*E3603PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `3603PL0001` | `PT*CNT*E3603PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `3605PL0001` | `PT*CNT*E3605PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `3605PL0001` | `PT*CNT*E3605PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `3696PL0001` | `PT*CNT*E3696PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `3696PL0001` | `PT*CNT*E3696PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `3739PL0001` | `PT*CNT*E3739PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `3739PL0001` | `PT*CNT*E3739PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `3776PL0001` | `PT*CNT*E3776PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `3776PL0001` | `PT*CNT*E3776PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `3778PL0001` | `PT*CNT*E3778PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `3778PL0001` | `PT*CNT*E3778PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `3886PL0001` | `PT*CNT*E3886PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `3886PL0001` | `PT*CNT*E3886PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `4246PL0001` | `PT*CNT*E4246PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `4246PL0001` | `PT*CNT*E4246PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `4251PL0001` | `PT*CNT*E4251PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `4251PL0001` | `PT*CNT*E4251PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `4290PL0001` | `PT*CNT*E4290PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `4290PL0001` | `PT*CNT*E4290PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `4552PL0001` | `PT*CNT*E4552PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
@@ -2032,10 +2134,14 @@
 | CRÍTICO | `ohm_over` | `4575PL0001` | `PT*CNT*E4575PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `4828PL0001` | `PT*CNT*E4828PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `4828PL0001` | `PT*CNT*E4828PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `4873PL0001` | `PT*CNT*E4873PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `4873PL0001` | `PT*CNT*E4873PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `4961PL0001` | `PT*CNT*E4961PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `4961PL0001` | `PT*CNT*E4961PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `4961PL0002` | `PT*CNT*E4961PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `4961PL0002` | `PT*CNT*E4961PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `5152PL0001` | `PT*CNT*E5152PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `5152PL0001` | `PT*CNT*E5152PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `5154PL0001` | `PT*CNT*E5154PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `5154PL0001` | `PT*CNT*E5154PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `5739PL0001` | `PT*CNT*E5739PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
@@ -2044,14 +2150,26 @@
 | CRÍTICO | `ohm_over` | `5763PL0001` | `PT*CNT*E5763PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `6091PL0001` | `PT*CNT*E6091PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `6091PL0001` | `PT*CNT*E6091PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `6173PL0001` | `PT*CNT*E6173PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `6173PL0001` | `PT*CNT*E6173PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `6174PL0001` | `PT*CNT*E6174PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `6174PL0001` | `PT*CNT*E6174PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `6175PL0001` | `PT*CNT*E6175PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `6175PL0001` | `PT*CNT*E6175PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `6175PL0002` | `PT*CNT*E6175PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `6175PL0002` | `PT*CNT*E6175PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `6891PL0001` | `PT*CNT*E6891PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `6891PL0001` | `PT*CNT*E6891PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `7012PL0001` | `PT*CNT*E7012PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `7012PL0001` | `PT*CNT*E7012PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `7214PL0001` | `PT*CNT*E7214PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `7214PL0001` | `PT*CNT*E7214PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `7588PL0001` | `PT*CNT*E7588PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `7588PL0001` | `PT*CNT*E7588PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `7678PL0001` | `PT*CNT*E7678PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `7678PL0001` | `PT*CNT*E7678PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `7695PL0001` | `PT*CNT*E7695PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `7695PL0001` | `PT*CNT*E7695PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `7695PL0002` | `PT*CNT*E7695PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `7695PL0002` | `PT*CNT*E7695PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `7769PL0001` | `PT*CNT*E7769PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
@@ -2062,6 +2180,8 @@
 | CRÍTICO | `ohm_over` | `7783PL0001` | `PT*CNT*E7783PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `7804PL0001` | `PT*CNT*E7804PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `7804PL0001` | `PT*CNT*E7804PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `7940PL0001` | `PT*CNT*E7940PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `7940PL0001` | `PT*CNT*E7940PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `7943PL0001` | `PT*CNT*E7943PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `7943PL0001` | `PT*CNT*E7943PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `8435PL0001` | `PT*CNT*E8435PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
@@ -2072,8 +2192,14 @@
 | CRÍTICO | `ohm_over` | `8765PL0001` | `PT*CNT*E8765PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `9369PL0001` | `PT*CNT*E9369PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `9369PL0001` | `PT*CNT*E9369PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `9379PL0001` | `PT*CNT*E9379PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `9379PL0001` | `PT*CNT*E9379PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `9586PL0001` | `PT*CNT*E9586PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `9586PL0001` | `PT*CNT*E9586PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `9587PL0002` | `PT*CNT*E9587PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `9587PL0002` | `PT*CNT*E9587PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `9587PL0003` | `PT*CNT*E9587PL0003*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
+| CRÍTICO | `ohm_over` | `9587PL0003` | `PT*CNT*E9587PL0003*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
 | CRÍTICO | `ohm_over` | `9622PL0001` | `PT*CNT*E9622PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `9622PL0001` | `PT*CNT*E9622PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `9648PL0001` | `PT*CNT*E9648PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
@@ -2125,6 +2251,10 @@
 | CRÍTICO | `vi_nonpositive` | `0232PR0003` | `PT*CNT*E0232PR0003*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
 | CRÍTICO | `vi_nonpositive` | `0258PR0002` | `PT*CNT*E0258PR0002*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
 | CRÍTICO | `vi_nonpositive` | `0258PR0002` | `PT*CNT*E0258PR0002*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
+| CRÍTICO | `vi_nonpositive` | `0281PR0002` | `PT*CNT*E0281PR0002*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
+| CRÍTICO | `vi_nonpositive` | `0281PR0002` | `PT*CNT*E0281PR0002*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
+| CRÍTICO | `vi_nonpositive` | `0289PR0003` | `PT*CNT*E0289PR0003*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
+| CRÍTICO | `vi_nonpositive` | `0289PR0003` | `PT*CNT*E0289PR0003*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
 | CRÍTICO | `vi_nonpositive` | `0319PR0002` | `PT*CNT*E0319PR0002*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
 | CRÍTICO | `vi_nonpositive` | `0319PR0002` | `PT*CNT*E0319PR0002*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
 | CRÍTICO | `vi_nonpositive` | `0389PR0003` | `PT*CNT*E0389PR0003*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
@@ -2135,6 +2265,10 @@
 | CRÍTICO | `vi_nonpositive` | `0927PR0004` | `PT*CNT*E0927PR0004*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
 | CRÍTICO | `vi_nonpositive` | `1000PR0002` | `PT*CNT*E1000PR0002*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
 | CRÍTICO | `vi_nonpositive` | `1000PR0002` | `PT*CNT*E1000PR0002*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
+| CRÍTICO | `vi_nonpositive` | `1057PR0003` | `PT*CNT*E1057PR0003*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
+| CRÍTICO | `vi_nonpositive` | `1057PR0003` | `PT*CNT*E1057PR0003*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
+| CRÍTICO | `vi_nonpositive` | `1415PR0002` | `PT*CNT*E1415PR0002*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
+| CRÍTICO | `vi_nonpositive` | `1415PR0002` | `PT*CNT*E1415PR0002*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
 | CRÍTICO | `vi_nonpositive` | `1501PR0003` | `PT*CNT*E1501PR0003*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
 | CRÍTICO | `vi_nonpositive` | `1501PR0003` | `PT*CNT*E1501PR0003*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
 | CRÍTICO | `vi_nonpositive` | `1910PR0003` | `PT*CNT*E1910PR0003*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
@@ -2157,8 +2291,24 @@
 | CRÍTICO | `vi_nonpositive` | `A0109PR0002` | `PT*CNT*EA0109PR0002*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
 | CRÍTICO | `vi_nonpositive` | `A0115PR0002` | `PT*CNT*EA0115PR0002*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
 | CRÍTICO | `vi_nonpositive` | `A0115PR0002` | `PT*CNT*EA0115PR0002*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0030` | `0001PR0030.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0030` | `0001PR0030.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0035` | `0001PR0035.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0035` | `0001PR0035.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0036` | `0001PR0036.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0036` | `0001PR0036.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0037` | `0001PR0037.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0037` | `0001PR0037.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0038` | `0001PR0038.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0038` | `0001PR0038.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0039` | `0001PR0039.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0039` | `0001PR0039.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0040` | `0001PR0040.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0040` | `0001PR0040.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0041` | `0001PR0041.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0041` | `0001PR0041.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0042` | `0001PR0042.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0042` | `0001PR0042.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0043` | `0001PR0043.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0001PR0043` | `0001PR0043.02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0002PR0021` | `0002PR0021.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0002PR0021` | `0002PR0021.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0002PR0022` | `0002PR0022.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
@@ -2173,6 +2323,16 @@
 | ALTO | `dc_800v_class` | `0002PR0026` | `0002PR0026.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0002PR0027` | `0002PR0027.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0002PR0027` | `0002PR0027.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0004PR0006` | `0004PR0006.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0004PR0006` | `0004PR0006.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0004PR0007` | `0004PR0007.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0004PR0007` | `0004PR0007.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0004PR0008` | `0004PR0008.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0004PR0008` | `0004PR0008.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0004PR0009` | `0004PR0009.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0004PR0009` | `0004PR0009.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0004PR0010` | `0004PR0010.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0004PR0010` | `0004PR0010.02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0203PR0004` | `0203PR0004.01` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0203PR0004` | `0203PR0004.02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0203PR0005` | `0203PR0005.01` | OSM 1000 V | 2026-12-07 |
@@ -2183,6 +2343,8 @@
 | ALTO | `dc_800v_class` | `0211PR0001` | `0211PR0001.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0215PR0004` | `0215PR0004.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0215PR0004` | `0215PR0004.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0217PR0005` | `0217PR0005.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0217PR0005` | `0217PR0005.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0223PR0003` | `0223PR0003.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0223PR0003` | `0223PR0003.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0230PR0002` | `0230PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
@@ -2196,6 +2358,8 @@
 | ALTO | `dc_800v_class` | `0275PR0002` | `0275PR0002.01` | OSM 1000 V; Efacec QC60 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0280PR0001` | `0280PR0001.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0280PR0001` | `0280PR0001.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0289PR0002` | `0289PR0002.01` | OSM 1000 V; Starcharge Athena (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0289PR0002` | `0289PR0002.02` | OSM 1000 V; Starcharge Athena (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0291PR0002` | `0291PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0291PR0002` | `0291PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0294PR0003` | `0294PR0003.01` | OSM 1000 V | 2026-12-07 |
@@ -2228,6 +2392,10 @@
 | ALTO | `dc_800v_class` | `0460PR0002` | `0460PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0460PR0003` | `0460PR0003.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0460PR0003` | `0460PR0003.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0461PR0001` | `0461PR0001.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0461PR0001` | `0461PR0001.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0461PR0002` | `0461PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0461PR0002` | `0461PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0464PR0001` | `0464PR0001.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0464PR0001` | `0464PR0001.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0464PR0002` | `0464PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
@@ -2240,8 +2408,12 @@
 | ALTO | `dc_800v_class` | `0468PR0003` | `0468PR0003.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0480PR0001` | `0480PR0001.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0480PR0001` | `0480PR0001.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0842PR0002` | `0842PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0842PR0002` | `0842PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0867PR0002` | `0867PR0002.01` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0867PR0002` | `0867PR0002.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `0930PR0001` | `0930PR0001.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-14 |
+| ALTO | `dc_800v_class` | `0930PR0001` | `0930PR0001.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-14 |
 | ALTO | `dc_800v_class` | `0940PR0003` | `0940PR0003.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0940PR0003` | `0940PR0003.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `0940PR0004` | `0940PR0004.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
@@ -2252,10 +2424,18 @@
 | ALTO | `dc_800v_class` | `1008PR0002` | `1008PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `1056PR0002` | `1056PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `1056PR0002` | `1056PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `1057PR0002` | `1057PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `1057PR0002` | `1057PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `1059PR0002` | `1059PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `1059PR0002` | `1059PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `1391PR0002` | `1391PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `1391PR0002` | `1391PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `1393PR0002` | `1393PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `1393PR0002` | `1393PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `1397PR0001` | `1397PR0001.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `1397PR0001` | `1397PR0001.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `1501PR0002` | `1501PR0002.01` | OSM 1000 V; Starcharge Athena (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `1501PR0002` | `1501PR0002.02` | OSM 1000 V; Starcharge Athena (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `1617PR0002` | `1617PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `1617PR0002` | `1617PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `1700PR0002` | `1700PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
@@ -2268,6 +2448,8 @@
 | ALTO | `dc_800v_class` | `2085PR0002` | `2085PR0002.02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `2086PR0002` | `2086PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `2086PR0002` | `2086PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `2087PR0002` | `2087PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `2087PR0002` | `2087PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `2393PR0002` | `2393PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `2393PR0002` | `2393PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `2402PR0001` | `2402PR0001.01` | OSM 1000 V; Starcharge Athena (1000 V) | 2026-12-07 |
@@ -2284,10 +2466,20 @@
 | ALTO | `dc_800v_class` | `2864PR0008` | `2864PR0008.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `2864PR0009` | `2864PR0009.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `2864PR0009` | `2864PR0009.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `3194PR0003` | `3194PR0003.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `3194PR0003` | `3194PR0003.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `3194PR0004` | `3194PR0004.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `3194PR0004` | `3194PR0004.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `3212PR0003` | `3212PR0003.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `3212PR0003` | `3212PR0003.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `3341PR0003` | `3341PR0003.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `3341PR0003` | `3341PR0003.02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `3386PR0002` | `3386PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `3386PR0002` | `3386PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `3589PR0002` | `3589PR0002.01` | OSM 1000 V; Starcharge Athena (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `3589PR0002` | `3589PR0002.02` | OSM 1000 V; Starcharge Athena (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `3589PR0004` | `3589PR0004.01` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `3589PR0004` | `3589PR0004.02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `3605PR0004` | `3605PR0004.01` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `3605PR0004` | `3605PR0004.02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `4290PR0002` | `4290PR0002.01` | OSM 1000 V | 2026-12-07 |
@@ -2304,6 +2496,8 @@
 | ALTO | `dc_800v_class` | `5750PR0002` | `5750PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `5766PR0002` | `5766PR0002.01` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `5766PR0002` | `5766PR0002.02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `5767PR0002` | `5767PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `dc_800v_class` | `5767PR0002` | `5767PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `6318PR0002` | `6318PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `6318PR0002` | `6318PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `7031PR0002` | `7031PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
@@ -2326,6 +2520,7 @@
 | ALTO | `dc_800v_class` | `9665PR0001` | `9665PR0001.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `A0103PR0001` | `A0103PR0001.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `A0103PR0001` | `A0103PR0001.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
+| ALTO | `outside_pt` | `0001PR0009` | `—` | lat=50.407738 lon=-24.63867 | 2026-12-07 |
 | ALTO | `outside_pt` | `0107PR0005` | `—` | lat=18.54839 lon=-68.35124 | 2026-12-07 |
 | ALTO | `outside_pt` | `0460PL0001` | `—` | lat=36.847584 lon=10.337498 | 2026-12-07 |
 | ALTO | `outside_pt` | `E071PL0001` | `—` | lat=32.325184 lon=-64.713554 | 2026-12-07 |
@@ -2375,10 +2570,14 @@
 | MÉDIO | `ohm_under` | `0460PR0004` | `PT*CNT*E0460PR0004*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0460PR0005` | `PT*CNT*E0460PR0005*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0460PR0005` | `PT*CNT*E0460PR0005*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `0461PR0003` | `PT*CNT*E0461PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `0461PR0003` | `PT*CNT*E0461PR0003*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `1700PR0003` | `PT*CNT*E1700PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `1700PR0003` | `PT*CNT*E1700PR0003*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `2402PR0002` | `PT*CNT*E2402PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `2402PR0002` | `PT*CNT*E2402PR0002*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `3194PR0005` | `PT*CNT*E3194PR0005*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `3194PR0005` | `PT*CNT*E3194PR0005*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `3466PR0003` | `PT*CNT*E3466PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `3466PR0003` | `PT*CNT*E3466PR0003*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `4578PR0003` | `PT*CNT*E4578PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-10-12 |
@@ -2393,6 +2592,12 @@
 | MÉDIO | `ohm_under` | `9622PR0003` | `PT*CNT*E9622PR0003*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `9665PR0002` | `PT*CNT*E9665PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `9665PR0002` | `PT*CNT*E9665PR0002*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `1504PR0003` | `PT*CNT*E1504PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `1504PR0003` | `PT*CNT*E1504PR0003*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `1504PR0005` | `PT*CNT*E1504PR0005*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `1504PR0005` | `PT*CNT*E1504PR0005*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `6874PR0001` | `PT*CNT*E6874PR0001*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `6874PR0001` | `PT*CNT*E6874PR0001*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `A0116PL0001` | `PT*CNT*EA0116PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 7 kW (ratio 0,55) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `ON03PL0015` | `PT*CNT*EON03PL0015*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 7 kW (ratio 0,55) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `ON03PL0016` | `PT*CNT*EON03PL0016*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 7 kW (ratio 0,55) | 2026-10-12 |
@@ -2413,6 +2618,8 @@
 | MÉDIO | `ohm_under` | `0234PR0002` | `PT*CNT*E0234PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0235PR0002` | `PT*CNT*E0235PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0235PR0002` | `PT*CNT*E0235PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `0239PR0003` | `PT*CNT*E0239PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `0239PR0003` | `PT*CNT*E0239PR0003*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `0242PR0002` | `PT*CNT*E0242PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0242PR0002` | `PT*CNT*E0242PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0244PR0002` | `PT*CNT*E0244PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
@@ -2427,10 +2634,16 @@
 | MÉDIO | `ohm_under` | `0256PR0003` | `PT*CNT*E0256PR0003*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0261PR0002` | `PT*CNT*E0261PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0261PR0002` | `PT*CNT*E0261PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `0269PR0002` | `PT*CNT*E0269PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `0269PR0002` | `PT*CNT*E0269PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `0270PR0002` | `PT*CNT*E0270PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0270PR0002` | `PT*CNT*E0270PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `0271PR0002` | `PT*CNT*E0271PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `0271PR0002` | `PT*CNT*E0271PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `0277PR0002` | `PT*CNT*E0277PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0277PR0002` | `PT*CNT*E0277PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `0278PR0002` | `PT*CNT*E0278PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `0278PR0002` | `PT*CNT*E0278PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `0284PR0002` | `PT*CNT*E0284PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0284PR0002` | `PT*CNT*E0284PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0288PR0002` | `PT*CNT*E0288PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
@@ -2439,6 +2652,8 @@
 | MÉDIO | `ohm_under` | `0291PR0003` | `PT*CNT*E0291PR0003*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0294PR0002` | `PT*CNT*E0294PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0294PR0002` | `PT*CNT*E0294PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `0295PR0002` | `PT*CNT*E0295PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `0295PR0002` | `PT*CNT*E0295PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `0296PR0002` | `PT*CNT*E0296PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0296PR0002` | `PT*CNT*E0296PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0297PR0003` | `PT*CNT*E0297PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
@@ -2453,6 +2668,8 @@
 | MÉDIO | `ohm_under` | `0379PR0002` | `PT*CNT*E0379PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0379PR0003` | `PT*CNT*E0379PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0379PR0003` | `PT*CNT*E0379PR0003*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `0446PR0003` | `PT*CNT*E0446PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `0446PR0003` | `PT*CNT*E0446PR0003*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `0459PR0003` | `PT*CNT*E0459PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0459PR0003` | `PT*CNT*E0459PR0003*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0459PR0004` | `PT*CNT*E0459PR0004*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
@@ -2465,6 +2682,8 @@
 | MÉDIO | `ohm_under` | `0480PR0002` | `PT*CNT*E0480PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0494PR0003` | `PT*CNT*E0494PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0494PR0003` | `PT*CNT*E0494PR0003*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `0845PR0002` | `PT*CNT*E0845PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `0845PR0002` | `PT*CNT*E0845PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `0930PR0002` | `PT*CNT*E0930PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0930PR0002` | `PT*CNT*E0930PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0940PR0002` | `PT*CNT*E0940PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
@@ -2489,8 +2708,12 @@
 | MÉDIO | `ohm_under` | `1352PR0003` | `PT*CNT*E1352PR0003*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `1391PR0003` | `PT*CNT*E1391PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `1391PR0003` | `PT*CNT*E1391PR0003*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `1393PR0003` | `PT*CNT*E1393PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `1393PR0003` | `PT*CNT*E1393PR0003*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `1397PR0002` | `PT*CNT*E1397PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `1397PR0002` | `PT*CNT*E1397PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `1493PR0003` | `PT*CNT*E1493PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `1493PR0003` | `PT*CNT*E1493PR0003*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `1498PR0002` | `PT*CNT*E1498PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `1498PR0002` | `PT*CNT*E1498PR0002*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `1505PR0002` | `PT*CNT*E1505PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
@@ -2505,10 +2728,18 @@
 | MÉDIO | `ohm_under` | `1905PR0002` | `PT*CNT*E1905PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `1943PR0002` | `PT*CNT*E1943PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `1943PR0002` | `PT*CNT*E1943PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `2143PR0002` | `PT*CNT*E2143PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `2143PR0002` | `PT*CNT*E2143PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `2403PR0002` | `PT*CNT*E2403PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `2403PR0002` | `PT*CNT*E2403PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `2608PR0002` | `PT*CNT*E2608PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `2608PR0002` | `PT*CNT*E2608PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `2754PR0002` | `PT*CNT*E2754PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `2754PR0002` | `PT*CNT*E2754PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `3191PR0002` | `PT*CNT*E3191PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `3191PR0002` | `PT*CNT*E3191PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `3341PR0004` | `PT*CNT*E3341PR0004*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `3341PR0004` | `PT*CNT*E3341PR0004*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `3366PR0002` | `PT*CNT*E3366PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `3366PR0002` | `PT*CNT*E3366PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `3386PR0003` | `PT*CNT*E3386PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
@@ -2527,6 +2758,8 @@
 | MÉDIO | `ohm_under` | `3739PR0002` | `PT*CNT*E3739PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `3776PR0002` | `PT*CNT*E3776PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `3776PR0002` | `PT*CNT*E3776PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `3778PR0002` | `PT*CNT*E3778PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `3778PR0002` | `PT*CNT*E3778PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `3886PR0002` | `PT*CNT*E3886PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `3886PR0002` | `PT*CNT*E3886PR0002*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `4290PR0003` | `PT*CNT*E4290PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
@@ -2541,6 +2774,8 @@
 | MÉDIO | `ohm_under` | `5152PR0003` | `PT*CNT*E5152PR0003*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `5745PR0002` | `PT*CNT*E5745PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `5745PR0002` | `PT*CNT*E5745PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `5767PR0003` | `PT*CNT*E5767PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `5767PR0003` | `PT*CNT*E5767PR0003*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `6173PR0002` | `PT*CNT*E6173PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `6173PR0002` | `PT*CNT*E6173PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `6174PR0002` | `PT*CNT*E6174PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
@@ -2557,12 +2792,16 @@
 | MÉDIO | `ohm_under` | `7922PR0002` | `PT*CNT*E7922PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `7940PR0002` | `PT*CNT*E7940PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `7940PR0002` | `PT*CNT*E7940PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `7984PR0002` | `PT*CNT*E7984PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `7984PR0002` | `PT*CNT*E7984PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `8442PR0002` | `PT*CNT*E8442PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `8442PR0002` | `PT*CNT*E8442PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `8765PR0002` | `PT*CNT*E8765PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `8765PR0002` | `PT*CNT*E8765PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `9369PR0002` | `PT*CNT*E9369PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `9369PR0002` | `PT*CNT*E9369PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `9587PR0004` | `PT*CNT*E9587PR0004*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `9587PR0004` | `PT*CNT*E9587PR0004*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `9648PR0002` | `PT*CNT*E9648PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `9648PR0002` | `PT*CNT*E9648PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0203PR0006` | `PT*CNT*E0203PR0006*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-10-12 |
@@ -2587,6 +2826,10 @@
 | MÉDIO | `ohm_under` | `0460PR0006` | `PT*CNT*E0460PR0006*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0460PR0007` | `PT*CNT*E0460PR0007*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0460PR0007` | `PT*CNT*E0460PR0007*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `0461PR0005` | `PT*CNT*E0461PR0005*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `0461PR0005` | `PT*CNT*E0461PR0005*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `0461PR0006` | `PT*CNT*E0461PR0006*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `0461PR0006` | `PT*CNT*E0461PR0006*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-12-07 |
 | MÉDIO | `ohm_under` | `0464PR0005` | `PT*CNT*E0464PR0005*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0464PR0005` | `PT*CNT*E0464PR0005*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0464PR0006` | `PT*CNT*E0464PR0006*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-10-12 |
@@ -2595,6 +2838,8 @@
 | MÉDIO | `ohm_under` | `0468PR0004` | `PT*CNT*E0468PR0004*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0468PR0005` | `PT*CNT*E0468PR0005*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `0468PR0005` | `PT*CNT*E0468PR0005*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-10-12 |
+| MÉDIO | `ohm_under` | `1504PR0004` | `PT*CNT*E1504PR0004*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-12-07 |
+| MÉDIO | `ohm_under` | `1504PR0004` | `PT*CNT*E1504PR0004*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-12-07 |
 | MÉDIO | `fake_3p` | `A0116PL0001` | `PT*CNT*EA0116PL0001*1` | 7 kW a 230 V em mode3AC3p | 2026-12-07 |
 | MÉDIO | `fake_3p` | `ON03PL0015` | `PT*CNT*EON03PL0015*1` | 7 kW a 230 V em mode3AC3p | 2026-12-07 |
 | MÉDIO | `fake_3p` | `ON03PL0016` | `PT*CNT*EON03PL0016*1` | 7 kW a 230 V em mode3AC3p | 2026-12-07 |
@@ -2619,6 +2864,10 @@
 | MÉDIO | `dc_missing_v` | `0232PR0003` | `PT*CNT*E0232PR0003*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
 | MÉDIO | `dc_missing_v` | `0258PR0002` | `PT*CNT*E0258PR0002*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
 | MÉDIO | `dc_missing_v` | `0258PR0002` | `PT*CNT*E0258PR0002*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
+| MÉDIO | `dc_missing_v` | `0281PR0002` | `PT*CNT*E0281PR0002*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
+| MÉDIO | `dc_missing_v` | `0281PR0002` | `PT*CNT*E0281PR0002*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
+| MÉDIO | `dc_missing_v` | `0289PR0003` | `PT*CNT*E0289PR0003*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
+| MÉDIO | `dc_missing_v` | `0289PR0003` | `PT*CNT*E0289PR0003*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
 | MÉDIO | `dc_missing_v` | `0319PR0002` | `PT*CNT*E0319PR0002*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
 | MÉDIO | `dc_missing_v` | `0319PR0002` | `PT*CNT*E0319PR0002*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
 | MÉDIO | `dc_missing_v` | `0389PR0003` | `PT*CNT*E0389PR0003*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
@@ -2629,6 +2878,10 @@
 | MÉDIO | `dc_missing_v` | `0927PR0004` | `PT*CNT*E0927PR0004*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
 | MÉDIO | `dc_missing_v` | `1000PR0002` | `PT*CNT*E1000PR0002*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
 | MÉDIO | `dc_missing_v` | `1000PR0002` | `PT*CNT*E1000PR0002*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
+| MÉDIO | `dc_missing_v` | `1057PR0003` | `PT*CNT*E1057PR0003*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
+| MÉDIO | `dc_missing_v` | `1057PR0003` | `PT*CNT*E1057PR0003*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
+| MÉDIO | `dc_missing_v` | `1415PR0002` | `PT*CNT*E1415PR0002*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
+| MÉDIO | `dc_missing_v` | `1415PR0002` | `PT*CNT*E1415PR0002*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
 | MÉDIO | `dc_missing_v` | `1501PR0003` | `PT*CNT*E1501PR0003*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
 | MÉDIO | `dc_missing_v` | `1501PR0003` | `PT*CNT*E1501PR0003*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
 | MÉDIO | `dc_missing_v` | `1910PR0003` | `PT*CNT*E1910PR0003*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
@@ -2651,54 +2904,230 @@
 | MÉDIO | `dc_missing_v` | `A0109PR0002` | `PT*CNT*EA0109PR0002*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
 | MÉDIO | `dc_missing_v` | `A0115PR0002` | `PT*CNT*EA0115PR0002*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
 | MÉDIO | `dc_missing_v` | `A0115PR0002` | `PT*CNT*EA0115PR0002*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0460PL0001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0494PR0001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0494PR0002` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0494PR0003` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `1504PR0002` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `2632PR0001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `2632PR0002` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `2864PR0009` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `3466PR0002` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `3466PR0003` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `A0098PL0001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `A0099PL0001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `A0100PR0001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `A0104PL0001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `A0105PL0001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `A0105PR0002` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `A0106PR0001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `A0109PL0001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `A0109PR0002` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `A0116PL0001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `A099PL0001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `E071PL0002` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `E071PL0003` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `E071PL0004` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `E071PL0006` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `E071PL0007` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `E071PL0008` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `E071PL0009` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `E071PL0010` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `E071PL0011` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `E071PL0012` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `E071PL0013` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `E071PL0014` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `E071PR0022` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `E071PR0023` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0255PR0002` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0256PL0001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `1618PL0001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `A0121PR0001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ON03PR0027` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0001PR0030` | `—` | 97,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0002PR0009` | `—` | 96,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0323PR0002` | `—` | 95,7% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `2864PR0004` | `—` | 94,7% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `1902PR0002` | `—` | 86,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0296PR0002` | `—` | 85,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0230PR0002` | `—` | 82,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0930PR0001` | `—` | 81,5% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0001PL0002` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0001PL0003` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0001PL0004` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0001PL0005` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0001PL0006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0001PL0007` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0001PL0008` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0001PR0030` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0218PR0003` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0255PR0002` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0256PL0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0460PL0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0494PR0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0494PR0002` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0494PR0003` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `1504PR0002` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `1504PR0005` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `2632PR0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `2632PR0002` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `2864PR0009` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `3341PL0002` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `3341PR0003` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `3341PR0004` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `3466PR0002` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `3466PR0003` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `7678PL0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `A0098PL0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `A0099PL0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `A0100PR0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `A0104PL0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `A0105PL0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `A0105PR0002` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `A0106PR0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `A0109PL0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `A0109PR0002` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `A0116PL0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `A0121PR0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `A099PL0001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `E071PL0002` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `E071PL0003` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `E071PL0004` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `E071PL0006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `E071PL0007` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `E071PL0008` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `E071PL0009` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `E071PL0010` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `E071PL0011` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `E071PL0012` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `E071PL0013` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `E071PL0014` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `E071PR0022` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `E071PR0023` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ON03PR0027` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `6874PR0001` | `—` | 96,4% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0335PR0001` | `—` | 96,1% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0323PR0002` | `—` | 95,9% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0207PR0003` | `—` | 94,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `1902PR0002` | `—` | 94,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `2864PR0004` | `—` | 92,2% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `0842PR0002` | `—` | 89,6% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `0002PR0009` | `—` | 86,3% avariado em 25.57 dias | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PL0002` | `—` | 0001PL0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PL0003` | `—` | 0001PL0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PL0004` | `—` | 0001PL0004 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PL0005` | `—` | 0001PL0005 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PL0006` | `—` | 0001PL0006 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PL0007` | `—` | 0001PL0007 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PL0008` | `—` | 0001PL0008 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PL0014` | `—` | 0001PL0014 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PR0009` | `—` | 0001PR0009 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PR0010` | `—` | 0001PR0010 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PR0035` | `—` | 0001PR0035 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PR0036` | `—` | 0001PR0036 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PR0037` | `—` | 0001PR0037 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PR0038` | `—` | 0001PR0038 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PR0039` | `—` | 0001PR0039 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PR0040` | `—` | 0001PR0040 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PR0041` | `—` | 0001PR0041 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PR0042` | `—` | 0001PR0042 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0001PR0043` | `—` | 0001PR0043 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0002PL0003` | `—` | 0002PL0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0002PR0001` | `—` | 0002PR0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0002PR0002` | `—` | 0002PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0004PR0006` | `—` | 0004PR0006 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0004PR0007` | `—` | 0004PR0007 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0004PR0008` | `—` | 0004PR0008 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0004PR0009` | `—` | 0004PR0009 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0004PR0010` | `—` | 0004PR0010 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0205PL0001` | `—` | 0205PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0207PL0001` | `—` | 0207PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0207PL0002` | `—` | 0207PL0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0207PR0003` | `—` | 0207PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0209PL0001` | `—` | 0209PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0209PL0002` | `—` | 0209PL0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0209PR0003` | `—` | 0209PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0210PL0001` | `—` | 0210PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0210PL0002` | `—` | 0210PL0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0210PR0003` | `—` | 0210PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0215PL0002` | `—` | 0215PL0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0215PR0003` | `—` | 0215PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0217PL0002` | `—` | 0217PL0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0217PR0005` | `—` | 0217PR0005 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0218PL0001` | `—` | 0218PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0218PR0003` | `—` | 0218PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0239PL0001` | `—` | 0239PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0239PR0003` | `—` | 0239PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0269PR0002` | `—` | 0269PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0271PR0002` | `—` | 0271PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0278PL0001` | `—` | 0278PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0278PR0002` | `—` | 0278PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0281PL0001` | `—` | 0281PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0281PR0002` | `—` | 0281PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0289PL0001` | `—` | 0289PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0289PR0002` | `—` | 0289PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0289PR0003` | `—` | 0289PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0295PL0001` | `—` | 0295PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0295PR0002` | `—` | 0295PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0335PR0001` | `—` | 0335PR0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0375PL0001` | `—` | 0375PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0446PL0001` | `—` | 0446PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0446PL0002` | `—` | 0446PL0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0446PR0003` | `—` | 0446PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0461PR0001` | `—` | 0461PR0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0461PR0002` | `—` | 0461PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0461PR0003` | `—` | 0461PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0461PR0005` | `—` | 0461PR0005 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0461PR0006` | `—` | 0461PR0006 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0842PL0001` | `—` | 0842PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0842PR0002` | `—` | 0842PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0845PL0001` | `—` | 0845PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0845PR0002` | `—` | 0845PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `0940PL0001` | `—` | 0940PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1057PL0001` | `—` | 1057PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1057PR0002` | `—` | 1057PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1057PR0003` | `—` | 1057PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1391PR0002` | `—` | 1391PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1393PL0001` | `—` | 1393PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1393PR0002` | `—` | 1393PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1393PR0003` | `—` | 1393PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1415PR0002` | `—` | 1415PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1484PL0001` | `—` | 1484PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1493PL0001` | `—` | 1493PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1493PR0003` | `—` | 1493PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1498PL0001` | `—` | 1498PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1501PL0001` | `—` | 1501PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1501PR0002` | `—` | 1501PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1504PR0003` | `—` | 1504PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1504PR0004` | `—` | 1504PR0004 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1504PR0005` | `—` | 1504PR0005 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1715PL0001` | `—` | 1715PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1911PL0001` | `—` | 1911PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1978PL0001` | `—` | 1978PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1978PL0002` | `—` | 1978PL0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1978PR0003` | `—` | 1978PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `1984PR0003` | `—` | 1984PR0003 | 2026-12-14 |
+| BAIXO | `missing_operator` | `2087PL0001` | `—` | 2087PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `2087PR0002` | `—` | 2087PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `2143PL0001` | `—` | 2143PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `2143PR0002` | `—` | 2143PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `2257PL0001` | `—` | 2257PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `2403PL0001` | `—` | 2403PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `2403PR0002` | `—` | 2403PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `2608PL0001` | `—` | 2608PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3191PL0001` | `—` | 3191PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3191PR0002` | `—` | 3191PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3194PR0003` | `—` | 3194PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3194PR0004` | `—` | 3194PR0004 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3194PR0005` | `—` | 3194PR0005 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3212PL0001` | `—` | 3212PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3212PR0003` | `—` | 3212PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3341PL0002` | `—` | 3341PL0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3341PR0003` | `—` | 3341PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3341PR0004` | `—` | 3341PR0004 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3368PL0001` | `—` | 3368PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3387PL0001` | `—` | 3387PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3466PL0001` | `—` | 3466PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3589PR0004` | `—` | 3589PR0004 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3594PL0001` | `—` | 3594PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3594PL0002` | `—` | 3594PL0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3696PL0001` | `—` | 3696PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3778PL0001` | `—` | 3778PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `3778PR0002` | `—` | 3778PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `4251PL0001` | `—` | 4251PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `4873PL0001` | `—` | 4873PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `4873PR0002` | `—` | 4873PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `5152PL0001` | `—` | 5152PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `5767PL0001` | `—` | 5767PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `5767PR0002` | `—` | 5767PR0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `5767PR0003` | `—` | 5767PR0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `6173PL0001` | `—` | 6173PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `6175PL0001` | `—` | 6175PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `6175PL0002` | `—` | 6175PL0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `6874PR0001` | `—` | 6874PR0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `7012PL0001` | `—` | 7012PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `7678PL0001` | `—` | 7678PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `7695PL0001` | `—` | 7695PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `7940PL0001` | `—` | 7940PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `7984PR0001` | `—` | 7984PR0001 | 2026-12-14 |
+| BAIXO | `missing_operator` | `7984PR0002` | `—` | 7984PR0002 | 2026-12-14 |
+| BAIXO | `missing_operator` | `9379PL0001` | `—` | 9379PL0001 | 2026-12-07 |
+| BAIXO | `missing_operator` | `9587PL0002` | `—` | 9587PL0002 | 2026-12-07 |
+| BAIXO | `missing_operator` | `9587PL0003` | `—` | 9587PL0003 | 2026-12-07 |
+| BAIXO | `missing_operator` | `9587PR0004` | `—` | 9587PR0004 | 2026-12-07 |
+| BAIXO | `missing_operator` | `A0104PR0001` | `—` | A0104PR0001 | 2026-12-14 |
+| BAIXO | `usage_missing` | `0001PL0002` | `PT*CNT*E0001PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0002` | `PT*CNT*E0001PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0003` | `PT*CNT*E0001PL0003*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0003` | `PT*CNT*E0001PL0003*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0004` | `PT*CNT*E0001PL0004*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0004` | `PT*CNT*E0001PL0004*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0005` | `PT*CNT*E0001PL0005*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0005` | `PT*CNT*E0001PL0005*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0006` | `PT*CNT*E0001PL0006*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0006` | `PT*CNT*E0001PL0006*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0007` | `PT*CNT*E0001PL0007*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0007` | `PT*CNT*E0001PL0007*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0008` | `PT*CNT*E0001PL0008*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0008` | `PT*CNT*E0001PL0008*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0014` | `PT*CNT*E0001PL0014*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PL0014` | `PT*CNT*E0001PL0014*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0009` | `PT*CNT*E0001PR0009*1` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0009` | `PT*CNT*E0001PR0009*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0010` | `PT*CNT*E0001PR0010*1` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0010` | `PT*CNT*E0001PR0010*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0001PR0013` | `PT*CNT*E0001PR0013*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0001PR0013` | `PT*CNT*E0001PR0013*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0001PR0030` | `PT*CNT*E0001PR0030*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -2711,6 +3140,26 @@
 | BAIXO | `usage_missing` | `0001PR0033` | `PT*CNT*E0001PR0033*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0001PR0034` | `PT*CNT*E0001PR0034*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0001PR0034` | `PT*CNT*E0001PR0034*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0035` | `PT*CNT*E0001PR0035*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0035` | `PT*CNT*E0001PR0035*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0036` | `PT*CNT*E0001PR0036*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0036` | `PT*CNT*E0001PR0036*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0037` | `PT*CNT*E0001PR0037*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0037` | `PT*CNT*E0001PR0037*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0038` | `PT*CNT*E0001PR0038*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0038` | `PT*CNT*E0001PR0038*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0039` | `PT*CNT*E0001PR0039*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0039` | `PT*CNT*E0001PR0039*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0040` | `PT*CNT*E0001PR0040*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0040` | `PT*CNT*E0001PR0040*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0041` | `PT*CNT*E0001PR0041*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0041` | `PT*CNT*E0001PR0041*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0042` | `PT*CNT*E0001PR0042*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0042` | `PT*CNT*E0001PR0042*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0043` | `PT*CNT*E0001PR0043*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0001PR0043` | `PT*CNT*E0001PR0043*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0002PL0003` | `PT*CNT*E0002PL0003*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0002PL0003` | `PT*CNT*E0002PL0003*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0002PL0007` | `PT*CNT*E0002PL0007*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0002PL0007` | `PT*CNT*E0002PL0007*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0002PL0008` | `PT*CNT*E0002PL0008*1` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -2733,6 +3182,10 @@
 | BAIXO | `usage_missing` | `0002PL0018` | `PT*CNT*E0002PL0018*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0002PL0019` | `PT*CNT*E0002PL0019*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0002PL0019` | `PT*CNT*E0002PL0019*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0002PR0001` | `PT*CNT*E0002PR0001*1` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0002PR0001` | `PT*CNT*E0002PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0002PR0002` | `PT*CNT*E0002PR0002*1` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0002PR0002` | `PT*CNT*E0002PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0002PR0009` | `PT*CNT*E0002PR0009*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0002PR0009` | `PT*CNT*E0002PR0009*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0002PR0009` | `PT*CNT*E0002PR0009*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -2766,6 +3219,16 @@
 | BAIXO | `usage_missing` | `0004PR0004` | `PT*CNT*E0004PR0004*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0004PR0005` | `PT*CNT*E0004PR0005*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0004PR0005` | `PT*CNT*E0004PR0005*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0004PR0006` | `PT*CNT*E0004PR0006*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0004PR0006` | `PT*CNT*E0004PR0006*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0004PR0007` | `PT*CNT*E0004PR0007*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0004PR0007` | `PT*CNT*E0004PR0007*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0004PR0008` | `PT*CNT*E0004PR0008*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0004PR0008` | `PT*CNT*E0004PR0008*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0004PR0009` | `PT*CNT*E0004PR0009*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0004PR0009` | `PT*CNT*E0004PR0009*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0004PR0010` | `PT*CNT*E0004PR0010*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0004PR0010` | `PT*CNT*E0004PR0010*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0107PR0005` | `PT*CNT*E0107PR0005*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0107PR0005` | `PT*CNT*E0107PR0005*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0203PR0004` | `PT*CNT*E0203PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -2783,8 +3246,28 @@
 | BAIXO | `usage_missing` | `0204PR0003` | `PT*CNT*E0204PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0204PR0004` | `PT*CNT*E0204PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0204PR0004` | `PT*CNT*E0204PR0004*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0205PL0001` | `PT*CNT*E0205PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0205PL0001` | `PT*CNT*E0205PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0205PR0003` | `PT*CNT*E0205PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0205PR0003` | `PT*CNT*E0205PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0207PL0001` | `PT*CNT*E0207PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0207PL0001` | `PT*CNT*E0207PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0207PL0002` | `PT*CNT*E0207PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0207PL0002` | `PT*CNT*E0207PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0207PR0003` | `PT*CNT*E0207PR0003*1` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0207PR0003` | `PT*CNT*E0207PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0209PL0001` | `PT*CNT*E0209PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0209PL0001` | `PT*CNT*E0209PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0209PL0002` | `PT*CNT*E0209PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0209PL0002` | `PT*CNT*E0209PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0209PR0003` | `PT*CNT*E0209PR0003*1` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0209PR0003` | `PT*CNT*E0209PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0210PL0001` | `PT*CNT*E0210PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0210PL0001` | `PT*CNT*E0210PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0210PL0002` | `PT*CNT*E0210PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0210PL0002` | `PT*CNT*E0210PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0210PR0003` | `PT*CNT*E0210PR0003*1` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0210PR0003` | `PT*CNT*E0210PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0210PR0004` | `PT*CNT*E0210PR0004*1` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0210PR0004` | `PT*CNT*E0210PR0004*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0211PR0001` | `PT*CNT*E0211PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -2798,12 +3281,24 @@
 | BAIXO | `usage_missing` | `0213PR0002` | `PT*CNT*E0213PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0213PR0002` | `PT*CNT*E0213PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0213PR0002` | `PT*CNT*E0213PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0215PL0002` | `PT*CNT*E0215PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0215PL0002` | `PT*CNT*E0215PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0215PR0001` | `PT*CNT*E0215PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0215PR0001` | `PT*CNT*E0215PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0215PR0002` | `PT*CNT*E0215PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0215PR0002` | `PT*CNT*E0215PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0215PR0003` | `PT*CNT*E0215PR0003*1` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0215PR0003` | `PT*CNT*E0215PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0215PR0004` | `PT*CNT*E0215PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0215PR0004` | `PT*CNT*E0215PR0004*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0217PL0002` | `PT*CNT*E0217PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0217PL0002` | `PT*CNT*E0217PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0217PR0005` | `PT*CNT*E0217PR0005*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0217PR0005` | `PT*CNT*E0217PR0005*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0218PL0001` | `PT*CNT*E0218PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0218PL0001` | `PT*CNT*E0218PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0218PR0003` | `PT*CNT*E0218PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0218PR0003` | `PT*CNT*E0218PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0223PR0002` | `PT*CNT*E0223PR0002*1` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0223PR0002` | `PT*CNT*E0223PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0223PR0003` | `PT*CNT*E0223PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -2831,6 +3326,11 @@
 | BAIXO | `usage_missing` | `0235PR0002` | `PT*CNT*E0235PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0235PR0002` | `PT*CNT*E0235PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0235PR0002` | `PT*CNT*E0235PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0239PL0001` | `PT*CNT*E0239PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0239PL0001` | `PT*CNT*E0239PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0239PR0003` | `PT*CNT*E0239PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0239PR0003` | `PT*CNT*E0239PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0239PR0003` | `PT*CNT*E0239PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0240PL0001` | `PT*CNT*E0240PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0240PL0001` | `PT*CNT*E0240PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0241PL0001` | `PT*CNT*E0241PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -2895,11 +3395,17 @@
 | BAIXO | `usage_missing` | `0263PL0001` | `PT*CNT*E0263PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0269PL0001` | `PT*CNT*E0269PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0269PL0001` | `PT*CNT*E0269PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0269PR0002` | `PT*CNT*E0269PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0269PR0002` | `PT*CNT*E0269PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0269PR0002` | `PT*CNT*E0269PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0270PL0001` | `PT*CNT*E0270PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0270PL0001` | `PT*CNT*E0270PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0270PR0002` | `PT*CNT*E0270PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0270PR0002` | `PT*CNT*E0270PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0270PR0002` | `PT*CNT*E0270PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0271PR0002` | `PT*CNT*E0271PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0271PR0002` | `PT*CNT*E0271PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0271PR0002` | `PT*CNT*E0271PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0275PL0001` | `PT*CNT*E0275PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0275PL0001` | `PT*CNT*E0275PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0275PR0002` | `PT*CNT*E0275PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -2909,6 +3415,10 @@
 | BAIXO | `usage_missing` | `0277PR0002` | `PT*CNT*E0277PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0277PR0002` | `PT*CNT*E0277PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0277PR0002` | `PT*CNT*E0277PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0278PL0001` | `PT*CNT*E0278PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0278PL0001` | `PT*CNT*E0278PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0278PR0002` | `PT*CNT*E0278PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0278PR0002` | `PT*CNT*E0278PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0279PL0001` | `PT*CNT*E0279PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0279PL0001` | `PT*CNT*E0279PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0279PR0002` | `PT*CNT*E0279PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -2917,6 +3427,10 @@
 | BAIXO | `usage_missing` | `0280PR0001` | `PT*CNT*E0280PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0280PR0002` | `PT*CNT*E0280PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0280PR0002` | `PT*CNT*E0280PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0281PL0001` | `PT*CNT*E0281PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0281PL0001` | `PT*CNT*E0281PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0281PR0002` | `PT*CNT*E0281PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0281PR0002` | `PT*CNT*E0281PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0284PL0001` | `PT*CNT*E0284PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0284PL0001` | `PT*CNT*E0284PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0284PR0002` | `PT*CNT*E0284PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -2927,6 +3441,12 @@
 | BAIXO | `usage_missing` | `0288PR0002` | `PT*CNT*E0288PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0288PR0002` | `PT*CNT*E0288PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0288PR0002` | `PT*CNT*E0288PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0289PL0001` | `PT*CNT*E0289PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0289PL0001` | `PT*CNT*E0289PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0289PR0002` | `PT*CNT*E0289PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0289PR0002` | `PT*CNT*E0289PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0289PR0003` | `PT*CNT*E0289PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0289PR0003` | `PT*CNT*E0289PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0291PL0001` | `PT*CNT*E0291PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0291PL0001` | `PT*CNT*E0291PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0291PR0002` | `PT*CNT*E0291PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -2942,6 +3462,11 @@
 | BAIXO | `usage_missing` | `0294PR0002` | `PT*CNT*E0294PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0294PR0003` | `PT*CNT*E0294PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0294PR0003` | `PT*CNT*E0294PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0295PL0001` | `PT*CNT*E0295PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0295PL0001` | `PT*CNT*E0295PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0295PR0002` | `PT*CNT*E0295PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0295PR0002` | `PT*CNT*E0295PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0295PR0002` | `PT*CNT*E0295PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0296PL0001` | `PT*CNT*E0296PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0296PL0001` | `PT*CNT*E0296PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0296PR0002` | `PT*CNT*E0296PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -2981,10 +3506,14 @@
 | BAIXO | `usage_missing` | `0333PR0003` | `PT*CNT*E0333PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0333PR0004` | `PT*CNT*E0333PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0333PR0004` | `PT*CNT*E0333PR0004*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0335PR0001` | `PT*CNT*E0335PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0335PR0001` | `PT*CNT*E0335PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0340PR0001` | `PT*CNT*E0340PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0340PR0001` | `PT*CNT*E0340PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0340PR0002` | `PT*CNT*E0340PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0340PR0002` | `PT*CNT*E0340PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0375PL0001` | `PT*CNT*E0375PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0375PL0001` | `PT*CNT*E0375PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0375PR0002` | `PT*CNT*E0375PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0375PR0002` | `PT*CNT*E0375PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0375PR0002` | `PT*CNT*E0375PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3014,6 +3543,13 @@
 | BAIXO | `usage_missing` | `0439PR0005` | `PT*CNT*E0439PR0005*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0439PR0006` | `PT*CNT*E0439PR0006*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0439PR0006` | `PT*CNT*E0439PR0006*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0446PL0001` | `PT*CNT*E0446PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0446PL0001` | `PT*CNT*E0446PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0446PL0002` | `PT*CNT*E0446PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0446PL0002` | `PT*CNT*E0446PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0446PR0003` | `PT*CNT*E0446PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0446PR0003` | `PT*CNT*E0446PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0446PR0003` | `PT*CNT*E0446PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0459PR0001` | `PT*CNT*E0459PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0459PR0001` | `PT*CNT*E0459PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0459PR0002` | `PT*CNT*E0459PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3041,6 +3577,16 @@
 | BAIXO | `usage_missing` | `0460PR0006` | `PT*CNT*E0460PR0006*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0460PR0007` | `PT*CNT*E0460PR0007*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0460PR0007` | `PT*CNT*E0460PR0007*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0461PR0001` | `PT*CNT*E0461PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0461PR0001` | `PT*CNT*E0461PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0461PR0002` | `PT*CNT*E0461PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0461PR0002` | `PT*CNT*E0461PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0461PR0003` | `PT*CNT*E0461PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0461PR0003` | `PT*CNT*E0461PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0461PR0005` | `PT*CNT*E0461PR0005*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0461PR0005` | `PT*CNT*E0461PR0005*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0461PR0006` | `PT*CNT*E0461PR0006*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0461PR0006` | `PT*CNT*E0461PR0006*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0464PR0001` | `PT*CNT*E0464PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0464PR0001` | `PT*CNT*E0464PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0464PR0002` | `PT*CNT*E0464PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3075,6 +3621,15 @@
 | BAIXO | `usage_missing` | `0494PR0003` | `PT*CNT*E0494PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0494PR0003` | `PT*CNT*E0494PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0494PR0003` | `PT*CNT*E0494PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0842PL0001` | `PT*CNT*E0842PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0842PL0001` | `PT*CNT*E0842PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0842PR0002` | `PT*CNT*E0842PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0842PR0002` | `PT*CNT*E0842PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0845PL0001` | `PT*CNT*E0845PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0845PL0001` | `PT*CNT*E0845PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0845PR0002` | `PT*CNT*E0845PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0845PR0002` | `PT*CNT*E0845PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0845PR0002` | `PT*CNT*E0845PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0867PL0001` | `PT*CNT*E0867PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0867PL0001` | `PT*CNT*E0867PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0867PR0002` | `PT*CNT*E0867PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3092,6 +3647,8 @@
 | BAIXO | `usage_missing` | `0930PR0002` | `PT*CNT*E0930PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0930PR0002` | `PT*CNT*E0930PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0930PR0002` | `PT*CNT*E0930PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0940PL0001` | `PT*CNT*E0940PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `0940PL0001` | `PT*CNT*E0940PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0940PR0002` | `PT*CNT*E0940PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0940PR0002` | `PT*CNT*E0940PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `0940PR0002` | `PT*CNT*E0940PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3140,6 +3697,12 @@
 | BAIXO | `usage_missing` | `1056PR0003` | `PT*CNT*E1056PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1056PR0003` | `PT*CNT*E1056PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1056PR0003` | `PT*CNT*E1056PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1057PL0001` | `PT*CNT*E1057PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1057PL0001` | `PT*CNT*E1057PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1057PR0002` | `PT*CNT*E1057PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1057PR0002` | `PT*CNT*E1057PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1057PR0003` | `PT*CNT*E1057PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1057PR0003` | `PT*CNT*E1057PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1059PL0001` | `PT*CNT*E1059PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1059PL0001` | `PT*CNT*E1059PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1059PR0002` | `PT*CNT*E1059PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3155,8 +3718,17 @@
 | BAIXO | `usage_missing` | `1352PR0003` | `PT*CNT*E1352PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1391PL0001` | `PT*CNT*E1391PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1391PL0001` | `PT*CNT*E1391PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1391PR0002` | `PT*CNT*E1391PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1391PR0002` | `PT*CNT*E1391PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1391PR0003` | `PT*CNT*E1391PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1391PR0003` | `PT*CNT*E1391PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1393PL0001` | `PT*CNT*E1393PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1393PL0001` | `PT*CNT*E1393PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1393PR0002` | `PT*CNT*E1393PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1393PR0002` | `PT*CNT*E1393PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1393PR0003` | `PT*CNT*E1393PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1393PR0003` | `PT*CNT*E1393PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1393PR0003` | `PT*CNT*E1393PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1397PR0001` | `PT*CNT*E1397PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1397PR0001` | `PT*CNT*E1397PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1397PR0002` | `PT*CNT*E1397PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3164,10 +3736,25 @@
 | BAIXO | `usage_missing` | `1397PR0002` | `PT*CNT*E1397PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1415PL0001` | `PT*CNT*E1415PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1415PL0001` | `PT*CNT*E1415PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1415PR0002` | `PT*CNT*E1415PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1415PR0002` | `PT*CNT*E1415PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1484PL0001` | `PT*CNT*E1484PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1484PL0001` | `PT*CNT*E1484PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1493PL0001` | `PT*CNT*E1493PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1493PL0001` | `PT*CNT*E1493PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1493PR0003` | `PT*CNT*E1493PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1493PR0003` | `PT*CNT*E1493PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1493PR0003` | `PT*CNT*E1493PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1498PL0001` | `PT*CNT*E1498PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1498PL0001` | `PT*CNT*E1498PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1498PR0002` | `PT*CNT*E1498PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1498PR0002` | `PT*CNT*E1498PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1499PL0001` | `PT*CNT*E1499PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1499PL0001` | `PT*CNT*E1499PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1501PL0001` | `PT*CNT*E1501PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1501PL0001` | `PT*CNT*E1501PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1501PR0002` | `PT*CNT*E1501PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1501PR0002` | `PT*CNT*E1501PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1501PR0003` | `PT*CNT*E1501PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1501PR0003` | `PT*CNT*E1501PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1503PR0001` | `PT*CNT*E1503PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3176,6 +3763,12 @@
 | BAIXO | `usage_missing` | `1504PL0001` | `PT*CNT*E1504PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1504PR0002` | `PT*CNT*E1504PR0002*1` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1504PR0002` | `PT*CNT*E1504PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1504PR0003` | `PT*CNT*E1504PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1504PR0003` | `PT*CNT*E1504PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1504PR0004` | `PT*CNT*E1504PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1504PR0004` | `PT*CNT*E1504PR0004*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1504PR0005` | `PT*CNT*E1504PR0005*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1504PR0005` | `PT*CNT*E1504PR0005*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1505PL0001` | `PT*CNT*E1505PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1505PL0001` | `PT*CNT*E1505PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1505PR0002` | `PT*CNT*E1505PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3204,6 +3797,8 @@
 | BAIXO | `usage_missing` | `1704PR0003` | `PT*CNT*E1704PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1704PR0004` | `PT*CNT*E1704PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1704PR0004` | `PT*CNT*E1704PR0004*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1715PL0001` | `PT*CNT*E1715PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1715PL0001` | `PT*CNT*E1715PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1902PL0001` | `PT*CNT*E1902PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1902PL0001` | `PT*CNT*E1902PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1902PR0002` | `PT*CNT*E1902PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3220,11 +3815,19 @@
 | BAIXO | `usage_missing` | `1910PL0001` | `PT*CNT*E1910PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1910PR0003` | `PT*CNT*E1910PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1910PR0003` | `PT*CNT*E1910PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1911PL0001` | `PT*CNT*E1911PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1911PL0001` | `PT*CNT*E1911PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1943PL0001` | `PT*CNT*E1943PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1943PL0001` | `PT*CNT*E1943PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1943PR0002` | `PT*CNT*E1943PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1943PR0002` | `PT*CNT*E1943PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1943PR0002` | `PT*CNT*E1943PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1978PL0001` | `PT*CNT*E1978PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1978PL0001` | `PT*CNT*E1978PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1978PL0002` | `PT*CNT*E1978PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1978PL0002` | `PT*CNT*E1978PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1978PR0003` | `PT*CNT*E1978PR0003*1` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1978PR0003` | `PT*CNT*E1978PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1981PL0001` | `PT*CNT*E1981PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1981PL0001` | `PT*CNT*E1981PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1981PR0002` | `PT*CNT*E1981PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3233,6 +3836,8 @@
 | BAIXO | `usage_missing` | `1984PL0001` | `PT*CNT*E1984PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1984PR0002` | `PT*CNT*E1984PR0002*1` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1984PR0002` | `PT*CNT*E1984PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `1984PR0003` | `PT*CNT*E1984PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `1984PR0003` | `PT*CNT*E1984PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `1985PL0001` | `PT*CNT*E1985PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1985PL0001` | `PT*CNT*E1985PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `1985PR0002` | `PT*CNT*E1985PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3247,12 +3852,23 @@
 | BAIXO | `usage_missing` | `2086PL0001` | `PT*CNT*E2086PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2086PR0002` | `PT*CNT*E2086PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2086PR0002` | `PT*CNT*E2086PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2087PL0001` | `PT*CNT*E2087PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2087PL0001` | `PT*CNT*E2087PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2087PR0002` | `PT*CNT*E2087PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2087PR0002` | `PT*CNT*E2087PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2143PL0001` | `PT*CNT*E2143PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2143PL0001` | `PT*CNT*E2143PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2143PR0002` | `PT*CNT*E2143PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2143PR0002` | `PT*CNT*E2143PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2143PR0002` | `PT*CNT*E2143PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2210PL0001` | `PT*CNT*E2210PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2210PL0001` | `PT*CNT*E2210PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2252PL0001` | `PT*CNT*E2252PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2252PL0001` | `PT*CNT*E2252PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2253PL0001` | `PT*CNT*E2253PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2253PL0001` | `PT*CNT*E2253PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2257PL0001` | `PT*CNT*E2257PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2257PL0001` | `PT*CNT*E2257PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2393PL0001` | `PT*CNT*E2393PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2393PL0001` | `PT*CNT*E2393PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2393PR0002` | `PT*CNT*E2393PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3261,10 +3877,17 @@
 | BAIXO | `usage_missing` | `2402PR0001` | `PT*CNT*E2402PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2402PR0002` | `PT*CNT*E2402PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2402PR0002` | `PT*CNT*E2402PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2403PL0001` | `PT*CNT*E2403PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2403PL0001` | `PT*CNT*E2403PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2403PR0002` | `PT*CNT*E2403PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2403PR0002` | `PT*CNT*E2403PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2403PR0002` | `PT*CNT*E2403PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2409PL0001` | `PT*CNT*E2409PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2409PL0001` | `PT*CNT*E2409PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2409PR0002` | `PT*CNT*E2409PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2409PR0002` | `PT*CNT*E2409PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2608PL0001` | `PT*CNT*E2608PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `2608PL0001` | `PT*CNT*E2608PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2608PR0002` | `PT*CNT*E2608PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2608PR0002` | `PT*CNT*E2608PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2608PR0002` | `PT*CNT*E2608PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3291,17 +3914,45 @@
 | BAIXO | `usage_missing` | `2864PR0008` | `PT*CNT*E2864PR0008*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2864PR0009` | `PT*CNT*E2864PR0009*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `2864PR0009` | `PT*CNT*E2864PR0009*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3191PL0001` | `PT*CNT*E3191PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3191PL0001` | `PT*CNT*E3191PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3191PR0002` | `PT*CNT*E3191PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3191PR0002` | `PT*CNT*E3191PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3191PR0002` | `PT*CNT*E3191PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3194PR0003` | `PT*CNT*E3194PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3194PR0003` | `PT*CNT*E3194PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3194PR0004` | `PT*CNT*E3194PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3194PR0004` | `PT*CNT*E3194PR0004*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3194PR0005` | `PT*CNT*E3194PR0005*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3194PR0005` | `PT*CNT*E3194PR0005*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3212PL0001` | `PT*CNT*E3212PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3212PL0001` | `PT*CNT*E3212PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3212PR0003` | `PT*CNT*E3212PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3212PR0003` | `PT*CNT*E3212PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3341PL0002` | `PT*CNT*E3341PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3341PL0002` | `PT*CNT*E3341PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3341PR0003` | `PT*CNT*E3341PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3341PR0003` | `PT*CNT*E3341PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3341PR0004` | `PT*CNT*E3341PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3341PR0004` | `PT*CNT*E3341PR0004*2` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3341PR0004` | `PT*CNT*E3341PR0004*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3366PL0001` | `PT*CNT*E3366PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3366PL0001` | `PT*CNT*E3366PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3366PR0002` | `PT*CNT*E3366PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3366PR0002` | `PT*CNT*E3366PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3366PR0002` | `PT*CNT*E3366PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3368PL0001` | `PT*CNT*E3368PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3368PL0001` | `PT*CNT*E3368PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3386PL0001` | `PT*CNT*E3386PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3386PL0001` | `PT*CNT*E3386PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3386PR0002` | `PT*CNT*E3386PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3386PR0002` | `PT*CNT*E3386PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3386PR0003` | `PT*CNT*E3386PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3386PR0003` | `PT*CNT*E3386PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3387PL0001` | `PT*CNT*E3387PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3387PL0001` | `PT*CNT*E3387PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3466PL0001` | `PT*CNT*E3466PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3466PL0001` | `PT*CNT*E3466PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3466PR0002` | `PT*CNT*E3466PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3466PR0002` | `PT*CNT*E3466PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3466PR0003` | `PT*CNT*E3466PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3313,11 +3964,17 @@
 | BAIXO | `usage_missing` | `3589PR0003` | `PT*CNT*E3589PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3589PR0003` | `PT*CNT*E3589PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3589PR0003` | `PT*CNT*E3589PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3589PR0004` | `PT*CNT*E3589PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3589PR0004` | `PT*CNT*E3589PR0004*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3590PL0001` | `PT*CNT*E3590PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3590PL0001` | `PT*CNT*E3590PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3590PR0002` | `PT*CNT*E3590PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3590PR0002` | `PT*CNT*E3590PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3590PR0002` | `PT*CNT*E3590PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3594PL0001` | `PT*CNT*E3594PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3594PL0001` | `PT*CNT*E3594PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3594PL0002` | `PT*CNT*E3594PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3594PL0002` | `PT*CNT*E3594PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3603PL0001` | `PT*CNT*E3603PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3603PL0001` | `PT*CNT*E3603PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3603PR0002` | `PT*CNT*E3603PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3330,6 +3987,8 @@
 | BAIXO | `usage_missing` | `3605PR0003` | `PT*CNT*E3605PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3605PR0004` | `PT*CNT*E3605PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3605PR0004` | `PT*CNT*E3605PR0004*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3696PL0001` | `PT*CNT*E3696PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3696PL0001` | `PT*CNT*E3696PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3696PR0002` | `PT*CNT*E3696PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3696PR0002` | `PT*CNT*E3696PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3696PR0002` | `PT*CNT*E3696PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3343,12 +4002,19 @@
 | BAIXO | `usage_missing` | `3776PR0002` | `PT*CNT*E3776PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3776PR0002` | `PT*CNT*E3776PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3776PR0002` | `PT*CNT*E3776PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3778PL0001` | `PT*CNT*E3778PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3778PL0001` | `PT*CNT*E3778PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3778PR0002` | `PT*CNT*E3778PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3778PR0002` | `PT*CNT*E3778PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `3778PR0002` | `PT*CNT*E3778PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3886PL0001` | `PT*CNT*E3886PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3886PL0001` | `PT*CNT*E3886PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3886PR0002` | `PT*CNT*E3886PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `3886PR0002` | `PT*CNT*E3886PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `4246PL0001` | `PT*CNT*E4246PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `4246PL0001` | `PT*CNT*E4246PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `4251PL0001` | `PT*CNT*E4251PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `4251PL0001` | `PT*CNT*E4251PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `4290PL0001` | `PT*CNT*E4290PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `4290PL0001` | `PT*CNT*E4290PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `4290PR0002` | `PT*CNT*E4290PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3384,6 +4050,10 @@
 | BAIXO | `usage_missing` | `4828PR0002` | `PT*CNT*E4828PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `4828PR0003` | `PT*CNT*E4828PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `4828PR0003` | `PT*CNT*E4828PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `4873PL0001` | `PT*CNT*E4873PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `4873PL0001` | `PT*CNT*E4873PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `4873PR0002` | `PT*CNT*E4873PR0002*1` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `4873PR0002` | `PT*CNT*E4873PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `4961PL0001` | `PT*CNT*E4961PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `4961PL0001` | `PT*CNT*E4961PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `4961PL0002` | `PT*CNT*E4961PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -3391,6 +4061,8 @@
 | BAIXO | `usage_missing` | `4961PR0003` | `PT*CNT*E4961PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `4961PR0003` | `PT*CNT*E4961PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `4961PR0003` | `PT*CNT*E4961PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `5152PL0001` | `PT*CNT*E5152PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `5152PL0001` | `PT*CNT*E5152PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `5152PR0003` | `PT*CNT*E5152PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `5152PR0003` | `PT*CNT*E5152PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `5152PR0003` | `PT*CNT*E5152PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3419,10 +4091,18 @@
 | BAIXO | `usage_missing` | `5766PL0001` | `PT*CNT*E5766PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `5766PR0002` | `PT*CNT*E5766PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `5766PR0002` | `PT*CNT*E5766PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `5767PL0001` | `PT*CNT*E5767PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `5767PL0001` | `PT*CNT*E5767PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `5767PR0002` | `PT*CNT*E5767PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `5767PR0002` | `PT*CNT*E5767PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `5767PR0003` | `PT*CNT*E5767PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `5767PR0003` | `PT*CNT*E5767PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6091PL0001` | `PT*CNT*E6091PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6091PL0001` | `PT*CNT*E6091PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6091PR0002` | `PT*CNT*E6091PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6091PR0002` | `PT*CNT*E6091PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `6173PL0001` | `PT*CNT*E6173PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `6173PL0001` | `PT*CNT*E6173PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6173PR0002` | `PT*CNT*E6173PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6173PR0002` | `PT*CNT*E6173PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6173PR0002` | `PT*CNT*E6173PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3431,15 +4111,23 @@
 | BAIXO | `usage_missing` | `6174PR0002` | `PT*CNT*E6174PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6174PR0002` | `PT*CNT*E6174PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6174PR0002` | `PT*CNT*E6174PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `6175PL0001` | `PT*CNT*E6175PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `6175PL0001` | `PT*CNT*E6175PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `6175PL0002` | `PT*CNT*E6175PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `6175PL0002` | `PT*CNT*E6175PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6318PL0001` | `PT*CNT*E6318PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6318PL0001` | `PT*CNT*E6318PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6318PR0002` | `PT*CNT*E6318PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6318PR0002` | `PT*CNT*E6318PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `6874PR0001` | `PT*CNT*E6874PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `6874PR0001` | `PT*CNT*E6874PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6891PL0001` | `PT*CNT*E6891PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6891PL0001` | `PT*CNT*E6891PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6891PR0002` | `PT*CNT*E6891PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6891PR0002` | `PT*CNT*E6891PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `6891PR0002` | `PT*CNT*E6891PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `7012PL0001` | `PT*CNT*E7012PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `7012PL0001` | `PT*CNT*E7012PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7031PR0002` | `PT*CNT*E7031PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7031PR0002` | `PT*CNT*E7031PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7031PR0003` | `PT*CNT*E7031PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3455,6 +4143,8 @@
 | BAIXO | `usage_missing` | `7588PL0001` | `PT*CNT*E7588PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7588PR0002` | `PT*CNT*E7588PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7588PR0002` | `PT*CNT*E7588PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `7678PL0001` | `PT*CNT*E7678PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `7678PL0001` | `PT*CNT*E7678PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7678PR0002` | `PT*CNT*E7678PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7678PR0002` | `PT*CNT*E7678PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7678PR0003` | `PT*CNT*E7678PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3465,6 +4155,8 @@
 | BAIXO | `usage_missing` | `7679PR0002` | `PT*CNT*E7679PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7679PR0003` | `PT*CNT*E7679PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7679PR0003` | `PT*CNT*E7679PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `7695PL0001` | `PT*CNT*E7695PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `7695PL0001` | `PT*CNT*E7695PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7695PL0002` | `PT*CNT*E7695PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7695PL0002` | `PT*CNT*E7695PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7695PR0003` | `PT*CNT*E7695PR0003*1` | chademo: usage_type vazio | 2026-12-07 |
@@ -3485,11 +4177,18 @@
 | BAIXO | `usage_missing` | `7922PR0002` | `PT*CNT*E7922PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7922PR0002` | `PT*CNT*E7922PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7922PR0002` | `PT*CNT*E7922PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `7940PL0001` | `PT*CNT*E7940PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `7940PL0001` | `PT*CNT*E7940PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7940PR0002` | `PT*CNT*E7940PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7940PR0002` | `PT*CNT*E7940PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7940PR0002` | `PT*CNT*E7940PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7943PL0001` | `PT*CNT*E7943PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `7943PL0001` | `PT*CNT*E7943PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `7984PR0001` | `PT*CNT*E7984PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `7984PR0001` | `PT*CNT*E7984PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `7984PR0002` | `PT*CNT*E7984PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `7984PR0002` | `PT*CNT*E7984PR0002*2` | chademo: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `7984PR0002` | `PT*CNT*E7984PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `8435PL0001` | `PT*CNT*E8435PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `8435PL0001` | `PT*CNT*E8435PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `8442PR0002` | `PT*CNT*E8442PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3517,12 +4216,21 @@
 | BAIXO | `usage_missing` | `9369PR0002` | `PT*CNT*E9369PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `9369PR0002` | `PT*CNT*E9369PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `9369PR0002` | `PT*CNT*E9369PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `9379PL0001` | `PT*CNT*E9379PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `9379PL0001` | `PT*CNT*E9379PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `9586PL0001` | `PT*CNT*E9586PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `9586PL0001` | `PT*CNT*E9586PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `9586PR0002` | `PT*CNT*E9586PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `9586PR0002` | `PT*CNT*E9586PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `9586PR0003` | `PT*CNT*E9586PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `9586PR0003` | `PT*CNT*E9586PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `9587PL0002` | `PT*CNT*E9587PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `9587PL0002` | `PT*CNT*E9587PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `9587PL0003` | `PT*CNT*E9587PL0003*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `9587PL0003` | `PT*CNT*E9587PL0003*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `9587PR0004` | `PT*CNT*E9587PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `9587PR0004` | `PT*CNT*E9587PR0004*2` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `9587PR0004` | `PT*CNT*E9587PR0004*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `9622PL0001` | `PT*CNT*E9622PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `9622PL0001` | `PT*CNT*E9622PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `9622PR0002` | `PT*CNT*E9622PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3554,6 +4262,8 @@
 | BAIXO | `usage_missing` | `A0103PR0001` | `PT*CNT*EA0103PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `A0104PL0001` | `PT*CNT*EA0104PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `A0104PL0001` | `PT*CNT*EA0104PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `A0104PR0001` | `PT*CNT*EA0104PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `A0104PR0001` | `PT*CNT*EA0104PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `A0105PL0001` | `PT*CNT*EA0105PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `A0105PL0001` | `PT*CNT*EA0105PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `A0105PR0002` | `PT*CNT*EA0105PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -3637,6 +4347,7 @@
 | BAIXO | `usage_missing` | `ON03PL0025` | `PT*CNT*EON03PL0025*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ON03PR0027` | `PT*CNT*EON03PR0027*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ON03PR0027` | `PT*CNT*EON03PR0027*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `postcode_format` | `0001PL0014` | `—` | city=— postcode=— | 2026-12-07 |
 | BAIXO | `postcode_format` | `0107PR0005` | `—` | city=— postcode=— | 2026-12-07 |
 | BAIXO | `postcode_format` | `0213PL0001` | `—` | city=— postcode=2350-537 | 2026-12-07 |
 | BAIXO | `postcode_format` | `0232PL0001` | `—` | city=— postcode=2725-537 | 2026-12-07 |
@@ -3648,6 +4359,7 @@
 | BAIXO | `postcode_format` | `0261PR0002` | `—` | city=— postcode=— | 2026-12-07 |
 | BAIXO | `postcode_format` | `0375PR0002` | `—` | city=Leiria postcode=— | 2026-12-07 |
 | BAIXO | `postcode_format` | `0439PR0005` | `—` | city=— postcode=2640-453 | 2026-12-07 |
+| BAIXO | `postcode_format` | `0446PR0003` | `—` | city=Loulé postcode=— | 2026-12-07 |
 | BAIXO | `postcode_format` | `0460PL0001` | `—` | city=— postcode=4400-504 | 2026-12-07 |
 | BAIXO | `postcode_format` | `0460PR0005` | `—` | city=— postcode=4400-504 | 2026-12-07 |
 | BAIXO | `postcode_format` | `0930PR0001` | `—` | city=Aroeira postcode=— | 2026-12-07 |
@@ -3655,6 +4367,11 @@
 | BAIXO | `postcode_format` | `0965PL0001` | `—` | city=— postcode=2135-079 | 2026-12-07 |
 | BAIXO | `postcode_format` | `1943PL0001` | `—` | city=Penafiel postcode=— | 2026-12-07 |
 | BAIXO | `postcode_format` | `1943PR0002` | `—` | city=Penafiel postcode=— | 2026-12-07 |
+| BAIXO | `postcode_format` | `3387PL0001` | `—` | city=— postcode=2580-351 | 2026-12-07 |
+| BAIXO | `postcode_format` | `3778PL0001` | `—` | city=— postcode=— | 2026-12-07 |
+| BAIXO | `postcode_format` | `3778PR0002` | `—` | city=— postcode=— | 2026-12-07 |
+| BAIXO | `postcode_format` | `4873PL0001` | `—` | city=Montemor-O-Velho postcode=— | 2026-12-07 |
+| BAIXO | `postcode_format` | `4873PR0002` | `—` | city=Montemor-O-Velho postcode=— | 2026-12-07 |
 | BAIXO | `postcode_format` | `6174PL0001` | `—` | city=— postcode=— | 2026-12-07 |
 | BAIXO | `postcode_format` | `6174PR0002` | `—` | city=— postcode=— | 2026-12-07 |
 | BAIXO | `postcode_format` | `6318PR0002` | `—` | city=— postcode=5070-011 | 2026-12-07 |
@@ -3772,7 +4489,7 @@
 | MÉDIO | `ohm_under` | `AGD-00041` | `PT*DTE*E*AGD*00041*02` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 160 kW (ratio 0,64) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CRZ-00004` | `PT*DTE*E*CRZ*00004*01` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 160 kW (ratio 0,64) | 2026-12-03 |
 | MÉDIO | `ohm_under` | `CRZ-00004` | `PT*DTE*E*CRZ*00004*02` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 160 kW (ratio 0,64) | 2026-12-03 |
-| MÉDIO | `prolonged_outage` | `CRZ-00004` | `—` | 95,5% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CRZ-00004` | `—` | 90,0% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `usage_missing` | `BMT-00006` | `PT*DTE*E*BMT*00006*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `BMT-00006` | `PT*DTE*E*BMT*00006*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `BMT-00007` | `PT*DTE*E*BMT*00007*01` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -3791,10 +4508,10 @@
 | BAIXO | `usage_missing` | `ILH-00035` | `PT*DTE*E*ILH*00035*01` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ILH-00035` | `PT*DTE*E*ILH*00035*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ILH-00035` | `PT*DTE*E*ILH*00035*03` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `CVL-00020` | `CVL-00020-03` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `CVL-00021` | `CVL-00021-03` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `CVL-00020` | `CVL-00020-03` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `CVL-00021` | `CVL-00021-03` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CVL-00022` | `CVL-00022-02` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `CVL-00023` | `CVL-00023-03` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `CVL-00023` | `CVL-00023-03` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CVL-00024` | `CVL-00024-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CVL-00025` | `CVL-00025-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CVL-00025` | `CVL-00025-02` | OSM 1000 V | 2026-12-07 |
@@ -3811,7 +4528,7 @@
 | BAIXO | `dc_voltage_diff` | `CVL-00032` | `CVL-00032-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CVL-00033` | `CVL-00033-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CVL-00034` | `CVL-00034-02` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `CVL-00035` | `CVL-00035-03` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `CVL-00035` | `CVL-00035-03` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CVL-00036` | `CVL-00036-03` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CVL-00037` | `CVL-00037-03` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CVL-00038` | `CVL-00038-02` | OSM 1000 V | 2026-12-07 |
@@ -3825,7 +4542,7 @@
 | BAIXO | `dc_voltage_diff` | `CVL-00047` | `CVL-00047-03` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CVL-00055` | `CVL-00055-03` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CVL-00056` | `CVL-00056-03` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `CVL-00059` | `CVL-00059-03` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `CVL-00059` | `CVL-00059-03` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CVL-00060` | `CVL-00060-03` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ILH-00018` | `ILH-00018-03` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ILH-00022` | `ILH-00022-03` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
@@ -3844,26 +4561,28 @@
 <a id="opc-ECOI"></a>
 
 <details>
-<summary><b>ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (80)</b></summary>
+<summary><b>ECOI — Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (68)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
 | CRÍTICO | `ohm_over` | `ORM-00046` | `PT*ECI*E*ORM*00046*01` | iec62196T2COMBO mode4DC: 400 V / 193 A / 120 kW (ratio 1,55) | 2026-11-27 |
 | CRÍTICO | `ohm_over` | `ORM-00046` | `PT*ECI*E*ORM*00046*02` | iec62196T2COMBO mode4DC: 400 V / 193 A / 120 kW (ratio 1,55) | 2026-11-27 |
-| ALTO | `dc_placeholder_v` | `PVZ-00030` | `PT*ECI*E*PVZ*00030*01` | iec62196T2COMBO: 750 V | 2026-12-07 |
-| ALTO | `dc_placeholder_v` | `PVZ-00030` | `PT*ECI*E*PVZ*00030*02` | iec62196T2COMBO: 750 V | 2026-12-07 |
-| ALTO | `dc_placeholder_v` | `PVZ-00031` | `PT*ECI*E*PVZ*00031*01` | iec62196T2COMBO: 750 V | 2026-12-07 |
-| ALTO | `dc_placeholder_v` | `PVZ-00031` | `PT*ECI*E*PVZ*00031*02` | iec62196T2COMBO: 750 V | 2026-12-07 |
-| ALTO | `dc_placeholder_v` | `PVZ-00032` | `PT*ECI*E*PVZ*00032*01` | iec62196T2COMBO: 750 V | 2026-12-07 |
-| ALTO | `dc_placeholder_v` | `PVZ-00032` | `PT*ECI*E*PVZ*00032*02` | iec62196T2COMBO: 750 V | 2026-12-07 |
-| ALTO | `dc_placeholder_v` | `PVZ-00033` | `PT*ECI*E*PVZ*00033*01` | iec62196T2COMBO: 750 V | 2026-12-07 |
-| ALTO | `dc_placeholder_v` | `PVZ-00033` | `PT*ECI*E*PVZ*00033*02` | iec62196T2COMBO: 750 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `ORM-00046` | `ORM-00046-01` | OSM 1000 V | 2026-12-14 |
+| ALTO | `dc_800v_class` | `ORM-00046` | `ORM-00046-02` | OSM 1000 V | 2026-12-14 |
 | MÉDIO | `ohm_under` | `ACN-00013` | `PT*ECI*E*ACN*00013*01` | iec62196T2COMBO mode4DC: 920 V / 250 A / 60 kW (ratio 0,26) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `ACN-00013` | `PT*ECI*E*ACN*00013*03` | iec62196T2COMBO mode4DC: 920 V / 250 A / 60 kW (ratio 0,26) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `MGR-00025` | `PT*ECI*E*MGR*00025*01` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 100 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `MGR-00025` | `PT*ECI*E*MGR*00025*02` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 100 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `RMZ-00003` | `PT*ECI*E*RMZ*00003*01` | iec62196T2COMBO mode4DC: 920 V / 150 A / 60 kW (ratio 0,43) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `RMZ-00003` | `PT*ECI*E*RMZ*00003*02` | iec62196T2COMBO mode4DC: 920 V / 150 A / 60 kW (ratio 0,43) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `PVZ-00030` | `PT*ECI*E*PVZ*00030*01` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 100 kW (ratio 0,50) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `PVZ-00030` | `PT*ECI*E*PVZ*00030*02` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 100 kW (ratio 0,50) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `PVZ-00031` | `PT*ECI*E*PVZ*00031*01` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 100 kW (ratio 0,50) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `PVZ-00031` | `PT*ECI*E*PVZ*00031*02` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 100 kW (ratio 0,50) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `PVZ-00032` | `PT*ECI*E*PVZ*00032*01` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 100 kW (ratio 0,50) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `PVZ-00032` | `PT*ECI*E*PVZ*00032*02` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 100 kW (ratio 0,50) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `PVZ-00033` | `PT*ECI*E*PVZ*00033*01` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 100 kW (ratio 0,50) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `PVZ-00033` | `PT*ECI*E*PVZ*00033*02` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 100 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CLD-00025` | `PT*ECI*E*CLD*00025*01` | iec62196T2COMBO mode4DC: 920 V / 125 A / 60 kW (ratio 0,52) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CLD-00025` | `PT*ECI*E*CLD*00025*02` | iec62196T2COMBO mode4DC: 920 V / 125 A / 60 kW (ratio 0,52) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `STB-00059` | `PT*ECI*E*STB*00059*01` | iec62196T2COMBO mode4DC: 920 V / 125 A / 60 kW (ratio 0,52) | 2026-09-12 |
@@ -3875,20 +4594,12 @@
 | MÉDIO | `ohm_under` | `RMZ-00004` | `PT*ECI*E*RMZ*00004*02` | iec62196T2 mode3AC3p: 240 V / 32 A / 7,40 kW (ratio 0,56) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `OBR-00007` | `PT*ECI*E*OBR*00007*01` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `OBR-00007` | `PT*ECI*E*OBR*00007*02` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `PVZ-00030` | `PT*ECI*E*PVZ*00030*01` | iec62196T2COMBO mode4DC: 750 V / 200 A / 100 kW (ratio 0,67) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `PVZ-00030` | `PT*ECI*E*PVZ*00030*02` | iec62196T2COMBO mode4DC: 750 V / 200 A / 100 kW (ratio 0,67) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `PVZ-00031` | `PT*ECI*E*PVZ*00031*01` | iec62196T2COMBO mode4DC: 750 V / 200 A / 100 kW (ratio 0,67) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `PVZ-00031` | `PT*ECI*E*PVZ*00031*02` | iec62196T2COMBO mode4DC: 750 V / 200 A / 100 kW (ratio 0,67) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `PVZ-00032` | `PT*ECI*E*PVZ*00032*01` | iec62196T2COMBO mode4DC: 750 V / 200 A / 100 kW (ratio 0,67) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `PVZ-00032` | `PT*ECI*E*PVZ*00032*02` | iec62196T2COMBO mode4DC: 750 V / 200 A / 100 kW (ratio 0,67) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `PVZ-00033` | `PT*ECI*E*PVZ*00033*01` | iec62196T2COMBO mode4DC: 750 V / 200 A / 100 kW (ratio 0,67) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `PVZ-00033` | `PT*ECI*E*PVZ*00033*02` | iec62196T2COMBO mode4DC: 750 V / 200 A / 100 kW (ratio 0,67) | 2026-09-12 |
 | MÉDIO | `fake_3p` | `RMZ-00004` | `PT*ECI*E*RMZ*00004*02` | 7,40 kW a 240 V em mode3AC3p | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `BRG-00090` | `—` | Braga -> Fafe (23.0 km) | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `BRG-00093` | `—` | Braga -> Fafe (23.0 km) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ORM-00046` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ACN-00013` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MLD-00029` | `—` | 96,8% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ACN-00013` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MLD-00029` | `—` | 96,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MLD-00031` | `—` | 82,2% avariado em 25.57 dias | 2026-12-14 |
 | BAIXO | `name_fragmentation` | `RMZ-00003` | `—` | «ECOINSIDE» (modal: «Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `RMZ-00004` | `—` | «ECOINSIDE» (modal: «Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda») | 2026-12-07 |
 | BAIXO | `usage_missing` | `ACN-00016` | `PT*ECI*E*ACN*00016*01` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -3905,6 +4616,8 @@
 | BAIXO | `usage_missing` | `ORM-00048` | `PT*ECI*E*ORM*00048*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ORM-00049` | `PT*ECI*E*ORM*00049*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ORM-00049` | `PT*ECI*E*ORM*00049*02` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `ORM-00050` | `PT*ECI*E*ORM*00050*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `ORM-00050` | `PT*ECI*E*ORM*00050*02` | iec62196T2: usage_type vazio | 2026-12-14 |
 | BAIXO | `dc_voltage_diff` | `ACN-00013` | `ACN-00013-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ACN-00013` | `ACN-00013-03` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `BRG-00090` | `BRG-00090-01` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
@@ -3914,14 +4627,6 @@
 | BAIXO | `dc_voltage_diff` | `CLD-00025` | `CLD-00025-01` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CLD-00025` | `CLD-00025-02` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MTS-00045` | `MTS-00045-02` | OSM 1000 V; Magnum Cap MC QCA150 (1000 V) | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PVZ-00030` | `PVZ-00030-01` | OSM 1000 V; Grasen Thunder 120C (1000 V) | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PVZ-00030` | `PVZ-00030-02` | OSM 1000 V; Grasen Thunder 120C (1000 V) | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PVZ-00031` | `PVZ-00031-01` | OSM 1000 V; Grasen Thunder 120C (1000 V) | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PVZ-00031` | `PVZ-00031-02` | OSM 1000 V; Grasen Thunder 120C (1000 V) | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PVZ-00032` | `PVZ-00032-01` | OSM 1000 V; Grasen Thunder 120C (1000 V) | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PVZ-00032` | `PVZ-00032-02` | OSM 1000 V; Grasen Thunder 120C (1000 V) | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PVZ-00033` | `PVZ-00033-01` | OSM 1000 V; Grasen Thunder 120C (1000 V) | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PVZ-00033` | `PVZ-00033-02` | OSM 1000 V; Grasen Thunder 120C (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `RMZ-00003` | `RMZ-00003-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `RMZ-00003` | `RMZ-00003-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `STB-00059` | `STB-00059-01` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
@@ -3936,7 +4641,7 @@
 <a id="opc-EDPC"></a>
 
 <details>
-<summary><b>EDPC — EDP Comercial (1084)</b></summary>
+<summary><b>EDPC — EDP Comercial (1059)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
@@ -3944,14 +4649,11 @@
 | CRÍTICO | `ohm_over` | `ALM-00165` | `PT*EDP*EALM*00165*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `ALM-00180` | `PT*EDP*EALM*00180*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-29 |
 | CRÍTICO | `ohm_over` | `ALM-00180` | `PT*EDP*EALM*00180*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-29 |
-| CRÍTICO | `ohm_over` | `ALM-00186` | `PT*EDP*EALM*00186*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-29 |
-| CRÍTICO | `ohm_over` | `ALM-00186` | `PT*EDP*EALM*00186*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-29 |
 | CRÍTICO | `ohm_over` | `FIG-00074` | `PT*EDP*EFIG*00074*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-27 |
 | CRÍTICO | `ohm_over` | `FIG-00074` | `PT*EDP*EFIG*00074*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-27 |
-| CRÍTICO | `ohm_over` | `FIG-00075` | `PT*EDP*EFIG*00075*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-27 |
-| CRÍTICO | `ohm_over` | `FIG-00075` | `PT*EDP*EFIG*00075*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-27 |
 | CRÍTICO | `ohm_over` | `LMG-00030` | `PT*EDP*ELMG*00030*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
 | CRÍTICO | `ohm_over` | `LMG-00030` | `PT*EDP*ELMG*00030*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-12 |
+| CRÍTICO | `ohm_over` | `PRT-00074` | `PT*EDP*EPRT*00074*3` | iec62196T2 mode2AC1p: 400 V / 63 A / 43 kW (ratio 1,71) | 2026-12-14 |
 | CRÍTICO | `ohm_over` | `LSA-90002` | `PT*EDP*E*LSA*90002*01` | iec62196T2 mode3AC3p: 240 V / 32 A / 22 kW (ratio 1,65) | 2026-09-12 |
 | ALTO | `dc_800v_class` | `ACH-00041` | `PT-EDP-EACH-00041-1` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `ACH-00041` | `PT-EDP-EACH-00041-2` | OSM 1000 V | 2026-12-07 |
@@ -3973,6 +4675,7 @@
 | ALTO | `dc_800v_class` | `ORM-00017` | `PT-EDP-EORM-00017-2` | OSM 1000 V; Starcharge Titan V3 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `SNT-00227` | `PT-EDP-ESNT-00227-1` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `SNT-00227` | `PT-EDP-ESNT-00227-2` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `SNT-00231` | `PT-EDP-ESNT-00231-1` | OSM 1000 V | 2026-12-14 |
 | ALTO | `dc_800v_class` | `SNT-00231` | `PT-EDP-ESNT-00231-2` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `TVR-00034` | `PT-EDP-ETVR-00034-1` | OSM 1000 V; Starcharge Jupiter V3 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `TVR-00034` | `PT-EDP-ETVR-00034-2` | OSM 1000 V; Starcharge Jupiter V3 (1000 V) | 2026-12-07 |
@@ -3988,10 +4691,6 @@
 | MÉDIO | `ohm_under` | `ABF-00115` | `PT*EDP*EABF*00115*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ABF-00178` | `PT*EDP*EABF*00178*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ABF-00178` | `PT*EDP*EABF*00178*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `ABF-00188` | `PT*EDP*EABF*00188*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `ABF-00188` | `PT*EDP*EABF*00188*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `ABF-00206` | `PT*EDP*EABF*00206*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-10-12 |
-| MÉDIO | `ohm_under` | `ABF-00206` | `PT*EDP*EABF*00206*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `ALM-00094` | `PT*EDP*EALM*00094*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ALM-00094` | `PT*EDP*EALM*00094*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ALM-00098` | `PT*EDP*EALM*00098*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
@@ -4010,10 +4709,6 @@
 | MÉDIO | `ohm_under` | `ALM-00185` | `PT*EDP*EALM*00185*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ALM-00187` | `PT*EDP*EALM*00187*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ALM-00187` | `PT*EDP*EALM*00187*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `ALM-00195` | `PT*EDP*EALM*00195*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `ALM-00195` | `PT*EDP*EALM*00195*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `ALM-00196` | `PT*EDP*EALM*00196*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `ALM-00196` | `PT*EDP*EALM*00196*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `AMT-00040` | `PT*EDP*EAMT*00040*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `AMT-00040` | `PT*EDP*EAMT*00040*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `AZB-00020` | `PT*EDP*EAZB*00020*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
@@ -4126,8 +4821,6 @@
 | MÉDIO | `ohm_under` | `VPA-00003` | `PT*EDP*EVPA*00003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VPA-00003` | `PT*EDP*EVPA*00003*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 60 kW (ratio 0,30) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VFR-00088` | `PT*EDP*EVFR*00088*1` | iec62196T2COMBO mode4DC: 1000 V / 80 A / 30 kW (ratio 0,38) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `ABF-00189` | `PT*EDP*EABF*00189*1` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 120 kW (ratio 0,40) | 2026-10-17 |
-| MÉDIO | `ohm_under` | `ABF-00189` | `PT*EDP*EABF*00189*2` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 120 kW (ratio 0,40) | 2026-10-17 |
 | MÉDIO | `ohm_under` | `ABT-00033` | `PT*EDP*EABT*00033*1` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 120 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ACB-00020` | `PT*EDP*EACB*00020*1` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 120 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ALB-00031` | `PT*EDP*EALB*00031*1` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 120 kW (ratio 0,40) | 2026-09-12 |
@@ -4251,6 +4944,8 @@
 | MÉDIO | `ohm_under` | `MTJ-00105` | `PT*EDP*EMTJ*00105*2` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 120 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `MTS-00131` | `PT*EDP*EMTS*00131*1` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 120 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `MTS-00164` | `PT*EDP*EMTS*00164*1` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 120 kW (ratio 0,40) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `NZR-00046` | `PT*EDP*ENZR*00046*1` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 120 kW (ratio 0,40) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `NZR-00046` | `PT*EDP*ENZR*00046*2` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 120 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `NZR-00047` | `PT*EDP*ENZR*00047*1` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 60 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `NZR-00047` | `PT*EDP*ENZR*00047*2` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 60 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `OAZ-00006` | `PT*EDP*EOAZ*00006*1` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 120 kW (ratio 0,40) | 2026-09-12 |
@@ -4346,6 +5041,7 @@
 | MÉDIO | `ohm_under` | `CSC-00099` | `PT*EDP*ECSC*00099*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CTB-00018` | `PT*EDP*ECTB*00018*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ENT-00005` | `PT*EDP*EENT*00005*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `EVR-00082` | `PT*EDP*EEVR*00082*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `FAF-00009` | `PT*EDP*EFAF*00009*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `FAR-00032` | `PT*EDP*EFAR*00032*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `FLG-00006` | `PT*EDP*EFLG*00006*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
@@ -4357,8 +5053,6 @@
 | MÉDIO | `ohm_under` | `LRS-00063` | `PT*EDP*ELRS*00063*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `MCN-00004` | `PT*EDP*EMCN*00004*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `MDL-00012` | `PT*EDP*EMDL*00012*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `OER-00129` | `PT*EDP*EOER*00129*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `OER-00136` | `PT*EDP*EOER*00136*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `PDL-00011` | `PT*EDP*E*PDL*00011*01` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `PLM-00052` | `PT*EDP*EPLM*00052*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `PLM-00054` | `PT*EDP*EPLM*00054*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
@@ -4377,18 +5071,13 @@
 | MÉDIO | `ohm_under` | `PTG-00014` | `PT*EDP*EPTG*00014*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `PTG-00016` | `PT*EDP*EPTG*00016*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `PTL-00011` | `PT*EDP*EPTL*00011*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `PVZ-00016` | `PT*EDP*EPVZ*00016*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `RGR-00010` | `PT*EDP*E*RGR*00010*01` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `RMR-00003` | `PT*EDP*ERMR*00003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `RMR-00010` | `PT*EDP*ERMR*00010*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SNS-00008` | `PT*EDP*ESNS*00008*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SNT-00076` | `PT*EDP*ESNT*00076*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `SSB-00006` | `PT*EDP*ESSB*00006*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `STS-00011` | `PT*EDP*ESTS*00011*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `SXL-00037` | `PT*EDP*ESXL*00037*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `TNV-00006` | `PT*EDP*ETNV*00006*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `TNV-00013` | `PT*EDP*ETNV*00013*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `TRF-00011` | `PT*EDP*ETRF*00011*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `TVD-00022` | `PT*EDP*ETVD*00022*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VCD-00009` | `PT*EDP*EVCD*00009*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VCT-00028` | `PT*EDP*EVCT*00028*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 90 kW (ratio 0,45) | 2026-09-12 |
@@ -4412,8 +5101,19 @@
 | MÉDIO | `ohm_under` | `MTS-00046` | `PT*EDP*EMTS*00046*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-11-30 |
 | MÉDIO | `ohm_under` | `NZR-00019` | `PT*EDP*ENZR*00019*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `NZR-00019` | `PT*EDP*ENZR*00019*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-11-30 |
+| MÉDIO | `ohm_under` | `OER-00129` | `PT*EDP*EOER*00129*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `PVZ-00016` | `PT*EDP*EPVZ*00016*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `PVZ-00016` | `PT*EDP*EPVZ*00016*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `SSB-00006` | `PT*EDP*ESSB*00006*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `SSB-00006` | `PT*EDP*ESSB*00006*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `STS-00011` | `PT*EDP*ESTS*00011*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `STS-00011` | `PT*EDP*ESTS*00011*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `SXL-00037` | `PT*EDP*ESXL*00037*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `SXL-00037` | `PT*EDP*ESXL*00037*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `TMR-00010` | `PT*EDP*ETMR*00010*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `TMR-00010` | `PT*EDP*ETMR*00010*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-11-30 |
+| MÉDIO | `ohm_under` | `TRF-00011` | `PT*EDP*ETRF*00011*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `TRF-00011` | `PT*EDP*ETRF*00011*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `VFR-00015` | `PT*EDP*EVFR*00015*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-11-11 |
 | MÉDIO | `ohm_under` | `VFR-00015` | `PT*EDP*EVFR*00015*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-11-11 |
 | MÉDIO | `ohm_under` | `VLG-00019` | `PT*EDP*EVLG*00019*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 120 kW (ratio 0,48) | 2026-09-12 |
@@ -4441,8 +5141,6 @@
 | MÉDIO | `ohm_under` | `ABF-00177` | `PT*EDP*EABF*00177*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ABF-00182` | `PT*EDP*EABF*00182*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ABF-00182` | `PT*EDP*EABF*00182*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `ABF-00195` | `PT*EDP*EABF*00195*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `ABF-00195` | `PT*EDP*EABF*00195*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ABF-00196` | `PT*EDP*EABF*00196*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ABF-00196` | `PT*EDP*EABF*00196*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ABT-00006` | `PT*EDP*EABT*00006*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
@@ -4528,8 +5226,6 @@
 | MÉDIO | `ohm_under` | `ETR-00022` | `PT*EDP*EETR*00022*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ETR-00022` | `PT*EDP*EETR*00022*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-31 |
 | MÉDIO | `ohm_under` | `EVR-00027` | `PT*EDP*EEVR*00027*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `EVR-00082` | `PT*EDP*EEVR*00082*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `EVR-00082` | `PT*EDP*EEVR*00082*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `FAF-00007` | `PT*EDP*EFAF*00007*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `FAR-00096` | `PT*EDP*EFAR*00096*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-21 |
 | MÉDIO | `ohm_under` | `FAR-00096` | `PT*EDP*EFAR*00096*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-21 |
@@ -4607,11 +5303,8 @@
 | MÉDIO | `ohm_under` | `MMN-00011` | `PT*EDP*EMMN*00011*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `MTA-00020` | `PT*EDP*EMTA*00020*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `MTA-00020` | `PT*EDP*EMTA*00020*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `MTA-00026` | `PT*EDP*EMTA*00026*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `MTA-00026` | `PT*EDP*EMTA*00026*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `NZR-00036` | `PT*EDP*ENZR*00036*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `NZR-00046` | `PT*EDP*ENZR*00046*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `NZR-00046` | `PT*EDP*ENZR*00046*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `OER-00136` | `PT*EDP*EOER*00136*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `OER-00136` | `PT*EDP*EOER*00136*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `OER-00243` | `PT*EDP*EOER*00243*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-31 |
 | MÉDIO | `ohm_under` | `OER-00243` | `PT*EDP*EOER*00243*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-31 |
@@ -4664,8 +5357,6 @@
 | MÉDIO | `ohm_under` | `SNT-00228` | `PT*EDP*ESNT*00228*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `STB-00090` | `PT*EDP*ESTB*00090*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `STB-00090` | `PT*EDP*ESTB*00090*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `STB-00128` | `PT*EDP*ESTB*00128*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `STB-00128` | `PT*EDP*ESTB*00128*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `STR-00024` | `PT*EDP*ESTR*00024*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `STR-00040` | `PT*EDP*ESTR*00040*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `STR-00040` | `PT*EDP*ESTR*00040*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-10-12 |
@@ -4780,144 +5471,133 @@
 | MÉDIO | `caop_concelho` | `VCT-00052` | `—` | Viana do Castelo -> Caminha (19.0 km) | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `VFX-00076` | `—` | Vila Franca de Xira -> Arruda dos Vinhos (7.0 km) | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `VIS-00081` | `—` | Viseu -> Nelas (18.0 km) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ABF-00094` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ABF-00160` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `EVR-90004` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRA-00078` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90058` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STB-90006` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRS-90001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TMR-00040` | `—` | 99,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ASL-00013` | `—` | 99,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRA-90009` | `—` | 99,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90032` | `—` | 99,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00175` | `—` | 98,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-91090` | `—` | 98,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ABF-00066` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ABF-00152` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ABF-00188` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ABF-00189` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ABF-00195` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ABF-00196` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ABF-00206` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ADL-90001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00034` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00072` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00093` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00097` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00098` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00158` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00162` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00170` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00171` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00186` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `BTL-00008` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CBR-00103` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CLD-90003` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CPV-00003` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-00027` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-90005` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-90008` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-90013` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `EPS-90001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `EVR-00082` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FLG-00011` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FND-00020` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `GRD-00015` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LGA-00019` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LGS-90001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00245` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-90001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRA-00081` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRA-00092` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRA-00146` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRS-00067` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90006` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90028` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90037` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90043` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90092` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90097` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90122` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90123` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90179` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MTA-00018` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MTA-00019` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MTA-00023` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MTA-00026` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MTA-00027` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MTL-90001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `NZR-00015` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OER-00243` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OHP-00010` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OVR-00006` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PLM-00060` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PLM-00061` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PLM-00072` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PLM-00073` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PLM-00074` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PLM-00075` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PMS-00012` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PNF-00011` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PNF-00012` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PNV-90001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PTM-00012` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PTM-00069` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `RGR-00010` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SBA-00009` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00157` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00174` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00226` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-90006` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SRD-00002` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STB-00120` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STB-00128` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STR-90007` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TNV-00011` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TNV-00020` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VGS-90001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VIS-00010` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VIS-00078` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VNG-00085` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VVD-00013` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-90001` | `—` | 96,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ORM-00028` | `—` | 96,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00196` | `—` | 96,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VNG-00237` | `—` | 95,7% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00195` | `—` | 95,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FAR-90007` | `—` | 94,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90023` | `—` | 94,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PRT-00076` | `—` | 93,5% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90531` | `—` | 93,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TVR-90001` | `—` | 91,6% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FIG-00074` | `—` | 91,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FIG-00075` | `—` | 91,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FUN-00031` | `—` | 89,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRS-00131` | `—` | 87,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `RSD-90001` | `—` | 87,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VLN-00004` | `—` | 81,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PLM-00067` | `—` | 81,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00259` | `—` | 80,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-00101` | `—` | 80,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ABF-00066` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ABF-00094` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ABF-00160` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ABF-00196` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ADL-90001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALM-00034` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALM-00072` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALM-00093` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALM-00097` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALM-00098` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALM-00158` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALM-00162` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALM-00171` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALM-00175` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ASL-00013` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BTL-00008` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CBR-00103` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CLD-90003` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CPV-00003` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-00027` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-00101` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-90005` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-90008` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-90013` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `EPS-90001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `EVR-00082` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `EVR-90004` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `FAR-90007` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `FLG-00011` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `FND-00020` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `FUN-00031` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `GRD-00015` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LGA-00019` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LGS-90001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00245` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-90001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRA-00081` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRA-00092` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRA-00146` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRA-90009` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRS-00067` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90023` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90028` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90032` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90037` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90043` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90058` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90092` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90097` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90122` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90123` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90179` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MTA-00018` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MTA-00019` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MTA-00023` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MTA-00027` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MTL-90001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `NZR-00015` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OER-00243` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OHP-00010` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OVR-00006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PLM-00072` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PLM-00073` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PLM-00074` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PLM-00075` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PMS-00012` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PNF-00011` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PNF-00012` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PNV-90001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PRT-00076` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PTM-00012` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PTM-00069` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `RGR-00010` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00157` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00174` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00226` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-90006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SRD-00002` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `STB-00120` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `STB-90006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `STR-90007` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TMR-00040` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TNV-00011` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TNV-00020` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TVR-90001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VGS-90001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VIS-00010` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VIS-00078` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VLN-00004` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VNG-00085` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRS-90001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VVD-00013` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRA-00078` | `—` | 98,3% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRS-00131` | `—` | 98,2% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90531` | `—` | 98,1% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SBA-00009` | `—` | 97,9% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-91090` | `—` | 96,2% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-90001` | `—` | 95,2% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `FIG-00074` | `—` | 94,3% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SMA-90001` | `—` | 91,6% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `VFX-00039` | `—` | 91,3% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `PLM-00038` | `—` | 91,2% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `LLE-00259` | `—` | 91,1% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ORM-00028` | `—` | 90,9% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SSB-90001` | `—` | 90,3% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `LGA-00018` | `—` | 90,1% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `RSD-90001` | `—` | 89,9% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VNG-00237` | `—` | 87,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ABF-00152` | `—` | 87,3% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-90006` | `—` | 86,7% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `BBR-00007` | `—` | 86,6% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `VNG-90013` | `—` | 86,4% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `PLM-00061` | `—` | 84,9% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `GRD-00058` | `—` | 84,4% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `PLM-00060` | `—` | 84,4% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TMR-00038` | `—` | 80,2% avariado em 25.57 dias | 2026-12-14 |
 | BAIXO | `usage_missing` | `ABF-00190` | `PT*EDP*EABF*00190*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ABF-00190` | `PT*EDP*EABF*00190*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ABF-00191` | `PT*EDP*EABF*00191*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ABF-00191` | `PT*EDP*EABF*00191*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ABF-00192` | `PT*EDP*EABF*00192*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ABF-00192` | `PT*EDP*EABF*00192*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `ABF-00195` | `PT*EDP*EABF*00195*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `ABF-00195` | `PT*EDP*EABF*00195*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ABF-00196` | `PT*EDP*EABF*00196*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ABF-00196` | `PT*EDP*EABF*00196*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `ABF-00206` | `PT*EDP*EABF*00206*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `ABF-00206` | `PT*EDP*EABF*00206*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `ABF-00206` | `PT*EDP*EABF*00206*3` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `ALM-00195` | `PT*EDP*EALM*00195*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `ALM-00195` | `PT*EDP*EALM*00195*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `ALM-00195` | `PT*EDP*EALM*00195*3` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `ALM-00196` | `PT*EDP*EALM*00196*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `ALM-00196` | `PT*EDP*EALM*00196*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `ALM-00196` | `PT*EDP*EALM*00196*3` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `ABF-00199` | `PT*EDP*EABF*00199*1` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `ABF-00199` | `PT*EDP*EABF*00199*2` | iec62196T2: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `ALR-00012` | `PT*EDP*EALR*00012*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ALR-00012` | `PT*EDP*EALR*00012*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ALR-00012` | `PT*EDP*EALR*00012*3` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -4942,7 +5622,7 @@
 | BAIXO | `usage_missing` | `ETR-00033` | `PT*EDP*EETR*00033*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ETR-00033` | `PT*EDP*EETR*00033*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `EVR-00082` | `PT*EDP*EEVR*00082*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `EVR-00082` | `PT*EDP*EEVR*00082*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `EVR-00082` | `PT*EDP*EEVR*00082*2` | chademo: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `EVR-00082` | `PT*EDP*EEVR*00082*3` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `FAR-00101` | `PT*EDP*EFAR*00101*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `FAR-00101` | `PT*EDP*EFAR*00101*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -4951,8 +5631,6 @@
 | BAIXO | `usage_missing` | `FAR-00102` | `PT*EDP*EFAR*00102*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `FIG-00074` | `PT*EDP*EFIG*00074*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `FIG-00074` | `PT*EDP*EFIG*00074*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `FIG-00075` | `PT*EDP*EFIG*00075*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `FIG-00075` | `PT*EDP*EFIG*00075*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `GDL-00066` | `PT*EDP*EGDL*00066*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `GDL-00066` | `PT*EDP*EGDL*00066*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `GDL-00068` | `PT*EDP*EGDL*00068*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -4990,8 +5668,6 @@
 | BAIXO | `usage_missing` | `SJM-00057` | `PT*EDP*ESJM*00057*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `SJM-00057` | `PT*EDP*ESJM*00057*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `SJM-00057` | `PT*EDP*ESJM*00057*3` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `STB-00128` | `PT*EDP*ESTB*00128*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `STB-00128` | `PT*EDP*ESTB*00128*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `TRF-00029` | `PT*EDP*ETRF*00029*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `TRF-00029` | `PT*EDP*ETRF*00029*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `TRF-00030` | `PT*EDP*ETRF*00030*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -5004,6 +5680,10 @@
 | BAIXO | `usage_missing` | `VIS-00135` | `PT*EDP*EVIS*00135*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `VIS-00135` | `PT*EDP*EVIS*00135*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `VIS-00135` | `PT*EDP*EVIS*00135*3` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `VNG-00268` | `PT*EDP*EVNG*00268*1` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `VNG-00268` | `PT*EDP*EVNG*00268*2` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `VNG-00272` | `PT*EDP*EVNG*00272*1` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `VNG-00272` | `PT*EDP*EVNG*00272*2` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `VPA-00009` | `PT*EDP*EVPA*00009*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `VPA-00009` | `PT*EDP*EVPA*00009*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `VPA-00010` | `PT*EDP*EVPA*00010*1` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -5092,15 +5772,15 @@
 | MÉDIO | `caop_concelho` | `LSB-01177` | `—` | Lisboa -> Amadora (4.0 km) | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `LSB-01178` | `—` | Lisboa -> Amadora (4.0 km) | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `LSB-01179` | `—` | Lisboa -> Amadora (4.0 km) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00394` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00395` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00397` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00398` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00455` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00456` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00360` | `—` | 98,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00353` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00396` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00353` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00360` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00394` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00395` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00396` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00397` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00398` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00455` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00456` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LSB-00455` | `—` | «EMEL» (modal: «EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LSB-00456` | `—` | «EMEL» (modal: «EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LSB-00457` | `—` | «EMEL» (modal: «EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.») | 2026-12-07 |
@@ -5138,7 +5818,7 @@
 <a id="opc-ENBL"></a>
 
 <details>
-<summary><b>ENBL — Enable Mobility Solutions, S.A. (31)</b></summary>
+<summary><b>ENBL — Enable Mobility Solutions, S.A. (35)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
@@ -5154,6 +5834,8 @@
 | MÉDIO | `ohm_under` | `AVR-00103` | `PT*ENB*E*AVR*00103*02` | iec62196T2COMBO mode4DC: 1000 V / 375 A / 150 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `AVR-00104` | `PT*ENB*E*AVR*00104*01` | iec62196T2COMBO mode4DC: 1000 V / 375 A / 150 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `AVR-00104` | `PT*ENB*E*AVR*00104*02` | iec62196T2COMBO mode4DC: 1000 V / 375 A / 150 kW (ratio 0,40) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `MAI-00095` | `PT*ENB*E*MAI*00095*01` | iec62196T2COMBO mode4DC: 1000 V / 375 A / 150 kW (ratio 0,40) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `MAI-00095` | `PT*ENB*E*MAI*00095*02` | iec62196T2COMBO mode4DC: 1000 V / 375 A / 150 kW (ratio 0,40) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `ODV-00054` | `PT*ENB*E*ODV*00054*01` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 150 kW (ratio 0,43) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ODV-00054` | `PT*ENB*E*ODV*00054*02` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 150 kW (ratio 0,43) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `TVR-00031` | `PT*ENB*E*TVR*00031*01` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 150 kW (ratio 0,43) | 2026-09-12 |
@@ -5170,6 +5852,8 @@
 | MÉDIO | `ohm_under` | `AVR-00100` | `PT*ENB*E*AVR*00100*02` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `FIG-00042` | `PT*ENB*E*FIG*00042*01` | iec62196T2COMBO mode4DC: 500 V / 500 A / 150 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `FIG-00042` | `PT*ENB*E*FIG*00042*02` | iec62196T2COMBO mode4DC: 500 V / 500 A / 150 kW (ratio 0,60) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `MAI-00096` | `PT*ENB*E*MAI*00096*01` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `MAI-00096` | `PT*ENB*E*MAI*00096*02` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-12-14 |
 | BAIXO | `usage_missing` | `SNT-00237` | `PT*ENB*E*SNT*00237*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `SNT-00237` | `PT*ENB*E*SNT*00237*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SNT-00187` | `SNT-00187-02` | OSM 1000 V; Volt-E ST12STAT (1000 V) | 2026-12-07 |
@@ -5181,7 +5865,7 @@
 <a id="opc-EPKS"></a>
 
 <details>
-<summary><b>EPKS — Telpark (852)</b></summary>
+<summary><b>EPKS — Telpark (864)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
@@ -5558,6 +6242,7 @@
 | CRÍTICO | `ohm_over` | `VNG-00264` | `PT*EPK*EVNG00212*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-09-21 |
 | CRÍTICO | `ohm_over` | `VNG-00264` | `PT*EPK*EVNG00049*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-09-21 |
 | CRÍTICO | `ohm_over` | `VNG-00264` | `PT*EPK*EVNG00211*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-09-21 |
+| CRÍTICO | `dup_connector` | `LSB-01476` | `PT*EPK*ELALF002*1` | iec62196T2COMBO repetido 2x no ponto | 2026-12-14 |
 | ALTO | `dc_800v_class` | `AVR-00111` | `4BEA03A0-2E2D-478C-803E-A9DC57426666` | OSM 1000 V; Power Electronics NB 60 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `AVR-00111` | `83CF5F97-F4A1-4FAD-AC09-8E374B559F3A` | OSM 1000 V; Power Electronics NB 60 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `LSB-01482` | `08930350-7946-4048-AD20-A5C5770681FE` | OSM 1000 V; Alpitronic HYC_300 + Power Electronics NBw30 (1000 V) | 2026-12-07 |
@@ -5592,6 +6277,11 @@
 | MÉDIO | `ohm_under` | `LSB-01473` | `PT*EPK*ELREF004*1` | iec62196T2COMBO mode4DC: 1000 V / 43 A / 30 kW (ratio 0,70) | 2026-11-27 |
 | MÉDIO | `ohm_under` | `LSB-01473` | `PT*EPK*ELREF002*1` | iec62196T2COMBO mode4DC: 1000 V / 43 A / 30 kW (ratio 0,70) | 2026-11-27 |
 | MÉDIO | `ohm_under` | `LSB-01473` | `PT*EPK*ELREF003*1` | iec62196T2COMBO mode4DC: 1000 V / 43 A / 30 kW (ratio 0,70) | 2026-11-27 |
+| MÉDIO | `ohm_under` | `LSB-01476` | `PT*EPK*ELALF002*1` | iec62196T2COMBO mode4DC: 1000 V / 43 A / 30 kW (ratio 0,70) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `LSB-01476` | `PT*EPK*ELALF002*1` | iec62196T2COMBO mode4DC: 1000 V / 43 A / 30 kW (ratio 0,70) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `LSB-01476` | `PT*EPK*ELALF001*1` | iec62196T2COMBO mode4DC: 1000 V / 43 A / 30 kW (ratio 0,70) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `LSB-01493` | `PT*EPK*ELMRF001*1` | iec62196T2COMBO mode4DC: 1000 V / 43 A / 30 kW (ratio 0,70) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `LSB-01493` | `PT*EPK*ELMRF002*1` | iec62196T2COMBO mode4DC: 1000 V / 43 A / 30 kW (ratio 0,70) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `LSB-01548` | `PT*EPK*ELSB01462*1` | iec62196T2COMBO mode4DC: 1000 V / 43 A / 30 kW (ratio 0,70) | 2026-10-25 |
 | MÉDIO | `ohm_under` | `LSB-01548` | `PT*EPK*ELSB01463*1` | iec62196T2COMBO mode4DC: 1000 V / 43 A / 30 kW (ratio 0,70) | 2026-10-25 |
 | MÉDIO | `ohm_under` | `PRT-00377` | `PT*EPK*EPDJF002*1` | iec62196T2COMBO mode4DC: 1000 V / 43 A / 30 kW (ratio 0,70) | 2026-10-28 |
@@ -5600,6 +6290,7 @@
 | MÉDIO | `ohm_under` | `PRT-00377` | `PT*EPK*EPDJF004*1` | iec62196T2COMBO mode4DC: 1000 V / 43 A / 30 kW (ratio 0,70) | 2026-10-28 |
 | MÉDIO | `ohm_under` | `VNG-00264` | `PT*EPK*EVNG00215*1` | iec62196T2COMBO mode4DC: 1000 V / 43 A / 30 kW (ratio 0,70) | 2026-10-17 |
 | MÉDIO | `ohm_under` | `VNG-00264` | `PT*EPK*EVNG00214*1` | iec62196T2COMBO mode4DC: 1000 V / 43 A / 30 kW (ratio 0,70) | 2026-10-17 |
+| MÉDIO | `counts_mismatch` | `LSB-01476` | `—` | n_points=13 vs reais=12 | 2026-12-14 |
 | BAIXO | `usage_missing` | `AMD-00125` | `PT*EPK*EAMD00044*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `AMD-00125` | `PT*EPK*EAMD00043*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `AMD-00125` | `PT*EPK*EAMD00042*1` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -5733,7 +6424,10 @@
 | BAIXO | `usage_missing` | `LSB-01474` | `PT*EPK*ELSB00731*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01476` | `PT*EPK*ELSB00783*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01476` | `PT*EPK*ELSB00796*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `LSB-01476` | `PT*EPK*ELALF002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01476` | `PT*EPK*ELALF002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `LSB-01476` | `PT*EPK*ELSB00198*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `LSB-01476` | `PT*EPK*ELALF001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `LSB-01476` | `PT*EPK*ELSB00785*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01476` | `PT*EPK*ELSB00196*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01476` | `PT*EPK*ELSB00195*1` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -5941,6 +6635,8 @@
 | BAIXO | `usage_missing` | `LSB-01493` | `PT*EPK*ELSB00767*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01493` | `PT*EPK*ELSB00766*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01493` | `PT*EPK*ELSB00155*1` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `LSB-01493` | `PT*EPK*ELMRF001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01493` | `PT*EPK*ELMRF002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `LSB-01493` | `PT*EPK*ELSB00768*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01494` | `PT*EPK*ELSB00754*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01494` | `PT*EPK*ELSB00756*1` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -6049,8 +6745,8 @@
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `LSB-00814` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00816` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00814` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00816` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -6070,20 +6766,20 @@
 | MÉDIO | `ohm_under` | `GMR-00114` | `PT*EVC*E*GMR*00114*01` | iec62196T2COMBO mode4DC: 500 V / 125 A / 40 kW (ratio 0,64) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `GMR-00114` | `PT*EVC*E*GMR*00114*02` | chademo mode4DC: 500 V / 125 A / 40 kW (ratio 0,64) | 2026-09-12 |
 | MÉDIO | `fake_3p` | `PVL-00005` | `PT*EVC*E*PVL*00005*1` | 3,70 kW a 230 V em mode3AC3p | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `BRG-00055` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CMN-00008` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ORQ-00004` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PRT-00159` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VNG-00245` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `BRG-00048` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `BRG-00054` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `GMR-00008` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OVR-00003` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PRT-00030` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PVL-00004` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PVL-00005` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `BRG-00020` | `—` | 88,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ORM-00014` | `—` | 83,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BRG-00048` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BRG-00054` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BRG-00055` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CMN-00008` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `GMR-00008` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ORQ-00004` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PRT-00030` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PRT-00159` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PVL-00004` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PVL-00005` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VNG-00245` | `—` | 97,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BRG-00049` | `—` | 87,2% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `AVV-00002` | `—` | 87,1% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `OVR-00003` | `—` | 84,8% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ORM-00014` | `ORM-00014-02` | OSM 500 V | 2026-12-07 |
 
 [↑ índice](#indice)
@@ -6146,19 +6842,20 @@
 <a id="opc-EVPW"></a>
 
 <details>
-<summary><b>EVPW — EVpower, Charging Solutions Lda (9)</b></summary>
+<summary><b>EVPW — EVpower, Charging Solutions Lda (10)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
 | ALTO | `dc_800v_class` | `MFR-00025` | `MFR-00025-01` | OSM 1000 V | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FND-00005` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FND-00006` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LGA-00035` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OER-00014` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PTM-00003` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PTM-00071` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PTM-00072` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FIG-00002` | `—` | 96,1% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `FND-00005` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `FND-00006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LGA-00035` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OER-00014` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PTM-00003` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PTM-00071` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PTM-00072` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `FIG-00002` | `—` | 97,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PTM-00046` | `—` | 90,2% avariado em 25.57 dias | 2026-12-14 |
 
 [↑ índice](#indice)
 
@@ -6171,7 +6868,7 @@
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `AMD-00051` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `AMD-00051` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -6193,12 +6890,13 @@
 <a id="opc-FACT"></a>
 
 <details>
-<summary><b>FACT — FactorENERGIA (2)</b></summary>
+<summary><b>FACT — FactorENERGIA (3)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `MCH-00003` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PMZ-00006` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MCH-00003` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PMZ-00006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PTS-00001` | `—` | 86,0% avariado em 25.57 dias | 2026-12-14 |
 
 [↑ índice](#indice)
 
@@ -6207,7 +6905,7 @@
 <a id="opc-FCTO"></a>
 
 <details>
-<summary><b>FCTO — Iberdrola | BP Pulse (1414)</b></summary>
+<summary><b>FCTO — Iberdrola | BP Pulse (1449)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
@@ -6529,8 +7227,10 @@
 | MÉDIO | `ohm_under` | `PLM-00041` | `PT*FCT*E*PLM*00041*02` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SNS-00018` | `PT*FCT*E*SNS*00018*01` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SNS-00018` | `PT*FCT*E*SNS*00018*02` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `STR-00080` | `PT*FCT*E357*1` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-10-25 |
-| MÉDIO | `ohm_under` | `STR-00080` | `PT*FCT*E357*2` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-10-25 |
+| MÉDIO | `ohm_under` | `STR-00080` | `PT*FCT*E*STR*00080*01` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-10-25 |
+| MÉDIO | `ohm_under` | `STR-00080` | `PT*FCT*E*STR*00080*02` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-10-25 |
+| MÉDIO | `ohm_under` | `STR-00081` | `PT*FCT*E*STR*00081*01` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `STR-00081` | `PT*FCT*E*STR*00081*02` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `TMR-00044` | `PT*FCT*E*TMR*00044*01` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `TMR-00044` | `PT*FCT*E*TMR*00044*02` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `TRF-00020` | `PT*FCT*E*TRF*00020*01` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-09-12 |
@@ -6583,6 +7283,10 @@
 | MÉDIO | `ohm_under` | `SNT-00176` | `PT*FCT*E*SNT*00176*02` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 200 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SNT-00178` | `PT*FCT*E*SNT*00178*01` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 200 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SNT-00178` | `PT*FCT*E*SNT*00178*02` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 200 kW (ratio 0,40) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `STR-00082` | `PT*FCT*E*STR*00082*01` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 200 kW (ratio 0,40) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `STR-00082` | `PT*FCT*E*STR*00082*02` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 200 kW (ratio 0,40) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `STR-00083` | `PT*FCT*E*STR*00083*01` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 200 kW (ratio 0,40) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `STR-00083` | `PT*FCT*E*STR*00083*02` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 200 kW (ratio 0,40) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `VPA-00008` | `PT*FCT*E*VPA*00008*01` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 200 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VPA-00008` | `PT*FCT*E*VPA*00008*02` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 200 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `AND-00034` | `PT*FCT*E*AND*00034*01` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-12-03 |
@@ -6657,21 +7361,24 @@
 | MÉDIO | `plug_cap_dc` | `VFX-00162` | `PT*FCT*E*VFX*00162*01` | iec62196T2COMBO: 600 kW > teto DC 500 kW | 2026-12-07 |
 | MÉDIO | `plug_cap_dc` | `VFX-00163` | `PT*FCT*E*VFX*00163*01` | iec62196T2COMBO: 600 kW > teto DC 500 kW | 2026-12-07 |
 | MÉDIO | `plug_cap_dc` | `VFX-00163` | `PT*FCT*E*VFX*00163*02` | iec62196T2COMBO: 600 kW > teto DC 500 kW | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00229` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SMG-00013` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MGL-00024` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STR-00080` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `NZR-00053` | `—` | 97,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PLM-00041` | `—` | 93,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FAF-00031` | `—` | 91,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `AVR-00114` | `—` | 91,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `AVR-00115` | `—` | 91,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `AVR-00118` | `—` | 91,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `AVR-00116` | `—` | 91,7% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `AVR-00117` | `—` | 91,7% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FAF-00030` | `—` | 91,7% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ELV-00017` | `—` | 88,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `AMT-00028` | `—` | 81,5% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ELV-00017` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00229` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MGL-00024` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SXL-00091` | `—` | 98,9% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `SXL-00092` | `—` | 98,9% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `NZR-00053` | `—` | 96,9% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `AVR-00114` | `—` | 94,6% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `AVR-00115` | `—` | 94,6% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `FAF-00031` | `—` | 94,6% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SMG-00013` | `—` | 94,6% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `AVR-00116` | `—` | 94,5% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `AVR-00118` | `—` | 94,5% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `FAF-00030` | `—` | 94,5% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `AVR-00117` | `—` | 94,4% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRS-00222` | `—` | 88,3% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `LRS-00223` | `—` | 87,6% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `STR-00080` | `—` | 87,6% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PLM-00041` | `—` | 81,4% avariado em 25.57 dias | 2026-12-07 |
 | MÉDIO | `emi3_suffix` | `ACB-00027` | `PT*FCT*E*ACB*00027*01` | PT*FCT*E*ACB*00027*01 vs 97 | 2026-12-07 |
 | MÉDIO | `emi3_suffix` | `ACB-00027` | `PT*FCT*E*ACB*00027*02` | PT*FCT*E*ACB*00027*02 vs 98 | 2026-12-07 |
 | MÉDIO | `emi3_suffix` | `ACB-00033` | `PT*FCT*E*ACB*00033*02` | PT*FCT*E*ACB*00033*02 vs 100 | 2026-12-07 |
@@ -7372,8 +8079,18 @@
 | MÉDIO | `emi3_suffix` | `STN-00005` | `PT*FCT*E*STN*00005*01` | PT*FCT*E*STN*00005*01 vs 439 | 2026-12-07 |
 | MÉDIO | `emi3_suffix` | `STN-00005` | `PT*FCT*E*STN*00005*02` | PT*FCT*E*STN*00005*02 vs 440 | 2026-12-07 |
 | MÉDIO | `emi3_suffix` | `STN-00005` | `PT*FCT*E*STN*00005*03` | PT*FCT*E*STN*00005*03 vs 441 | 2026-12-07 |
-| MÉDIO | `emi3_suffix` | `STR-00080` | `PT*FCT*E357*1` | PT*FCT*E357*1 vs 826 | 2026-12-07 |
-| MÉDIO | `emi3_suffix` | `STR-00080` | `PT*FCT*E357*2` | PT*FCT*E357*2 vs 827 | 2026-12-07 |
+| MÉDIO | `emi3_suffix` | `STR-00080` | `PT*FCT*E*STR*00080*01` | PT*FCT*E*STR*00080*01 vs 826 | 2026-12-07 |
+| MÉDIO | `emi3_suffix` | `STR-00080` | `PT*FCT*E*STR*00080*02` | PT*FCT*E*STR*00080*02 vs 827 | 2026-12-07 |
+| MÉDIO | `emi3_suffix` | `STR-00081` | `PT*FCT*E*STR*00081*01` | PT*FCT*E*STR*00081*01 vs 828 | 2026-12-14 |
+| MÉDIO | `emi3_suffix` | `STR-00081` | `PT*FCT*E*STR*00081*02` | PT*FCT*E*STR*00081*02 vs 829 | 2026-12-14 |
+| MÉDIO | `emi3_suffix` | `STR-00082` | `PT*FCT*E*STR*00082*01` | PT*FCT*E*STR*00082*01 vs 830 | 2026-12-14 |
+| MÉDIO | `emi3_suffix` | `STR-00082` | `PT*FCT*E*STR*00082*02` | PT*FCT*E*STR*00082*02 vs 831 | 2026-12-14 |
+| MÉDIO | `emi3_suffix` | `STR-00083` | `PT*FCT*E*STR*00083*01` | PT*FCT*E*STR*00083*01 vs 832 | 2026-12-14 |
+| MÉDIO | `emi3_suffix` | `STR-00083` | `PT*FCT*E*STR*00083*02` | PT*FCT*E*STR*00083*02 vs 833 | 2026-12-14 |
+| MÉDIO | `emi3_suffix` | `STR-00084` | `PT*FCT*E*STR*00084*01` | PT*FCT*E*STR*00084*01 vs 834 | 2026-12-14 |
+| MÉDIO | `emi3_suffix` | `STR-00084` | `PT*FCT*E*STR*00084*02` | PT*FCT*E*STR*00084*02 vs 835 | 2026-12-14 |
+| MÉDIO | `emi3_suffix` | `STR-00085` | `PT*FCT*E*STR*00085*01` | PT*FCT*E*STR*00085*01 vs 836 | 2026-12-14 |
+| MÉDIO | `emi3_suffix` | `STR-00085` | `PT*FCT*E*STR*00085*02` | PT*FCT*E*STR*00085*02 vs 837 | 2026-12-14 |
 | MÉDIO | `emi3_suffix` | `STS-00026` | `PT*FCT*E*STS*00026*01` | PT*FCT*E*STS*00026*01 vs 445 | 2026-12-07 |
 | MÉDIO | `emi3_suffix` | `STS-00026` | `PT*FCT*E*STS*00026*02` | PT*FCT*E*STS*00026*02 vs 446 | 2026-12-07 |
 | MÉDIO | `emi3_suffix` | `STS-00026` | `PT*FCT*E*STS*00026*03` | PT*FCT*E*STS*00026*03 vs 447 | 2026-12-07 |
@@ -7486,6 +8203,12 @@
 | BAIXO | `name_fragmentation` | `LRA-00228` | `—` | «Iberdrola \| bp pulse» (modal: «Iberdrola \| BP Pulse») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LRA-00229` | `—` | «Iberdrola \| bp pulse» (modal: «Iberdrola \| BP Pulse») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LRA-00230` | `—` | «Iberdrola \| bp pulse» (modal: «Iberdrola \| BP Pulse») | 2026-12-07 |
+| BAIXO | `name_fragmentation` | `STR-00080` | `—` | «Iberdrola \| bp pulse» (modal: «Iberdrola \| BP Pulse») | 2026-12-14 |
+| BAIXO | `name_fragmentation` | `STR-00081` | `—` | «Iberdrola \| bp pulse» (modal: «Iberdrola \| BP Pulse») | 2026-12-14 |
+| BAIXO | `name_fragmentation` | `STR-00082` | `—` | «Iberdrola \| bp pulse» (modal: «Iberdrola \| BP Pulse») | 2026-12-14 |
+| BAIXO | `name_fragmentation` | `STR-00083` | `—` | «Iberdrola \| bp pulse» (modal: «Iberdrola \| BP Pulse») | 2026-12-14 |
+| BAIXO | `name_fragmentation` | `STR-00084` | `—` | «Iberdrola \| bp pulse» (modal: «Iberdrola \| BP Pulse») | 2026-12-14 |
+| BAIXO | `name_fragmentation` | `STR-00085` | `—` | «Iberdrola \| bp pulse» (modal: «Iberdrola \| BP Pulse») | 2026-12-14 |
 | BAIXO | `usage_missing` | `AND-00033` | `PT*FCT*E*AND*00033*03` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `AND-00033` | `PT*FCT*E*AND*00033*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `AND-00033` | `PT*FCT*E*AND*00033*02` | chademo: usage_type vazio | 2026-12-07 |
@@ -7600,8 +8323,18 @@
 | BAIXO | `usage_missing` | `STB-00125` | `PT*FCT*E*STB*00125*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `STB-00126` | `PT*FCT*E*STB*00126*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `STB-00126` | `PT*FCT*E*STB*00126*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `STR-00080` | `PT*FCT*E357*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `STR-00080` | `PT*FCT*E357*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `STR-00080` | `PT*FCT*E*STR*00080*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `STR-00080` | `PT*FCT*E*STR*00080*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `STR-00081` | `PT*FCT*E*STR*00081*01` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `STR-00081` | `PT*FCT*E*STR*00081*02` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `STR-00082` | `PT*FCT*E*STR*00082*01` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `STR-00082` | `PT*FCT*E*STR*00082*02` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `STR-00083` | `PT*FCT*E*STR*00083*01` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `STR-00083` | `PT*FCT*E*STR*00083*02` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `STR-00084` | `PT*FCT*E*STR*00084*01` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `STR-00084` | `PT*FCT*E*STR*00084*02` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `STR-00085` | `PT*FCT*E*STR*00085*01` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `STR-00085` | `PT*FCT*E*STR*00085*02` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `VFX-00152` | `PT*FCT*E*VFX*00152*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `VFX-00152` | `PT*FCT*E*VFX*00152*02` | domesticG: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `VFX-00153` | `PT*FCT*E*VFX*00153*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -7642,7 +8375,7 @@
 | MÉDIO | `ohm_under` | `CNT-00038` | `PT*FRR*E*CNT*00038*01` | iec62196T2COMBO mode4DC: 950 V / 133 A / 50 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CNT-00038` | `PT*FRR*E*CNT*00038*02` | iec62196T2COMBO mode4DC: 950 V / 133 A / 50 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `caop_concelho` | `AVR-00068` | `—` | Aveiro -> Águeda (22.0 km) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CNT-00038` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CNT-00038` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `BJA-00065` | `BJA-00065-01` | OSM 1000 V; Autel MaxiCharger DC Compact (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `BJA-00065` | `BJA-00065-02` | OSM 1000 V; Autel MaxiCharger DC Compact (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CNT-00038` | `CNT-00038-01` | OSM 1000 V; Autel MaxiCharger DC Compact (1000 V) | 2026-12-07 |
@@ -7662,7 +8395,7 @@
 | MÉDIO | `ohm_under` | `GMR-00103` | `PT*GEN*E*GMR*00103*01` | iec62196T2 mode2AC1p: 240 V / 50 A / 7,40 kW (ratio 0,62) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `GMR-00103` | `PT*GEN*E*GMR*00103*02` | iec62196T2 mode2AC1p: 240 V / 50 A / 7,40 kW (ratio 0,62) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `GMR-00104` | `PT*GEN*E*GMR*00104*1` | iec62196T2 mode2AC1p: 240 V / 50 A / 7,40 kW (ratio 0,62) | 2026-09-12 |
-| MÉDIO | `prolonged_outage` | `GMR-00098` | `—` | 94,9% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `GMR-00104` | `—` | 100,0% avariado em 25.57 dias | 2026-12-14 |
 | BAIXO | `name_fragmentation` | `GMR-00082` | `—` | «Generation Journey» (modal: «Generation Journey Lda») | 2026-12-07 |
 
 [↑ índice](#indice)
@@ -7672,12 +8405,10 @@
 <a id="opc-GLPG"></a>
 
 <details>
-<summary><b>GLPG — Galpgeste (164)</b></summary>
+<summary><b>GLPG — Galpgeste (162)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| CRÍTICO | `ohm_over` | `VCT-00029` | `PT*GLG*EVCT*00029*01` | iec62196T2COMBO mode4DC: 500 V / 120 A / 120 kW (ratio 2,00) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VCT-00030` | `PT*GLG*EVCT*00030*01` | iec62196T2COMBO mode4DC: 500 V / 120 A / 120 kW (ratio 2,00) | 2026-09-12 |
 | ALTO | `dc_800v_class` | `AVR-00039` | `AVR-00039-01` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `AVR-00040` | `AVR-00040-01` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `MTS-00093` | `MTS-00093-01` | OSM 1000 V | 2026-12-07 |
@@ -7698,8 +8429,6 @@
 | MÉDIO | `ohm_under` | `MTS-00111` | `PT*GLG*EMTS*00111*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VNG-00115` | `PT*GLG*EVNG*00115*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VNG-00115` | `PT*GLG*EVNG*00115*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00310` | `PT*GLG*ELSB*00310*03` | iec62196T2 mode3AC3p: 400 V / 63 A / 22 kW (ratio 0,50) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `VCT-00024` | `PT*GLG*EVCT*00024*03` | iec62196T2 mode3AC3p: 400 V / 63 A / 22 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `MCN-00010` | `PT*GLG*EMCN*00010*01` | iec62196T2COMBO mode4DC: 950 V / 250 A / 120 kW (ratio 0,51) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `MCN-00010` | `PT*GLG*EMCN*00010*02` | iec62196T2COMBO mode4DC: 950 V / 250 A / 120 kW (ratio 0,51) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `GMR-00087` | `PT*GLG*EGMR*00087*01` | iec62196T2COMBO mode4DC: 950 V / 120 A / 60 kW (ratio 0,53) | 2026-09-12 |
@@ -7754,13 +8483,15 @@
 | MÉDIO | `ohm_under` | `TVD-00024` | `PT*GLG*ETVD*00024*02` | iec62196T2COMBO mode4DC: 500 V / 120 A / 43 kW (ratio 0,72) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `TVD-00025` | `PT*GLG*ETVD*00025*01` | chademo mode4DC: 500 V / 120 A / 43 kW (ratio 0,72) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `TVD-00025` | `PT*GLG*ETVD*00025*02` | iec62196T2COMBO mode4DC: 500 V / 120 A / 43 kW (ratio 0,72) | 2026-09-12 |
-| MÉDIO | `prolonged_outage` | `AMD-00032` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-00046` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-00059` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LGF-00001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MAD-00001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00046` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TVR-00012` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `AMD-00032` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-00046` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-00059` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LGF-00001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MAD-00001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00046` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TVR-00012` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `GMR-00017` | `—` | 83,9% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `VNG-00082` | `—` | 80,1% avariado em 25.57 dias | 2026-12-14 |
 | BAIXO | `dc_voltage_diff` | `ACB-00009` | `ACB-00009-01` | OSM 1000 V; Hellonext H2 180 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ACB-00009` | `ACB-00009-02` | OSM 1000 V; Hellonext H2 180 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ACH-00010` | `ACH-00010-01` | OSM 1000 V | 2026-12-07 |
@@ -7848,7 +8579,7 @@
 <a id="opc-GLPP"></a>
 
 <details>
-<summary><b>GLPP — Galp Power OPC (1598)</b></summary>
+<summary><b>GLPP — Galp Power OPC (1499)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
@@ -7858,27 +8589,6 @@
 | CRÍTICO | `ohm_over` | `TVD-00029` | `PT*GLP*ETVD*00029*02` | iec62196T2COMBO mode4DC: 500 V / 120 A / 120 kW (ratio 2,00) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `TVD-00030` | `PT*GLP*ETVD*00030*02` | iec62196T2COMBO mode4DC: 500 V / 120 A / 120 kW (ratio 2,00) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `LLE-00256` | `PT*GLP*ELLE*00256*01` | iec62196T2 mode3AC3p: 400 V / 16 A / 22 kW (ratio 1,98) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `PRT-00098` | `PT*GLP*EPRT*00098*03` | iec62196T2 mode3AC3p: 400 V / 32 A / 43 kW (ratio 1,94) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `PRT-00099` | `PT*GLP*EPRT*00099*03` | iec62196T2 mode3AC3p: 400 V / 32 A / 43 kW (ratio 1,94) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VFR-00075` | `PT*GLP*EVFR*00075*03` | iec62196T2 mode3AC3p: 400 V / 32 A / 43 kW (ratio 1,94) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LRS-80003` | `PT*GLP*ELRS*80003*01` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LRS-80003` | `PT*GLP*ELRS*80003*02` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LRS-80016` | `PT*GLP*ELRS*80016*01` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LRS-80016` | `PT*GLP*ELRS*80016*02` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSB-80047` | `PT*GLP*ELSB*80047*01` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSB-80047` | `PT*GLP*ELSB*80047*02` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSB-80055` | `PT*GLP*ELSB*80055*01` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSB-80055` | `PT*GLP*ELSB*80055*02` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSB-80062` | `PT*GLP*ELSB*80062*01` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSB-80062` | `PT*GLP*ELSB*80062*02` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSB-80078` | `PT*GLP*ELSB*80078*01` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSB-80078` | `PT*GLP*ELSB*80078*02` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSB-80144` | `PT*GLP*ELSB*80144*01` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSB-80144` | `PT*GLP*ELSB*80144*02` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSB-80148` | `PT*GLP*ELSB*80148*01` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSB-80148` | `PT*GLP*ELSB*80148*02` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `PFR-00005` | `PT*GLP*EPFR*00005*01` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `PFR-00005` | `PT*GLP*EPFR*00005*02` | iec62196T2 mode2AC1p: 240 V / 16 A / 7,40 kW (ratio 1,93) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `LLE-00204` | `PT*GLP*ELLE*00204*01` | iec62196T2COMBO mode4DC: 500 V / 125 A / 120 kW (ratio 1,92) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `LLE-00207` | `PT*GLP*ELLE*00207*01` | iec62196T2COMBO mode4DC: 500 V / 125 A / 120 kW (ratio 1,92) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `LLE-00208` | `PT*GLP*ELLE*00208*01` | iec62196T2COMBO mode4DC: 500 V / 125 A / 120 kW (ratio 1,92) | 2026-09-12 |
@@ -7886,50 +8596,18 @@
 | CRÍTICO | `ohm_over` | `LLE-00210` | `PT*GLP*ELLE*00210*01` | iec62196T2COMBO mode4DC: 500 V / 125 A / 120 kW (ratio 1,92) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `LLE-00211` | `PT*GLP*ELLE*00211*01` | iec62196T2COMBO mode4DC: 500 V / 125 A / 120 kW (ratio 1,92) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `ALM-00101` | `PT*GLP*EALM*00101*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `AMD-00109` | `PT*GLP*EAMD*00109*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `AMD-00110` | `PT*GLP*EAMD*00110*01` | iec62196T2 mode4DC: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `AVR-00093` | `PT*GLP*EAVR*00093*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `BRG-00039` | `PT*GLP*EBRG*00039*02` | iec62196T2 mode2AC1p: 400 V / 16 A / 11 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `BRG-00139` | `PT*GLP*EBRG*00139*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `BRG-00140` | `PT*GLP*EBRG*00140*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `BRR-00152` | `PT*GLP*EBRR*00152*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `CLD-00039` | `PT*GLP*ECLD*00039*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `CSC-00411` | `PT*GLP*ECSC*00411*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `CSC-00415` | `PT*GLP*ECSC*00415*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `CSC-00416` | `PT*GLP*ECSC*00416*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `CSC-00417` | `PT*GLP*ECSC*00417*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `CVL-00048` | `PT*GLP*ECVL*00048*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `EPS-00036` | `PT*GLP*EEPS*00036*02` | iec62196T2COMBO mode4DC: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `EVR-80003` | `PT*GLP*EEVR*80003*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `EVR-80003` | `PT*GLP*EEVR*80003*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `FLG-00026` | `PT*GLP*EFLG*00026*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `FND-00028` | `PT*GLP*EFND*00028*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `GDM-00060` | `PT*GLP*EGDM*00060*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `GDM-00061` | `PT*GLP*EGDM*00061*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LOU-00011` | `PT*GLP*ELOU*00011*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LRA-00156` | `PT*GLP*ELRA*00156*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSA-00011` | `PT*GLP*ELSA*00011*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSB-00976` | `PT*GLP*ELSB*00976*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `MCD-00007` | `PT*GLP*EMCD*00007*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `MFR-00048` | `PT*GLP*EMFR*00048*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `MFR-00049` | `PT*GLP*EMFR*00049*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `MFR-00050` | `PT*GLP*EMFR*00050*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `MMN-00016` | `PT*GLP*EMMN*00016*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `MTL-00003` | `PT*GLP*EMTL*00003*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `MTS-00186` | `PT*GLP*EMTS*00186*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `MTS-00187` | `PT*GLP*EMTS*00187*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `ODV-00047` | `PT*GLP*EODV*00047*01` | iec62196T2 mode4DC: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `ODV-00050` | `PT*GLP*EODV*00050*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `OER-00256` | `PT*GLP*EOER*00256*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OVR-00032` | `PT*GLP*EOVR*00032*01` | iec62196T2 mode4DC: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `PCV-00007` | `PT*GLP*EPCV*00007*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `PLM-00051` | `PT*GLP*EPLM*00051*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `PRT-00313` | `PT*GLP*EPRT*00313*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `PVL-00007` | `PT*GLP*EPVL*00007*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `RMR-00014` | `PT*GLP*ERMR*00014*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `RMZ-00009` | `PT*GLP*ERMZ*00009*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `SCD-00012` | `PT*GLP*ESCD*00012*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `SJM-00051` | `PT*GLP*ESJM*00051*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `SNT-00192` | `PT*GLP*ESNT*00192*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `SNT-00193` | `PT*GLP*ESNT*00193*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `SNT-00194` | `PT*GLP*ESNT*00194*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
@@ -7937,73 +8615,17 @@
 | CRÍTICO | `ohm_over` | `SNT-00198` | `PT*GLP*ESNT*00198*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `SNT-00199` | `PT*GLP*ESNT*00199*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `SSB-00020` | `PT*GLP*ESSB*00020*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `STB-00035` | `PT*GLP*ESTB*00035*03` | iec62196T2 mode4DC: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `SVV-00005` | `PT*GLP*ESVV*00005*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `SXL-00070` | `PT*GLP*ESXL*00070*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `SXL-00072` | `PT*GLP*ESXL*00072*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VCT-00066` | `PT*GLP*EVCT*00066*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `VFR-00097` | `PT*GLP*EVFR*00097*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VFX-00098` | `PT*GLP*EVFX*00098*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `VIZ-00015` | `PT*GLP*EVIZ*00015*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VLG-00051` | `PT*GLP*EVLG*00051*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VLG-00053` | `PT*GLP*EVLG*00053*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VNF-00056` | `PT*GLP*EVNF*00056*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VNG-00197` | `PT*GLP*EVNG*00197*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VNG-00198` | `PT*GLP*EVNG*00198*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VNG-00199` | `PT*GLP*EVNG*00199*03` | iec62196T2 mode4DC: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VNG-00200` | `PT*GLP*EVNG*00200*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VNG-00201` | `PT*GLP*EVNG*00201*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VRM-00007` | `PT*GLP*EVRM*00007*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 22 kW (ratio 1,72) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `CSC-00413` | `PT*GLP*ECSC*00413*03` | iec62196T2 mode2AC1p: 400 V / 63 A / 43 kW (ratio 1,71) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `LSB-00488` | `PT*GLP*ELSB*00488*01` | iec62196T2 mode3AC3p: 240 V / 16 A / 11 kW (ratio 1,65) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `LSB-00489` | `PT*GLP*ELSB*00489*01` | iec62196T2 mode3AC3p: 240 V / 16 A / 11 kW (ratio 1,65) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `ALB-90002` | `PT*GLP*EALB*90002*01` | iec62196T2 mode3AC3p: 400 V / 20 A / 20 kW (ratio 1,44) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `ALB-90002` | `PT*GLP*EALB*90002*02` | iec62196T2 mode3AC3p: 400 V / 20 A / 20 kW (ratio 1,44) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OVR-00024` | `PT*GLP*EOVR*00024*01` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 350 kW (ratio 1,40) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OVR-00024` | `PT*GLP*EOVR*00024*02` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 350 kW (ratio 1,40) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OVR-00024` | `PT*GLP*EOVR*00024*03` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 350 kW (ratio 1,40) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OVR-00024` | `PT*GLP*EOVR*00024*04` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 350 kW (ratio 1,40) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OVR-00025` | `PT*GLP*EOVR*00025*01` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 350 kW (ratio 1,40) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OVR-00025` | `PT*GLP*EOVR*00025*02` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 350 kW (ratio 1,40) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OVR-00025` | `PT*GLP*EOVR*00025*03` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 350 kW (ratio 1,40) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OVR-00025` | `PT*GLP*EOVR*00025*04` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 350 kW (ratio 1,40) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OVR-00026` | `PT*GLP*EOVR*00026*01` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 350 kW (ratio 1,40) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OVR-00026` | `PT*GLP*EOVR*00026*02` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 350 kW (ratio 1,40) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OVR-00026` | `PT*GLP*EOVR*00026*03` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 350 kW (ratio 1,40) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OVR-00026` | `PT*GLP*EOVR*00026*04` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 350 kW (ratio 1,40) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `BRR-00154` | `PT*GLP*EBRR*00154*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `CLD-00040` | `PT*GLP*ECLD*00040*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `CTB-00057` | `PT*GLP*ECTB*00057*01` | iec62196T2 mode4DC: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `CTB-00060` | `PT*GLP*ECTB*00060*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `CVR-00008` | `PT*GLP*ECVR*00008*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `CVR-00009` | `PT*GLP*ECVR*00009*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `GMR-00149` | `PT*GLP*EGMR*00149*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `MCN-00020` | `PT*GLP*EMCN*00020*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `MCV-00006` | `PT*GLP*EMCV*00006*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `MGL-00019` | `PT*GLP*EMGL*00019*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OAZ-00022` | `PT*GLP*EOAZ*00022*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `OHP-00022` | `PT*GLP*EOHP*00022*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `PFR-00023` | `PT*GLP*EPFR*00023*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `PRT-00314` | `PT*GLP*EPRT*00314*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `SJM-00050` | `PT*GLP*ESJM*00050*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `TBU-00009` | `PT*GLP*ETBU*00009*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `TND-00013` | `PT*GLP*ETND*00013*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VLC-00014` | `PT*GLP*EVLC*00014*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VLG-00055` | `PT*GLP*EVLG*00055*01` | chademo mode4DC: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VLG-00055` | `PT*GLP*EVLG*00055*02` | iec62196T2COMBO mode4DC: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VLG-00056` | `PT*GLP*EVLG*00056*01` | chademo mode4DC: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VLG-00056` | `PT*GLP*EVLG*00056*02` | iec62196T2COMBO mode4DC: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `VVD-00023` | `PT*GLP*EVVD*00023*01` | iec62196T2 mode2AC1p: 500 V / 32 A / 22 kW (ratio 1,38) | 2026-09-12 |
-| CRÍTICO | `mode_connector` | `AMD-00110` | `PT*GLP*EAMD*00110*01` | iec62196T2 em mode4DC | 2026-12-07 |
 | CRÍTICO | `mode_connector` | `CSC-00413` | `PT*GLP*ECSC*00413*01` | chademo em mode3AC3p | 2026-12-07 |
-| CRÍTICO | `mode_connector` | `CTB-00057` | `PT*GLP*ECTB*00057*01` | iec62196T2 em mode4DC | 2026-12-07 |
-| CRÍTICO | `mode_connector` | `LSB-00655` | `PT*GLP*ELSB*00655*01` | chademo em mode3AC3p | 2026-12-07 |
 | CRÍTICO | `mode_connector` | `ODV-00047` | `PT*GLP*EODV*00047*01` | iec62196T2 em mode4DC | 2026-12-07 |
-| CRÍTICO | `mode_connector` | `OVR-00032` | `PT*GLP*EOVR*00032*01` | iec62196T2 em mode4DC | 2026-12-07 |
+| CRÍTICO | `mode_connector` | `PVL-00007` | `PT*GLP*EPVL*00007*03` | chademo em mode3AC3p | 2026-12-14 |
 | CRÍTICO | `mode_connector` | `SSB-00009` | `PT*GLP*ESSB*00009*01` | chademo em mode3AC3p | 2026-12-07 |
-| CRÍTICO | `mode_connector` | `STB-00035` | `PT*GLP*ESTB*00035*01` | chademo em mode3AC3p | 2026-12-07 |
-| CRÍTICO | `mode_connector` | `STB-00035` | `PT*GLP*ESTB*00035*03` | iec62196T2 em mode4DC | 2026-12-07 |
-| CRÍTICO | `mode_connector` | `VNG-00199` | `PT*GLP*EVNG*00199*03` | iec62196T2 em mode4DC | 2026-12-07 |
 | CRÍTICO | `dup_connector` | `ABF-00061` | `PT*GLP*EABF*00061*01` | iec62196T2COMBO repetido 3x no ponto | 2026-12-07 |
 | ALTO | `dc_800v_class` | `ALB-00011` | `ALB-00011-01` | OSM 500 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `ALB-00011` | `ALB-00011-02` | OSM 500 V | 2026-12-07 |
@@ -8025,8 +8647,6 @@
 | ALTO | `dc_800v_class` | `LRA-00136` | `LRA-00136-01` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `LRA-00137` | `LRA-00137-01` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `MTS-00074` | `MTS-00074-01` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `OBR-00011` | `OBR-00011-01` | OSM 500 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `OBR-00011` | `OBR-00011-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `PLM-00014` | `PLM-00014-01` | OSM 500 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `STS-00014` | `STS-00014-01` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `STS-00014` | `STS-00014-02` | OSM 1000 V | 2026-12-07 |
@@ -8050,6 +8670,8 @@
 | MÉDIO | `ohm_under` | `LSB-01122` | `PT*GLP*ELSB*01122*02` | iec62196T2COMBO mode4DC: 950 V / 300 A / 60 kW (ratio 0,21) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CSC-00516` | `PT*GLP*ECSC*00516*01` | iec62196T2COMBO mode4DC: 1000 V / 400 A / 90 kW (ratio 0,23) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CSC-00516` | `PT*GLP*ECSC*00516*02` | iec62196T2COMBO mode4DC: 1000 V / 400 A / 90 kW (ratio 0,23) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-01568` | `PT*GLP*ELSB*01568*01` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 40 kW (ratio 0,27) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `LSB-01568` | `PT*GLP*ELSB*01568*02` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 40 kW (ratio 0,27) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `PRT-00316` | `PT*GLP*EPRT*00316*01` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 40 kW (ratio 0,27) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `PRT-00316` | `PT*GLP*EPRT*00316*02` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 40 kW (ratio 0,27) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `AMD-00124` | `PT*GLP*EAMD*00124*01` | iec62196T2COMBO mode4DC: 950 V / 300 A / 90 kW (ratio 0,32) | 2026-11-11 |
@@ -8096,42 +8718,9 @@
 | MÉDIO | `ohm_under` | `LSB-00896` | `PT*GLP*ELSB*00896*02` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `PRT-00337` | `PT*GLP*EPRT*00337*01` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `PRT-00337` | `PT*GLP*EPRT*00337*02` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00057` | `PT*GLP*EAMD*00057*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00057` | `PT*GLP*EAMD*00057*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00059` | `PT*GLP*EAMD*00059*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00059` | `PT*GLP*EAMD*00059*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00060` | `PT*GLP*EAMD*00060*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00060` | `PT*GLP*EAMD*00060*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00061` | `PT*GLP*EAMD*00061*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00061` | `PT*GLP*EAMD*00061*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00062` | `PT*GLP*EAMD*00062*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00062` | `PT*GLP*EAMD*00062*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00063` | `PT*GLP*EAMD*00063*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00063` | `PT*GLP*EAMD*00063*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00064` | `PT*GLP*EAMD*00064*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00064` | `PT*GLP*EAMD*00064*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00889` | `PT*GLP*ELSB*00889*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00889` | `PT*GLP*ELSB*00889*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00890` | `PT*GLP*ELSB*00890*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00890` | `PT*GLP*ELSB*00890*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00891` | `PT*GLP*ELSB*00891*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00891` | `PT*GLP*ELSB*00891*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00892` | `PT*GLP*ELSB*00892*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00892` | `PT*GLP*ELSB*00892*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00893` | `PT*GLP*ELSB*00893*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00893` | `PT*GLP*ELSB*00893*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00894` | `PT*GLP*ELSB*00894*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00894` | `PT*GLP*ELSB*00894*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00899` | `PT*GLP*ELSB*00899*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00899` | `PT*GLP*ELSB*00899*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00900` | `PT*GLP*ELSB*00900*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00900` | `PT*GLP*ELSB*00900*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00901` | `PT*GLP*ELSB*00901*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00901` | `PT*GLP*ELSB*00901*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SNT-00084` | `PT*GLP*ESNT*00084*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VCT-90002` | `PT*GLP*EVCT*90002*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VCT-90002` | `PT*GLP*EVCT*90002*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `VNG-90010` | `PT*GLP*EVNG*90010*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VNG-90010` | `PT*GLP*EVNG*90010*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `GMR-00160` | `PT*GLP*EGMR*00160*01` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `GMR-00160` | `PT*GLP*EGMR*00160*02` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-09-12 |
@@ -8237,6 +8826,8 @@
 | MÉDIO | `ohm_under` | `SMA-00003` | `PT*GLP*ESMA*00003*02` | iec62196T2COMBO mode4DC: 950 V / 150 A / 60 kW (ratio 0,42) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SNT-00239` | `PT*GLP*ESNT*00239*01` | iec62196T2COMBO mode4DC: 950 V / 150 A / 60 kW (ratio 0,42) | 2026-10-02 |
 | MÉDIO | `ohm_under` | `SNT-00239` | `PT*GLP*ESNT*00239*02` | iec62196T2COMBO mode4DC: 950 V / 150 A / 60 kW (ratio 0,42) | 2026-10-02 |
+| MÉDIO | `ohm_under` | `STR-00086` | `PT*GLP*ESTR*00086*01` | iec62196T2COMBO mode4DC: 950 V / 300 A / 120 kW (ratio 0,42) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `STR-00086` | `PT*GLP*ESTR*00086*02` | iec62196T2COMBO mode4DC: 950 V / 300 A / 120 kW (ratio 0,42) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `STS-00056` | `PT*GLP*ESTS*00056*01` | iec62196T2COMBO mode4DC: 950 V / 300 A / 120 kW (ratio 0,42) | 2026-10-25 |
 | MÉDIO | `ohm_under` | `STS-00056` | `PT*GLP*ESTS*00056*02` | iec62196T2COMBO mode4DC: 950 V / 300 A / 120 kW (ratio 0,42) | 2026-10-25 |
 | MÉDIO | `ohm_under` | `STS-00059` | `PT*GLP*ESTS*00059*01` | iec62196T2COMBO mode4DC: 950 V / 300 A / 120 kW (ratio 0,42) | 2026-10-25 |
@@ -8264,7 +8855,7 @@
 | MÉDIO | `ohm_under` | `PVZ-00029` | `PT*GLP*EPVZ*00029*01` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 160 kW (ratio 0,46) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `PVZ-00029` | `PT*GLP*EPVZ*00029*02` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 160 kW (ratio 0,46) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CSC-00413` | `PT*GLP*ECSC*00413*01` | chademo mode3AC3p: 500 V / 125 A / 50 kW (ratio 0,46) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `PVL-00007` | `PT*GLP*EPVL*00007*03` | iec62196T2 mode3AC3p: 500 V / 125 A / 50 kW (ratio 0,46) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `PVL-00007` | `PT*GLP*EPVL*00007*03` | chademo mode3AC3p: 500 V / 125 A / 50 kW (ratio 0,46) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CBR-00149` | `PT*GLP*ECBR*00149*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CBR-00149` | `PT*GLP*ECBR*00149*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CVL-00007` | `PT*GLP*ECVL*00007*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-09-12 |
@@ -8292,31 +8883,27 @@
 | MÉDIO | `ohm_under` | `SMG-00021` | `PT*GLP*ESMG*00021*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SMG-00021` | `PT*GLP*ESMG*00021*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SXL-00029` | `PT*GLP*ESXL*00029*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `VFX-00068` | `PT*GLP*EVFX*00068*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `VFX-00069` | `PT*GLP*EVFX*00069*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `VFX-00069` | `PT*GLP*EVFX*00069*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `VFX-00071` | `PT*GLP*EVFX*00071*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `VFX-00072` | `PT*GLP*EVFX*00072*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `VFX-00072` | `PT*GLP*EVFX*00072*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `VNF-00060` | `PT*GLP*EVNF*00060*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VNF-00060` | `PT*GLP*EVNF*00060*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 90 kW (ratio 0,47) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00655` | `PT*GLP*ELSB*00655*01` | chademo mode3AC3p: 500 V / 120 A / 50 kW (ratio 0,48) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SSB-00009` | `PT*GLP*ESSB*00009*01` | chademo mode3AC3p: 500 V / 120 A / 50 kW (ratio 0,48) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `STB-00035` | `PT*GLP*ESTB*00035*01` | chademo mode3AC3p: 500 V / 120 A / 50 kW (ratio 0,48) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ALQ-00004` | `PT*GLP*EALQ*00004*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 11 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ALQ-00004` | `PT*GLP*EALQ*00004*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 11 kW (ratio 0,50) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00058` | `PT*GLP*EAMD*00058*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 11 kW (ratio 0,50) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `AMD-00058` | `PT*GLP*EAMD*00058*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 11 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CSC-00122` | `PT*GLP*ECSC*00122*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 11 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CSC-00122` | `PT*GLP*ECSC*00122*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 11 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CSC-00123` | `PT*GLP*ECSC*00123*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 11 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CSC-00123` | `PT*GLP*ECSC*00123*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 11 kW (ratio 0,50) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `MTS-00056` | `PT*GLP*EMTS*00056*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 11 kW (ratio 0,50) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `MTS-00056` | `PT*GLP*EMTS*00056*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 11 kW (ratio 0,50) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `VFR-00065` | `PT*GLP*EVFR*00065*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 11 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VFR-00065` | `PT*GLP*EVFR*00065*02` | iec62196T2 mode3AC3p: 400 V / 32 A / 11 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `OER-00082` | `PT*GLP*EOER*00082*02` | iec62196T2COMBO mode4DC: 920 V / 350 A / 160 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `OER-00085` | `PT*GLP*EOER*00085*02` | iec62196T2COMBO mode4DC: 920 V / 350 A / 160 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `OER-00086` | `PT*GLP*EOER*00086*02` | iec62196T2COMBO mode4DC: 920 V / 350 A / 160 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CSC-00571` | `PT*GLP*ECSC*00571*01` | iec62196T2COMBO mode4DC: 1000 V / 400 A / 200 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CSC-00571` | `PT*GLP*ECSC*00571*02` | iec62196T2COMBO mode4DC: 1000 V / 400 A / 200 kW (ratio 0,50) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `OBR-00011` | `PT*GLP*EOBR*00011*01` | chademo mode4DC: 800 V / 150 A / 60 kW (ratio 0,50) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `OBR-00011` | `PT*GLP*EOBR*00011*02` | iec62196T2COMBO mode4DC: 800 V / 150 A / 60 kW (ratio 0,50) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-00030` | `PT*GLP*ELSB*00030*03` | iec62196T2 mode3AC3p: 400 V / 63 A / 22 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ABF-00164` | `PT*GLP*EABF*00164*01` | iec62196T2COMBO mode4DC: 950 V / 250 A / 120 kW (ratio 0,51) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ABF-00164` | `PT*GLP*EABF*00164*02` | iec62196T2COMBO mode4DC: 950 V / 250 A / 120 kW (ratio 0,51) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ACB-00028` | `PT*GLP*EACB*00028*01` | iec62196T2COMBO mode4DC: 950 V / 250 A / 120 kW (ratio 0,51) | 2026-09-12 |
@@ -8451,11 +9038,46 @@
 | MÉDIO | `ohm_under` | `LSB-00955` | `PT*GLP*ELSB*00955*02` | iec62196T2 mode3AC3p: 240 V / 16 A / 3,70 kW (ratio 0,56) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `LSB-00956` | `PT*GLP*ELSB*00956*01` | iec62196T2 mode3AC3p: 240 V / 16 A / 3,70 kW (ratio 0,56) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `LSB-00956` | `PT*GLP*ELSB*00956*02` | iec62196T2 mode3AC3p: 240 V / 16 A / 3,70 kW (ratio 0,56) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-80149` | `PT*GLP*ELSB*80149*01` | iec62196T2 mode3AC3p: 240 V / 32 A / 7,40 kW (ratio 0,56) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `LSB-80149` | `PT*GLP*ELSB*80149*02` | iec62196T2 mode3AC3p: 240 V / 32 A / 7,40 kW (ratio 0,56) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `MOBI-OER-00220` | `PT*GLP*EMOBI*OER*00220*01` | iec62196T2 mode3AC3p: 240 V / 32 A / 7,40 kW (ratio 0,56) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ALM-90027` | `PT*GLP*EALM*90027*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-11-30 |
 | MÉDIO | `ohm_under` | `ALM-90027` | `PT*GLP*EALM*90027*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-11-30 |
+| MÉDIO | `ohm_under` | `AMD-00057` | `PT*GLP*EAMD*00057*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `AMD-00057` | `PT*GLP*EAMD*00057*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `AMD-00059` | `PT*GLP*EAMD*00059*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `AMD-00059` | `PT*GLP*EAMD*00059*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `AMD-00060` | `PT*GLP*EAMD*00060*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `AMD-00060` | `PT*GLP*EAMD*00060*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `AMD-00061` | `PT*GLP*EAMD*00061*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `AMD-00061` | `PT*GLP*EAMD*00061*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `AMD-00062` | `PT*GLP*EAMD*00062*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `AMD-00062` | `PT*GLP*EAMD*00062*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `AMD-00063` | `PT*GLP*EAMD*00063*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `AMD-00063` | `PT*GLP*EAMD*00063*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `AMD-00064` | `PT*GLP*EAMD*00064*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `AMD-00064` | `PT*GLP*EAMD*00064*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `BRG-00038` | `PT*GLP*EBRG*00038*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `BRG-00038` | `PT*GLP*EBRG*00038*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `BRG-00039` | `PT*GLP*EBRG*00039*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `BRG-00039` | `PT*GLP*EBRG*00039*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `LSB-00889` | `PT*GLP*ELSB*00889*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00889` | `PT*GLP*ELSB*00889*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00890` | `PT*GLP*ELSB*00890*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00890` | `PT*GLP*ELSB*00890*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00891` | `PT*GLP*ELSB*00891*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00891` | `PT*GLP*ELSB*00891*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00892` | `PT*GLP*ELSB*00892*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00892` | `PT*GLP*ELSB*00892*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00893` | `PT*GLP*ELSB*00893*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00893` | `PT*GLP*ELSB*00893*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00894` | `PT*GLP*ELSB*00894*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00894` | `PT*GLP*ELSB*00894*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00899` | `PT*GLP*ELSB*00899*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00899` | `PT*GLP*ELSB*00899*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00900` | `PT*GLP*ELSB*00900*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00900` | `PT*GLP*ELSB*00900*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00901` | `PT*GLP*ELSB*00901*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00901` | `PT*GLP*ELSB*00901*02` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `VNG-90010` | `PT*GLP*EVNG*90010*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `AZB-00028` | `PT*GLP*EAZB*00028*01` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `AZB-00028` | `PT*GLP*EAZB*00028*02` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `AZB-00029` | `PT*GLP*EAZB*00029*01` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-09-12 |
@@ -8489,6 +9111,8 @@
 | MÉDIO | `ohm_under` | `LNH-00018` | `PT*GLP*ELNH*00018*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 120 kW (ratio 0,63) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `LOU-00015` | `PT*GLP*ELOU*00015*01` | iec62196T2COMBO mode4DC: 950 V / 300 A / 180 kW (ratio 0,63) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `LOU-00015` | `PT*GLP*ELOU*00015*02` | iec62196T2COMBO mode4DC: 950 V / 300 A / 180 kW (ratio 0,63) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `LSB-00609` | `PT*GLP*ELSB*00609*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 120 kW (ratio 0,63) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `LSB-00609` | `PT*GLP*ELSB*00609*02` | iec62196T2COMBO mode4DC: 950 V / 200 A / 120 kW (ratio 0,63) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `OBR-00021` | `PT*GLP*EOBR*00021*01` | iec62196T2COMBO mode4DC: 950 V / 300 A / 180 kW (ratio 0,63) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `OBR-00021` | `PT*GLP*EOBR*00021*02` | iec62196T2COMBO mode4DC: 950 V / 300 A / 180 kW (ratio 0,63) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `OBR-00022` | `PT*GLP*EOBR*00022*01` | iec62196T2COMBO mode4DC: 950 V / 300 A / 180 kW (ratio 0,63) | 2026-09-12 |
@@ -8536,8 +9160,6 @@
 | MÉDIO | `fake_3p` | `LSB-00955` | `PT*GLP*ELSB*00955*02` | 3,70 kW a 240 V em mode3AC3p | 2026-12-07 |
 | MÉDIO | `fake_3p` | `LSB-00956` | `PT*GLP*ELSB*00956*01` | 3,70 kW a 240 V em mode3AC3p | 2026-12-07 |
 | MÉDIO | `fake_3p` | `LSB-00956` | `PT*GLP*ELSB*00956*02` | 3,70 kW a 240 V em mode3AC3p | 2026-12-07 |
-| MÉDIO | `fake_3p` | `LSB-80149` | `PT*GLP*ELSB*80149*01` | 7,40 kW a 240 V em mode3AC3p | 2026-12-07 |
-| MÉDIO | `fake_3p` | `LSB-80149` | `PT*GLP*ELSB*80149*02` | 7,40 kW a 240 V em mode3AC3p | 2026-12-07 |
 | MÉDIO | `fake_3p` | `MOBI-OER-00220` | `PT*GLP*EMOBI*OER*00220*01` | 7,40 kW a 240 V em mode3AC3p | 2026-12-07 |
 | MÉDIO | `format_mode` | `VFX-00066` | `PT*GLP*EVFX*00066*01` | socket em mode4DC | 2026-12-07 |
 | MÉDIO | `format_mode` | `VFX-00067` | `PT*GLP*EVFX*00067*01` | socket em mode4DC | 2026-12-07 |
@@ -8549,94 +9171,95 @@
 | MÉDIO | `caop_concelho` | `VIS-00065` | `—` | Viseu -> Mortágua (45.0 km) | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `VIS-00066` | `—` | Viseu -> Mortágua (45.0 km) | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `VIS-00067` | `—` | Viseu -> Mortágua (45.0 km) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00101` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-00427` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PLM-00049` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SSB-00020` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STB-00100` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SXL-00069` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TVD-00026` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VFX-00056` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VFX-00057` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VFX-00072` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VNT-90001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `AMD-00124` | `—` | 99,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00096` | `—` | 99,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00118` | `—` | 99,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SXL-00070` | `—` | 99,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ODV-00049` | `—` | 99,7% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VFX-00061` | `—` | 99,6% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VFX-00062` | `—` | 99,6% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VFX-00070` | `—` | 99,5% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00095` | `—` | 99,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `BRB-90001` | `—` | 99,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00092` | `—` | 98,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00093` | `—` | 98,7% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00097` | `—` | 98,7% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00109` | `—` | 98,7% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00094` | `—` | 98,6% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ACH-00037` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00084` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALQ-00028` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALQ-00030` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FLG-00034` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FNC-00079` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00110` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00112` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90135` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-91100` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-91101` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MCH-00014` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MCH-00015` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00068` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00069` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00091` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OER-00140` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PLM-00047` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PLM-00048` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PTB-90001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STB-00036` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STB-90005` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STR-90009` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SVC-00006` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VFX-00075` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00235` | `—` | 98,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00112` | `—` | 97,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00108` | `—` | 96,5% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CRV-00003` | `—` | 96,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00205` | `—` | 96,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TVD-00027` | `—` | 96,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00110` | `—` | 96,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00098` | `—` | 95,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00114` | `—` | 95,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00113` | `—` | 95,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRS-00020` | `—` | 94,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-00099` | `—` | 94,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRS-00027` | `—` | 94,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRS-00030` | `—` | 94,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `GMR-90001` | `—` | 94,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRS-00029` | `—` | 93,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRS-00019` | `—` | 93,7% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRS-00021` | `—` | 93,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRS-00023` | `—` | 93,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRS-00026` | `—` | 93,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STS-00015` | `—` | 93,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRS-00022` | `—` | 93,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRS-00031` | `—` | 93,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRA-00158` | `—` | 92,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90038` | `—` | 92,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00241` | `—` | 92,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STB-00037` | `—` | 91,6% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00193` | `—` | 88,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OER-00080` | `—` | 85,5% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRS-00024` | `—` | 85,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRS-00025` | `—` | 85,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-00571` | `—` | 85,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00204` | `—` | 82,7% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALQ-00023` | `—` | 82,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRS-00077` | `—` | 81,7% avariado em 26.47 dias | 2026-12-07 |
-| BAIXO | `name_fragmentation` | `ACB-00028` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
-| BAIXO | `name_fragmentation` | `ALB-90002` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ACH-00037` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALB-00030` | `—` | 100,0% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `ALM-00084` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALM-00101` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALQ-00028` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALQ-00030` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `AMD-00124` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-00427` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `FLG-00034` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `FNC-00079` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00110` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00112` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00235` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90135` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-91100` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-91101` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MCH-00014` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MCH-00015` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00068` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00069` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OER-00140` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PLM-00047` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PLM-00048` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PLM-00049` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PTB-90001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00193` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00205` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SSB-00020` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `STB-00036` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `STB-00100` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `STB-90005` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `STR-90009` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SVC-00006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SXL-00069` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SXL-00070` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TVD-00026` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VFX-00056` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VFX-00057` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VFX-00072` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VFX-00075` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VNT-90001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00118` | `—` | 99,8% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ODV-00049` | `—` | 99,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VFX-00061` | `—` | 99,6% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VFX-00062` | `—` | 99,6% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VFX-00070` | `—` | 99,5% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BBR-00012` | `—` | 99,3% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00095` | `—` | 99,2% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00092` | `—` | 98,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00096` | `—` | 98,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00097` | `—` | 98,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00109` | `—` | 98,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00093` | `—` | 98,6% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00094` | `—` | 98,6% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00091` | `—` | 98,4% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00112` | `—` | 97,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00241` | `—` | 96,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00108` | `—` | 96,3% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CRV-00003` | `—` | 96,1% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PTM-00055` | `—` | 96,1% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `TVD-00027` | `—` | 96,1% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `STS-00015` | `—` | 96,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00110` | `—` | 95,8% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRS-00020` | `—` | 95,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRS-00027` | `—` | 95,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `GMR-90001` | `—` | 95,6% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRS-00030` | `—` | 95,6% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRS-00019` | `—` | 95,5% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRS-00029` | `—` | 95,5% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRS-00021` | `—` | 95,3% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRS-00023` | `—` | 95,3% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRS-00026` | `—` | 95,3% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BRG-00140` | `—` | 95,2% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00099` | `—` | 95,2% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRS-00022` | `—` | 95,2% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRS-00031` | `—` | 95,2% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00114` | `—` | 95,1% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00098` | `—` | 94,9% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-00113` | `—` | 94,9% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRS-00025` | `—` | 92,8% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRS-00024` | `—` | 92,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00149` | `—` | 92,5% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `LRA-00158` | `—` | 92,2% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VFX-00095` | `—` | 91,4% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `BRB-90001` | `—` | 90,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CBT-00006` | `—` | 88,9% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `ABF-00112` | `—` | 86,5% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `TVR-00027` | `—` | 83,4% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `STB-00037` | `—` | 81,4% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `ALM-00016` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `AMD-90017` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `AMR-90001` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
@@ -8668,7 +9291,6 @@
 | BAIXO | `name_fragmentation` | `GRD-90005` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LNH-00014` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LRA-90005` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
-| BAIXO | `name_fragmentation` | `LRS-80016` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LRS-80029` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LRS-90002` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LRS-90011` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
@@ -8678,10 +9300,6 @@
 | BAIXO | `name_fragmentation` | `LSB-00472` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LSB-00473` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LSB-80034` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
-| BAIXO | `name_fragmentation` | `LSB-80047` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
-| BAIXO | `name_fragmentation` | `LSB-80062` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
-| BAIXO | `name_fragmentation` | `LSB-80148` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
-| BAIXO | `name_fragmentation` | `LSB-80149` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LSB-90018` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LSB-90031` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LSB-90041` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
@@ -8703,7 +9321,6 @@
 | BAIXO | `name_fragmentation` | `MRV-90001` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `MTJ-90003` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `NLS-90001` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
-| BAIXO | `name_fragmentation` | `NZR-90001` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `OFR-90002` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `ORM-90001` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `PCV-90001` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
@@ -8715,7 +9332,6 @@
 | BAIXO | `name_fragmentation` | `PRT-90081` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `PTM-90001` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `PTM-90008` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
-| BAIXO | `name_fragmentation` | `PVL-00007` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `PVZ-00029` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `SJM-90002` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `SLV-80001` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
@@ -8735,9 +9351,7 @@
 | BAIXO | `name_fragmentation` | `VIS-90037` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `VIS-90038` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `VIS-90039` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
-| BAIXO | `name_fragmentation` | `VNB-90001` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `VNF-90007` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
-| BAIXO | `name_fragmentation` | `VNG-90010` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `VRS-80002` | `—` | «Galp Power» (modal: «Galp Power OPC») | 2026-12-07 |
 | BAIXO | `usage_missing` | `ACB-00058` | `PT*GLP*EACB*00058*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ACB-00058` | `PT*GLP*EACB*00058*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -8747,6 +9361,14 @@
 | BAIXO | `usage_missing` | `AMD-00124` | `PT*GLP*EAMD*00124*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `BBR-00012` | `PT*GLP*EBBR*00012*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `BBR-00012` | `PT*GLP*EBBR*00012*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `BRG-00174` | `PT*GLP*EBRG*00174*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `BRG-00174` | `PT*GLP*EBRG*00174*02` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `BRG-00175` | `PT*GLP*EBRG*00175*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `BRG-00175` | `PT*GLP*EBRG*00175*02` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `BRG-00176` | `PT*GLP*EBRG*00176*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `BRG-00176` | `PT*GLP*EBRG*00176*02` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `BRG-00177` | `PT*GLP*EBRG*00177*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `BRG-00177` | `PT*GLP*EBRG*00177*02` | iec62196T2: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `CBC-00022` | `PT*GLP*ECBC*00022*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `CBC-00022` | `PT*GLP*ECBC*00022*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `CBC-00022` | `PT*GLP*ECBC*00022*03` | chademo: usage_type vazio | 2026-12-07 |
@@ -8782,6 +9404,12 @@
 | BAIXO | `usage_missing` | `LRS-00238` | `PT*GLP*ELRS*00238*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01458` | `PT*GLP*ELSB*01458*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01458` | `PT*GLP*ELSB*01458*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `LSB-01568` | `PT*GLP*ELSB*01568*01` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01568` | `PT*GLP*ELSB*01568*02` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01569` | `PT*GLP*ELSB*01569*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01569` | `PT*GLP*ELSB*01569*02` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01570` | `PT*GLP*ELSB*01570*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01570` | `PT*GLP*ELSB*01570*02` | iec62196T2: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `MAI-00109` | `PT*GLP*EMAI*00109*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `MAI-00109` | `PT*GLP*EMAI*00109*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `MAI-00109` | `PT*GLP*EMAI*00109*03` | chademo: usage_type vazio | 2026-12-07 |
@@ -8831,6 +9459,8 @@
 | BAIXO | `usage_missing` | `SRT-00008` | `PT*GLP*ESRT*00008*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `SRT-00008` | `PT*GLP*ESRT*00008*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `SRT-00008` | `PT*GLP*ESRT*00008*03` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `STR-00086` | `PT*GLP*ESTR*00086*01` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `STR-00086` | `PT*GLP*ESTR*00086*02` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `TNV-00036` | `PT*GLP*ETNV*00036*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `TNV-00036` | `PT*GLP*ETNV*00036*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `TNV-00037` | `PT*GLP*ETNV*00037*01` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -8851,6 +9481,8 @@
 | BAIXO | `usage_missing` | `VCT-00086` | `PT*GLP*EVCT*00086*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `VIS-00137` | `PT*GLP*EVIS*00137*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `VIS-00137` | `PT*GLP*EVIS*00137*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `VNG-00269` | `PT*GLP*EVNG*00269*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `VNG-00269` | `PT*GLP*EVNG*00269*02` | iec62196T2: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `VRS-00019` | `PT*GLP*EVRS*00019*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `VRS-00019` | `PT*GLP*EVRS*00019*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `VRS-00020` | `PT*GLP*EVRS*00020*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -8964,8 +9596,8 @@
 | BAIXO | `dc_voltage_diff` | `CDN-00009` | `CDN-00009-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CHM-00006` | `CHM-00006-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CHM-00006` | `CHM-00006-02` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `CLD-00022` | `CLD-00022-01` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `CLD-00022` | `CLD-00022-02` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `CLD-00022` | `CLD-00022-01` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `CLD-00022` | `CLD-00022-02` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CLD-00040` | `CLD-00040-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CLD-00050` | `CLD-00050-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CLD-00050` | `CLD-00050-02` | OSM 1000 V | 2026-12-07 |
@@ -9080,18 +9712,18 @@
 | BAIXO | `dc_voltage_diff` | `LNH-00040` | `LNH-00040-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LOU-00015` | `LOU-00015-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LOU-00015` | `LOU-00015-02` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `LRA-00087` | `LRA-00087-01` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `LRA-00087` | `LRA-00087-02` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `LRA-00087` | `LRA-00087-01` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `LRA-00087` | `LRA-00087-02` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LRA-00134` | `LRA-00134-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LRA-00134` | `LRA-00134-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LRA-00187` | `LRA-00187-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LRA-00187` | `LRA-00187-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LRA-00198` | `LRA-00198-01` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LRA-00198` | `LRA-00198-02` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `LRS-00077` | `LRS-00077-01` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `LRS-00077` | `LRS-00077-02` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `LRS-00078` | `LRS-00078-01` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `LRS-00078` | `LRS-00078-02` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `LRS-00077` | `LRS-00077-01` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `LRS-00077` | `LRS-00077-02` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `LRS-00078` | `LRS-00078-01` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `LRS-00078` | `LRS-00078-02` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LRS-00135` | `LRS-00135-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LRS-00135` | `LRS-00135-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LSB-00465` | `LSB-00465-01` | OSM 1000 V; Hellonext H2 180 (1000 V) | 2026-12-07 |
@@ -9153,8 +9785,8 @@
 | BAIXO | `dc_voltage_diff` | `MDR-00008` | `MDR-00008-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MDR-00008` | `MDR-00008-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MGL-00019` | `MGL-00019-03` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `MGR-00010` | `MGR-00010-01` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `MGR-00010` | `MGR-00010-02` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `MGR-00010` | `MGR-00010-01` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `MGR-00010` | `MGR-00010-02` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MGR-00023` | `MGR-00023-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MGR-00032` | `MGR-00032-01` | OSM 1000 V; Hellonext H2 80 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MGR-00032` | `MGR-00032-02` | OSM 1000 V; Hellonext H2 80 (1000 V) | 2026-12-07 |
@@ -9194,8 +9826,8 @@
 | BAIXO | `dc_voltage_diff` | `OER-00082` | `OER-00082-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `OER-00085` | `OER-00085-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `OER-00086` | `OER-00086-02` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `OER-00131` | `OER-00131-01` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `OER-00131` | `OER-00131-02` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `OER-00131` | `OER-00131-01` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `OER-00131` | `OER-00131-02` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `OER-00169` | `OER-00169-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `OER-00169` | `OER-00169-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `OER-00170` | `OER-00170-01` | OSM 1000 V | 2026-12-07 |
@@ -9212,8 +9844,6 @@
 | BAIXO | `dc_voltage_diff` | `OER-00219` | `OER-00219-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `OER-00231` | `OER-00231-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `OER-00231` | `OER-00231-02` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `OER-00259` | `OER-00259-01` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `OER-00259` | `OER-00259-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `OER-00274` | `OER-00274-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `OER-00274` | `OER-00274-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `OER-00280` | `OER-00280-01` | OSM 1000 V | 2026-12-07 |
@@ -9238,16 +9868,18 @@
 | BAIXO | `dc_voltage_diff` | `PCV-00008` | `PCV-00008-01` | OSM 1000 V; Hellonext H2 80 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PCV-00008` | `PCV-00008-02` | OSM 1000 V; Hellonext H2 80 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PFR-00023` | `PFR-00023-03` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PLM-00027` | `PLM-00027-01` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PLM-00027` | `PLM-00027-02` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PLM-00028` | `PLM-00028-01` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `PLM-00028` | `PLM-00028-02` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `PLM-00027` | `PLM-00027-01` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `PLM-00027` | `PLM-00027-02` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `PLM-00028` | `PLM-00028-01` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `PLM-00028` | `PLM-00028-02` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PNF-00024` | `PNF-00024-01` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PNF-00024` | `PNF-00024-02` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PNF-00025` | `PNF-00025-01` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PNF-00025` | `PNF-00025-02` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PNF-00026` | `PNF-00026-01` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PNF-00026` | `PNF-00026-02` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `PNF-00027` | `PNF-00027-01` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `PNF-00027` | `PNF-00027-02` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-14 |
 | BAIXO | `dc_voltage_diff` | `PNF-00028` | `PNF-00028-01` | OSM 1000 V; Hellonext H2 180 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PNF-00028` | `PNF-00028-02` | OSM 1000 V; Hellonext H2 180 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PNF-00029` | `PNF-00029-01` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
@@ -9331,8 +9963,8 @@
 | BAIXO | `dc_voltage_diff` | `SXL-00028` | `SXL-00028-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SXL-00029` | `SXL-00029-01` | OSM 1000 V; Hellonext H2 90 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SXL-00029` | `SXL-00029-02` | OSM 1000 V; Hellonext H2 90 (1000 V) | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `SXL-00030` | `SXL-00030-01` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `SXL-00030` | `SXL-00030-02` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `SXL-00030` | `SXL-00030-01` | OSM 1000 V; Hellonext H2 90 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `SXL-00030` | `SXL-00030-02` | OSM 1000 V; Hellonext H2 90 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SXL-00032` | `SXL-00032-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SXL-00032` | `SXL-00032-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SXL-00034` | `SXL-00034-01` | OSM 1000 V; Hellonext H2 180 (1000 V) | 2026-12-07 |
@@ -9372,10 +10004,10 @@
 | BAIXO | `dc_voltage_diff` | `VFR-00098` | `VFR-00098-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VFX-00041` | `VFX-00041-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VFX-00041` | `VFX-00041-02` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `VFX-00042` | `VFX-00042-01` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `VFX-00042` | `VFX-00042-02` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `VFX-00043` | `VFX-00043-01` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `VFX-00043` | `VFX-00043-02` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `VFX-00042` | `VFX-00042-01` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `VFX-00042` | `VFX-00042-02` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `VFX-00043` | `VFX-00043-01` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `VFX-00043` | `VFX-00043-02` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VFX-00045` | `VFX-00045-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VFX-00045` | `VFX-00045-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VFX-00052` | `VFX-00052-01` | OSM 1000 V | 2026-12-07 |
@@ -9464,8 +10096,8 @@
 |---|---|---|---|---|---|
 | CRÍTICO | `ohm_over` | `VRL-00073` | `PT*GLD*EVRL-00073-01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-03 |
 | CRÍTICO | `ohm_over` | `VRL-00073` | `PT*GLD*EVRL-00073-02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-03 |
-| MÉDIO | `prolonged_outage` | `VRL-00072` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VRL-00073` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRL-00072` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VRL-00073` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `VRL-00072` | `—` | «Goldenergy» (modal: «Gold Energy») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `VRL-00073` | `—` | «Goldenergy» (modal: «Gold Energy») | 2026-12-07 |
 | BAIXO | `usage_missing` | `VRL-00072` | `PT*GLD*EVRL-00072-01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -9484,7 +10116,7 @@
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `BCL-00003` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BCL-00003` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -9497,15 +10129,15 @@
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `OER-00146` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OER-00159` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OER-00160` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OER-00163` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OER-00164` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRS-00064` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OER-00152` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OER-00162` | `—` | 98,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OER-00154` | `—` | 93,1% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRS-00064` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OER-00146` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OER-00152` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OER-00159` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OER-00160` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OER-00162` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OER-00164` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OER-00154` | `—` | 99,8% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OER-00163` | `—` | 97,9% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `OER-00159` | `—` | «Green Charge - Mobilidade Eletrica» (modal: «GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA») | 2026-12-07 |
 
 [↑ índice](#indice)
@@ -9515,7 +10147,7 @@
 <a id="opc-HELX"></a>
 
 <details>
-<summary><b>HELX — Helexia II Energy Services, Lda. (237)</b></summary>
+<summary><b>HELX — Helexia II Energy Services, Lda. (238)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
@@ -9659,6 +10291,8 @@
 | MÉDIO | `ohm_under` | `VNF-00052` | `PT*HLX*E*VNF*00052*02` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 100 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VNF-00053` | `PT*HLX*E*VNF*00053*01` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 100 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VNF-00053` | `PT*HLX*E*VNF*00053*02` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 100 kW (ratio 0,40) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `PFR-00029` | `PT*HLX*E*PFR*00029*01` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 150 kW (ratio 0,43) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `PFR-00029` | `PT*HLX*E*PFR*00029*02` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 150 kW (ratio 0,43) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `LSB-00708` | `PT*HLX*E*LSB*00708*01` | iec62196T2COMBO mode4DC: 920 V / 60 A / 24 kW (ratio 0,43) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `PRT-00257` | `PT*HLX*E*PRT*00257*01` | iec62196T2COMBO mode4DC: 920 V / 60 A / 24 kW (ratio 0,43) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `VCD-00019` | `PT*HLX*E*VCD*00019*01` | iec62196T2COMBO mode4DC: 920 V / 60 A / 24 kW (ratio 0,43) | 2026-09-12 |
@@ -9704,18 +10338,19 @@
 | MÉDIO | `ohm_under` | `OAZ-00024` | `PT*HLX*E*OAZ*00024*01` | iec62196T2COMBO mode4DC: 500 V / 140 A / 50 kW (ratio 0,71) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `OAZ-00026` | `PT*HLX*E*OAZ*00026*01` | iec62196T2COMBO mode4DC: 500 V / 140 A / 50 kW (ratio 0,71) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `OAZ-00029` | `PT*HLX*E*OAZ*00029*01` | iec62196T2COMBO mode4DC: 500 V / 140 A / 50 kW (ratio 0,71) | 2026-09-12 |
-| MÉDIO | `prolonged_outage` | `PLM-00008` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VFX-00007` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VFX-00008` | `—` | 99,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `BCL-00019` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `BRR-00014` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00241` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00242` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OAZ-00016` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OAZ-00018` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OAZ-00020` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PVZ-00023` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PVZ-00026` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BCL-00019` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BRR-00014` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00241` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00242` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OAZ-00016` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OAZ-00018` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OAZ-00020` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PLM-00008` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PVZ-00023` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PVZ-00026` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VFX-00007` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VFX-00008` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OAZ-00017` | `—` | 92,6% avariado em 25.57 dias | 2026-12-14 |
 | BAIXO | `usage_missing` | `BTC-00002` | `PT*HLX*E*BTC*00002*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `BTC-00002` | `PT*HLX*E*BTC*00002*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `CHV-00035` | `PT*HLX*E*CHV*00035*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -9729,20 +10364,18 @@
 | BAIXO | `usage_missing` | `OAZ-00029` | `PT*HLX*E*OAZ*00029*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `OAZ-00029` | `PT*HLX*E*OAZ*00029*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `OAZ-00029` | `PT*HLX*E*OAZ*00029*03` | chademo: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `PFR-00029` | `PT*HLX*E*PFR*00029*01` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `PFR-00029` | `PT*HLX*E*PFR*00029*02` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `RMR-00017` | `PT*HLX*E*RMR*00017*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `RMR-00017` | `PT*HLX*E*RMR*00017*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `STR-00079` | `PT*HLX*E*STR*00079*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `STR-00079` | `PT*HLX*E*STR*00079*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `ABF-00086` | `ABF-00086-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ABF-00086` | `ABF-00086-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `FNC-00045` | `FNC-00045-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `FNC-00045` | `FNC-00045-02` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `LRA-00096` | `LRA-00096-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `LRA-00096` | `LRA-00096-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LSB-00705` | `LSB-00705-01` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LSB-00705` | `LSB-00705-02` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LSB-00708` | `LSB-00708-01` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `MTS-00135` | `MTS-00135-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MTS-00135` | `MTS-00135-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PPS-00002` | `PPS-00002-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PPS-00002` | `PPS-00002-02` | OSM 1000 V | 2026-12-07 |
@@ -9812,14 +10445,13 @@
 <a id="opc-HIGH"></a>
 
 <details>
-<summary><b>HIGH — HighGreenPower (20)</b></summary>
+<summary><b>HIGH — HighGreenPower (19)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `CTM-00005` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CTM-00006` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRA-00036` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `GRD-00032` | `—` | 96,0% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CTM-00005` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CTM-00006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRA-00036` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `ABF-00110` | `—` | «High Green Power, Unipessoal Lda.» (modal: «HighGreenPower») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `ABF-00111` | `—` | «High Green Power, Unipessoal Lda.» (modal: «HighGreenPower») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `CNF-00003` | `—` | «High Green Power, Unipessoal Lda.» (modal: «HighGreenPower») | 2026-12-07 |
@@ -9884,14 +10516,11 @@
 | CRÍTICO | `ohm_over` | `VRL-00015` | `PT*HRZ*E*VRL*00015*01` | iec62196T2COMBO mode4DC: 500 V / 200 A / 150 kW (ratio 1,50) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `VRL-00015` | `PT*HRZ*E*VRL*00015*02` | iec62196T2COMBO mode4DC: 500 V / 200 A / 150 kW (ratio 1,50) | 2026-09-12 |
 | CRÍTICO | `voltage_impossible` | `ASL-00037` | `PT*HRZ*E*ASL*00037*01` | iec62196T2COMBO: 800250 V (> 1500 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `ABF-00055` | `ABF-00055-04` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `ABF-00055` | `ABF-00055-05` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `ABF-00055` | `ABF-00055-02` | OSM 500 V | 2026-12-14 |
 | ALTO | `dc_800v_class` | `CHV-00011` | `CHV-00011-02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `LRA-00061` | `LRA-00061-03` | OSM 500 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `MTS-00109` | `MTS-00109-01` | OSM 500 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `MTS-00109` | `MTS-00109-03` | OSM 500 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `PBL-00017` | `PBL-00017-01` | OSM 500 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `PBL-00017` | `PBL-00017-03` | OSM 500 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `SNS-00009` | `SNS-00009-03` | OSM 500 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `SNS-00011` | `SNS-00011-01` | OSM 1000 V; Delta Slim 100 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `VNG-00128` | `VNG-00128-02` | OSM 500 V | 2026-12-07 |
@@ -9936,6 +10565,8 @@
 | MÉDIO | `ohm_under` | `ENT-00012` | `PT*HRZ*E*ENT*00012*01` | iec62196T2COMBO mode4DC: 920 V / 400 A / 100 kW (ratio 0,27) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ENT-00012` | `PT*HRZ*E*ENT*00012*03` | iec62196T2COMBO mode4DC: 920 V / 400 A / 100 kW (ratio 0,27) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `EVR-00033` | `PT*HRZ*E*EVR*00033*01` | iec62196T2COMBO mode4DC: 920 V / 400 A / 100 kW (ratio 0,27) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `FNC-00077` | `PT*HRZ*E*FNC*00077*01` | iec62196T2COMBO mode4DC: 920 V / 400 A / 100 kW (ratio 0,27) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `FNC-00077` | `PT*HRZ*E*FNC*00077*03` | iec62196T2COMBO mode4DC: 920 V / 400 A / 100 kW (ratio 0,27) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `LSB-01156` | `PT*HRZ*E*LSB*01156*01` | iec62196T2COMBO mode4DC: 920 V / 400 A / 100 kW (ratio 0,27) | 2026-10-02 |
 | MÉDIO | `ohm_under` | `LSB-01156` | `PT*HRZ*E*LSB*01156*03` | iec62196T2COMBO mode4DC: 920 V / 400 A / 100 kW (ratio 0,27) | 2026-10-02 |
 | MÉDIO | `ohm_under` | `LSB-01157` | `PT*HRZ*E*LSB*01157*01` | iec62196T2COMBO mode4DC: 920 V / 400 A / 100 kW (ratio 0,27) | 2026-11-21 |
@@ -10363,24 +10994,22 @@
 | MÉDIO | `caop_concelho` | `LSB-01156` | `—` | Lisboa -> Loures (6.0 km) | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `LSB-01157` | `—` | Lisboa -> Loures (6.0 km) | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `PFR-00024` | `—` | Paços de Ferreira -> Paredes (4.0 km) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRA-00074` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PTM-00042` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `AGD-00007` | `—` | 99,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `BCL-00022` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `BTC-90001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00953` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-90056` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PRT-90082` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SMG-90001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MAI-00112` | `—` | 95,7% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `AND-00032` | `—` | 88,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SCD-00007` | `—` | 86,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VFR-00013` | `—` | 85,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `NLS-00006` | `—` | 82,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PTM-00045` | `—` | 82,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-00112` | `—` | 82,6% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VLG-00029` | `—` | 82,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MTS-00218` | `—` | 81,2% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `AGD-00007` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BCL-00022` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BTC-90001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRA-00074` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00953` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-90056` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PRT-90082` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PTM-00042` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PTM-00045` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SMG-90001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VFR-00013` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SCD-00007` | `—` | 98,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MTS-00218` | `—` | 90,5% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `AND-00032` | `—` | 87,5% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MAI-00112` | `—` | 84,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VLG-00029` | `—` | 81,8% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `usage_missing` | `ACB-00057` | `PT*HRZ*E*ACB*00057*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ACB-00057` | `PT*HRZ*E*ACB*00057*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ACB-00057` | `PT*HRZ*E*ACB*00057*03` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -10520,7 +11149,6 @@
 | BAIXO | `metadata_missing` | `NLS-00005` | `—` | auth_methods vazio | 2026-12-07 |
 | BAIXO | `metadata_missing` | `NLS-00006` | `—` | auth_methods vazio | 2026-12-07 |
 | BAIXO | `metadata_missing` | `NLS-00007` | `—` | auth_methods vazio | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `ABF-00055` | `ABF-00055-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ACB-00021` | `ACB-00021-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ACB-00041` | `ACB-00041-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ACB-00041` | `ACB-00041-03` | OSM 1000 V | 2026-12-07 |
@@ -10574,6 +11202,8 @@
 | BAIXO | `dc_voltage_diff` | `FLG-00037` | `FLG-00037-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `FLG-00037` | `FLG-00037-04` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `FLG-00037` | `FLG-00037-05` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `FNC-00077` | `FNC-00077-01` | OSM 1000 V; Delta UFC 200 (1000 V) | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `FNC-00077` | `FNC-00077-03` | OSM 1000 V; Delta UFC 200 (1000 V) | 2026-12-14 |
 | BAIXO | `dc_voltage_diff` | `FNC-00080` | `FNC-00080-03` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `FNC-00083` | `FNC-00083-03` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `FNC-00084` | `FNC-00084-01` | OSM 1000 V | 2026-12-07 |
@@ -10663,6 +11293,8 @@
 | BAIXO | `dc_voltage_diff` | `OVR-00015` | `OVR-00015-03` | OSM 1000 V; Delta UFC 200 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PBL-00016` | `PBL-00016-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PBL-00016` | `PBL-00016-04` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `PBL-00017` | `PBL-00017-01` | OSM 1000 V; Delta Slim 100 (1000 V) | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `PBL-00017` | `PBL-00017-03` | OSM 1000 V; Delta Slim 100 (1000 V) | 2026-12-14 |
 | BAIXO | `dc_voltage_diff` | `PMS-00016` | `PMS-00016-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PMS-00016` | `PMS-00016-04` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PMS-00017` | `PMS-00017-01` | OSM 1000 V | 2026-12-07 |
@@ -10782,8 +11414,8 @@
 | BAIXO | `dc_voltage_diff` | `VGS-00015` | `VGS-00015-02` | OSM 1000 V; Starcharge Aries Pro (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VGS-00016` | `VGS-00016-01` | OSM 1000 V; Starcharge Aries Pro (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VGS-00016` | `VGS-00016-02` | OSM 1000 V; Starcharge Aries Pro (1000 V) | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `VIS-00048` | `VIS-00048-03` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `VIS-00049` | `VIS-00049-03` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `VIS-00048` | `VIS-00048-03` | OSM 1000 V; Delta Slim 100 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `VIS-00049` | `VIS-00049-03` | OSM 1000 V; Delta Slim 100 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VIS-00080` | `VIS-00080-01` | OSM 1000 V; Delta UFC 200 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VIS-00080` | `VIS-00080-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VNF-00031` | `VNF-00031-01` | OSM 1000 V | 2026-12-07 |
@@ -10849,7 +11481,7 @@
 | MÉDIO | `ohm_under` | `BGC-00027` | `PT*IBD*E*BGC*00027*02` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 180 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `IDN-00004` | `PT*IBD*E*IDN*00004*02` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 180 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SNT-00207` | `PT*IBD*E*SNT*00207*02` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 180 kW (ratio 0,60) | 2026-09-12 |
-| MÉDIO | `prolonged_outage` | `VNG-00206` | `—` | 80,5% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VNG-00206` | `—` | 87,5% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `usage_missing` | `AMT-00044` | `PT*IBD*E*AMT*00044*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `AMT-00044` | `PT*IBD*E*AMT*00044*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `BCL-00051` | `PT*IBD*E*BCL*00051*01` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -10909,6 +11541,19 @@
 
 </details>
 
+<a id="opc-IMAG"></a>
+
+<details>
+<summary><b>IMAG — Image4all - Eficiência Energética, Comunicação e Imagem (1)</b></summary>
+
+| severidade | regra | site | tomada | detalhe | detetado_em |
+|---|---|---|---|---|---|
+| MÉDIO | `prolonged_outage` | `LSB-00797` | `—` | 93,2% avariado em 25.57 dias | 2026-12-14 |
+
+[↑ índice](#indice)
+
+</details>
+
 <a id="opc-INVP"></a>
 
 <details>
@@ -10917,7 +11562,7 @@
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
 | BAIXO | `dc_voltage_diff` | `CMN-00022` | `CMN-00022-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `CMN-00022` | `CMN-00022-02` | OSM 500 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `CMN-00022` | `CMN-00022-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -10926,7 +11571,7 @@
 <a id="opc-IONY"></a>
 
 <details>
-<summary><b>IONY — IONITY GmbH (115)</b></summary>
+<summary><b>IONY — IONITY GmbH (121)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
@@ -11031,6 +11676,12 @@
 | BAIXO | `dc_voltage_diff` | `OBD-00025` | `OBD-00025-04` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `OBD-00025` | `OBD-00025-05` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `OBD-00025` | `OBD-00025-06` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `OBD-00025` | `OBD-00025-07` | OSM 1000 V | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `OBD-00025` | `OBD-00025-08` | OSM 1000 V | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `OBD-00025` | `OBD-00025-09` | OSM 1000 V | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `OBD-00025` | `OBD-00025-10` | OSM 1000 V | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `OBD-00025` | `OBD-00025-11` | OSM 1000 V | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `OBD-00025` | `OBD-00025-12` | OSM 1000 V | 2026-12-14 |
 | BAIXO | `dc_voltage_diff` | `PLM-00036` | `PLM-00036-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PLM-00036` | `PLM-00036-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PLM-00036` | `PLM-00036-03` | OSM 1000 V | 2026-12-07 |
@@ -11053,7 +11704,7 @@
 <a id="opc-KLCS"></a>
 
 <details>
-<summary><b>KLCS — KLC (28)</b></summary>
+<summary><b>KLCS — KLC (31)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
@@ -11061,17 +11712,18 @@
 | MÉDIO | `ohm_under` | `CLB-00010` | `PT*KLS*E*CLB*00010*01` | iec62196T2 mode3AC3p: 400 V / 32 A / 7,40 kW (ratio 0,33) | 2026-09-12 |
 | MÉDIO | `fake_3p` | `LSB-01565` | `PT*KLS*E281*1` | 7,40 kW a 230 V em mode3AC3p | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `FAR-00100` | `—` | Faro -> Castro Marim (40.0 km) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LOU-00023` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-01442` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LOU-00022` | `—` | 99,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CBR-00098` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CLB-00010` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CLB-00011` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FND-00037` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `FND-00038` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OER-00214` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VBP-00008` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LOU-00024` | `—` | 94,2% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CBR-00098` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CLB-00010` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CLB-00011` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `FND-00037` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `FND-00038` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LOU-00023` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-01442` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OER-00214` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VBP-00008` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LOU-00022` | `—` | 99,8% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LOU-00024` | `—` | 95,8% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SLV-00013` | `—` | 95,3% avariado em 25.57 dias | 2026-12-14 |
 | MÉDIO | `emi3_suffix` | `LSB-01565` | `PT*KLS*E281*1` | PT*KLS*E281*1 vs 331 | 2026-12-07 |
 | BAIXO | `usage_missing` | `ALJ-00005` | `PT*KLS*E*ALJ*00005*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ALJ-00006` | `PT*KLS*E*ALJ*00006*01` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -11083,6 +11735,8 @@
 | BAIXO | `usage_missing` | `LSB-01442` | `PT*KLS*E*LSB*01442*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01565` | `PT*KLS*E281*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `MTL-00005` | `PT*KLS*E*MTL*00005*01` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `OBD-00029` | `PT*KLS*E*OBD*00029*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `OBD-00030` | `PT*KLS*E*OBD*00030*01` | iec62196T2: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `SRP-00009` | `PT*KLS*E*SRP*00009*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `SRP-00010` | `PT*KLS*E*SRP*00010*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 
@@ -11100,16 +11754,16 @@
 | ALTO | `dc_800v_class` | `CSC-00125` | `CSC-00125-01` | OSM 1000 V | 2026-12-07 |
 | MÉDIO | `ohm_under` | `CSC-00126` | `PT*LOG*E*CSC*00126*01` | iec62196T2COMBO mode4DC: 1000 V / 375 A / 150 kW (ratio 0,40) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CSC-00126` | `PT*LOG*E*CSC*00126*02` | iec62196T2COMBO mode4DC: 1000 V / 375 A / 150 kW (ratio 0,40) | 2026-09-12 |
-| MÉDIO | `prolonged_outage` | `VVR-00006` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00202` | `—` | 99,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00203` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00204` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00475` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00476` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00477` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ODV-00053` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-00125` | `—` | 90,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-00177` | `—` | 85,6% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00202` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00203` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00204` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00475` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00476` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00477` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ODV-00053` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VVR-00006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-00125` | `—` | 92,4% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-00177` | `—` | 85,1% avariado em 25.57 dias | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -11125,19 +11779,19 @@
 | MÉDIO | `ohm_under` | `LLE-00196` | `PT*LCG*E*LLE*00196*01` | iec62196T2COMBO mode4DC: 900 V / 250 A / 100 kW (ratio 0,44) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `LLE-00058` | `PT*LCG*E*LLE*00058*03` | iec62196T2 mode3AC3p: 400 V / 125 A / 43 kW (ratio 0,50) | 2026-10-12 |
 | MÉDIO | `ohm_under` | `LLE-00196` | `PT*LCG*E*LLE*00196*02` | chademo mode4DC: 500 V / 200 A / 50 kW (ratio 0,50) | 2026-09-12 |
-| MÉDIO | `prolonged_outage` | `LLE-00059` | `—` | 99,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00058` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00063` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00065` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00067` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00068` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00070` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00058` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00059` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00063` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00065` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00067` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00068` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00070` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LLE-00073` | `—` | «Loulé Concelho Global» (modal: «Loulé Concelho Global, EM») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LLE-00074` | `—` | «Loulé Concelho Global» (modal: «Loulé Concelho Global, EM») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LLE-00085` | `—` | «Loulé Concelho Global» (modal: «Loulé Concelho Global, EM») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LLE-00132` | `—` | «Loulé Concelho Global» (modal: «Loulé Concelho Global, EM») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `LLE-00133` | `—` | «Loulé Concelho Global» (modal: «Loulé Concelho Global, EM») | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `LLE-00196` | `LLE-00196-01` | OSM 1000 V; Circutor Raption 100 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `LLE-00196` | `LLE-00196-01` | OSM 1000 V; Circutor Raption 100 (920 V) | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -11164,14 +11818,14 @@
 <a id="opc-MLTR"></a>
 
 <details>
-<summary><b>MLTR — Galp | Mobiletric (54)</b></summary>
+<summary><b>MLTR — Galp | Mobiletric (59)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
 | CRÍTICO | `ohm_over` | `CSC-00086` | `PT*MLT*ECSC*00086*01` | iec62196T2 mode2AC1p: 240 V / 16 A / 11 kW (ratio 2,86) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `TVD-00017` | `PT*MLT*ETVD*00017*01` | iec62196T2 mode2AC1p: 240 V / 32 A / 22 kW (ratio 2,86) | 2026-09-12 |
 | CRÍTICO | `ohm_over` | `TVD-00018` | `PT*MLT*ETVD*00018*01` | iec62196T2 mode2AC1p: 240 V / 32 A / 22 kW (ratio 2,86) | 2026-09-12 |
-| CRÍTICO | `ohm_over` | `LSB-00296` | `PT*MLT*ELSB*00296*02` | iec62196T2 mode3AC3p: 400 V / 16 A / 22 kW (ratio 1,98) | 2026-09-12 |
+| CRÍTICO | `ohm_over` | `LSB-00296` | `PT*MLT*ELSB*00296*01` | iec62196T2 mode3AC3p: 400 V / 16 A / 22 kW (ratio 1,98) | 2026-12-14 |
 | CRÍTICO | `ohm_over` | `OER-00088` | `PT*MLT*EOER*00088*01` | iec62196T2COMBO mode4DC: 500 V / 200 A / 180 kW (ratio 1,80) | 2026-11-21 |
 | ALTO | `dc_800v_class` | `OER-00088` | `OER-00088-01` | OSM 1000 V; ABB Terra 184 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `OER-00088` | `OER-00088-02` | OSM 500 V | 2026-12-07 |
@@ -11186,7 +11840,7 @@
 | MÉDIO | `ohm_under` | `OER-00057` | `PT*MLT*EOER*00057*02` | iec62196T2COMBO mode4DC: 920 V / 350 A / 160 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `TVD-00016` | `PT*MLT*ETVD*00016*02` | iec62196T2COMBO mode4DC: 920 V / 350 A / 160 kW (ratio 0,50) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `LSB-00351` | `PT*MLT*ELSB*00351*02` | chademo mode4DC: 920 V / 200 A / 100 kW (ratio 0,54) | 2026-09-12 |
-| MÉDIO | `ohm_under` | `FUN-00004` | `PT*MLT*EFUN*00004*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,20 kW (ratio 0,56) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `FUN-00004` | `PT*MLT*EFUN*00004*01` | iec62196T2 mode2AC1p: 400 V / 32 A / 7,40 kW (ratio 0,58) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `PRT-00136` | `PT*MLT*EPRT*00136*01` | iec62196T2COMBO mode4DC: 950 V / 200 A / 120 kW (ratio 0,63) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `PRT-00136` | `PT*MLT*EPRT*00136*02` | iec62196T2COMBO mode4DC: 920 V / 195 A / 120 kW (ratio 0,67) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `PRT-00137` | `PT*MLT*EPRT*00137*01` | iec62196T2COMBO mode4DC: 920 V / 195 A / 120 kW (ratio 0,67) | 2026-09-12 |
@@ -11195,17 +11849,22 @@
 | MÉDIO | `ohm_under` | `PRT-00138` | `PT*MLT*EPRT*00138*02` | iec62196T2COMBO mode4DC: 920 V / 195 A / 120 kW (ratio 0,67) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `OER-00057` | `PT*MLT*EOER*00057*01` | chademo mode4DC: 500 V / 125 A / 43 kW (ratio 0,69) | 2026-09-12 |
 | MÉDIO | `caop_concelho` | `STB-00016` | `—` | Setúbal -> Seixal (13.0 km) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `OER-00037` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STB-00016` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VPT-00001` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00090` | `—` | 94,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00019` | `—` | 91,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VLS-00001` | `—` | 85,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00011` | `—` | 84,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00012` | `—` | 84,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00022` | `—` | 84,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STS-00003` | `—` | 83,2% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `OER-00037` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00011` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00012` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00019` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00022` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `STB-00016` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VLS-00001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VPT-00001` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00090` | `—` | 96,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `STS-00003` | `—` | 94,2% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SCG-00001` | `—` | 86,6% avariado em 25.57 dias | 2026-12-14 |
+| BAIXO | `name_fragmentation` | `FUN-00004` | `—` | «Mobiletric» (modal: «Galp \| Mobiletric») | 2026-12-14 |
+| BAIXO | `name_fragmentation` | `LSB-00296` | `—` | «Mobiletric» (modal: «Galp \| Mobiletric») | 2026-12-14 |
+| BAIXO | `name_fragmentation` | `LSB-00351` | `—` | «Mobiletric» (modal: «Galp \| Mobiletric») | 2026-12-14 |
 | BAIXO | `name_fragmentation` | `MRA-00002` | `—` | «Mobiletric» (modal: «Galp \| Mobiletric») | 2026-12-07 |
+| BAIXO | `name_fragmentation` | `OER-00038` | `—` | «Mobiletric» (modal: «Galp \| Mobiletric») | 2026-12-14 |
 | BAIXO | `name_fragmentation` | `OER-00099` | `—` | «Mobiletric» (modal: «Galp \| Mobiletric») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `PNF-00005` | `—` | «Mobiletric» (modal: «Galp \| Mobiletric») | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MTA-00004` | `MTA-00004-01` | OSM 1000 V; Hellonext H2 90 (1000 V) | 2026-12-07 |
@@ -11230,11 +11889,12 @@
 <a id="opc-MOBA"></a>
 
 <details>
-<summary><b>MOBA — MOBI A - Mobilidade e Ambiente, Lda (1)</b></summary>
+<summary><b>MOBA — MOBI A - Mobilidade e Ambiente, Lda (2)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `AMD-00116` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `AMD-00116` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-01016` | `—` | 100,0% avariado em 25.57 dias | 2026-12-14 |
 
 [↑ índice](#indice)
 
@@ -11247,10 +11907,10 @@
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `BRG-00006` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CLD-00004` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `GMR-00016` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MOBI-LSB-01610` | `—` | 94,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BRG-00006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CLD-00004` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `GMR-00016` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MOBI-LSB-01610` | `—` | 84,6% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `usage_missing` | `MOBI-LSB-02327` | `PT*MOB*E*MOBI*LSB*02327*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 
 [↑ índice](#indice)
@@ -11291,12 +11951,12 @@
 | MÉDIO | `ohm_under` | `PNF-00017` | `PT*MOO*E*PNF*00017*02` | chademo mode4DC: 500 V / 250 A / 75 kW (ratio 0,60) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `LSB-00704` | `PT*MOO*E*LSB*00704*01` | chademo mode4DC: 500 V / 200 A / 63 kW (ratio 0,63) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SEI-00010` | `PT*MOO*E*SEI*00010*01` | iec62196T2 mode3AC3p: 400 V / 64 A / 30 kW (ratio 0,68) | 2026-09-12 |
-| MÉDIO | `prolonged_outage` | `AMT-00007` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `AMT-00008` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PNF-00017` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STC-00007` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PTM-00026` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00409` | `—` | 88,8% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `AMT-00007` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `AMT-00008` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00409` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PNF-00017` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PTM-00026` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `STC-00007` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `AZB-00016` | `AZB-00016-26510828` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `AZB-00021` | `AZB-00021-27398579` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LRA-00047` | `LRA-00047-01` | OSM 1000 V; Alpitronic HYC_150 (1000 V) | 2026-12-07 |
@@ -11313,7 +11973,7 @@
 <a id="opc-MOTA"></a>
 
 <details>
-<summary><b>MOTA — Mota-Engil Renewing (269)</b></summary>
+<summary><b>MOTA — Mota-Engil Renewing (273)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
@@ -11418,6 +12078,8 @@
 | MÉDIO | `ohm_under` | `FAR-00112` | `PT*MOT*E*FAR*00112*01` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-10-25 |
 | MÉDIO | `ohm_under` | `FAR-00112` | `PT*MOT*E*FAR*00112*02` | iec62196T2COMBO mode4DC: 1000 V / 150 A / 50 kW (ratio 0,33) | 2026-10-25 |
 | MÉDIO | `ohm_under` | `TVD-00053` | `PT*MOT*E*TVD*00053*01` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `TVD-00058` | `PT*MOT*E*TVD*00058*01` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `TVD-00058` | `PT*MOT*E*TVD*00058*02` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `TVD-00063` | `PT*MOT*E*TVD*00063*01` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-11-27 |
 | MÉDIO | `ohm_under` | `TVD-00063` | `PT*MOT*E*TVD*00063*02` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-11-27 |
 | MÉDIO | `ohm_under` | `TVD-00079` | `PT*MOT*E*TVD*00079*01` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-09-12 |
@@ -11505,6 +12167,8 @@
 | MÉDIO | `ohm_under` | `FAR-00114` | `PT*MOT*E*FAR*00114*02` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-10-25 |
 | MÉDIO | `ohm_under` | `FAR-00115` | `PT*MOT*E*FAR*00115*01` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-10-25 |
 | MÉDIO | `ohm_under` | `FAR-00115` | `PT*MOT*E*FAR*00115*02` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-10-25 |
+| MÉDIO | `ohm_under` | `MLG-00011` | `PT*MOT*E*MLG*00011*01` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `MLG-00011` | `PT*MOT*E*MLG*00011*02` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `VIS-00119` | `PT*MOT*E*VIS*00119*01` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-10-25 |
 | MÉDIO | `ohm_under` | `VIS-00119` | `PT*MOT*E*VIS*00119*02` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-10-25 |
 | MÉDIO | `ohm_under` | `VIS-00131` | `PT*MOT*E*VIS*00131*01` | iec62196T2COMBO mode4DC: 1000 V / 500 A / 300 kW (ratio 0,60) | 2026-10-25 |
@@ -11514,21 +12178,21 @@
 | MÉDIO | `ohm_under` | `ALM-00070` | `PT*MOT*E*ALM*00070*03` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 200 kW (ratio 0,67) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `ALM-00070` | `PT*MOT*E*ALM*00070*04` | iec62196T2COMBO mode4DC: 1000 V / 300 A / 200 kW (ratio 0,67) | 2026-09-12 |
 | MÉDIO | `caop_concelho` | `FLG-00028` | `—` | Felgueiras -> Amarante (5.0 km) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00199` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00200` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALM-00201` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRS-00163` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TVD-00053` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TVD-00056` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TVD-00062` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TVD-00070` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TVD-00079` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VFX-00085` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VFX-00092` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VIS-00015` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MTJ-00025` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TVD-00069` | `—` | 98,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TVD-00059` | `—` | 90,4% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALM-00199` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALM-00200` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALM-00201` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRS-00163` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MTJ-00025` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TVD-00053` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TVD-00056` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TVD-00062` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TVD-00070` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TVD-00079` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VFX-00085` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VFX-00092` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VIS-00015` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TVD-00069` | `—` | 98,1% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TVD-00077` | `—` | 92,9% avariado em 25.57 dias | 2026-12-14 |
 | BAIXO | `usage_missing` | `ALM-00199` | `PT*MOT*E*ALM*00199*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ALM-00199` | `PT*MOT*E*ALM*00199*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `ALM-00200` | `PT*MOT*E*ALM*00200*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
@@ -11598,7 +12262,7 @@
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `LSB-00447` | `—` | 92,0% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00447` | `—` | 93,5% avariado em 25.57 dias | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -11650,14 +12314,14 @@
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `LGA-00014` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00064` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ARV-00005` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LLE-00053` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MTJ-00012` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TMR-00007` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TMR-00009` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LGS-00008` | `—` | 92,0% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ARV-00005` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LGA-00014` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LGS-00008` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LLE-00053` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MTJ-00012` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00064` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TMR-00007` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TMR-00009` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -11680,20 +12344,18 @@
 <a id="opc-PRIO"></a>
 
 <details>
-<summary><b>PRIO — Prio.E Mobility Solutions, Lda (291)</b></summary>
+<summary><b>PRIO — Prio.E Mobility Solutions, Lda (294)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| ALTO | `dc_800v_class` | `CBR-00080` | `CBR-00080-02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `CRS-00004` | `CRS-00004-02` | OSM 1000 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `CBR-00107` | `CBR-00107-02` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-14 |
 | ALTO | `dc_800v_class` | `GRD-00027` | `GRD-00027-02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `MGR-00009` | `MGR-00009-01` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `RMR-00002` | `RMR-00002-02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `SAT-00002` | `SAT-00002-01` | OSM 500 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `SAT-00002` | `SAT-00002-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `TND-00007` | `TND-00007-02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `VNF-00026` | `VNF-00026-02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `VNP-00002` | `VNP-00002-01` | OSM 500 V | 2026-12-07 |
+| ALTO | `dc_800v_class` | `VNP-00002` | `VNP-00002-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-14 |
 | ALTO | `dc_placeholder_v` | `SAT-00002` | `PT*PRI*E*SAT*00002*01` | chademo: 750 V | 2026-12-07 |
 | ALTO | `dc_placeholder_v` | `SAT-00002` | `PT*PRI*E*SAT*00002*02` | iec62196T2COMBO: 750 V | 2026-12-07 |
 | ALTO | `dc_placeholder_v` | `VNP-00002` | `PT*PRI*E*VNP*00002*01` | chademo: 750 V | 2026-12-07 |
@@ -11798,12 +12460,15 @@
 | MÉDIO | `ohm_under` | `ARL-00004` | `PT*PRI*E*ARL*00004*02` | iec62196T2COMBO mode4DC: 950 V / 300 A / 150 kW (ratio 0,53) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `BRG-00148` | `PT*PRI*E*BRG*00148*01` | iec62196T2COMBO mode4DC: 950 V / 300 A / 150 kW (ratio 0,53) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `BRG-00148` | `PT*PRI*E*BRG*00148*02` | iec62196T2COMBO mode4DC: 950 V / 300 A / 150 kW (ratio 0,53) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `CBR-00080` | `PT*PRI*E*CBR*00080*02` | iec62196T2COMBO mode4DC: 950 V / 120 A / 60 kW (ratio 0,53) | 2026-12-14 |
+| MÉDIO | `ohm_under` | `CRS-00004` | `PT*PRI*E*CRS*00004*02` | iec62196T2COMBO mode4DC: 950 V / 120 A / 60 kW (ratio 0,53) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `CSC-00211` | `PT*PRI*E*CSC*00211*01` | iec62196T2COMBO mode4DC: 950 V / 300 A / 150 kW (ratio 0,53) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `CSC-00211` | `PT*PRI*E*CSC*00211*02` | iec62196T2COMBO mode4DC: 950 V / 300 A / 150 kW (ratio 0,53) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `GMR-00138` | `PT*PRI*E*GMR*00138*01` | iec62196T2COMBO mode4DC: 950 V / 300 A / 150 kW (ratio 0,53) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `GMR-00138` | `PT*PRI*E*GMR*00138*02` | iec62196T2COMBO mode4DC: 950 V / 300 A / 150 kW (ratio 0,53) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SVV-00006` | `PT*PRI*E*SVV*00006*01` | iec62196T2COMBO mode4DC: 950 V / 300 A / 150 kW (ratio 0,53) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `SVV-00006` | `PT*PRI*E*SVV*00006*02` | iec62196T2COMBO mode4DC: 950 V / 300 A / 150 kW (ratio 0,53) | 2026-09-12 |
+| MÉDIO | `ohm_under` | `TND-00007` | `PT*PRI*E*TND*00007*02` | iec62196T2COMBO mode4DC: 950 V / 120 A / 60 kW (ratio 0,53) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `VIS-00136` | `PT*PRI*E*VIS*00136*01` | iec62196T2COMBO mode4DC: 950 V / 300 A / 150 kW (ratio 0,53) | 2026-10-25 |
 | MÉDIO | `ohm_under` | `VIS-00136` | `PT*PRI*E*VIS*00136*02` | iec62196T2COMBO mode4DC: 950 V / 300 A / 150 kW (ratio 0,53) | 2026-10-25 |
 | MÉDIO | `ohm_under` | `VNG-00165` | `PT*PRI*E*VNG*00165*01` | iec62196T2COMBO mode4DC: 950 V / 300 A / 150 kW (ratio 0,53) | 2026-12-07 |
@@ -11835,8 +12500,8 @@
 | MÉDIO | `caop_concelho` | `SAT-00002` | `—` | Sátão -> Viseu (9.0 km) | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `STB-00031` | `—` | Setúbal -> Moita (21.0 km) | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `STB-00032` | `—` | Setúbal -> Moita (21.0 km) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VIS-00003` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `TNV-00022` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `TNV-00022` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VIS-00003` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `usage_missing` | `VIS-00136` | `PT*PRI*E*VIS*00136*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `VIS-00136` | `PT*PRI*E*VIS*00136*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `ACB-00032` | `ACB-00032-01` | OSM 1000 V | 2026-12-07 |
@@ -11861,6 +12526,8 @@
 | BAIXO | `dc_voltage_diff` | `CBR-00062` | `CBR-00062-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CBR-00063` | `CBR-00063-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CBR-00064` | `CBR-00064-02` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `CBR-00080` | `CBR-00080-02` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `CRS-00004` | `CRS-00004-02` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-14 |
 | BAIXO | `dc_voltage_diff` | `CSC-00188` | `CSC-00188-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CSC-00211` | `CSC-00211-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `CSC-00211` | `CSC-00211-02` | OSM 1000 V | 2026-12-07 |
@@ -11949,6 +12616,7 @@
 | BAIXO | `dc_voltage_diff` | `STC-00016` | `STC-00016-02` | OSM 1000 V; Hellonext H2 90 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SVV-00006` | `SVV-00006-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SVV-00006` | `SVV-00006-02` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `TND-00007` | `TND-00007-02` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-14 |
 | BAIXO | `dc_voltage_diff` | `TRF-00017` | `TRF-00017-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `TRF-00017` | `TRF-00017-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `TVD-00050` | `TVD-00050-02` | OSM 1000 V | 2026-12-07 |
@@ -11967,12 +12635,11 @@
 | BAIXO | `dc_voltage_diff` | `VNF-00064` | `VNF-00064-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VNG-00165` | `VNG-00165-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VNG-00165` | `VNG-00165-02` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `VNG-00187` | `VNG-00187-01` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `VNG-00187` | `VNG-00187-02` | OSM 1000 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `VNG-00187` | `VNG-00187-01` | OSM 1000 V; ABB Terra 184 (1000 V) | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `VNG-00187` | `VNG-00187-02` | OSM 1000 V; ABB Terra 184 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VNG-00192` | `VNG-00192-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VNG-00230` | `VNG-00230-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VNG-00230` | `VNG-00230-02` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `VNP-00002` | `VNP-00002-02` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VVD-00024` | `VVD-00024-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `VVD-00024` | `VVD-00024-02` | OSM 1000 V | 2026-12-07 |
 
@@ -12053,7 +12720,7 @@
 <a id="opc-REPS"></a>
 
 <details>
-<summary><b>REPS — REPSOL Portuguesa Lda (638)</b></summary>
+<summary><b>REPS — REPSOL Portuguesa Lda (646)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
@@ -12270,7 +12937,6 @@
 | ALTO | `dc_800v_class` | `GRD-00019` | `GRD-00019-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `LLE-00253` | `LLE-00253-01` | OSM 1000 V; Power Electronics NB 160 (1000 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `LLE-00253` | `LLE-00253-02` | OSM 500 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `LRA-00182` | `LRA-00182-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | ALTO | `dc_800v_class` | `LSB-00553` | `LSB-00553-02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `MMN-00007` | `MMN-00007-02` | OSM 1000 V | 2026-12-07 |
 | ALTO | `dc_800v_class` | `MTJ-00023` | `MTJ-00023-02` | OSM 1000 V | 2026-12-07 |
@@ -12316,6 +12982,7 @@
 | MÉDIO | `ohm_under` | `LRA-00182` | `PT*REP*E*LRA*00182*02` | iec62196T2COMBO mode4DC: 750 V / 150 A / 60 kW (ratio 0,53) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `OER-00279` | `PT*REP*E17563*2` | iec62196T2COMBO mode4DC: 800 V / 200 A / 90 kW (ratio 0,56) | 2026-09-21 |
 | MÉDIO | `ohm_under` | `LLE-00253` | `PT*REP*E17566*2` | chademo mode4DC: 800 V / 125 A / 60 kW (ratio 0,60) | 2026-09-21 |
+| MÉDIO | `ohm_under` | `LRA-00232` | `PT*REP*E18871*2` | iec62196T2COMBO mode4DC: 800 V / 250 A / 120 kW (ratio 0,60) | 2026-12-14 |
 | MÉDIO | `ohm_under` | `OVR-00066` | `PT*REP*E18105*2` | iec62196T2COMBO mode4DC: 800 V / 250 A / 120 kW (ratio 0,60) | 2026-11-07 |
 | MÉDIO | `ohm_under` | `STS-00062` | `PT*REP*E18273*1` | iec62196T2COMBO mode4DC: 800 V / 250 A / 120 kW (ratio 0,60) | 2026-09-21 |
 | MÉDIO | `ohm_under` | `STS-00062` | `PT*REP*E18273*2` | iec62196T2COMBO mode4DC: 800 V / 250 A / 120 kW (ratio 0,60) | 2026-09-21 |
@@ -12327,23 +12994,24 @@
 | MÉDIO | `plug_cap_dc` | `AVR-00038` | `PT*REP*E*AVR*00038*01` | chademo: 999,99 kW > teto DC 400 kW | 2026-12-07 |
 | MÉDIO | `plug_cap_dc` | `AVR-00038` | `PT*REP*E*AVR*00038*02` | iec62196T2COMBO: 999,99 kW > teto DC 500 kW | 2026-12-07 |
 | MÉDIO | `caop_concelho` | `CBR-00084` | `—` | Coimbra -> Soure (22.0 km) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ABF-00035` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ELV-00006` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRS-00094` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `STR-00025` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VGS-00010` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PLM-00011` | `—` | 98,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `RBR-00003` | `—` | 98,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00073` | `—` | 98,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `ALQ-00011` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `EVR-00052` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LRS-00093` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-00408` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `PRT-00132` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SNT-00053` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MGR-00018` | `—` | 95,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `MGR-00019` | `—` | 95,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `BRR-00145` | `—` | 83,8% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ABF-00035` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ALQ-00011` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ELV-00006` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `EVR-00052` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRS-00093` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LRS-00094` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00408` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MGR-00018` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `MGR-00019` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PLM-00011` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PRT-00132` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00053` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SNT-00073` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `STR-00025` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VGS-00010` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `BRR-00145` | `—` | 98,2% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-00077` | `—` | 88,7% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `RBR-00003` | `—` | 82,3% avariado em 25.57 dias | 2026-12-07 |
 | MÉDIO | `emi3_suffix` | `OER-00279` | `PT*REP*E17563*2` | PT*REP*E17563*2 vs OER-00279-01 | 2026-12-07 |
 | MÉDIO | `emi3_suffix` | `OER-00279` | `PT*REP*E17563*1` | PT*REP*E17563*1 vs OER-00279-02 | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `ABT-00037` | `—` | «REPSOL PORTUGUESA LDA» (modal: «REPSOL Portuguesa Lda») | 2026-12-07 |
@@ -12376,6 +13044,12 @@
 | BAIXO | `name_fragmentation` | `TNV-00008` | `—` | «REPSOL PORTUGUESA LDA» (modal: «REPSOL Portuguesa Lda») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `VFX-00021` | `—` | «REPSOL PORTUGUESA LDA» (modal: «REPSOL Portuguesa Lda») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `VRL-00066` | `—` | «REPSOL PORTUGUESA LDA» (modal: «REPSOL Portuguesa Lda») | 2026-12-07 |
+| BAIXO | `usage_missing` | `LRA-00231` | `PT*REP*E18870*1` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LRA-00231` | `PT*REP*E18870*2` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LRA-00232` | `PT*REP*E18871*1` | chademo: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LRA-00232` | `PT*REP*E18871*2` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LRA-00233` | `PT*REP*E18872*1` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LRA-00233` | `PT*REP*E18872*2` | iec62196T2COMBO: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `MCV-00011` | `PT*REP*E18623*1` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `MCV-00011` | `PT*REP*E18623*2` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `STR-00078` | `PT*REP*E18337*1` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -12509,10 +13183,13 @@
 | BAIXO | `dc_voltage_diff` | `LRA-00173` | `LRA-00173-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LRA-00174` | `LRA-00174-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LRA-00174` | `LRA-00174-03` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `LRA-00183` | `LRA-00183-01` | OSM 1000 V; Hellonext H2 150 (1000 V) | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `LRA-00183` | `LRA-00183-02` | OSM 1000 V; Hellonext H2 150 (1000 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LRA-00184` | `LRA-00184-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LRA-00184` | `LRA-00184-03` | OSM 500 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `LRA-00231` | `LRA-00231-01` | OSM 1000 V; Hellonext H2 150 (1000 V) | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `LRA-00231` | `LRA-00231-02` | OSM 1000 V; Hellonext H2 150 (1000 V) | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `LRA-00232` | `LRA-00232-02` | OSM 1000 V; Hellonext H2 120 (1000 V) | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `LRA-00233` | `LRA-00233-01` | OSM 1000 V; Hellonext H2 150 (1000 V) | 2026-12-14 |
+| BAIXO | `dc_voltage_diff` | `LRA-00233` | `LRA-00233-02` | OSM 1000 V; Hellonext H2 150 (1000 V) | 2026-12-14 |
 | BAIXO | `dc_voltage_diff` | `LSB-00270` | `LSB-00270-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LSB-00270` | `LSB-00270-02` | OSM 500 V; Efacec QC45 (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LSB-00318` | `LSB-00318-01` | OSM 500 V | 2026-12-07 |
@@ -12540,8 +13217,6 @@
 | BAIXO | `dc_voltage_diff` | `MDL-00007` | `MDL-00007-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MFR-00021` | `MFR-00021-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MFR-00021` | `MFR-00021-02` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `MGR-00018` | `MGR-00018-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `MGR-00018` | `MGR-00018-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MGR-00021` | `MGR-00021-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MGR-00021` | `MGR-00021-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `MLD-00047` | `MLD-00047-02` | OSM 500 V | 2026-12-07 |
@@ -12708,7 +13383,7 @@
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
 | BAIXO | `dc_voltage_diff` | `VCT-00042` | `VCT-00042-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `VCT-00042` | `VCT-00042-02` | OSM 500 V | 2026-12-07 |
+| BAIXO | `dc_voltage_diff` | `VCT-00042` | `VCT-00042-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -12721,8 +13396,8 @@
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `SCR-00019` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SCR-00018` | `—` | 88,1% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SCR-00018` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SCR-00019` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -12749,8 +13424,8 @@
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `VPT-00004` | `—` | 83,1% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VPT-00003` | `—` | 81,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `PDL-00024` | `—` | 95,1% avariado em 25.57 dias | 2026-12-14 |
+| MÉDIO | `prolonged_outage` | `VPT-00004` | `—` | 81,6% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `AGH-00004` | `—` | «Segma» (modal: «SEGMA - Serviços de Engenharia Gestão e Manutenção Lda») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `AGH-00006` | `—` | «Segma» (modal: «SEGMA - Serviços de Engenharia Gestão e Manutenção Lda») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `AGH-00007` | `—` | «Segma» (modal: «SEGMA - Serviços de Engenharia Gestão e Manutenção Lda») | 2026-12-07 |
@@ -12765,726 +13440,6 @@
 | BAIXO | `name_fragmentation` | `VPV-00004` | `—` | «SEGMA – Serviços de Engenharia Gestão e Manutenção Lda» (modal: «SEGMA - Serviços de Engenharia Gestão e Manutenção Lda») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `VPV-00005` | `—` | «SEGMA – Serviços de Engenharia Gestão e Manutenção Lda» (modal: «SEGMA - Serviços de Engenharia Gestão e Manutenção Lda») | 2026-12-07 |
 | BAIXO | `name_fragmentation` | `VPV-00006` | `—` | «SEGMA – Serviços de Engenharia Gestão e Manutenção Lda» (modal: «SEGMA - Serviços de Engenharia Gestão e Manutenção Lda») | 2026-12-07 |
-
-[↑ índice](#indice)
-
-</details>
-
-<a id="opc-SEM_OPC"></a>
-
-<details>
-<summary><b>SEM_OPC — Sem OPC no NAP (708)</b></summary>
-
-| severidade | regra | site | tomada | detalhe | detetado_em |
-|---|---|---|---|---|---|
-| CRÍTICO | `ohm_over` | `0001PL0002` | `PT*CNT*E0001PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0002` | `PT*CNT*E0001PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0003` | `PT*CNT*E0001PL0003*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0003` | `PT*CNT*E0001PL0003*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0004` | `PT*CNT*E0001PL0004*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0004` | `PT*CNT*E0001PL0004*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0005` | `PT*CNT*E0001PL0005*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0005` | `PT*CNT*E0001PL0005*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0006` | `PT*CNT*E0001PL0006*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0006` | `PT*CNT*E0001PL0006*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0007` | `PT*CNT*E0001PL0007*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0007` | `PT*CNT*E0001PL0007*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0008` | `PT*CNT*E0001PL0008*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0008` | `PT*CNT*E0001PL0008*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0014` | `PT*CNT*E0001PL0014*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0001PL0014` | `PT*CNT*E0001PL0014*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0002PL0003` | `PT*CNT*E0002PL0003*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0002PL0003` | `PT*CNT*E0002PL0003*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0205PL0001` | `PT*CNT*E0205PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0205PL0001` | `PT*CNT*E0205PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0207PL0001` | `PT*CNT*E0207PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0207PL0001` | `PT*CNT*E0207PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0207PL0002` | `PT*CNT*E0207PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0207PL0002` | `PT*CNT*E0207PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0209PL0001` | `PT*CNT*E0209PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0209PL0001` | `PT*CNT*E0209PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0209PL0002` | `PT*CNT*E0209PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0209PL0002` | `PT*CNT*E0209PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0210PL0001` | `PT*CNT*E0210PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0210PL0001` | `PT*CNT*E0210PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0210PL0002` | `PT*CNT*E0210PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0210PL0002` | `PT*CNT*E0210PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0215PL0002` | `PT*CNT*E0215PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0215PL0002` | `PT*CNT*E0215PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0217PL0002` | `PT*CNT*E0217PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0217PL0002` | `PT*CNT*E0217PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0218PL0001` | `PT*CNT*E0218PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0218PL0001` | `PT*CNT*E0218PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0239PL0001` | `PT*CNT*E0239PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0239PL0001` | `PT*CNT*E0239PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0278PL0001` | `PT*CNT*E0278PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0278PL0001` | `PT*CNT*E0278PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0281PL0001` | `PT*CNT*E0281PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0281PL0001` | `PT*CNT*E0281PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0295PL0001` | `PT*CNT*E0295PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0295PL0001` | `PT*CNT*E0295PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0375PL0001` | `PT*CNT*E0375PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0375PL0001` | `PT*CNT*E0375PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0446PL0001` | `PT*CNT*E0446PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0446PL0001` | `PT*CNT*E0446PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0446PL0002` | `PT*CNT*E0446PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0446PL0002` | `PT*CNT*E0446PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0842PL0001` | `PT*CNT*E0842PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0842PL0001` | `PT*CNT*E0842PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0845PL0001` | `PT*CNT*E0845PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0845PL0001` | `PT*CNT*E0845PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0940PL0001` | `PT*CNT*E0940PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `0940PL0001` | `PT*CNT*E0940PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1057PL0001` | `PT*CNT*E1057PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1057PL0001` | `PT*CNT*E1057PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1484PL0001` | `PT*CNT*E1484PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1484PL0001` | `PT*CNT*E1484PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1493PL0001` | `PT*CNT*E1493PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1493PL0001` | `PT*CNT*E1493PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1498PL0001` | `PT*CNT*E1498PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1498PL0001` | `PT*CNT*E1498PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1715PL0001` | `PT*CNT*E1715PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1715PL0001` | `PT*CNT*E1715PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1911PL0001` | `PT*CNT*E1911PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1911PL0001` | `PT*CNT*E1911PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1978PL0001` | `PT*CNT*E1978PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1978PL0001` | `PT*CNT*E1978PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1978PL0002` | `PT*CNT*E1978PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `1978PL0002` | `PT*CNT*E1978PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `2087PL0001` | `PT*CNT*E2087PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `2087PL0001` | `PT*CNT*E2087PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `2143PL0001` | `PT*CNT*E2143PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `2143PL0001` | `PT*CNT*E2143PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `2257PL0001` | `PT*CNT*E2257PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `2257PL0001` | `PT*CNT*E2257PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `2403PL0001` | `PT*CNT*E2403PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `2403PL0001` | `PT*CNT*E2403PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `2608PL0001` | `PT*CNT*E2608PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `2608PL0001` | `PT*CNT*E2608PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3191PL0001` | `PT*CNT*E3191PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3191PL0001` | `PT*CNT*E3191PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3341PL0002` | `PT*CNT*E3341PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3341PL0002` | `PT*CNT*E3341PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3368PL0001` | `PT*CNT*E3368PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3368PL0001` | `PT*CNT*E3368PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3387PL0001` | `PT*CNT*E3387PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3387PL0001` | `PT*CNT*E3387PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3466PL0001` | `PT*CNT*E3466PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3466PL0001` | `PT*CNT*E3466PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3594PL0001` | `PT*CNT*E3594PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3594PL0001` | `PT*CNT*E3594PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3594PL0002` | `PT*CNT*E3594PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3594PL0002` | `PT*CNT*E3594PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3696PL0001` | `PT*CNT*E3696PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3696PL0001` | `PT*CNT*E3696PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3778PL0001` | `PT*CNT*E3778PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `3778PL0001` | `PT*CNT*E3778PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `4251PL0001` | `PT*CNT*E4251PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `4251PL0001` | `PT*CNT*E4251PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `4873PL0001` | `PT*CNT*E4873PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `4873PL0001` | `PT*CNT*E4873PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `5152PL0001` | `PT*CNT*E5152PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `5152PL0001` | `PT*CNT*E5152PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `6173PL0001` | `PT*CNT*E6173PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `6173PL0001` | `PT*CNT*E6173PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `6175PL0001` | `PT*CNT*E6175PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `6175PL0001` | `PT*CNT*E6175PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `6175PL0002` | `PT*CNT*E6175PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `6175PL0002` | `PT*CNT*E6175PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `7012PL0001` | `PT*CNT*E7012PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `7012PL0001` | `PT*CNT*E7012PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `7678PL0001` | `PT*CNT*E7678PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `7678PL0001` | `PT*CNT*E7678PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `7695PL0001` | `PT*CNT*E7695PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `7695PL0001` | `PT*CNT*E7695PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `7940PL0001` | `PT*CNT*E7940PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `7940PL0001` | `PT*CNT*E7940PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `9379PL0001` | `PT*CNT*E9379PL0001*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `9379PL0001` | `PT*CNT*E9379PL0001*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `9587PL0002` | `PT*CNT*E9587PL0002*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `9587PL0002` | `PT*CNT*E9587PL0002*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `9587PL0003` | `PT*CNT*E9587PL0003*1` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `ohm_over` | `9587PL0003` | `PT*CNT*E9587PL0003*2` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-07 |
-| CRÍTICO | `vi_nonpositive` | `0281PR0002` | `PT*CNT*E0281PR0002*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
-| CRÍTICO | `vi_nonpositive` | `0281PR0002` | `PT*CNT*E0281PR0002*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
-| CRÍTICO | `vi_nonpositive` | `0289PR0003` | `PT*CNT*E0289PR0003*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
-| CRÍTICO | `vi_nonpositive` | `0289PR0003` | `PT*CNT*E0289PR0003*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
-| CRÍTICO | `vi_nonpositive` | `1057PR0003` | `PT*CNT*E1057PR0003*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
-| CRÍTICO | `vi_nonpositive` | `1057PR0003` | `PT*CNT*E1057PR0003*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
-| CRÍTICO | `vi_nonpositive` | `1415PR0002` | `PT*CNT*E1415PR0002*1` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
-| CRÍTICO | `vi_nonpositive` | `1415PR0002` | `PT*CNT*E1415PR0002*2` | V=0.0 I=0.0 P=120000.0 | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0035` | `0001PR0035.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0035` | `0001PR0035.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0036` | `0001PR0036.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0036` | `0001PR0036.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0037` | `0001PR0037.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0037` | `0001PR0037.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0038` | `0001PR0038.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0038` | `0001PR0038.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0039` | `0001PR0039.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0039` | `0001PR0039.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0040` | `0001PR0040.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0040` | `0001PR0040.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0041` | `0001PR0041.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0041` | `0001PR0041.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0042` | `0001PR0042.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0042` | `0001PR0042.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0043` | `0001PR0043.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0001PR0043` | `0001PR0043.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0004PR0006` | `0004PR0006.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0004PR0006` | `0004PR0006.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0004PR0007` | `0004PR0007.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0004PR0007` | `0004PR0007.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0004PR0008` | `0004PR0008.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0004PR0008` | `0004PR0008.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0004PR0009` | `0004PR0009.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0004PR0009` | `0004PR0009.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0004PR0010` | `0004PR0010.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0004PR0010` | `0004PR0010.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0217PR0005` | `0217PR0005.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0217PR0005` | `0217PR0005.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0218PR0003` | `0218PR0003.01` | OSM 1000 V; Efacec QC120 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0289PR0002` | `0289PR0002.01` | OSM 1000 V; Starcharge Athena (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0289PR0002` | `0289PR0002.02` | OSM 1000 V; Starcharge Athena (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0461PR0001` | `0461PR0001.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0461PR0001` | `0461PR0001.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0461PR0002` | `0461PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0461PR0002` | `0461PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0842PR0002` | `0842PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `0842PR0002` | `0842PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `1057PR0002` | `1057PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `1057PR0002` | `1057PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `1391PR0002` | `1391PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `1391PR0002` | `1391PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `1393PR0002` | `1393PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `1393PR0002` | `1393PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `1501PR0002` | `1501PR0002.01` | OSM 1000 V; Starcharge Athena (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `1501PR0002` | `1501PR0002.02` | OSM 1000 V; Starcharge Athena (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `2087PR0002` | `2087PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `2087PR0002` | `2087PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `3194PR0003` | `3194PR0003.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `3194PR0003` | `3194PR0003.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `3194PR0004` | `3194PR0004.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `3194PR0004` | `3194PR0004.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `3212PR0003` | `3212PR0003.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `3212PR0003` | `3212PR0003.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `3341PR0003` | `3341PR0003.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `3341PR0003` | `3341PR0003.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `3589PR0004` | `3589PR0004.01` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `3589PR0004` | `3589PR0004.02` | OSM 1000 V | 2026-12-07 |
-| ALTO | `dc_800v_class` | `5767PR0002` | `5767PR0002.01` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `dc_800v_class` | `5767PR0002` | `5767PR0002.02` | OSM 1000 V; Alpitronic HYC_50 (1000 V) | 2026-12-07 |
-| ALTO | `outside_pt` | `0001PR0009` | `—` | lat=50.407738 lon=-24.63867 | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0461PR0003` | `PT*CNT*E0461PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0461PR0003` | `PT*CNT*E0461PR0003*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `3194PR0005` | `PT*CNT*E3194PR0005*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `3194PR0005` | `PT*CNT*E3194PR0005*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 120 kW (ratio 0,34) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `1504PR0003` | `PT*CNT*E1504PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `1504PR0003` | `PT*CNT*E1504PR0003*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `1504PR0005` | `PT*CNT*E1504PR0005*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `1504PR0005` | `PT*CNT*E1504PR0005*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `6874PR0001` | `PT*CNT*E6874PR0001*1` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `6874PR0001` | `PT*CNT*E6874PR0001*2` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 90 kW (ratio 0,36) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0239PR0003` | `PT*CNT*E0239PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0239PR0003` | `PT*CNT*E0239PR0003*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0269PR0002` | `PT*CNT*E0269PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0269PR0002` | `PT*CNT*E0269PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0271PR0002` | `PT*CNT*E0271PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0271PR0002` | `PT*CNT*E0271PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0278PR0002` | `PT*CNT*E0278PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0278PR0002` | `PT*CNT*E0278PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0295PR0002` | `PT*CNT*E0295PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0295PR0002` | `PT*CNT*E0295PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0446PR0003` | `PT*CNT*E0446PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0446PR0003` | `PT*CNT*E0446PR0003*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0845PR0002` | `PT*CNT*E0845PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0845PR0002` | `PT*CNT*E0845PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `1393PR0003` | `PT*CNT*E1393PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `1393PR0003` | `PT*CNT*E1393PR0003*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `1493PR0003` | `PT*CNT*E1493PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `1493PR0003` | `PT*CNT*E1493PR0003*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `2143PR0002` | `PT*CNT*E2143PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `2143PR0002` | `PT*CNT*E2143PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `2403PR0002` | `PT*CNT*E2403PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `2403PR0002` | `PT*CNT*E2403PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `3191PR0002` | `PT*CNT*E3191PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `3191PR0002` | `PT*CNT*E3191PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `3341PR0004` | `PT*CNT*E3341PR0004*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `3341PR0004` | `PT*CNT*E3341PR0004*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `3778PR0002` | `PT*CNT*E3778PR0002*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `3778PR0002` | `PT*CNT*E3778PR0002*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `5767PR0003` | `PT*CNT*E5767PR0003*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `5767PR0003` | `PT*CNT*E5767PR0003*2` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `9587PR0004` | `PT*CNT*E9587PR0004*1` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `9587PR0004` | `PT*CNT*E9587PR0004*3` | iec62196T2COMBO mode4DC: 1000 V / 200 A / 120 kW (ratio 0,60) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0461PR0005` | `PT*CNT*E0461PR0005*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0461PR0005` | `PT*CNT*E0461PR0005*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0461PR0006` | `PT*CNT*E0461PR0006*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `0461PR0006` | `PT*CNT*E0461PR0006*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `1504PR0004` | `PT*CNT*E1504PR0004*1` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-12-07 |
-| MÉDIO | `ohm_under` | `1504PR0004` | `PT*CNT*E1504PR0004*2` | iec62196T2COMBO mode4DC: 1000 V / 350 A / 240 kW (ratio 0,69) | 2026-12-07 |
-| MÉDIO | `dc_missing_v` | `0281PR0002` | `PT*CNT*E0281PR0002*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
-| MÉDIO | `dc_missing_v` | `0281PR0002` | `PT*CNT*E0281PR0002*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
-| MÉDIO | `dc_missing_v` | `0289PR0003` | `PT*CNT*E0289PR0003*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
-| MÉDIO | `dc_missing_v` | `0289PR0003` | `PT*CNT*E0289PR0003*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
-| MÉDIO | `dc_missing_v` | `1057PR0003` | `PT*CNT*E1057PR0003*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
-| MÉDIO | `dc_missing_v` | `1057PR0003` | `PT*CNT*E1057PR0003*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
-| MÉDIO | `dc_missing_v` | `1415PR0002` | `PT*CNT*E1415PR0002*1` | iec62196T2COMBO: sem tensão | 2026-12-07 |
-| MÉDIO | `dc_missing_v` | `1415PR0002` | `PT*CNT*E1415PR0002*2` | iec62196T2COMBO: sem tensão | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `1504PR0005` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `7678PL0001` | `—` | 100,0% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0001PL0002` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0001PL0003` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0001PL0006` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0001PL0004` | `—` | 97,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0001PL0005` | `—` | 97,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0001PL0007` | `—` | 97,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0001PL0008` | `—` | 97,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0335PR0001` | `—` | 96,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `3341PL0002` | `—` | 96,2% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `3341PR0003` | `—` | 95,6% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `3341PR0004` | `—` | 95,6% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0207PR0003` | `—` | 94,9% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `6874PR0001` | `—` | 94,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `0218PR0003` | `—` | 85,0% avariado em 26.47 dias | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PL0002` | `—` | 0001PL0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PL0003` | `—` | 0001PL0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PL0004` | `—` | 0001PL0004 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PL0005` | `—` | 0001PL0005 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PL0006` | `—` | 0001PL0006 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PL0007` | `—` | 0001PL0007 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PL0008` | `—` | 0001PL0008 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PL0014` | `—` | 0001PL0014 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PR0009` | `—` | 0001PR0009 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PR0010` | `—` | 0001PR0010 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PR0035` | `—` | 0001PR0035 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PR0036` | `—` | 0001PR0036 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PR0037` | `—` | 0001PR0037 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PR0038` | `—` | 0001PR0038 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PR0039` | `—` | 0001PR0039 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PR0040` | `—` | 0001PR0040 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PR0041` | `—` | 0001PR0041 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PR0042` | `—` | 0001PR0042 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0001PR0043` | `—` | 0001PR0043 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0002PL0003` | `—` | 0002PL0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0002PR0001` | `—` | 0002PR0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0002PR0002` | `—` | 0002PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0004PR0006` | `—` | 0004PR0006 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0004PR0007` | `—` | 0004PR0007 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0004PR0008` | `—` | 0004PR0008 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0004PR0009` | `—` | 0004PR0009 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0004PR0010` | `—` | 0004PR0010 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0205PL0001` | `—` | 0205PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0207PL0001` | `—` | 0207PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0207PL0002` | `—` | 0207PL0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0207PR0003` | `—` | 0207PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0209PL0001` | `—` | 0209PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0209PL0002` | `—` | 0209PL0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0209PR0003` | `—` | 0209PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0210PL0001` | `—` | 0210PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0210PL0002` | `—` | 0210PL0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0210PR0003` | `—` | 0210PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0215PL0002` | `—` | 0215PL0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0215PR0003` | `—` | 0215PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0217PL0002` | `—` | 0217PL0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0217PR0005` | `—` | 0217PR0005 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0218PL0001` | `—` | 0218PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0218PR0003` | `—` | 0218PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0239PL0001` | `—` | 0239PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0239PR0003` | `—` | 0239PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0269PR0002` | `—` | 0269PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0271PR0002` | `—` | 0271PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0278PL0001` | `—` | 0278PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0278PR0002` | `—` | 0278PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0281PL0001` | `—` | 0281PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0281PR0002` | `—` | 0281PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0289PL0001` | `—` | 0289PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0289PR0002` | `—` | 0289PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0289PR0003` | `—` | 0289PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0295PL0001` | `—` | 0295PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0295PR0002` | `—` | 0295PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0335PR0001` | `—` | 0335PR0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0375PL0001` | `—` | 0375PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0446PL0001` | `—` | 0446PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0446PL0002` | `—` | 0446PL0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0446PR0003` | `—` | 0446PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0461PR0001` | `—` | 0461PR0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0461PR0002` | `—` | 0461PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0461PR0003` | `—` | 0461PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0461PR0005` | `—` | 0461PR0005 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0461PR0006` | `—` | 0461PR0006 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0842PL0001` | `—` | 0842PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0842PR0002` | `—` | 0842PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0845PL0001` | `—` | 0845PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0845PR0002` | `—` | 0845PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `0940PL0001` | `—` | 0940PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1057PL0001` | `—` | 1057PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1057PR0002` | `—` | 1057PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1057PR0003` | `—` | 1057PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1391PR0002` | `—` | 1391PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1393PL0001` | `—` | 1393PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1393PR0002` | `—` | 1393PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1393PR0003` | `—` | 1393PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1415PR0002` | `—` | 1415PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1484PL0001` | `—` | 1484PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1493PL0001` | `—` | 1493PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1493PR0003` | `—` | 1493PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1498PL0001` | `—` | 1498PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1501PL0001` | `—` | 1501PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1501PR0002` | `—` | 1501PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1504PR0003` | `—` | 1504PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1504PR0004` | `—` | 1504PR0004 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1504PR0005` | `—` | 1504PR0005 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1715PL0001` | `—` | 1715PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1911PL0001` | `—` | 1911PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1978PL0001` | `—` | 1978PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1978PL0002` | `—` | 1978PL0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `1978PR0003` | `—` | 1978PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `2087PL0001` | `—` | 2087PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `2087PR0002` | `—` | 2087PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `2143PL0001` | `—` | 2143PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `2143PR0002` | `—` | 2143PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `2257PL0001` | `—` | 2257PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `2403PL0001` | `—` | 2403PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `2403PR0002` | `—` | 2403PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `2608PL0001` | `—` | 2608PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3191PL0001` | `—` | 3191PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3191PR0002` | `—` | 3191PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3194PR0003` | `—` | 3194PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3194PR0004` | `—` | 3194PR0004 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3194PR0005` | `—` | 3194PR0005 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3212PL0001` | `—` | 3212PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3212PR0003` | `—` | 3212PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3341PL0002` | `—` | 3341PL0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3341PR0003` | `—` | 3341PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3341PR0004` | `—` | 3341PR0004 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3368PL0001` | `—` | 3368PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3387PL0001` | `—` | 3387PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3466PL0001` | `—` | 3466PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3589PR0004` | `—` | 3589PR0004 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3594PL0001` | `—` | 3594PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3594PL0002` | `—` | 3594PL0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3696PL0001` | `—` | 3696PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3778PL0001` | `—` | 3778PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `3778PR0002` | `—` | 3778PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `4251PL0001` | `—` | 4251PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `4873PL0001` | `—` | 4873PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `4873PR0002` | `—` | 4873PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `5152PL0001` | `—` | 5152PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `5767PL0001` | `—` | 5767PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `5767PR0002` | `—` | 5767PR0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `5767PR0003` | `—` | 5767PR0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `6173PL0001` | `—` | 6173PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `6175PL0001` | `—` | 6175PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `6175PL0002` | `—` | 6175PL0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `6874PR0001` | `—` | 6874PR0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `7012PL0001` | `—` | 7012PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `7678PL0001` | `—` | 7678PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `7695PL0001` | `—` | 7695PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `7940PL0001` | `—` | 7940PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `9379PL0001` | `—` | 9379PL0001 | 2026-12-07 |
-| BAIXO | `missing_operator` | `9587PL0002` | `—` | 9587PL0002 | 2026-12-07 |
-| BAIXO | `missing_operator` | `9587PL0003` | `—` | 9587PL0003 | 2026-12-07 |
-| BAIXO | `missing_operator` | `9587PR0004` | `—` | 9587PR0004 | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0002` | `PT*CNT*E0001PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0002` | `PT*CNT*E0001PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0003` | `PT*CNT*E0001PL0003*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0003` | `PT*CNT*E0001PL0003*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0004` | `PT*CNT*E0001PL0004*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0004` | `PT*CNT*E0001PL0004*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0005` | `PT*CNT*E0001PL0005*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0005` | `PT*CNT*E0001PL0005*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0006` | `PT*CNT*E0001PL0006*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0006` | `PT*CNT*E0001PL0006*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0007` | `PT*CNT*E0001PL0007*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0007` | `PT*CNT*E0001PL0007*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0008` | `PT*CNT*E0001PL0008*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0008` | `PT*CNT*E0001PL0008*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0014` | `PT*CNT*E0001PL0014*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PL0014` | `PT*CNT*E0001PL0014*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0009` | `PT*CNT*E0001PR0009*1` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0009` | `PT*CNT*E0001PR0009*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0010` | `PT*CNT*E0001PR0010*1` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0010` | `PT*CNT*E0001PR0010*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0035` | `PT*CNT*E0001PR0035*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0035` | `PT*CNT*E0001PR0035*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0036` | `PT*CNT*E0001PR0036*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0036` | `PT*CNT*E0001PR0036*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0037` | `PT*CNT*E0001PR0037*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0037` | `PT*CNT*E0001PR0037*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0038` | `PT*CNT*E0001PR0038*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0038` | `PT*CNT*E0001PR0038*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0039` | `PT*CNT*E0001PR0039*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0039` | `PT*CNT*E0001PR0039*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0040` | `PT*CNT*E0001PR0040*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0040` | `PT*CNT*E0001PR0040*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0041` | `PT*CNT*E0001PR0041*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0041` | `PT*CNT*E0001PR0041*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0042` | `PT*CNT*E0001PR0042*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0042` | `PT*CNT*E0001PR0042*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0043` | `PT*CNT*E0001PR0043*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0001PR0043` | `PT*CNT*E0001PR0043*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0002PL0003` | `PT*CNT*E0002PL0003*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0002PL0003` | `PT*CNT*E0002PL0003*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0002PR0001` | `PT*CNT*E0002PR0001*1` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0002PR0001` | `PT*CNT*E0002PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0002PR0002` | `PT*CNT*E0002PR0002*1` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0002PR0002` | `PT*CNT*E0002PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0004PR0006` | `PT*CNT*E0004PR0006*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0004PR0006` | `PT*CNT*E0004PR0006*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0004PR0007` | `PT*CNT*E0004PR0007*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0004PR0007` | `PT*CNT*E0004PR0007*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0004PR0008` | `PT*CNT*E0004PR0008*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0004PR0008` | `PT*CNT*E0004PR0008*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0004PR0009` | `PT*CNT*E0004PR0009*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0004PR0009` | `PT*CNT*E0004PR0009*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0004PR0010` | `PT*CNT*E0004PR0010*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0004PR0010` | `PT*CNT*E0004PR0010*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0205PL0001` | `PT*CNT*E0205PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0205PL0001` | `PT*CNT*E0205PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0207PL0001` | `PT*CNT*E0207PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0207PL0001` | `PT*CNT*E0207PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0207PL0002` | `PT*CNT*E0207PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0207PL0002` | `PT*CNT*E0207PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0207PR0003` | `PT*CNT*E0207PR0003*1` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0207PR0003` | `PT*CNT*E0207PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0209PL0001` | `PT*CNT*E0209PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0209PL0001` | `PT*CNT*E0209PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0209PL0002` | `PT*CNT*E0209PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0209PL0002` | `PT*CNT*E0209PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0209PR0003` | `PT*CNT*E0209PR0003*1` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0209PR0003` | `PT*CNT*E0209PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0210PL0001` | `PT*CNT*E0210PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0210PL0001` | `PT*CNT*E0210PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0210PL0002` | `PT*CNT*E0210PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0210PL0002` | `PT*CNT*E0210PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0210PR0003` | `PT*CNT*E0210PR0003*1` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0210PR0003` | `PT*CNT*E0210PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0215PL0002` | `PT*CNT*E0215PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0215PL0002` | `PT*CNT*E0215PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0215PR0003` | `PT*CNT*E0215PR0003*1` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0215PR0003` | `PT*CNT*E0215PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0217PL0002` | `PT*CNT*E0217PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0217PL0002` | `PT*CNT*E0217PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0217PR0005` | `PT*CNT*E0217PR0005*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0217PR0005` | `PT*CNT*E0217PR0005*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0218PL0001` | `PT*CNT*E0218PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0218PL0001` | `PT*CNT*E0218PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0218PR0003` | `PT*CNT*E0218PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0218PR0003` | `PT*CNT*E0218PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0239PL0001` | `PT*CNT*E0239PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0239PL0001` | `PT*CNT*E0239PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0239PR0003` | `PT*CNT*E0239PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0239PR0003` | `PT*CNT*E0239PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0239PR0003` | `PT*CNT*E0239PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0269PR0002` | `PT*CNT*E0269PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0269PR0002` | `PT*CNT*E0269PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0269PR0002` | `PT*CNT*E0269PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0271PR0002` | `PT*CNT*E0271PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0271PR0002` | `PT*CNT*E0271PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0271PR0002` | `PT*CNT*E0271PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0278PL0001` | `PT*CNT*E0278PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0278PL0001` | `PT*CNT*E0278PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0278PR0002` | `PT*CNT*E0278PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0278PR0002` | `PT*CNT*E0278PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0281PL0001` | `PT*CNT*E0281PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0281PL0001` | `PT*CNT*E0281PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0281PR0002` | `PT*CNT*E0281PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0281PR0002` | `PT*CNT*E0281PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0289PL0001` | `PT*CNT*E0289PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0289PL0001` | `PT*CNT*E0289PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0289PR0002` | `PT*CNT*E0289PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0289PR0002` | `PT*CNT*E0289PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0289PR0003` | `PT*CNT*E0289PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0289PR0003` | `PT*CNT*E0289PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0295PL0001` | `PT*CNT*E0295PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0295PL0001` | `PT*CNT*E0295PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0295PR0002` | `PT*CNT*E0295PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0295PR0002` | `PT*CNT*E0295PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0295PR0002` | `PT*CNT*E0295PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0335PR0001` | `PT*CNT*E0335PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0335PR0001` | `PT*CNT*E0335PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0375PL0001` | `PT*CNT*E0375PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0375PL0001` | `PT*CNT*E0375PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0446PL0001` | `PT*CNT*E0446PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0446PL0001` | `PT*CNT*E0446PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0446PL0002` | `PT*CNT*E0446PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0446PL0002` | `PT*CNT*E0446PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0446PR0003` | `PT*CNT*E0446PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0446PR0003` | `PT*CNT*E0446PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0446PR0003` | `PT*CNT*E0446PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0461PR0001` | `PT*CNT*E0461PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0461PR0001` | `PT*CNT*E0461PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0461PR0002` | `PT*CNT*E0461PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0461PR0002` | `PT*CNT*E0461PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0461PR0003` | `PT*CNT*E0461PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0461PR0003` | `PT*CNT*E0461PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0461PR0005` | `PT*CNT*E0461PR0005*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0461PR0005` | `PT*CNT*E0461PR0005*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0461PR0006` | `PT*CNT*E0461PR0006*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0461PR0006` | `PT*CNT*E0461PR0006*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0842PL0001` | `PT*CNT*E0842PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0842PL0001` | `PT*CNT*E0842PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0842PR0002` | `PT*CNT*E0842PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0842PR0002` | `PT*CNT*E0842PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0845PL0001` | `PT*CNT*E0845PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0845PL0001` | `PT*CNT*E0845PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0845PR0002` | `PT*CNT*E0845PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0845PR0002` | `PT*CNT*E0845PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0845PR0002` | `PT*CNT*E0845PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0940PL0001` | `PT*CNT*E0940PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `0940PL0001` | `PT*CNT*E0940PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1057PL0001` | `PT*CNT*E1057PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1057PL0001` | `PT*CNT*E1057PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1057PR0002` | `PT*CNT*E1057PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1057PR0002` | `PT*CNT*E1057PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1057PR0003` | `PT*CNT*E1057PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1057PR0003` | `PT*CNT*E1057PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1391PR0002` | `PT*CNT*E1391PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1391PR0002` | `PT*CNT*E1391PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1393PL0001` | `PT*CNT*E1393PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1393PL0001` | `PT*CNT*E1393PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1393PR0002` | `PT*CNT*E1393PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1393PR0002` | `PT*CNT*E1393PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1393PR0003` | `PT*CNT*E1393PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1393PR0003` | `PT*CNT*E1393PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1393PR0003` | `PT*CNT*E1393PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1415PR0002` | `PT*CNT*E1415PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1415PR0002` | `PT*CNT*E1415PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1484PL0001` | `PT*CNT*E1484PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1484PL0001` | `PT*CNT*E1484PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1493PL0001` | `PT*CNT*E1493PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1493PL0001` | `PT*CNT*E1493PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1493PR0003` | `PT*CNT*E1493PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1493PR0003` | `PT*CNT*E1493PR0003*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1493PR0003` | `PT*CNT*E1493PR0003*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1498PL0001` | `PT*CNT*E1498PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1498PL0001` | `PT*CNT*E1498PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1501PL0001` | `PT*CNT*E1501PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1501PL0001` | `PT*CNT*E1501PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1501PR0002` | `PT*CNT*E1501PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1501PR0002` | `PT*CNT*E1501PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1504PR0003` | `PT*CNT*E1504PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1504PR0003` | `PT*CNT*E1504PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1504PR0004` | `PT*CNT*E1504PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1504PR0004` | `PT*CNT*E1504PR0004*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1504PR0005` | `PT*CNT*E1504PR0005*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1504PR0005` | `PT*CNT*E1504PR0005*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1715PL0001` | `PT*CNT*E1715PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1715PL0001` | `PT*CNT*E1715PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1911PL0001` | `PT*CNT*E1911PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1911PL0001` | `PT*CNT*E1911PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1978PL0001` | `PT*CNT*E1978PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1978PL0001` | `PT*CNT*E1978PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1978PL0002` | `PT*CNT*E1978PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1978PL0002` | `PT*CNT*E1978PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1978PR0003` | `PT*CNT*E1978PR0003*1` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `1978PR0003` | `PT*CNT*E1978PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2087PL0001` | `PT*CNT*E2087PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2087PL0001` | `PT*CNT*E2087PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2087PR0002` | `PT*CNT*E2087PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2087PR0002` | `PT*CNT*E2087PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2143PL0001` | `PT*CNT*E2143PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2143PL0001` | `PT*CNT*E2143PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2143PR0002` | `PT*CNT*E2143PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2143PR0002` | `PT*CNT*E2143PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2143PR0002` | `PT*CNT*E2143PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2257PL0001` | `PT*CNT*E2257PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2257PL0001` | `PT*CNT*E2257PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2403PL0001` | `PT*CNT*E2403PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2403PL0001` | `PT*CNT*E2403PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2403PR0002` | `PT*CNT*E2403PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2403PR0002` | `PT*CNT*E2403PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2403PR0002` | `PT*CNT*E2403PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2608PL0001` | `PT*CNT*E2608PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `2608PL0001` | `PT*CNT*E2608PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3191PL0001` | `PT*CNT*E3191PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3191PL0001` | `PT*CNT*E3191PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3191PR0002` | `PT*CNT*E3191PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3191PR0002` | `PT*CNT*E3191PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3191PR0002` | `PT*CNT*E3191PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3194PR0003` | `PT*CNT*E3194PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3194PR0003` | `PT*CNT*E3194PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3194PR0004` | `PT*CNT*E3194PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3194PR0004` | `PT*CNT*E3194PR0004*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3194PR0005` | `PT*CNT*E3194PR0005*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3194PR0005` | `PT*CNT*E3194PR0005*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3212PL0001` | `PT*CNT*E3212PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3212PL0001` | `PT*CNT*E3212PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3212PR0003` | `PT*CNT*E3212PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3212PR0003` | `PT*CNT*E3212PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3341PL0002` | `PT*CNT*E3341PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3341PL0002` | `PT*CNT*E3341PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3341PR0003` | `PT*CNT*E3341PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3341PR0003` | `PT*CNT*E3341PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3341PR0004` | `PT*CNT*E3341PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3341PR0004` | `PT*CNT*E3341PR0004*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3341PR0004` | `PT*CNT*E3341PR0004*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3368PL0001` | `PT*CNT*E3368PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3368PL0001` | `PT*CNT*E3368PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3387PL0001` | `PT*CNT*E3387PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3387PL0001` | `PT*CNT*E3387PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3466PL0001` | `PT*CNT*E3466PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3466PL0001` | `PT*CNT*E3466PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3589PR0004` | `PT*CNT*E3589PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3589PR0004` | `PT*CNT*E3589PR0004*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3594PL0001` | `PT*CNT*E3594PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3594PL0001` | `PT*CNT*E3594PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3594PL0002` | `PT*CNT*E3594PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3594PL0002` | `PT*CNT*E3594PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3696PL0001` | `PT*CNT*E3696PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3696PL0001` | `PT*CNT*E3696PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3778PL0001` | `PT*CNT*E3778PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3778PL0001` | `PT*CNT*E3778PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3778PR0002` | `PT*CNT*E3778PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3778PR0002` | `PT*CNT*E3778PR0002*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `3778PR0002` | `PT*CNT*E3778PR0002*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `4251PL0001` | `PT*CNT*E4251PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `4251PL0001` | `PT*CNT*E4251PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `4873PL0001` | `PT*CNT*E4873PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `4873PL0001` | `PT*CNT*E4873PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `4873PR0002` | `PT*CNT*E4873PR0002*1` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `4873PR0002` | `PT*CNT*E4873PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `5152PL0001` | `PT*CNT*E5152PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `5152PL0001` | `PT*CNT*E5152PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `5767PL0001` | `PT*CNT*E5767PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `5767PL0001` | `PT*CNT*E5767PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `5767PR0002` | `PT*CNT*E5767PR0002*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `5767PR0002` | `PT*CNT*E5767PR0002*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `5767PR0003` | `PT*CNT*E5767PR0003*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `5767PR0003` | `PT*CNT*E5767PR0003*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `6173PL0001` | `PT*CNT*E6173PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `6173PL0001` | `PT*CNT*E6173PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `6175PL0001` | `PT*CNT*E6175PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `6175PL0001` | `PT*CNT*E6175PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `6175PL0002` | `PT*CNT*E6175PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `6175PL0002` | `PT*CNT*E6175PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `6874PR0001` | `PT*CNT*E6874PR0001*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `6874PR0001` | `PT*CNT*E6874PR0001*2` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `7012PL0001` | `PT*CNT*E7012PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `7012PL0001` | `PT*CNT*E7012PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `7678PL0001` | `PT*CNT*E7678PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `7678PL0001` | `PT*CNT*E7678PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `7695PL0001` | `PT*CNT*E7695PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `7695PL0001` | `PT*CNT*E7695PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `7940PL0001` | `PT*CNT*E7940PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `7940PL0001` | `PT*CNT*E7940PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `9379PL0001` | `PT*CNT*E9379PL0001*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `9379PL0001` | `PT*CNT*E9379PL0001*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `9587PL0002` | `PT*CNT*E9587PL0002*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `9587PL0002` | `PT*CNT*E9587PL0002*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `9587PL0003` | `PT*CNT*E9587PL0003*1` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `9587PL0003` | `PT*CNT*E9587PL0003*2` | iec62196T2: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `9587PR0004` | `PT*CNT*E9587PR0004*1` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `9587PR0004` | `PT*CNT*E9587PR0004*2` | chademo: usage_type vazio | 2026-12-07 |
-| BAIXO | `usage_missing` | `9587PR0004` | `PT*CNT*E9587PR0004*3` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
-| BAIXO | `postcode_format` | `0001PL0014` | `—` | city=— postcode=— | 2026-12-07 |
-| BAIXO | `postcode_format` | `0446PR0003` | `—` | city=Loulé postcode=— | 2026-12-07 |
-| BAIXO | `postcode_format` | `3387PL0001` | `—` | city=— postcode=2580-351 | 2026-12-07 |
-| BAIXO | `postcode_format` | `3778PL0001` | `—` | city=— postcode=— | 2026-12-07 |
-| BAIXO | `postcode_format` | `3778PR0002` | `—` | city=— postcode=— | 2026-12-07 |
-| BAIXO | `postcode_format` | `4873PL0001` | `—` | city=Montemor-O-Velho postcode=— | 2026-12-07 |
-| BAIXO | `postcode_format` | `4873PR0002` | `—` | city=Montemor-O-Velho postcode=— | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -13525,7 +13480,7 @@
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `RPN-00004` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `RPN-00004` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -13534,10 +13489,12 @@
 <a id="opc-TRUE"></a>
 
 <details>
-<summary><b>TRUE — WOWPLUG (144)</b></summary>
+<summary><b>TRUE — WOWPLUG (174)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
+| CRÍTICO | `ohm_over` | `CSC-00432` | `PT*TRK*E*CSC*00432*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
+| CRÍTICO | `ohm_over` | `CSC-00432` | `PT*TRK*E*CSC*00432*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
 | CRÍTICO | `ohm_over` | `CSC-00552` | `PT*TRK*E*CSC*00552*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-21 |
 | CRÍTICO | `ohm_over` | `CSC-00552` | `PT*TRK*E*CSC*00552*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-21 |
 | CRÍTICO | `ohm_over` | `CSC-00557` | `PT*TRK*E*CSC*00557*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-29 |
@@ -13552,6 +13509,12 @@
 | CRÍTICO | `ohm_over` | `LSB-00973` | `PT*TRK*E*LSB*00973*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-29 |
 | CRÍTICO | `ohm_over` | `LSB-01211` | `PT*TRK*E*LSB*01211*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-21 |
 | CRÍTICO | `ohm_over` | `LSB-01211` | `PT*TRK*E*LSB*01211*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-21 |
+| CRÍTICO | `ohm_over` | `LSB-01342` | `PT*TRK*E*LSB*01342*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
+| CRÍTICO | `ohm_over` | `LSB-01342` | `PT*TRK*E*LSB*01342*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
+| CRÍTICO | `ohm_over` | `LSB-01343` | `PT*TRK*E*LSB*01343*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
+| CRÍTICO | `ohm_over` | `LSB-01343` | `PT*TRK*E*LSB*01343*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
+| CRÍTICO | `ohm_over` | `LSB-01344` | `PT*TRK*E*LSB*01344*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
+| CRÍTICO | `ohm_over` | `LSB-01344` | `PT*TRK*E*LSB*01344*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
 | CRÍTICO | `ohm_over` | `LSB-01384` | `PT*TRK*E*LSB*01384*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-27 |
 | CRÍTICO | `ohm_over` | `LSB-01384` | `PT*TRK*E*LSB*01384*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-27 |
 | CRÍTICO | `ohm_over` | `LSB-01393` | `PT*TRK*E*LSB*01393*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-21 |
@@ -13572,8 +13535,12 @@
 | CRÍTICO | `ohm_over` | `LSB-01402` | `PT*TRK*E*LSB*01402*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-27 |
 | CRÍTICO | `ohm_over` | `LSB-01403` | `PT*TRK*E*LSB*01403*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-27 |
 | CRÍTICO | `ohm_over` | `LSB-01403` | `PT*TRK*E*LSB*01403*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-27 |
+| CRÍTICO | `ohm_over` | `LSB-01404` | `PT*TRK*E*LSB*01404*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
+| CRÍTICO | `ohm_over` | `LSB-01404` | `PT*TRK*E*LSB*01404*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
 | CRÍTICO | `ohm_over` | `LSB-01405` | `PT*TRK*E*LSB*01405*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-27 |
 | CRÍTICO | `ohm_over` | `LSB-01405` | `PT*TRK*E*LSB*01405*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-27 |
+| CRÍTICO | `ohm_over` | `LSB-01408` | `PT*TRK*E*LSB*01408*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
+| CRÍTICO | `ohm_over` | `LSB-01408` | `PT*TRK*E*LSB*01408*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
 | CRÍTICO | `ohm_over` | `LSB-01411` | `PT*TRK*E*LSB*01411*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-27 |
 | CRÍTICO | `ohm_over` | `LSB-01411` | `PT*TRK*E*LSB*01411*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-27 |
 | CRÍTICO | `ohm_over` | `LSB-01415` | `PT*TRK*E*LSB*01415*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-29 |
@@ -13586,6 +13553,13 @@
 | CRÍTICO | `ohm_over` | `LSB-01420` | `PT*TRK*E*LSB*01420*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-11-21 |
 | CRÍTICO | `ohm_over` | `LSB-01421` | `PT*TRK*E*LSB*01421*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-29 |
 | CRÍTICO | `ohm_over` | `LSB-01421` | `PT*TRK*E*LSB*01421*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-10-29 |
+| CRÍTICO | `ohm_over` | `LSB-01423` | `PT*TRK*E*LSB*01423*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
+| CRÍTICO | `ohm_over` | `LSB-01423` | `PT*TRK*E*LSB*01423*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
+| CRÍTICO | `ohm_over` | `VNT-00007` | `PT*TRK*E*VNT*00007*01` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
+| CRÍTICO | `ohm_over` | `VNT-00007` | `PT*TRK*E*VNT*00007*02` | iec62196T2 mode3AC3p: 230 V / 32 A / 22 kW (ratio 1,73) | 2026-12-14 |
+| ALTO | `dc_800v_class` | `SJM-00035` | `SJM-00035-03` | OSM 1000 V; Hellonext H2 60 (1000 V) | 2026-12-14 |
+| ALTO | `dc_800v_class` | `VNT-00006` | `VNT-00006-01` | OSM 1000 V | 2026-12-14 |
+| ALTO | `dc_800v_class` | `VNT-00006` | `VNT-00006-02` | OSM 1000 V | 2026-12-14 |
 | MÉDIO | `ohm_under` | `OFR-00008` | `PT*TRK*E*OFR*00008*01` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) | 2026-10-31 |
 | MÉDIO | `ohm_under` | `OFR-00008` | `PT*TRK*E*OFR*00008*02` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) | 2026-10-31 |
 | MÉDIO | `ohm_under` | `PCV-00006` | `PT*TRK*E*PCV*00006*01` | iec62196T2COMBO mode4DC: 1000 V / 428 A / 150 kW (ratio 0,35) | 2026-10-31 |
@@ -13597,16 +13571,16 @@
 | MÉDIO | `ohm_under` | `CSC-00339` | `PT*TRK*E*CSC*00339*01` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 150 kW (ratio 0,60) | 2026-10-31 |
 | MÉDIO | `ohm_under` | `CSC-00339` | `PT*TRK*E*CSC*00339*02` | iec62196T2COMBO mode4DC: 1000 V / 250 A / 150 kW (ratio 0,60) | 2026-10-31 |
 | MÉDIO | `caop_concelho` | `CSC-00465` | `—` | Cascais -> Sintra (10.0 km) | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CSC-00343` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSB-01413` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SJM-00041` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SRP-00008` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VNH-00003` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `VNH-00004` | `—` | 96,8% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CNF-00011` | `—` | 94,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `CNF-00012` | `—` | 94,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `SRP-00007` | `—` | 94,4% avariado em 26.47 dias | 2026-12-07 |
-| MÉDIO | `prolonged_outage` | `LSA-00012` | `—` | 91,2% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CSC-00343` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-01413` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SJM-00041` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VNH-00004` | `—` | 97,7% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSA-00012` | `—` | 94,4% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `VNH-00003` | `—` | 92,1% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SRP-00008` | `—` | 86,6% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CNF-00011` | `—` | 85,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `CNF-00012` | `—` | 85,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `SRP-00007` | `—` | 85,0% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `usage_missing` | `BJA-00071` | `PT*TRK*E*BJA*00071*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `BJA-00071` | `PT*TRK*E*BJA*00071*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `BJA-00072` | `PT*TRK*E*BJA*00072*01` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -13617,6 +13591,12 @@
 | BAIXO | `usage_missing` | `CSC-00573` | `PT*TRK*E*CSC*00573*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSA-00012` | `PT*TRK*E*LSA*00012*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSA-00012` | `PT*TRK*E*LSA*00012*02` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `LSB-01342` | `PT*TRK*E*LSB*01342*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01342` | `PT*TRK*E*LSB*01342*02` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01343` | `PT*TRK*E*LSB*01343*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01343` | `PT*TRK*E*LSB*01343*02` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01344` | `PT*TRK*E*LSB*01344*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01344` | `PT*TRK*E*LSB*01344*02` | iec62196T2: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `LSB-01382` | `PT*TRK*E*LSB*01382*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01382` | `PT*TRK*E*LSB*01382*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01383` | `PT*TRK*E*LSB*01383*01` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -13645,8 +13625,12 @@
 | BAIXO | `usage_missing` | `LSB-01402` | `PT*TRK*E*LSB*01402*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01403` | `PT*TRK*E*LSB*01403*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01403` | `PT*TRK*E*LSB*01403*02` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `LSB-01404` | `PT*TRK*E*LSB*01404*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01404` | `PT*TRK*E*LSB*01404*02` | iec62196T2: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `LSB-01405` | `PT*TRK*E*LSB*01405*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01405` | `PT*TRK*E*LSB*01405*02` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `LSB-01408` | `PT*TRK*E*LSB*01408*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01408` | `PT*TRK*E*LSB*01408*02` | iec62196T2: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `LSB-01411` | `PT*TRK*E*LSB*01411*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01411` | `PT*TRK*E*LSB*01411*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01413` | `PT*TRK*E*LSB*01413*01` | iec62196T2: usage_type vazio | 2026-12-07 |
@@ -13667,8 +13651,12 @@
 | BAIXO | `usage_missing` | `LSB-01420` | `PT*TRK*E*LSB*01420*02` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01421` | `PT*TRK*E*LSB*01421*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01421` | `PT*TRK*E*LSB*01421*02` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `LSB-01423` | `PT*TRK*E*LSB*01423*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `LSB-01423` | `PT*TRK*E*LSB*01423*02` | iec62196T2: usage_type vazio | 2026-12-14 |
 | BAIXO | `usage_missing` | `LSB-01441` | `PT*TRK*E*LSB*01441*01` | iec62196T2: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `LSB-01441` | `PT*TRK*E*LSB*01441*02` | iec62196T2: usage_type vazio | 2026-12-07 |
+| BAIXO | `usage_missing` | `VNT-00007` | `PT*TRK*E*VNT*00007*01` | iec62196T2: usage_type vazio | 2026-12-14 |
+| BAIXO | `usage_missing` | `VNT-00007` | `PT*TRK*E*VNT*00007*02` | iec62196T2: usage_type vazio | 2026-12-14 |
 | BAIXO | `dc_voltage_diff` | `LSB-01076` | `LSB-01076-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `LSB-01076` | `LSB-01076-02` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PCV-00005` | `PCV-00005-01` | OSM 500 V | 2026-12-07 |
@@ -13677,11 +13665,8 @@
 | BAIXO | `dc_voltage_diff` | `SJM-00034` | `SJM-00034-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SJM-00034` | `SJM-00034-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SJM-00035` | `SJM-00035-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `SJM-00035` | `SJM-00035-03` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SRN-00003` | `SRN-00003-01` | OSM 1000 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `SRN-00003` | `SRN-00003-02` | OSM 1000 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `VNT-00006` | `VNT-00006-01` | OSM 500 V | 2026-12-07 |
-| BAIXO | `dc_voltage_diff` | `VNT-00006` | `VNT-00006-02` | OSM 500 V | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -14298,12 +14283,13 @@
 <a id="opc-VEIM"></a>
 
 <details>
-<summary><b>VEIM — Veimonte Lda (10)</b></summary>
+<summary><b>VEIM — Veimonte Lda (11)</b></summary>
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
 | MÉDIO | `ohm_under` | `MMN-00004` | `PT*VEI*E*MMN*00004*03` | iec62196T2 mode3AC3p: 400 V / 125 A / 43 kW (ratio 0,50) | 2026-10-12 |
-| MÉDIO | `prolonged_outage` | `EVR-00016` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `EVR-00016` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `RDD-00004` | `—` | 98,7% avariado em 25.57 dias | 2026-12-14 |
 | BAIXO | `dc_voltage_diff` | `EPS-00005` | `EPS-00005-01` | OSM 500 V | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `EPS-00005` | `EPS-00005-02` | OSM 500 V; Volt-E ST36STAT (500 V) | 2026-12-07 |
 | BAIXO | `dc_voltage_diff` | `PRT-00211` | `PRT-00211-01` | OSM 500 V | 2026-12-07 |
@@ -14361,19 +14347,6 @@
 
 </details>
 
-<a id="opc-VISA"></a>
-
-<details>
-<summary><b>VISA — VISACASA - SERVIÇOS DE ASSISTÊNCIA E MANUTENÇÃO GLOBAL S.A. (1)</b></summary>
-
-| severidade | regra | site | tomada | detalhe | detetado_em |
-|---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `VIS-00021` | `—` | 92,7% avariado em 26.47 dias | 2026-12-07 |
-
-[↑ índice](#indice)
-
-</details>
-
 <a id="opc-WENE"></a>
 
 <details>
@@ -14383,7 +14356,7 @@
 |---|---|---|---|---|---|
 | MÉDIO | `ohm_under` | `LSB-00611` | `PT*WEN*E*LSB*00611*01` | iec62196T2 mode2AC1p: 240 V / 63 A / 7,40 kW (ratio 0,49) | 2026-09-12 |
 | MÉDIO | `ohm_under` | `LSB-00611` | `PT*WEN*E*LSB*00611*02` | iec62196T2 mode2AC1p: 240 V / 63 A / 7,40 kW (ratio 0,49) | 2026-09-12 |
-| MÉDIO | `prolonged_outage` | `LSB-00611` | `—` | 98,3% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `LSB-00611` | `—` | 100,0% avariado em 25.57 dias | 2026-12-07 |
 
 [↑ índice](#indice)
 
@@ -14410,7 +14383,7 @@
 
 | severidade | regra | site | tomada | detalhe | detetado_em |
 |---|---|---|---|---|---|
-| MÉDIO | `prolonged_outage` | `ABF-00184` | `—` | 94,5% avariado em 26.47 dias | 2026-12-07 |
+| MÉDIO | `prolonged_outage` | `ABF-00184` | `—` | 95,9% avariado em 25.57 dias | 2026-12-07 |
 | BAIXO | `usage_missing` | `CLD-00052` | `PT*ZUP*E*CLD*00052*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `CLD-00052` | `PT*ZUP*E*CLD*00052*02` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |
 | BAIXO | `usage_missing` | `CLD-00053` | `PT*ZUP*E*CLD*00053*01` | iec62196T2COMBO: usage_type vazio | 2026-12-07 |

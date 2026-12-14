@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-07",
-  "snapshot": "2026-12-07T03:00:03.473Z",
+  "date": "2026-12-14",
+  "snapshot": "2026-12-14T03:00:03.632Z",
   "sources": [
     "nap",
     "hardware",
@@ -9,14 +9,34 @@
     "archive"
   ],
   "totals": {
-    "sites": 8960,
-    "points": 19917,
-    "conns": 19961,
+    "sites": 8995,
+    "points": 19990,
+    "conns": 20035,
     "opcs": 92,
-    "imp": 1754,
-    "sus": 10458
+    "imp": 1664,
+    "sus": 10542
   },
   "opcs": {
+    "CONT": {
+      "name": "Modelo Continente Hipermercados, S.A.",
+      "sites": 585,
+      "points": 1239,
+      "imp": 420,
+      "sus": 1700,
+      "by_rule": {
+        "ohm_over": 364,
+        "vi_nonpositive": 56,
+        "dc_800v_class": 229,
+        "outside_pt": 36,
+        "ohm_under": 284,
+        "fake_3p": 8,
+        "dc_missing_v": 56,
+        "prolonged_outage": 61,
+        "missing_operator": 143,
+        "usage_missing": 1239,
+        "postcode_format": 68
+      }
+    },
     "ATLA": {
       "name": "Atlante",
       "sites": 604,
@@ -26,7 +46,7 @@
       "by_rule": {
         "ohm_over": 417,
         "mode_connector": 2,
-        "dc_800v_class": 47,
+        "dc_800v_class": 49,
         "dc_placeholder_v": 27,
         "ohm_under": 182,
         "plug_cap_dc": 8,
@@ -34,140 +54,105 @@
         "format_mode": 2,
         "caop_concelho": 1,
         "prolonged_outage": 23,
-        "name_fragmentation": 89,
+        "name_fragmentation": 102,
         "usage_missing": 49,
         "postcode_format": 1,
-        "dc_voltage_diff": 579
+        "dc_voltage_diff": 565
       }
     },
     "EPKS": {
       "name": "Telpark",
       "sites": 44,
-      "points": 437,
-      "imp": 373,
-      "sus": 447,
+      "points": 441,
+      "imp": 375,
+      "sus": 453,
       "by_rule": {
         "ohm_over": 373,
+        "dup_connector": 1,
         "dc_800v_class": 10,
-        "ohm_under": 32,
-        "usage_missing": 437
-      }
-    },
-    "CONT": {
-      "name": "Modelo Continente Hipermercados, S.A.",
-      "sites": 442,
-      "points": 938,
-      "imp": 284,
-      "sus": 1199,
-      "by_rule": {
-        "ohm_over": 236,
-        "vi_nonpositive": 48,
-        "dc_800v_class": 169,
-        "outside_pt": 35,
-        "ohm_under": 234,
-        "fake_3p": 8,
-        "dc_missing_v": 48,
-        "prolonged_outage": 48,
-        "usage_missing": 938,
-        "postcode_format": 61
+        "ohm_under": 37,
+        "counts_mismatch": 1,
+        "usage_missing": 442
       }
     },
     "REPS": {
       "name": "REPSOL Portuguesa Lda",
-      "sites": 226,
-      "points": 586,
+      "sites": 229,
+      "points": 592,
       "imp": 187,
-      "sus": 429,
+      "sus": 436,
       "by_rule": {
         "ohm_over": 187,
         "mode_connector": 1,
         "plug_cap_ac": 1,
-        "dc_800v_class": 44,
+        "dc_800v_class": 43,
         "dc_placeholder_v": 8,
-        "ohm_under": 26,
+        "ohm_under": 27,
         "plug_cap_dc": 2,
         "caop_concelho": 1,
-        "prolonged_outage": 17,
+        "prolonged_outage": 18,
         "emi3_suffix": 2,
         "name_fragmentation": 30,
-        "usage_missing": 18,
-        "dc_voltage_diff": 301
-      }
-    },
-    "GLPP": {
-      "name": "Galp Power OPC",
-      "sites": 1637,
-      "points": 3500,
-      "imp": 149,
-      "sus": 1361,
-      "by_rule": {
-        "ohm_over": 142,
-        "mode_connector": 10,
-        "dup_connector": 1,
-        "dc_800v_class": 32,
-        "caop_district": 1,
-        "ohm_under": 492,
-        "fake_3p": 9,
-        "format_mode": 2,
-        "caop_concelho": 8,
-        "prolonged_outage": 86,
-        "name_fragmentation": 104,
-        "usage_missing": 140,
-        "postcode_format": 3,
-        "dc_voltage_diff": 568
-      }
-    },
-    "SEM_OPC": {
-      "name": "Sem OPC no NAP",
-      "sites": 139,
-      "points": 292,
-      "imp": 136,
-      "sus": 492,
-      "by_rule": {
-        "ohm_over": 128,
-        "vi_nonpositive": 8,
-        "dc_800v_class": 61,
-        "outside_pt": 1,
-        "ohm_under": 48,
-        "dc_missing_v": 8,
-        "prolonged_outage": 16,
-        "missing_operator": 139,
-        "usage_missing": 292,
-        "postcode_format": 7
+        "usage_missing": 24,
+        "dc_voltage_diff": 302
       }
     },
     "TRUE": {
       "name": "WOWPLUG",
-      "sites": 788,
-      "points": 1577,
-      "imp": 48,
-      "sus": 96,
+      "sites": 796,
+      "points": 1593,
+      "imp": 64,
+      "sus": 110,
       "by_rule": {
-        "ohm_over": 48,
+        "ohm_over": 64,
+        "dc_800v_class": 3,
         "ohm_under": 10,
         "caop_concelho": 1,
         "prolonged_outage": 10,
-        "usage_missing": 62,
-        "dc_voltage_diff": 13
+        "usage_missing": 76,
+        "dc_voltage_diff": 10
+      }
+    },
+    "GLPP": {
+      "name": "Galp Power OPC",
+      "sites": 1649,
+      "points": 3524,
+      "imp": 45,
+      "sus": 1369,
+      "by_rule": {
+        "ohm_over": 39,
+        "mode_connector": 4,
+        "dup_connector": 1,
+        "dc_800v_class": 30,
+        "caop_district": 1,
+        "ohm_under": 496,
+        "fake_3p": 7,
+        "format_mode": 2,
+        "caop_concelho": 8,
+        "prolonged_outage": 89,
+        "name_fragmentation": 93,
+        "usage_missing": 158,
+        "postcode_format": 3,
+        "dc_voltage_diff": 568
       }
     },
     "HORZ": {
       "name": "Powerdot, S.A",
-      "sites": 809,
-      "points": 2219,
+      "sites": 810,
+      "points": 2222,
       "imp": 36,
-      "sus": 855,
+      "sus": 856,
       "by_rule": {
         "ohm_over": 35,
         "voltage_impossible": 1,
-        "dc_800v_class": 13,
+        "dc_800v_class": 10,
         "dc_placeholder_v": 1,
-        "ohm_under": 454,
+        "ohm_under": 456,
         "caop_concelho": 11,
-        "prolonged_outage": 18,
+        "prolonged_outage": 16,
         "usage_missing": 136,
         "metadata_missing": 3,
-        "dc_voltage_diff": 299
+        "dc_voltage_diff": 302
       }
     },
     "HEXA": {
@@ -197,19 +182,19 @@
     },
     "EDPC": {
       "name": "EDP Comercial",
-      "sites": 1692,
-      "points": 3561,
-      "imp": 13,
-      "sus": 992,
+      "sites": 1683,
+      "points": 3535,
+      "imp": 10,
+      "sus": 981,
       "by_rule": {
-        "ohm_over": 13,
-        "dc_800v_class": 26,
+        "ohm_over": 10,
+        "dc_800v_class": 27,
         "caop_district": 3,
-        "ohm_under": 771,
+        "ohm_under": 759,
         "fake_3p": 4,
         "caop_concelho": 23,
-        "prolonged_outage": 119,
-        "usage_missing": 111,
+        "prolonged_outage": 117,
+        "usage_missing": 102,
         "dc_voltage_diff": 14
       }
     },
@@ -248,14 +233,14 @@
       "sites": 108,
       "points": 222,
       "imp": 5,
-      "sus": 48,
+      "sus": 53,
       "by_rule": {
         "ohm_over": 5,
         "dc_800v_class": 2,
         "ohm_under": 19,
         "caop_concelho": 1,
-        "prolonged_outage": 10,
-        "name_fragmentation": 3,
+        "prolonged_outage": 11,
+        "name_fragmentation": 7,
         "dc_voltage_diff": 14
       }
     },
@@ -282,16 +267,16 @@
     "ACCI": {
       "name": "ACCIONA",
       "sites": 16,
-      "points": 29,
-      "imp": 3,
+      "points": 30,
+      "imp": 4,
       "sus": 39,
       "by_rule": {
-        "ohm_over": 3,
+        "ohm_over": 4,
         "dc_800v_class": 1,
         "ohm_under": 10,
-        "prolonged_outage": 9,
+        "prolonged_outage": 7,
         "name_fragmentation": 1,
-        "usage_missing": 16,
+        "usage_missing": 17,
         "postcode_format": 2,
         "dc_voltage_diff": 3
       }
@@ -308,36 +293,22 @@
         "dc_voltage_diff": 6
       }
     },
-    "GLPG": {
-      "name": "Galpgeste",
-      "sites": 116,
-      "points": 298,
-      "imp": 2,
-      "sus": 162,
-      "by_rule": {
-        "ohm_over": 2,
-        "dc_800v_class": 7,
-        "ohm_under": 69,
-        "prolonged_outage": 7,
-        "dc_voltage_diff": 79
-      }
-    },
     "ECOI": {
       "name": "Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda",
-      "sites": 62,
-      "points": 155,
+      "sites": 63,
+      "points": 157,
       "imp": 2,
-      "sus": 69,
+      "sus": 65,
       "by_rule": {
         "ohm_over": 2,
-        "dc_placeholder_v": 8,
+        "dc_800v_class": 2,
         "ohm_under": 25,
         "fake_3p": 1,
         "caop_concelho": 2,
         "prolonged_outage": 3,
         "name_fragmentation": 2,
-        "usage_missing": 14,
-        "dc_voltage_diff": 23
+        "usage_missing": 16,
+        "dc_voltage_diff": 15
       }
     },
     "GOLD": {
@@ -377,35 +348,35 @@
     },
     "FCTO": {
       "name": "Iberdrola | BP Pulse",
-      "sites": 341,
-      "points": 800,
+      "sites": 346,
+      "points": 810,
       "imp": 1,
-      "sus": 1350,
+      "sus": 1378,
       "by_rule": {
         "mode_connector": 1,
         "plug_cap_ac": 1,
-        "ohm_under": 418,
+        "ohm_under": 424,
         "plug_cap_dc": 26,
-        "prolonged_outage": 15,
-        "emi3_suffix": 800,
-        "name_fragmentation": 14,
-        "usage_missing": 139
+        "prolonged_outage": 18,
+        "emi3_suffix": 810,
+        "name_fragmentation": 20,
+        "usage_missing": 149
       }
     },
     "KLCS": {
       "name": "KLC",
-      "sites": 89,
-      "points": 110,
+      "sites": 91,
+      "points": 112,
       "imp": 1,
-      "sus": 26,
+      "sus": 29,
       "by_rule": {
         "ohm_over": 1,
         "ohm_under": 1,
         "fake_3p": 1,
         "caop_concelho": 1,
-        "prolonged_outage": 11,
+        "prolonged_outage": 12,
         "emi3_suffix": 1,
-        "usage_missing": 12
+        "usage_missing": 14
       }
     },
     "EVIO": {
@@ -440,26 +411,26 @@
       "sites": 162,
       "points": 294,
       "imp": 0,
-      "sus": 285,
+      "sus": 288,
       "by_rule": {
-        "dc_800v_class": 10,
+        "dc_800v_class": 8,
         "dc_placeholder_v": 4,
-        "ohm_under": 133,
+        "ohm_under": 136,
         "caop_concelho": 4,
         "prolonged_outage": 2,
         "usage_missing": 2,
-        "dc_voltage_diff": 136
+        "dc_voltage_diff": 138
       }
     },
     "MOTA": {
       "name": "Mota-Engil Renewing",
-      "sites": 208,
-      "points": 378,
+      "sites": 210,
+      "points": 382,
       "imp": 0,
-      "sus": 242,
+      "sus": 246,
       "by_rule": {
         "dc_800v_class": 2,
-        "ohm_under": 194,
+        "ohm_under": 198,
         "caop_concelho": 1,
         "prolonged_outage": 15,
         "usage_missing": 31,
@@ -468,27 +439,40 @@
     },
     "HELX": {
       "name": "Helexia II Energy Services, Lda.",
-      "sites": 238,
-      "points": 457,
+      "sites": 239,
+      "points": 459,
       "imp": 0,
-      "sus": 224,
+      "sus": 223,
       "by_rule": {
         "dc_800v_class": 11,
-        "ohm_under": 174,
-        "prolonged_outage": 12,
-        "usage_missing": 17,
-        "dc_voltage_diff": 23
+        "ohm_under": 176,
+        "prolonged_outage": 13,
+        "usage_missing": 19,
+        "dc_voltage_diff": 19
+      }
+    },
+    "GLPG": {
+      "name": "Galpgeste",
+      "sites": 116,
+      "points": 298,
+      "imp": 0,
+      "sus": 162,
+      "by_rule": {
+        "dc_800v_class": 7,
+        "ohm_under": 67,
+        "prolonged_outage": 9,
+        "dc_voltage_diff": 79
       }
     },
     "IONY": {
       "name": "IONITY GmbH",
       "sites": 20,
-      "points": 106,
+      "points": 112,
       "imp": 0,
-      "sus": 115,
+      "sus": 121,
       "by_rule": {
         "postcode_format": 9,
-        "dc_voltage_diff": 106
+        "dc_voltage_diff": 112
       }
     },
     "DTEI": {
@@ -533,14 +517,14 @@
     },
     "ENBL": {
       "name": "Enable Mobility Solutions, S.A.",
-      "sites": 24,
-      "points": 53,
+      "sites": 28,
+      "points": 61,
       "imp": 0,
-      "sus": 29,
+      "sus": 33,
       "by_rule": {
         "dc_800v_class": 2,
         "dc_placeholder_v": 2,
-        "ohm_under": 24,
+        "ohm_under": 28,
         "usage_missing": 2,
         "dc_voltage_diff": 1
       }
@@ -588,7 +572,7 @@
       "imp": 0,
       "sus": 16,
       "by_rule": {
-        "prolonged_outage": 4,
+        "prolonged_outage": 3,
         "name_fragmentation": 15,
         "postcode_format": 1
       }
@@ -629,6 +613,29 @@
         "prolonged_outage": 10
       }
     },
+    "VEIM": {
+      "name": "Veimonte Lda",
+      "sites": 20,
+      "points": 35,
+      "imp": 0,
+      "sus": 11,
+      "by_rule": {
+        "ohm_under": 1,
+        "prolonged_outage": 2,
+        "dc_voltage_diff": 8
+      }
+    },
+    "EVPW": {
+      "name": "EVpower, Charging Solutions Lda",
+      "sites": 22,
+      "points": 46,
+      "imp": 0,
+      "sus": 10,
+      "by_rule": {
+        "dc_800v_class": 1,
+        "prolonged_outage": 9
+      }
+    },
     "FRTR": {
       "name": "FRONTROW, LDA",
       "sites": 5,
@@ -642,41 +649,6 @@
         "dc_voltage_diff": 4
       }
     },
-    "VEIM": {
-      "name": "Veimonte Lda",
-      "sites": 20,
-      "points": 35,
-      "imp": 0,
-      "sus": 10,
-      "by_rule": {
-        "ohm_under": 1,
-        "prolonged_outage": 1,
-        "dc_voltage_diff": 8
-      }
-    },
-    "CMEL": {
-      "name": "CME",
-      "sites": 22,
-      "points": 23,
-      "imp": 0,
-      "sus": 9,
-      "by_rule": {
-        "dc_800v_class": 1,
-        "prolonged_outage": 6,
-        "usage_missing": 2
-      }
-    },
-    "EVPW": {
-      "name": "EVpower, Charging Solutions Lda",
-      "sites": 22,
-      "points": 46,
-      "imp": 0,
-      "sus": 9,
-      "by_rule": {
-        "dc_800v_class": 1,
-        "prolonged_outage": 8
-      }
-    },
     "GREE": {
       "name": "GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA",
       "sites": 16,
@@ -688,18 +660,16 @@
         "name_fragmentation": 1
       }
     },
-    "CIRC": {
-      "name": "Circuitos Energy Solutions, Lda.",
-      "sites": 12,
-      "points": 22,
+    "CMEL": {
+      "name": "CME",
+      "sites": 22,
+      "points": 23,
       "imp": 0,
       "sus": 8,
       "by_rule": {
         "dc_800v_class": 1,
-        "ohm_under": 4,
-        "fake_3p": 1,
-        "name_fragmentation": 2,
-        "dc_voltage_diff": 1
+        "prolonged_outage": 5,
+        "usage_missing": 2
       }
     },
     "PLUG": {
@@ -710,6 +680,19 @@
       "sus": 8,
       "by_rule": {
         "prolonged_outage": 8
+      }
+    },
+    "CIRC": {
+      "name": "Circuitos Energy Solutions, Lda.",
+      "sites": 12,
+      "points": 22,
+      "imp": 0,
+      "sus": 7,
+      "by_rule": {
+        "ohm_under": 4,
+        "fake_3p": 1,
+        "name_fragmentation": 2,
+        "dc_voltage_diff": 1
       }
     },
     "CAPW": {
@@ -810,6 +793,16 @@
         "prolonged_outage": 3
       }
     },
+    "FACT": {
+      "name": "FactorENERGIA",
+      "sites": 38,
+      "points": 76,
+      "imp": 0,
+      "sus": 3,
+      "by_rule": {
+        "prolonged_outage": 3
+      }
+    },
     "WENE": {
       "name": "WENEA SERVICES SPAIN S.L.",
       "sites": 2,
@@ -861,16 +854,6 @@
         "prolonged_outage": 2
       }
     },
-    "FACT": {
-      "name": "FactorENERGIA",
-      "sites": 38,
-      "points": 76,
-      "imp": 0,
-      "sus": 2,
-      "by_rule": {
-        "prolonged_outage": 2
-      }
-    },
     "INVP": {
       "name": "Intervilapraia",
       "sites": 1,
@@ -879,6 +862,16 @@
       "sus": 2,
       "by_rule": {
         "dc_voltage_diff": 2
+      }
+    },
+    "MOBA": {
+      "name": "MOBI A - Mobilidade e Ambiente, Lda",
+      "sites": 5,
+      "points": 10,
+      "imp": 0,
+      "sus": 2,
+      "by_rule": {
+        "prolonged_outage": 2
       }
     },
     "PQTJ": {
@@ -953,8 +946,8 @@
     },
     "BBGE": {
       "name": "Morenergy",
-      "sites": 3,
-      "points": 4,
+      "sites": 4,
+      "points": 6,
       "imp": 0,
       "sus": 1,
       "by_rule": {
@@ -1001,10 +994,10 @@
         "prolonged_outage": 1
       }
     },
-    "MOBA": {
-      "name": "MOBI A - Mobilidade e Ambiente, Lda",
+    "IMAG": {
+      "name": "Image4all - Eficiência Energética, Comunicação e Imagem",
       "sites": 5,
-      "points": 10,
+      "points": 9,
       "imp": 0,
       "sus": 1,
       "by_rule": {
@@ -1025,16 +1018,6 @@
       "name": "SOLX",
       "sites": 4,
       "points": 8,
-      "imp": 0,
-      "sus": 1,
-      "by_rule": {
-        "prolonged_outage": 1
-      }
-    },
-    "VISA": {
-      "name": "VISACASA - SERVIÇOS DE ASSISTÊNCIA E MANUTENÇÃO GLOBAL S.A.",
-      "sites": 6,
-      "points": 14,
       "imp": 0,
       "sus": 1,
       "by_rule": {
@@ -1097,14 +1080,6 @@
       "sus": 0,
       "by_rule": {}
     },
-    "IMAG": {
-      "name": "Image4all - Eficiência Energética, Comunicação e Imagem",
-      "sites": 5,
-      "points": 9,
-      "imp": 0,
-      "sus": 0,
-      "by_rule": {}
-    },
     "KPMS": {
       "name": "KPM Serviços de Engenheria, Unip Lda",
       "sites": 1,
@@ -1141,6 +1116,14 @@
       "name": "Silver Ridge - Asset Management",
       "sites": 2,
       "points": 4,
+      "imp": 0,
+      "sus": 0,
+      "by_rule": {}
+    },
+    "VISA": {
+      "name": "VISACASA - SERVIÇOS DE ASSISTÊNCIA E MANUTENÇÃO GLOBAL S.A.",
+      "sites": 6,
+      "points": 14,
       "imp": 0,
       "sus": 0,
       "by_rule": {}
