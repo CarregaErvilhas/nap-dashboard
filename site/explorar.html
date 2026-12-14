@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfaf5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1322" media="(prefers-color-scheme: dark)">
@@ -66,12 +66,13 @@
       <a href="operadores.html" data-i18n="navOps">Operadores</a>
     </nav>
     <div class="tools">
+      <div class="seg" role="group" aria-label="Idioma / Language">
+        <button class="btn sm" type="button" data-set="lang:pt" lang="pt-PT" aria-label="Português">PT</button>
+        <button class="btn sm" type="button" data-set="lang:en" lang="en" aria-label="English">EN</button>
+      </div>
       <div class="menu">
         <button class="btn icon" type="button" id="appBtn" popovertarget="appPanel" aria-expanded="false" aria-controls="appPanel" aria-label="Definições" data-i18n-label="settings" data-i18n-title="settings" title="Definições"><svg aria-hidden="true" width="22" height="22"><use href="#i-gear"/></svg></button>
         <div class="menu-panel" id="appPanel" popover="auto">
-          <fieldset><legend data-i18n="language">Idioma</legend><div class="seg">
-            <button class="btn sm" type="button" data-set="lang:pt" lang="pt-PT">Português</button>
-            <button class="btn sm" type="button" data-set="lang:en" lang="en">English</button></div></fieldset>
           <fieldset><legend data-i18n="theme">Tema</legend><div class="seg">
             <button class="btn sm" type="button" data-set="theme:auto" data-i18n="auto">Automático</button>
             <button class="btn sm" type="button" data-set="theme:light" data-i18n="light">Claro</button>
@@ -96,7 +97,7 @@
     <h1 data-i18n="xH1">Explorar a rede</h1>
     <p data-i18n="xLead">Escolhe um operador, um concelho ou uma potência: todos os números, o mapa e as tendências passam a falar só dessa parte da rede.</p>
   </div>
-  <p class="note" id="live" role="status" data-i18n="loading">A carregar…</p>
+  <div class="note" id="live" role="status" data-i18n="loading">A carregar…</div>
 
   <div class="xbar" id="xbar">
     <div class="xbar-row">
@@ -104,7 +105,7 @@
       <div class="seg" id="metric" role="group" aria-labelledby="lMetric"></div>
     </div>
     <div class="xbar-row">
-      <a class="btn sm fopen" id="fJump" href="#hDims"><svg aria-hidden="true" width="18" height="18"><use href="#i-explore"/></svg><span data-i18n="xFilters">Filtros</span> <span class="fcount" id="fCount" hidden></span></a>
+      <button class="btn sm fopen" type="button" id="fJump" aria-controls="hDims"><svg aria-hidden="true" width="18" height="18"><use href="#i-explore"/></svg><span data-i18n="xFilters">Filtros</span> <span class="fcount" id="fCount" hidden></span></button>
       <p class="xsel" id="selText" aria-live="polite"></p>
       <ul class="chips xchips" id="chips" aria-label="Filtros ativos" data-i18n-label="xActive"></ul>
       <button class="btn sm" type="button" id="reset" hidden data-i18n="xReset">Limpar filtros</button>

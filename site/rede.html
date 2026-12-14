@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfaf5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1322" media="(prefers-color-scheme: dark)">
@@ -65,12 +65,13 @@
       <a href="operadores.html" data-i18n="navOps">Operadores</a>
     </nav>
     <div class="tools">
+      <div class="seg" role="group" aria-label="Idioma / Language">
+        <button class="btn sm" type="button" data-set="lang:pt" lang="pt-PT" aria-label="Português">PT</button>
+        <button class="btn sm" type="button" data-set="lang:en" lang="en" aria-label="English">EN</button>
+      </div>
       <div class="menu">
         <button class="btn icon" type="button" id="appBtn" popovertarget="appPanel" aria-expanded="false" aria-controls="appPanel" aria-label="Definições" data-i18n-label="settings" data-i18n-title="settings" title="Definições"><svg aria-hidden="true" width="22" height="22"><use href="#i-gear"/></svg></button>
         <div class="menu-panel" id="appPanel" popover="auto">
-          <fieldset><legend data-i18n="language">Idioma</legend><div class="seg">
-            <button class="btn sm" type="button" data-set="lang:pt" lang="pt-PT">Português</button>
-            <button class="btn sm" type="button" data-set="lang:en" lang="en">English</button></div></fieldset>
           <fieldset><legend data-i18n="theme">Tema</legend><div class="seg">
             <button class="btn sm" type="button" data-set="theme:auto" data-i18n="auto">Automático</button>
             <button class="btn sm" type="button" data-set="theme:light" data-i18n="light">Claro</button>
@@ -98,7 +99,7 @@
   <section class="summary" id="resumo" aria-labelledby="hResumo"><h2 class="sr" id="hResumo" data-i18n="sSummary">Resumo</h2>
     <ul class="kpis" id="kpis"></ul>
     <div class="card now" id="cStatus"></div>
-    <p class="note" id="live" role="status" data-i18n="loading">A carregar…</p></section>
+    <div class="note" id="live" role="status" data-i18n="loading">A carregar…</div></section>
   <div id="tabsTop"></div>
   <nav class="subnav" aria-label="Secções" data-i18n-label="sections">
     <a href="#rede" data-i18n="sNetwork">Postos</a><a href="#autoestradas" id="tabMw" hidden data-i18n="sMw">Autoestradas</a><a href="#operadores" data-i18n="sOps">Operadores</a><a href="#concelhos" data-i18n="sConc">Concelhos</a>

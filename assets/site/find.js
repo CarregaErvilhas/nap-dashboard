@@ -35,7 +35,6 @@
     geoAsk: 'A pedir a tua localização…', geoFail: 'Não foi possível obter a localização. Procura pela localidade.',
     geoNote: 'A localização fica só no teu dispositivo: não é enviada para lado nenhum.',
     dSockets: 'Tomadas', cId: 'Tomada', cPlug: 'Ficha', cKw: 'kW', cState: 'Estado', cKwh: '€/kWh', cMin: '€/min', cFlat: '€/carga', cAdhoc: 'Sem contrato',
-    noVat: 'Preços sem IVA.',
     adhocNote: 'Sem contrato (ad hoc): o que pagas no posto sem cartão de um comercializador. Já inclui a energia. Sem IVA.',
     directNote: 'Fora da MOBI.E: o preço por kWh já inclui a energia e paga-se ao operador. Sem IVA.',
     napFeeNote: 'Preço segundo o NAP: a MOBI.E não publica tarifa para {ids}. O valor é o que o operador declara no NAP, sem IVA. Pode ser só a taxa do operador ou já o preço sem contrato, com energia: o NAP não diz qual.',
@@ -50,7 +49,7 @@
     dPayNone: 'sem informação da comunidade', dOsm: 'No OpenStreetMap', dHw: 'Carregador', dHws: 'Carregadores',
     dShared: 'Potência partilhada', sharedTxt: 'até {kw} kW no total por carregador: com outro carro ligado, cada um recebe menos (OpenStreetMap)',
     dOld: 'Código antigo', dWc: 'Cadeira de rodas', wc_yes: 'acessível', wc_limited: 'acesso limitado', wc_no: 'não acessível', dFixme: 'Por confirmar no OpenStreetMap', fixmeTell: '(confirmaste? diz no grupo do Telegram)',
-    fWc: 'Acessível', fWcTitle: 'Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.', wcNote: 'Cadeira de rodas: o filtro só mostra postos confirmados. Sem informação não quer dizer inacessível.', dAccess: 'Acesso', dFee: 'Estacionamento pago',
+    fWc: 'Cadeira de rodas', fWcTitle: 'Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.', wcNote: 'Cadeira de rodas: o filtro só mostra postos confirmados. Sem informação não quer dizer inacessível.', dAccess: 'Acesso', dFee: 'Estacionamento pago',
     dLoc: 'Localização', locWarn: 'O NAP e o OpenStreetMap discordam na localização (a {d} km). Mostramos a do OpenStreetMap.',
     dDoubt: 'Dúvida da comunidade', directions: 'Como chegar', share: 'Partilhar', shareCopied: 'Link copiado', shareFail: 'Copia este link:', seeOsm: 'Ver no OpenStreetMap', costShort: 'Preço no ohmigo', usoTitle: 'Uso ao longo do tempo', cost: 'Quanto custa carregar aqui (ohmigo)',
     loadingSockets: 'A carregar as tomadas…',
@@ -131,7 +130,6 @@
     geoAsk: 'Asking for your location…', geoFail: 'Could not get your location. Search by town instead.',
     geoNote: 'Your location stays on your device: it is not sent anywhere.',
     dSockets: 'Sockets', cId: 'Socket', cPlug: 'Plug', cKw: 'kW', cState: 'Status', cKwh: '€/kWh', cMin: '€/min', cFlat: '€/session', cAdhoc: 'No contract',
-    noVat: 'Prices without VAT.',
     adhocNote: 'No contract (ad hoc): what you pay at the charger without a supplier card. Energy is already included. Without VAT.',
     directNote: 'Outside MOBI.E: the price per kWh already includes energy and is paid to the operator. Without VAT.',
     napFeeNote: 'Price according to the NAP: MOBI.E publishes no tariff for {ids}. The value is what the operator declares in the NAP, without VAT. It may be the operator fee only or already the no-contract price, with energy: the NAP does not say which.',
@@ -146,7 +144,7 @@
     dPayNone: 'no community information', dOsm: 'On OpenStreetMap', dHw: 'Charger', dHws: 'Chargers',
     dShared: 'Shared power', sharedTxt: 'up to {kw} kW in total per charger: with another car plugged in, each gets less (OpenStreetMap)',
     dOld: 'Old code', dWc: 'Wheelchair', wc_yes: 'accessible', wc_limited: 'limited access', wc_no: 'not accessible', dFixme: 'To be confirmed on OpenStreetMap', fixmeTell: '(checked it? tell the Telegram group)',
-    fWc: 'Accessible', fWcTitle: 'Only the chargers the operator or the community confirmed. Most have no information, which does not mean they are not accessible.', wcNote: 'Wheelchair: the filter shows only confirmed chargers. No information does not mean not accessible.', dAccess: 'Access', dFee: 'Paid parking',
+    fWc: 'Wheelchair', fWcTitle: 'Only the chargers the operator or the community confirmed. Most have no information, which does not mean they are not accessible.', wcNote: 'Wheelchair: the filter shows only confirmed chargers. No information does not mean not accessible.', dAccess: 'Access', dFee: 'Paid parking',
     dLoc: 'Location', locWarn: 'The NAP and OpenStreetMap disagree on the location ({d} km apart). We show the OpenStreetMap one.',
     dDoubt: 'Community doubt', directions: 'Directions', share: 'Share', shareCopied: 'Link copied', shareFail: 'Copy this link:', seeOsm: 'View on OpenStreetMap', costShort: 'Price on ohmigo', usoTitle: 'Use over time', cost: 'What charging here costs (ohmigo)',
     loadingSockets: 'Loading sockets…',
@@ -378,9 +376,9 @@
     var c = $('fCount');
     if (c) { c.hidden = !n; c.textContent = n ? N.nf(n) : ''; }
     var cl = $('fClear');
-    if (cl) cl.disabled = !n;
+    if (cl) { cl.disabled = !n; cl.textContent = n ? t('resetN', { n: N.nf(n) }) : t('reset'); }
   }
-  // One badge per kind of price, with every component of the cheapest socket of that kind
+  // One entry per kind of price, with every component of the cheapest socket of that kind
   // (0,00 €/kWh alone would hide a fee per minute). Cheapest = what one hour costs at that
   // socket, the same yardstick as the operators table (HOUR_KW).
   function cardPriceBadges(s) {
@@ -393,10 +391,12 @@
         if (c != null && (!best[k] || c < best[k].c)) best[k] = { c: c, v: pk[k] };
       });
     });
-    // One price on the card, named (the first kind there is: the operator fee when
-    // there is one), with every component; the other kinds are in the detail. Kinds are never compared.
-    var k = N.PRICE_KINDS.filter(function (x) { return best[x]; })[0];
-    return k ? t('pks_' + k) + ' ' + N.priceText(best[k].v, 3) : null;
+    // Every kind of price there is, each named (the operator fee and the ad-hoc price
+    // matter to different drivers), side by side and never compared.
+    var out = N.PRICE_KINDS.filter(function (x) { return best[x]; }).map(function (x) {
+      return t('pks_' + x) + ' ' + N.priceText(best[x].v, 3);
+    });
+    return out.length ? out.join(' · ') : null;
   }
 
   function socketRow(s) {
@@ -412,7 +412,7 @@
     return here && d != null ? el('small', { class: 'dist' }, N.nf(d, d < 10 ? 1 : 0) + ' km') : null;
   }
   function card(s, inLoc) {
-    var open = openExt === s.ext, id = 'd-' + s.ext.replace(/[^\w-]/g, '_');
+    var open = openExt === s.ext, id = 'd-' + s.ext.replace(/[^\w-]/g, '_'), pb = cardPriceBadges(s);
     var name = s.lc && (!s.name || s.name === s.ext) ? t('lcName', { s: t('life' + (s.lc === 'planned' ? 'Planned' : 'Construction')).toLowerCase() }) : (s.name && s.name !== s.ext ? s.name : s.ext);
     var btn = el('button', { type: 'button', 'aria-expanded': String(open), 'aria-controls': id, onclick: function () { toggle(s.ext); } },
       el('span', { class: 'nm' }, name),
@@ -422,8 +422,9 @@
         s.slow ? SL.tag() : null,
         s.doubt ? el('span', { class: 'tag warn' }, t('dDoubt')) : null,
         s.loc_km ? el('span', { class: 'tag warn' }, t('dLoc')) : null),
-      // Plugs and prices: one quiet line of text.
-      el('span', { class: 'meta' }, [s.conns.join(', '), cardPriceBadges(s)].filter(Boolean).join(' · ')));
+      // Plugs, then the prices: quiet lines of text.
+      s.conns.length ? el('span', { class: 'meta' }, s.conns.join(', ')) : null,
+      pb ? el('span', { class: 'meta' }, pb) : null);
     var li = el('li', { class: 'site' + (open ? ' sel' : ''), 'data-ext': s.ext }, btn);
     if (open) li.appendChild(detail(s, id, inLoc));
     return li;
@@ -777,7 +778,6 @@
           el('thead', null, el('tr', null, ['cId', 'cPlug', 'cKw'].concat(anyUnit ? ['cUnit'] : [], ['cState', 'cKwh', 'cMin', 'cFlat'], anyAdhoc ? ['cAdhoc'] : []).map(function (k) {
             return el('th', { scope: 'col', class: k === 'cId' || k === 'cPlug' || k === 'cState' ? 'l' : null }, t(k)); }))),
           el('tbody', null, rows))));
-      d.appendChild(el('p', { class: 'small muted vatnote' }, t('noVat')));
       if (anyUnit) {
         d.appendChild(el('p', { class: 'small muted' }, t('unitTip')));
         var busyUnit = Object.keys(byUnit).some(function (u) { return byUnit[u].some(function (q) { return q.status === 'charging'; }); });
@@ -1756,12 +1756,16 @@
     // as you pick, and the footer says how many you'll see.
     var sheet = $('fSheet');
     $('fClear').addEventListener('click', function () { $('reset').click(); });
-    if (sheet && typeof sheet.showModal === 'function') {
-      $('fOpen').addEventListener('click', function () { sheet.showModal(); });
-      $('fClose').addEventListener('click', function () { sheet.close(); });
-      $('fApply').addEventListener('click', function () { sheet.close(); });
-      sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
-    } else if (sheet) { sheet.setAttribute('open', ''); $('fOpen').hidden = true; }
+    if (sheet) {
+      // Without showModal (old browsers) the sheet opens in the page, and still closes.
+      var modal = typeof sheet.showModal === 'function';
+      var closeSheet = function () { if (modal) sheet.close(); else sheet.removeAttribute('open'); };
+      $('fOpen').addEventListener('click', function () { if (modal) sheet.showModal(); else sheet.setAttribute('open', ''); });
+      $('fClose').addEventListener('click', closeSheet);
+      // "Ver N" shows the list even with no filter on (the start state hides it).
+      $('fApply').addEventListener('click', function () { closeSheet(); showAll = true; render(); });
+      sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+    }
     $('vList').addEventListener('click', function () { if (!$('mapbox').hidden) showAll = true; setView('list'); });
     // The marks on the map answer only to a pointer: the keyboard goes on to the list.
     $('mToList').addEventListener('click', function () {

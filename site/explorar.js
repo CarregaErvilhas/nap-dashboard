@@ -726,12 +726,13 @@
 
   N.initChrome();
   $('reset').addEventListener('click', function () { DIMS.forEach(function (d) { F[d].clear(); }); update(); });
-  // Filtros scrolls to the lists without touching the hash, which holds the filters.
-  $('fJump').addEventListener('click', function (e) {
+  // Filtros scrolls to the lists without touching the hash, which holds the filters,
+  // and lands just below the sticky bars (measured, since their height varies).
+  $('fJump').addEventListener('click', function () {
     var h = $('hDims');
     if (!h) return;
-    e.preventDefault();
-    h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    var bar = $('xbar'), below = bar ? (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight : 0;
+    window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - below - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
   });
   initMap();

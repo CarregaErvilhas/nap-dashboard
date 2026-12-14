@@ -4,18 +4,19 @@ How Postos PT is meant to be used, and the rules the pages follow. Read it befor
 
 ## 1. Users and what they come to do
 
-| User | Share of visits | Device | Comes to… | Page |
+| User | Share of visits (assumed) | Device (assumed) | Comes to… | Page |
 | --- | --- | --- | --- | --- |
 | **Driver** | most | phone, often in the car park or on the road | find a working, free charger and get there | **Procurar** |
 | **Community / press** | some | desktop and phone | understand the network: how big, whose, how busy, how it grows | **Rede**, **Explorar** |
 | **Operator (OPC)** | few | desktop | see what is wrong in the data they publish | **Operadores** |
 
-Procurar is the home page because the driver is the main user. Everything on it is judged by one question: *does it help me pick a charger and get there?*
+The site has no analytics (by design), so the shares and devices are assumptions: Procurar is the home page, the PWA is installed by people who charge, and the reports and press links point at Rede and Operadores. Procurar is the home page because the driver is the main user. Everything on it is judged by one question: *does it help me pick a charger and get there?*
 
 ## 2. Navigation
 
 - **Four destinations, always one tap away.** Desktop: the nav in the top bar. Phones: a **bottom tab bar** (Procurar, Rede, Explorar, Operadores) in thumb reach, with the current page marked. There is no hamburger menu.
-- **One settings entry point:** the gear icon in the top bar opens language, theme and vision. These are set once (the language follows the browser and is remembered), so they don't get space in the bar.
+- **Language is always visible:** the `PT`/`EN` buttons stay in the top bar (a Brand rule, `Brand/DESIGN.md`).
+- **One settings entry point:** the gear icon opens theme and vision. These are set once, so they don't get space in the bar.
 - **Links and URLs keep state:** `?q=`, `?posto=`, `?local=`, and Explorar's filters in the hash. A shared link opens on the same thing.
 
 ## 3. Basic flows
@@ -60,7 +61,7 @@ Before: a "Lista | Mapa" switch scrolled away with the page; now one floating bu
 2. Tick what you want: the list updates behind the sheet and the button says how many results you'll get (**Ver 3772 locais**).
 3. **Ver …** closes the sheet.
 
-**3 taps for one filter.** Before: "Mais filtros" opened in the page, pushing the results down, with no count. The active-filter count shows on the chip (**Filtros 2**), and **Limpar (2)** sits in the chip row and in the sheet.
+**3 taps for one filter.** Before: "Mais filtros" opened in the page, pushing the results down, with no count. The active-filter count shows on the chip (**Filtros 2**), and **Limpar (2)** sits at the end of the chip row and at the foot of the sheet.
 
 ### F6. Share a site or a location
 
@@ -82,16 +83,16 @@ Rede has no filters (its row of buttons jumps between sections), so there is no 
 
 ### F10. Change language, theme or vision
 
-Gear → option. **2 taps.** It was 1 tap for the language before; that's a fair trade because the language is detected and remembered.
+Language: **PT** / **EN** in the top bar, **1 tap**. Theme and vision: gear → option, **2 taps** (as before, with the "Aparência" button).
 
 ## 4. Procurar, top to bottom
 
 | Zone | Content | Rule |
 | --- | --- | --- |
 | Search | field + **Perto de mim** | first thing on the screen; on phones the H1 is for screen readers and SEO only |
-| Chip row | **Filtros** (pinned) · Livre agora · 50 kW+ · 150 kW+ · (MCS) · Cartão bancário · Acessível · Limpar | one row, scrolls sideways on phones; the labels say what they filter, and the long explanation goes in `title` |
+| Chip row | **Filtros** (pinned) · Livre agora · 50 kW+ · 150 kW+ · (MCS) · Cartão bancário · Cadeira de rodas · Limpar | one row, scrolls sideways on phones; the labels say what they filter, and the long explanation goes in `title` |
 | Result line | "8754 locais" · "● Ao vivo · 17:50" | how many, and how fresh; the full sentence goes in `title` |
-| Card | name, **top kW** (and the **distance** with Perto de mim); town, operator; one mark per socket + "N de M livres"; plugs; prices named in plain words (Taxa do operador, Sem contrato, Fora da MOBI.E, Só no NAP; never compared) | everything you need to pick, with no tap |
+| Card | name, **top kW** (and the **distance** with Perto de mim); town, operator; one mark per socket + "N de M livres"; plugs; every kind of price there is, each named in plain words (Taxa do operador, Sem contrato, Fora da MOBI.E, Só no NAP; never compared) | everything you need to pick, with no tap |
 | Detail | **Como chegar · Partilhar** first, then sockets, fees, photos, usage, comments, technical notes (folded) | the action first, the evidence after |
 | Floating button (phones) | **Mapa** / **Lista** | always on screen, above the tab bar |
 
@@ -103,7 +104,7 @@ There is not much on screen: what you need to decide is visible, and everything 
 
 | Where | Visible | One tap away |
 | --- | --- | --- |
-| **Card** (at most 4 lines) | name + top kW (+ distance); town, operator (just the town on a card with several zones, since the zones name them); socket marks + "N de M livres"; one quiet line with the plugs and **one** named price | the other kinds of price, everything else (open the card) |
+| **Card** (at most 5 lines) | name + top kW (+ distance); town, operator (just the town on a card with several zones, since the zones name them); socket marks + "N de M livres"; a quiet line with the plugs; a quiet line with **each kind of price** that exists, named (the operator fee and the ad-hoc price matter to different drivers, so neither hides the other) | the price per socket, everything else (open the card) |
 | **Detail** | Como chegar · Partilhar; a row of quiet links (Mapa detalhado, Preço no ohmigo, OpenStreetMap); one compact block per socket (status, plug, kW, the prices that exist) | **Uso ao longo do tempo** (folded); **Ficha técnica e notas** (folded): price and data notes, operator, payment, models, OSM tags |
 | **Comments** | the latest three, or just "Comentar" when there are none | the rest, on olh'o'posto |
 | **Footer** | page links; one credit line (© O Carro Elétrico, NAP, DGEG, © OpenStreetMap contributors) | **Fontes, licença e notas** (folded): snapshot, licence, every source |
