@@ -167,8 +167,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: {}
+    outputs:
+      sequence: ${{ steps.file.outputs.sequence }}
     steps:
       - name: Download and verify the OSM file
+        id: file
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.ENTROPY_R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.ENTROPY_R2_SECRET_ACCESS_KEY }}
@@ -185,7 +188,7 @@ jobs:
           aws s3 cp "s3://entropy-of-the-map/osm/osm_pt.json.gz" osm_pt.json.gz \
             --endpoint-url "$ep" --only-show-errors
           python3 -I - <<'PY'
-          import datetime as dt, hashlib, json, sys, zlib
+          import datetime as dt, hashlib, json, os, sys, zlib
 
           def gunzip_capped(path, limit):
               raw = open(path, 'rb').read(limit + 1)
@@ -236,6 +239,10 @@ jobs:
                   assert isinstance(el['tags'], dict), 'tags OSM inválidas'
           with open('todos.json', 'wb') as fh:
               fh.write(raw_export)
+          seq = st.get('sequence')
+          assert type(seq) is int and seq >= 0, 'state.json sem sequência válida'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+              fh.write(f'sequence={seq}\n')
           print(f'{len(els)} elementos OSM (sequência {st.get("sequence")}, {ts_raw}, {age.total_seconds() / 60:.0f} min atrás)')
           PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -253,6 +260,9 @@ jobs:
     permissions:
       contents: read
       issues: write
+    outputs:
+      # Só conta se esta corrida leu mesmo a cópia (senão usou o dump antigo).
+      osm_seq: ${{ steps.osm-file.outcome == 'success' && needs.osm.outputs.sequence || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -273,6 +283,7 @@ jobs:
       # publish_r2 fica com tokens R2). Sem ele (primeira vez, R2 em baixo), o
       # osm_umap.py usa o dump do umap_postos como antes.
       - name: OSM file from our PT copy
+        id: osm-file
         if: env.OSM_SOURCE != 'alexandre'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
@@ -765,6 +776,7 @@ jobs:
           fi
           echo "r2_hash=$(jq -r '."model-hash" // ""' <<< "$meta")" >> "$GITHUB_OUTPUT"
           echo "r2_inputs_at=$(jq -r '."inputs-at" // ""' <<< "$meta")" >> "$GITHUB_OUTPUT"
+          echo "r2_osm_seq=$(jq -r '."osm-seq" // ""' <<< "$meta")" >> "$GITHUB_OUTPUT"
       # Valida e calcula o hash do modelo; gzip sem nome nem data (mtime=0): o
       # mesmo conteúdo dá os mesmos bytes e o mesmo ETag, e o If-None-Match do
       # ohmigo continua a dar 304.
@@ -774,6 +786,8 @@ jobs:
           FORCE: ${{ inputs.force && 'true' || 'false' }}
           R2_MODEL_HASH: ${{ steps.pointer.outputs.r2_hash }}
           R2_INPUTS_AT: ${{ steps.pointer.outputs.r2_inputs_at }}
+          R2_OSM_SEQ: ${{ steps.pointer.outputs.r2_osm_seq }}
+          OSM_SEQ: ${{ needs.refresh.outputs.osm_seq }}
           INPUTS_AT: ${{ needs.gate.outputs.inputs_at }}
         run: |
           set -euo pipefail
@@ -827,11 +841,18 @@ jobs:
           inputs_at = int(os.environ['INPUTS_AT'])
           seen = [prev.get('inputsAt'), os.environ.get('R2_INPUTS_AT')]
           newest = max((int(v) for v in seen if str(v).isdigit()), default=0)
-          stale = not force and inputs_at < newest
+          # A hora de arranque não diz que cópia OSM a corrida leu: a sequência de
+          # replicação diz. Sem sequência (kill switch, fallback) só conta a hora.
+          seq = os.environ.get('OSM_SEQ', '')
+          seqs = [prev.get('osmSeq'), os.environ.get('R2_OSM_SEQ')]
+          newest_seq = max((int(v) for v in seqs if str(v).isdigit()), default=None)
+          older_osm = seq.isdigit() and newest_seq is not None and int(seq) < newest_seq
+          stale = not force and (inputs_at < newest or older_osm)
           if stale:
               changed = site_changed = False
-              print(f'::notice::inputs de {inputs_at}, mais antigos que os publicados ({newest}): não publica')
-          json.dump({'at': now, 'hash': model, 'siteHash': site, 'inputsAt': inputs_at},
+              print(f'::notice::inputs de {inputs_at} / OSM {seq or "?"}, mais antigos que os publicados ({newest} / {newest_seq}): não publica')
+          json.dump({'at': now, 'hash': model, 'siteHash': site, 'inputsAt': inputs_at,
+                     'osmSeq': int(seq) if seq.isdigit() else newest_seq},
                     open(os.path.join(tmp, 'chargers.published.json'), 'w'))
           print(f'sites: {site[:23]} (mudou: {site_changed})')
           print(f'chargers: {model[:23]} (mudou: {changed}, force: {force}, r2_match: {r2_hash == model})')
@@ -855,6 +876,7 @@ jobs:
           AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           MODEL_HASH: ${{ steps.hash.outputs.model_hash }}
+          OSM_SEQ: ${{ needs.refresh.outputs.osm_seq }}
           INPUTS_AT: ${{ needs.gate.outputs.inputs_at }}
         run: |
           set -euo pipefail
@@ -863,7 +885,7 @@ jobs:
             --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
             --content-encoding gzip --content-type application/json \
             --cache-control "public, max-age=300, s-maxage=900" \
-            --metadata "model-hash=$MODEL_HASH,inputs-at=$INPUTS_AT" --only-show-errors
+            --metadata "model-hash=$MODEL_HASH,inputs-at=$INPUTS_AT${OSM_SEQ:+,osm-seq=$OSM_SEQ}" --only-show-errors
           echo "chargers.json enviado"
       # Pelo CDN, como os consumidores o leem: cabeçalhos, CORS e o 304 do ETag.
       # Corre antes de atualizar o ponteiro, para uma falha no upload/CDN nunca
