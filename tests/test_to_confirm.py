@@ -1,0 +1,132 @@
+"""Testes da página "Por confirmar" (scripts/to_confirm.py): o que se lê no texto
+livre das duas fontes, com notas reais, e como os elementos do OSM viram postos.
+Corre com `venv/bin/python -m unittest discover -s tests`.
+"""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
+
+import osm_pt  # noqa: E402
+import to_confirm as tc  # noqa: E402
+
+
+def lead(text):
+    return {k: v for k, v in tc.lead_of(text).items() if v}
+
+
+class Dates(unittest.TestCase):
+    def test_the_ways_people_write_a_day(self):
+        for text in ('em 2026-07-31', 'em 31-Jul-2026', 'em 31/07/2026', 'em 31 julho 2026', 'em 31.7.2026'):
+            self.assertEqual(tc.date_of(text)[0], '2026-07-31', text)
+
+    def test_day_comes_first(self):
+        self.assertEqual(tc.date_of('09/12/2026')[0], '2026-12-09')
+
+    def test_the_last_visit_counts(self):
+        self.assertEqual(tc.date_of('nada em 2026-07-01, nada em 2026-09-02')[0], '2026-09-02')
+
+    def test_no_date(self):
+        for text in ('', None, 'MTA-00082', '2026-13-40', '31-Xyz-2026'):
+            self.assertEqual(tc.date_of(text), (None, None), text)
+
+
+class Leads(unittest.TestCase):
+    def test_a_bare_lead_says_nothing_more(self):
+        for text in ('Possível novo posto', 'Possivel novo posto', 'Procurar novo posto', 'Possível posto novo'):
+            self.assertEqual(lead(text), {}, text)
+
+    def test_visit_speed_and_place(self):
+        self.assertEqual(lead('Possível novo posto rápido, , nada no local em 2026-10-07'),
+                         {'found': 'empty', 'seen': '2026-10-07', 'speed': 'fast'})
+        self.assertEqual(lead('Possívle novo posto lento'), {'speed': 'slow'})
+        self.assertEqual(lead('Possível novo posto no ALDI, nada no local em 2026-06-27'),
+                         {'found': 'empty', 'seen': '2026-06-27', 'place': 'Aldi'})
+        self.assertEqual(lead('Possível novo posto na Av. Dr. João Esteves Simões ou Rua S. João de Deus')['place'],
+                         'Av. Dr. João Esteves Simões ou Rua S. João de Deus')
+
+    def test_the_charger_already_there_is_not_the_place(self):
+        self.assertEqual(lead('Procurar novo posto, sem ser o MTA-00082, na Rua Fernando Pessoa, nada no local em 31-Jul-2026'),
+                         {'found': 'empty', 'seen': '2026-07-31', 'place': 'Rua Fernando Pessoa', 'beside': 'MTA-00082'})
+        self.assertEqual(lead('Possível novo posto além do PCN existente da Atlante, nada no local em 2026-10-07')['beside'], 'Atlante')
+
+    def test_works_seen_and_works_to_look_for(self):
+        self.assertEqual(lead('Possível novo posto, verificado em 2026-09-13, existem obras no local mas não é certo que sejam para posto de carregamento'),
+                         {'found': 'works', 'seen': '2026-09-13'})
+        self.assertEqual(lead('Verificar se há alguma obra, nada no local em 2026-07-06'), {'found': 'empty', 'seen': '2026-07-06'})
+
+
+class Tasks(unittest.TestCase):
+    def test_one_text_several_questions(self):
+        self.assertEqual(tc.tasks_of('Verificar se aceita pagamento com cartão bancário, mover para a posição exacta'), ['spot', 'card'])
+        self.assertEqual(tc.tasks_of('Move to exact location, check number and type of plugs')[:1], ['spot'])
+
+    def test_words_that_look_like_another_question(self):
+        self.assertEqual(tc.tasks_of('Verificar se existe mesmo Chademo neste posto e tensão do CCS'), ['sockets', 'voltage'])
+        self.assertEqual(tc.tasks_of('Verificar se ainda existe (subterrâneo)'), ['exists'])
+        self.assertEqual(tc.tasks_of('Verificar se aceita activação do posto por QR Code'), ['qr'])
+        self.assertEqual(tc.tasks_of('Verificar a corrente máxima na chapa de características'), ['current'])
+
+    def test_what_is_not_understood_is_not_lost(self):
+        self.assertEqual(tc.tasks_of('Faltam detalhes'), ['details'])
+
+
+def node(i, lat, lon, ts='2026-12-01T10:00:00Z', **tags):
+    return {'type': 'node', 'id': i, 'lat': lat, 'lon': lon, 'timestamp': ts, 'tags': {k.replace('__', ':'): v for k, v in tags.items()}}
+
+
+def site(i, lat, lon, element=None, code=None):
+    return {'id': i, 'code': code, 'lat': lat, 'lon': lon, 'city': 'Coimbra', 'operator': 'Op', 'address': 'Rua A',
+            'points': [{'kw': 50.0, 'connector': 'CCS'}], **({'osm': {'element': element}} if element else {})}
+
+
+class Rows(unittest.TestCase):
+    def build(self, sites, dump, planned=(), features=None):
+        return tc.build({'sites': sites, 'planned': list(planned), 'generatedAt': 'x'}, dump, features)['rows']
+
+    def test_neighbouring_bays_are_one_trip(self):
+        rows = self.build([site('OPC-AAA-00001', 40, -8)], [
+            node(1, 40.1, -8.1, man_made='charge_point', operator='X', fixme='Verificar se ainda existe', ts='2026-01-01T00:00:00Z'),
+            node(2, 40.1001, -8.1, man_made='charge_point', operator='X', fixme='Verificar se ainda existe', ts='2026-02-01T00:00:00Z'),
+            node(3, 40.1001, -8.1, man_made='charge_point', operator='Y', fixme='Verificar se ainda existe')])
+        self.assertEqual([r.get('n') for r in rows], [2, 1])
+        self.assertEqual((rows[0]['tasks'], rows[0]['raw'], rows[0]['ts']), (['exists'], ['Verificar se ainda existe'], '2026-02-01'))
+
+    def test_a_doubt_takes_the_nap_site_by_element_or_code(self):
+        rows = self.build([site('OPC-AAA-00001', 40, -8, 'node/1'), site('OPC-AAA-00002', 41, -8, code='AAA-00002')], [
+            node(1, 40, -8, amenity='charging_station', fixme='x'), node(2, 41, -8, amenity='charging_station', ref='AAA-00002', fixme='x'),
+            node(3, 42, -8, amenity='charging_station', ref='AAA-00002', fixme='x')])
+        self.assertEqual([r.get('nap') for r in rows], ['OPC-AAA-00001', 'OPC-AAA-00002', None])
+
+    def test_in_the_nap_but_still_being_built_on_osm(self):
+        rows = self.build([site('OPC-AAA-00001', 40, -8, 'node/1')], [node(1, 40, -8, construction__amenity='charging_station'),
+                                                                     node(2, 40.5, -8, disused__amenity='charging_station')])
+        self.assertEqual([(r['life'], r['nap']) for r in rows], [('works', 'OPC-AAA-00001')])
+
+    def test_a_planned_site_takes_the_doubts_of_its_stalls_once(self):
+        p = {'id': 'OSM-w9', 'osm': {'element': 'way/9', 'stalls': ['node/1']}, 'lifecycle': 'construction', 'codes': [], 'name': None,
+             'operator': 'unknown', 'city': 'Coimbra', 'lat': 40, 'lon': -8, 'npts': 1, 'kw': None, 'connectors': []}
+        rows = self.build([site('A', 40, -8)], [node(1, 40, -8, construction__man_made='charge_point', fixme='Verificar obras')], [p])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]['tasks'], rows[0]['life'], rows[0].get('op')), (['works'], 'works', None))
+
+    def test_leads_only_when_allowed_and_next_to_works_they_say_so(self):
+        f = {'id': 'ab', 'geometry': {'type': 'Point', 'coordinates': [-8, 40.0001]}, 'properties': {'name': 'Possível novo posto'}}
+        dump = [node(1, 40, -8, construction__amenity='charging_station')]
+        sites = [site('OPC-AAA-00001', 40, -8, 'node/1')]
+        self.assertEqual([r['src'] for r in self.build(sites, dump)], ['osm'])
+        got = self.build(sites, dump, features=[f])[1]
+        self.assertEqual((got['id'], got['by'], got['byM'], got['raw']), ('UMAP-ab', 'OSM-n1', 11, ['Possível novo posto']))
+
+
+class OsmCopy(unittest.TestCase):
+    def test_only_what_the_page_lists_carries_its_edit_date(self):
+        tags = {'amenity': 'charging_station'}
+        out = osm_pt.export_elements({'node/1': {'v': 1, 'lat': 1, 'lon': 1, 't': 'T', 'tags': tags},
+                                      'node/2': {'v': 1, 'lat': 1, 'lon': 1, 't': 'T', 'tags': {**tags, 'fixme': 'x'}}})
+        self.assertEqual([e.get('timestamp') for e in out], [None, 'T'])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -14,7 +14,7 @@ The site has no analytics (by design), so the shares and devices are assumptions
 
 ## 2. Navigation
 
-- **Four destinations, always one tap away.** Desktop: the nav in the top bar. Phones: a **bottom tab bar** (Procurar, Rede, Explorar, Operadores) in thumb reach, with the current page marked. There is no hamburger menu.
+- **Five destinations, always one tap away.** Desktop: the nav in the top bar. Phones: a **bottom tab bar** (Procurar, Confirmar, Rede, Explorar, Operadores) in thumb reach, with the current page marked. There is no hamburger menu.
 - **Language is always visible:** the `PT`/`EN` buttons stay in the top bar (a Brand rule, `Brand/DESIGN.md`).
 - **One settings entry point:** the gear icon opens theme and vision. These are set once, so they don't get space in the bar.
 - **Links and URLs keep state:** `?q=`, `?posto=`, `?local=`, and Explorar's filters in the hash. A shared link opens on the same thing.
@@ -80,6 +80,10 @@ Rede has no filters (its row of buttons jumps between sections), so there is no 
 ### F9. Operator: my anomalies this week
 
 **Operadores** tab → pick the operator. **2 taps.**
+
+### F11. Check a charger on the way (Por confirmar)
+
+The **map is the entry**, not the list: the question is "what is near where I'm going?". Tap a mark → its card, with the questions to answer and **Como chegar** first; then, under "Já lá foste?", where to answer. **2 taps.** On desktop the list is beside the map and holds what the map shows; **Mapa | Lista**, always in view above them, gives each the whole width. The three kinds have a colour **and** a shape each (`--k-*` in `confirmar.css`), checked for contrast and colour blindness in both themes.
 
 ### F10. Change language, theme or vision
 

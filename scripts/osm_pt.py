@@ -78,6 +78,14 @@ CHARGER_TAGS = {
 }
 
 
+# O que a página "Por confirmar" mostra com a data da última edição (to_confirm.py).
+WATCHED = ('construction:', 'planned:', 'proposed:', 'disused:')
+
+
+def watched(tags):
+    return 'fixme' in tags or any(k.startswith(WATCHED) for k in tags)
+
+
 def is_charger(tags):
     return any(tags.get(k) == v for k, v in CHARGER_TAGS.items())
 
@@ -207,14 +215,16 @@ def bootstrap(pbf, outline):
             if not o.location.valid() or not outline.contains(o.location.lon, o.location.lat):
                 continue
             elements[f'node/{o.id}'] = {'v': o.version, 'lat': o.location.lat,
-                                        'lon': o.location.lon, 'tags': tags}
+                                        'lon': o.location.lon, 'tags': tags,
+                                        't': o.timestamp.strftime('%Y-%m-%dT%H:%M:%SZ')}
             kept['nodes'] += 1
         elif o.is_way():
             nodes = [nr.ref for nr in o.nodes]
             coords = [(nr.location.lon, nr.location.lat) for nr in o.nodes if nr.location.valid()]
             if not any(outline.contains(lon, lat) for lon, lat in coords):
                 continue
-            elements[f'way/{o.id}'] = {'v': o.version, 'nodes': nodes, 'tags': tags}
+            elements[f'way/{o.id}'] = {'v': o.version, 'nodes': nodes, 'tags': tags,
+                                       't': o.timestamp.strftime('%Y-%m-%dT%H:%M:%SZ')}
             for nr in o.nodes:
                 if nr.location.valid():
                     elements.setdefault(f'node/{nr.ref}', {
@@ -448,6 +458,11 @@ def recheck_moved(elements, outline, moved):
     return deactivated
 
 
+def stamp(el, when):
+    if when:
+        el['t'] = when
+
+
 def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
     """Aplica um osmChange ao dicionário do estado (mutação atómica por diff).
 
@@ -460,8 +475,11 @@ def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
     node_ops = []
     way_ops = []
     moved = set()
+    stamps = {}   # 'node/1', versão -> data da edição (os diffs antigos podem não a ter)
     for action, el in parse_change(raw):
         kind = el.tag
+        if el.get('timestamp'):
+            stamps[f"{kind}/{el.get('id')}", int(el.get('version') or 0)] = el.get('timestamp')
         if kind == 'node':
             nid = int(el.get('id'))
             version = int(el.get('version') or 0)
@@ -599,6 +617,7 @@ def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
         if is_charger(tags):
             if outline.contains(lon, lat):
                 elements[key] = {'v': version, 'lat': lat, 'lon': lon, 'tags': tags}
+                stamp(elements[key], stamps.get((key, version)))
                 if old is not None:
                     moved.add(nid)
                 stats['kept'] += 1
@@ -656,6 +675,7 @@ def apply_change(elements, raw, outline, node_fetch=fetch_nodes):
         inside = any(outline.contains(lon, lat) for lon, lat, _ in resolved.values())
         if inside:
             elements[key] = {'v': version, 'nodes': nodes, 'tags': tags}
+            stamp(elements[key], stamps.get((key, version)))
             for n, (lon, lat, nv) in resolved.items():
                 # Nós obtidos da API ao vivo ficam com v=0: a API pode estar
                 # à frente da sequência de replicação e gravar a versão dela
@@ -711,7 +731,8 @@ def export_elements(elements):
     As ways inativas (saíram de PT por movimento de nós) ficam no estado mas não
     saem, e os nós que só elas referenciam também não. Sem `version`: nenhum
     consumidor a lê, e omiti-la evita que edições sem efeito em nós de geometria
-    mudem o hash do export."""
+    mudem o hash do export. Com `timestamp` só os elementos que a página "Por
+    confirmar" lista (watched), pela mesma razão."""
     active_refs = set()
     for key, el in elements.items():
         if key.startswith('way/') and not el.get('inactive'):
@@ -730,6 +751,8 @@ def export_elements(elements):
             item['nodes'] = el['nodes']
         if 'tags' in el:
             item['tags'] = el['tags']
+            if el.get('t') and watched(el['tags']):
+                item['timestamp'] = el['t']
         out.append(item)
     out.sort(key=lambda e: (e['type'], e['id']))
     return out

@@ -23,10 +23,10 @@ import dashboard_payload
 import site_data
 
 SRC = 'assets/site'
-PAGES = ('index.html', 'rede.html', 'explorar.html', 'operadores.html', 'grupo.html', 'estados.html')
+PAGES = ('index.html', 'rede.html', 'explorar.html', 'operadores.html', 'grupo.html', 'estados.html', 'confirmar.html')
 # Copied as they are, from assets/site/ (or from brand/, see source()). privacidade/404/icons
 # live in assets/ and keep their names.
-STATIC = ('app.css', 'boot.js', 'common.js', 'find.js', 'posto.js', 'local.js', 'uso.js', 'energia.js', 'paragens.js', 'rede.js', 'operadores.js', 'estados.js',
+STATIC = ('app.css', 'boot.js', 'common.js', 'find.js', 'posto.js', 'local.js', 'uso.js', 'energia.js', 'paragens.js', 'rede.js', 'operadores.js', 'estados.js', 'confirmar.js', 'confirmar.css',
           'explorar.js', 'explorar.css', 'grupo.js', 'grupo.css',
           # "Mapa detalhado" (mapa.mjs, loaded on demand) and the libraries it
           # imports, as published on npm; validate_site.VENDOR pins their sha256.
@@ -53,6 +53,10 @@ HISTORY = 'history.json'
 # state: scripts/explore_years.py reads it, adds the days it lacks and rewrites it
 # in place, so the build never touches it (and must never replace it with an empty one).
 YEARS = 'years.json'
+# "Por confirmar" (scripts/to_confirm.py). Optional the same way.
+CONFIRM_SRC = 'data/to_confirm.json'
+CONFIRM = 'confirmar.json'
+CONFIRM_EMPTY = {'generated': None, 'groups': {}, 'umap': False, 'rows': []}
 HISTORY_EMPTY = {'generated': None, 'ops': [], 'pw': [], 'regions': [],
                  'daily': {'days': [], 'combos': [], 'n': [], 'down': [], 'unk': [], 'kw': []},
                  'hourly': {'start': None, 'hours': 0, 'sample_min': 15, 'samples': [], 'combos': [],
@@ -65,15 +69,16 @@ def source(rel):
     return os.path.join(brand_kit.DIR if rel in brand_kit.FILES else SRC, rel)
 
 
-def write_history(outdir):
-    dst = os.path.join(outdir, 'data', HISTORY)
+def write_optional(outdir, src, name, empty):
+    """This run's `src`, else the committed file, else `empty`."""
+    dst = os.path.join(outdir, 'data', name)
     try:
-        with open(HISTORY_SRC, encoding='utf-8') as fh:
+        with open(src, encoding='utf-8') as fh:
             hist = json.load(fh)
     except (OSError, ValueError):
         if os.path.exists(dst):
             return
-        hist = HISTORY_EMPTY
+        hist = empty
     with open(dst, 'w', encoding='utf-8') as fh:
         json.dump(hist, fh, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
 
@@ -287,7 +292,8 @@ def social_tags(tmpl, page=''):
 def render(data, outdir='site', archive_url=None):
     sizes = site_data.write(data, outdir)
     write_opc_json(outdir)
-    write_history(outdir)
+    write_optional(outdir, HISTORY_SRC, HISTORY, HISTORY_EMPTY)
+    write_optional(outdir, CONFIRM_SRC, CONFIRM, CONFIRM_EMPTY)
     for src, name in DATA_COPY.items():
         shutil.copyfile(os.path.join('assets', src), os.path.join(outdir, 'data', name))
     for rel in STATIC:
@@ -342,7 +348,7 @@ def render(data, outdir='site', archive_url=None):
             tmpl = social_tags(tmpl, page)
         else:
             tmpl = re.sub(
-                r'((?:href|src)=")(app\.css|vizinho\.css|boot\.js|common\.js|install\.js|vizinho\.js|favicon\.\w+|apple-touch-icon\.png|icon-192\.png|site\.webmanifest|fonts/[^"]+|(?:index|rede|explorar|operadores|grupo|estados|privacidade)\.html)(")',
+                r'((?:href|src)=")(app\.css|vizinho\.css|boot\.js|common\.js|install\.js|vizinho\.js|favicon\.\w+|apple-touch-icon\.png|icon-192\.png|site\.webmanifest|fonts/[^"]+|(?:index|rede|explorar|operadores|grupo|estados|confirmar|privacidade)\.html)(")',
                 r'\1/\2\3', tmpl)
         left = re.findall(r'<!--(?:PANEL:\w+|SNAPSHOT|CHROME:\w+|GROUP:\w+)-->', tmpl)
         if left:

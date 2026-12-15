@@ -73,8 +73,8 @@ env:
   # kill switch ser imediato e sem merge.
   OSM_SOURCE: ${{ vars.OSM_SOURCE }}
   SITE_FILES: >-
-    index.html rede.html explorar.html operadores.html grupo.html estados.html privacidade.html 404.html
-    app.css vizinho.css boot.js common.js install.js vizinho.js group.json find.js posto.js local.js uso.js energia.js paragens.js rede.js operadores.js estados.js explorar.js explorar.css grupo.js grupo.css
+    index.html rede.html explorar.html operadores.html grupo.html estados.html confirmar.html privacidade.html 404.html
+    app.css vizinho.css boot.js common.js install.js vizinho.js group.json find.js posto.js local.js uso.js energia.js paragens.js rede.js operadores.js estados.js confirmar.js confirmar.css explorar.js explorar.css grupo.js grupo.css
     grupo/carro.svg grupo/ohmigo.svg grupo/voltaria.svg grupo/ceme.svg grupo/nap.svg grupo/oop.svg grupo/pano.svg grupo/ampere.svg
     fonts/nunito-latin.woff2 fonts/OFL-Nunito.txt
     mapa.mjs vendor/maplibre/maplibre-gl.mjs vendor/maplibre/maplibre-gl-worker.mjs
@@ -83,7 +83,7 @@ env:
     vendor/basemaps/basemaps.mjs vendor/basemaps/LICENSE.txt
     favicon.svg favicon.ico apple-touch-icon.png icon-192.png icon-512.png icon-maskable-512.png og.png llms.txt site.webmanifest
     data/stats.json data/panels.json data/sites.json data/points.json
-    data/outline.json data/opc.json data/basemap.json data/history.json data/years.json
+    data/outline.json data/opc.json data/basemap.json data/history.json data/years.json data/confirmar.json
 
 # Um grupo por modo: o GitHub guarda no máximo uma corrida pendente por grupo
 # e uma nova cancela a pendente, por isso, com um grupo só, uma corrida de
@@ -517,6 +517,12 @@ jobs:
       # https://proximacentauri.ocarroeletrico.com/chargers.json.
       - name: Build network model (ohmigo dataset)
         run: python scripts/ohmigo_dataset.py data data/ohmigo_chargers.json
+      # A página "Por confirmar": dúvidas e obras do OSM. As pistas do umap "Caça
+      # aos Postos" só entram com a variável CACA_PUBLISH=1 (falta o sim do autor).
+      - name: Chargers to check
+        env:
+          CACA_PUBLISH: ${{ vars.CACA_PUBLISH }}
+        run: python scripts/to_confirm.py
       # A tensão DC que o NAP declara vs o equipamento instalado (errors.md
       # item 14): a tensão da tomada no OSM e a nominal do carregador mapeado
       # lá, segundo o catálogo de modelos (passo "Charger model catalogue").
@@ -633,7 +639,7 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/network"
           mkdir -p "$out/data" "$out/ohmigo"
-          for n in stats panels sites points outline history years opc; do
+          for n in stats panels sites points outline history years opc confirmar; do
             cp -- "site/data/$n.json" "$out/data/$n.json"
           done
           cp -- data/ohmigo_chargers.json "$out/ohmigo/chargers.json"
@@ -831,6 +837,10 @@ jobs:
           page = json.loads(sites_raw, parse_constant=no_nan)
           for s in page['sites']:
               s.pop('status', None)  # estado ao vivo: muda em cada corrida
+          # Uma dúvida nova no OSM pode só mudar a página "Por confirmar".
+          confirm = os.path.join(artifact, 'data', 'confirmar.json')
+          if os.path.isfile(confirm) and not os.path.islink(confirm):
+              page['confirmar'] = json.load(open(confirm), parse_constant=no_nan)['rows']
           site = 'sha256:' + hashlib.sha256(
               json.dumps(page, sort_keys=True, separators=(',', ':')).encode()
           ).hexdigest()

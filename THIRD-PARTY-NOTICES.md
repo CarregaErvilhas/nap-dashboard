@@ -54,7 +54,7 @@ Consequence to be aware of: if the fetch stops working, errors.md simply has no 
 
 ## ODbL share-alike — how to get the OSM-derived database
 
-`data/osm_umap.csv` / `data/osm_caca.csv` (`scripts/osm_umap.py` output, gitignored), the per-site OSM fields published in `site/data/sites.json` and `site/data/points.json`, and the per-site `osm` blocks of the ohmigo dataset (`scripts/ohmigo_dataset.py`, published at `/ohmigo/chargers.json`; the ohmigo server credits OpenStreetMap whenever it shows them) are derived from OSM data and fall under ODbL. The `osm` blocks are themselves the OSM-derived database, published openly in that file. To comply:
+`data/osm_umap.csv` / `data/osm_caca.csv` (`scripts/osm_umap.py` output, gitignored), the per-site OSM fields published in `site/data/sites.json` and `site/data/points.json`, the "Por confirmar" page's `site/data/confirmar.json` (`scripts/to_confirm.py`), and the per-site `osm` blocks of the ohmigo dataset (`scripts/ohmigo_dataset.py`, published at `/ohmigo/chargers.json`; the ohmigo server credits OpenStreetMap whenever it shows them) are derived from OSM data and fall under ODbL. The `osm` blocks are themselves the OSM-derived database, published openly in that file. To comply:
 
 1. Regenerate them yourself: `bash scripts/fetch_data.sh` (needs the static CSVs) then `python scripts/osm_umap.py` — method + origin URLs are in the script header and `references/data-sources.md`.
 2. Or ask us for a copy of the exact CSVs behind the published dashboard (`info@ocarroeletrico.com`): we provide them under ODbL 1.0 on request to anyone who received/viewed the site, per ODbL §4.
