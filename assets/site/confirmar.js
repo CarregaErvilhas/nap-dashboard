@@ -439,7 +439,7 @@
     // between the list and the sheet.
     clearTimeout(rt); rt = setTimeout(function () { if (moved || small !== phone()) { small = phone(); render(); } }, 160);
   }).observe($('mapbox'));
-  new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-vision'] });
+  new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-vision', 'lang'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
   N.load('outline').then(function (o) { outline = o.outline; draw(); }).catch(function () {});
   N.load('basemap').then(function (b) {
@@ -460,6 +460,7 @@
     // Without edit dates (an OSM copy from before them) there is no order by date.
     if (!rows.some(function (r) { return r.ts; })) ['old', 'new'].forEach(function (v) { offer(v, false); });
     distances(); words(); apply();
+    $('mDetail').disabled = false;   // not before: it takes the marks from the rows
   }).catch(function () { failed = true; $('mapNote').hidden = false; render(); });
   if (document.fonts) document.fonts.ready.then(draw);
 })();
