@@ -56,6 +56,10 @@ class Leads(unittest.TestCase):
                          {'found': 'works', 'seen': '2026-09-13'})
         self.assertEqual(lead('Verificar se há alguma obra, nada no local em 2026-07-06'), {'found': 'empty', 'seen': '2026-07-06'})
 
+    def test_two_visits_the_last_one_counts(self):
+        self.assertEqual(lead('Nada no local em 2026-07-01, obras no local em 2026-09-02'), {'found': 'works', 'seen': '2026-09-02'})
+        self.assertEqual(lead('Obras no local em 2026-07-01, nada no local em 2026-09-02, ver se há obras no local'), {'found': 'empty', 'seen': '2026-09-02'})
+
 
 class Tasks(unittest.TestCase):
     def test_one_text_several_questions(self):

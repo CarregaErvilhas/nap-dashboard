@@ -108,7 +108,14 @@ PLACES = {'aldi': 'Aldi', 'galp': 'Galp', 'prio': 'Prio', 'bomba': 'Bomba de com
 BESIDE = re.compile(r',?\s*(?:além|sem ser)\s+(?:d?os?)\s+(.+?)(?=,\s|$)', re.I)
 EMPTY = re.compile(r'nada no local', re.I)
 WORKS = re.compile(r'\bobras\s+no\s+local|escava|em constru', re.I)
-CHECK_WORKS = re.compile(r'se há alguma obra', re.I)
+CHECK_WORKS = re.compile(r'se h[áa] (?:algumas? )?obras?(?: no local)?', re.I)   # to look for, not seen
+
+
+def found_of(text):
+    """What the last visit found, as date_of() takes the last date."""
+    text = CHECK_WORKS.sub('', text)
+    seen = [(m.start(), v) for v, rx in (('empty', EMPTY), ('works', WORKS)) for m in rx.finditer(text)]
+    return max(seen)[1] if seen else None
 
 
 def lead_of(text):
@@ -123,7 +130,6 @@ def lead_of(text):
     """
     text = ' '.join((text or '').split())
     seen, _ = date_of(text)
-    found = 'empty' if EMPTY.search(text) else 'works' if WORKS.search(text) and not CHECK_WORKS.search(text) else None
     # What was seen goes; what stays is the lead itself.
     body = re.split(r',\s*(?:,\s*)?(?=nada no local|verificado em|em \d{4}-)', text, flags=re.I)[0]
     beside = BESIDE.search(body)
@@ -134,7 +140,7 @@ def lead_of(text):
     if place:
         place = PLACES.get(place.lower(), place[:1].upper() + place[1:])
     return {
-        'found': found, 'seen': seen,
+        'found': found_of(text), 'seen': seen,
         'speed': 'fast' if re.search(r'r[áa]pid', body, re.I) else 'slow' if re.search(r'lent', body, re.I) else None,
         'kind': 'tesla' if re.search(r'tesla|supercharger', body, re.I) else None,
         'place': place,

@@ -199,14 +199,15 @@
   }
   function render() {
     listed = moved ? result.filter(inView) : result;
-    var n = listed.length, ul = $('sites'), f = document.activeElement, had = f && f.closest && f.closest('.site') && f.closest('.site').getAttribute('data-id');
+    var n = listed.length, none = !n && rows.length > 0, ul = $('sites'), f = document.activeElement, had = f && f.closest && f.closest('.site') && f.closest('.site').getAttribute('data-id');
     if (failed) $('mapNote').textContent = t('fail');   // phones open on the map, without the list
     $('resH').textContent = failed ? t('fail') : (n === 1 ? t('n1') : t('nN', { n: nf(n) })) + (moved ? t('inView') : '');
     // The one picked on the map goes to the top of the list.
     var i = listed.findIndex(function (r) { return r.id === pin; });
     if (i > 0) listed = [listed[i]].concat(listed.slice(0, i), listed.slice(i + 1));
-    N.add(N.clear(ul), n || failed ? listed.slice(0, shown).map(function (r) { return card(r, 'd'); }) : el('li', { class: 'empty' }, t('none')));
+    N.add(N.clear(ul), !none ? listed.slice(0, shown).map(function (r) { return card(r, 'd'); }) : el('li', { class: 'empty' }, t('none')));
     $('more').hidden = shown >= n;
+    $('mapNone').hidden = !none; $('mapNone').textContent = none ? t('none') : '';   // phones do not see the list from here
     var o = openId && byId[openId], sh = $('sheet');
     sh.hidden = !(o && phone() && document.body.getAttribute('data-view') === 'map');
     N.clear(sh); if (!sh.hidden) sh.appendChild(el('ul', { class: 'sites' }, card(o, 's')));
