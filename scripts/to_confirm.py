@@ -21,7 +21,6 @@ which build_site.py copies to site/data/confirmar.json. Shape: docs/pipeline.md.
 
     venv/bin/python scripts/to_confirm.py
 """
-import glob
 import json
 import math
 import os
@@ -32,7 +31,9 @@ from datetime import date
 
 MODEL = 'data/ohmigo_chargers.json'
 DUMP = 'data/umap_cache/todos.json'
-LAYERS = 'data/umap_cache/datalayer_1386222_*.json'
+CACHE = 'data/umap_cache'   # osm_umap.py: map_<map>.json and datalayer_<map>_<layer>.json
+CACA_MAP = 1386222
+PUBLISHED = 'site/data/confirmar.json'
 OUT = 'data/to_confirm.json'
 CLUSTER_M = 40    # doubts this close, of one operator, are one site
 MATCH_M = 1000    # past this, a shared code is a wrong `ref`
@@ -334,12 +335,28 @@ def build(model, dump, features=()):
     return {'generated': model.get('generatedAt'), 'groups': GROUP, 'rows': rows}
 
 
-def umap_features():
+def umap_features(cache=CACHE):
+    """The features of the layers the map has now (the cache also keeps the files of
+    layers he took out), or None when umap was down and there is no copy of them."""
     out = []
-    for path in sorted(glob.glob(LAYERS)):
-        with open(path, encoding='utf-8') as fh:
-            out += json.load(fh).get('features') or []
+    try:
+        with open(f'{cache}/map_{CACA_MAP}.json', encoding='utf-8') as fh:
+            layers = json.load(fh)['properties']['datalayers']
+        for layer in layers:
+            with open(f"{cache}/datalayer_{CACA_MAP}_{layer['id']}.json", encoding='utf-8') as fh:
+                out += json.load(fh).get('features') or []
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print(f'aviso: sem as pistas do umap nesta corrida ({e!r}): ficam as do site', file=sys.stderr)
+        return None
     return out
+
+
+def published_leads(path=PUBLISHED):
+    try:
+        with open(path, encoding='utf-8') as fh:
+            return [r for r in json.load(fh)['rows'] if r['src'] == 'umap']
+    except (OSError, ValueError, KeyError):
+        return []
 
 
 def main():
@@ -352,7 +369,10 @@ def main():
         model = json.load(fh)
     with open(DUMP, encoding='utf-8') as fh:
         dump = json.load(fh)['elements']
-    data = build(model, dump, umap_features())
+    features = umap_features()
+    data = build(model, dump, features or ())
+    if features is None:
+        data['rows'] += published_leads()
     with open(OUT + '.tmp', 'w', encoding='utf-8') as fh:
         json.dump(data, fh, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     os.replace(OUT + '.tmp', OUT)

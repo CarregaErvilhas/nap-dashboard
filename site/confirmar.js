@@ -369,14 +369,18 @@
     var b = $('mDetail'), note = $('mapNote'), quiet = function () { note.hidden = !failed; if (failed) note.textContent = t('fail'); };
     if (!on) { if (gl) gl.remove(); gl = null; b.setAttribute('aria-pressed', 'false'); $('mapgl').hidden = true; cv.hidden = false; quiet(); square(); draw(); return; }
     b.disabled = true; note.hidden = false; note.textContent = t('glLoad'); rows.forEach(glKey);
+    var was = view, lang = N.lang(), dark = isDark();
     import('./mapa.mjs').then(function (m) {
       $('mapgl').hidden = false; cv.hidden = true;
-      return m.open({ box: $('mapgl'), bounds: at ? undefined : [[view[0], view[1]], [view[2], view[3]]], center: at && [at.lon, at.lat], zoom: at && 17, lang: N.lang(), dark: isDark(), sites: result.map(glSite), groups: [], statusOf: function (s) { return s.k; },
+      return m.open({ box: $('mapgl'), bounds: at ? undefined : [[view[0], view[1]], [view[2], view[3]]], center: at && [at.lon, at.lat], zoom: at && 17, lang: lang, dark: dark, sites: result.map(glSite), groups: [], statusOf: function (s) { return s.k; },
         statuses: Object.keys(glKeys), selected: openId, here: here, ink: colors().ink, locIcon: function () {}, onPickLoc: function () {}, powerInfo: function () {},
         icon: function (k, px) { var c = document.createElement('canvas'); c.width = c.height = px; var g = c.getContext('2d'); paint(g, glKeys[k], px / 2, px / 2, px * .84, colors()); return g.getImageData(0, 0, px, px); },
         onPick: function (id) { if (byId[id]) pick(byId[id]); },
         onMove: function (v) { view = v; go(); } });
-    }).then(function (map) { gl = map; b.setAttribute('aria-pressed', 'true'); quiet(); glSync(); })
+    }).then(function (map) { gl = map; b.setAttribute('aria-pressed', 'true'); quiet(); glSync();
+      // What changed while it loaded: where to look, the language, the theme.
+      if (view !== was) glFit();
+      if (lang !== N.lang() || dark !== isDark()) repaint(); })
       .catch(function () { $('mapgl').hidden = true; cv.hidden = false; gl = null; note.textContent = t('glFail'); draw(); })
       .then(function () { b.disabled = false; });
   }

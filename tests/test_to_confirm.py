@@ -2,8 +2,10 @@
 livre das duas fontes, com notas reais, e como os elementos do OSM viram postos.
 Corre com `venv/bin/python -m unittest discover -s tests`.
 """
+import json
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
@@ -136,6 +138,22 @@ class Rows(unittest.TestCase):
         self.assertEqual(self.build(sites, dump, [self.PLANNED]), [])
         got, = self.build(sites, dump, [self.PLANNED], [f])   # the site being built is not a row, but the lead knows it
         self.assertEqual((got['id'], got['by'], got['byM'], got['raw']), ('UMAP-ab', 'way/9', 11, ['Possível novo posto']))
+
+
+class Layers(unittest.TestCase):
+    def test_only_the_layers_the_map_has_now(self):
+        def put(name, data):
+            with open(os.path.join(d, name), 'w', encoding='utf-8') as fh:
+                json.dump(data, fh)
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIsNone(tc.umap_features(d))
+            put('map_1386222.json', {'properties': {'datalayers': [{'id': 'new'}]}})
+            put('datalayer_1386222_old.json', {'features': [{'id': 'gone'}]})
+            self.assertIsNone(tc.umap_features(d))   # no copy of the one it has
+            put('datalayer_1386222_new.json', {'features': []})
+            self.assertEqual(tc.umap_features(d), [])   # emptied by its author: no leads
+            put('datalayer_1386222_new.json', {'features': [{'id': 'a'}]})
+            self.assertEqual(tc.umap_features(d), [{'id': 'a'}])
 
 
 class OsmCopy(unittest.TestCase):
