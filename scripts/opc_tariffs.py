@@ -135,7 +135,7 @@ def regime(has_ceme, plans):
     mobie_sem_tarifa: aceita CEME mas não está no ficheiro (o ohmigo usa então
       as taxas do feed dinâmico do NAP);
     sem_ceme: fora da MOBI.E (Continente, Tesla...), paga-se ao operador.
-    Quem decide é o brands_accepted do NAP, não o join (ver AGENTS.md)."""
+    Quem decide é o brands_accepted do NAP, não o join (ver references/gotchas.md)."""
     if not has_ceme:
         return 'sem_ceme'
     return 'mobie' if plans else 'mobie_sem_tarifa'
