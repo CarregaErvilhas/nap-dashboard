@@ -12,7 +12,7 @@
     cfQ: 'Localidade, operador ou código', cfNear: 'Perto de mim', cfKinds: 'O que mostrar', cfMapH: 'Mapa dos postos por confirmar',
     cfMain: 'Continente', cfAzores: 'Açores', cfIn: 'Aproximar', cfOut: 'Afastar', cfDetail: 'Mapa detalhado', cfMapDesc: 'A lista tem os mesmos postos e a mesma informação.',
     cfSort: 'Ordem', cfSortFirst: 'Os mais duvidosos', cfSortOld: 'Há mais tempo sem edição', cfSortNew: 'Mais recentes', cfSortNear: 'Mais perto', cfMore: 'Mostrar mais',
-    doubt: 'Dúvidas', works: 'Em construção', lead: 'Possíveis novos', lgDoubt: 'Dúvida', lgWorks: 'Em construção', lgBoth: 'Em construção, com dúvida', lgLead: 'Possível novo', lgEmpty: 'Nada no local, na última visita',
+    doubt: 'Dúvidas', lead: 'Possíveis novos', lgDoubt: 'Dúvida', lgLead: 'Possível novo', lgEmpty: 'Nada no local, na última visita',
     g_exists: 'Existe mesmo?', g_place: 'Local exato', g_pay: 'Pagar e ativar', g_tech: 'Ficha técnica', g_access: 'Acesso e operador', unseen: 'Esconder onde não havia nada',
     n1: '1 posto', nN: '{n} postos', inView: ' nesta zona', none: 'Nada por confirmar aqui. Afasta o mapa ou limpa a pesquisa.', fail: 'Não foi possível carregar os postos. Verifica a ligação e recarrega a página.',
     cfView: 'Vista', toList: 'Lista', toMap: 'Mapa', upTo: 'até', km: '{d} km',
@@ -20,14 +20,13 @@
     q_card: 'Aceita cartão bancário?', q_mobie: 'Aceita cartões MOBI.E?', q_terminal: 'O terminal de pagamento funciona?', q_qr: 'Ativa-se por código QR?', q_start: 'Como se ativa?', q_price: 'Qual é o preço?',
     q_sockets: 'Que tomadas tem, e quantas?', q_power: 'Qual é a potência?', q_current: 'Qual é a corrente máxima?', q_voltage: 'Qual é a tensão máxima?', q_model: 'Qual é a marca e o modelo?',
     q_operator: 'Quem é o operador?', q_access: 'O acesso é público?', q_hours: 'Qual é o horário?', q_code: 'Qual é o código do posto?', q_parking: 'O estacionamento é pago?', q_details: 'Faltam detalhes.',
-    qOpen: 'Ainda está em obra ou já abriu?', qOpenNap: 'O NAP já o publica. Já abriu?', qPlanned: 'Está planeado. Já há obras?',
     qLead: 'Há aqui posto ou obras?', qEmpty: 'Nada no local a {d}. Já há alguma coisa?', qWorks: 'Havia obras a {d}. Já abriu?', qWorksNd: 'Há obras. Já abriu?',
-    tPost: 'Posto {op}', tWorks: 'Posto em construção', tNoOp: 'Posto sem operador conhecido', tLead: 'Possível posto novo', tFast: 'Possível posto rápido', tSlow: 'Possível posto lento', tTesla: 'Possível Supercharger da Tesla',
-    disused: 'Desativado no OSM', edited: 'Última edição no OSM: {d}', fromMap: 'Do mapa Caça aos Postos',
-    go: 'Como chegar', onMap: 'Ver no mapa', seeOsm: 'Ver no OpenStreetMap', dCode: 'Código', dSockets: 'Tomadas', dNap: 'No NAP', yes: 'Sim, já publicado', no: 'Não', dBeside: 'Sem ser', dCoord: 'Coordenadas', dRaw: 'Nota original',
-    byNap: 'Há um posto do NAP a {m} m ({id}): vê se não é o mesmo.', byWorks: 'O OSM tem um posto em construção a {m} m: pode ser este.', seeIt: 'Ver esse posto',
-    been: 'Já lá foste?', beenOsm: 'Quando o OSM for corrigido, o posto sai desta lista.', beenMap: 'Conta no grupo: é lá que o mapa do Alexandre se atualiza.',
-    photo: 'Enviar foto no olh\'o\'posto', fix: 'Corrigir no OSM', note: 'Deixar nota no OSM', telegram: 'Contar no Telegram',
+    tPost: 'Posto {op}', tNoOp: 'Posto sem operador conhecido', tLead: 'Possível posto novo', tFast: 'Possível posto rápido', tSlow: 'Possível posto lento', tTesla: 'Possível Supercharger da Tesla',
+    works: 'Em construção no OSM', planned: 'Planeado no OSM', disused: 'Desativado no OSM', edited: 'Última edição no OSM: {d}', fromMap: 'Do mapa Caça aos Postos',
+    go: 'Como chegar', onMap: 'Ver no mapa', street: 'Mapa detalhado', dCode: 'Código', dSockets: 'Tomadas', dNap: 'No NAP', yes: 'Sim, já publicado', no: 'Não', dBeside: 'Sem ser', dCoord: 'Coordenadas', dRaw: 'Nota original',
+    byNap: 'Há um posto do NAP a {m} m ({id}): vê se não é o mesmo.', byWorks: 'O OSM tem um posto em construção a {m} m: pode ser este.',
+    been: 'Já lá foste?', beenOsm: 'Quando a dúvida for resolvida no OSM, o posto sai desta lista.', beenMap: 'Conta no grupo, para o mapa se atualizar.', noPage: 'Se lá houver posto ou obras, envia uma foto: cria a página dele no olh\'o\'posto.',
+    comment: 'Comentar no olh\'o\'posto', photo: 'Enviar foto', osm: 'Ver/editar no OSM', telegram: 'Contar no Telegram',
     geoNo: 'Não foi possível saber onde estás. Escreve uma localidade.', glLoad: 'A carregar as ruas…', glFail: 'Não foi possível carregar o mapa detalhado.',
     credit: 'Possíveis novos: {a}, de Alexandre Moleiro.', creditName: 'Caça aos Postos de Carregamento'
   }, {
@@ -37,7 +36,7 @@
     cfQ: 'Town, operator or code', cfNear: 'Near me', cfKinds: 'What to show', cfMapH: 'Map of unconfirmed chargers',
     cfMain: 'Mainland', cfAzores: 'Azores', cfIn: 'Zoom in', cfOut: 'Zoom out', cfDetail: 'Detailed map', cfMapDesc: 'The list has the same chargers and the same information.',
     cfSort: 'Order', cfSortFirst: 'Least certain first', cfSortOld: 'Longest without an edit', cfSortNew: 'Most recent', cfSortNear: 'Nearest', cfMore: 'Show more',
-    doubt: 'Open questions', works: 'Under construction', lead: 'Possible new chargers', lgDoubt: 'Open question', lgWorks: 'Under construction', lgBoth: 'Under construction, with an open question', lgLead: 'Possible new charger', lgEmpty: 'Nothing there on the last visit',
+    doubt: 'Open questions', lead: 'Possible new chargers', lgDoubt: 'Open question', lgLead: 'Possible new charger', lgEmpty: 'Nothing there on the last visit',
     g_exists: 'Is it there?', g_place: 'Exact location', g_pay: 'Paying and starting', g_tech: 'Specifications', g_access: 'Access and operator', unseen: 'Hide where nothing was found',
     n1: '1 charger', nN: '{n} chargers', inView: ' in this area', none: 'Nothing unconfirmed here. Zoom out or clear the search.', fail: 'The chargers could not be loaded. Check your connection and reload the page.',
     cfView: 'View', toList: 'List', toMap: 'Map', upTo: 'up to', km: '{d} km',
@@ -45,34 +44,33 @@
     q_card: 'Does it take bank cards?', q_mobie: 'Does it take MOBI.E cards?', q_terminal: 'Does the payment terminal work?', q_qr: 'Can you start it with a QR code?', q_start: 'How do you start it?', q_price: 'What is the price?',
     q_sockets: 'Which sockets, and how many?', q_power: 'What is its power?', q_current: 'What is its maximum current?', q_voltage: 'What is its maximum voltage?', q_model: 'What make and model is it?',
     q_operator: 'Who is the operator?', q_access: 'Is it open to the public?', q_hours: 'What are its hours?', q_code: 'What is its code?', q_parking: 'Is parking paid?', q_details: 'Details are missing.',
-    qOpen: 'Still being built, or open already?', qOpenNap: 'The NAP already lists it. Is it open?', qPlanned: 'It is planned. Has building work started?',
     qLead: 'Is there a charger here, or building work?', qEmpty: 'Nothing there on {d}. Anything now?', qWorks: 'There was building work on {d}. Is it open yet?', qWorksNd: 'It is being built. Is it open yet?',
-    tPost: '{op} charger', tWorks: 'Charger under construction', tNoOp: 'Charger with no known operator', tLead: 'Possible new charger', tFast: 'Possible fast charger', tSlow: 'Possible slow charger', tTesla: 'Possible Tesla Supercharger',
-    disused: 'Disused on OSM', edited: 'Last edited on OSM: {d}', fromMap: 'From the Caça aos Postos map',
-    go: 'Directions', onMap: 'Show on map', seeOsm: 'See on OpenStreetMap', dCode: 'Code', dSockets: 'Sockets', dNap: 'On the NAP', yes: 'Yes, already listed', no: 'No', dBeside: 'Other than', dCoord: 'Coordinates', dRaw: 'Original note',
-    byNap: 'There is a NAP charger {m} m away ({id}): check it is not the same one.', byWorks: 'OSM has a charger under construction {m} m away: it may be this one.', seeIt: 'See that charger',
-    been: 'Been there?', beenOsm: 'Once OSM is corrected, the charger leaves this list.', beenMap: 'Tell the group: that is how Alexandre’s map is updated.',
-    photo: 'Send a photo on olh\'o\'posto', fix: 'Correct it on OSM', note: 'Leave a note on OSM', telegram: 'Tell the Telegram group',
+    tPost: '{op} charger', tNoOp: 'Charger with no known operator', tLead: 'Possible new charger', tFast: 'Possible fast charger', tSlow: 'Possible slow charger', tTesla: 'Possible Tesla Supercharger',
+    works: 'Under construction on OSM', planned: 'Planned on OSM', disused: 'Disused on OSM', edited: 'Last edited on OSM: {d}', fromMap: 'From the Caça aos Postos map',
+    go: 'Directions', onMap: 'Show on map', street: 'Detailed map', dCode: 'Code', dSockets: 'Sockets', dNap: 'On the NAP', yes: 'Yes, already listed', no: 'No', dBeside: 'Other than', dCoord: 'Coordinates', dRaw: 'Original note',
+    byNap: 'There is a NAP charger {m} m away ({id}): check it is not the same one.', byWorks: 'OSM has a charger under construction {m} m away: it may be this one.',
+    been: 'Been there?', beenOsm: 'Once the question is settled on OSM, the charger leaves this list.', beenMap: 'Tell the group, so the map gets updated.', noPage: 'If there is a charger or building work there, send a photo: it creates its page on olh\'o\'posto.',
+    comment: 'Comment on olh\'o\'posto', photo: 'Send a photo', osm: 'View/edit on OSM', telegram: 'Tell the Telegram group',
     geoNo: 'We could not tell where you are. Type a town instead.', glLoad: 'Loading the streets…', glFail: 'The detailed map could not be loaded.',
     credit: 'Possible new chargers: {a}, by Alexandre Moleiro.', creditName: 'Caça aos Postos de Carregamento'
   });
 
   var $ = function (i) { return document.getElementById(i); };
-  var KINDS = ['doubt', 'works', 'lead'], GROUPS = ['exists', 'place', 'pay', 'tech', 'access'], CONN = { T2: 'Type2', CHADEMO: 'CHAdeMO' };
+  var KINDS = ['doubt', 'lead'], GROUPS = ['exists', 'place', 'pay', 'tech', 'access'], CONN = { T2: 'Type2', CHADEMO: 'CHAdeMO' };
   var VIEWS = { mainland: [-9.75, 36.85, -6.0, 42.25], madeira: [-17.4, 32.35, -16.15, 33.2], azores: [-31.5, 36.8, -24.8, 39.85] };
   var PAGE = 20, rows = [], byId = {}, result = [], listed = [], groupOf = {}, hasLeads = false, failed = false;
-  var F = { doubt: true, works: true, lead: true, group: null, unseen: false, q: '' };
+  var F = { doubt: true, lead: true, group: null, unseen: false, q: '' };
   var openId = null, pin = null, here = null, shown = PAGE, moved = false, view = VIEWS.mainland.slice();
   var norm = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
   var phone = function () { return !window.matchMedia('(min-width: 980px)').matches; };
   var day = function (iso) { return new Date(iso + 'T12:00:00').toLocaleDateString(N.lang() === 'pt' ? 'pt-PT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); };
 
   // ---- marks: 24x24 paths, the same on the map and in the page ----
-  var SHAPE = { doubt: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20Z', works: 'M12 .8L23.2 12L12 23.2L.8 12Z', lead: 'M7 2.500H17A4.500 4.500 0 0 1 21.500 7V17A4.500 4.500 0 0 1 17 21.500H7A4.500 4.500 0 0 1 2.500 17V7A4.500 4.500 0 0 1 7 2.500Z' };
-  var ASK = 'M9.300 9.400a2.800 2.800 0 1 1 4 2.550c-.9.450-1.300 1-1.300 1.900M12 16.900v.01', SIGN = { doubt: ASK, works: null, lead: 'M12 7.800v8.400M7.800 12h8.400', empty: 'M8 12h8' };
+  var SHAPE = { doubt: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20Z', lead: 'M7 2.500H17A4.500 4.500 0 0 1 21.500 7V17A4.500 4.500 0 0 1 17 21.500H7A4.500 4.500 0 0 1 2.500 17V7A4.500 4.500 0 0 1 7 2.500Z' };
+  var ASK = 'M9.300 9.400a2.800 2.800 0 1 1 4 2.550c-.9.450-1.300 1-1.300 1.900M12 16.900v.01', SIGN = { doubt: ASK, lead: 'M12 7.800v8.400M7.800 12h8.400', empty: 'M8 12h8' };
   function mark(r) {
-    var works = r.life === 'works' || r.life === 'planned', k = r.src === 'umap' ? 'lead' : works ? 'works' : 'doubt', empty = k === 'lead' && r.lead.found === 'empty';
-    return { k: k, empty: empty, sign: empty ? SIGN.empty : r.tasks ? ASK : SIGN[k] };
+    var k = r.lead ? 'lead' : 'doubt', empty = k === 'lead' && r.lead.found === 'empty';
+    return { k: k, empty: empty, sign: empty ? SIGN.empty : SIGN[k] };
   }
   function svg(m) {
     var S = 'http://www.w3.org/2000/svg', v = document.createElementNS(S, 'svg');
@@ -94,21 +92,18 @@
   }
   function colors() {
     var cs = getComputedStyle(document.documentElement), v = function (n) { return cs.getPropertyValue(n).trim(); };
-    return { doubt: v('--k-doubt'), works: v('--k-works'), lead: v('--k-lead'), on: v('--k-on'), land: v('--card'), line: v('--muted'), fg: v('--fg'), ink: v('--ink'), fam: getComputedStyle(document.body).fontFamily };
+    return { doubt: v('--k-doubt'), lead: v('--k-lead'), on: v('--k-on'), land: v('--card'), line: v('--muted'), fg: v('--fg'), ink: v('--ink'), fam: getComputedStyle(document.body).fontFamily };
   }
 
   // ---- words ----
   function title(r) {
     if (r.src === 'umap') return t(r.lead.kind === 'tesla' ? 'tTesla' : r.lead.speed === 'fast' ? 'tFast' : r.lead.speed === 'slow' ? 'tSlow' : 'tLead');
-    return r.name || (r.op ? t('tPost', { op: r.op }) : t(mark(r).k === 'works' ? 'tWorks' : 'tNoOp'));
+    return r.name || (r.op ? t('tPost', { op: r.op }) : t('tNoOp'));
   }
   function asks(r) {
     var L = r.lead;
     if (L) return [L.found === 'empty' ? t(L.seen ? 'qEmpty' : 'qLead', { d: L.seen && day(L.seen) }) : L.found === 'works' ? t(L.seen ? 'qWorks' : 'qWorksNd', { d: L.seen && day(L.seen) }) : t('qLead')];
-    var q = (r.tasks || []).map(function (k) { return t('q_' + k); });
-    if (r.life === 'works') q.unshift(t(r.nap ? 'qOpenNap' : 'qOpen'));
-    if (r.life === 'planned') q.unshift(t('qPlanned'));
-    return q;
+    return r.tasks.map(function (k) { return t('q_' + k); });
   }
   function where(r) { return [r.lead && r.lead.place, r.city, r.op].filter(Boolean).join(', '); }
   function age(r) { return r.lead ? t('fromMap') : r.ts ? t('edited', { d: day(r.ts) }) : null; }
@@ -123,14 +118,22 @@
         here ? el('span', { class: 'kw' }, t('km', { d: nf(r.km, r.km < 10 ? 1 : 0) })) : r.kw ? el('span', { class: 'kw' }, nf(r.kw, 1) + ' kW', el('small', null, t('upTo'))) : null,
         el('span', { class: 'where' }, where(r)),
         el('span', { class: 'ask' }, svg(mark(r)), el('span', null, asks(r).map(function (a, i) { return [i ? el('br') : null, a]; }))),
-        r.life === 'disused' ? el('span', { class: 'line' }, el('span', { class: 'tag' }, t('disused'))) : null,
+        r.life ? el('span', { class: 'line' }, el('span', { class: 'tag' }, t(r.life))) : null,
         el('span', { class: 'age' }, age(r))));
     if (open) li.appendChild(detail(r, id));
     return li;
   }
   function link(href, text, cls) { return el('a', { class: 'btn' + (cls || ''), href: href, target: '_blank', rel: 'noopener noreferrer' }, text); }
+  // olh'o'posto takes comments on the NAP's sites only, photos on any page it has, and
+  // makes a page for a new place with its first photo (we fill in the name and where).
+  function oop(r) {
+    var en = N.lang() === 'en', to = 'https://olhaoposto.ocarroeletrico.com' + (en ? '/en' : ''), enc = encodeURIComponent;
+    return [r.nap ? link(to + (en ? '/stations/' : '/postos/') + enc(r.oop) + '#comentarios', t('comment')) : null,
+      link(to + (r.oop ? (en ? '/upload' : '/enviar') + '?posto=' + enc(r.oop)
+        : (en ? '/stations/add' : '/postos/adicionar') + '?nome=' + enc([title(r), r.lead && r.lead.place, r.city].filter(Boolean).join(', ').slice(0, 120)) + '&lat=' + r.lat + '&lon=' + r.lon), t('photo'))];
+  }
   function detail(r, id) {
-    var ll = r.lat + ',' + r.lon, dl = el('dl'), other = r.by && byId[r.by], osm = r.el ? r.el.split('/') : null;
+    var ll = r.lat + ',' + r.lon, dl = el('dl'), osm = 'https://www.openstreetmap.org/';
     var add = function (k, v) { if (v) N.add(dl, [el('dt', null, t(k)), el('dd', null, v)]); };
     add('dCode', (r.codes || []).join(', '));
     add('dSockets', r.n ? nf(r.n) + (r.conns ? ' (' + r.conns.map(function (c) { return CONN[c] || c; }).join(', ') + ')' : '') : null);
@@ -141,26 +144,24 @@
       el('div', { class: 'actions actions-top' },
         link('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ll), t('go'), ' primary'),
         el('button', { class: 'btn', type: 'button', onclick: function () { onMap(r); } }, t('onMap')),
-        osm ? link('https://www.openstreetmap.org/' + r.el, t('seeOsm')) : null),
+        el('button', { class: 'btn', type: 'button', onclick: function () { onMap(r, true); } }, t('street'))),
       r.by ? el('p', { class: 'small' }, t(r.lead ? 'byWorks' : 'byNap', { m: nf(r.byM), id: r.by }), ' ',
-        other ? el('button', { class: 'linkbtn', type: 'button', onclick: function () { pick(other); } }, t('seeIt')) : null) : null,
+        r.lead ? el('a', { href: osm + r.by, target: '_blank', rel: 'noopener noreferrer' }, t('osm')) : null) : null,
       dl,
       r.raw ? [el('h3', null, t('dRaw')), r.raw.map(function (x) { return el('blockquote', { class: 'small muted', lang: 'pt' }, '«' + x + '»'); })] : null,
       el('h3', null, t('been')),
-      el('p', { class: 'small muted' }, t(r.lead ? 'beenMap' : 'beenOsm')),
+      el('p', { class: 'small muted' }, (r.oop ? '' : t('noPage') + ' ') + t(r.lead ? 'beenMap' : 'beenOsm')),
       el('div', { class: 'actions' },
-        r.lead ? link('https://t.me/chatpostoscarregamento', t('telegram')) : null,
-        r.oop ? link('https://olhaoposto.ocarroeletrico.com' + (N.lang() === 'en' ? '/en/stations/' : '/postos/') + encodeURIComponent(r.oop), t('photo')) : null,
-        osm ? link('https://www.openstreetmap.org/edit?' + osm[0] + '=' + osm[1], t('fix')) : null,
-        r.lead ? null : link('https://www.openstreetmap.org/note/new#map=19/' + r.lat + '/' + r.lon, t('note')),
-        r.lead ? null : link('https://t.me/chatpostoscarregamento', t('telegram'))));
+        oop(r),
+        r.el ? link(osm + r.el, t('osm')) : null,
+        link('https://t.me/chatpostoscarregamento', t('telegram'))));
   }
   function inView(r) { return r.lon >= view[0] && r.lon <= view[2] && r.lat >= view[1] && r.lat <= view[3]; }
   function inGroup(r, g) { return (r.tasks || []).some(function (k) { return groupOf[k] === g; }); }
   function kindOk(r) {
     if (r.lead) return F.lead && !F.group && !(F.unseen && r.lead.found === 'empty');
     if (F.group) return F.doubt && inGroup(r, F.group);
-    return (F.doubt && r.doubt) || (F.works && r.works);
+    return F.doubt;
   }
   function textOk(r) { return !F.q || norm(F.q).split(/\s+/).every(function (w) { return r.txt.indexOf(w) >= 0; }); }
   // First what may not be there at all, then the oldest; a lead with nothing on site goes last.
@@ -179,15 +180,15 @@
   function controls() {
     var some = rows.filter(textOk), n = function (f) { return nf(some.filter(f).length); };
     var at = document.activeElement && document.activeElement.getAttribute('data-k');
-    var kinds = hasLeads ? KINDS : KINDS.slice(0, 2);
-    var ic = { doubt: { k: 'doubt', sign: ASK }, works: { k: 'works' }, lead: { k: 'lead', sign: SIGN.lead } };
+    var kinds = hasLeads ? KINDS : [];   // one kind alone is nothing to choose from
+    var ic = { doubt: { k: 'doubt', sign: ASK }, lead: { k: 'lead', sign: SIGN.lead } };
     N.add(N.clear($('kinds')), kinds.map(function (k) {
       return el('button', { class: 'btn', type: 'button', 'data-k': k, 'aria-pressed': String(F[k]), onclick: function () {
         F[k] = !F[k];
         if (!kinds.some(function (x) { return F[x]; })) kinds.forEach(function (x) { F[x] = x !== k; });
         if (k !== 'doubt' || !F.doubt) F.group = null;
         apply();
-      } }, svg(ic[k]), t(k), el('b', null, n(function (r) { return k === 'lead' ? !!r.lead : r[k]; })));
+      } }, svg(ic[k]), t(k), el('b', null, n(function (r) { return !!r.lead === (k === 'lead'); })));
     }));
     N.add(N.clear($('subs')), [GROUPS.map(function (g) {
       return el('button', { class: 'btn sm', type: 'button', 'data-k': g, 'aria-pressed': String(F.group === g), onclick: function () { F.group = F.group === g ? null : g; if (F.group) F.doubt = true; apply(); } },
@@ -223,9 +224,12 @@
     render();
     if (phone()) $('sheet').scrollIntoView({ block: 'nearest' }); else $('results').scrollTop = 0;
   }
-  function onMap(r) {
+  // `street`: the detailed map, close enough to see where it stands (as on Procurar).
+  function onMap(r, street) {
     if (document.body.getAttribute('data-view') !== 'map') show('map');
-    openId = r.id; view = [r.lon - .05, r.lat - .05, r.lon + .05, r.lat + .05]; square(); glFit(); go();
+    var d = street ? .002 : .05;
+    openId = r.id; view = [r.lon - d, r.lat - d, r.lon + d, r.lat + d]; square(); go();
+    if (!street) glFit(); else if (gl) gl.fly([r.lon, r.lat], 17); else if (!$('mDetail').disabled) detailed(true, r);
     if (phone()) window.scrollTo(0, 0);
   }
 
@@ -357,13 +361,13 @@
   function glSync() { if (gl) gl.update({ sites: result.map(glSite), groups: [], selected: openId, here: here }); }
   function glFit() { if (gl) gl.fit([[view[0], view[1]], [view[2], view[3]]]); }
   function isDark() { var th = document.documentElement.getAttribute('data-theme'); return th ? th === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; }
-  function detailed(on) {
+  function detailed(on, at) {
     var b = $('mDetail'), note = $('mapNote');
     if (!on) { if (gl) gl.remove(); gl = null; b.setAttribute('aria-pressed', 'false'); $('mapgl').hidden = true; cv.hidden = false; note.hidden = true; square(); draw(); return; }
     b.disabled = true; note.hidden = false; note.textContent = t('glLoad'); rows.forEach(glKey);
     import('./mapa.mjs').then(function (m) {
       $('mapgl').hidden = false; cv.hidden = true;
-      return m.open({ box: $('mapgl'), bounds: [[view[0], view[1]], [view[2], view[3]]], lang: N.lang(), dark: isDark(), sites: result.map(glSite), groups: [], statusOf: function (s) { return s.k; },
+      return m.open({ box: $('mapgl'), bounds: at ? undefined : [[view[0], view[1]], [view[2], view[3]]], center: at && [at.lon, at.lat], zoom: at && 17, lang: N.lang(), dark: isDark(), sites: result.map(glSite), groups: [], statusOf: function (s) { return s.k; },
         statuses: Object.keys(glKeys), selected: openId, here: here, ink: colors().ink, locIcon: function () {}, onPickLoc: function () {}, powerInfo: function () {},
         icon: function (k, px) { var c = document.createElement('canvas'); c.width = c.height = px; var g = c.getContext('2d'); paint(g, glKeys[k], px / 2, px / 2, px * .84, colors()); return g.getImageData(0, 0, px, px); },
         onPick: function (id) { if (byId[id]) pick(byId[id]); },
@@ -411,8 +415,8 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tipOn(false); });
 
   function words() {
-    var lg = [[{ k: 'doubt', sign: ASK }, 'lgDoubt'], [{ k: 'works' }, 'lgWorks'], [{ k: 'works', sign: ASK }, 'lgBoth']];
-    if (hasLeads) lg.push([{ k: 'lead', sign: SIGN.lead }, 'lgLead'], [{ k: 'lead', empty: true, sign: SIGN.empty }, 'lgEmpty']);
+    var lg = hasLeads ? [[{ k: 'doubt', sign: ASK }, 'lgDoubt'], [{ k: 'lead', sign: SIGN.lead }, 'lgLead'], [{ k: 'lead', empty: true, sign: SIGN.empty }, 'lgEmpty']] : [];
+    $('kinds').hidden = $('legend').hidden = !hasLeads;
     N.add(N.clear($('legend')), lg.map(function (x) { return el('li', null, svg(x[0]), t(x[1])); }));
     var cr = $('credit'); cr.hidden = !hasLeads; N.clear(cr);
     if (hasLeads) t('credit', { a: '\u0000' }).split('\u0000').forEach(function (s, i) {
@@ -445,7 +449,7 @@
     rows = d.rows; groupOf = d.groups; hasLeads = rows.some(function (r) { return r.src === 'umap'; });
     rows.forEach(function (r) {
       if (r.src === 'umap' && !r.lead) r.lead = {};
-      byId[r.id] = r; r.doubt = !!r.tasks; r.works = r.life === 'works' || r.life === 'planned';
+      byId[r.id] = r;
       r.txt = norm([r.name, r.op, r.city, r.lead && r.lead.place, (r.codes || []).join(' '), (r.raw || []).join(' ')].join(' '));
     });
     // Without edit dates (an OSM copy from before them) there is no order by date.

@@ -89,8 +89,8 @@ class Power(unittest.TestCase):
 
 
 class Rows(unittest.TestCase):
-    def build(self, sites, dump, planned=(), features=None):
-        return tc.build({'sites': sites, 'planned': list(planned), 'generatedAt': 'x'}, dump, features)['rows']
+    def build(self, sites, dump, planned=(), features=(), operating=()):
+        return tc.build({'sites': sites, 'planned': list(planned), 'operating': list(operating), 'generatedAt': 'x'}, dump, features)['rows']
 
     def test_neighbouring_bays_are_one_trip(self):
         rows = self.build([site('OPC-AAA-00001', 40, -8)], [
@@ -106,25 +106,32 @@ class Rows(unittest.TestCase):
             node(3, 42, -8, amenity='charging_station', ref='AAA-00002', fixme='x')])
         self.assertEqual([r.get('nap') for r in rows], ['OPC-AAA-00001', 'OPC-AAA-00002', None])
 
-    def test_in_the_nap_but_still_being_built_on_osm(self):
-        rows = self.build([site('OPC-AAA-00001', 40, -8, 'node/1')], [node(1, 40, -8, construction__amenity='charging_station'),
-                                                                     node(2, 40.5, -8, disused__amenity='charging_station')])
-        self.assertEqual([(r['life'], r['nap']) for r in rows], [('works', 'OPC-AAA-00001')])
+    PLANNED = {'id': 'OSM-w9', 'osm': {'element': 'way/9', 'stalls': ['node/1']}, 'lifecycle': 'construction', 'codes': [], 'name': None,
+               'operator': 'unknown', 'city': 'Coimbra', 'lat': 40, 'lon': -8, 'npts': 1, 'kw': None, 'connectors': []}
 
-    def test_a_planned_site_takes_the_doubts_of_its_stalls_once(self):
-        p = {'id': 'OSM-w9', 'osm': {'element': 'way/9', 'stalls': ['node/1']}, 'lifecycle': 'construction', 'codes': [], 'name': None,
-             'operator': 'unknown', 'city': 'Coimbra', 'lat': 40, 'lon': -8, 'npts': 1, 'kw': None, 'connectors': []}
-        rows = self.build([site('A', 40, -8)], [node(1, 40, -8, construction__man_made='charge_point', fixme='Verificar obras')], [p])
+    def test_being_built_is_no_doubt(self):
+        dump = [node(1, 40, -8, construction__man_made='charge_point'), node(2, 40.5, -8, construction__amenity='charging_station'),
+                node(3, 41, -8, disused__amenity='charging_station')]
+        self.assertEqual(self.build([site('A', 40.5, -8, 'node/2')], dump, [self.PLANNED]), [])
+
+    def test_a_site_being_built_takes_the_doubts_of_its_stalls_once(self):
+        rows = self.build([site('A', 40, -8)], [node(1, 40, -8, construction__man_made='charge_point', fixme='Verificar obras')], [self.PLANNED])
         self.assertEqual(len(rows), 1)
         self.assertEqual((rows[0]['tasks'], rows[0]['life'], rows[0].get('op')), (['works'], 'works', None))
 
-    def test_leads_only_when_allowed_and_next_to_works_they_say_so(self):
+    def test_the_page_on_olhoposto(self):
+        rows = self.build([site('A', 40, -8, 'node/1')], [node(i, 40 + i / 10, -8, amenity='charging_station', fixme='x') for i in (1, 2, 3)],
+                          operating=[{'id': 'OSM-w7', 'osm': {'element': 'way/7', 'stalls': ['node/2']}}])
+        self.assertEqual([r.get('oop') for r in rows], [None, 'OSM-w7', None])
+        rows = self.build([site('A', 40, -8, 'node/1')], [node(1, 40, -8, amenity='charging_station', fixme='x')])
+        self.assertEqual(rows[0]['oop'], 'A')
+
+    def test_a_lead_next_to_a_site_being_built_says_so(self):
         f = {'id': 'ab', 'geometry': {'type': 'Point', 'coordinates': [-8, 40.0001]}, 'properties': {'name': 'Possível novo posto'}}
-        dump = [node(1, 40, -8, construction__amenity='charging_station')]
-        sites = [site('OPC-AAA-00001', 40, -8, 'node/1')]
-        self.assertEqual([r['src'] for r in self.build(sites, dump)], ['osm'])
-        got = self.build(sites, dump, features=[f])[1]
-        self.assertEqual((got['id'], got['by'], got['byM'], got['raw']), ('UMAP-ab', 'OSM-n1', 11, ['Possível novo posto']))
+        sites, dump = [site('A', 40, -8)], [node(1, 40, -8, construction__man_made='charge_point')]
+        self.assertEqual(self.build(sites, dump, [self.PLANNED]), [])
+        got, = self.build(sites, dump, [self.PLANNED], [f])   # the site being built is not a row, but the lead knows it
+        self.assertEqual((got['id'], got['by'], got['byM'], got['raw']), ('UMAP-ab', 'way/9', 11, ['Possível novo posto']))
 
 
 class OsmCopy(unittest.TestCase):

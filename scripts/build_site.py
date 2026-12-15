@@ -56,7 +56,7 @@ YEARS = 'years.json'
 # "Por confirmar" (scripts/to_confirm.py). Optional the same way.
 CONFIRM_SRC = 'data/to_confirm.json'
 CONFIRM = 'confirmar.json'
-CONFIRM_EMPTY = {'generated': None, 'groups': {}, 'umap': False, 'rows': []}
+CONFIRM_EMPTY = {'generated': None, 'groups': {}, 'rows': []}
 HISTORY_EMPTY = {'generated': None, 'ops': [], 'pw': [], 'regions': [],
                  'daily': {'days': [], 'combos': [], 'n': [], 'down': [], 'unk': [], 'kw': []},
                  'hourly': {'start': None, 'hours': 0, 'sample_min': 15, 'samples': [], 'combos': [],

@@ -517,13 +517,11 @@ jobs:
       # https://proximacentauri.ocarroeletrico.com/chargers.json.
       - name: Build network model (ohmigo dataset)
         run: python scripts/ohmigo_dataset.py data data/ohmigo_chargers.json
-      # A página "Por confirmar": dúvidas e obras do OSM. As pistas do umap "Caça
-      # aos Postos" só entram com a variável CACA_PUBLISH=1 (falta o sim do autor).
+      # A página "Por confirmar": as dúvidas do OSM e as pistas do umap "Caça aos
+      # Postos" (com autorização do autor).
       # Uma falha aqui não trava o resto: a página fica com os dados que tinha.
       - name: Chargers to check
         continue-on-error: true
-        env:
-          CACA_PUBLISH: ${{ vars.CACA_PUBLISH }}
         run: python scripts/to_confirm.py
       # A tensão DC que o NAP declara vs o equipamento instalado (errors.md
       # item 14): a tensão da tomada no OSM e a nominal do carregador mapeado

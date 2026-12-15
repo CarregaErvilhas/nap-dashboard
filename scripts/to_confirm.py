@@ -2,12 +2,13 @@
 
 Two sources, never mixed in one row (`src`):
 
-  osm   what OpenStreetMap says needs a look: `fixme` on a charger (a doubt) and
-        construction:/planned:/proposed: (not open yet). A site can be both.
+  osm   a `fixme` on a charger: someone has a doubt about it. Being built or planned
+        is no doubt, only a stage every charger goes through: those sites are here
+        when they have a `fixme` too, and `life` says so.
   umap  Alexandre Moleiro's "Caça aos Postos de Carregamento" map, layer "Possíveis
         novos postos": leads drawn by hand, which OSM rightly does not have (nothing
-        is there to map yet). His work, with no licence on the map: left out unless
-        CACA_PUBLISH=1, which waits for his yes.
+        is there to map yet). His work, published with his permission (2026-12-15)
+        and credited on the page.
 
 Both sources write free text, in two spellings and with typos ("Possívle",
 "exacto"/"exata", "2026-07-31"/"31-Jul-2026"). Nothing here rewrites it: `tasks` and
@@ -35,7 +36,7 @@ LAYERS = 'data/umap_cache/datalayer_1386222_*.json'
 OUT = 'data/to_confirm.json'
 CLUSTER_M = 40    # doubts this close, of one operator, are one site
 MATCH_M = 1000    # past this, a shared code is a wrong `ref`
-NEAR_M = 50       # a lead this close to an OSM construction site is probably it
+NEAR_M = 50       # a lead this close to a site being built on OSM is probably it
 CITY_M = 8000
 
 # What a `fixme` asks for: (code, group, pattern). A text can ask several things.
@@ -220,11 +221,15 @@ def site_fields(sites):
 
 
 def osm_rows(model, els):
-    """One row per site OSM has a doubt about or says is not open yet."""
+    """One row per site OSM has a doubt about, and per site it says is not open yet
+    (build() leaves out the ones with no doubt, after umap_rows looked at them)."""
     sites = model['sites']
     near = Near(sites)
     by_el = {s['osm']['element']: s for s in sites if (s.get('osm') or {}).get('element')}
     by_code = {s['code']: s for s in sites if s.get('code')}
+    # `oop`: the id of the site's page on olh'o'posto. It has the NAP's sites, the ones
+    # being built (not the planned ones) and the ones in service that only OSM has.
+    open_on_osm = {el: o['id'] for o in model.get('operating') or [] for el in (o['osm']['element'], *o['osm'].get('stalls', ()))}
     rows, used = [], set()
 
     for p in model.get('planned') or []:
@@ -236,7 +241,6 @@ def osm_rows(model, els):
                      'name': p['name'], 'op': p['operator'], 'city': p['city'], 'lat': p['lat'], 'lon': p['lon'],
                      'n': p['npts'], 'kw': p['kw'], 'conns': p['connectors'], 'codes': p['codes'], 'tasks': tasks, 'raw': raw,
                      'ts': last(own), 'by': p.get('nap'), 'byM': p.get('napM'),
-                     # olh'o'posto has a page for the ones being built, not for the planned ones.
                      'oop': p['id'] if p['lifecycle'] == 'construction' else None})
 
     def site_at(key, e):
@@ -245,12 +249,11 @@ def osm_rows(model, els):
             s = s or by_code.get(c) or by_code.get(c.removeprefix('MOBI-'))
         return s if s and dist_m(e['ll'], (s['lat'], s['lon'])) <= MATCH_M else None
 
-    # A NAP site that OSM still has under construction is worth a look even with no fixme.
     groups = []
     for key, e in els.items():
-        s = site_at(key, e)
-        if key in used or not (e['tags'].get('fixme') or (s and life(e['tags']) in ('works', 'planned'))):
+        if key in used or not e['tags'].get('fixme'):
             continue
+        s = site_at(key, e)
         op = e['tags'].get('operator') or e['tags'].get('brand') or e['tags'].get('network')
         for g in groups:
             # One trip answers both: the same NAP site, or the same operator's next bay
@@ -274,7 +277,7 @@ def osm_rows(model, els):
         row = {'id': f"OSM-{key[0]}{key.split('/')[1]}", 'el': key, 'life': next(iter(lives)) if len(lives) == 1 else None,
                'name': e['tags'].get('name') or e['tags'].get('ref'), 'op': g['op'], 'city': n_site['city'] if d <= CITY_M else None,
                'lat': e['ll'][0], 'lon': e['ll'][1], 'n': len(g['els']), 'kw': kw_of(g['els']), 'conns': [], 'codes': [],
-               'tasks': tasks, 'raw': raw, 'ts': last(g['els'])}
+               'tasks': tasks, 'raw': raw, 'ts': last(g['els']), 'oop': open_on_osm.get(key)}
         if here:
             row.update({k: v for k, v in site_fields(here).items() if v})
             row.update(city=here[0]['city'], oop=here[0]['id'])
@@ -285,8 +288,8 @@ def osm_rows(model, els):
 
 
 def umap_rows(features, model, works):
-    """One row per lead on the "Caça aos Postos" map. `works`: the OSM rows being
-    built; one within NEAR_M is named in `by`, because the lead may be that one."""
+    """One row per lead on the "Caça aos Postos" map. `works`: the OSM sites being
+    built; the element of one within NEAR_M goes in `by`: the lead may be that one."""
     near = Near(model['sites'])
     out = []
     for f in features:
@@ -298,7 +301,7 @@ def umap_rows(features, model, works):
         s, d = near((lat, lon))
         row = {'id': f"UMAP-{f['id']}", 'lat': lat, 'lon': lon, 'city': s['city'] if d <= CITY_M else None,
                'lead': {k: v for k, v in lead_of(text).items() if v}, 'raw': [text]}
-        w = min(((dist_m((lat, lon), (r['lat'], r['lon'])), r['id']) for r in works), default=(1e9, None))
+        w = min(((dist_m((lat, lon), (r['lat'], r['lon'])), r['el']) for r in works), default=(1e9, None))
         if w[0] <= NEAR_M:
             row.update(by=w[1], byM=round(w[0]))
         out.append(row)
@@ -318,12 +321,11 @@ def finish(row, src):
     return {k: v for k, v in row.items() if v not in (None, '', [], {})}
 
 
-def build(model, dump, features=None):
+def build(model, dump, features=()):
     osm = osm_rows(model, elements(dump))
-    rows = [finish(r, 'osm') for r in osm]
-    if features is not None:
-        rows += [finish(r, 'umap') for r in umap_rows(features, model, [r for r in osm if r.get('life') == 'works'])]
-    return {'generated': model.get('generatedAt'), 'groups': GROUP, 'umap': features is not None, 'rows': rows}
+    rows = [finish(r, 'osm') for r in osm if r['tasks']]
+    rows += [finish(r, 'umap') for r in umap_rows(features, model, [r for r in osm if r.get('life') == 'works'])]
+    return {'generated': model.get('generatedAt'), 'groups': GROUP, 'rows': rows}
 
 
 def umap_features():
@@ -344,14 +346,14 @@ def main():
         model = json.load(fh)
     with open(DUMP, encoding='utf-8') as fh:
         dump = json.load(fh)['elements']
-    data = build(model, dump, umap_features() if os.environ.get('CACA_PUBLISH') == '1' else None)
+    data = build(model, dump, umap_features())
     with open(OUT + '.tmp', 'w', encoding='utf-8') as fh:
         json.dump(data, fh, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     os.replace(OUT + '.tmp', OUT)
     rows = data['rows']
     n = Counter(r['src'] for r in rows)
-    print(f'{OUT}: {n["osm"]} postos do OSM ({sum(1 for r in rows if r.get("tasks"))} com dúvidas, '
-          f'{sum(1 for r in rows if r.get("life") == "works")} em construção), {n["umap"]} pistas do umap; '
+    print(f'{OUT}: {n["osm"]} postos com dúvidas no OSM '
+          f'({sum(1 for r in rows if r.get("life") == "works")} em construção), {n["umap"]} pistas do umap; '
           f'{sum(1 for r in rows if r.get("tasks") == ["details"])} dúvidas por classificar')
     return 0
 

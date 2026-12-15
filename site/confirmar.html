@@ -19,14 +19,14 @@
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="vizinho.css">
 <script src="boot.js"></script>
-<title>Postos por confirmar: dúvidas e obras no mapa</title>
+<title>Postos por confirmar: dúvidas e possíveis novos no mapa</title>
 <meta name="nap-page" content="confirmar">
-<meta name="description" content="Mapa dos postos de carregamento em Portugal que falta confirmar no terreno: dúvidas no OpenStreetMap e postos em construção. Se passares por lá, diz o que viste.">
+<meta name="description" content="Mapa dos postos de carregamento em Portugal que falta confirmar no terreno: dúvidas no OpenStreetMap e possíveis postos novos. Se passares por lá, diz o que viste.">
 <link rel="canonical" href="https://postos.ocarroeletrico.com/confirmar.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Postos PT">
-<meta property="og:title" content="Postos por confirmar: dúvidas e obras no mapa">
-<meta property="og:description" content="Mapa dos postos de carregamento em Portugal que falta confirmar no terreno: dúvidas no OpenStreetMap e postos em construção. Se passares por lá, diz o que viste.">
+<meta property="og:title" content="Postos por confirmar: dúvidas e possíveis novos no mapa">
+<meta property="og:description" content="Mapa dos postos de carregamento em Portugal que falta confirmar no terreno: dúvidas no OpenStreetMap e possíveis postos novos. Se passares por lá, diz o que viste.">
 <meta property="og:url" content="https://postos.ocarroeletrico.com/confirmar.html">
 <meta property="og:locale" content="pt_PT">
 <meta property="og:locale:alternate" content="en_GB">
@@ -36,12 +36,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mapa de Portugal continental com um ponto por posto de carregamento, ao lado do título «Postos de carregamento em Portugal».">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Postos por confirmar: dúvidas e obras no mapa">
-<meta name="twitter:description" content="Mapa dos postos de carregamento em Portugal que falta confirmar no terreno: dúvidas no OpenStreetMap e postos em construção. Se passares por lá, diz o que viste.">
+<meta name="twitter:title" content="Postos por confirmar: dúvidas e possíveis novos no mapa">
+<meta name="twitter:description" content="Mapa dos postos de carregamento em Portugal que falta confirmar no terreno: dúvidas no OpenStreetMap e possíveis postos novos. Se passares por lá, diz o que viste.">
 <meta name="twitter:image" content="https://postos.ocarroeletrico.com/og.png?v=af59c84c3b">
 <meta name="twitter:image:alt" content="Mapa de Portugal continental com um ponto por posto de carregamento, ao lado do título «Postos de carregamento em Portugal».">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Postos PT", "item": "https://postos.ocarroeletrico.com/"}, {"@type": "ListItem", "position": 2, "name": "Postos por confirmar: dúvidas e obras no mapa", "item": "https://postos.ocarroeletrico.com/confirmar.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Postos PT", "item": "https://postos.ocarroeletrico.com/"}, {"@type": "ListItem", "position": 2, "name": "Postos por confirmar: dúvidas e possíveis novos no mapa", "item": "https://postos.ocarroeletrico.com/confirmar.html"}]}]}</script>
 <link rel="stylesheet" href="confirmar.css">
 </head>
 <body class="cf" data-vizinho-defer>
@@ -122,12 +122,12 @@
     <section class="mapbox" id="mapbox" aria-labelledby="mapH">
       <h2 class="sr" id="mapH" data-i18n="cfMapH">Mapa dos postos por confirmar</h2>
       <div class="maptools">
+        <button class="btn sm" type="button" id="mDetail" aria-pressed="false" data-i18n="cfDetail">Mapa detalhado</button>
         <button class="btn sm" type="button" data-region="mainland" data-i18n="cfMain">Continente</button>
         <button class="btn sm" type="button" data-region="madeira">Madeira</button>
         <button class="btn sm" type="button" data-region="azores" data-i18n="cfAzores">Açores</button>
         <button class="btn sm" type="button" id="zIn" aria-label="Aproximar" data-i18n-label="cfIn">+</button>
         <button class="btn sm" type="button" id="zOut" aria-label="Afastar" data-i18n-label="cfOut">−</button>
-        <button class="btn sm" type="button" id="mDetail" aria-pressed="false" data-i18n="cfDetail">Mapa detalhado</button>
       </div>
       <p class="small muted" id="mapNote" role="status" hidden></p>
       <canvas id="map" role="img" aria-describedby="mapDesc"></canvas>

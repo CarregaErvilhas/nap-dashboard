@@ -1,9 +1,9 @@
-/* Por confirmar (confirmar.html). Three kinds, each with its own colour AND shape.
+/* Por confirmar (confirmar.html). Two kinds, each with its own colour AND shape.
    The colours pass contrast on the card (3:1) and stay apart for colour-blind
    readers, every pair, in both themes; text never wears them. */
-:root { --k-doubt: #6d4aff; --k-works: #d9480f; --k-lead: #0b8a6f; --k-on: #ffffff; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --k-doubt: #a57cff; --k-works: #e8762c; --k-lead: #1fa58f; --k-on: #0d1322; } }
-:root[data-theme="dark"] { --k-doubt: #a57cff; --k-works: #e8762c; --k-lead: #1fa58f; --k-on: #0d1322; }
+:root { --k-doubt: #6d4aff; --k-lead: #0b8a6f; --k-on: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --k-doubt: #a57cff; --k-lead: #1fa58f; --k-on: #0d1322; } }
+:root[data-theme="dark"] { --k-doubt: #a57cff; --k-lead: #1fa58f; --k-on: #0d1322; }
 
 .cf [hidden] { display: none !important; }
 .cf .top .wrap, .cf #main { max-width: 1480px; }
@@ -16,7 +16,7 @@
 .cf-title.open .cf-tip { visibility: visible; opacity: 1; }
 @media (prefers-reduced-motion: no-preference) { .cf-tip { transition: opacity 120ms ease; } }
 
-.k-doubt { fill: var(--k-doubt); stroke: var(--k-doubt); } .k-works { fill: var(--k-works); stroke: var(--k-works); } .k-lead { fill: var(--k-lead); stroke: var(--k-lead); }
+.k-doubt { fill: var(--k-doubt); stroke: var(--k-doubt); } .k-lead { fill: var(--k-lead); stroke: var(--k-lead); }
 .k-empty { fill: var(--card); }
 .k-sign { fill: none; stroke: var(--k-on); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .k-empty + .k-sign { stroke: var(--k-lead); }

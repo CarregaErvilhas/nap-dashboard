@@ -83,7 +83,7 @@ Rede has no filters (its row of buttons jumps between sections), so there is no 
 
 ### F11. Check a charger on the way (Por confirmar)
 
-The **map is the entry**, not the list: the question is "what is near where I'm going?". Tap a mark → its card, with the questions to answer and **Como chegar** first; then, under "Já lá foste?", where to answer. **2 taps.** On desktop the list is beside the map and holds what the map shows; **Mapa | Lista**, always in view above them, gives each the whole width. The three kinds have a colour **and** a shape each (`--k-*` in `confirmar.css`), checked for contrast and colour blindness in both themes.
+The **map is the entry**, not the list: the question is "what is near where I'm going?". Tap a mark → its card, with the questions to answer and **Como chegar** first; then, under "Já lá foste?", where to answer. **2 taps.** On desktop the list is beside the map and holds what the map shows; **Mapa | Lista**, always in view above them, gives each the whole width. Doubts and leads have a colour **and** a shape each (`--k-*` in `confirmar.css`), checked for contrast and colour blindness in both themes.
 
 ### F10. Change language, theme or vision
 

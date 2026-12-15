@@ -78,14 +78,6 @@ CHARGER_TAGS = {
 }
 
 
-# O que a página "Por confirmar" mostra com a data da última edição (to_confirm.py).
-WATCHED = ('construction:', 'planned:', 'proposed:', 'disused:')
-
-
-def watched(tags):
-    return 'fixme' in tags or any(k.startswith(WATCHED) for k in tags)
-
-
 def is_charger(tags):
     return any(tags.get(k) == v for k, v in CHARGER_TAGS.items())
 
@@ -731,8 +723,8 @@ def export_elements(elements):
     As ways inativas (saíram de PT por movimento de nós) ficam no estado mas não
     saem, e os nós que só elas referenciam também não. Sem `version`: nenhum
     consumidor a lê, e omiti-la evita que edições sem efeito em nós de geometria
-    mudem o hash do export. Com `timestamp` só os elementos que a página "Por
-    confirmar" lista (watched), pela mesma razão."""
+    mudem o hash do export. Com `timestamp` só os elementos com
+    `fixme`, que a página "Por confirmar" lista (to_confirm.py), pela mesma razão."""
     active_refs = set()
     for key, el in elements.items():
         if key.startswith('way/') and not el.get('inactive'):
@@ -751,7 +743,7 @@ def export_elements(elements):
             item['nodes'] = el['nodes']
         if 'tags' in el:
             item['tags'] = el['tags']
-            if el.get('t') and watched(el['tags']):
+            if el.get('t') and 'fixme' in el['tags']:
                 item['timestamp'] = el['t']
         out.append(item)
     out.sort(key=lambda e: (e['type'], e['id']))
