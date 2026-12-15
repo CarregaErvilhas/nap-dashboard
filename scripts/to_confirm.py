@@ -321,7 +321,7 @@ def region(lat, lon):
 def finish(row, src):
     if str(row.get('op')).lower() == 'unknown':
         row['op'] = None
-    if re.search(r'\?|^[\d;\s]+$', row.get('name') or ''):   # 'HRT-?????', '71;72': no name
+    if re.search(r'\?|^[\d;\s]+$|^unknown$', row.get('name') or '', re.I):   # 'HRT-?????', '71;72': no name
         row['name'] = None
     row.update(src=src, lat=round(row['lat'], 6), lon=round(row['lon'], 6), region=region(row['lat'], row['lon']))
     return {k: v for k, v in row.items() if v not in (None, '', [], {})}

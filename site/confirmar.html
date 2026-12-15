@@ -131,7 +131,7 @@
       </div>
       <p class="small muted" id="mapNote" role="status" hidden></p>
       <p class="small" id="mapNone" role="status" hidden></p>
-      <canvas id="map" role="img" aria-describedby="mapDesc"></canvas>
+      <canvas id="map" role="img" aria-labelledby="mapH" aria-describedby="mapDesc"></canvas>
       <div class="mapgl" id="mapgl" hidden></div>
       <p class="sr" id="mapDesc" data-i18n="cfMapDesc">A lista tem os mesmos postos e a mesma informação.</p>
       <ul class="legend" id="legend"></ul>
@@ -143,7 +143,7 @@
           <option value="first" data-i18n="cfSortFirst">Os mais duvidosos</option>
           <option value="old" data-i18n="cfSortOld">Há mais tempo sem edição</option>
           <option value="new" data-i18n="cfSortNew">Mais recentes</option>
-          <option value="near" data-i18n="cfSortNear" hidden>Mais perto</option>
+          <option value="near" data-i18n="cfSortNear" hidden disabled>Mais perto</option>
         </select></label></div>
       <ul class="sites" id="sites"></ul>
       <button class="btn more" type="button" id="more" hidden data-i18n="cfMore">Mostrar mais</button>

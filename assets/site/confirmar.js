@@ -108,6 +108,9 @@
   function where(r) { return [r.lead && r.lead.place, r.city, r.op].filter(Boolean).join(', '); }
   function age(r) { return r.lead ? t('fromMap') : r.ts ? t('edited', { d: day(r.ts) }) : null; }
 
+  // Safari ignores `hidden` on an option: `disabled` keeps it from being picked.
+  function offer(v, on) { var o = $('sort').querySelector('[value="' + v + '"]'); o.hidden = o.disabled = !on; }
+
   // ---- list ----
   // `at`: where the card is, because on a phone the open one is in the list and in the sheet.
   function card(r, at) {
@@ -363,8 +366,8 @@
   function glFit() { if (gl) gl.fit([[view[0], view[1]], [view[2], view[3]]]); }
   function isDark() { var th = document.documentElement.getAttribute('data-theme'); return th ? th === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; }
   function detailed(on, at) {
-    var b = $('mDetail'), note = $('mapNote');
-    if (!on) { if (gl) gl.remove(); gl = null; b.setAttribute('aria-pressed', 'false'); $('mapgl').hidden = true; cv.hidden = false; note.hidden = true; square(); draw(); return; }
+    var b = $('mDetail'), note = $('mapNote'), quiet = function () { note.hidden = !failed; if (failed) note.textContent = t('fail'); };
+    if (!on) { if (gl) gl.remove(); gl = null; b.setAttribute('aria-pressed', 'false'); $('mapgl').hidden = true; cv.hidden = false; quiet(); square(); draw(); return; }
     b.disabled = true; note.hidden = false; note.textContent = t('glLoad'); rows.forEach(glKey);
     import('./mapa.mjs').then(function (m) {
       $('mapgl').hidden = false; cv.hidden = true;
@@ -373,7 +376,7 @@
         icon: function (k, px) { var c = document.createElement('canvas'); c.width = c.height = px; var g = c.getContext('2d'); paint(g, glKeys[k], px / 2, px / 2, px * .84, colors()); return g.getImageData(0, 0, px, px); },
         onPick: function (id) { if (byId[id]) pick(byId[id]); },
         onMove: function (v) { view = v; go(); } });
-    }).then(function (map) { gl = map; b.setAttribute('aria-pressed', 'true'); note.hidden = true; glSync(); })
+    }).then(function (map) { gl = map; b.setAttribute('aria-pressed', 'true'); quiet(); glSync(); })
       .catch(function () { $('mapgl').hidden = true; cv.hidden = false; gl = null; note.textContent = t('glFail'); draw(); })
       .then(function () { b.disabled = false; });
   }
@@ -402,7 +405,7 @@
     navigator.geolocation.getCurrentPosition(function (p) {
       here = { lat: p.coords.latitude, lon: p.coords.longitude };
       distances();
-      $('geo').hidden = true; $('sort').querySelector('[value="near"]').hidden = false; $('sort').value = 'near';
+      $('geo').hidden = true; offer('near', true); $('sort').value = 'near';
       view = [here.lon - .3, here.lat - .3, here.lon + .3, here.lat + .3]; square(); glFit(); moved = true; openId = null; apply();
     }, no, { timeout: 10000 });
   });
@@ -429,11 +432,12 @@
   function repaint() { if (gl) gl.theme(isDark(), N.lang()); else draw(); }
   document.body.setAttribute('data-view', 'map');
   N.onLang(words);
-  var rt;
+  var rt, small = phone();
   new ResizeObserver(function () {
     if (gl) gl.resize(); else draw();
-    // The map may hold other chargers now, and the list follows it.
-    clearTimeout(rt); rt = setTimeout(function () { if (moved) render(); }, 160);
+    // The map may hold other chargers now, and the list follows it; the open card moves
+    // between the list and the sheet.
+    clearTimeout(rt); rt = setTimeout(function () { if (moved || small !== phone()) { small = phone(); render(); } }, 160);
   }).observe($('mapbox'));
   new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-vision'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
@@ -454,7 +458,7 @@
       r.txt = norm([r.name, r.op, r.city, r.lead && r.lead.place, (r.codes || []).join(' '), (r.raw || []).join(' ')].join(' '));
     });
     // Without edit dates (an OSM copy from before them) there is no order by date.
-    if (!rows.some(function (r) { return r.ts; })) ['old', 'new'].forEach(function (v) { $('sort').querySelector('[value="' + v + '"]').hidden = true; });
+    if (!rows.some(function (r) { return r.ts; })) ['old', 'new'].forEach(function (v) { offer(v, false); });
     distances(); words(); apply();
   }).catch(function () { failed = true; $('mapNote').hidden = false; render(); });
   if (document.fonts) document.fonts.ready.then(draw);
