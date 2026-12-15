@@ -373,11 +373,13 @@ def page_id(row):
 
 
 def to_confirm(rows):
-    """The model's `toConfirm`: the rows with no page on olh'o'posto, shaped as `planned`."""
+    """The model's `toConfirm`: the rows no other list of it has, shaped as `planned`.
+    olh'o'posto makes their pages from it, so from here on every row has its `oop`."""
     out = []
     for r in rows:
         if r.get('oop'):
             continue
+        r['oop'] = page_id(r)
         out.append({
             'id': page_id(r), **({'osm': {'element': r['el']}} if r.get('el') else {}), 'lifecycle': 'unconfirmed',
             # OSM often has the code as the name: olh'o'posto finds the NAP site by it.
@@ -409,13 +411,14 @@ def main():
     data = build(model, dump, features or ())
     if features is None:
         data['rows'] += published_leads()
-    save(OUT, data)
     rows = data['rows']
     # Without the leads of this run the key stays out: a reader keeps what it had.
     model.pop('toConfirm', None)
+    unlisted = to_confirm(rows)
     if features is not None:
-        model['toConfirm'] = to_confirm(rows)
+        model['toConfirm'] = unlisted
     save(MODEL, model)
+    save(OUT, data)
     n = Counter(r['src'] for r in rows)
     print(f'{OUT}: {n["osm"]} postos com dúvidas no OSM '
           f'({sum(1 for r in rows if r.get("life") == "works")} em construção), {n["umap"]} pistas do umap; '
