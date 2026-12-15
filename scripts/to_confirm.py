@@ -18,9 +18,12 @@ the text as it was written, always published beside them.
 Reads data/ohmigo_chargers.json (the network model), data/umap_cache/todos.json (the
 OSM copy) and the umap layer that osm_umap.py cached. Writes data/to_confirm.json,
 which build_site.py copies to site/data/confirmar.json. Shape: docs/pipeline.md.
+Adds `toConfirm` to the network model: the sites of the page that olh'o'posto has no
+page for yet, for its import (docs/network-model.md).
 
     venv/bin/python scripts/to_confirm.py
 """
+import hashlib
 import json
 import math
 import os
@@ -359,6 +362,39 @@ def published_leads(path=PUBLISHED):
         return []
 
 
+CODES = re.compile(r'\b[A-Z]{3}-\d{4,5}\b')
+REGIONS = {'mainland': 'CONT', 'madeira': 'MAD', 'azores': 'AZO'}
+
+
+def page_id(row):
+    """The id of the site's page on olh'o'posto, for good: photos and comments hang on it.
+    The OSM element, as in `planned`; a lead has none, and takes one from its umap id."""
+    return row['id'] if row['src'] == 'osm' else 'CNF-' + hashlib.sha256(row['id'].encode()).hexdigest()[:10]
+
+
+def to_confirm(rows):
+    """The model's `toConfirm`: the rows with no page on olh'o'posto, shaped as `planned`."""
+    out = []
+    for r in rows:
+        if r.get('oop'):
+            continue
+        out.append({
+            'id': page_id(r), **({'osm': {'element': r['el']}} if r.get('el') else {}), 'lifecycle': 'unconfirmed',
+            # OSM often has the code as the name: olh'o'posto finds the NAP site by it.
+            'codes': r.get('codes') or CODES.findall(r.get('name') or ''), 'name': r.get('name') or r.get('lead', {}).get('place'), 'operator': r.get('op'),
+            'city': r.get('city'), 'region': REGIONS[r['region']], 'lat': r['lat'], 'lon': r['lon'],
+            'npts': r.get('n'), 'kw': r.get('kw'), 'connectors': r.get('conns', []), 'notes': r['raw'],
+            # A site being built on OSM within NEAR_M: maybe this one.
+            **({'near': r['by']} if r['src'] == 'umap' and r.get('by') else {})})
+    return out
+
+
+def save(path, data):
+    with open(path + '.tmp', 'w', encoding='utf-8') as fh:
+        json.dump(data, fh, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    os.replace(path + '.tmp', path)
+
+
 def main():
     missing = [p for p in (MODEL, DUMP) if not os.path.exists(p)]
     if missing:
@@ -373,10 +409,13 @@ def main():
     data = build(model, dump, features or ())
     if features is None:
         data['rows'] += published_leads()
-    with open(OUT + '.tmp', 'w', encoding='utf-8') as fh:
-        json.dump(data, fh, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
-    os.replace(OUT + '.tmp', OUT)
+    save(OUT, data)
     rows = data['rows']
+    # Without the leads of this run the key stays out: a reader keeps what it had.
+    model.pop('toConfirm', None)
+    if features is not None:
+        model['toConfirm'] = to_confirm(rows)
+    save(MODEL, model)
     n = Counter(r['src'] for r in rows)
     print(f'{OUT}: {n["osm"]} postos com dúvidas no OSM '
           f'({sum(1 for r in rows if r.get("life") == "works")} em construção), {n["umap"]} pistas do umap; '

@@ -87,6 +87,17 @@ Nothing is copied: `src` is the direct link. A main photo (of a site, a socket o
 
 Top-level `planned`, beside `sites` (additive, no `SCHEMA` bump): the sites OSM says are under construction or planned and the NAP does not have yet (`osm_planned.py`), `{id, osm: {element, stalls}, lifecycle, codes, name, operator, city, region, lat, lon, npts, kw, connectors}`, plus `nap`/`napM` when a NAP site is within 30 m. `osm.stalls` lists the site's `charge_point` elements, when it has any. `id` is the OSM element (`OSM-w123`, `OSM-n123`), `lifecycle` is `construction` | `planned`, `codes` the NAP codes written on it ([pipeline.md](pipeline.md#planned-sites-osm_plannedpy)), `connectors` in the model's names (`CCS`, `T2`, `CHADEMO`, `MCS`), `kw` the largest socket output mapped or `null`. olh'o'posto imports the `construction` ones so people can send photos before the charger opens, and merges one into the NAP site when its code or OSM element shows up in `sites`. A site leaves `planned` as soon as the NAP has one of its codes. When a NAP site lies within 30 m, the entry stays with `nap` (that site's id) and `napM` (metres): it may be the same charger with a stale OSM tag, or a new one beside it, and olh'o'posto's moderators decide. The key is left out when `osm_planned.py` did not run (no OSM dump): a reader keeps what it had, while `[]` means there are none.
 
+## `toConfirm`
+
+Top-level `toConfirm`, beside `planned` (additive, no `SCHEMA` bump): the sites of the "Por confirmar" page that are in none of `sites`, `planned` (`construction`) and `operating`, so that olh'o'posto can open a page where people leave photos and comments. `to_confirm.py` adds it after `ohmigo_dataset.py`. **There may be no charger there:** never show one as a place to charge. Shape of `planned`, with:
+
+- `id`: the OSM element (`OSM-n123`), or `CNF-` and ten hex digits for a lead from the "Caça aos Postos" map. It never changes for the same lead. A site that moves to `planned` or `operating` keeps its `OSM-` id.
+- `lifecycle`: always `unconfirmed`. `osm` is absent on a lead; `npts` can be `null`.
+- `notes`: what was written about it, as written, in Portuguese. Third-party text.
+- `near`: the OSM element of a site being built within 50 m, which may be this one. Said, not decided.
+
+The leads are Alexandre Moleiro's work, with his permission for the group's sites ([THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md)). The key is left out when the step or umap failed: a reader keeps what it had, while `[]` means there are none.
+
 ## `operating`
 
 Top-level `operating`, beside `planned` (additive, no `SCHEMA` bump): the sites OSM maps as open and in service that no NAP site has, by code or by OSM element (the site's or one of its stalls'). Same shape as `planned`, with `lifecycle` `operating` and `access` (`yes` | `customers`). The rule and how the NAP ones are dropped are in [pipeline.md](pipeline.md#planned-sites-osm_plannedpy). They work, says OSM, but have no price and no live status: chargers outside MOBI.E the NAP never published (Continente, a Tesla Supercharger), hotel and shop chargers for customers, and MOBI.E chargers the NAP dropped (`codes` then names the old code). olh'o'posto imports them so they can take photos, and merges one into its NAP site when a NAP site is matched to its element or a stall, or carries one of its codes. The key is left out when `osm_planned.py` did not run; `[]` means there are none.

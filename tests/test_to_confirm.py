@@ -140,6 +140,18 @@ class Rows(unittest.TestCase):
         self.assertEqual((got['id'], got['by'], got['byM'], got['raw']), ('UMAP-ab', 'way/9', 11, ['Possível novo posto']))
 
 
+class Feed(unittest.TestCase):
+    def test_what_olhoposto_has_no_page_for(self):
+        raw = {'raw': ['x'], 'lat': 40, 'lon': -8, 'region': 'mainland'}
+        rows = [{**raw, 'src': 'osm', 'id': 'OSM-n1', 'el': 'node/1', 'oop': 'A', 'tasks': ['exists']},
+                {**raw, 'src': 'osm', 'id': 'OSM-n2', 'el': 'node/2', 'tasks': ['exists'], 'life': 'disused'},
+                {**raw, 'src': 'umap', 'id': 'UMAP-ab', 'lead': {'place': 'Aldi'}, 'by': 'way/9'}]
+        a, b = tc.to_confirm(rows)
+        self.assertEqual((a['id'], a['osm'], a['lifecycle'], a['region']), ('OSM-n2', {'element': 'node/2'}, 'unconfirmed', 'CONT'))
+        # Photos and comments hang on this id: it must never change.
+        self.assertEqual((b['id'], b['name'], b['near'], 'osm' in b), ('CNF-e7554b239a', 'Aldi', 'way/9', False))
+
+
 class Layers(unittest.TestCase):
     def test_only_the_layers_the_map_has_now(self):
         def put(name, data):
