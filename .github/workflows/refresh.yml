@@ -519,7 +519,9 @@ jobs:
         run: python scripts/ohmigo_dataset.py data data/ohmigo_chargers.json
       # A página "Por confirmar": dúvidas e obras do OSM. As pistas do umap "Caça
       # aos Postos" só entram com a variável CACA_PUBLISH=1 (falta o sim do autor).
+      # Uma falha aqui não trava o resto: a página fica com os dados que tinha.
       - name: Chargers to check
+        continue-on-error: true
         env:
           CACA_PUBLISH: ${{ vars.CACA_PUBLISH }}
         run: python scripts/to_confirm.py

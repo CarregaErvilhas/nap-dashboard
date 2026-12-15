@@ -114,8 +114,9 @@
   function age(r) { return r.lead ? t('fromMap') : r.ts ? t('edited', { d: day(r.ts) }) : null; }
 
   // ---- list ----
-  function card(r) {
-    var open = openId === r.id, id = 'd-' + r.id.replace(/\W/g, '_');
+  // `at`: where the card is, because on a phone the open one is in the list and in the sheet.
+  function card(r, at) {
+    var open = openId === r.id, id = at + '-' + r.id.replace(/\W/g, '_');
     var li = el('li', { class: 'site' + (open ? ' sel' : ''), 'data-id': r.id },
       el('button', { type: 'button', 'aria-expanded': String(open), 'aria-controls': id, onclick: function () { openId = open ? null : r.id; render(); } },
         el('span', { class: 'nm' }, title(r)),
@@ -171,6 +172,7 @@
       s === 'near' ? function (a, b) { return a.km - b.km; } : s === 'new' ? function (a, b) { return -older(a, b); }
         : s === 'old' ? older : function (a, b) { return rank(a) - rank(b) || older(a, b); });
     shown = PAGE; pin = null;
+    if (openId && result.indexOf(byId[openId]) < 0) openId = null;   // filtered out: its card goes too
     if (fit) { if (F.q && result.length) fitTo(result); else { view = VIEWS.mainland.slice(); square(); } moved = false; glFit(); }
     controls(); render();
   }
@@ -197,15 +199,16 @@
   function render() {
     listed = moved ? result.filter(inView) : result;
     var n = listed.length, ul = $('sites'), f = document.activeElement, had = f && f.closest && f.closest('.site') && f.closest('.site').getAttribute('data-id');
+    if (failed) $('mapNote').textContent = t('fail');   // phones open on the map, without the list
     $('resH').textContent = failed ? t('fail') : (n === 1 ? t('n1') : t('nN', { n: nf(n) })) + (moved ? t('inView') : '');
     // The one picked on the map goes to the top of the list.
     var i = listed.findIndex(function (r) { return r.id === pin; });
     if (i > 0) listed = [listed[i]].concat(listed.slice(0, i), listed.slice(i + 1));
-    N.add(N.clear(ul), n || failed ? listed.slice(0, shown).map(card) : el('li', { class: 'empty' }, t('none')));
+    N.add(N.clear(ul), n || failed ? listed.slice(0, shown).map(function (r) { return card(r, 'd'); }) : el('li', { class: 'empty' }, t('none')));
     $('more').hidden = shown >= n;
     var o = openId && byId[openId], sh = $('sheet');
     sh.hidden = !(o && phone() && document.body.getAttribute('data-view') === 'map');
-    N.clear(sh); if (!sh.hidden) sh.appendChild(el('ul', { class: 'sites' }, card(o)));
+    N.clear(sh); if (!sh.hidden) sh.appendChild(el('ul', { class: 'sites' }, card(o, 's')));
     if (had) { var b = [].filter.call(document.querySelectorAll('.site[data-id] > button'), function (x) { return x.parentNode.getAttribute('data-id') === had && x.offsetParent; })[0]; if (b) b.focus({ preventScroll: true }); }
     draw(); glSync();
   }
@@ -370,6 +373,13 @@
       .then(function () { b.disabled = false; });
   }
 
+  // Whichever comes last, the rows or the position, works them out.
+  function distances() {
+    if (!here) return;
+    var k = Math.cos(here.lat * Math.PI / 180);
+    rows.forEach(function (r) { r.km = 111.32 * Math.hypot(r.lat - here.lat, (r.lon - here.lon) * k); });
+  }
+
   // ---- controls ----
   var qt;
   $('q').addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(function () { F.q = $('q').value.trim(); openId = null; apply(true); }, 180); });
@@ -386,8 +396,7 @@
     if (!navigator.geolocation) { no(); return; }
     navigator.geolocation.getCurrentPosition(function (p) {
       here = { lat: p.coords.latitude, lon: p.coords.longitude };
-      var k = Math.cos(here.lat * Math.PI / 180);
-      rows.forEach(function (r) { r.km = 111.32 * Math.hypot(r.lat - here.lat, (r.lon - here.lon) * k); });
+      distances();
       $('geo').hidden = true; $('sort').querySelector('[value="near"]').hidden = false; $('sort').value = 'near';
       view = [here.lon - .3, here.lat - .3, here.lon + .3, here.lat + .3]; square(); glFit(); moved = true; openId = null; apply();
     }, no, { timeout: 10000 });
@@ -415,7 +424,12 @@
   function repaint() { if (gl) gl.theme(isDark(), N.lang()); else draw(); }
   document.body.setAttribute('data-view', 'map');
   N.onLang(words);
-  new ResizeObserver(function () { if (gl) gl.resize(); else draw(); }).observe($('mapbox'));
+  var rt;
+  new ResizeObserver(function () {
+    if (gl) gl.resize(); else draw();
+    // The map may hold other chargers now, and the list follows it.
+    clearTimeout(rt); rt = setTimeout(function () { if (moved) render(); }, 160);
+  }).observe($('mapbox'));
   new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-vision'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
   N.load('outline').then(function (o) { outline = o.outline; draw(); }).catch(function () {});
@@ -436,7 +450,7 @@
     });
     // Without edit dates (an OSM copy from before them) there is no order by date.
     if (!rows.some(function (r) { return r.ts; })) ['old', 'new'].forEach(function (v) { $('sort').querySelector('[value="' + v + '"]').hidden = true; });
-    words(); apply();
-  }).catch(function () { failed = true; render(); });
+    distances(); words(); apply();
+  }).catch(function () { failed = true; $('mapNote').hidden = false; render(); });
   if (document.fonts) document.fonts.ready.then(draw);
 })();

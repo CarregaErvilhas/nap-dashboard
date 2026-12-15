@@ -81,6 +81,13 @@ def site(i, lat, lon, element=None, code=None):
             'points': [{'kw': 50.0, 'connector': 'CCS'}], **({'osm': {'element': element}} if element else {})}
 
 
+class Power(unittest.TestCase):
+    def test_a_number_nobody_can_read_does_not_stop_the_run(self):
+        def kw(v):
+            return tc.kw_of([{'tags': {'socket:type2:output': v}}])
+        self.assertEqual([kw('22 kW'), kw('7,4 kW'), kw('11 kW;22kW'), kw('1.000,5 kW'), kw('muito')], [22.0, 7.4, 22.0, None, None])
+
+
 class Rows(unittest.TestCase):
     def build(self, sites, dump, planned=(), features=None):
         return tc.build({'sites': sites, 'planned': list(planned), 'generatedAt': 'x'}, dump, features)['rows']

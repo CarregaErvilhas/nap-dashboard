@@ -207,7 +207,7 @@ def last(els):
 
 def kw_of(els):
     v = [float(x.replace(',', '.')) for e in els for k, t in e['tags'].items()
-         if re.match(r'socket:\w+:output$', k) for x in re.findall(r'([\d.,]*\d) ?kW', t)]
+         if re.match(r'socket:\w+:output$', k) for x in re.findall(r'(?<![\d.,])(\d+(?:[.,]\d+)?) ?kW', t)]
     return max(v, default=None)
 
 
