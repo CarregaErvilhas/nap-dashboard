@@ -170,10 +170,14 @@
   function rank(r) { return inGroup(r, 'exists') ? 0 : r.lead && r.lead.found === 'empty' ? 2 : 1; }
   function seen(r) { return r.ts || r.lead && r.lead.seen || ''; }
   function apply(fit) {
-    var s = $('sort').value, older = function (a, b) { return seen(a) < seen(b) ? -1 : seen(a) > seen(b) ? 1 : 0; };
+    // No date, no place in an order by date: those go last, both ways.
+    var s = $('sort').value, byDate = function (a, b, dir) {
+      var x = seen(a), y = seen(b);
+      return x === y ? 0 : !x ? 1 : !y ? -1 : x < y ? -dir : dir;
+    };
     result = rows.filter(function (r) { return kindOk(r) && textOk(r); }).sort(
-      s === 'near' ? function (a, b) { return a.km - b.km; } : s === 'new' ? function (a, b) { return -older(a, b); }
-        : s === 'old' ? older : function (a, b) { return rank(a) - rank(b) || older(a, b); });
+      s === 'near' ? function (a, b) { return a.km - b.km; } : s === 'new' ? function (a, b) { return byDate(a, b, -1); }
+        : s === 'old' ? function (a, b) { return byDate(a, b, 1); } : function (a, b) { return rank(a) - rank(b) || byDate(a, b, 1); });
     shown = PAGE; pin = null;
     if (openId && result.indexOf(byId[openId]) < 0) openId = null;   // filtered out: its card goes too
     if (fit) { if (F.q && result.length) fitTo(result); else { view = VIEWS.mainland.slice(); square(); } moved = false; glFit(); }
@@ -232,7 +236,7 @@
     if (document.body.getAttribute('data-view') !== 'map') show('map');
     var d = street ? .002 : .05;
     openId = r.id; view = [r.lon - d, r.lat - d, r.lon + d, r.lat + d]; square(); go();
-    if (!street) glFit(); else if (gl) gl.fly([r.lon, r.lat], 17); else if (!$('mDetail').disabled) detailed(true, r);
+    if (!street) glFit(); else if (gl) gl.fly([r.lon, r.lat], 17); else if ($('mDetail').disabled) asked = r; else detailed(true, r);
     if (phone()) window.scrollTo(0, 0);
   }
 
@@ -260,7 +264,7 @@
   }
   // The map moved: draw now, redo the list when it stops.
   function go() {
-    moved = true; draw(); clearTimeout(gt);
+    asked = true; moved = true; draw(); clearTimeout(gt);
     gt = setTimeout(function () { shown = PAGE; if (openId && !(byId[openId] && inView(byId[openId]))) openId = pin = null; render(); }, 160);
   }
   var ROAD_AT = [6.5, 3.2, 1.3], ROAD_W = [1.5, 1.2, 1], PLACE_AT = [6.5, 2.4, .7, .22], PLACE_PX = [14, 13, 12, 11];
@@ -358,27 +362,28 @@
   cv.addEventListener('wheel', function (e) { e.preventDefault(); var b = pos(e); zoom(Math.exp(Math.max(-80, Math.min(80, e.deltaY)) * .0035), b[0], b[1]); }, { passive: false });
 
   // ---- "Mapa detalhado" (mapa.mjs): the streets, only when asked for ----
-  var gl = null, glKeys = {};
+  // `asked`: where someone asked to look while it loads, a site or (true) the view.
+  var gl = null, glKeys = {}, asked = null;
   function glKey(r) { var m = mark(r), k = [m.k, m.empty ? 'e' : '', m.sign === ASK ? 'q' : ''].join('-'); glKeys[k] = m; return k; }
   function glSite(r) { return { ext: r.id, lat: r.lat, lon: r.lon, k: glKey(r) }; }
   function glSync() { if (gl) gl.update({ sites: result.map(glSite), groups: [], selected: openId, here: here }); }
-  function glFit() { if (gl) gl.fit([[view[0], view[1]], [view[2], view[3]]]); }
+  function glFit() { asked = true; if (gl) gl.fit([[view[0], view[1]], [view[2], view[3]]]); }
   function isDark() { var th = document.documentElement.getAttribute('data-theme'); return th ? th === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; }
   function detailed(on, at) {
     var b = $('mDetail'), note = $('mapNote'), quiet = function () { note.hidden = !failed; if (failed) note.textContent = t('fail'); };
     if (!on) { if (gl) gl.remove(); gl = null; b.setAttribute('aria-pressed', 'false'); $('mapgl').hidden = true; cv.hidden = false; quiet(); square(); draw(); return; }
     b.disabled = true; note.hidden = false; note.textContent = t('glLoad'); rows.forEach(glKey);
-    var was = view, lang = N.lang(), dark = isDark();
+    var lang = N.lang(), dark = isDark(); asked = null;
     import('./mapa.mjs').then(function (m) {
       $('mapgl').hidden = false; cv.hidden = true;
       return m.open({ box: $('mapgl'), bounds: at ? undefined : [[view[0], view[1]], [view[2], view[3]]], center: at && [at.lon, at.lat], zoom: at && 17, lang: lang, dark: dark, sites: result.map(glSite), groups: [], statusOf: function (s) { return s.k; },
         statuses: Object.keys(glKeys), selected: openId, here: here, ink: colors().ink, locIcon: function () {}, onPickLoc: function () {}, powerInfo: function () {},
         icon: function (k, px) { var c = document.createElement('canvas'); c.width = c.height = px; var g = c.getContext('2d'); paint(g, glKeys[k], px / 2, px / 2, px * .84, colors()); return g.getImageData(0, 0, px, px); },
         onPick: function (id) { if (byId[id]) pick(byId[id]); },
-        onMove: function (v) { view = v; go(); } });
+        onMove: function (v) { if (gl) { view = v; go(); } } });
     }).then(function (map) { gl = map; b.setAttribute('aria-pressed', 'true'); quiet(); glSync();
       // What changed while it loaded: where to look, the language, the theme.
-      if (view !== was) glFit();
+      if (asked === true) glFit(); else if (asked) gl.fly([asked.lon, asked.lat], 17);
       if (lang !== N.lang() || dark !== isDark()) repaint(); })
       .catch(function () { $('mapgl').hidden = true; cv.hidden = false; gl = null; note.textContent = t('glFail'); draw(); })
       .then(function () { b.disabled = false; });

@@ -840,7 +840,11 @@ jobs:
           # Uma dúvida nova no OSM pode só mudar a página "Por confirmar".
           confirm = os.path.join(artifact, 'data', 'confirmar.json')
           if os.path.isfile(confirm) and not os.path.islink(confirm):
-              page['confirmar'] = json.load(open(confirm), parse_constant=no_nan)['rows']
+              # Estragado, só deixa de contar para o hash do site: o modelo sai na mesma.
+              try:
+                  page['confirmar'] = json.load(open(confirm), parse_constant=no_nan)['rows']
+              except (OSError, ValueError, KeyError, TypeError) as e:
+                  print(f'::warning::confirmar.json ilegível ({e!r})')
           site = 'sha256:' + hashlib.sha256(
               json.dumps(page, sort_keys=True, separators=(',', ':')).encode()
           ).hexdigest()

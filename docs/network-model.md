@@ -91,7 +91,7 @@ Top-level `planned`, beside `sites` (additive, no `SCHEMA` bump): the sites OSM 
 
 Top-level `toConfirm`, beside `planned` (additive, no `SCHEMA` bump): the sites of the "Por confirmar" page that are in none of `sites`, `planned` (`construction`) and `operating`, so that olh'o'posto can open a page where people leave photos and comments. `to_confirm.py` adds it after `ohmigo_dataset.py`. **There may be no charger there:** never show one as a place to charge. Shape of `planned`, with:
 
-- `id`: the OSM element (`OSM-n123`), or `CNF-` and ten hex digits for a lead from the "Caça aos Postos" map. It never changes for the same lead. A site that moves to `planned` or `operating` keeps its `OSM-` id.
+- `id`: the OSM element (`OSM-n123`), or `CNF-` and ten hex digits for a lead from the "Caça aos Postos" map. It never changes for the same lead. A site that moves to `planned` or `operating` keeps its `OSM-` id, unless it was one stall here and its whole site is mapped there: then its element is in that entry's `osm.stalls`.
 - `lifecycle`: always `unconfirmed`. `osm` is absent on a lead; `npts` can be `null`.
 - `notes`: what was written about it, as written, in Portuguese. Third-party text.
 - `near`: the OSM element of a site being built within 50 m, which may be this one. Said, not decided.
