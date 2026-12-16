@@ -25,7 +25,7 @@
     works: 'Em construção no OSM', planned: 'Planeado no OSM', disused: 'Desativado no OSM', edited: 'Última edição no OSM: {d}', fromMap: 'Do mapa Caça aos Postos',
     go: 'Como chegar', onMap: 'Ver no mapa', street: 'Mapa detalhado', dCode: 'Código', dSockets: 'Tomadas', dNap: 'No NAP', yes: 'Sim, já publicado', no: 'Não', dBeside: 'Sem ser', dCoord: 'Coordenadas', dRaw: 'Nota original',
     byNap: 'Há um posto do NAP a {m} m ({id}): vê se não é o mesmo.', byWorks: 'O OSM tem um posto em construção a {m} m: pode ser este.',
-    been: 'Já lá foste?', beenOsm: 'Quando a dúvida for resolvida no OSM, o posto sai desta lista.', beenMap: 'Conta no grupo, para o mapa se atualizar.',
+    been: 'Já lá foste?', beenOsm: 'Quando a dúvida for resolvida no OSM, o posto sai desta lista.', beenMap: 'Conta no grupo, para o mapa se atualizar.', noPage: 'Se lá houver posto ou obras, envia uma foto: cria a página dele no olh\'o\'posto.',
     which: 'Comentário e foto sobre o posto:', comment: 'Comentar no olh\'o\'posto', photo: 'Enviar foto', osm: 'Ver/editar no OSM', telegram: 'Contar no Telegram',
     geoNo: 'Não foi possível saber onde estás. Escreve uma localidade.', glLoad: 'A carregar as ruas…', glFail: 'Não foi possível carregar o mapa detalhado.',
     credit: 'Possíveis novos: {a}, de Alexandre Moleiro.', creditName: 'Caça aos Postos de Carregamento'
@@ -49,7 +49,7 @@
     works: 'Under construction on OSM', planned: 'Planned on OSM', disused: 'Disused on OSM', edited: 'Last edited on OSM: {d}', fromMap: 'From the Caça aos Postos map',
     go: 'Directions', onMap: 'Show on map', street: 'Detailed map', dCode: 'Code', dSockets: 'Sockets', dNap: 'On the NAP', yes: 'Yes, already listed', no: 'No', dBeside: 'Other than', dCoord: 'Coordinates', dRaw: 'Original note',
     byNap: 'There is a NAP charger {m} m away ({id}): check it is not the same one.', byWorks: 'OSM has a charger under construction {m} m away: it may be this one.',
-    been: 'Been there?', beenOsm: 'Once the question is settled on OSM, the charger leaves this list.', beenMap: 'Tell the group, so the map gets updated.',
+    been: 'Been there?', beenOsm: 'Once the question is settled on OSM, the charger leaves this list.', beenMap: 'Tell the group, so the map gets updated.', noPage: 'If there is a charger or building work there, send a photo: it creates its page on olh\'o\'posto.',
     which: 'Comment and photo about charger:', comment: 'Comment on olh\'o\'posto', photo: 'Send a photo', osm: 'View/edit on OSM', telegram: 'Tell the Telegram group',
     geoNo: 'We could not tell where you are. Type a town instead.', glLoad: 'Loading the streets…', glFail: 'The detailed map could not be loaded.',
     credit: 'Possible new chargers: {a}, by Alexandre Moleiro.', creditName: 'Caça aos Postos de Carregamento'
@@ -129,8 +129,11 @@
   function link(href, text, cls) { return el('a', { class: 'btn' + (cls || ''), href: href, target: '_blank', rel: 'noopener noreferrer' }, text); }
   // Every row has a page on olh'o'posto, for comments and photos: it makes them from the
   // network model (`toConfirm`). A lead that came in since its last import may wait an hour.
+  // A row with no `oop` (data from before, or a run without the umap) has no page yet:
+  // its first photo makes one (we fill in the name and where), and comments wait for it.
   function oop(r) {
     var en = N.lang() === 'en', to = 'https://olhaoposto.ocarroeletrico.com' + (en ? '/en' : ''), enc = encodeURIComponent, id = r.picked || r.oop;
+    if (!id) return [link(to + (en ? '/stations/add' : '/postos/adicionar') + '?nome=' + enc([title(r), r.lead && r.lead.place, r.city].filter(Boolean).join(', ').slice(0, 120)) + '&lat=' + r.lat + '&lon=' + r.lon, t('photo'))];
     return [link(to + (en ? '/stations/' : '/postos/') + enc(id) + '#comentarios', t('comment')),
       link(to + (en ? '/upload' : '/enviar') + '?posto=' + enc(id), t('photo'))];
   }
@@ -154,7 +157,7 @@
       dl,
       r.raw ? [el('h3', null, t('dRaw')), r.raw.map(function (x) { return el('blockquote', { class: 'small muted', lang: 'pt' }, '«' + x + '»'); })] : null,
       el('h3', null, t('been')),
-      el('p', { class: 'small muted' }, t(r.lead ? 'beenMap' : 'beenOsm')),
+      el('p', { class: 'small muted' }, (r.picked || r.oop ? '' : t('noPage') + ' ') + t(r.lead ? 'beenMap' : 'beenOsm')),
       // Several NAP sites in one card, each with its own page on olh'o'posto.
       r.sites ? el('label', { class: 'small which' }, t('which'), el('select', { onchange: function (e) { r.picked = e.target.value; fill(); } },
         r.sites.map(function (s) { return el('option', { value: s.id, selected: s.id === (r.picked || r.oop) ? '' : null }, s.code); }))) : null,

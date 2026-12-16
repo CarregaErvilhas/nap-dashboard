@@ -363,12 +363,16 @@ def umap_features(cache=CACHE):
         return None
 
 
-def published_leads(path=PUBLISHED):
+def published_rows(path=PUBLISHED):
     try:
         with open(path, encoding='utf-8') as fh:
-            return [r for r in json.load(fh)['rows'] if r['src'] == 'umap']
-    except (OSError, ValueError, KeyError):
+            return list(json.load(fh)['rows'])
+    except (OSError, ValueError, KeyError, TypeError):
         return []
+
+
+def published_leads(path=PUBLISHED):
+    return [r for r in published_rows(path) if r.get('src') == 'umap']
 
 
 REGIONS = {'mainland': 'CONT', 'madeira': 'MAD', 'azores': 'AZO'}
@@ -380,12 +384,14 @@ def page_id(row):
     return row['id'] if row['src'] == 'osm' else 'CNF-' + hashlib.sha256(row['id'].encode()).hexdigest()[:10]
 
 
-def to_confirm(rows):
+def to_confirm(rows, known=None):
     """The model's `toConfirm`: the rows no other list of it has, shaped as `planned`.
-    olh'o'posto makes their pages from it, so from here on every row has its `oop`."""
+    olh'o'posto makes their pages from it, so from here on every row has its `oop`.
+    `known`: in a run that publishes no `toConfirm`, only the pages olh'o'posto already
+    has; a row new to this run gets no `oop` (the page offers to create its page instead)."""
     out = []
     for r in rows:
-        if r.get('oop'):
+        if r.get('oop') or (known is not None and page_id(r) not in known):
             continue
         r['oop'] = page_id(r)
         out.append({
@@ -421,7 +427,8 @@ def main():
     rows = data['rows']
     # Without the leads of this run the key stays out: a reader keeps what it had.
     model.pop('toConfirm', None)
-    unlisted = to_confirm(rows)
+    # Without the leads, no `toConfirm`: only the pages an earlier list made.
+    unlisted = to_confirm(rows, None if features is not None else {r.get('oop') for r in published_rows()})
     if features is not None:
         model['toConfirm'] = unlisted
     save(MODEL, model)
