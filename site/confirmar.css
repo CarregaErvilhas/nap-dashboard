@@ -45,6 +45,7 @@
 .cf .site .age { grid-column: 1 / -1; color: var(--muted); font-size: var(--step--1); }
 .cf .detail h3 { font-size: 1rem; margin: 16px 0 2px; }
 .cf .detail h3 + p { margin: 0; }
+.cf .detail .which { display: grid; gap: 4px; margin-top: 12px; }
 .cf .detail blockquote { margin: 0; overflow-wrap: anywhere; }
 .cf .mapsheet .site, .cf .mapsheet .site.sel { border: 0; box-shadow: none; }
 .cf .mapsheet .site > button, .cf .mapsheet .detail { padding-inline: 0; }

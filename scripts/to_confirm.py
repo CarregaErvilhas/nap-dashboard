@@ -298,6 +298,8 @@ def osm_rows(model, els):
         if here:
             row.update({k: v for k, v in site_fields(here).items() if v})
             row.update(city=here[0]['city'], oop=here[0]['id'])
+            if len(here) > 1:   # one trip, but each has its own page there: the visitor says which
+                row['sites'] = [{'id': s['id'], 'code': s.get('code') or s['id']} for s in here]
             if row['name'] in row['codes']:   # the code is shown anyway
                 row['name'] = here[0].get('address')
         rows.append(row)
