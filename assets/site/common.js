@@ -211,7 +211,19 @@
     document.title = use[0];
     if (desc && use[1]) desc.setAttribute('content', use[1]);
   }
-  function refresh() { syncHead(); applyI18n(); syncTools(); listeners.forEach(function (fn) { fn(); }); }
+  function syncLangLinks() {
+    var q = typeof location !== 'undefined' && /[?&]lang=(pt|en)\b/.exec(location.search || '');
+    if (!q) return;
+    var chosen = A.state.lang;
+    document.querySelectorAll('footer a[href]').forEach(function (a) {
+      var raw = a.getAttribute('href');
+      if (!raw || /^(?:https?:|mailto:|#)/i.test(raw)) return;
+      var base = raw.split('?')[0];
+      if (!/\.html$/i.test(base)) return;
+      a.setAttribute('href', base + '?lang=' + chosen);
+    });
+  }
+  function refresh() { syncHead(); applyI18n(); syncTools(); syncLangLinks(); listeners.forEach(function (fn) { fn(); }); }
 
   function syncTools() {
     document.querySelectorAll('[data-set]').forEach(function (b) {
