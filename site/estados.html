@@ -18,6 +18,7 @@
 <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="vizinho.css">
+<link rel="stylesheet" href="license-bar.css">
 <script src="boot.js"></script>
 <title>Estados das tomadas: o que o NAP declara e como o lemos</title>
 <meta name="nap-page" content="estados">
@@ -99,6 +100,8 @@
     <h1 data-i18n="esH1">Estados das tomadas</h1>
     <p data-i18n="esLead">Cada operador declara ao NAP o estado de cada tomada. Aqui está o que cada estado quer dizer, e os dois casos em que o mostramos de outra forma, com os números que o justificam.</p>
   </div>
+  <p class="note" data-lang="pt"><strong>Licenciamento comercial:</strong> gratuito para condutores, investigação académica sem fins comerciais e associações sem fins lucrativos. Uso comercial ou empresarial dos dados, métricas de estado e relatórios requer <a href="https://ocarroeletrico.com/licenciamento/" target="_blank" rel="noopener">licença comercial</a> (<a href="condicoes.html">condições de utilização</a>).</p>
+  <p class="note" data-lang="en"><strong>Commercial licensing:</strong> free for drivers, non-commercial academic research and non-profit associations. Commercial or business use of the data, status metrics and reports requires a <a href="https://ocarroeletrico.com/en/licensing/" target="_blank" rel="noopener">commercial licence</a> (<a href="condicoes.html">terms of service</a>).</p>
   <section class="block" aria-labelledby="hList"><h2 id="hList" data-i18n="hList">Os estados</h2>
     <div id="esList"></div></section>
   <section class="block" aria-labelledby="hShared"><h2 id="hShared" data-i18n="hShared">Tomadas partilhadas: não é avaria</h2>
@@ -109,8 +112,9 @@
     <div id="esWhere"></div></section>
 </main>
 <footer><div class="wrap">
-  <nav class="foot-nav" aria-label="Ligações do site e do grupo" data-i18n-label="navFoot"><a href="grupo.html"><span data-lang="pt">O grupo</span><span data-lang="en">The group</span></a> <a href="https://ocarroeletrico.com/" target="_blank" rel="noopener">ocarroeletrico.com</a> <a href="https://ceme.ocarroeletrico.com/" target="_blank" rel="noopener"><span data-lang="pt">Comparador CEME</span><span data-lang="en">EV Tariff Comparison</span></a> <a href="https://ohmigo.ocarroeletrico.com/" target="_blank" rel="noopener">ohmigo</a> <a href="privacidade.html"><span data-lang="pt">Privacidade</span><span data-lang="en">Privacy</span></a> <a href="condicoes.html"><span data-lang="pt">Condições</span><span data-lang="en">Terms</span></a> <a href="https://github.com/CarregaErvilhas/nap-dashboard" target="_blank" rel="noopener"><span data-lang="pt">Código no GitHub</span><span data-lang="en">Code on GitHub</span></a> <button class="linkbtn" type="button" data-install-open><span data-lang="pt">Instalar app</span><span data-lang="en">Install app</span></button></nav>
+  <nav class="foot-nav" aria-label="Ligações do site e do grupo" data-i18n-label="navFoot"><a href="grupo.html"><span data-lang="pt">O grupo</span><span data-lang="en">The group</span></a> <a href="https://ocarroeletrico.com/" target="_blank" rel="noopener">ocarroeletrico.com</a> <a href="https://ceme.ocarroeletrico.com/" target="_blank" rel="noopener"><span data-lang="pt">Comparador CEME</span><span data-lang="en">EV Tariff Comparison</span></a> <a href="https://ohmigo.ocarroeletrico.com/" target="_blank" rel="noopener">ohmigo</a> <a href="privacidade.html"><span data-lang="pt">Privacidade</span><span data-lang="en">Privacy</span></a> <a href="condicoes.html"><span data-lang="pt">Condições</span><span data-lang="en">Terms</span></a> <a href="https://ocarroeletrico.com/licenciamento/" target="_blank" rel="noopener" data-lang="pt">Licenciamento</a> <a href="https://ocarroeletrico.com/en/licensing/" target="_blank" rel="noopener" data-lang="en">Licensing</a> <a href="https://github.com/CarregaErvilhas/nap-dashboard" target="_blank" rel="noopener"><span data-lang="pt">Código no GitHub</span><span data-lang="en">Code on GitHub</span></a> <button class="linkbtn" type="button" data-install-open><span data-lang="pt">Instalar app</span><span data-lang="en">Install app</span></button></nav>
   <p class="foot-credit">© 2026 O Carro Elétrico · <span data-lang="pt">Dados</span><span data-lang="en">Data</span>: NAP (MOBI.E), DGEG, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+  <p class="foot-credit"><span data-lang="pt">Gratuito para condutores e comunidade. Uso comercial requer licença — <a href="https://ocarroeletrico.com/licenciamento/" target="_blank" rel="noopener">ver licenciamento</a>.</span><span data-lang="en">Free for drivers and the community. Commercial use requires a licence — <a href="https://ocarroeletrico.com/en/licensing/" target="_blank" rel="noopener">see licensing</a>.</span></p>
   <details class="foot-more"><summary><span data-lang="pt">Fontes, licença e notas</span><span data-lang="en">Sources, licence and notes</span></summary>
   <p data-lang="pt">Retrato de <time datetime="2026-12-14T05:55:03.610Z" title="2026-12-14T05:55:03.610Z">2026-12-14</time>. Os estados são os que cada operador declara. Os preços são a taxa do operador (OPC), sem IVA e sem a energia do teu comercializador.</p>
   <p data-lang="en">Snapshot of <time datetime="2026-12-14T05:55:03.610Z" title="2026-12-14T05:55:03.610Z">2026-12-14</time>. Statuses are what each operator declares. Prices are the operator (CPO) fee, without VAT and without your supplier's energy.</p>
@@ -238,6 +242,7 @@
 <script src="common.js"></script>
 <script src="install.js"></script>
 <script src="vizinho.js" data-site="nap" defer></script>
+<script src="license-bar.js" defer></script>
 <script src="estados.js"></script>
 </body>
 </html>

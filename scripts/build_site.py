@@ -348,7 +348,7 @@ def render(data, outdir='site', archive_url=None):
             tmpl = social_tags(tmpl, page)
         else:
             tmpl = re.sub(
-                r'((?:href|src)=")(app\.css|vizinho\.css|boot\.js|common\.js|install\.js|vizinho\.js|favicon\.\w+|apple-touch-icon\.png|icon-192\.png|site\.webmanifest|fonts/[^"]+|(?:index|rede|explorar|operadores|grupo|estados|confirmar|privacidade|condicoes)\.html)(")',
+                r'((?:href|src)=")(app\.css|vizinho\.css|license-bar\.css|boot\.js|common\.js|install\.js|vizinho\.js|license-bar\.js|favicon\.\w+|apple-touch-icon\.png|icon-192\.png|site\.webmanifest|fonts/[^"]+|(?:index|rede|explorar|operadores|grupo|estados|confirmar|privacidade|condicoes)\.html)(")',
                 r'\1/\2\3', tmpl)
         left = re.findall(r'<!--(?:PANEL:\w+|SNAPSHOT|CHROME:\w+|GROUP:\w+)-->', tmpl)
         if left:
