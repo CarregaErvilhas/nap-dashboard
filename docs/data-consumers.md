@@ -302,6 +302,8 @@ These are the site's own working data: abbreviated keys, shaped by `assets/site/
 
 ## Attribution and licences
 
+The hosted endpoints (`proximacentauri.ocarroeletrico.com`, `postos.ocarroeletrico.com/data/*`, `ohm-age.ocarroeletrico.com`, `maptiles.ocarroeletrico.com`) are free for individual drivers in personal use, non-commercial academic research and non-profit associations. Any commercial, professional or business consumption of these hosted endpoints requires a prior commercial licence (<https://ocarroeletrico.com/en/licensing/>, `info@ocarroeletrico.com`); see [Terms of service](https://postos.ocarroeletrico.com/condicoes.html) and [O Carro Elétrico hosted services terms](https://ocarroeletrico.com/en/terms/).
+
 The files mix data under several licences. Using them does not relicense them:
 
 - This repository's own code, text and analysis are `PolyForm-Noncommercial-1.0.0`; credit <https://postos.ocarroeletrico.com/>.
