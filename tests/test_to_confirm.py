@@ -106,6 +106,17 @@ class Rows(unittest.TestCase):
         self.assertEqual([r.get('n') for r in rows], [2, 1])
         self.assertEqual((rows[0]['tasks'], rows[0]['raw'], rows[0]['ts']), (['exists'], ['Verificar se ainda existe'], '2026-02-01'))
 
+    def test_a_site_partly_being_built_is_being_built(self):
+        rows = self.build([site('A', 40, -8)], [
+            node(1, 40.1, -8.1, amenity='charging_station', operator='X', fixme='Verificar obras'),
+            node(2, 40.1001, -8.1, construction__man_made='charge_point', operator='X', fixme='Verificar obras'),
+            node(3, 40.1, -8.1001, planned__man_made='charge_point', operator='X', fixme='Verificar obras')])
+        self.assertEqual([(r['n'], r['life']) for r in rows], [(3, 'works')])
+        rows = self.build([site('A', 40, -8)], [
+            node(1, 40.1, -8.1, amenity='charging_station', operator='X', fixme='x'),
+            node(2, 40.1001, -8.1, disused__man_made='charge_point', operator='X', fixme='x')])
+        self.assertEqual([(r['n'], r.get('life')) for r in rows], [(2, None)])   # one bay: the site is open
+
     def test_a_doubt_takes_the_nap_site_by_element_or_code(self):
         rows = self.build([site('OPC-AAA-00001', 40, -8, 'node/1'), site('OPC-AAA-00002', 41, -8, code='AAA-00002')], [
             node(1, 40, -8, amenity='charging_station', fixme='x'), node(2, 41, -8, amenity='charging_station', ref='AAA-00002', fixme='x'),
@@ -153,19 +164,22 @@ class Feed(unittest.TestCase):
 
 
 class Layers(unittest.TestCase):
-    def test_only_the_layers_the_map_has_now(self):
+    def test_only_the_leads_layer_while_the_map_has_it(self):
+        leads = f'datalayer_1386222_{tc.LEADS_LAYER}.json'
         def put(name, data):
             with open(os.path.join(d, name), 'w', encoding='utf-8') as fh:
                 json.dump(data, fh)
         with tempfile.TemporaryDirectory() as d:
             self.assertIsNone(tc.umap_features(d))
-            put('map_1386222.json', {'properties': {'datalayers': [{'id': 'new'}]}})
-            put('datalayer_1386222_old.json', {'features': [{'id': 'gone'}]})
+            put('map_1386222.json', {'properties': {'datalayers': [{'id': 'other'}, {'id': tc.LEADS_LAYER}]}})
+            put('datalayer_1386222_other.json', {'features': [{'id': 'not ours'}]})
             self.assertIsNone(tc.umap_features(d))   # no copy of the one it has
-            put('datalayer_1386222_new.json', {'features': []})
+            put(leads, {'features': []})
             self.assertEqual(tc.umap_features(d), [])   # emptied by its author: no leads
-            put('datalayer_1386222_new.json', {'features': [{'id': 'a'}]})
+            put(leads, {'features': [{'id': 'a'}]})
             self.assertEqual(tc.umap_features(d), [{'id': 'a'}])
+            put('map_1386222.json', {'properties': {'datalayers': [{'id': 'other'}]}})
+            self.assertEqual(tc.umap_features(d), [])   # taken out by its author
 
 
 class OsmCopy(unittest.TestCase):

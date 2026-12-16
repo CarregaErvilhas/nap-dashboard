@@ -36,6 +36,7 @@ MODEL = 'data/ohmigo_chargers.json'
 DUMP = 'data/umap_cache/todos.json'
 CACHE = 'data/umap_cache'   # osm_umap.py: map_<map>.json and datalayer_<map>_<layer>.json
 CACA_MAP = 1386222
+LEADS_LAYER = 'ddeacf80-cc0c-4d1a-8739-79e8a28b89fc'   # "Possíveis novos postos", the one we have permission for
 PUBLISHED = 'site/data/confirmar.json'
 OUT = 'data/to_confirm.json'
 CLUSTER_M = 40    # doubts this close, of one operator, are one site
@@ -282,9 +283,11 @@ def osm_rows(model, els):
         i = min(range(len(g['keys'])), key=lambda k: (not any(t.endswith('amenity') for t in g['els'][k]['tags']), k))
         key, e, here = g['keys'][i], g['els'][i], list(g['sites'].values())
         n_site, d = near(e['ll'])
+        # Part of it being built is news; one disused bay does not close the site.
         lives = {life(x['tags']) for x in g['els']}
+        state = next((x for x in ('works', 'planned') if x in lives), 'disused' if lives == {'disused'} else None)
         tasks, raw = asks(g['els'])
-        row = {'id': f"OSM-{key[0]}{key.split('/')[1]}", 'el': key, 'life': next(iter(lives)) if len(lives) == 1 else None,
+        row = {'id': f"OSM-{key[0]}{key.split('/')[1]}", 'el': key, 'life': state,
                'name': e['tags'].get('name') or e['tags'].get('ref'), 'op': g['op'], 'city': n_site['city'] if d <= CITY_M else None,
                'lat': e['ll'][0], 'lon': e['ll'][1], 'n': len(g['els']), 'kw': kw_of(g['els']), 'conns': [], 'codes': [],
                'tasks': tasks, 'raw': raw, 'ts': last(g['els']), 'oop': open_on_osm.get(key)}
@@ -339,19 +342,19 @@ def build(model, dump, features=()):
 
 
 def umap_features(cache=CACHE):
-    """The features of the layers the map has now (the cache also keeps the files of
-    layers he took out), or None when umap was down and there is no copy of them."""
-    out = []
+    """The leads' features, or None when umap was down and there is no copy of them.
+    None of them when the map no longer has the layer (the cache keeps its file)."""
     try:
         with open(f'{cache}/map_{CACA_MAP}.json', encoding='utf-8') as fh:
             layers = json.load(fh)['properties']['datalayers']
-        for layer in layers:
-            with open(f"{cache}/datalayer_{CACA_MAP}_{layer['id']}.json", encoding='utf-8') as fh:
-                out += json.load(fh).get('features') or []
+        if LEADS_LAYER not in [layer['id'] for layer in layers]:
+            print('aviso: o mapa Caça aos Postos já não tem a camada das pistas', file=sys.stderr)
+            return []
+        with open(f'{cache}/datalayer_{CACA_MAP}_{LEADS_LAYER}.json', encoding='utf-8') as fh:
+            return json.load(fh).get('features') or []
     except (OSError, ValueError, KeyError, TypeError) as e:
         print(f'aviso: sem as pistas do umap nesta corrida ({e!r}): ficam as do site', file=sys.stderr)
         return None
-    return out
 
 
 def published_leads(path=PUBLISHED):
