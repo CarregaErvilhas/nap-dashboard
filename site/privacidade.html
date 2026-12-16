@@ -18,6 +18,7 @@
 <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="vizinho.css">
+<link rel="stylesheet" href="license-bar.css">
 <script src="boot.js"></script>
 <title>Privacidade — Postos PT</title>
 <meta name="nap-page" content="privacidade">
@@ -108,6 +109,7 @@
 <li><code>nap-stops</code>: se o aviso de paragem lenta abre na vista simples ou com todos os detalhes.</li>
 <li><code>nap-install</code>: quando fechaste o aviso «Postos PT como app», para não o voltar a mostrar durante 30 dias.</li>
 <li><code>oce.vizinho.queue</code>, <code>oce.vizinho.last</code> e <code>oce.vizinho.snooze</code> (mais <code>oce.vizinho.visit</code> em <code>sessionStorage</code>): qual o outro site do grupo O Carro Elétrico sugerido nesta visita, a fila de rotação sem repetir e, se fechares a sugestão, o adiamento de 7 dias.</li>
+<li><code>oce.license.ack</code>: registo de que o aviso de licenciamento comercial já foi mostrado ou fechado, para não o voltar a mostrar durante 90 dias.</li>
 </ul>
 <h2>O que o alojamento vê</h2>
 <p>O site é servido pelo GitHub Pages. Como em qualquer alojamento web, o GitHub recebe o teu endereço IP e os dados normais do pedido (navegador, página pedida) e trata-os segundo a sua <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">declaração de privacidade</a>. Nós não temos acesso a esses registos nem os usamos.</p>
@@ -141,6 +143,7 @@
 <li><code>nap-stops</code>: whether the slow stop notice opens in the simple view or with every detail.</li>
 <li><code>nap-install</code>: when you closed the “Postos PT as an app” banner, so it stays hidden for 30 days.</li>
 <li><code>oce.vizinho.queue</code>, <code>oce.vizinho.last</code> and <code>oce.vizinho.snooze</code> (plus <code>oce.vizinho.visit</code> in <code>sessionStorage</code>): which sibling site of the O Carro Elétrico group is suggested on this visit, the non-repeating rotation queue and, if you dismiss the suggestion, the 7-day snooze.</li>
+<li><code>oce.license.ack</code>: record that the commercial-licensing notice has already been shown or dismissed, so it stays hidden for 90 days.</li>
 </ul>
 <h2>What the host sees</h2>
 <p>The site is served by GitHub Pages. As with any web host, GitHub receives your IP address and the usual request data (browser, requested page) and handles it under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacy statement</a>. We have no access to those logs and do not use them.</p>
@@ -163,8 +166,9 @@
 </section>
 </main>
 <footer><div class="wrap">
-  <nav class="foot-nav" aria-label="Ligações do site e do grupo" data-i18n-label="navFoot"><a href="grupo.html"><span data-lang="pt">O grupo</span><span data-lang="en">The group</span></a> <a href="https://ocarroeletrico.com/" target="_blank" rel="noopener">ocarroeletrico.com</a> <a href="https://ceme.ocarroeletrico.com/" target="_blank" rel="noopener"><span data-lang="pt">Comparador CEME</span><span data-lang="en">EV Tariff Comparison</span></a> <a href="https://ohmigo.ocarroeletrico.com/" target="_blank" rel="noopener">ohmigo</a> <a href="privacidade.html"><span data-lang="pt">Privacidade</span><span data-lang="en">Privacy</span></a> <a href="condicoes.html"><span data-lang="pt">Condições</span><span data-lang="en">Terms</span></a> <a href="https://github.com/CarregaErvilhas/nap-dashboard" target="_blank" rel="noopener"><span data-lang="pt">Código no GitHub</span><span data-lang="en">Code on GitHub</span></a> <button class="linkbtn" type="button" data-install-open><span data-lang="pt">Instalar app</span><span data-lang="en">Install app</span></button></nav>
+  <nav class="foot-nav" aria-label="Ligações do site e do grupo" data-i18n-label="navFoot"><a href="grupo.html"><span data-lang="pt">O grupo</span><span data-lang="en">The group</span></a> <a href="https://ocarroeletrico.com/" target="_blank" rel="noopener">ocarroeletrico.com</a> <a href="https://ceme.ocarroeletrico.com/" target="_blank" rel="noopener"><span data-lang="pt">Comparador CEME</span><span data-lang="en">EV Tariff Comparison</span></a> <a href="https://ohmigo.ocarroeletrico.com/" target="_blank" rel="noopener">ohmigo</a> <a href="privacidade.html"><span data-lang="pt">Privacidade</span><span data-lang="en">Privacy</span></a> <a href="condicoes.html"><span data-lang="pt">Condições</span><span data-lang="en">Terms</span></a> <a href="https://ocarroeletrico.com/licenciamento/" target="_blank" rel="noopener" data-lang="pt">Licenciamento</a> <a href="https://ocarroeletrico.com/en/licensing/" target="_blank" rel="noopener" data-lang="en">Licensing</a> <a href="https://github.com/CarregaErvilhas/nap-dashboard" target="_blank" rel="noopener"><span data-lang="pt">Código no GitHub</span><span data-lang="en">Code on GitHub</span></a> <button class="linkbtn" type="button" data-install-open><span data-lang="pt">Instalar app</span><span data-lang="en">Install app</span></button></nav>
   <p class="foot-credit">© 2026 O Carro Elétrico · <span data-lang="pt">Dados</span><span data-lang="en">Data</span>: NAP (MOBI.E), DGEG, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+  <p class="foot-credit"><span data-lang="pt">Gratuito para condutores e comunidade. Uso comercial requer licença — <a href="https://ocarroeletrico.com/licenciamento/" target="_blank" rel="noopener">ver licenciamento</a>.</span><span data-lang="en">Free for drivers and the community. Commercial use requires a licence — <a href="https://ocarroeletrico.com/en/licensing/" target="_blank" rel="noopener">see licensing</a>.</span></p>
   <details class="foot-more"><summary><span data-lang="pt">Fontes, licença e notas</span><span data-lang="en">Sources, licence and notes</span></summary>
   <p data-lang="pt">Retrato de <time datetime="2026-12-14T05:55:03.610Z" title="2026-12-14T05:55:03.610Z">2026-12-14</time>. Os estados são os que cada operador declara. Os preços são a taxa do operador (OPC), sem IVA e sem a energia do teu comercializador.</p>
   <p data-lang="en">Snapshot of <time datetime="2026-12-14T05:55:03.610Z" title="2026-12-14T05:55:03.610Z">2026-12-14</time>. Statuses are what each operator declares. Prices are the operator (CPO) fee, without VAT and without your supplier's energy.</p>
@@ -292,5 +296,6 @@
 <script src="common.js"></script>
 <script src="install.js"></script>
 <script src="vizinho.js" data-site="nap" defer></script>
+<script src="license-bar.js" defer></script>
 </body>
 </html>
