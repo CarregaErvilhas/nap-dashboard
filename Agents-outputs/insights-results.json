@@ -18,8 +18,8 @@
         "0002PR0023",
         "0004PR0010"
       ],
-      "title_pt": "Reativação em massa do Continente trouxe 143 pontos sem operador declarado",
-      "title_en": "Continente's mass reactivation brought back 143 points with no declared operator",
+      "title_pt": "Reativação em massa do Continente trouxe 143 locais sem operador declarado",
+      "title_en": "Continente's mass reactivation brought back 143 sites with no declared operator",
       "body_pt": "A rede ganhou 307 locais reativados esta semana e o Continente explica a maior subida: +501 pontos suspensos e +136 importantes, com `0001PR0032` e `0002PR0023` entre os exemplos. O lote não veio limpo — `missing_operator` passou de 0 para 143 e `usage_missing` subiu 301, para 1239, no mesmo OPC. Isto aponta para um backfill incompleto na reativação e não para 143 postos novos sem dono, pelo que os 585 locais e 1239 pontos do CONT devem ser reauditados antes de tomar as contagens como definitivas.",
       "body_en": "The network gained 307 reactivated sites this week and Continente drives the largest increase: +501 suspended and +136 important points, with `0001PR0032` and `0002PR0023` among the examples. The batch did not come back clean — `missing_operator` went from 0 to 143 and `usage_missing` rose by 301, to 1239, in the same OPC. That points to an incomplete backfill during reactivation rather than 143 new ownerless sites, so CONT's 585 sites and 1239 points should be re-audited before the counts are taken as final.",
       "evidence": "307 locais reativados; CONT: sus 1199→1700 (+501), imp 284→420 (+136), missing_operator 0→143, usage_missing 938→1239 (+301)."
@@ -75,9 +75,9 @@
       ],
       "title_pt": "476 pontos com classe de 800 V errada, 170 deles em carregadores Alpitronic HYC_50",
       "title_en": "476 points with the wrong 800 V class, 170 of them on Alpitronic HYC_50 chargers",
-      "body_pt": "A classe de 800 V está errada em 476 pontos; o Continente pesa 229 e o modelo Alpitronic HYC_50, sozinho, 170. Os restantes concentram-se na Atlante (40), Repsol (35), Galp Power (30) e EDP Comercial (27), com casos de tensão NAP de 400–500 V contra 1000 V no OSM. Para quem filtra HPC por compatibilidade de 800 V isto esconde postos aptos, e um mapa por modelo, começando pelo HYC_50, resolve 36% dos casos.",
-      "body_en": "The 800 V class is wrong on 476 points; Continente accounts for 229 and the Alpitronic HYC_50 model alone for 170. The rest are concentrated in Atlante (40), Repsol (35), Galp Power (30) and EDP Comercial (27), with cases where NAP tension is 400–500 V against 1000 V in OSM. For anyone filtering HPC by 800 V compatibility this hides capable sites, and a per-model map starting with the HYC_50 fixes 36% of the cases.",
-      "evidence": "476 casos; CONT 229 (48%); Alpitronic HYC_50 170 (36%); ATLA 40, REPS 35, GLPP 30, EDPC 27."
+      "body_pt": "A classe de 800 V está errada em 476 pontos; o Continente pesa 229 e o modelo Alpitronic HYC_50, sozinho, 170. Os restantes concentram-se na Atlante (49), Repsol (43), Galp Power (30) e EDP Comercial (27), com casos de tensão NAP de 400–500 V contra 1000 V no OSM. Para quem filtra HPC por compatibilidade de 800 V isto esconde postos aptos, e um mapa por modelo, começando pelo HYC_50, resolve 36% dos casos.",
+      "body_en": "The 800 V class is wrong on 476 points; Continente accounts for 229 and the Alpitronic HYC_50 model alone for 170. The rest are concentrated in Atlante (49), Repsol (43), Galp Power (30) and EDP Comercial (27), with cases where NAP tension is 400–500 V against 1000 V in OSM. For anyone filtering HPC by 800 V compatibility this hides capable sites, and a per-model map starting with the HYC_50 fixes 36% of the cases.",
+      "evidence": "476 casos; CONT 229 (48%); Alpitronic HYC_50 170 (36%); ATLA 49, REPS 43, GLPP 30, EDPC 27."
     },
     {
       "id": "potencia-kw-w",
