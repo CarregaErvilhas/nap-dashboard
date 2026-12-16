@@ -265,6 +265,74 @@ class Proxima(unittest.TestCase):
         hc.fetch(hc.OHMIGO, attempts=1, wait=0)
         self.assertEqual(seen, {f'{hc.PROXIMA}/chargers.json': 'gzip', hc.OHMIGO: None})
 
+    def test_internal_header_scoped_to_internal_https_hosts(self):
+        seen = {}
+        unredirected = {}
+
+        class Ok:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self, n=-1):
+                return b'{}'
+
+        def fake(req, timeout):
+            seen[req.full_url] = req.get_header('X-oce-internal')
+            unredirected[req.full_url] = req.unredirected_hdrs.get('X-oce-internal')
+            return Ok()
+
+        real = hc.urllib.request.urlopen
+        hc.urllib.request.urlopen = fake
+        self.addCleanup(setattr, hc.urllib.request, 'urlopen', real)
+
+        prev = os.environ.get('OCE_INTERNAL_SECRET')
+        def restore_env():
+            if prev is None:
+                os.environ.pop('OCE_INTERNAL_SECRET', None)
+            else:
+                os.environ['OCE_INTERNAL_SECRET'] = prev
+        self.addCleanup(restore_env)
+
+        # Sem env var (ou só espaços): nunca envia o cabeçalho.
+        os.environ.pop('OCE_INTERNAL_SECRET', None)
+        hc.fetch(f'{hc.PROXIMA}/chargers.json', attempts=1, wait=0)
+        self.assertIsNone(seen[f'{hc.PROXIMA}/chargers.json'])
+
+        os.environ['OCE_INTERNAL_SECRET'] = '   '
+        hc.fetch(f'{hc.ARCHIVE}/status.json.gz', attempts=1, wait=0)
+        self.assertIsNone(seen[f'{hc.ARCHIVE}/status.json.gz'])
+
+        # Com env var: só PROXIMA e ARCHIVE em HTTPS, e nunca em redirects.
+        seen.clear()
+        unredirected.clear()
+        os.environ['OCE_INTERNAL_SECRET'] = 'top-secret-token'
+        allowed = [
+            f'{hc.PROXIMA}/chargers.json',
+            f'{hc.ARCHIVE}/status.json.gz',
+            'https://PROXIMACENTAURI.ocarroeletrico.com/changes.json',
+        ]
+        disallowed = [
+            hc.OHMIGO,
+            hc.CEME,
+            f'{hc.PANORAMAX}/healthz',
+            'http://proximacentauri.ocarroeletrico.com/chargers.json',
+            'https://proximacentauri.ocarroeletrico.com.evil.example/chargers.json',
+            'https://example.invalid/data.json',
+        ]
+        for url in allowed + disallowed:
+            hc.fetch(url, attempts=1, wait=0)
+        for url in allowed:
+            self.assertEqual(seen[url], 'top-secret-token', url)
+            self.assertEqual(unredirected[url], 'top-secret-token', url)
+        for url in disallowed:
+            self.assertIsNone(seen[url], url)
+            self.assertIsNone(unredirected[url], url)
+
 
 class Fetch(unittest.TestCase):
     def patched(self, fake):

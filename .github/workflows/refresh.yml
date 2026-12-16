@@ -313,6 +313,7 @@ jobs:
           # Sem elas o fetch usa o NAP; se o arquivo falhar ou estiver velho, cai para o NAP.
           NAP_STATUS_SOURCE: ${{ vars.NAP_STATUS_SOURCE }}
           AMPERE_ARCHIVE_URL: ${{ vars.AMPERE_ARCHIVE_URL }}
+          OCE_INTERNAL_SECRET: ${{ secrets.OCE_INTERNAL_SECRET }}
         run: bash scripts/fetch_data.sh
       - name: ETL
         run: python scripts/nap_etl.py data/evChargingInfra_latest.xml data/evActualStatus_latest.xml data
@@ -404,6 +405,7 @@ jobs:
         continue-on-error: true
         env:
           AMPERE_ARCHIVE_URL: ${{ vars.AMPERE_ARCHIVE_URL }}
+          OCE_INTERNAL_SECRET: ${{ secrets.OCE_INTERNAL_SECRET }}
         run: |
           if [ -z "$AMPERE_ARCHIVE_URL" ]; then
             echo "::notice::AMPERE_ARCHIVE_URL vazio: dashboard sem painel histórico"
@@ -906,23 +908,29 @@ jobs:
       # avançar o hash publicado. Não confirma a frescura (a query string está
       # fora da chave da cache).
       - name: Check the public endpoint
+        env:
+          OCE_INTERNAL_SECRET: ${{ secrets.OCE_INTERNAL_SECRET }}
         run: |
           set -euo pipefail
+          internal_hdr=()
+          if [ -n "${OCE_INTERNAL_SECRET:-}" ]; then
+            internal_hdr=(-H "X-OCE-Internal: $OCE_INTERNAL_SECRET")
+          fi
           url=https://proximacentauri.ocarroeletrico.com/chargers.json
-          h=$(curl -fsS -o /dev/null -D - -H 'Accept-Encoding: gzip' -H 'Origin: https://postos.ocarroeletrico.com' "$url" | tr -d '\r')
+          h=$(curl -fsS -o /dev/null -D - -H 'Accept-Encoding: gzip' -H 'Origin: https://postos.ocarroeletrico.com' "${internal_hdr[@]}" "$url" | tr -d '\r')
           echo "$h" | grep -iE '^(HTTP/|content-type|content-encoding|cache-control|etag|access-control-allow-origin)'
           echo "$h" | grep -qE '^HTTP/[0-9.]+ 200' || { echo "::error::sem 200"; exit 1; }
           echo "$h" | grep -qi '^content-type: application/json' || { echo "::error::Content-Type"; exit 1; }
           echo "$h" | grep -qi '^content-encoding: gzip' || { echo "::error::sem Content-Encoding gzip"; exit 1; }
           echo "$h" | grep -qi '^cache-control: public' || { echo "::error::Cache-Control"; exit 1; }
-          echo "$h" | grep -qi '^access-control-allow-origin: \*' || { echo "::error::sem CORS *"; exit 1; }
+          echo "$h" | grep -qiE '^access-control-allow-origin: (\*|https://postos\.ocarroeletrico\.com)$' || { echo "::error::sem CORS"; exit 1; }
           # Logo a seguir ao upload, o CDN pode ainda ter a versão anterior
           # numa das idas e não na outra: o ETag lido e o 304 discordam. Lê o
           # ETag de novo e tenta outra vez antes de falhar.
           for try in 1 2 3 4; do
-            etag=$(curl -fsS -o /dev/null -D - -H 'Accept-Encoding: gzip' "$url" | tr -d '\r' | sed -n 's/^[Ee][Tt][Aa][Gg]: //p')
+            etag=$(curl -fsS -o /dev/null -D - -H 'Accept-Encoding: gzip' "${internal_hdr[@]}" "$url" | tr -d '\r' | sed -n 's/^[Ee][Tt][Aa][Gg]: //p')
             [ -n "$etag" ] || { echo "::error::sem ETag"; exit 1; }
-            code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Accept-Encoding: gzip' -H "If-None-Match: $etag" "$url")
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Accept-Encoding: gzip' -H "If-None-Match: $etag" "${internal_hdr[@]}" "$url")
             [ "$code" = 304 ] && break
             [ "$try" = 4 ] && { echo "::error::If-None-Match deu $code, não 304"; exit 1; }
             sleep 15

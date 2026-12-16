@@ -36,6 +36,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -52,10 +53,25 @@ FETCH_TABLES = ('status_events', 'snapshots', 'polls', 'static_versions')
 FULL_HISTORY = ('static_versions',)
 MISSING_AFTER = datetime.timedelta(minutes=15)
 UA = 'nap-dashboard-archive-history (+https://github.com/CarregaErvilhas/nap-dashboard)'
+INTERNAL_HOSTS = frozenset({'ohm-age.ocarroeletrico.com', 'proximacentauri.ocarroeletrico.com'})
+
+
+def internal_headers(url, secret=None):
+    """Cabeçalho interno X-OCE-Internal apenas para hosts internos em HTTPS."""
+    value = os.environ.get('OCE_INTERNAL_SECRET', '') if secret is None else secret
+    value = value.strip()
+    if not value:
+        return {}
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme == 'https' and parsed.hostname in INTERNAL_HOSTS:
+        return {'X-OCE-Internal': value}
+    return {}
 
 
 def _get(url, timeout=60):
     req = urllib.request.Request(url, headers={'User-Agent': UA})
+    for k, v in internal_headers(url).items():
+        req.add_unredirected_header(k, v)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.read()

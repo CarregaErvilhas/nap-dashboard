@@ -290,6 +290,54 @@ class SyncTest(unittest.TestCase):
         p = archive_history.rel_path('PT', 'polls', dt.date(2026, 11, 8), 5)
         self.assertEqual(archive_history.PATH_RE.findall('{"x": ["%s"]}' % p)[0][1], 'polls')
 
+    def test_get_sends_internal_header_only_to_internal_https_hosts(self):
+        seen = {}
+        unredirected = {}
+
+        class Ok:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return b'ok'
+
+        def fake(req, timeout):
+            seen[req.full_url] = req.get_header('X-oce-internal')
+            unredirected[req.full_url] = req.unredirected_hdrs.get('X-oce-internal')
+            return Ok()
+
+        real = archive_history.urllib.request.urlopen
+        archive_history.urllib.request.urlopen = fake
+        self.addCleanup(setattr, archive_history.urllib.request, 'urlopen', real)
+
+        prev = os.environ.get('OCE_INTERNAL_SECRET')
+        def restore():
+            if prev is None:
+                os.environ.pop('OCE_INTERNAL_SECRET', None)
+            else:
+                os.environ['OCE_INTERNAL_SECRET'] = prev
+        self.addCleanup(restore)
+
+        os.environ.pop('OCE_INTERNAL_SECRET', None)
+        archive_history._get('https://ohm-age.ocarroeletrico.com/v1/PT/manifest.json')
+        self.assertIsNone(seen['https://ohm-age.ocarroeletrico.com/v1/PT/manifest.json'])
+
+        seen.clear()
+        unredirected.clear()
+        os.environ['OCE_INTERNAL_SECRET'] = 'archive-secret'
+        archive_history._get('https://ohm-age.ocarroeletrico.com/v1/PT/manifest.json')
+        archive_history._get('https://proximacentauri.ocarroeletrico.com/chargers.json')
+        archive_history._get('http://ohm-age.ocarroeletrico.com/v1/PT/manifest.json')
+        archive_history._get('https://example.invalid/v1/PT/manifest.json')
+        self.assertEqual(seen['https://ohm-age.ocarroeletrico.com/v1/PT/manifest.json'], 'archive-secret')
+        self.assertEqual(unredirected['https://ohm-age.ocarroeletrico.com/v1/PT/manifest.json'], 'archive-secret')
+        self.assertEqual(seen['https://proximacentauri.ocarroeletrico.com/chargers.json'], 'archive-secret')
+        self.assertIsNone(seen['http://ohm-age.ocarroeletrico.com/v1/PT/manifest.json'])
+        self.assertIsNone(seen['https://example.invalid/v1/PT/manifest.json'])
+
     def test_manifest_drives_the_download_backfill_included(self):
         now = dt.datetime(2026, 11, 20, 0, 30, tzinfo=UTC)
         base = 'v1/country=PT/table={}/date={}/part-{}.parquet'

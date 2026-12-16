@@ -118,12 +118,18 @@ case "$NAP_STATUS_SOURCE" in
     elif [[ ! "$AMPERE_ARCHIVE_COUNTRY" =~ ^[A-Z]{2}$ ]]; then
       echo "erro: AMPERE_ARCHIVE_COUNTRY inválido '$AMPERE_ARCHIVE_COUNTRY'" >&2
       exit 1
-    elif fetch "${AMPERE_ARCHIVE_URL%/}/v1/${AMPERE_ARCHIVE_COUNTRY}/status.json.gz" \
-         data/archiveStatus_latest.json.gz archive-status; then
-      rm -f data/evActualStatus_latest.xml
     else
-      echo "aviso: AmpereArchive indisponível ou desactualizado; a usar o NAP" >&2
-      fetch_dynamic_nap
+      archive_hdrs=()
+      if [ -n "${OCE_INTERNAL_SECRET:-}" ] && [[ "${AMPERE_ARCHIVE_URL%/}" =~ ^https://(ohm-age|proximacentauri)\.ocarroeletrico\.com(/|$) ]]; then
+        archive_hdrs=(-H "X-OCE-Internal: ${OCE_INTERNAL_SECRET}")
+      fi
+      if fetch "${AMPERE_ARCHIVE_URL%/}/v1/${AMPERE_ARCHIVE_COUNTRY}/status.json.gz" \
+           data/archiveStatus_latest.json.gz archive-status ${archive_hdrs[@]+"${archive_hdrs[@]}"}; then
+        rm -f data/evActualStatus_latest.xml
+      else
+        echo "aviso: AmpereArchive indisponível ou desactualizado; a usar o NAP" >&2
+        fetch_dynamic_nap
+      fi
     fi ;;
   *) echo "erro: NAP_STATUS_SOURCE='$NAP_STATUS_SOURCE' (nap|archive)" >&2; exit 1 ;;
 esac

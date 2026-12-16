@@ -465,6 +465,8 @@ def download(url, country, dest, log=print):
             return 0
         os.makedirs(os.path.dirname(out), exist_ok=True)
         req = urllib.request.Request(f'{base}/{p}', headers={'User-Agent': archive_history.UA})
+        for k, v in archive_history.internal_headers(f'{base}/{p}').items():
+            req.add_unredirected_header(k, v)
         with urllib.request.urlopen(req, timeout=120) as r:
             data = r.read()
         with open(out + '.tmp', 'wb') as fh:

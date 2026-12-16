@@ -104,6 +104,7 @@ jobs:
       - name: Last 24 h of changes
         env:
           AMPERE_ARCHIVE_URL: ${{ vars.AMPERE_ARCHIVE_URL }}
+          OCE_INTERNAL_SECRET: ${{ secrets.OCE_INTERNAL_SECRET }}
         run: python3 scripts/network_24h.py --output data/network_24h.json
       - name: Publish (artifact)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -170,6 +171,7 @@ jobs:
       - name: Build
         env:
           AMPERE_ARCHIVE_URL: ${{ vars.AMPERE_ARCHIVE_URL }}
+          OCE_INTERNAL_SECRET: ${{ secrets.OCE_INTERNAL_SECRET }}
         run: python3 scripts/site_history.py ${{ inputs.all && '--all' || '' }}
       # data/site_history só tem sites/: é o que o publish_r2 envia. O estado
       # vai noutro artifact, abaixo.
@@ -316,15 +318,21 @@ jobs:
       # string está fora da chave da cache, por isso não se fura): só os
       # cabeçalhos, o CORS e o 304 do ETag.
       - name: Check the public endpoints
+        env:
+          OCE_INTERNAL_SECRET: ${{ secrets.OCE_INTERNAL_SECRET }}
         run: |
           set -euo pipefail
+          internal_hdr=()
+          if [ -n "${OCE_INTERNAL_SECRET:-}" ]; then
+            internal_hdr=(-H "X-OCE-Internal: $OCE_INTERNAL_SECRET")
+          fi
           check() {
             url="https://proximacentauri.ocarroeletrico.com/$1"
-            h=$(curl -fsS -o /dev/null -D - -H 'Accept-Encoding: gzip' -H 'Origin: https://postos.ocarroeletrico.com' "$url" | tr -d '\r')
+            h=$(curl -fsS -o /dev/null -D - -H 'Accept-Encoding: gzip' -H 'Origin: https://postos.ocarroeletrico.com' "${internal_hdr[@]}" "$url" | tr -d '\r')
             echo "$1:"; echo "$h" | grep -iE '^(HTTP/|content-type|content-encoding|cache-control|etag|access-control-allow-origin)'
             echo "$h" | grep -qE '^HTTP/[0-9.]+ 200' || { echo "::error::$1: sem 200"; return 1; }
             echo "$h" | grep -qi "^content-type: $2" || { echo "::error::$1: Content-Type"; return 1; }
-            echo "$h" | grep -qi '^access-control-allow-origin: \*' || { echo "::error::$1: sem CORS *"; return 1; }
+            echo "$h" | grep -qiE '^access-control-allow-origin: (\*|https://postos\.ocarroeletrico\.com)$' || { echo "::error::$1: sem CORS"; return 1; }
             echo "$h" | grep -qi '^cache-control: public' || { echo "::error::$1: Cache-Control"; return 1; }
             if [ "$3" = gzip ]; then
               echo "$h" | grep -qi '^content-encoding: gzip' || { echo "::error::$1: sem Content-Encoding gzip"; return 1; }
@@ -335,9 +343,9 @@ jobs:
             # numa das idas e não na outra: o ETag lido e o 304 discordam. Lê
             # o ETag de novo e tenta outra vez antes de falhar.
             for try in 1 2 3 4; do
-              etag=$(curl -fsS -o /dev/null -D - -H 'Accept-Encoding: gzip' "$url" | tr -d '\r' | sed -n 's/^[Ee][Tt][Aa][Gg]: //p')
+              etag=$(curl -fsS -o /dev/null -D - -H 'Accept-Encoding: gzip' "${internal_hdr[@]}" "$url" | tr -d '\r' | sed -n 's/^[Ee][Tt][Aa][Gg]: //p')
               [ -n "$etag" ] || { echo "::error::$1: sem ETag"; return 1; }
-              code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Accept-Encoding: gzip' -H "If-None-Match: $etag" "$url")
+              code=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Accept-Encoding: gzip' -H "If-None-Match: $etag" "${internal_hdr[@]}" "$url")
               [ "$code" = 304 ] && break
               [ "$try" = 4 ] && { echo "::error::$1: If-None-Match deu $code, não 304"; return 1; }
               sleep 15

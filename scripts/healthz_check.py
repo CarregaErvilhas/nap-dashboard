@@ -39,10 +39,12 @@ import argparse
 import datetime as dt
 import http.client
 import json
+import os
 import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zlib
 
@@ -51,6 +53,7 @@ OHMIGO = 'https://ohmigo.ocarroeletrico.com/healthz'
 CEME = 'https://ceme.ocarroeletrico.com/healthz'
 PANORAMAX = 'https://panoramax.ocarroeletrico.com'
 PROXIMA = 'https://proximacentauri.ocarroeletrico.com'
+INTERNAL_HOSTS = frozenset(urllib.parse.urlsplit(u).hostname for u in (PROXIMA, ARCHIVE))
 
 # O coletor publica o estado a cada leitura (~1 min); o /healthz dele dá-se
 # por parado aos 15 min. Aqui há folga para atrasos da cache e do runner.
@@ -96,6 +99,18 @@ class Fetched:
         self.status, self.body = status, body
 
 
+def internal_headers(url, secret=None):
+    """Cabeçalho interno X-OCE-Internal apenas para hosts internos em HTTPS."""
+    value = os.environ.get('OCE_INTERNAL_SECRET', '') if secret is None else secret
+    value = value.strip()
+    if not value:
+        return {}
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme == 'https' and parsed.hostname in INTERNAL_HOSTS:
+        return {'X-OCE-Internal': value}
+    return {}
+
+
 def fetch(url, attempts=ATTEMPTS, wait=RETRY_WAIT):
     """GET com novas tentativas em erro de rede ou 5xx (um reinício na Zerops
     ou um soluço da rede não deve abrir uma issue). Devolve o último Fetched,
@@ -109,6 +124,8 @@ def fetch(url, attempts=ATTEMPTS, wait=RETRY_WAIT):
             # O R2 guarda os JSON em gzip; sem isto o CDN manda-os em claro.
             headers['Accept-Encoding'] = 'gzip'
         req = urllib.request.Request(url, headers=headers)
+        for k, v in internal_headers(url).items():
+            req.add_unredirected_header(k, v)
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 # Acima do teto fica cortado e não passa como JSON.
