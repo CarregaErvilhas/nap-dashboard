@@ -73,7 +73,7 @@ env:
   # kill switch ser imediato e sem merge.
   OSM_SOURCE: ${{ vars.OSM_SOURCE }}
   SITE_FILES: >-
-    index.html rede.html explorar.html operadores.html grupo.html estados.html confirmar.html privacidade.html 404.html
+    index.html rede.html explorar.html operadores.html grupo.html estados.html confirmar.html privacidade.html condicoes.html 404.html
     app.css vizinho.css boot.js common.js install.js vizinho.js group.json find.js posto.js local.js uso.js energia.js paragens.js rede.js operadores.js estados.js confirmar.js confirmar.css explorar.js explorar.css grupo.js grupo.css
     grupo/carro.svg grupo/ohmigo.svg grupo/voltaria.svg grupo/ceme.svg grupo/nap.svg grupo/oop.svg grupo/pano.svg grupo/ampere.svg
     fonts/nunito-latin.woff2 fonts/OFL-Nunito.txt
