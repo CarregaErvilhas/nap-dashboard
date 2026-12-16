@@ -1,0 +1,50 @@
+diff --git a/.github/workflows/osm-watch.yml b/.github/workflows/osm-watch.yml
+index c1800cc..3bc934b 100644
+--- a/.github/workflows/osm-watch.yml
++++ b/.github/workflows/osm-watch.yml
+@@ -39,7 +39,45 @@ env:
+   R2_PREFIX: osm
+ 
+ jobs:
++  # O caminho normal é o workflow_dispatch de fora (gh-dispatch, a cada
++  # 15 min); o cron do GitHub é best-effort e fica como reserva. Quando ele
++  # dispara a horas, duplica a corrida que o dispatch acabou de fazer:
++  # restaurar estado, aplicar diffs e regravar no R2 outra vez. Este gate
++  # faz uma corrida agendada sair sem trabalho se outra deste workflow
++  # terminou com sucesso há menos de 10 min. O dispatch passa sempre.
++  # Uma falha da API não trava: corre. Mesmo padrão do hourly.yml.
++  gate:
++    runs-on: ubuntu-latest
++    timeout-minutes: 5
++    permissions:
++      actions: read
++    outputs:
++      run: ${{ steps.gate.outputs.run }}
++    steps:
++      - id: gate
++        env:
++          GH_TOKEN: ${{ github.token }}
++          EVENT: ${{ github.event_name }}
++        run: |
++          set -uo pipefail
++          if [ "$EVENT" != schedule ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
++          now=$(date -u +%s)
++          # A última corrida verde na main, sem contar esta: "<updated_at>".
++          t=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/osm-watch.yml/runs?branch=main&status=success&per_page=5" --jq \
++            "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID)] | max_by(.updated_at) // empty | .updated_at") || t=""
++          age=""
++          if [ -n "$t" ]; then age=$(( now - $(date -u -d "$t" +%s) )); fi
++          echo "última corrida verde: ${t:-nenhuma} (idade ${age:-não conta})"
++          if [ -n "$age" ] && [ "$age" -lt 600 ]; then
++            echo "::notice::outra corrida terminou há ${age}s: esta é a duplicada do cron"
++            echo "run=false" >> "$GITHUB_OUTPUT"
++          else
++            echo "run=true" >> "$GITHUB_OUTPUT"
++          fi
++
+   watch:
++    needs: gate
++    if: needs.gate.outputs.run == 'true'
+     runs-on: ubuntu-latest
+     timeout-minutes: 45
+     # Sem permissões: este runner instala o osmium e lê dados remotos. O dispatch
