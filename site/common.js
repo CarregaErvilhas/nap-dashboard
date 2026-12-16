@@ -215,12 +215,10 @@
     var q = typeof location !== 'undefined' && /[?&]lang=(pt|en)\b/.exec(location.search || '');
     if (!q) return;
     var chosen = A.state.lang;
-    document.querySelectorAll('footer a[href]').forEach(function (a) {
-      var raw = a.getAttribute('href');
-      if (!raw || /^(?:https?:|mailto:|#)/i.test(raw)) return;
-      var base = raw.split('?')[0];
-      if (!/\.html$/i.test(base)) return;
-      a.setAttribute('href', base + '?lang=' + chosen);
+    document.querySelectorAll('main a[href], footer a[href]').forEach(function (a) {
+      // Only plain page links: index.html?posto=… must keep its own query.
+      var page = /^(?!https?:)([^?#]+\.html)(?:\?lang=(?:pt|en))?$/i.exec(a.getAttribute('href'));
+      if (page) a.setAttribute('href', page[1] + '?lang=' + chosen);
     });
   }
   function refresh() { syncHead(); applyI18n(); syncTools(); syncLangLinks(); listeners.forEach(function (fn) { fn(); }); }
