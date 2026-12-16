@@ -143,6 +143,18 @@ class Rows(unittest.TestCase):
         rows = self.build([site('A', 40, -8, 'node/1')], [node(1, 40, -8, amenity='charging_station', fixme='x')])
         self.assertEqual(rows[0]['oop'], 'A')
 
+    def test_the_page_of_any_of_its_bays(self):
+        rows = self.build([site('A', 40, -8)], [node(1, 40.1, -8, disused__amenity='charging_station', operator='X', fixme='x'),
+                                                node(2, 40.1001, -8, amenity='charging_station', operator='X', fixme='x')],
+                          operating=[{'id': 'OSM-n2', 'osm': {'element': 'node/2'}}])
+        self.assertEqual([(r['id'], r['oop']) for r in rows], [('OSM-n1', 'OSM-n2')])
+
+    def test_the_codes_written_on_it(self):
+        rows = self.build([site('A', 41, -8, code='AAA-00002')], [
+            node(1, 40.1, -8, amenity='charging_station', name='Aldi', ref='MOBI-ABC-00114/155', fixme='x'),
+            node(2, 42, -8, amenity='charging_station', ref='AAA-00002', fixme='x')])   # that one is 100 km away
+        self.assertEqual([r.get('codes') for r in rows], [['ABC-00114', 'ABC-00155'], None])
+
     def test_a_lead_next_to_a_site_being_built_says_so(self):
         f = {'id': 'ab', 'geometry': {'type': 'Point', 'coordinates': [-8, 40.0001]}, 'properties': {'name': 'Possível novo posto'}}
         sites, dump = [site('A', 40, -8)], [node(1, 40, -8, construction__man_made='charge_point')]
@@ -174,6 +186,8 @@ class Layers(unittest.TestCase):
             put('map_1386222.json', {'properties': {'datalayers': [{'id': 'other'}, {'id': tc.LEADS_LAYER}]}})
             put('datalayer_1386222_other.json', {'features': [{'id': 'not ours'}]})
             self.assertIsNone(tc.umap_features(d))   # no copy of the one it has
+            put(leads, {'error': 'x'})
+            self.assertIsNone(tc.umap_features(d))   # not an answer, so not an empty layer
             put(leads, {'features': []})
             self.assertEqual(tc.umap_features(d), [])   # emptied by its author: no leads
             put(leads, {'features': [{'id': 'a'}]})
