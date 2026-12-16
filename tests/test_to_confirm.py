@@ -143,6 +143,11 @@ class Rows(unittest.TestCase):
         rows = self.build([site('A', 40, -8, 'node/1')], [node(1, 40, -8, amenity='charging_station', fixme='x')])
         self.assertEqual(rows[0]['oop'], 'A')
 
+    def test_several_nap_sites_in_one_row_are_all_there_to_pick(self):
+        rows = self.build([site('A', 40, -8, 'node/1', code='AAA-00001'), site('B', 40.0001, -8, 'node/2')],
+                          [node(i, 40 + (i - 1) / 1e4, -8, amenity='charging_station', operator='X', fixme='x') for i in (1, 2)])
+        self.assertEqual([(r['oop'], r['sites']) for r in rows], [('A', [{'id': 'A', 'code': 'AAA-00001'}, {'id': 'B', 'code': 'B'}])])
+
     def test_the_page_of_any_of_its_bays(self):
         rows = self.build([site('A', 40, -8)], [node(1, 40.1, -8, disused__amenity='charging_station', operator='X', fixme='x'),
                                                 node(2, 40.1001, -8, amenity='charging_station', operator='X', fixme='x')],
