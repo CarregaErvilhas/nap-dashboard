@@ -40,7 +40,7 @@ STATIC = ('app.css', 'boot.js', 'common.js', 'find.js', 'posto.js', 'local.js', 
 EXTRA = ('favicon.svg', 'favicon.ico',
          'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
          'llms.txt', 'og.png', 'site.webmanifest')
-CHROME_EXTRA = ('privacidade.html', '404.html')
+CHROME_EXTRA = ('privacidade.html', 'condicoes.html', '404.html')
 # Static data copied as it is (assets/ -> site/data/): the OSM places and roads
 # for the map, built by scripts/make_pt_basemap.py.
 DATA_COPY = {'pt_basemap.json': 'basemap.json'}
@@ -348,7 +348,7 @@ def render(data, outdir='site', archive_url=None):
             tmpl = social_tags(tmpl, page)
         else:
             tmpl = re.sub(
-                r'((?:href|src)=")(app\.css|vizinho\.css|boot\.js|common\.js|install\.js|vizinho\.js|favicon\.\w+|apple-touch-icon\.png|icon-192\.png|site\.webmanifest|fonts/[^"]+|(?:index|rede|explorar|operadores|grupo|estados|confirmar|privacidade)\.html)(")',
+                r'((?:href|src)=")(app\.css|vizinho\.css|boot\.js|common\.js|install\.js|vizinho\.js|favicon\.\w+|apple-touch-icon\.png|icon-192\.png|site\.webmanifest|fonts/[^"]+|(?:index|rede|explorar|operadores|grupo|estados|confirmar|privacidade|condicoes)\.html)(")',
                 r'\1/\2\3', tmpl)
         left = re.findall(r'<!--(?:PANEL:\w+|SNAPSHOT|CHROME:\w+|GROUP:\w+)-->', tmpl)
         if left:
