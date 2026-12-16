@@ -674,7 +674,7 @@ svg.enconc .curve { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-li
 /* Phones: a bottom tab bar, one tap to any page. */
 .tabbar { display: none; }
 @media (max-width: 759px) {
-  .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
     background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
   .tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: var(--tabbar);
     color: var(--muted); text-decoration: none; font-size: .75rem; font-weight: 700; }

@@ -19,7 +19,8 @@ de reserva, ou à mão):
    com sobreposição de 5 min na sequência do planeta) e aplica logo os diffs
    até agora;
 3. senão aplica os diffs de replicação em falta (`scripts/osm_pt.py update`);
-4. exporta o JSON da Overpass (determinístico, sem `version`), calcula o sha256
+4. exporta o JSON da Overpass (determinístico, sem `version`; com `timestamp` só nos
+   elementos com `fixme`, para a página "Por confirmar"), calcula o sha256
    e grava no R2 só o que mudou (dados primeiro, estado depois);
 5. se o hash mudou desde o último dispatch e passaram 45 min, dispara o
    `refresh.yml` com `osm_only=true` (o debounce fica no estado: a primeira

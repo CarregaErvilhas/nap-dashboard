@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<!--CHROME:head-->
+<title>Postos por confirmar: dúvidas e possíveis novos no mapa</title>
+<meta name="nap-page" content="confirmar">
+<meta name="description" content="Mapa dos postos de carregamento em Portugal que falta confirmar no terreno: dúvidas no OpenStreetMap e possíveis postos novos. Se passares por lá, diz o que viste.">
+<link rel="canonical" href="https://postos.ocarroeletrico.com/confirmar.html">
+<link rel="stylesheet" href="confirmar.css">
+</head>
+<body class="cf" data-vizinho-defer>
+<!--CHROME:header-->
+<main id="main" class="wrap">
+  <div class="hero compact">
+    <div class="cf-title">
+      <h1 data-i18n="cfH1">Postos por confirmar</h1>
+      <button class="cf-tipbtn" type="button" id="tipBtn" aria-describedby="tip" data-i18n-label="cfTipBtn" aria-label="Sobre o nome"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5M10 6v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="cf-tip" id="tip" role="tooltip" data-i18n="cfTip">«Caça aos Postos de Carregamento»: é assim que o Alexandre Moleiro chama ao mapa que deu a ideia a esta página.</div>
+    </div>
+    <p data-i18n="cfLead">Há dúvidas que só se tiram no local. Se passares por lá, diz o que viste.</p>
+  </div>
+  <form id="search" role="search" class="searchbar" autocomplete="off">
+    <div class="searchrow">
+      <label class="field" for="q"><span class="sr" data-i18n="cfQ">Localidade, operador ou código</span>
+        <input type="search" id="q" name="q" enterkeyhint="search" data-i18n-ph="cfQ" placeholder="Localidade, operador ou código"></label>
+      <button class="btn primary" type="button" id="near" data-i18n="cfNear">Perto de mim</button>
+    </div>
+    <div class="cf-kinds" role="group" id="kinds" aria-label="O que mostrar" data-i18n-label="cfKinds"></div>
+    <div class="cf-sub" id="subs"></div>
+    <p class="small muted" id="geo" role="status" hidden></p>
+  </form>
+  <div class="seg cf-views" role="group" aria-label="Vista" data-i18n-label="cfView">
+    <button class="btn" type="button" data-v="map" aria-pressed="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4L3 6.500V20l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg><span data-i18n="toMap">Mapa</span></button>
+    <button class="btn" type="button" data-v="list" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12M4 6v.01M4 12v.01M4 18v.01"/></svg><span data-i18n="toList">Lista</span></button>
+  </div>
+  <div class="cf-layout">
+    <section class="mapbox" id="mapbox" aria-labelledby="mapH">
+      <h2 class="sr" id="mapH" data-i18n="cfMapH">Mapa dos postos por confirmar</h2>
+      <div class="maptools">
+        <button class="btn sm" type="button" id="mDetail" disabled aria-pressed="false" data-i18n="cfDetail">Mapa detalhado</button>
+        <button class="btn sm" type="button" data-region="mainland" data-i18n="cfMain">Continente</button>
+        <button class="btn sm" type="button" data-region="madeira">Madeira</button>
+        <button class="btn sm" type="button" data-region="azores" data-i18n="cfAzores">Açores</button>
+        <button class="btn sm" type="button" id="zIn" aria-label="Aproximar" data-i18n-label="cfIn">+</button>
+        <button class="btn sm" type="button" id="zOut" aria-label="Afastar" data-i18n-label="cfOut">−</button>
+      </div>
+      <p class="small muted" id="mapNote" role="status" hidden></p>
+      <p class="small" id="mapNone" role="status" hidden></p>
+      <canvas id="map" role="img" aria-labelledby="mapH" aria-describedby="mapDesc"></canvas>
+      <div class="mapgl" id="mapgl" hidden></div>
+      <p class="sr" id="mapDesc" data-i18n="cfMapDesc">A lista tem os mesmos postos e a mesma informação.</p>
+      <ul class="legend" id="legend"></ul>
+      <div class="mapsheet" id="sheet" hidden></div>
+    </section>
+    <section class="cf-results" id="results" aria-labelledby="resH" tabindex="-1">
+      <div class="cf-bar"><h2 id="resH" aria-live="polite">…</h2>
+        <label class="small"><span class="sr" data-i18n="cfSort">Ordem</span><select id="sort">
+          <option value="first" data-i18n="cfSortFirst">Os mais duvidosos</option>
+          <option value="old" data-i18n="cfSortOld">Há mais tempo sem edição</option>
+          <option value="new" data-i18n="cfSortNew">Mais recentes</option>
+          <option value="near" data-i18n="cfSortNear" hidden disabled>Mais perto</option>
+        </select></label></div>
+      <ul class="sites" id="sites"></ul>
+      <button class="btn more" type="button" id="more" hidden data-i18n="cfMore">Mostrar mais</button>
+    </section>
+  </div>
+  <p class="small muted" id="credit" hidden></p>
+  <noscript><p class="note">Esta página precisa de JavaScript. / This page needs JavaScript.</p></noscript>
+</main>
+<!--CHROME:footer-->
+<script src="confirmar.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
   var A = window.NAPAPP;
   var STR = {
     pt: {
-      navFind: 'Procurar', navNet: 'Rede', navExplore: 'Explorar', navOps: 'Operadores',
+      navFind: 'Procurar', navConfirm: 'Por confirmar', navConfirmS: 'Confirmar', navNet: 'Rede', navExplore: 'Explorar', navOps: 'Operadores',
       menu: 'Menu', navMain: 'Principal', navMenu: 'Menu principal', navFoot: 'Ligações do site e do grupo',
       settings: 'Definições', theme: 'Tema', vision: 'Visão', auto: 'Automático', light: 'Claro', dark: 'Escuro',
       vdefault: 'Padrão', cb: 'Daltonismo', hc: 'Alto contraste',
@@ -28,7 +28,7 @@
       pAfter: 'após {m}\u00a0min', pUpTo: 'até {m}\u00a0min'
     },
     en: {
-      navFind: 'Find', navNet: 'Network', navExplore: 'Explore', navOps: 'Operators',
+      navFind: 'Find', navConfirm: 'Unconfirmed', navConfirmS: 'Unconfirmed', navNet: 'Network', navExplore: 'Explore', navOps: 'Operators',
       menu: 'Menu', navMain: 'Primary', navMenu: 'Main menu', navFoot: 'Site and group links',
       settings: 'Settings', theme: 'Theme', vision: 'Vision', auto: 'Automatic', light: 'Light', dark: 'Dark',
       vdefault: 'Default', cb: 'Colour-blind', hc: 'High contrast',
@@ -194,6 +194,7 @@
     explorar: ['Explore the charging network in Portugal', 'Filter the public EV charging network in Portugal by operator, municipality, power, plug, status and payment, and see live occupancy and how it changed over time.'],
     rede: ['The charging network in Portugal, in numbers', 'Statistics of the public EV charging network in Portugal: sites, sockets, operators, power, occupancy, reliability and what changed in the last 24 hours.'],
     estados: ['Socket statuses: what the NAP declares and how we read it', 'What each socket status on the NAP means (free, charging, out of order, unknown…), and why we show shared sockets and long unknown differently.'],
+    confirmar: ['Unconfirmed EV chargers in Portugal, on the map', 'Map of EV chargers in Portugal that still need checking on site: open questions on OpenStreetMap and possible new chargers. If you are passing by, tell us what you saw.'],
     operadores: ['For operators (CPOs): anomalies in the data published on the NAP', 'Weekly report of anomalies in the data each charging operator (CPO) publishes on the National Access Point: impossible power, addresses, voltages and reportable errors.'],
     grupo: ['The group: the other O Carro Elétrico sites | Postos PT', 'The sites of the O Carro Elétrico group, made by the same community with open code: the electric mobility guide, ohmigo, Voltaria, the CEME comparator, Postos PT, olh\'o\'posto, Panoramax and AmpereArchive.'],
     privacidade: ['Privacy — Postos PT', 'What Postos PT keeps in your browser and what it does not collect: no cookies, no traffic analytics, requests to other domains only for live status and, when asked, the street map.'],

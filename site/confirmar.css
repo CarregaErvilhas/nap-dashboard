@@ -1,0 +1,76 @@
+/* Por confirmar (confirmar.html). Two kinds, each with its own colour AND shape.
+   The colours pass contrast on the card (3:1) and stay apart for colour-blind
+   readers, every pair, in both themes; text never wears them. */
+:root { --k-doubt: #6d4aff; --k-lead: #0b8a6f; --k-on: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --k-doubt: #a57cff; --k-lead: #1fa58f; --k-on: #0d1322; } }
+:root[data-theme="dark"] { --k-doubt: #a57cff; --k-lead: #1fa58f; --k-on: #0d1322; }
+
+.cf [hidden] { display: none !important; }
+.cf .top .wrap, .cf #main { max-width: 1480px; }
+.cf-title { position: relative; display: flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%; }
+.cf-tipbtn { all: unset; box-sizing: border-box; display: grid; place-items: center; width: var(--target); height: var(--target); border-radius: 50%; color: var(--muted); cursor: help; }
+.cf-tipbtn:hover { color: var(--ink); }
+.cf-tipbtn:focus-visible { outline: 3px solid var(--focus); }
+.cf-tip { position: absolute; z-index: 25; top: calc(100% + 4px); left: 0; width: min(360px, calc(100vw - 32px)); padding: 10px 14px; border-radius: var(--r-s); background: var(--fg); color: var(--bg);
+  font-size: var(--step--1); line-height: 1.45; box-shadow: 0 10px 26px rgb(20 32 58 / .25); visibility: hidden; opacity: 0; }
+/* The pointer crosses from the title to the tip without closing it. */
+.cf-tip::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 6px; }
+.cf-title.open .cf-tip { visibility: visible; opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .cf-tip { transition: opacity 120ms ease; } }
+
+.k-doubt { fill: var(--k-doubt); stroke: var(--k-doubt); } .k-lead { fill: var(--k-lead); stroke: var(--k-lead); }
+.k-empty { fill: var(--card); }
+.k-sign { fill: none; stroke: var(--k-on); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.k-empty + .k-sign { stroke: var(--k-lead); }
+.cf svg.k { flex: none; display: block; }
+
+.cf-kinds, .cf-sub { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cf-kinds .btn { background: var(--card); border: 1px solid var(--line); color: var(--muted); }
+.cf-kinds .btn[aria-pressed="true"] { background: var(--card); color: var(--fg); border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+.cf-kinds .btn[aria-pressed="false"] svg { opacity: .55; }
+.cf-kinds b, .cf-sub small { font-variant-numeric: tabular-nums; }
+.cf-sub .btn { font-weight: 600; }
+.cf-sub small { opacity: .85; }
+
+.cf-layout { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
+.cf .mapbox { display: block; }
+.cf .mapbox canvas, .cf .mapgl { aspect-ratio: auto; width: 100%; height: max(340px, calc(100dvh - 480px)); max-height: none; }
+.cf .mapbox canvas.drag { cursor: grabbing; }
+.cf .legend li { display: inline-flex; align-items: center; gap: 6px; }
+.cf-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.cf-bar h2 { font-size: 1rem; }
+.cf-bar select { font: inherit; font-weight: 700; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-s); min-height: 40px; max-width: 190px; padding: 4px 8px; }
+.cf .site .ask { grid-column: 1 / -1; display: grid; grid-template-columns: 20px 1fr; gap: 8px; margin-top: 8px; font-weight: 700; line-height: 1.4; }
+.cf .site .ask ul { margin: 0; padding: 0; list-style: none; }
+.cf .site .age { grid-column: 1 / -1; color: var(--muted); font-size: var(--step--1); }
+.cf .detail h3 { font-size: 1rem; margin: 16px 0 2px; }
+.cf .detail h3 + p { margin: 0; }
+.cf .detail .which { display: grid; gap: 4px; margin-top: 12px; }
+.cf .detail blockquote { margin: 0; overflow-wrap: anywhere; }
+.cf .mapsheet .site, .cf .mapsheet .site.sel { border: 0; box-shadow: none; }
+.cf .mapsheet .site > button, .cf .mapsheet .detail { padding-inline: 0; }
+.cf .empty { padding: 20px 16px; border: 1px dashed var(--ctl-line); border-radius: var(--r); }
+.cf-views { margin-top: 12px; }
+.cf-layout { margin-top: 10px; }
+body.cf[data-view="list"] .mapbox { display: none; }
+
+@media (min-width: 980px) {
+  .cf #mapNone { display: none; }
+  .cf-layout { grid-template-columns: minmax(0, 1fr) 400px; align-items: start; }
+  .cf .mapbox { position: sticky; top: 72px; }
+  .cf .mapbox canvas, .cf .mapgl { height: max(370px, calc(100dvh - 480px)); }
+  .cf-results { max-height: max(470px, calc(100dvh - 390px)); overflow-y: auto; position: sticky; top: 72px; padding: 2px 6px 2px 2px; scrollbar-gutter: stable; }
+  /* The list on its own: the whole width, in columns. */
+  body.cf[data-view="list"] .cf-layout { grid-template-columns: minmax(0, 1fr); }
+  body.cf[data-view="list"] .cf-results { max-height: none; overflow: visible; position: static; }
+  body.cf[data-view="list"] .sites { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); align-items: start; }
+}
+@media (max-width: 979px) {
+  body.cf[data-view="map"] .cf-results { display: none; }
+}
+@media (max-width: 759px) {
+  .cf .hero.compact > p { display: none; }
+  .cf-kinds, .cf-sub { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 1px 16px; }
+  .cf-kinds .btn { padding-inline: 11px; gap: 6px; font-size: var(--step--1); }
+  .cf-kinds .btn, .cf-sub .btn { flex: none; white-space: nowrap; }
+}
