@@ -401,7 +401,7 @@ try:
 except (OSError, ValueError):
     photo_index, bad_photos = {}, 0
 if bad_photos:
-    print(f'::warning::ohmigo_dataset: {bad_photos} entradas do photos.json ignoradas, com a forma errada')
+    print(f'::warning::ohmigo_dataset: {bad_photos} entradas do data/photos.json ignoradas, com a forma errada')
 # As outras fotos do olh'o'posto (do posto e das tomadas) por posto, pela data.
 # As de um local (`location`) vão para o local, a principal primeiro, depois
 # das estações (mais abaixo); fica só o que quem mostra precisa.

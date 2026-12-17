@@ -197,7 +197,7 @@ def kept(m):
 
 
 def usable_index(d):
-    """As entradas do photos.json com a forma que o ohmigo_dataset.py espera, e
+    """As entradas do data/photos.json com a forma que o ohmigo_dataset.py espera, e
     quantas ficaram de fora: uma entrada estragada perde-se sozinha, não pára o
     refresh."""
     if not isinstance(d, dict):
