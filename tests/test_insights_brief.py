@@ -263,7 +263,7 @@ class InsightsTest(unittest.TestCase):
 
         self.assertEqual(run(json.dumps(ok)), (0, ''))
         bad = ['[]', '{', '[' * 200_000]
-        for k, v in (('wow', ['x']), ('known_opcs', 'ATLA'), ('known_sites', [{'id': 1}]), ('top_opcs', {'a': 1}),
+        for k, v in (('wow', ['x']), ('wow', []), ('known_opcs', 'ATLA'), ('known_sites', [{'id': 1}]), ('top_opcs', {'a': 1}),
                      ('top_opcs', [{'top_rules': ['x']}]), ('top_opcs', [{'top_rules': [{'examples': [[]]}]}])):
             bad.append(json.dumps({**ok, k: v}))
         for b in bad:

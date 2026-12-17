@@ -148,6 +148,8 @@ def parse_static(path):
         # another site's), the same rule the points have below.
         if sid and '/' in sid:
             n_slash += 1
+            while elem.getprevious() is not None:
+                del elem.getparent()[0]
             continue
         # The site's own, not the first one inside it (a point's).
         ext_id = first_pt_text(elem.find(q(F, 'externalIdentifier')))

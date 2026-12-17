@@ -97,7 +97,7 @@ def _load_brief(path):
     brief = json.loads(_read_text(path, MAX_BRIEF))
     if not isinstance(brief, dict):
         raise ValueError('briefing root must be a JSON object')
-    if not isinstance(brief.get('wow') or {}, dict):
+    if not isinstance(brief.get('wow'), (dict, type(None))):
         raise ValueError('wow must be an object')
     return brief
 
