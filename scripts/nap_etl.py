@@ -138,12 +138,17 @@ def parse_static(path):
     sites = []
     points = []
     ctx = safe_iterparse(path, events=('end',))
-    n = 0
+    n = n_slash = 0
     for event, elem in ctx:
         if elem.tag != EI_T + 'energyInfrastructureSite':
             continue
         n += 1
         sid = elem.get('id')
+        # A slash in it: SITE/POINT can't key it (its points would read as
+        # another site's), the same rule the points have below.
+        if sid and '/' in sid:
+            n_slash += 1
+            continue
         # The site's own, not the first one inside it (a point's).
         ext_id = first_pt_text(elem.find(q(F, 'externalIdentifier')))
         name = value_of(elem.find(q(F, 'name')))
@@ -249,7 +254,9 @@ def parse_static(path):
             del elem.getparent()[0]
         if n % 2000 == 0:
             print(f'  static: {n} sites parsed', flush=True)
-    print(f'  static: done, {n} sites, {len(points)} point-connector rows')
+    if n_slash:
+        print(f'::warning::nap_etl: {n_slash} sites with a "/" in the id were left out')
+    print(f'  static: done, {len(sites)} sites, {len(points)} point-connector rows')
     return sites, points
 
 
@@ -303,8 +310,8 @@ def parse_dynamic(path):
         n += 1
         ref = elem.find(q(F, 'reference'))
         pid = ref.get('id') if ref is not None else None
-        # No id, no site or a slash in the id: SITE/POINT can't key it.
-        if pid and site_id and '/' not in pid:
+        # No id, no site or a slash in either: SITE/POINT can't key it.
+        if pid and site_id and '/' not in pid and '/' not in site_id:
             status = text_of(elem, 'status', EI)
             if status not in STATUSES:
                 status = 'other'

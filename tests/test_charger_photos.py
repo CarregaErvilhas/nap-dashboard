@@ -345,6 +345,16 @@ class KeptOop(unittest.TestCase):
         self.assertIsNone(cp.kept_oop({'src': 'https://evil.example/t.jpg'}))
 
 
+class UsableIndex(unittest.TestCase):
+    def test_one_bad_entry_is_left_out_alone(self):
+        good = {'olhaoposto:A': {'src': PIC + 'A.jpg', 'taken': None},
+                'olhaoposto-photo:1': {'site': 'A', 'location': 'EST-1', 'published': '2000-01-02', 'main': True}}
+        bad = {'a': None, 'b': ['x'], 'c': {'site': ['A']}, 'd': {'site': 'A', 'location': {'id': 1}},
+               'e': {'site': 'A', 'published': 20000102}}
+        self.assertEqual(cp.usable_index({**good, **bad}), (good, 5))
+        self.assertEqual(cp.usable_index(['x']), ({}, 1))
+
+
 if __name__ == '__main__':
     unittest.main()
 

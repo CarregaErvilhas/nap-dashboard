@@ -1,9 +1,12 @@
 """Unit tests for scripts/insights_brief.py and scripts/validate_insights.py."""
+import contextlib
+import io
 import json
 import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
@@ -234,6 +237,46 @@ class InsightsTest(unittest.TestCase):
         _, _, ids, _ = validate_insights._load_grounding_pools(None, None, pts)
         self.assertIn('PTATLEFAR000991', ids)
         self.assertNotIn('PTATLEFAR000992', ids)
+
+    def test_bad_inputs_fail_with_a_message_not_a_traceback(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+
+        def put(name, text):
+            path = os.path.join(tmp.name, name)
+            with open(path, 'w', encoding='utf-8') as fh:
+                fh.write(text)
+            return path
+
+        doc = put('doc.json', json.dumps(self._valid_doc()))
+        ok = {'snapshot': '2026-12-06T03:00:00Z', 'wow': {'prev_snapshot': '2026-11-30T03:00:00Z'},
+              'known_opcs': ['ATLA'], 'known_sites': ['CSC-00001'],
+              'top_opcs': [{'top_rules': [{'examples': ['CSC-00001']}, {}]}]}
+
+        def run(brief, sites='missing.csv', src=doc):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+                code = validate_insights.main([
+                    '--input', src, '--brief', put('brief.json', brief), '--output-md', os.path.join(tmp.name, 'o.md'),
+                    '--sites', os.path.join(tmp.name, sites), '--points', os.path.join(tmp.name, 'missing.csv')])
+            return code, err.getvalue()
+
+        self.assertEqual(run(json.dumps(ok)), (0, ''))
+        bad = ['[]', '{', '[' * 200_000]
+        for k, v in (('wow', ['x']), ('known_opcs', 'ATLA'), ('known_sites', [{'id': 1}]), ('top_opcs', {'a': 1}),
+                     ('top_opcs', [{'top_rules': ['x']}]), ('top_opcs', [{'top_rules': [{'examples': [[]]}]}])):
+            bad.append(json.dumps({**ok, k: v}))
+        for b in bad:
+            code, err = run(b)
+            self.assertEqual(code, 1, b[:80])
+            self.assertTrue(err.startswith('FAIL: invalid grounding input'), err[:200])
+        put('wide.csv', 'site_id\n' + 'x' * 200_000 + '\n')
+        self.assertEqual(run(json.dumps(ok), sites='wide.csv')[0], 1)
+        for cap in ('MAX_BRIEF', 'MAX_RESULTS'):
+            with mock.patch.object(validate_insights, cap, 10):
+                code, err = run(json.dumps(ok))
+            self.assertEqual(code, 1)
+            self.assertIn('more than 10', err)
 
 
 if __name__ == '__main__':

@@ -20,6 +20,7 @@ import archive_panel
 import energy_model
 import build_site
 import motorway_stops
+from md_safe import facts_md, html_md
 import nap_static_checks
 from opc_anomalies import expected_power as _ohm_expected
 from network_news import md_inline as _md_inline
@@ -479,7 +480,7 @@ price_stats['kinds'] = price_kinds.stats(
 
 conn_total = sum(agg_conn.values())
 conn_line = ', '.join(
-    f'{html_esc.escape(str(k))} {v:,} ({v/conn_total*100:.1f}%)' for k, v in
+    f'{html_md(k)} {v:,} ({v/conn_total*100:.1f}%)' for k, v in
     sorted(agg_conn.items(), key=lambda kv: -kv[1]))
 # ---- estatísticas calculadas para facts/errors (nada de números hardcoded) ----
 
@@ -540,7 +541,7 @@ def ratio(a, b):
 
 
 def _nm(s):
-    return html_esc.escape(str(s)) if s is not None and str(s) != 'nan' else '?'
+    return html_md(s) if s is not None and str(s) != 'nan' else '?'
 
 
 n_sites, n_points, n_ops = len(S), len(pts), int(pts.operator_id.nunique())
@@ -860,7 +861,7 @@ if news_bullets:
 """
 
 with open('facts.md', 'w') as fh:
-    fh.write(re.sub(r'<[^>]+>', '', FACTS_HTML).replace('&gt;', '>').replace('&lt;', '<'))
+    fh.write(facts_md(FACTS_HTML))
 with open('errors.md', 'w') as fh:
     fh.write('# Erros reportáveis (dados NAP / MOBI.E / DGEG)\n\n')
     for m in re.findall(r'<div class="head">(.*?)</div>\s*<div class="meta">(.*?)</div>', ERRS_HTML, re.S):

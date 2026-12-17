@@ -510,7 +510,7 @@
   function photos(s) {
     var figs = [], links = [], more = [], maps = {};
     (s.ph || []).forEach(function (p) {
-      if (p.src) figs.push(figure(p, t('phSite')));
+      if (isOurs(p)) figs.push(figure(p, t('phSite')));
       else if (https(p.page)) links.push(ext(p.page, t('phLink', { src: p.credit || 'Mapillary' })));
       // One link per photo on the map (the same photo can be the station's and a socket's).
       var pic = p.src && OOP_MAP.test(p.map || '') && (/[?&]pic=([^&]+)/.exec(p.map) || [])[1];
@@ -524,7 +524,7 @@
     // with the site picked (?posto=); once approved, it shows here at once.
     // A site under construction has a page on olh'o'posto (`oop`, its OSM id)
     // but no static links until it is in the NAP; a planned one has neither.
-    var ask = !(s.ph || []).some(function (p) { return p.src; }) && (!s.lc || !!s.oop);
+    var ask = !(s.ph || []).some(isOurs) && (!s.lc || !!s.oop);
     if (oopPage && !ask && !s.lc) more.push(ext(oopPage, t('phOop')));
     (s.mdl || []).forEach(function (m) { if (m.ph && m.ph.src) figs.push(figure(m.ph, t('phModel', { m: m.n }))); });
     var box = el('div', { class: 'photos' }, figs);
@@ -546,10 +546,11 @@
     return oopLive[path];
   }
   function lic(code) { return code === 'CC-BY-SA-4.0' ? 'CC BY-SA 4.0' : code; }
-  // Only images from our two hosts, only https links: anything else is dropped
-  // (also used by figure() and photos() for sites.json's links).
+  // Only images from our two hosts, only https links: anything else is dropped,
+  // from the live JSON and from sites.json alike.
   function https(u) { return typeof u === 'string' && /^https:\/\//.test(u) ? u : undefined; }
-  function ours(list) { return list.filter(function (p) { return OOP_IMG.test(p.src || ''); }); }
+  function isOurs(p) { return OOP_IMG.test(p.src || ''); }
+  function ours(list) { return list.filter(isOurs); }
   // The static link with ?v=: a new main photo is a new URL for the browser.
   function oopMain(p) {
     var v = String(p.photoId || '').slice(0, 8);
@@ -680,7 +681,7 @@
   // sites.json locs[k].ph, then live), main first.
   function locPhotos(k) {
     var L = LOCS[k];
-    return ((L && L.ph) || []).filter(function (p) { return p.src; });
+    return ours((L && L.ph) || []);
   }
   // `named`: shown in a site's detail, so the caption says which location,
   // and nothing at all when the location has no photo.

@@ -13,6 +13,7 @@ import io
 import json
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
@@ -139,6 +140,23 @@ class DatexFixturesTest(unittest.TestCase):
 
     def test_static_matches_expected(self):
         self._matches('static')
+
+    def test_a_slash_in_a_site_id_leaves_only_that_site_out(self):
+        # Not in the shared fixtures: they are the same in three repos.
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, parse, sid in (('static', nap_etl.parse_static, 'QS0001'), ('status', nap_etl.parse_dynamic, 'QA0001')):
+                src = os.path.join(DIR, f'{name}.xml')
+                with open(src, encoding='utf-8') as fh:
+                    text = fh.read()
+                self.assertIn(f'id="{sid}"', text)
+                path = os.path.join(tmp, f'{name}.xml')
+                with open(path, 'w', encoding='utf-8') as fh:
+                    fh.write(text.replace(f'id="{sid}"', f'id="{sid[:2]}/{sid[2:]}"'))
+                # Rows carry the site id in column 0 (sites), 2 (points) or 1 (statuses, prices).
+                cols = (0, 2) if name == 'static' else (1, 1)
+                for rows, kept, col in zip(_quiet(parse, src), _quiet(parse, path), cols):
+                    self.assertIn(sid, [r[col] for r in rows])
+                    self.assertEqual(kept, [r for r in rows if r[col] != sid])
 
 
 def _known_test(name, path, reason):

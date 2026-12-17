@@ -66,6 +66,7 @@ import nap_static_checks
 import station_areas
 import motorway_stops
 import osm_places
+from charger_photos import usable_index
 import osm_planned
 from opc_tariffs import Tariffs, has_ceme, regime
 import price_kinds
@@ -395,9 +396,12 @@ if catalog:
 # cópia. Cada uma leva o autor, a licença e a página de origem: a licença
 # (CC BY-SA, quase sempre) pede o crédito.
 try:
-    photo_index = json.load(open(f'{DATA}/photos.json', encoding='utf-8'))
+    with open(f'{DATA}/photos.json', encoding='utf-8') as fh:
+        photo_index, bad_photos = usable_index(json.load(fh))
 except (OSError, ValueError):
-    photo_index = {}
+    photo_index, bad_photos = {}, 0
+if bad_photos:
+    print(f'::warning::ohmigo_dataset: {bad_photos} entradas do photos.json ignoradas, com a forma errada')
 # As outras fotos do olh'o'posto (do posto e das tomadas) por posto, pela data.
 # As de um local (`location`) vão para o local, a principal primeiro, depois
 # das estações (mais abaixo); fica só o que quem mostra precisa.

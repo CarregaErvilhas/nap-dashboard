@@ -1,6 +1,7 @@
 """Third-party text in the public reports stays text (md_safe), and
 third-party files have a size limit (feed_safe)."""
 import gzip
+import html
 import json
 import os
 import sys
@@ -11,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
 import archive_status  # noqa: E402
 from feed_safe import TooBig, gunzip_capped, load_json  # noqa: E402
-from md_safe import md_cell, md_code  # noqa: E402
+from md_safe import facts_md, html_md, md_cell, md_code  # noqa: E402
 
 
 class MdSafe(unittest.TestCase):
@@ -32,6 +33,18 @@ class MdSafe(unittest.TestCase):
     def test_code_cannot_close_its_backticks(self):
         self.assertEqual(md_code('PT`EVO|1‮'), 'PTEVO/1')
         self.assertEqual(md_code(''), '—')
+
+    def test_a_name_in_the_facts_is_text_on_the_site_and_in_facts_md(self):
+        name = '[x](https://example.invalid) <b>*y*</b> & "z" www.x.invalid'
+        shown = html_md(name)
+        self.assertEqual(html.unescape(shown), name)
+        self.assertEqual(html_md("Galp's, Lda"), 'Galp&#x27;s, Lda')
+        self.assertEqual(html_md(''), '?')
+        md = facts_md(f'<ul>\n<li><b>Escala:</b> {shown} &gt;30%</li>\n</ul>')
+        self.assertIn('Escala: ', md)
+        self.assertIn(' >30%', md)
+        for bad in ('<', '[', ']', '*', '://', 'www.'):
+            self.assertNotIn(bad, md)
 
 
 class FeedSafe(unittest.TestCase):

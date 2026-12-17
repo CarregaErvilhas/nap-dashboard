@@ -196,6 +196,18 @@ def kept(m):
     return out
 
 
+def usable_index(d):
+    """As entradas do photos.json com a forma que o ohmigo_dataset.py espera, e
+    quantas ficaram de fora: uma entrada estragada perde-se sozinha, não pára o
+    refresh."""
+    if not isinstance(d, dict):
+        return {}, 1
+    text = [k for k in KEEP if k != 'main']
+    good = {r: e for r, e in d.items()
+            if isinstance(e, dict) and all(isinstance(e.get(k), (str, type(None))) for k in text)}
+    return good, len(d) - len(good)
+
+
 OOP_SITE = 'https://olhaoposto.ocarroeletrico.com/'
 
 
