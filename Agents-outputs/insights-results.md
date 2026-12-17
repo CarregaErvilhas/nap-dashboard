@@ -12,8 +12,8 @@ The week was defined by Continente's mass reactivation of sites, which came back
 
 ## Insights
 
-### [HIGH] Reativação em massa do Continente trouxe 143 pontos sem operador declarado (Mudança na rede)
-*Continente's mass reactivation brought back 143 points with no declared operator (Network shift)*
+### [HIGH] Reativação em massa do Continente trouxe 143 locais sem operador declarado (Mudança na rede)
+*Continente's mass reactivation brought back 143 sites with no declared operator (Network shift)*
 
 - **OPCs:** `CONT` · **Sites:** `0001PR0032`, `0002PR0023`, `0004PR0010`
 - **PT:** A rede ganhou 307 locais reativados esta semana e o Continente explica a maior subida: +501 pontos suspensos e +136 importantes, com `0001PR0032` e `0002PR0023` entre os exemplos. O lote não veio limpo — `missing_operator` passou de 0 para 143 e `usage_missing` subiu 301, para 1239, no mesmo OPC. Isto aponta para um backfill incompleto na reativação e não para 143 postos novos sem dono, pelo que os 585 locais e 1239 pontos do CONT devem ser reauditados antes de tomar as contagens como definitivas.
@@ -40,9 +40,9 @@ The week was defined by Continente's mass reactivation of sites, which came back
 *476 points with the wrong 800 V class, 170 of them on Alpitronic HYC_50 chargers (Driver impact)*
 
 - **OPCs:** `CONT`, `ATLA`, `REPS`, `GLPP`, `EDPC` · **Sites:** `0001PR0035`, `AVR-00111`
-- **PT:** A classe de 800 V está errada em 476 pontos; o Continente pesa 229 e o modelo Alpitronic HYC_50, sozinho, 170. Os restantes concentram-se na Atlante (40), Repsol (35), Galp Power (30) e EDP Comercial (27), com casos de tensão NAP de 400–500 V contra 1000 V no OSM. Para quem filtra HPC por compatibilidade de 800 V isto esconde postos aptos, e um mapa por modelo, começando pelo HYC_50, resolve 36% dos casos.
-- **EN:** The 800 V class is wrong on 476 points; Continente accounts for 229 and the Alpitronic HYC_50 model alone for 170. The rest are concentrated in Atlante (40), Repsol (35), Galp Power (30) and EDP Comercial (27), with cases where NAP tension is 400–500 V against 1000 V in OSM. For anyone filtering HPC by 800 V compatibility this hides capable sites, and a per-model map starting with the HYC_50 fixes 36% of the cases.
-- **Evidência:** 476 casos; CONT 229 (48%); Alpitronic HYC_50 170 (36%); ATLA 40, REPS 35, GLPP 30, EDPC 27.
+- **PT:** A classe de 800 V está errada em 476 pontos; o Continente pesa 229 e o modelo Alpitronic HYC_50, sozinho, 170. Os restantes concentram-se na Atlante (49), Repsol (43), Galp Power (30) e EDP Comercial (27), com casos de tensão NAP de 400–500 V contra 1000 V no OSM. Para quem filtra HPC por compatibilidade de 800 V isto esconde postos aptos, e um mapa por modelo, começando pelo HYC_50, resolve 36% dos casos.
+- **EN:** The 800 V class is wrong on 476 points; Continente accounts for 229 and the Alpitronic HYC_50 model alone for 170. The rest are concentrated in Atlante (49), Repsol (43), Galp Power (30) and EDP Comercial (27), with cases where NAP tension is 400–500 V against 1000 V in OSM. For anyone filtering HPC by 800 V compatibility this hides capable sites, and a per-model map starting with the HYC_50 fixes 36% of the cases.
+- **Evidência:** 476 casos; CONT 229 (48%); Alpitronic HYC_50 170 (36%); ATLA 49, REPS 43, GLPP 30, EDPC 27.
 
 ### [MEDIUM] `available_charging_power` mistura kW e W e acompanha tensões impossíveis (Sinal emergente)
 *`available_charging_power` mixes kW and W and comes with impossible tensions (Emerging signal)*

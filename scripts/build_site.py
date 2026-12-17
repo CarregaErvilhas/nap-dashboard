@@ -40,7 +40,10 @@ STATIC = ('app.css', 'boot.js', 'common.js', 'find.js', 'posto.js', 'local.js', 
 EXTRA = ('favicon.svg', 'favicon.ico',
          'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
          'llms.txt', 'og.png', 'site.webmanifest')
-CHROME_EXTRA = ('privacidade.html', '404.html')
+CHROME_EXTRA = ('privacidade.html', 'condicoes.html', '404.html')
+# A barra diz que os operadores precisam de licença; nesta página, para
+# corrigirem os seus dados, não precisam.
+NO_LICENSE_BAR = ('operadores.html',)
 # Static data copied as it is (assets/ -> site/data/): the OSM places and roads
 # for the map, built by scripts/make_pt_basemap.py.
 DATA_COPY = {'pt_basemap.json': 'basemap.json'}
@@ -313,6 +316,8 @@ def render(data, outdir='site', archive_url=None):
         for part in ('head', 'header', 'footer'):
             with open(os.path.join(SRC, f'_{part}.html'), encoding='utf-8') as fh:
                 tmpl = tmpl.replace(f'<!--CHROME:{part}-->', fh.read().rstrip())
+        if page in NO_LICENSE_BAR:
+            tmpl = re.sub(r'\n[^\n]*\blicense-bar\.(?:css|js)\b[^\n]*', '', tmpl)
         tmpl = tmpl.replace(f'<a href="{page}" data-i18n', f'<a href="{page}" aria-current="page" data-i18n')
         try:  # uma variável mal formatada não pode partir a atualização semanal
             tmpl = dashboard_payload.apply_archive_origin(tmpl, archive_url)
@@ -348,7 +353,7 @@ def render(data, outdir='site', archive_url=None):
             tmpl = social_tags(tmpl, page)
         else:
             tmpl = re.sub(
-                r'((?:href|src)=")(app\.css|vizinho\.css|boot\.js|common\.js|install\.js|vizinho\.js|favicon\.\w+|apple-touch-icon\.png|icon-192\.png|site\.webmanifest|fonts/[^"]+|(?:index|rede|explorar|operadores|grupo|estados|confirmar|privacidade)\.html)(")',
+                r'((?:href|src)=")(app\.css|vizinho\.css|license-bar\.css|boot\.js|common\.js|install\.js|vizinho\.js|license-bar\.js|favicon\.\w+|apple-touch-icon\.png|icon-192\.png|site\.webmanifest|fonts/[^"]+|(?:index|rede|explorar|operadores|grupo|estados|confirmar|privacidade|condicoes)\.html)(")',
                 r'\1/\2\3', tmpl)
         left = re.findall(r'<!--(?:PANEL:\w+|SNAPSHOT|CHROME:\w+|GROUP:\w+)-->', tmpl)
         if left:

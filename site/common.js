@@ -198,6 +198,7 @@
     operadores: ['For operators (CPOs): anomalies in the data published on the NAP', 'Weekly report of anomalies in the data each charging operator (CPO) publishes on the National Access Point: impossible power, addresses, voltages and reportable errors.'],
     grupo: ['The group: the other O Carro Elétrico sites | Postos PT', 'The sites of the O Carro Elétrico group, made by the same community with open code: the electric mobility guide, ohmigo, Voltaria, the CEME comparator, Postos PT, olh\'o\'posto, Panoramax and AmpereArchive.'],
     privacidade: ['Privacy — Postos PT', 'What Postos PT keeps in your browser and what it does not collect: no cookies, no traffic analytics, requests to other domains only for live status and, when asked, the street map.'],
+    condicoes: ['Terms of service — Postos PT', 'Rules for using Postos PT and the public R2 data dumps (proximacentauri.ocarroeletrico.com): free for personal, non-commercial academic and non-profit use; commercial or heavy use requires a prior licence, with few exceptions.'],
     404: ['Page not found — Postos PT']
   };
   var headPt = null;
@@ -210,7 +211,17 @@
     document.title = use[0];
     if (desc && use[1]) desc.setAttribute('content', use[1]);
   }
-  function refresh() { syncHead(); applyI18n(); syncTools(); listeners.forEach(function (fn) { fn(); }); }
+  function syncLangLinks() {
+    var q = typeof location !== 'undefined' && /[?&]lang=(pt|en)\b/.exec(location.search || '');
+    if (!q) return;
+    var chosen = A.state.lang;
+    document.querySelectorAll('main a[href], footer a[href]').forEach(function (a) {
+      // Only plain page links: index.html?posto=… must keep its own query.
+      var page = /^(?!https?:)([^?#]+\.html)(?:\?lang=(?:pt|en))?$/i.exec(a.getAttribute('href'));
+      if (page) a.setAttribute('href', page[1] + '?lang=' + chosen);
+    });
+  }
+  function refresh() { syncHead(); applyI18n(); syncTools(); syncLangLinks(); listeners.forEach(function (fn) { fn(); }); }
 
   function syncTools() {
     document.querySelectorAll('[data-set]').forEach(function (b) {

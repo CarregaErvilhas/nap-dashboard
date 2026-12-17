@@ -127,13 +127,15 @@
     return li;
   }
   function link(href, text, cls) { return el('a', { class: 'btn' + (cls || ''), href: href, target: '_blank', rel: 'noopener noreferrer' }, text); }
-  // olh'o'posto takes comments on the NAP's sites only, photos on any page it has, and
-  // makes a page for a new place with its first photo (we fill in the name and where).
+  // Every row has a page on olh'o'posto, for comments and photos: it makes them from the
+  // network model (`toConfirm`). A lead that came in since its last import may wait an hour.
+  // A row with no `oop` (data from before, or a run without the umap) has no page yet:
+  // its first photo makes one (we fill in the name and where), and comments wait for it.
   function oop(r) {
     var en = N.lang() === 'en', to = 'https://olhaoposto.ocarroeletrico.com' + (en ? '/en' : ''), enc = encodeURIComponent, id = r.picked || r.oop;
-    return [r.nap ? link(to + (en ? '/stations/' : '/postos/') + enc(id) + '#comentarios', t('comment')) : null,
-      link(to + (r.oop ? (en ? '/upload' : '/enviar') + '?posto=' + enc(id)
-        : (en ? '/stations/add' : '/postos/adicionar') + '?nome=' + enc([title(r), r.lead && r.lead.place, r.city].filter(Boolean).join(', ').slice(0, 120)) + '&lat=' + r.lat + '&lon=' + r.lon), t('photo'))];
+    if (!id) return [link(to + (en ? '/stations/add' : '/postos/adicionar') + '?nome=' + enc([title(r), r.lead && r.lead.place, r.city].filter(Boolean).join(', ').slice(0, 120)) + '&lat=' + r.lat + '&lon=' + r.lon, t('photo'))];
+    return [link(to + (en ? '/stations/' : '/postos/') + enc(id) + '#comentarios', t('comment')),
+      link(to + (en ? '/upload' : '/enviar') + '?posto=' + enc(id), t('photo'))];
   }
   function detail(r, id) {
     var ll = r.lat + ',' + r.lon, dl = el('dl'), osm = 'https://www.openstreetmap.org/';
@@ -155,7 +157,7 @@
       dl,
       r.raw ? [el('h3', null, t('dRaw')), r.raw.map(function (x) { return el('blockquote', { class: 'small muted', lang: 'pt' }, '«' + x + '»'); })] : null,
       el('h3', null, t('been')),
-      el('p', { class: 'small muted' }, (r.oop ? '' : t('noPage') + ' ') + t(r.lead ? 'beenMap' : 'beenOsm')),
+      el('p', { class: 'small muted' }, (r.picked || r.oop ? '' : t('noPage') + ' ') + t(r.lead ? 'beenMap' : 'beenOsm')),
       // Several NAP sites in one card, each with its own page on olh'o'posto.
       r.sites ? el('label', { class: 'small which' }, t('which'), el('select', { onchange: function (e) { r.picked = e.target.value; fill(); } },
         r.sites.map(function (s) { return el('option', { value: s.id, selected: s.id === (r.picked || r.oop) ? '' : null }, s.code); }))) : null,

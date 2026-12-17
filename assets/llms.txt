@@ -14,6 +14,7 @@ Os dados de terceiros mantêm as licenças de origem (ver THIRD-PARTY-NOTICES.md
 - [Estados das tomadas](https://postos.ocarroeletrico.com/estados.html): o que quer dizer cada estado do NAP, as tomadas partilhadas (uma de cada vez; o operador declara a outra fora de serviço) e o `unknown` de 24 h ou mais, que conta como avariado.
 - [O grupo](https://postos.ocarroeletrico.com/grupo.html): os outros sites do grupo O Carro Elétrico (guia, ohmigo, Voltaria, Comparador CEME, AmpereArchive), com ligações para o site e o código.
 - [Privacidade](https://postos.ocarroeletrico.com/privacidade.html): o que o site não recolhe.
+- [Condições de utilização](https://postos.ocarroeletrico.com/condicoes.html): uso gratuito pessoal, académico sem fins comerciais e associações sem fins lucrativos, e para operadores (OPC) que usam a página Operadores e os dados dela para corrigir o que a sua rede publica no NAP; outro uso comercial do site e dos dumps R2 requer licença prévia, e o uso intensivo também, mesmo sem fins comerciais (https://ocarroeletrico.com/licenciamento/).
 
 ## Resumos em texto
 
@@ -25,6 +26,8 @@ Os dados de terceiros mantêm as licenças de origem (ver THIRD-PARTY-NOTICES.md
 - [llms-full.txt](https://postos.ocarroeletrico.com/llms-full.txt): factos, novidades e erros num só ficheiro.
 
 ## Dados para máquinas
+
+Uso gratuito para uso pessoal, investigação académica sem fins comerciais e associações sem fins lucrativos, e para operadores (OPC) que usam a página Operadores e os dados dela para corrigir o que a sua rede publica no NAP; outro uso comercial ou empresarial destes ficheiros, dumps R2 e endpoints requer licença prévia, e o uso intensivo também, mesmo sem fins comerciais: https://ocarroeletrico.com/licenciamento/ (info@ocarroeletrico.com).
 
 - [Dados do site](https://postos.ocarroeletrico.com/data/stats.json): JSON que as páginas leem, no mesmo domínio: `stats.json` (KPIs e gráficos), `sites.json` (um registo por local), `points.json` (um por tomada), `opc.json` (operadores), `panels.json` (blocos de texto PT/EN), `outline.json` e `basemap.json` (mapa). Atualizados de 6 em 6 horas (quatro vezes por dia; os resumos em texto acima são semanais); o estado ao vivo vem do AmpereArchive.
 - [Modelo da rede / dataset do ohmigo](https://proximacentauri.ocarroeletrico.com/chargers.json): locais, pontos, potência, tensão, corrente, tarifas OPC brutas e cruzamento OSM (~17 MB em JSON, campo `schema`). Alimenta o servidor MCP ohmigo (https://github.com/CarregaErvilhas/ohmigo-mcp), que responde a perguntas de custo de carregamento.

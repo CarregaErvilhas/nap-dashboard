@@ -85,7 +85,7 @@ jobs:
       - name: Gerar o site e conferir o kit do grupo
         run: |
           python3 scripts/build_site.py
-          python3 brand/check.py --against site grupo install fonts vizinho
+          python3 brand/check.py --against site grupo install fonts vizinho license
 
   # Os testes do DuckDB fazem skipUnless(HAVE_DUCKDB) e, sem este job, nunca
   # correram em CI: foi assim que o crash do pytz (#116) chegou ao refresh.
