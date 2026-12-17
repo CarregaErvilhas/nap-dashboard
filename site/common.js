@@ -198,7 +198,7 @@
     operadores: ['For operators (CPOs): anomalies in the data published on the NAP', 'Weekly report of anomalies in the data each charging operator (CPO) publishes on the National Access Point: impossible power, addresses, voltages and reportable errors.'],
     grupo: ['The group: the other O Carro Elétrico sites | Postos PT', 'The sites of the O Carro Elétrico group, made by the same community with open code: the electric mobility guide, ohmigo, Voltaria, the CEME comparator, Postos PT, olh\'o\'posto, Panoramax and AmpereArchive.'],
     privacidade: ['Privacy — Postos PT', 'What Postos PT keeps in your browser and what it does not collect: no cookies, no traffic analytics, requests to other domains only for live status and, when asked, the street map.'],
-    condicoes: ['Terms of service — Postos PT', 'Rules for using Postos PT and the public R2 data dumps (proximacentauri.ocarroeletrico.com): free for personal, non-commercial academic and non-profit use; commercial use requires a prior licence.'],
+    condicoes: ['Terms of service — Postos PT', 'Rules for using Postos PT and the public R2 data dumps (proximacentauri.ocarroeletrico.com): free for personal, non-commercial academic and non-profit use; commercial or heavy use requires a prior licence.'],
     404: ['Page not found — Postos PT']
   };
   var headPt = null;
