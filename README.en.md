@@ -13,7 +13,7 @@ Analysis of Portugal's EV charging network from official public data sources. Th
 | NAP MOBI.E (DATEX II 3.3) | Static inventory of sites/points | `data/evChargingInfra_latest.xml` |
 | NAP MOBI.E (DATEX II 3.3) | Dynamic status (state, prices) | `data/evActualStatus_latest.xml` |
 | MOBI.Data OPC tariff | Per-point tariffs (€/kWh, €/min, flat fee) | `data/mobie_tariffs.json` + `data/mobie_stations.json` → `data/mobie_tarifas.csv` |
-| DGEG | Recognized OPC and CEME lists | `data/dgeg_opc.csv`, `data/dgeg_ceme.csv` |
+| DGEG | Recognised OPC and CEME lists | `data/dgeg_opc.csv`, `data/dgeg_ceme.csv` |
 | OSM/umap (community) | Overpass dump of the "Postos de Carregamento v2.1" map + "Caça aos Postos" umap | `data/umap_cache/`, `data/osm_umap.csv` |
 | PCVE error tracker | Defects reported by the data owners, per operator/asset | `data/pt_pcve_errors.xlsx` (see note below) |
 
@@ -21,8 +21,9 @@ Analysis of Portugal's EV charging network from official public data sources. Th
 
 **Live demo:** <https://postos.ocarroeletrico.com/> (custom domain via CNAME; published by `.github/workflows/pages.yml`; network data regenerated every 6 h by `.github/workflows/refresh.yml`, last 24 h and per-site history hourly by `hourly.yml`, and weekly report on Mondays 06:00 UTC).
 
-- **`site/`** — six-page static site (`index.html`, `rede.html`, `explorar.html`, `operadores.html`, `estados.html`, `grupo.html`), plus auxiliary pages (`privacidade.html`, `404.html`) and generated share pages (`/posto-*.html`, `/local-*.html` at deploy), no external libraries (except the on-demand detailed map), with the data in `site/data/*.json` (local preview: `python3 -m http.server --directory site`; `file://` does not work because the pages fetch the JSON). **Bilingual PT/EN**: Portuguese for Portuguese-language browsers, English for everyone else (PT|EN button top-right persists the choice; `?lang=pt|en` forces a language); auto/light/dark theme and vision options (colour-blind, high contrast).
+- **`site/`** — static site with seven main pages (`index.html`, `confirmar.html`, `rede.html`, `explorar.html`, `operadores.html`, `estados.html`, `grupo.html`), plus auxiliary pages (`privacidade.html`, `404.html`) and generated share pages (`/posto-*.html`, `/local-*.html` at deploy), no external libraries (except the on-demand detailed map), with the data in `site/data/*.json` (local preview: `python3 -m http.server --directory site`; `file://` does not work because the pages fetch the JSON). **Bilingual PT/EN**: Portuguese for Portuguese-language browsers, English for everyone else (PT|EN button top-right persists the choice; `?lang=pt|en` forces a language); auto/light/dark theme and vision options (colour-blind, high contrast) under the “Settings” cog. On phones, Find, Unconfirmed, Network, Explore and Operators sit in a tab bar at the bottom.
 - **Find** (`index.html`): for drivers. Search by town, operator or code, "Near me" (geolocation stays on the device), quick filters, a card per site with one status mark per socket, detail with sockets, operator fees, payment and "Directions" links (Google Maps, OpenStreetMap), and a canvas map.
+- **Unconfirmed** (`confirmar.html`): what someone can go and check on site, map first: chargers with open doubts in OpenStreetMap (`fixme`) and possible new chargers from the “Caça aos Postos de Carregamento” map by Alexandre Moleiro, used with his permission. Each card links to the charger’s page on olh'o'posto, for comments and photos; when olh'o'posto has no page for it yet (no `oop`), the card only offers sending the first photo, which creates it.
 - **Network** (`rede.html`): community statistics (KPIs, news, bar charts as tables, history, hubs, facts).
 - **Explore** (`explorar.html`): cross-filters over every socket (operator, municipality, power, plug, region, price, payment, status), with live status, a map, fees and trends over time (from the AmpereArchive).
 - **Operators** (`operadores.html`): for the OPCs. Weekly anomaly report per operator (from `Agents-outputs/anomalias-results.md`), OPC churn and reportable errors.
@@ -134,12 +135,12 @@ The charger-model catalogue (`data/charger_models.txt`, a community Google Doc) 
 - Site JSON: use `allow_nan=False` plus NaN/Inf cleaning, otherwise the browser's `JSON.parse` fails (bug already fixed).
 - OSM/umap: the v2.1 map author's dump (`Todos.json`) covers ~96% of NAP sites (8 011/8 357) by MOBI.E code; `man_made=charge_point` nodes carry payment tags that `charging_station` elements lack — consider both. The "Caça aos Postos" umap lists community doubts, including "nothing on site" points ≤500 m from active NAP sites.
 
-## License
+## Licence
 
 Own code (`scripts/`, template, docs, analysis): `PolyForm-Noncommercial-1.0.0` — see `LICENSE`.
 
 - Noncommercial use (individuals, hobby, research, education, public/charitable bodies): free to use, modify and share the code and dashboard/site, with credit to <https://postos.ocarroeletrico.com/>.
-- Commercial use: requires a separate commercial license, agreed case by case. Contact: [info@ocarroeletrico.com](mailto:info@ocarroeletrico.com) · [Messenger](https://m.me/OCarroEletricoDotCom).
+- Commercial use: requires a separate commercial licence, agreed case by case. Contact: [info@ocarroeletrico.com](mailto:info@ocarroeletrico.com) · [Messenger](https://m.me/OCarroEletricoDotCom).
 
 **Third-party data and schemas are NOT covered by PolyForm** — see `THIRD-PARTY-NOTICES.md`: NAP/MOBI.E (free use with attribution, no commercial use; tariff © MOBI.E), DGEG lists (same), CAOP outline © DGT (CC-BY 4.0), OSM data © OpenStreetMap contributors (ODbL 1.0, share-alike) + v2.1/Caça community maps, DATEX II schemas © CEN. `site/` is a collective work: our code is PolyForm, published data keeps its original licences (attribution in footer + map).
 

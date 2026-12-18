@@ -126,7 +126,7 @@ MAP = [
      '): the site, the network model and its readers show that operator, but the NAP still does not publish it.'),
     ('5. NUTS apenas nível 1', '5. NUTS level 1 only'),
     ('Só NUTS1 (PT1/PT2/PT3) no estático; sem NUTS2/NUTS3, que o esquema DATEX II suporta e o enquadramento AFIR/INSPIRE prevê.',
-     'Only NUTS1 (PT1/PT2/PT3) in the static feed; no NUTS2/NUTS3, which the DATEX II schema supports and the AFIR/INSPIRE framework foresees.'),
+     'Only NUTS1 (PT1/PT2/PT3) in the static feed; no NUTS2/NUTS3, which the DATEX II schema supports and the AFIR/INSPIRE framework provides for.'),
     ('<code>usage_type</code> em falta', '<code>usage_type</code> missing'),
     (' sem tipo de utilização.', ' with no usage type.'),
     ('7. Ids de tomada (EVSE) MOBI.E inconsistentes', '7. Inconsistent MOBI.E socket (EVSE) ids'),
