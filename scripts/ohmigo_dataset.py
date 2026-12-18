@@ -26,7 +26,7 @@ NAP só tem o nome jurídico do operador e a morada.
 
 O que NÃO está aqui, de propósito:
   - o estado dos postos (livre, a carregar, avariado): muda de minuto a minuto,
-    o ohmigo lê-o directamente do feed dinâmico do NAP quando alguém pergunta;
+    o ohmigo lê-o diretamente do feed dinâmico do NAP quando alguém pergunta;
   - o preço da energia (a parte do CEME): é o ceme-v2 que o calcula.
 
 Entradas (todas produzidas por fetch_data.sh + nap_etl.py):

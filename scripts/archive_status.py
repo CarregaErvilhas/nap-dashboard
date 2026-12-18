@@ -2,7 +2,7 @@
 """Estado dinâmico a partir do AmpereArchive em vez do NAP.
 
 O AmpereArchive (CarregaErvilhas/AmpereArchive) lê o `evActualStatus` do NAP a
-cada minuto e publica o estado actual como `v1/<CC>/status.json.gz` (1–2 MB, em
+cada minuto e publica o estado atual como `v1/<CC>/status.json.gz` (1–2 MB, em
 vez de ~40 MB de XML). Este módulo converte esse ficheiro nas mesmas linhas que
 `nap_etl.parse_dynamic` devolve do XML, para o resto do pipeline não mudar.
 
@@ -70,7 +70,7 @@ def parse_dynamic(path):
 
 
 def check(path, max_age_min=None, min_points=MIN_POINTS, now=None):
-    """Levanta ValueError se o ficheiro não servir como estado actual."""
+    """Levanta ValueError se o ficheiro não servir como estado atual."""
     obj = load(path)
     n = len(obj['points'])
     if n < min_points:
