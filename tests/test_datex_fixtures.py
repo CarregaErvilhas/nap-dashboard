@@ -140,6 +140,26 @@ class DatexFixturesTest(unittest.TestCase):
     def test_static_matches_expected(self):
         self._matches('static')
 
+    def test_a_site_id_with_a_slash_is_left_out_of_the_csvs_but_counts_for_operators(self):
+        # Not in the shared fixtures: they are the same in three repos.
+        def site(sid, oid):
+            return (sid, *[None] * 12, oid, oid and f'Op {oid}', *[None] * 9)
+
+        def point(sid):
+            return ('1', 'PT*XYZ*E1*1', sid, None, 'st', *[None] * 11)
+
+        sites = [site('A/B', 'AAA'), site('C', 'BBB'), site('D', None)]
+        points = [point('A/B'), point('C'), point('D')]
+        sites, points, n = nap_etl.site_operator.fill_csv(sites, points)
+        # XYZ is used by AAA and BBB, so D gets neither.
+        self.assertEqual(n, 0)
+        # The archive's key "A/B/1" comes as point "B/1" of site "A".
+        status = [('1', 'C', 'available', 't'), ('1', 'A/B', 'available', 't'), ('B/1', 'A', 'available', 't')]
+        sites, points, st, pr = _quiet(nap_etl.keyable, sites, points, status, status)
+        self.assertEqual([s[0] for s in sites], ['C', 'D'])
+        self.assertEqual([p[2] for p in points], ['C', 'D'])
+        self.assertEqual((st, pr), (status[:1], status[:1]))
+
 
 def _known_test(name, path, reason):
     def t(self):

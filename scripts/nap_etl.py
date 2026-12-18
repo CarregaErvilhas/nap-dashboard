@@ -331,6 +331,18 @@ def parse_dynamic(path):
     return rows_status, rows_pricing, pub_time
 
 
+def keyable(sites, points, rows_status, rows_pricing):
+    """The rows without the sites whose id has a "/": SITE/POINT can't key
+    them, the same rule the parsers apply to point ids. Done here, for both
+    status sources: from the archive, "A/B/1" reads as point "B/1" of site "A"."""
+    kept = [s for s in sites if '/' not in (s[0] or '')]
+    if len(kept) < len(sites):
+        print(f'::warning::nap_etl: {len(sites) - len(kept)} sites with a "/" in the id were left out')
+    return (kept, [p for p in points if '/' not in (p[2] or '')],
+            *([r for r in rows if '/' not in (r[0] or '') and '/' not in (r[1] or '')]
+              for rows in (rows_status, rows_pricing)))
+
+
 def write_csv(path, header, rows):
     with open(path, 'w', newline='') as fh:
         w = csv.writer(fh)
@@ -358,6 +370,9 @@ def main():
     print(f'  operador deduzido pelo EVSE em {n_inf} locais sem <operator>')
     print('Parsing dynamic...')
     rows_status, rows_pricing, pub_time = parse_dynamic(dyn_path)
+    # After fill_csv: a site left out still counts when the operator of an
+    # EVSE code is worked out.
+    sites, points, rows_status, rows_pricing = keyable(sites, points, rows_status, rows_pricing)
 
     write_csv(f'{outdir}/nap_static_sites.csv',
               ['site_id', 'external_id', 'name', 'last_updated', 'latitude', 'longitude',

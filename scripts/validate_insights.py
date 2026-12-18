@@ -10,6 +10,8 @@ Checks:
   - strict grounding: every OPC in `opcs`, every site in `sites`, and every
     ID-shaped backtick token in text exists in data/insights-brief.json
     (or data/nap_static_sites.csv / data/nap_static_points.csv if present)
+  - every input within a size limit and the briefing in the expected shape: a
+    bad file is a FAIL line, not a traceback
 
 When valid, renders `Agents-outputs/insights-results.md` deterministically.
 
@@ -19,16 +21,25 @@ Usage (from repo root):
 import argparse
 import csv
 import datetime as dt
+import io
 import json
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from feed_safe import MB, read_capped  # noqa: E402
 
 RESULTS_JSON = 'Agents-outputs/insights-results.json'
 RESULTS_MD = 'Agents-outputs/insights-results.md'
 BRIEF_JSON = 'data/insights-brief.json'
 SITES_CSV = 'data/nap_static_sites.csv'
 POINTS_CSV = 'data/nap_static_points.csv'
+
+# Several times the real sizes (feed_safe.py).
+MAX_RESULTS = 1 * MB
+MAX_BRIEF = 8 * MB
+MAX_CSV = 64 * MB
 
 VALID_KINDS = {'pattern', 'delta', 'driver_impact', 'long_tail', 'network_shift'}
 VALID_IMPACTS = {'high', 'medium'}
@@ -60,6 +71,37 @@ def _no_nan(c):
     raise ValueError(f'JSON constant not allowed: {c}')
 
 
+def _read_text(path, max_bytes):
+    return read_capped(path, max_bytes).decode('utf-8')
+
+
+def _str_list(v, label):
+    """A list of strings; a missing one counts as empty."""
+    if v is None:
+        return []
+    if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
+        raise ValueError(f'{label} must be a list of strings')
+    return v
+
+
+def _dict_list(v, label):
+    if v is None:
+        return []
+    if not isinstance(v, list) or not all(isinstance(x, dict) for x in v):
+        raise ValueError(f'{label} must be a list of objects')
+    return v
+
+
+def _load_brief(path):
+    """The briefing; ValueError when a part read here has the wrong shape."""
+    brief = json.loads(_read_text(path, MAX_BRIEF))
+    if not isinstance(brief, dict):
+        raise ValueError('briefing root must be a JSON object')
+    if not isinstance(brief.get('wow'), (dict, type(None))):
+        raise ValueError('wow must be an object')
+    return brief
+
+
 def _load_grounding_pools(brief_path, sites_csv, points_csv):
     opcs = set()
     sites = set()
@@ -67,17 +109,16 @@ def _load_grounding_pools(brief_path, sites_csv, points_csv):
     brief = None
 
     if brief_path and os.path.exists(brief_path):
-        with open(brief_path, encoding='utf-8') as fh:
-            brief = json.load(fh)
-        opcs |= set(brief.get('known_opcs') or [])
-        sites |= set(brief.get('known_sites') or [])
+        brief = _load_brief(brief_path)
+        opcs |= set(_str_list(brief.get('known_opcs'), 'known_opcs'))
+        sites |= set(_str_list(brief.get('known_sites'), 'known_sites'))
         all_ids |= opcs | sites
-        for o in brief.get('top_opcs') or []:
-            for f in o.get('top_rules') or []:
-                all_ids |= set(f.get('examples') or [])
+        for o in _dict_list(brief.get('top_opcs'), 'top_opcs'):
+            for f in _dict_list(o.get('top_rules'), 'top_rules'):
+                all_ids |= set(_str_list(f.get('examples'), 'examples'))
 
     if sites_csv and os.path.exists(sites_csv):
-        with open(sites_csv, encoding='utf-8', newline='') as fh:
+        with io.StringIO(_read_text(sites_csv, MAX_CSV), newline='') as fh:
             for r in csv.DictReader(fh):
                 for c in ('site_id', 'external_id', 'operator_id'):
                     v = (r.get(c) or '').strip()
@@ -89,7 +130,7 @@ def _load_grounding_pools(brief_path, sites_csv, points_csv):
                             sites.add(v)
 
     if points_csv and os.path.exists(points_csv):
-        with open(points_csv, encoding='utf-8', newline='') as fh:
+        with io.StringIO(_read_text(points_csv, MAX_CSV), newline='') as fh:
             for r in csv.DictReader(fh):
                 for c in ('point_id', 'point_external_id', 'site_id', 'site_external_id', 'operator_id'):
                     v = (r.get(c) or '').strip()
@@ -261,6 +302,19 @@ def validate_doc(doc, known_opcs, known_sites, all_ids, brief=None):
     return errs
 
 
+def _stamped(doc):
+    """The stamped result as the file's bytes, encoded piece by piece: past
+    MAX_RESULTS (the publish job reads it back with that limit) it stops with
+    ValueError, before the whole text exists. A NaN or a lone surrogate is a
+    ValueError too."""
+    out = bytearray()
+    for part in json.JSONEncoder(ensure_ascii=False, indent=2, allow_nan=False).iterencode(doc):
+        out += part.encode('utf-8')
+        if len(out) >= MAX_RESULTS:
+            raise ValueError(f'more than {MAX_RESULTS} bytes once stamped')
+    return bytes(out + b'\n')
+
+
 def render_markdown(doc):
     lines = [
         f"# Destaques da semana — Postos PT ({doc['date']})",
@@ -312,13 +366,16 @@ def main(argv=None):
         print(f'FAIL: {args.input} not found', file=sys.stderr)
         return 1
     try:
-        with open(args.input, encoding='utf-8') as fh:
-            doc = json.load(fh, parse_constant=_no_nan)
-    except ValueError as e:
+        doc = json.loads(_read_text(args.input, MAX_RESULTS), parse_constant=_no_nan)
+    except (OSError, ValueError, RecursionError) as e:
         print(f'FAIL: invalid JSON in {args.input}: {e}', file=sys.stderr)
         return 1
 
-    known_opcs, known_sites, all_ids, brief = _load_grounding_pools(args.brief, args.sites, args.points)
+    try:
+        known_opcs, known_sites, all_ids, brief = _load_grounding_pools(args.brief, args.sites, args.points)
+    except (OSError, ValueError, RecursionError, csv.Error) as e:
+        print(f'FAIL: invalid grounding input: {e}', file=sys.stderr)
+        return 1
     errs = validate_doc(doc, known_opcs, known_sites, all_ids, brief=brief)
     if errs:
         print(f'FAIL ({len(errs)}):', file=sys.stderr)
@@ -331,9 +388,13 @@ def main(argv=None):
     md_text = render_markdown(doc) if args.output_md else None
 
     if args.model:
-        with open(args.input, 'w', encoding='utf-8') as fh:
-            json.dump(doc, fh, ensure_ascii=False, indent=2, allow_nan=False)
-            fh.write('\n')
+        try:
+            data = _stamped(doc)
+        except (ValueError, RecursionError) as e:
+            print(f'FAIL: {args.input} can\'t be written back: {e}', file=sys.stderr)
+            return 1
+        with open(args.input, 'wb') as fh:
+            fh.write(data)
 
     if args.output_md:
         os.makedirs(os.path.dirname(args.output_md) or '.', exist_ok=True)
