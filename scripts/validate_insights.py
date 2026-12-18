@@ -375,9 +375,14 @@ def main(argv=None):
     md_text = render_markdown(doc) if args.output_md else None
 
     if args.model:
+        text = json.dumps(doc, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
+        # The publish job reads this file back with the same limit.
+        size = len(text.encode('utf-8'))
+        if size > MAX_RESULTS:
+            print(f'FAIL: {args.input} would be {size} bytes, more than {MAX_RESULTS}', file=sys.stderr)
+            return 1
         with open(args.input, 'w', encoding='utf-8') as fh:
-            json.dump(doc, fh, ensure_ascii=False, indent=2, allow_nan=False)
-            fh.write('\n')
+            fh.write(text)
 
     if args.output_md:
         os.makedirs(os.path.dirname(args.output_md) or '.', exist_ok=True)

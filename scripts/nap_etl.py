@@ -138,19 +138,12 @@ def parse_static(path):
     sites = []
     points = []
     ctx = safe_iterparse(path, events=('end',))
-    n = n_slash = 0
+    n = 0
     for event, elem in ctx:
         if elem.tag != EI_T + 'energyInfrastructureSite':
             continue
         n += 1
         sid = elem.get('id')
-        # A slash in it: SITE/POINT can't key it (its points would read as
-        # another site's), the same rule the points have below.
-        if sid and '/' in sid:
-            n_slash += 1
-            while elem.getprevious() is not None:
-                del elem.getparent()[0]
-            continue
         # The site's own, not the first one inside it (a point's).
         ext_id = first_pt_text(elem.find(q(F, 'externalIdentifier')))
         name = value_of(elem.find(q(F, 'name')))
@@ -256,9 +249,7 @@ def parse_static(path):
             del elem.getparent()[0]
         if n % 2000 == 0:
             print(f'  static: {n} sites parsed', flush=True)
-    if n_slash:
-        print(f'::warning::nap_etl: {n_slash} sites with a "/" in the id were left out')
-    print(f'  static: done, {len(sites)} sites, {len(points)} point-connector rows')
+    print(f'  static: done, {n} sites, {len(points)} point-connector rows')
     return sites, points
 
 
@@ -312,8 +303,8 @@ def parse_dynamic(path):
         n += 1
         ref = elem.find(q(F, 'reference'))
         pid = ref.get('id') if ref is not None else None
-        # No id, no site or a slash in either: SITE/POINT can't key it.
-        if pid and site_id and '/' not in pid and '/' not in site_id:
+        # No id, no site or a slash in the id: SITE/POINT can't key it.
+        if pid and site_id and '/' not in pid:
             status = text_of(elem, 'status', EI)
             if status not in STATUSES:
                 status = 'other'
@@ -338,6 +329,18 @@ def parse_dynamic(path):
     rows_pricing = [(*r, pub_time) for _, pr in points.values() for r in pr]
     print(f'  dynamic: done, {len(rows_status)} point statuses, {len(rows_pricing)} pricing rows')
     return rows_status, rows_pricing, pub_time
+
+
+def keyable(sites, points, rows_status, rows_pricing):
+    """The rows without the sites whose id has a "/": SITE/POINT can't key
+    them, the same rule the parsers apply to point ids. Done here, for both
+    status sources: from the archive, "A/B/1" reads as point "B/1" of site "A"."""
+    kept = [s for s in sites if '/' not in (s[0] or '')]
+    if len(kept) < len(sites):
+        print(f'::warning::nap_etl: {len(sites) - len(kept)} sites with a "/" in the id were left out')
+    return (kept, [p for p in points if '/' not in (p[2] or '')],
+            *([r for r in rows if '/' not in (r[0] or '') and '/' not in (r[1] or '')]
+              for rows in (rows_status, rows_pricing)))
 
 
 def write_csv(path, header, rows):
@@ -367,6 +370,9 @@ def main():
     print(f'  operador deduzido pelo EVSE em {n_inf} locais sem <operator>')
     print('Parsing dynamic...')
     rows_status, rows_pricing, pub_time = parse_dynamic(dyn_path)
+    # After fill_csv: a site left out still counts when the operator of an
+    # EVSE code is worked out.
+    sites, points, rows_status, rows_pricing = keyable(sites, points, rows_status, rows_pricing)
 
     write_csv(f'{outdir}/nap_static_sites.csv',
               ['site_id', 'external_id', 'name', 'last_updated', 'latitude', 'longitude',

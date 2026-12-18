@@ -253,12 +253,12 @@ class InsightsTest(unittest.TestCase):
               'known_opcs': ['ATLA'], 'known_sites': ['CSC-00001'],
               'top_opcs': [{'top_rules': [{'examples': ['CSC-00001']}, {}]}]}
 
-        def run(brief, sites='missing.csv', src=doc):
+        def run(brief, sites='missing.csv', src=doc, extra=()):
             err = io.StringIO()
             with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
                 code = validate_insights.main([
                     '--input', src, '--brief', put('brief.json', brief), '--output-md', os.path.join(tmp.name, 'o.md'),
-                    '--sites', os.path.join(tmp.name, sites), '--points', os.path.join(tmp.name, 'missing.csv')])
+                    '--sites', os.path.join(tmp.name, sites), '--points', os.path.join(tmp.name, 'missing.csv'), *extra])
             return code, err.getvalue()
 
         self.assertEqual(run(json.dumps(ok)), (0, ''))
@@ -272,6 +272,14 @@ class InsightsTest(unittest.TestCase):
             self.assertTrue(err.startswith('FAIL: invalid grounding input'), err[:200])
         put('wide.csv', 'site_id\n' + 'x' * 200_000 + '\n')
         self.assertEqual(run(json.dumps(ok), sites='wide.csv')[0], 1)
+        # Fits when read, not once stamped and indented: refused, and left as it was.
+        size = os.path.getsize(doc)
+        with mock.patch.object(validate_insights, 'MAX_RESULTS', size):
+            self.assertEqual(run(json.dumps(ok))[0], 0)
+            code, err = run(json.dumps(ok), extra=('--model', 'x/y'))
+        self.assertEqual(code, 1)
+        self.assertIn('would be', err)
+        self.assertEqual(os.path.getsize(doc), size)
         for cap in ('MAX_BRIEF', 'MAX_RESULTS'):
             with mock.patch.object(validate_insights, cap, 10):
                 code, err = run(json.dumps(ok))

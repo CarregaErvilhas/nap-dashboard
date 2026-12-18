@@ -13,7 +13,6 @@ import io
 import json
 import os
 import sys
-import tempfile
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
@@ -141,22 +140,25 @@ class DatexFixturesTest(unittest.TestCase):
     def test_static_matches_expected(self):
         self._matches('static')
 
-    def test_a_slash_in_a_site_id_leaves_only_that_site_out(self):
+    def test_a_site_id_with_a_slash_is_left_out_of_the_csvs_but_counts_for_operators(self):
         # Not in the shared fixtures: they are the same in three repos.
-        with tempfile.TemporaryDirectory() as tmp:
-            for name, parse, sid in (('static', nap_etl.parse_static, 'QS0001'), ('status', nap_etl.parse_dynamic, 'QA0001')):
-                src = os.path.join(DIR, f'{name}.xml')
-                with open(src, encoding='utf-8') as fh:
-                    text = fh.read()
-                self.assertIn(f'id="{sid}"', text)
-                path = os.path.join(tmp, f'{name}.xml')
-                with open(path, 'w', encoding='utf-8') as fh:
-                    fh.write(text.replace(f'id="{sid}"', f'id="{sid[:2]}/{sid[2:]}"'))
-                # Rows carry the site id in column 0 (sites), 2 (points) or 1 (statuses, prices).
-                cols = (0, 2) if name == 'static' else (1, 1)
-                for rows, kept, col in zip(_quiet(parse, src), _quiet(parse, path), cols):
-                    self.assertIn(sid, [r[col] for r in rows])
-                    self.assertEqual(kept, [r for r in rows if r[col] != sid])
+        def site(sid, oid):
+            return (sid, *[None] * 12, oid, oid and f'Op {oid}', *[None] * 9)
+
+        def point(sid):
+            return ('1', 'PT*XYZ*E1*1', sid, None, 'st', *[None] * 11)
+
+        sites = [site('A/B', 'AAA'), site('C', 'BBB'), site('D', None)]
+        points = [point('A/B'), point('C'), point('D')]
+        sites, points, n = nap_etl.site_operator.fill_csv(sites, points)
+        # XYZ is used by AAA and BBB, so D gets neither.
+        self.assertEqual(n, 0)
+        # The archive's key "A/B/1" comes as point "B/1" of site "A".
+        status = [('1', 'C', 'available', 't'), ('1', 'A/B', 'available', 't'), ('B/1', 'A', 'available', 't')]
+        sites, points, st, pr = _quiet(nap_etl.keyable, sites, points, status, status)
+        self.assertEqual([s[0] for s in sites], ['C', 'D'])
+        self.assertEqual([p[2] for p in points], ['C', 'D'])
+        self.assertEqual((st, pr), (status[:1], status[:1]))
 
 
 def _known_test(name, path, reason):
