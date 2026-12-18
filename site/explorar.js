@@ -46,7 +46,7 @@
     xMetric: 'Measure by', xFilters: 'Filters', xActive: 'Active filters', xReset: 'Clear filters', xSum: 'Your selection', xStatus: 'Socket status right now',
     xDims: 'Break down and filter', xDimsNote: 'Press a row to keep only that one. You can combine several, in the same list or across lists.',
     xMap: 'Where they are', xMapAria: 'Map of the sites in the selection', xSites: 'Largest sites in the selection', xFee: 'What charging costs',
-    xFeeNote: 'There are four kinds of price and they do not compare with each other: some are the operator fee only, others already include energy. Pick one. Values per kWh, without VAT.',
+    xFeeNote: 'There are four kinds of price and they do not compare with each other: some are the operator fee only, others already include energy. Pick one. Values per kWh, excluding VAT.',
     feeAlso: 'On {n} of these sockets there is also a per-minute or flat part, which this chart does not show.', feeKind: 'Kind of price',
     xTrend: 'Over time', xTSize: 'Published sockets, day by day', xTDown: 'Out of service, day by day (%)', xTOcc: 'Occupancy hour by hour (%)',
     xTHeat: 'Occupancy by weekday and hour (%)',

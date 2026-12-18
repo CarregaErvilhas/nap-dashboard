@@ -321,7 +321,7 @@ def main():
         if k == 'max_connector_kw':
             bullets.append(f'- **Recorde:** nova tomada mais potente: `{_code_esc(v["point_id"])}` (`{_code_esc(v["site"])}`) com {pt_kw(v["kw"] * 1000)} kW (antes {pt_kw(old.get("kw", 0) * 1000)} kW).')
         elif k == 'max_hub_kw':
-            bullets.append(f'- **Recorde:** novo hub mais potente: `{_code_esc(v["site"])}` com {pt_kw(v["kw"] * 1000)} kW no total (antes {pt_kw(old.get("kw", 0) * 1000)} kW).')
+            bullets.append(f'- **Recorde:** novo posto mais potente: `{_code_esc(v["site"])}` com {pt_kw(v["kw"] * 1000)} kW no total (antes {pt_kw(old.get("kw", 0) * 1000)} kW).')
         else:
             bullets.append(f'- **Recorde:** novo máximo de tomadas por local: `{_code_esc(v["site"])}` com {v["n"]} {_pl(v["n"], "ponto", "pontos")} (antes {old.get("n", 0)}).')
     if fresh:
@@ -332,14 +332,14 @@ def main():
         bullets.append(f'- **Cidade em alta:** {_md_esc(cities[0])} com {pt_int(cities[1])} {_pl(cities[1], "estreia", "estreias")}.')
     ds, dp = len(cur_sites) - p_tot.get('sites', 0), len(per_point_max) - p_tot.get('points', 0)
     if ds or dp:
-        bullets.append(f'- **Balanço:** {"+" if ds >= 0 else ""}{pt_int(ds)} {_pl(abs(ds), "local", "locais")} ({pt_pct(abs(ds), p_tot.get("sites", 0))}% em módulo), '
+        bullets.append(f'- **Balanço:** {"+" if ds >= 0 else ""}{pt_int(ds)} {_pl(abs(ds), "local", "locais")} ({pt_pct(abs(ds), p_tot.get("sites", 0))}%), '
                        f'{"+" if dp >= 0 else ""}{pt_int(dp)} {_pl(abs(dp), "ponto", "pontos")} face à semana anterior.')
     if not bullets:
         bullets.append('- **Semana calma:** sem estreias, saídas, movimentos de OPCs ou recordes.')
 
     _write_atomic(NEWS, f'# Novidades da rede ({prev_day} → {day})\n\n' + '\n'.join(bullets) + '\n')
     _write_atomic(CENSUS, json.dumps(census, ensure_ascii=False, indent=1))
-    print(f'wrote {NEWS}: {len(bullets)} balas '
+    print(f'wrote {NEWS}: {len(bullets)} pontos '
           f'({len(entered)} estreias, {len(exited)} saídas, {len(rec_news)} recordes)')
     print(f'wrote {CENSUS}: {len(cur_sites)} locais, {len(cur_opcs)} OPCs')
     return 0

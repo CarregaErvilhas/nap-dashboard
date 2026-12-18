@@ -39,7 +39,7 @@
     uStates: 'What each status means', 
     uSum24: 'Over the last 24 h', uSum7: 'Over the last 7 days', uSum30: 'Over the last 30 days', uSumMax: 'Since {m}',
     uLanes: '{p}, socket by socket:', uOne: '{p}, socket {id}:', uGroup: '{n} × {plug} {kw} kW',
-    uSampled: 'Months with lighter bars: the archive has few reads per hour, so they are a sample, not the whole time.',
+    uSampled: 'Months with lighter bars: the archive has few readings per hour, so they are a sample, not the whole time.',
     uTip: '{w}: {v}', uTipNa: '{w}: no data', uTipSample: ' (sample)',
     uHeat: 'Occupancy by weekday and hour (%)', uHeatOne: 'Occupancy by weekday and hour (%), socket {id}',
     uHeatLo: 'less busy', uHeatHi: 'busier (maximum: {m}%)',
