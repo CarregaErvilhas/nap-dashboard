@@ -278,8 +278,16 @@ class InsightsTest(unittest.TestCase):
             self.assertEqual(run(json.dumps(ok))[0], 0)
             code, err = run(json.dumps(ok), extra=('--model', 'x/y'))
         self.assertEqual(code, 1)
-        self.assertIn('would be', err)
+        self.assertIn('once stamped', err)
         self.assertEqual(os.path.getsize(doc), size)
+        # Fields validate_doc does not look at, but json can't write back.
+        for extra in ('"x": 1e400', '"x": "\\ud800"'):
+            bad_doc = put('extra.json', json.dumps(self._valid_doc())[:-1] + ', ' + extra + '}')
+            before = open(bad_doc, 'rb').read()
+            code, err = run(json.dumps(ok), src=bad_doc, extra=('--model', 'x/y'))
+            self.assertEqual(code, 1, extra)
+            self.assertIn("can't be written back", err)
+            self.assertEqual(open(bad_doc, 'rb').read(), before)
         for cap in ('MAX_BRIEF', 'MAX_RESULTS'):
             with mock.patch.object(validate_insights, cap, 10):
                 code, err = run(json.dumps(ok))

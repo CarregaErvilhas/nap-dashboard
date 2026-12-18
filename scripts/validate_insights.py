@@ -302,6 +302,19 @@ def validate_doc(doc, known_opcs, known_sites, all_ids, brief=None):
     return errs
 
 
+def _stamped(doc):
+    """The stamped result as the file's bytes, encoded piece by piece: past
+    MAX_RESULTS (the publish job reads it back with that limit) it stops with
+    ValueError, before the whole text exists. A NaN or a lone surrogate is a
+    ValueError too."""
+    out = bytearray()
+    for part in json.JSONEncoder(ensure_ascii=False, indent=2, allow_nan=False).iterencode(doc):
+        out += part.encode('utf-8')
+        if len(out) >= MAX_RESULTS:
+            raise ValueError(f'more than {MAX_RESULTS} bytes once stamped')
+    return bytes(out + b'\n')
+
+
 def render_markdown(doc):
     lines = [
         f"# Destaques da semana — Postos PT ({doc['date']})",
@@ -375,14 +388,13 @@ def main(argv=None):
     md_text = render_markdown(doc) if args.output_md else None
 
     if args.model:
-        text = json.dumps(doc, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
-        # The publish job reads this file back with the same limit.
-        size = len(text.encode('utf-8'))
-        if size > MAX_RESULTS:
-            print(f'FAIL: {args.input} would be {size} bytes, more than {MAX_RESULTS}', file=sys.stderr)
+        try:
+            data = _stamped(doc)
+        except (ValueError, RecursionError) as e:
+            print(f'FAIL: {args.input} can\'t be written back: {e}', file=sys.stderr)
             return 1
-        with open(args.input, 'w', encoding='utf-8') as fh:
-            fh.write(text)
+        with open(args.input, 'wb') as fh:
+            fh.write(data)
 
     if args.output_md:
         os.makedirs(os.path.dirname(args.output_md) or '.', exist_ok=True)
