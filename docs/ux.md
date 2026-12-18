@@ -42,7 +42,7 @@ Taps are counted from the page already open. "Before" is the site before this UX
 
 ### F3. Check one charger (a code from the sticker, a shared link)
 
-1. Type or paste the code (`LSB-00123`), or open `?posto=` / `/posto-*.html` → the site opens on its own.
+1. Type or paste the code (`LSB-00123`), or open `?posto=` / `/posto-*.html` → the site opens straight on that charger.
 
 **0–1 taps.**
 

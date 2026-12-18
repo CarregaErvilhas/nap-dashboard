@@ -14,7 +14,7 @@ description: >-
 
 # NAP MOBI.E — Portuguese EV charging network analysis
 
-Analyses Portugal's public EV charging infrastructure by joining official open sources. Output: a **static site in `site/`** (six main pages plus auxiliary/share pages, no external libs except the on-demand detailed map, data in `site/data/*.json`, preview with `python3 -m http.server --directory site`), `facts.md`, and `errors.md` (items to report to data owners).
+Analyses Portugal's public EV charging infrastructure by joining official open sources. Output: a **static site in `site/`** (seven main pages plus auxiliary/share pages, no external libs except the on-demand detailed map, data in `site/data/*.json`, preview with `python3 -m http.server --directory site`), `facts.md`, and `errors.md` (items to report to data owners).
 
 The skill always pulls **fresh data from the official origins** — never rely on a stale local copy. `scripts/fetch_data.sh` downloads everything (~230 MB; the static NAP feed is reused only when the origin confirms with a 304 that it hasn't changed).
 

@@ -122,7 +122,7 @@ Everything fetched or derived lives in `data/`, which is gitignored without exce
 
 `sites`, `points`, `status`, `pricing` (NAP output), `nap_opc_points` (NAP +tariffs), `nap_opc_registry` (OPC code→entity), `mobie_tarifas`, `dgeg_*`.
 
-From the PCVE error tracker: `opc_registry_authority` (PartyId/PartyCode/name, 99 CPOs), `tracker_errors` (3153 labelled defects) and `tracker_meta` (date+sha256). These are always re-extracted from the source xls on each run and **never versioned** — they are third-party data with no reuse licence. If the tracker cannot be fetched, errors.md simply has no tracker item. See `THIRD-PARTY-NOTICES.md`.
+From the PCVE error tracker: `opc_registry_authority` (PartyId/PartyCode/name, 99 CPOs), `tracker_errors` (3153 labelled defects) and `tracker_meta` (date+sha256). These are always re-extracted from the source xlsx on each run and **never versioned** — they are third-party data with no reuse licence. If the tracker cannot be fetched, errors.md simply has no tracker item. See `THIRD-PARTY-NOTICES.md`.
 
 The charger-model catalogue (`data/charger_models.txt`, a community Google Doc) follows the same rule: fetched on every run and never versioned. Without it, item 14 falls back to socket voltages from OSM alone.
 

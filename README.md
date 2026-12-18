@@ -122,7 +122,7 @@ Tudo o que é descarregado ou derivado vive em `data/`, que é gitignored sem ex
 
 `sites`, `points`, `status`, `pricing` (saída NAP), `nap_opc_points` (NAP +tarifas), `nap_opc_registry` (código OPC→entidade), `mobie_tarifas`, `dgeg_*`.
 
-Do tracker de erros PCVE: `opc_registry_authority` (PartyId/PartyCode/nome, 99 CPO), `tracker_errors` (3153 defeitos rotulados) e `tracker_meta` (data+sha256). São sempre re-extraídos do xls de origem em cada corrida e **nunca versionados** — são dados de terceiros, sem licença de reutilização. Se não for possível obter o tracker, o item 13 de `errors.md` simplesmente não é escrito. Ver `THIRD-PARTY-NOTICES.md`.
+Do tracker de erros PCVE: `opc_registry_authority` (PartyId/PartyCode/nome, 99 CPO), `tracker_errors` (3153 defeitos rotulados) e `tracker_meta` (data+sha256). São sempre re-extraídos do xlsx de origem em cada corrida e **nunca versionados** — são dados de terceiros, sem licença de reutilização. Se não for possível obter o tracker, o item 13 de `errors.md` simplesmente não é escrito. Ver `THIRD-PARTY-NOTICES.md`.
 
 O catálogo de modelos de carregadores (`data/charger_models.txt`, um Google Doc da comunidade) segue a mesma regra: descarregado em cada corrida, nunca versionado. Sem ele, o item 14 sai só com a tensão das tomadas no OSM.
 
