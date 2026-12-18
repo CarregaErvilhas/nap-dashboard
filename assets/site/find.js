@@ -259,7 +259,7 @@
     OP_WORDS.forEach(function (e) { if (k.indexOf(e[0]) >= 0) x += ' ' + e[1]; });
     return norm(label) + ' ' + x;
   }
-  // Every query word must match a word of the text as substring, or (4+ letters) within one typo.
+  // Every query word must match a word of the text as a substring, or (4+ letters) within one typo.
   function opMatch(q, text) {
     var ws = words(q), tw = text.split(/[^a-z0-9]+/).filter(Boolean);
     return ws.every(function (w) {
