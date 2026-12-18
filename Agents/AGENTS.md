@@ -1,6 +1,6 @@
 # Agents
 
-Esta pasta guarda as system prompts dos agentes automáticos do projeto `nap-dashboard`. Cada agente é um ficheiro `.md` (nome em minúsculas) com as instruções que definem o seu âmbito, método e formato de saída. Os relatórios gerados pelos agentes vivem em `Agents-outputs/`, não aqui.
+Esta pasta guarda os system prompts dos agentes automáticos do projeto `nap-dashboard`. Cada agente é um ficheiro `.md` (nome em minúsculas) com as instruções que definem o seu âmbito, método e formato de saída. Os relatórios gerados pelos agentes vivem em `Agents-outputs/`, não aqui.
 
 ## Conteúdo atual
 
@@ -17,7 +17,7 @@ Esta pasta guarda as system prompts dos agentes automáticos do projeto `nap-das
   ---
   ```
 `description` tem de ser não-vazia (é o que o modelo vê ao escolher o agente); `mode` tem de ser `primary`, `subagent` ou `all` (neste projeto: `subagent`).
-- A prompt deve declarar: âmbito estrito (que ficheiros pode tocar), ambiente (`venv/bin/python`, correr da raiz, não ler os XMLs de ~190 MB com `cat`/`Read`), regras de verificação por execução e o formato exato do output.
+- O prompt deve declarar: âmbito estrito (que ficheiros pode tocar), ambiente (`venv/bin/python`, correr da raiz, não ler os XMLs de ~190 MB com `cat`/`Read`), regras de verificação por execução e o formato exato do output.
 - Prosa dos relatórios em PT-PT técnico: **tensão**, nunca "voltagem" (`voltage` só para identificadores de código/colunas).
 
 ## Como executar
@@ -25,7 +25,7 @@ Esta pasta guarda as system prompts dos agentes automáticos do projeto `nap-das
 Com cwd na raiz do repo (`nap-dashboard/`), colar numa nova sessão:
 
 ```text
-Segue estritamente a system prompt em Agents/insights.md sobre
+Segue estritamente o system prompt em Agents/insights.md sobre
 data/insights-brief.json. Escreve Agents-outputs/insights-results.json e
 corre python3 scripts/validate_insights.py para gerar
 Agents-outputs/insights-results.md.

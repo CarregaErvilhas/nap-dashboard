@@ -529,7 +529,7 @@ def osm_by_code(sites_by_code, dump=OSM_DUMP, evse_to_code=None, far_ok=None):
 #          que não pode estar certo (300 000 V, na unidade errada): aí não há
 #          com que comparar.
 #   ratio  quão longe de um valor plausível do NAP o OSM pode estar. Trava
-#          lixo, não correcções, por isso é largo: um NAP com 3,7 numa tomada de
+#          lixo, não correções, por isso é largo: um NAP com 3,7 numa tomada de
 #          22 kW, 50 numa de 350 ou 500 A numa de 25 kW é o que o OSM corrige.
 # Os mesmos limites que o ohmigo usava (OSM_NUMBERS em src/clean.js) quando
 # era ele a decidir.

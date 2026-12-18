@@ -1,6 +1,6 @@
 """Áreas de serviço de autoestrada onde parar para carregar é um erro, e onde parar em vez disso.
 
-Numa autoestrada o condutor não anda à procura: pára onde há uma placa. Se lá
+Numa autoestrada o condutor não anda à procura: faz a paragem onde há uma placa. Se lá
 houver um só carregador, de 50 ou 60 kW e a dividir por dois, basta um carro à
 frente para ficar mais de uma hora. Este script classifica cada lado de cada
 área de serviço e, para os maus, procura boas alternativas mais à frente.

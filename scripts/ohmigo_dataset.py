@@ -1,7 +1,7 @@
 """Constrói data/ohmigo_chargers.json: o modelo da rede, o retrato estático de cada posto.
 
 É o único sítio onde se decide o que é verdade sobre um posto (a potência, a
-tomada, o cabo, as taxas do OPC, o regime). Lêem-no os dois:
+tomada, o cabo, as taxas do OPC, o regime). Leem-no os dois:
   - o ohmigo, um servidor MCP (o protocolo que deixa o ChatGPT, o Claude e
     outros assistentes chamarem ferramentas) que responde a "quanto me custa
     carregar aqui?" e "onde é mais barato carregar perto de mim?";
@@ -179,7 +179,7 @@ for s in S.itertuples(index=False):
         'region': region(lat, lon), 'city': text(s.city), 'address': text(s.address_line),
         'operator': text(s.operator_name),
         # O operator_id do NAP (ex. IONY, HORZ, ATLA) é a chave estável para o
-        # ohmigo saber que operadores vendem também directamente (app,
+        # ohmigo saber que operadores vendem também diretamente (app,
         # subscrição). O nome não serve: a Atlante aparece com 7 grafias.
         'operatorId': text(s.operator_id),
         'website': text(s.operator_website),
@@ -187,7 +187,7 @@ for s in S.itertuples(index=False):
         # authenticationAndIdentificationMethods): apps, rfid, creditCard,
         # debitCard, nfc, pinpad, website. Cartão/pinpad/nfc = dá para pagar
         # no posto sem CEME; o ohmigo usa isto para descobrir operadores que
-        # vendem directamente e ainda não estão catalogados.
+        # vendem diretamente e ainda não estão catalogados.
         'payment': [m for m in str(s.auth_methods).split('|') if m and m != 'nan'],
         'points': [],
     }

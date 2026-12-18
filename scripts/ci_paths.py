@@ -35,7 +35,7 @@ import subprocess
 import sys
 
 # Ficheiros de dados que o pipeline descarrega ou deriva. Todos têm de estar em
-# data/ — a lista é a fonte de verdade; ao mover/renomear um, actualizar aqui.
+# data/ — a lista é a fonte de verdade; ao mover/renomear um, atualizar aqui.
 DATA_FILES = [
     # fontes
     'evChargingInfra_latest.xml', 'evActualStatus_latest.xml',
@@ -145,7 +145,7 @@ for wf in ('refresh.yml', 'agents.yml', 'pr-checks.yml', 'pages.yml', 'hourly.ym
 
 # --- D. dados de terceiros que vêm sempre da origem, nunca versionados -------
 # Testamos o índice com `git ls-files`, não `git check-ignore`: este último
-# reporta ficheiros JÁ versionados como "não ignorados", que é exactamente o
+# reporta ficheiros JÁ versionados como "não ignorados", que é exatamente o
 # caso proibido aqui.
 tracked = set(tracked_paths())
 for name, source in sorted(NOT_VERSIONED.items()):

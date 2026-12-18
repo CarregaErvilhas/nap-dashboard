@@ -198,7 +198,7 @@ def kept(m):
 
 def usable_index(d):
     """As entradas do data/photos.json com a forma que o ohmigo_dataset.py espera, e
-    quantas ficaram de fora: uma entrada estragada perde-se sozinha, não pára o
+    quantas ficaram de fora: uma entrada estragada perde-se sozinha, não trava o
     refresh."""
     if not isinstance(d, dict):
         return {}, 1
@@ -302,7 +302,7 @@ def main():
     for prefix, fetch in (('olhaoposto:', olhaoposto), ('olhaoposto-photo:', olhaoposto_others)):
         try:
             index.update({r: k for r, m in fetch().items() if (k := kept_oop(m)) is not None})
-        except Exception as e:  # noqa: BLE001 — um pedido em baixo não pára o outro
+        except Exception as e:  # noqa: BLE001 — um pedido em baixo não trava o outro
             print(f"aviso: olh'o'posto ({prefix}) falhou ({e})")
             # A cópia da última vez passa outra vez pelas mesmas regras: não
             # se confia na validação de uma corrida antiga.

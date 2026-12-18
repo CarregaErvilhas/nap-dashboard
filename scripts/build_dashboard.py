@@ -726,7 +726,7 @@ FACTS_HTML = f"""
 <li><b>Escala:</b> {pt(n_sites)} locais, {pt(n_points)} pontos, {n_ops} operadores. Continente {pt(n_main)} ({p0(ratio(n_main, n_sites))}%), Madeira {pt(n_mad)}, Açores {pt(n_az)}.</li>
 <li><b>Concentração:</b> {_nm(top1)} ({pt(n_top1)}) + {_nm(top2)} ({pt(n_top2)}) = {p0(ratio(n_top1 + n_top2, n_sites))}% dos locais; top 5 operadores ≈ {p0(ratio(_top.head(5).sum(), n_sites))}% da rede.</li>
 <li><b>Lisboa domina:</b> {pt(lisboa)} locais em Lisboa ({p0(ratio(lisboa, n_sites))}%); top 10 concelhos ≈ {p0(ratio(top10_city, n_sites))}% dos locais. Forte concentração no litoral.</li>
-<li><b>Potência:</b> mediana {median_kw} kW (AC), média {mean_kw} kW. DC (mode4) = {pt(n_mode4)} tomadas ({p0(ratio(n_mode4, n_conn_rows))}%). Ultra-rápido &ge;150 kW = {pt(ultra)} pontos ({p0(ratio(ultra, n_points))}%): Nível 1 AFIR 150-350 kW = {pt(u1)}, Nível 2 &ge;350 kW = {pt(u2)}.</li>
+<li><b>Potência:</b> mediana {median_kw} kW (AC), média {mean_kw} kW. DC (mode4) = {pt(n_mode4)} tomadas ({p0(ratio(n_mode4, n_conn_rows))}%). Ultrarrápido &ge;150 kW = {pt(ultra)} pontos ({p0(ratio(ultra, n_points))}%): Nível 1 AFIR 150-350 kW = {pt(u1)}, Nível 2 &ge;350 kW = {pt(u2)}.</li>
 <li><b>Ocupação instantânea:</b> {pt(n_charging)} a carregar em {pt(n_active)} ativos ({p0(ratio(occ_overall, 100))}%). O AC lento é o mais ocupado: {pp1(occ_ac)}% vs DC rápido 50-150 kW {pp1(occ_dc)}%.</li>
 <li><b>Dispersão por operador:</b> ocupação de {pp1(occ_min_v)}% ({_nm(op_min)}) a {pp1(occ_max_v)}% ({_nm(op_max)}) — sinal de desajuste entre oferta e procura em cada rede.</li>
 <li><b>Energia verde:</b> {pt(n_green)} pontos ({p0(ratio(n_green, n_points))}%) marcados como energia verde.</li>

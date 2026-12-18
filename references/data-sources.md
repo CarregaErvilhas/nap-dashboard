@@ -49,9 +49,9 @@ Descarregado por `scripts/fetch_tracker.sh`, que na CI não precisa de credencia
 
 Armadilhas (verificadas):
 
-- É um ficheiro **xlsx (Office) alojado no Google Drive, não uma Google Sheet nativa**. O `TRACKER_URL` usa o endpoint de export do Drive (`…export=download…`), que é o que passa o bloqueio às runners do GitHub Actions. A API Sheets e o `/spreadsheets/…/export?format=xlsx` rejeitam um ficheiro Office com `400 failedPrecondition: must not be an Office file`.
+- É um ficheiro **xlsx (Office) alojado no Google Drive, não uma Google Sheet nativa**. O `TRACKER_URL` usa o endpoint de export do Drive (`…export=download…`), que é o que passa o bloqueio aos runners do GitHub Actions. A API Sheets e o `/spreadsheets/…/export?format=xlsx` rejeitam um ficheiro Office com `400 failedPrecondition: must not be an Office file`.
 - O cabeçalho da `Error List` está na linha 15, os dados começam na linha 16; colunas B..K. A coluna B (`CPO`) é um `VLOOKUP` à aba `CPO`, pelo que depois de uma reescrita a leitura com `data_only` devolve vazios até o Excel/Sheets recalcular.
-- As abas `Error Stats` e `Error details` são tabelas dinâmicas **sem valores em cache** — lêem-se como vazias até serem atualizadas no Excel/Sheets.
+- As abas `Error Stats` e `Error details` são tabelas dinâmicas **sem valores em cache** — leem-se como vazias até serem atualizadas no Excel/Sheets.
 - O vocabulário declarado de tipos de erro tem 11 entradas mas só 10 são usadas: `AFIR compliant` não tem uma única linha.
 - Algumas linhas (todas `DOUBT`) não têm `Error type` — a descrição foi escrita em `Notes` ("Check HW amperage"), pelo que qualquer filtro sobre `Error type` as descarta em silêncio.
 
@@ -98,7 +98,7 @@ Usado por `scripts/osm_umap.py` para enriquecer os sites do NAP com operador, pa
 Licença: os dados OSM subjacentes são **ODbL 1.0** — o uso público exige `©` dos contribuidores do OpenStreetMap e ligação à ODbL **no próprio site** (rodapé
 + atribuição no mapa, feito) e os CSV/campos derivados do OSM mantêm-se sob ODbL (share-alike; ver `THIRD-PARTY-NOTICES.md` para os obter). As duas camadas umap abaixo têm ainda os direitos dos seus curadores (não foi encontrada licença explícita) — atribuir e ligar sempre.
 
-- **Cópia OSM de Portugal** (fonte principal desde 2026-12): o nosso OSM, atualizado ao minuto a partir dos diffs de replicação do planeta (`planet.openstreetmap.org/replication/minute`) e servido em `data/umap_cache/todos.json` pelo `osm-watch.yml` (R2 `entropy-of-the-map`; ver `docs/osm-pt.md`). O bootstrap é o extrato PBF de Portugal do Geofabrik (`https://download.geofabrik.de/europe/portugal-latest.osm.pbf`). Mesmo formato da Overpass que o dump abaixo, por isso todos os consumidores não mudam.
+- **Cópia OSM de Portugal** (fonte principal desde 2026-12): o nosso OSM, atualizado ao minuto a partir dos diffs de replicação do planeta (`planet.openstreetmap.org/replication/minute`) e servido em `data/umap_cache/todos.json` pelo `osm-watch.yml` (R2 `entropy-of-the-map`; ver `docs/osm-pt.md`). O bootstrap é o extrato PBF de Portugal do Geofabrik (`https://download.geofabrik.de/europe/portugal-latest.osm.pbf`). Mesmo formato da Overpass que o dump abaixo, por isso nenhum consumidor muda.
 
 - **Dump Overpass bruto `Todos.json`** (fallback; `OSM_SOURCE=alexandre`) — todos os elementos `amenity=charging_station` e `man_made=charge_point` de Portugal, ~21,7 mil elementos. Do autor do mapa "Postos de Carregamento v2.1": `https://raw.githubusercontent.com/avataranedotas/umap_postos/main/Todos.json` (a variante `main`/`refs/heads/main` também funciona). Nota: os postos estão etiquetados de duas maneiras — `amenity=charging_station` (node **ou** way) e `man_made=charge_point` (apenas node). **Zero elementos têm as duas etiquetas**, por isso é preciso fazer o cruzamento por *qualquer uma*. Os nodes `charge_point` trazem etiquetas explícitas `payment:*` / `authentication:*` que os elementos `charging_station` normalmente não têm.
 
@@ -113,13 +113,13 @@ Licença: os dados OSM subjacentes são **ODbL 1.0** — o uso público exige `�
 
 ## CAOP — limites de concelho (referência geográfica)
 
-Usado por `scripts/concelho_check.py` (ponto-em-polígono → concelho) e `scripts/make_pt_outline.py` (contorno de PT + etiquetas de distrito/ilha). Descarregado na primeira execução para `data/caop_cache/` (gitignored) a partir do fork `jotanmiguel/caop_GeoJSON` (mantido atualizado; o mirror oficial `nmota/caop_GeoJSON` é mais antigo) de dados CAAP oficiais (variantes `geograficas` em WGS84): `https://raw.githubusercontent.com/jotanmiguel/caop_GeoJSON/master/`
+Usado por `scripts/concelho_check.py` (ponto-em-polígono → concelho) e `scripts/make_pt_outline.py` (contorno de PT + etiquetas de distrito/ilha). Descarregado na primeira execução para `data/caop_cache/` (gitignored) a partir do fork `jotanmiguel/caop_GeoJSON` (mantido atualizado; o mirror oficial `nmota/caop_GeoJSON` é mais antigo) de dados CAOP oficiais (variantes `geograficas` em WGS84): `https://raw.githubusercontent.com/jotanmiguel/caop_GeoJSON/master/`
 
 - `geograficas/ContinenteConcelhos.geojson` — concelhos do continente (props `Concelho`, `Distrito`, `Area_Ha`)
 - `geograficas/A%C3%A7ores/A%C3%A7oresConcelhos.geojson` — Açores (props `MUNICIPIO`, `ILHA`, `AREA_HA`)
 - `geograficas/Madeira/MadeiraConcelhos.geojson` — Madeira (props `Municipio`, `Ilha`, `Area_Ha`)
 
-Licença: os dados CAAP oficiais são dados abertos da DGT sob **CC-BY 4.0** — uso livre, incluindo comercial, **com atribuição obrigatória à Direção-Geral do Território** (rodapé + atribuição no mapa, feito). O fork `jotanmiguel/caap_GeoJSON` em si não tem licença explícita; os dados são da DGT. `assets/pt_outline.json` e qualquer geometria derivada do CAAP estão **excluídos da restrição não comercial PolyForm deste repo** (ver `THIRD-PARTY-NOTICES.md`).
+Licença: os dados CAOP oficiais são dados abertos da DGT sob **CC-BY 4.0** — uso livre, incluindo comercial, **com atribuição obrigatória à Direção-Geral do Território** (rodapé + atribuição no mapa, feito). O fork `jotanmiguel/caap_GeoJSON` em si não tem licença explícita; os dados são da DGT. `assets/pt_outline.json` e qualquer geometria derivada do CAOP estão **excluídos da restrição não comercial PolyForm deste repo** (ver `THIRD-PARTY-NOTICES.md`).
 
 ## Relacionado / contexto
 

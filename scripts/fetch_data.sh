@@ -17,7 +17,7 @@ set -euo pipefail
 mkdir -p data
 
 # Fonte do estado dinâmico (evActualStatus, ~40 MB):
-#   NAP_STATUS_SOURCE=nap      (omissão) directo do NAP, como sempre.
+#   NAP_STATUS_SOURCE=nap      (omissão) direto do NAP, como sempre.
 #   NAP_STATUS_SOURCE=archive  do AmpereArchive: lê $AMPERE_ARCHIVE_URL/v1/<CC>/status.json.gz
 #                              (1–2 MB). Se o arquivo falhar, estiver velho
 #                              (> ARCHIVE_MAX_AGE_MIN, 180 por omissão) ou truncado, cai para o NAP.
@@ -122,7 +122,7 @@ case "$NAP_STATUS_SOURCE" in
          data/archiveStatus_latest.json.gz archive-status; then
       rm -f data/evActualStatus_latest.xml
     else
-      echo "aviso: AmpereArchive indisponível ou desactualizado; a usar o NAP" >&2
+      echo "aviso: AmpereArchive indisponível ou desatualizado; a usar o NAP" >&2
       fetch_dynamic_nap
     fi ;;
   *) echo "erro: NAP_STATUS_SOURCE='$NAP_STATUS_SOURCE' (nap|archive)" >&2; exit 1 ;;

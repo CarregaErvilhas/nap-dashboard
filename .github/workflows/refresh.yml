@@ -435,7 +435,7 @@ jobs:
           key: archive-derived-v2-${{ github.run_id }}
       # Modelos de carregador: o catálogo público que o Alexandre Moleiro mantém
       # num Google Doc (fetch_charger_models.sh -> data/charger_models.txt), lido
-      # fresco em cada corrida. Lêem-no o dataset (charger_models.py: quanto cada
+      # fresco em cada corrida. Leem-no o dataset (charger_models.py: quanto cada
       # modelo dá a um carro de 400 ou 800 V, sozinho ou partilhado) e o
       # hardware_checks.py (errors.md item 14).
       - name: Charger model catalogue
@@ -458,7 +458,7 @@ jobs:
       # extrato velho nunca ficar como o de hoje. Sem nenhum extrato, o
       # places.json falta e o station_areas.py deixa as estações de fora do
       # modelo (quem lê fica com o que tinha), por isso uma falha aqui não
-      # pára o refresh.
+      # interrompe o refresh.
       - name: Day (UTC)
         id: day
         run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
@@ -509,7 +509,7 @@ jobs:
 
       # O modelo da rede (data/ohmigo_chargers.json): postos, tomadas, potência
       # (a do OSM onde corrige o NAP), taxas OPC com escalões e problemas só-NAP
-      # num único JSON. Lêem-no o ohmigo (servidor MCP de custos de
+      # num único JSON. Leem-no o ohmigo (servidor MCP de custos de
       # carregamento) e o build_dashboard.py, por isso corre antes do build.
       # Só é publicado no fim, depois do pipeline_guard e do validate_site, para
       # nunca sair de um upstream partido: vai para um artifact (não para o
@@ -766,7 +766,7 @@ jobs:
         run: |
           set -uo pipefail
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          # Só um 404 quer dizer "ainda não existe". Outra falha pára a publicação:
+          # Só um 404 quer dizer "ainda não existe". Outra falha interrompe a publicação:
           # sem a hora dos inputs publicados, uma corrida antiga podia sobrepor-se.
           absent() { grep -qE '\(404\)|NoSuchKey' "$RUNNER_TEMP/r2.err"; }
           fail() { cat "$RUNNER_TEMP/r2.err" >&2; echo "::error::falha a ler $1 no R2: não publica"; exit 1; }
@@ -983,7 +983,7 @@ jobs:
 
   # O commit, num runner novo: aqui não corre pip nem nenhum script do repo
   # sobre dados de terceiros, e o checkout é novo. Só passam os ficheiros da
-  # lista fechada, como ficheiros normais e com um tecto de tamanho.
+  # lista fechada, como ficheiros normais e com um teto de tamanho.
   #
   # Token da GitHub App "nap-dashboard push", a única no bypass "Always" do
   # ruleset "review branch": nem o GITHUB_TOKEN nem os admins podem fazer

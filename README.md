@@ -57,7 +57,7 @@ venv/bin/python scripts/osm_umap.py          # cruza NAP com OSM/umap (comunidad
 venv/bin/python scripts/make_pt_outline.py   # gera assets/pt_outline.json (mapa)
 venv/bin/python scripts/tracker_sync.py  # tracker PCVE -> registo OPC + erros rotulados
 venv/bin/python scripts/tracker_checks.py # tracker + NAP -> errors.md item 13
-venv/bin/python scripts/ohmigo_dataset.py data data/ohmigo_chargers.json  # o modelo da rede (lêem-no o site e o ohmigo)
+venv/bin/python scripts/ohmigo_dataset.py data data/ohmigo_chargers.json  # o modelo da rede (leem-no o site e o ohmigo)
 bash scripts/fetch_charger_models.sh       # catálogo de modelos de carregadores (Google Doc público do Alexandre Moleiro)
 venv/bin/python scripts/hardware_checks.py # tensão DC do NAP vs equipamento instalado -> errors.md item 14
 venv/bin/python scripts/build_dashboard.py # gera site/, facts.md, errors.md
@@ -96,7 +96,7 @@ python3 scripts/check_agents.py
 | `scripts/dgeg_crossref.py` | Resolução de códigos OPC para entidades (fuzzy match) |
 | `scripts/nap_static_checks.py` | Regras só sobre o NAP estático -> `errors.md` item 8 (tensões placeholder, em falta ou impossíveis, falso trifásico) |
 | `scripts/hardware_checks.py` | Tensão DC do NAP vs equipamento instalado (tomada no OSM + modelo no catálogo da comunidade) -> `errors.md` item 14 |
-| `scripts/concelho_check.py` | Verificação de coordenadas vs limites concelho (CAOP) |
+| `scripts/concelho_check.py` | Verificação de coordenadas vs limites de concelho (CAOP) |
 | `scripts/osm_umap.py` | Cross-check com OSM/umap da comunidade (operadores, pagamento, dúvidas) |
 | `scripts/fetch_tracker.sh` | Descarrega o tracker de erros PCVE (sem credenciais na CI; URL em segredo) |
 | `scripts/tracker_sync.py` | Tracker xlsx -> registo OPC autoritativo + conjunto de erros rotulado |
@@ -128,7 +128,7 @@ O catálogo de modelos de carregadores (`data/charger_models.txt`, um Google Doc
 
 ## Notas de engenharia / armadilhas
 
-- A junção NAP↔MOBI.E usa `site_external_id` (= id MOBI.E) + o último segmento do `point_id` (tomada, normalizada a int). **Não** usar `point_external_id` cru: o formato `PT*op*[E]*reg*num*tom` é inconsistente (prefixo `E` colado, nº de segmentos variável).
+- A junção NAP↔MOBI.E usa `site_external_id` (= id MOBI.E) + o último segmento do `point_id` (tomada, normalizada como inteiro). **Não** usar `point_external_id` cru: o formato `PT*op*[E]*reg*num*tom` é inconsistente (prefixo `E` colado, nº de segmentos variável).
 - `brands_accepted` no NAP é a lista global de CEME por ponto, **não** um discriminador de operador.
 - `facilityLocation` vive no namespace `locationReferencing`, não em `locationExtension`.
 - Os CSVs estáticos são lidos com `dtype=str` para não perder zeros à esquerda.

@@ -121,7 +121,7 @@ def fetch(pbf, path=CACHE):
     return places
 
 
-# --- Geometria (metros, projecção plana local: chega a escala de um centro comercial) ---
+# --- Geometria (metros, projeção plana local: chega a escala de um centro comercial) ---
 
 def _xy(lat, lon, lat0):
     return (lon * 111320 * math.cos(math.radians(lat0)), lat * 110540)
@@ -185,7 +185,7 @@ def places_for(sites, path=CACHE):
         if not pl.get('name'):
             continue  # uma área sem nome não dá nome a nada
         if not isinstance(pl.get('kind'), str) or pl['kind'] not in RADIUS:
-            continue  # uma cache de outra versão ou estragada: fica de fora, não pára o modelo
+            continue  # uma cache de outra versão ou estragada: fica de fora, não trava o modelo
         for c in _cells(pl['rings']):
             grid.setdefault(c, []).append(pl)
     out = {}

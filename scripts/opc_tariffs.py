@@ -103,7 +103,7 @@ class Tariffs:
                 self.level[k] = r.NIVELTENSAO
 
         # Recurso para os UID_TOMADA curtos que não casam com nenhum point_id: se
-        # todas as tomadas desse local têm exactamente a mesma tarifa, qualquer
+        # todas as tomadas desse local têm exatamente a mesma tarifa, qualquer
         # ponto do local tem essa tarifa, seja qual for a numeração. Se diferem,
         # não há como saber qual é qual e o ponto fica sem tarifa.
         self.site = {}

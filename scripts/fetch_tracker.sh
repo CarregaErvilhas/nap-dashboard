@@ -100,7 +100,7 @@ try_anonymous() {
 if [ -n "${TRACKER_URL:-}" ]; then
   tried="TRACKER_URL"
   echo "-> ${DEST} (anónimo, TRACKER_URL)"
-  # O TRACKER_URL é o endpoint de export do Drive, o que passa o bloqueio às
+  # O TRACKER_URL é o endpoint de export do Drive, o que passa o bloqueio aos
   # runners do GitHub. Tentamos primeiro o curl simples; se falhar, com um
   # User-Agent de browser e com confirm=t, que é o que o Drive usa quando o
   # download passa pelo interstitial de virus scan.
@@ -114,7 +114,7 @@ if [ -n "${TRACKER_URL:-}" ]; then
     echo "       a origem respondeu HTTP ${LAST_CODE}" >&2
     [ -n "$LAST_BODY" ] && echo "       resposta: ${LAST_BODY}" >&2
     # Distingue "o Drive bloqueia este IP" de "a Google está inacessível a
-    # partir das runners": a API responde sem auth com 401, o que já prova que
+    # partir dos runners": a API responde sem auth com 401, o que já prova que
     # o endpoint chega. Se 401, uma service account resolve; se a chamada não
     # volta, é bloqueio de IP e não há atalho sem sair do GitHub-hosted.
     api_code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 \
@@ -123,7 +123,7 @@ if [ -n "${TRACKER_URL:-}" ]; then
     echo "       Google Drive API alcançável a partir daqui: HTTP ${api_code}" >&2
     case "$api_code" in
       401) echo "       -> o endpoint responde: uma service account resolveria" >&2 ;;
-      sem_resposta|000) echo "       -> sem rota: o Google parece cortar os IPs das runners" >&2 ;;
+      sem_resposta|000) echo "       -> sem rota: o Google parece cortar os IPs dos runners" >&2 ;;
       *) echo "       -> respondeu com ${api_code}; olhar para o proxy de rede" >&2 ;;
     esac
   fi
