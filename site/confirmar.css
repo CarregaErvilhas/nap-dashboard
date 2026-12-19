@@ -18,6 +18,24 @@
 .cf-title.open .cf-tip { visibility: visible; opacity: 1; }
 @media (prefers-reduced-motion: no-preference) { .cf-tip { transition: opacity 120ms ease; } }
 
+/* The Caça aos Postos card: the way into the game, with the same counts as the
+   kind filters below. */
+.caca { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px 28px; max-width: 860px; margin: 18px 0 4px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+.caca-kicker { margin: 0; color: var(--ink); font-size: var(--step--1); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.caca h2 { margin-top: 2px; font-size: 1.5rem; }
+.caca-lead { margin: 6px 0 0; color: var(--muted); max-width: 48ch; }
+.caca-nums { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.caca-nums span { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+.caca-nums b { font-weight: 800; }
+.caca-nums i { width: 10px; height: 10px; border-radius: 50%; }
+.caca-nums .dot-doubt { background: var(--k-doubt); }
+.caca-nums .dot-lead { background: var(--k-lead); }
+.caca-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.caca-actions .btn.primary { min-height: 48px; padding-inline: 22px; font-size: 1.05rem; }
+.caca-note { margin: 10px 0 0; color: var(--muted); font-size: var(--step--1); }
+.caca-sketch { display: grid; place-items: center; width: 208px; padding: 10px; background: var(--bg-alt); border-radius: 12px; }
+@media (max-width: 640px) { .caca { grid-template-columns: 1fr; } .caca-sketch { display: none; } }
+
 .k-doubt { fill: var(--k-doubt); stroke: var(--k-doubt); } .k-lead { fill: var(--k-lead); stroke: var(--k-lead); }
 .k-empty { fill: var(--card); }
 .k-sign { fill: none; stroke: var(--k-on); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

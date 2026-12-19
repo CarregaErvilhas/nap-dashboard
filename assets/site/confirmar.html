@@ -18,7 +18,34 @@
       <div class="cf-tip" id="tip" role="tooltip" data-i18n="cfTip">«Caça aos Postos de Carregamento»: é assim que o Alexandre Moleiro chama ao mapa que deu a ideia a esta página.</div>
     </div>
     <p data-i18n="cfLead">Há dúvidas que só se tiram no local. Se passares por lá, diz o que viste.</p>
-    <p><a class="btn" href="volta.html" data-i18n="cfTrip">Caça aos Postos</a></p>
+    <section class="caca" aria-labelledby="cacaH">
+      <div>
+        <p class="caca-kicker" data-i18n="cfKicker">Jogo ao ar livre</p>
+        <h2 id="cacaH" data-i18n="cfTrip">Caça aos Postos</h2>
+        <p class="caca-lead" data-i18n="cfGameLead">Escolhe o tempo, recebe uma volta e vai ver: cada foto ou resposta tira uma dúvida do mapa.</p>
+        <p class="caca-nums">
+          <span><i class="dot-doubt"></i><b id="cacaDoubt">…</b> <span data-i18n="doubt">Dúvidas</span></span>
+          <span id="cacaLeadChip" hidden><i class="dot-lead"></i><b id="cacaLead">…</b> <span data-i18n="lead">Possíveis novos</span></span>
+          <span data-i18n="cfFree">Grátis</span>
+        </p>
+        <div class="caca-actions"><a class="btn primary" href="volta.html" data-i18n="cfPlay">Jogar</a></div>
+        <p class="caca-note" data-i18n="cfModes">A pé, de trotinete ou bicicleta, ou motorizado: de 30 min a 4 h.</p>
+      </div>
+      <div class="caca-sketch" aria-hidden="true">
+        <svg viewBox="0 0 180 110" width="180" height="110">
+          <path d="M18 92 C 40 88, 42 72, 60 80 S 88 44, 95 52 S 118 70, 130 66 S 150 36, 160 30" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
+          <g fill="var(--card)" stroke="var(--fg)" stroke-width="1.5">
+            <circle cx="60" cy="80" r="10"/><circle cx="95" cy="52" r="10"/><circle cx="130" cy="66" r="10"/>
+          </g>
+          <g fill="var(--fg)" font-family="Nunito, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+            <text x="60" y="84">1</text><text x="95" y="56">2</text><text x="130" y="70">3</text>
+          </g>
+          <circle cx="160" cy="30" r="11" fill="var(--ink)"/>
+          <text x="160" y="34.5" fill="var(--on-ink)" font-family="Nunito, sans-serif" font-size="12" font-weight="800" text-anchor="middle">4</text>
+          <path d="M18 84 L26 92 L18 100 L10 92 Z" fill="var(--fg)"/>
+        </svg>
+      </div>
+    </section>
   </div>
   <form id="search" role="search" class="searchbar" autocomplete="off">
     <div class="searchrow">
