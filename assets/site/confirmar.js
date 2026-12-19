@@ -8,7 +8,7 @@
   N.addStrings({
     cfH1: 'Postos por confirmar', cfTipBtn: 'Sobre o nome',
     cfTip: '«Caça aos Postos de Carregamento»: é assim que o Alexandre Moleiro chama ao mapa que deu a ideia a esta página.',
-    cfTrip: 'Planear uma volta', cfLead: 'Há dúvidas que só se tiram no local. Se passares por lá, diz o que viste.',
+    cfTrip: 'Caça aos Postos', cfLead: 'Há dúvidas que só se tiram no local. Se passares por lá, diz o que viste.',
     cfQ: 'Localidade, operador ou código', cfNear: 'Perto de mim', cfKinds: 'O que mostrar', cfMapH: 'Mapa dos postos por confirmar',
     cfMain: 'Continente', cfAzores: 'Açores', cfIn: 'Aproximar', cfOut: 'Afastar', cfDetail: 'Mapa detalhado', cfMapDesc: 'A lista tem os mesmos postos e a mesma informação.',
     cfSort: 'Ordem', cfSortFirst: 'Os mais duvidosos', cfSortOld: 'Há mais tempo sem edição', cfSortNew: 'Mais recentes', cfSortNear: 'Mais perto', cfMore: 'Mostrar mais',
@@ -32,7 +32,7 @@
   }, {
     cfH1: 'Unconfirmed chargers', cfTipBtn: 'About the name',
     cfTip: '“Caça aos Postos de Carregamento” (the charger hunt) is what Alexandre Moleiro calls the map that gave this page its idea.',
-    cfTrip: 'Plan a trip', cfLead: 'Some questions can only be answered on site. If you’re passing by, tell us what you saw.',
+    cfTrip: 'Caça aos Postos', cfLead: 'Some questions can only be answered on site. If you’re passing by, tell us what you saw.',
     cfQ: 'Town, operator or code', cfNear: 'Near me', cfKinds: 'What to show', cfMapH: 'Map of unconfirmed chargers',
     cfMain: 'Mainland', cfAzores: 'Azores', cfIn: 'Zoom in', cfOut: 'Zoom out', cfDetail: 'Detailed map', cfMapDesc: 'The list has the same chargers and the same information.',
     cfSort: 'Order', cfSortFirst: 'Least certain first', cfSortOld: 'Longest without an edit', cfSortNew: 'Most recent', cfSortNear: 'Nearest', cfMore: 'Show more',
