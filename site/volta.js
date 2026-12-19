@@ -1,3 +1,4 @@
+// @ts-nocheck: plain JS; the sites that type check import it as is.
 // "Volta": plans a round trip over places that need a photo or an answer.
 // The engine only: no DOM, no network, no storage, so the sites and the MCP
 // servers run the same code. The page is volta-ui.js.
@@ -89,6 +90,8 @@ const worth = (p) => (p.photo ? WORTH.photo : 0) + (p.asks.length ? WORTH.ask : 
 // the places of missions(). At least one of minutes and km. The trip ends where
 // it starts. Returns { stops: [{...place, legKm, legMinutes, stopMinutes}],
 // km, minutes, travelMinutes, backKm, backMinutes }; no stops when nothing fits.
+/** @param {any[]} places
+ * @param {{ start: { lat: number, lon: number }, mode: string, minutes?: number, km?: number, stops?: number, skip?: string[] }} o */
 export function plan(places, { start, mode, minutes, km, stops = LIMITS.stops, skip = [] }) {
   const m = Object.hasOwn(MODES, mode) ? MODES[mode] : null;
   if (!m) throw new RangeError('mode');
@@ -252,4 +255,43 @@ export function decodeTrip(hash) {
   const [, mode, ids] = /^#?v1=(foot|car);([\w,-]+)$/.exec(hash || '') || [];
   const list = [...new Set((ids || '').split(','))].filter((id) => ID.test(id)).slice(0, LIMITS.stops);
   return list.length ? { mode, ids: list } : null;
+}
+
+// The trip as an MCP tool answers it, the same on both servers: the assistant
+// reads out one stop at a time. Stateless: to go on from elsewhere, plan again
+// from there with the stops already done in `skip`. `page`: where the trip
+// opens on a phone. The texts of the questions are third-party, in Portuguese.
+export function tripAnswer(trip, { start, mode, lang = 'pt', page }) {
+  const round = (x) => Math.round(x * 10) / 10;
+  return {
+    mode,
+    total_km: round(trip.km),
+    total_minutes: Math.round(trip.minutes),
+    approximate: true,
+    stops: trip.stops.map((p, i) => {
+      const links = sendLinks(p, lang);
+      return {
+        n: i + 1,
+        id: p.id,
+        name: p.name,
+        lat: p.lat,
+        lon: p.lon,
+        km_from_previous: round(p.legKm),
+        minutes_from_previous: Math.round(p.legMinutes),
+        needs: [...(p.photo ? ['photo'] : []), ...(p.asks.length ? ['answer'] : [])],
+        ...(p.maybe ? { may_have_no_charger: true } : {}),
+        directions: goLinks(p, mode).google,
+        ...(p.photo ? { send_photo: links.photo } : {}),
+        ...(p.asks.length ? {
+          questions: p.asks.map((a, k) => ({ text: a.text, answer_at: links.answers[k], ...(a.lead ? { credit: LEAD_CREDIT } : {}) })),
+        } : {}),
+      };
+    }),
+    back_km: round(trip.backKm),
+    back_minutes: Math.round(trip.backMinutes),
+    ...(trip.stops.length ? {
+      trip_page: `${page}#${encodeTrip(mode, trip.stops)}`,
+      google_maps: routeLinks(start, trip.stops, mode),
+    } : {}),
+  };
 }
