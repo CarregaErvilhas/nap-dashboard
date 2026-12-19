@@ -23,10 +23,10 @@ import dashboard_payload
 import site_data
 
 SRC = 'assets/site'
-PAGES = ('index.html', 'rede.html', 'explorar.html', 'operadores.html', 'grupo.html', 'estados.html', 'confirmar.html')
+PAGES = ('index.html', 'rede.html', 'explorar.html', 'operadores.html', 'grupo.html', 'estados.html', 'confirmar.html', 'volta.html')
 # Copied as they are, from assets/site/ (or from brand/, see source()). privacidade/404/icons
 # live in assets/ and keep their names.
-STATIC = ('app.css', 'boot.js', 'common.js', 'find.js', 'posto.js', 'local.js', 'uso.js', 'energia.js', 'paragens.js', 'rede.js', 'operadores.js', 'estados.js', 'confirmar.js', 'confirmar.css',
+STATIC = ('app.css', 'boot.js', 'common.js', 'find.js', 'posto.js', 'local.js', 'uso.js', 'energia.js', 'paragens.js', 'rede.js', 'operadores.js', 'estados.js', 'confirmar.js', 'confirmar.css', 'volta-page.js',
           'explorar.js', 'explorar.css', 'grupo.js', 'grupo.css',
           # "Mapa detalhado" (mapa.mjs, loaded on demand) and the libraries it
           # imports, as published on npm; validate_site.VENDOR pins their sha256.
@@ -240,6 +240,13 @@ def structured_data(page, title, desc, canon):
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Postos PT', 'item': SITE_URL + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': title, 'item': canon}]})
+    if page == 'volta.html':
+        graph.append({'@type': 'WebApplication', 'name': 'Planear uma volta', 'alternateName': 'Plan a trip',
+                      'description': desc, 'url': canon, 'inLanguage': ['pt-PT', 'en'], 'publisher': org,
+                      'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'isAccessibleForFree': True,
+                      'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'},
+                      'keywords': 'jogo ao ar livre, geocaching, caça ao tesouro, peddy-paper, passeio a pé, '
+                                  'carros elétricos, outdoor game, photo hunt, scavenger hunt'})
     if page in ('rede.html', 'operadores.html'):
         graph.append({'@type': 'Dataset', 'name': title, 'description': desc, 'url': canon,
                       'inLanguage': ['pt-PT', 'en'], 'creator': org,
@@ -353,7 +360,7 @@ def render(data, outdir='site', archive_url=None):
             tmpl = social_tags(tmpl, page)
         else:
             tmpl = re.sub(
-                r'((?:href|src)=")(app\.css|vizinho\.css|license-bar\.css|boot\.js|common\.js|install\.js|vizinho\.js|license-bar\.js|favicon\.\w+|apple-touch-icon\.png|icon-192\.png|site\.webmanifest|fonts/[^"]+|(?:index|rede|explorar|operadores|grupo|estados|confirmar|privacidade|condicoes)\.html)(")',
+                r'((?:href|src)=")(app\.css|vizinho\.css|license-bar\.css|boot\.js|common\.js|install\.js|vizinho\.js|license-bar\.js|favicon\.\w+|apple-touch-icon\.png|icon-192\.png|site\.webmanifest|fonts/[^"]+|(?:index|rede|explorar|operadores|grupo|estados|confirmar|volta|privacidade|condicoes)\.html)(")',
                 r'\1/\2\3', tmpl)
         left = re.findall(r'<!--(?:PANEL:\w+|SNAPSHOT|CHROME:\w+|GROUP:\w+)-->', tmpl)
         if left:
