@@ -9,6 +9,8 @@
     cfH1: 'Postos por confirmar', cfTipBtn: 'Sobre o nome',
     cfTip: '«Caça aos Postos de Carregamento»: é assim que o Alexandre Moleiro chama ao mapa que deu a ideia a esta página.',
     cfTrip: 'Caça aos Postos', cfLead: 'Há dúvidas que só se tiram no local. Se passares por lá, diz o que viste.',
+    cfKicker: 'Jogo ao ar livre', cfGameLead: 'Escolhe o tempo, recebe uma volta e vai ver: cada foto ou resposta tira uma dúvida do mapa.',
+    cfPlay: 'Jogar', cfFree: 'Grátis', cfModes: 'A pé, de trotinete ou bicicleta, ou motorizado: de 30 min a 4 h.',
     cfQ: 'Localidade, operador ou código', cfNear: 'Perto de mim', cfKinds: 'O que mostrar', cfMapH: 'Mapa dos postos por confirmar',
     cfMain: 'Continente', cfAzores: 'Açores', cfIn: 'Aproximar', cfOut: 'Afastar', cfDetail: 'Mapa detalhado', cfMapDesc: 'A lista tem os mesmos postos e a mesma informação.',
     cfSort: 'Ordem', cfSortFirst: 'Os mais duvidosos', cfSortOld: 'Há mais tempo sem edição', cfSortNew: 'Mais recentes', cfSortNear: 'Mais perto', cfMore: 'Mostrar mais',
@@ -33,6 +35,8 @@
     cfH1: 'Unconfirmed chargers', cfTipBtn: 'About the name',
     cfTip: '“Caça aos Postos de Carregamento” (the charger hunt) is what Alexandre Moleiro calls the map that gave this page its idea.',
     cfTrip: 'Caça aos Postos', cfLead: 'Some questions can only be answered on site. If you’re passing by, tell us what you saw.',
+    cfKicker: 'Outdoor game', cfGameLead: 'Pick a time, get a route and go: every photo or answer clears a question from the map.',
+    cfPlay: 'Play', cfFree: 'Free', cfModes: 'On foot, on a scooter or bike, or motorised: 30 min to 4 h.',
     cfQ: 'Town, operator or code', cfNear: 'Near me', cfKinds: 'What to show', cfMapH: 'Map of unconfirmed chargers',
     cfMain: 'Mainland', cfAzores: 'Azores', cfIn: 'Zoom in', cfOut: 'Zoom out', cfDetail: 'Detailed map', cfMapDesc: 'The list has the same chargers and the same information.',
     cfSort: 'Order', cfSortFirst: 'Least certain first', cfSortOld: 'Longest without an edit', cfSortNew: 'Most recent', cfSortNear: 'Nearest', cfMore: 'Show more',
@@ -190,6 +194,7 @@
   }
   function controls() {
     var some = rows.filter(textOk), n = function (f) { return nf(some.filter(f).length); };
+    var counts = { doubt: n(function (r) { return !r.lead; }), lead: n(function (r) { return !!r.lead; }) };
     var at = document.activeElement && document.activeElement.getAttribute('data-k');
     var kinds = hasLeads ? KINDS : [];   // one kind alone is nothing to choose from
     var ic = { doubt: { k: 'doubt', sign: ASK }, lead: { k: 'lead', sign: SIGN.lead } };
@@ -199,8 +204,12 @@
         if (!kinds.some(function (x) { return F[x]; })) kinds.forEach(function (x) { F[x] = x !== k; });
         if (k !== 'doubt' || !F.doubt) F.group = null;
         apply();
-      } }, svg(ic[k]), t(k), el('b', null, n(function (r) { return !!r.lead === (k === 'lead'); })));
+      } }, svg(ic[k]), t(k), el('b', null, counts[k]));
     }));
+    // The card shows the same counts, and no lead chip when there are no leads.
+    $('cacaDoubt').textContent = counts.doubt;
+    $('cacaLead').textContent = counts.lead;
+    $('cacaLeadChip').hidden = !hasLeads;
     N.add(N.clear($('subs')), [GROUPS.map(function (g) {
       return el('button', { class: 'btn sm', type: 'button', 'data-k': g, 'aria-pressed': String(F.group === g), onclick: function () { F.group = F.group === g ? null : g; if (F.group) F.doubt = true; apply(); } },
         t('g_' + g), el('small', null, n(function (r) { return inGroup(r, g); })));
