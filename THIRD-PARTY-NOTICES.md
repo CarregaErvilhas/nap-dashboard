@@ -1,4 +1,4 @@
-# Third-party notices — nap-dashboard
+# Third-party notices — Postos PT
 
 Our code/site templates/docs are `PolyForm-Noncommercial-1.0.0` (see `LICENSE`). Everything below keeps its **own licence/terms** and is **not** covered by PolyForm. Where published in the site (`site/data/*.json`, fetched by `index.html`, `rede.html` and `operadores.html`, plus the panels pre-rendered into their HTML), the site is a collective work: our code is PolyForm-Noncommercial, the third-party portions stay under their own terms.
 

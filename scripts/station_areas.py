@@ -1,7 +1,7 @@
 """Estações: agrupar os postos do NAP por sítio.
 
 As regras estão no Architecture, Docs/hubs.md (a cópia única do grupo); este
-script é a parte do nap-dashboard, o único que decide as estações.
+script é a parte do Postos PT, o único que decide as estações.
 
 Uma estação (`EST-w…`) é a área `amenity=charging_station` que os mapeadores
 do OSM desenham à volta dos carregadores de um operador. Membros pelo `ref` da
