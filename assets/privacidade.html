@@ -24,6 +24,7 @@
 <li><code>nap-install</code>: quando fechaste o aviso «Postos PT como app», para não o voltar a mostrar durante 30 dias.</li>
 <li><code>oce.vizinho.queue</code>, <code>oce.vizinho.last</code> e <code>oce.vizinho.snooze</code> (mais <code>oce.vizinho.visit</code> em <code>sessionStorage</code>): qual o outro site do grupo O Carro Elétrico sugerido nesta visita, a fila de rotação sem repetir e, se fechares a sugestão, o adiamento de 7 dias.</li>
 <li><code>oce.license.ack</code>: registo de que o aviso de licenciamento comercial já foi mostrado ou fechado, para não o voltar a mostrar durante 90 dias.</li>
+<li><code>oce.volta</code>: na página «Planear uma volta», as paragens da última volta, as que marcaste como feitas ou saltadas e a app de mapas escolhida. Nunca o ponto de partida.</li>
 </ul>
 <h2>O que o alojamento vê</h2>
 <p>O site é servido pelo GitHub Pages. Como em qualquer alojamento web, o GitHub recebe o teu endereço IP e os dados normais do pedido (navegador, página pedida) e trata-os segundo a sua <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">declaração de privacidade</a>. Nós não temos acesso a esses registos nem os usamos.</p>
@@ -35,6 +36,7 @@
 <p>Ao abrires o detalhe de um posto ou de um local no Procurar, o teu navegador pede as fotos, as avaliações agregadas e os comentários mais recentes desse posto ou local a <code>olhaoposto.ocarroeletrico.com</code>, o olh'o'posto (nosso também, servido pela Cloudflare), sem cookies nem a página de onde vens, e a Cloudflare trata o pedido como acima. As avaliações e os comentários enviam-se no olh'o'posto, com conta do OpenStreetMap; a <a href="https://olhaoposto.ocarroeletrico.com/privacidade" target="_blank" rel="noopener">política de privacidade dele</a> diz o que guarda.</p>
 <h2>Perto de mim</h2>
 <p>O navegador só pede acesso à tua localização quando carregas em «Perto de mim», e podes recusar. As coordenadas são usadas no teu dispositivo, para ordenar os locais por distância e centrar o mapa. Não são enviadas a ninguém nem guardadas, e desaparecem ao fechar ou recarregar a página.</p>
+<p>Em «Planear uma volta» é igual: a localização só é pedida quando carregas em «Usar a minha localização», e a volta é calculada no teu dispositivo. Para isso, a página pede ao olh'o'posto a lista de todos os locais, sem dizer onde estás. A ligação que partilhares leva as paragens, não o ponto de partida. Se abrires a volta no Google Maps, a última parte leva o ponto de partida, para te trazer de volta.</p>
 <h2>Fotos</h2>
 <p>As fotos dos postos e dos locais são só as do olh'o'posto, nosso também, e vêm diretamente dele: o teu navegador pede as imagens a <code>pictures.ocarroeletrico.com</code> e <code>panoramax.ocarroeletrico.com</code> (servidos pela Cloudflare, sem cookies nem a página de onde vens). Este site não guarda cópias de fotos de terceiros. Só sais deste site se carregares na ligação da foto original, no mapa do Panoramax, ou no olh'o'posto (também para enviar uma foto).</p>
 <h2>Os dados dos postos</h2>
@@ -58,6 +60,7 @@
 <li><code>nap-install</code>: when you closed the “Postos PT as an app” banner, so it stays hidden for 30 days.</li>
 <li><code>oce.vizinho.queue</code>, <code>oce.vizinho.last</code> and <code>oce.vizinho.snooze</code> (plus <code>oce.vizinho.visit</code> in <code>sessionStorage</code>): which sibling site of the O Carro Elétrico group is suggested on this visit, the non-repeating rotation queue and, if you dismiss the suggestion, the 7-day snooze.</li>
 <li><code>oce.license.ack</code>: record that the commercial-licensing notice has already been shown or dismissed, so it stays hidden for 90 days.</li>
+<li><code>oce.volta</code>: on the “Plan a trip” page, the stops of your last trip, the ones you marked as done or skipped and the map app you chose. Never the starting point.</li>
 </ul>
 <h2>What the host sees</h2>
 <p>The site is served by GitHub Pages. As with any web host, GitHub receives your IP address and the usual request data (browser, requested page) and handles it under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacy statement</a>. We have no access to those logs and do not use them.</p>
@@ -69,6 +72,7 @@
 <p>When you open a charger's or a location's detail on Find, your browser asks <code>olhaoposto.ocarroeletrico.com</code>, olh'o'posto (also ours, served by Cloudflare), for that charger's or location's photos, aggregate ratings and latest comments, with neither cookies nor the page you came from, and Cloudflare handles the request as above. Ratings and comments are submitted on olh'o'posto, with an OpenStreetMap account; <a href="https://olhaoposto.ocarroeletrico.com/en/privacy" target="_blank" rel="noopener">its privacy policy</a> says what it keeps.</p>
 <h2>Near me</h2>
 <p>Your browser only asks for access to your location when you press "Near me", and you can refuse. The coordinates are used on your device, to sort the sites by distance and centre the map. They are not sent to anyone or stored, and are gone when you close or reload the page.</p>
+<p>“Plan a trip” works the same way: your location is only asked for when you press “Use my location”, and the trip is worked out on your device. For that, the page asks olh'o'posto for the list of every location, without saying where you are. The link you share carries the stops, not the starting point. If you open the trip in Google Maps, the last part carries the starting point, to bring you back.</p>
 <h2>Photos</h2>
 <p>The charger and location photos are only olh'o'posto's, also ours, and come straight from it: your browser asks <code>pictures.ocarroeletrico.com</code> and <code>panoramax.ocarroeletrico.com</code> for the images (served by Cloudflare, with neither cookies nor the page you came from). This site keeps no copies of third-party photos. You only leave this site if you click the link to the original photo, to the Panoramax map, or to olh'o'posto (also to send a photo).</p>
 <h2>Charger data</h2>

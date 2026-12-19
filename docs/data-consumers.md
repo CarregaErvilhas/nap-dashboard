@@ -295,7 +295,7 @@ Do not set `Accept-Encoding` by hand in a browser (it is a forbidden header); `D
 | `history.json` | Explore time series |
 | `years.json` | Monthly aggregate |
 | `outline.json` | Portugal outline polygons and labels |
-| `confirmar.json` | Chargers to check on site ([pipeline.md](pipeline.md#chargers-to-check-to_confirmpy)) |
+| `confirmar.json` | Chargers to check on site ([pipeline.md](pipeline.md#chargers-to-check-to_confirmpy)). Also read by the trip game (`volta.js`, from `brand/`) on this site and on olh'o'posto: it needs `rows[]` with `oop`, `lat`, `lon`, `raw`, `tasks`, `lead`, `el`, `name` and `city` |
 | `basemap.json` | OSM places and main roads for the site map |
 
 These are the site's own working data: abbreviated keys, shaped by `assets/site/*.js`, and changed whenever the front end changes. [site.md](site.md) documents what they mean. If you build an integration, use the R2 files and treat these as a convenience for matching the site.
