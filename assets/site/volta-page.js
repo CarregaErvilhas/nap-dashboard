@@ -5,8 +5,14 @@ import { mount } from './volta-ui.js';
 const N = window.NAP;
 N.addStrings({
   vtH1: 'Planear uma volta', vtLead: 'Escolhemos postos perto de ti a que falta uma foto ou uma resposta. Vais, vês e contas.',
+  vtHowH: 'Como se joga',
+  vtHow1: 'É um jogo ao ar livre, no espírito do geocaching: em vez de uma caixa escondida, procuras um posto de carregamento que ninguém fotografou ou sobre o qual há uma dúvida. Serve para um passeio a pé, um peddy-paper em família ou uma tarde de carro.',
+  vtHow2: 'Escolhes o tempo, recebes a volta com as paragens por ordem e abres o caminho na tua app de mapas. No posto, tiras a foto e envia-la no olh\'o\'posto, com uma conta gratuita do OpenStreetMap. Cada foto aprovada dá pontos no ranking.',
 }, {
   vtH1: 'Plan a trip', vtLead: 'We pick chargers near you that need a photo or an answer. You go, look and tell us.',
+  vtHowH: 'How to play',
+  vtHow1: 'It is an outdoor game in the spirit of geocaching: instead of a hidden box, you look for a charger nobody has photographed, or one with an open question. Good for a walk, a family treasure hunt or an afternoon drive.',
+  vtHow2: 'Pick a time, get a trip with the stops in order and open the way in your map app. At the charger, take the photo and send it on olh\'o\'posto with a free OpenStreetMap account. Every approved photo earns points in the ranking.',
 });
 const volta = mount(document.getElementById('volta'), { lang: N.lang(), confirmUrl: 'data/confirmar.json' });
 N.onLang(() => volta.setLang(N.lang()));
