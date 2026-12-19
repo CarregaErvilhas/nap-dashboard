@@ -196,7 +196,6 @@ MAP = [
     ('<b>Balanço:</b> ', '<b>Balance:</b> '),
     (' locais (', ' sites ('),
     (' local (', ' site ('),
-    ('% em módulo), ', '% in absolute terms), '),
     (' pontos face à semana anterior.', ' points since last week.'),
     (' ponto face à semana anterior.', ' point since last week.'),
     (' locais)', ' sites)'),

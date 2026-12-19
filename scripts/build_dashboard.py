@@ -839,7 +839,7 @@ _hrows = ''.join(
     f'<td>{h["npts"]}</td><td>{_kw(h["total_kw"])}</td><td>{_kw(h["max_kw"])}</td></tr>'
     for h in _hubs)
 HUBS_HTML = f"""<div class="meta">{len(_st)} postos acima de {HUB_MIN_KW} kW (top {HUB_TOP} por potência total = soma dos máximos de cada ponto; não é potência simultânea).</div>
-<table><tr><th class="l">Site</th><th class="l">Nome</th><th class="l">Cidade</th><th class="l">Operador</th><th>pontos</th><th>kW total</th><th>kW máx/ponto</th></tr>
+<table><tr><th class="l">Local</th><th class="l">Nome</th><th class="l">Cidade</th><th class="l">Operador</th><th>pontos</th><th>kW total</th><th>kW máx/ponto</th></tr>
 {_hrows}</table>
 """ if _hubs else ''
 
