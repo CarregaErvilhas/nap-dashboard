@@ -138,7 +138,7 @@ jobs:
           import json, os, subprocess, sys, urllib.request
 
           PROMPT = (
-              "Segue estritamente a system prompt em Agents/insights.md sobre o "
+              "Segue estritamente o system prompt em Agents/insights.md sobre o "
               "briefing semanal em data/insights-brief.json. Escreve o JSON válido "
               "em Agents-outputs/insights-results.json e corre "
               "`python3 scripts/validate_insights.py` para validar o grounding e "

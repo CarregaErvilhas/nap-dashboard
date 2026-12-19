@@ -22,6 +22,7 @@ MAP = [
     # ---- FACTS ----
     ('<b>Escala:</b>', '<b>Scale:</b>'),
     (' locais em Lisboa', ' sites in Lisbon'),
+    (' locais / ', ' sites / '),
     (' locais, ', ' sites, '),
     (' pontos, ', ' points, '),
     (' operadores. Continente ', ' operators. Mainland '),
@@ -31,19 +32,20 @@ MAP = [
     ('% da rede.', '% of the network.'),
     ('<b>Lisboa domina:</b>', '<b>Lisbon dominates:</b>'),
     ('top 10 concelhos ≈ ', 'top 10 municipalities ≈ '),
-    ('% dos locais. Forte enviesamento litoral.', '% of sites. Strong coastal bias.'),
+    ('% dos locais. Forte concentração no litoral.', '% of sites. Strong coastal bias.'),
     ('<b>Potência:</b> mediana ', '<b>Power:</b> median '),
     (' kW (AC), média ', ' kW (AC), mean '),
-    ('Ultra-rápido &ge;150 kW = ', 'Ultra-fast &ge;150 kW = '),
+    ('Ultrarrápido &ge;150 kW = ', 'Ultra-fast &ge;150 kW = '),
     ('Nível 1 AFIR 150-350 kW = ', 'AFIR Level 1 150-350 kW = '),
     ('Nível 2 &ge;350 kW = ', 'Level 2 &ge;350 kW = '),
     ('<b>Ocupação instantânea:</b> ', '<b>Instant occupancy:</b> '),
-    (' em carregamento de ', ' charging out of '),
+    (' a carregar em ', ' charging out of '),
     (' ativos (', ' active ('),
-    ('AC lento o mais ocupado: ', 'Slow AC the busiest: '),
+    ('O AC lento é o mais ocupado: ', 'Slow AC is the busiest: '),
+    (' vs DC rápido ', ' vs DC fast '),
     ('<b>Dispersão por operador:</b> ocupação de ', '<b>Spread by operator:</b> occupancy from '),
     (') a ', ') to '),
-    (' — sinal de desfasamento oferta/procura por rede.', ' — a sign of supply/demand mismatch across networks.'),
+    (' — sinal de desajuste entre oferta e procura em cada rede.', ' — a sign of supply/demand mismatch across networks.'),
     ('<b>Energia verde:</b> ', '<b>Green energy:</b> '),
     (' marcados como energia verde.', ' flagged as green energy.'),
     ('<b>Tarifário OPC (uso do posto, não preço da energia):</b> 3 componentes (taxa fixa + €/kWh + €/min); a componente indexada a €/kWh vale em média ≈ ',
@@ -55,19 +57,20 @@ MAP = [
     (' com CEME mas sem tarifa no ficheiro MOBI.E, ', ' with CEME but no tariff in the MOBI.E file, '),
     (' sem CEME (brands_accepted vazio). Nestes últimos o NAP traz um único valor (pricePerDeliveryUnit) sem política que o qualifique: mostrado com asterisco (*), significado não declarado.',
      ' without CEME (empty brands_accepted). For these NAP carries a single value (pricePerDeliveryUnit) with no qualifying pricing policy: shown with an asterisk (*), meaning undeclared.'),
-    ('<b>Saúde da rede no snapshot:</b> ', '<b>Network health at snapshot:</b> '),
+    ('<b>Saúde da rede no retrato:</b> ', '<b>Network health at snapshot:</b> '),
     (" pontos 'removed' (", " 'removed' points ("),
     (" 'outOfOrder' (", " 'outOfOrder' points ("),
     (" 'unknown' (", " 'unknown' points ("),
     ('não utilizável nesse momento.', 'unusable at that moment.'),
-    ('(em declínio, só em unidades multi-connector).', '(declining, only on multi-connector units).'),
+    ('<b>Conectores:</b>', '<b>Connectors:</b>'),
+    ('(em declínio, só em unidades com vários conectores).', '(declining, only on multi-connector units).'),
     ('<b>Setor público:</b> municípios operam como OPC (', '<b>Public sector:</b> municipalities operate as OPCs ('),
     ('<b>Registo OPC limpo:</b> os ', '<b>Clean OPC registry:</b> all '),
-    (' códigos ativos resolvem para uma entidade (DGEG); ',
+    (' códigos ativos correspondem a uma entidade (DGEG); ',
      ' active codes resolve to an entity (DGEG); '),
-    (' combos código/operador com reconhecimento DGEG.', ' code/operator combos with DGEG recognition.'),
+    (' combinações código/operador com reconhecimento DGEG.', ' code/operator combos with DGEG recognition.'),
     (' códigos de marca na rede vs ', ' brand codes on the network vs '),
-    (' registados DGEG; ', ' DGEG-registered; '),
+    (' registados na DGEG; ', ' DGEG-registered; '),
     (' códigos são simultaneamente OPC e CEME (espaço de código partilhado).',
      ' codes are both OPC and CEME (shared code space).'),
     ('<b>Validação cruzada:</b> potência NAP vs MOBI.E concorda em ',
@@ -79,9 +82,9 @@ MAP = [
     (' pontos Supercharger (CCS Combo2, até ', ' Supercharger points (CCS Combo2, up to '),
     (' kW), com estado dinâmico mas ainda sem tarifário OPC na MOBI.E.',
      ' kW), with dynamic status but still no OPC tariff at MOBI.E.'),
-    ('<b>Cross-check OSM (comunidade):</b> o dump Overpass do autor do mapa "Postos de Carregamento v2.1" cobre ',
+    ('<b>Cruzamento com o OSM (comunidade):</b> o dump Overpass do autor do mapa "Postos de Carregamento v2.1" cobre ',
      '<b>OSM cross-check (community):</b> the Overpass dump by the author of the "Postos de Carregamento v2.1" map covers '),
-    (' sites NAP (~', ' NAP sites (~'),
+    (' locais do NAP (~', ' NAP sites (~'),
     (' têm pagamento ad-hoc por cartão no OSM não refletido no <code>auth_methods</code> do NAP.',
      ' have ad-hoc card payment in OSM not reflected in the NAP <code>auth_methods</code>.'),
     # ---- ERRORS ----
@@ -123,7 +126,7 @@ MAP = [
      '): the site, the network model and its readers show that operator, but the NAP still does not publish it.'),
     ('5. NUTS apenas nível 1', '5. NUTS level 1 only'),
     ('Só NUTS1 (PT1/PT2/PT3) no estático; sem NUTS2/NUTS3, que o esquema DATEX II suporta e o enquadramento AFIR/INSPIRE prevê.',
-     'Only NUTS1 (PT1/PT2/PT3) in the static feed; no NUTS2/NUTS3, which the DATEX II schema supports and the AFIR/INSPIRE framework foresees.'),
+     'Only NUTS1 (PT1/PT2/PT3) in the static feed; no NUTS2/NUTS3, which the DATEX II schema supports and the AFIR/INSPIRE framework provides for.'),
     ('<code>usage_type</code> em falta', '<code>usage_type</code> missing'),
     (' sem tipo de utilização.', ' with no usage type.'),
     ('7. Ids de tomada (EVSE) MOBI.E inconsistentes', '7. Inconsistent MOBI.E socket (EVSE) ids'),
@@ -163,7 +166,7 @@ MAP = [
     (' postos acima de ', ' sites above '),
     (' por potência total = soma dos máximos de cada ponto; não é potência simultânea).',
      ' by total power = sum of each point\u2019s maximum; not simultaneous power).'),
-    ('<th class="l">Site</th><th class="l">Nome</th><th class="l">Cidade</th><th class="l">Operador</th><th>pontos</th><th>kW total</th><th>kW máx/ponto</th>',
+    ('<th class="l">Local</th><th class="l">Nome</th><th class="l">Cidade</th><th class="l">Operador</th><th>pontos</th><th>kW total</th><th>kW máx/ponto</th>',
      '<th class="l">Site</th><th class="l">Name</th><th class="l">City</th><th class="l">Operator</th><th>points</th><th>total kW</th><th>max kW/point</th>'),
     # ---- news (weekly network diff) ----
     ('Novidades da rede (', 'Network news ('),
@@ -182,6 +185,7 @@ MAP = [
     ('saiu da rede', 'left the network'),
     ('<b>Recorde:</b> nova tomada mais potente: ', '<b>Record:</b> most powerful new outlet: '),
     ('<b>Recorde:</b> novo hub mais potente: ', '<b>Record:</b> most powerful new hub: '),
+    ('<b>Recorde:</b> novo posto mais potente: ', '<b>Record:</b> most powerful new hub: '),
     ('<b>Recorde:</b> novo máximo de tomadas por local: ', '<b>Record:</b> new max outlets per site: '),
     ('(antes ', '(previously '),
     ('<b>Maior estreia:</b> ', '<b>Biggest debut:</b> '),
@@ -192,7 +196,6 @@ MAP = [
     ('<b>Balanço:</b> ', '<b>Balance:</b> '),
     (' locais (', ' sites ('),
     (' local (', ' site ('),
-    ('% em módulo), ', '% in absolute terms), '),
     (' pontos face à semana anterior.', ' points since last week.'),
     (' ponto face à semana anterior.', ' point since last week.'),
     (' locais)', ' sites)'),
@@ -211,15 +214,13 @@ MAP = [
     ('(ex. PLM', '(e.g. PLM'),
 ]
 
-_CONN_LI = re.compile(r'<li><b>Connectors:</b>.*?</li>', re.S)
 _EN_THOUSANDS = re.compile(r'\d{1,3}(?:,\d{3})+')
 _PT_THOUSANDS = re.compile(r'(\d)\.(\d{3})(?!\d)')
 _PT_DECIMAL = re.compile(r'(\d),(\d)')
 
 
 def _convert_numbers(s):
-    """PT number formatting -> EN. The Connectors <li> is shielded by the
-    caller: its numbers are already EN (12,423 / 59.4%)."""
+    """PT number formatting -> EN."""
     return _PT_THOUSANDS.sub(
         r'\1,\2', _PT_DECIMAL.sub(r'\1.\2', s))
 
@@ -228,18 +229,10 @@ def translate_html_blob(pt_html):
     """Translate a PT blob (facts/errors/anom/hubs/churn) to EN."""
     if not pt_html:
         return pt_html
-    m = _CONN_LI.search(pt_html)
-    shield = None
-    if m:
-        shield = m.group(0)
-        pt_html = pt_html[:m.start()] + '\x00CONN\x00' + pt_html[m.end():]
     out = pt_html
     for pt, en in MAP:
         out = out.replace(pt, en)
-    out = _convert_numbers(out)
-    if shield is not None:
-        out = out.replace('\x00CONN\x00', shield)
-    return out
+    return _convert_numbers(out)
 
 
 def self_check():

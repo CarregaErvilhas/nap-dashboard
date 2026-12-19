@@ -13,7 +13,7 @@ AD_HOC_PAYMENT (quem paga no posto com cartão bancário / QR, sem CEME).
 
 Usam-no o ohmigo_dataset.py (o modelo da rede, com todos os escalões) e o
 mobie_join.py (data/nap_opc_points.csv, um valor por componente para as
-estatísticas). Antes cada um fazia o seu join, e uma correcção num não chegava
+estatísticas). Antes cada um fazia o seu join, e uma correção num não chegava
 ao outro: o site dizia "sem tarifa" em tomadas que o ohmigo preçava, e mostrava
 "0 €/min" em tomadas que passam a 0,18 €/min depois dos 30 minutos.
 """
@@ -103,7 +103,7 @@ class Tariffs:
                 self.level[k] = r.NIVELTENSAO
 
         # Recurso para os UID_TOMADA curtos que não casam com nenhum point_id: se
-        # todas as tomadas desse local têm exactamente a mesma tarifa, qualquer
+        # todas as tomadas desse local têm exatamente a mesma tarifa, qualquer
         # ponto do local tem essa tarifa, seja qual for a numeração. Se diferem,
         # não há como saber qual é qual e o ponto fica sem tarifa.
         self.site = {}

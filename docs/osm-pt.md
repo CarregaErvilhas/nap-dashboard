@@ -4,7 +4,7 @@ O OSM que o modelo usa vinha só do dump `Todos.json` do
 [`avataranedotas/umap_postos`](https://github.com/avataranedotas/umap_postos),
 publicado a cada 12 h e com 12–26 h de atraso. A cópia própria troca isso pelos
 diffs de replicação do planeta: o OSM de Portugal fica ao minuto no R2 e o
-Postos/o olh'o'posto vêem um posto novo em ~15–25 min (ou até ~1 h em rajadas
+Postos/o olh'o'posto veem um posto novo em ~15–25 min (ou até ~1 h em rajadas
 de edições). O dump fica como fallback.
 
 ## Como corre

@@ -114,7 +114,7 @@ UUID_RE = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]
 RULES = [
     # CRÍTICO (imp)
     {'code': 'ohm_over', 'sev': 'CRÍTICO', 'kind': 'imp', 'unit': 'conn', 'src': 'nap',
-     'title': 'Potência declarada acima da física (sobre-declaração)',
+     'title': 'Potência declarada acima da física (sobredeclaração)',
      'rule': '`ratio = max_power_w / (V × I)` (monofásico AC/DC) ou `√3 × V × I` (`mode3AC3p`) > 1,25'},
     {'code': 'power_cap_global', 'sev': 'CRÍTICO', 'kind': 'imp', 'unit': 'conn', 'src': 'nap',
      'title': 'Potência acima do teto físico global (> 1500 kW)',
@@ -140,11 +140,11 @@ RULES = [
      'title': 'Classe de tensão DC errada para carros de 800 V',
      'rule': 'NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V'},
     {'code': 'dc_placeholder_v', 'sev': 'ALTO', 'kind': 'sus', 'unit': 'conn', 'src': 'nap',
-     'title': 'Tensão placeholder (750 V / 600 V) em conector DC',
+     'title': 'Tensão predefinida (750 V / 600 V) em conector DC',
      'rule': 'Conector DC com `voltage` 750 V ou 600 V (valor legado CHAdeMO)'},
     {'code': 'outside_pt', 'sev': 'ALTO', 'kind': 'sus', 'unit': 'site', 'src': 'caop',
      'title': 'Coordenadas fora dos limites de Portugal',
-     'rule': 'Latitude/longitude fora das caixas de Continente, Açores e Madeira'},
+     'rule': 'Latitude/longitude fora dos retângulos do Continente, dos Açores e da Madeira'},
     {'code': 'nuts_mismatch', 'sev': 'ALTO', 'kind': 'sus', 'unit': 'site', 'src': 'caop',
      'title': 'NUTS1 em desacordo com as coordenadas',
      'rule': '`nuts1` (`PT1`/`PT2`/`PT3`) contradiz a região das coordenadas'},
@@ -156,11 +156,11 @@ RULES = [
      'rule': 'Estado dinâmico `removed` enquanto ativo no inventário estático'},
     {'code': 'caop_district', 'sev': 'ALTO', 'kind': 'sus', 'unit': 'site', 'src': 'caop',
      'title': 'Coordenadas fora do distrito implicado pelo código do posto',
-     'rule': 'Polígono oficial CAOP pertence a outro distrito que o código do `site_id`'},
+     'rule': 'O polígono oficial da CAOP é de um distrito diferente do indicado pelo código no `site_id`'},
 
     # MÉDIO (sus)
     {'code': 'ohm_under', 'sev': 'MÉDIO', 'kind': 'sus', 'unit': 'conn', 'src': 'nap',
-     'title': 'Potência declarada abaixo da física (sub-declaração)',
+     'title': 'Potência declarada abaixo da física (subdeclaração)',
      'rule': '`ratio = max_power_w / esperada < 0,75`'},
     {'code': 'plug_cap_dc', 'sev': 'MÉDIO', 'kind': 'sus', 'unit': 'conn', 'src': 'nap',
      'title': 'Teto de potência da tomada DC excedido',

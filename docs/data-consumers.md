@@ -307,7 +307,7 @@ The hosted endpoints (`proximacentauri.ocarroeletrico.com`, `postos.ocarroeletri
 The files mix data under several licences. Using them does not relicense them:
 
 - This repository's own code, text and analysis are `PolyForm-Noncommercial-1.0.0`; credit <https://postos.ocarroeletrico.com/>.
-- NAP/MOBI.E data: free use with source attribution, no lucrative use. MOBI.E tariffs are © MOBI.E.
+- NAP/MOBI.E data: free use with source attribution, no lucrative or illicit use. MOBI.E tariffs are © MOBI.E.
 - DGEG lists: attribution, no commercial use.
 - OpenStreetMap-derived fields: © OpenStreetMap contributors, ODbL 1.0. If you publicly use a derived database, it must be shared under ODbL.
 - CAOP outline: © DGT, CC BY 4.0.

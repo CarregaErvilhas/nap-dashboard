@@ -18,7 +18,7 @@
     dcvHelp: 'Tensão máxima dos conectores DC do posto (a do OpenStreetMap quando corrige a declarada no NAP). Acima de 500 V é onde um carro de 800 V carrega à potência máxima; um carro de 400 V carrega em qualquer um.',
     loadRetryMsg: 'Não foi possível carregar os dados. Verifica a ligação e tenta de novo.', retry: 'Tentar de novo',
     reset: 'Limpar filtros', resetN: 'Limpar ({n})', filters: 'Filtros', close: 'Fechar', fApply0: 'Ver resultados', fApply: 'Ver {n}', fApplyNone: 'Sem resultados', useArea: 'Pesquisar nesta área',
-    mapSheetAria: 'Resumo do posto selecionado', seeDetail: 'Ver detalhe', closeSheet: 'Fechar resumo',
+    mapSheetAria: 'Resumo do posto selecionado', seeDetail: 'Ver detalhes', closeSheet: 'Fechar resumo',
     techMeta: 'Ficha técnica e notas', view: 'Vista', vList: 'Lista', vMap: 'Mapa', showMore: 'Mostrar mais', mapH: 'Mapa dos postos', resultsH: 'Resultados', mToList: 'Ver em lista', startMap: 'Ver no mapa', startCode: 'Procurar por código', startAll: 'Ver a lista completa',
     zIn: 'Aproximar', zOut: 'Afastar', mDetail: 'Mapa detalhado', mWide: 'Expandir mapa', mLoading: 'A carregar o mapa detalhado…', mFail: 'Não foi possível abrir o mapa detalhado. Fica o mapa simples.',
     mGrid: 'Rede elétrica', grNone: 'A camada da rede elétrica ainda não está disponível. Fica o mapa detalhado.',
@@ -62,7 +62,7 @@
     mSrc: 'O que cada carro recebe, segundo a lista de modelos de {who}; o modelo é o que a comunidade mapeou no OpenStreetMap. Valores do fabricante: o operador pode limitar a potência.', mSrcLink: 'Ver a lista',
     phSite: 'Foto do posto', phLoc: 'Foto do local', phLocOf: 'Foto do local {n}', phModel: 'Foto de um {m}, não deste posto', phBy: '{who}, {lic}', phTaken: 'tirada em {d}',
     phLink: 'Ver foto no {src}', phAdd: 'Tens uma foto deste posto? Envia-a no olh\'o\'posto',
-    phMap: 'Ver a foto no mapa do Panoramax', phOop: 'Fotos e links estáticos deste posto no olh\'o\'posto',
+    phMap: 'Ver a foto no mapa do Panoramax', phOop: 'Fotos e links permanentes deste posto no olh\'o\'posto',
     cmTitle: 'Comentários', cmNone: 'Ainda não há comentários.', cmWrite: 'Comentar no olh\'o\'posto',
     cmAll: 'Ver os {n} comentários e comentar no olh\'o\'posto', cmSrc: 'Comentários de quem usa o posto, escritos e moderados no olh\'o\'posto.',
     fbTitle: 'Avaliações e relatos', fbNone: 'Ainda não há avaliações nem relatos recentes.',
@@ -72,11 +72,11 @@
     fbTag_rfid_failed: 'Cartão CEME / RFID falhou', fbTag_app_failed: 'App remota falhou',
     fbTag_adhoc_failed: 'Pagamento QR / Web falhou', fbTag_contactless_failed: 'Cartão bancário falhou',
     fbTag_unresponsive: 'Posto não responde', fbTag_low_power: 'Potência abaixo do anunciado',
-    fbTag_power_sharing: 'Queda com outro carro', fbTag_session_cutoff: 'Corte inesperado',
+    fbTag_power_sharing: 'Menos potência com outro carro', fbTag_session_cutoff: 'Corte inesperado',
     fbTag_hardware_damaged: 'Conector ou ecrã danificado', fbTag_bay_blocked: 'Lugar bloqueado / acesso difícil',
-    fbTag_poor_amenities: 'Sem ou más comodidades', fbTag_no_shelter: 'Sem cobertura',
+    fbTag_poor_amenities: 'Poucas ou más comodidades', fbTag_no_shelter: 'Sem cobertura',
     fbTag_poor_lighting: 'Má iluminação à noite',
-    phLocOop: 'Fotos e link estático deste local no olh\'o\'posto', phLocAdd: 'Tens uma foto deste local (a entrada, a vista geral)? Envia-a no olh\'o\'posto',
+    phLocOop: 'Fotos e link permanente deste local no olh\'o\'posto', phLocAdd: 'Tens uma foto deste local (a entrada, a vista geral)? Envia-a no olh\'o\'posto',
     dUg: 'Parque subterrâneo', ugTxt: 'Pode não haver rede móvel lá dentro: abre a app ou tem o cartão à mão antes de entrares.',
     ugOsm: '(OpenStreetMap)', ugNap: '(descrição do operador no NAP)',
     dChk: 'Verificado no local', chkTxt: 'pela comunidade do OpenStreetMap em {d}',
@@ -130,10 +130,10 @@
     geoAsk: 'Asking for your location…', geoFail: 'Could not get your location. Search by town instead.',
     geoNote: 'Your location stays on your device: it is not sent anywhere.',
     dSockets: 'Sockets', cId: 'Socket', cPlug: 'Plug', cKw: 'kW', cState: 'Status', cKwh: '€/kWh', cMin: '€/min', cFlat: '€/session', cAdhoc: 'No contract',
-    adhocNote: 'No contract (ad hoc): what you pay at the charger without a supplier card. Energy is already included. Without VAT.',
-    directNote: 'Outside MOBI.E: the price per kWh already includes energy and is paid to the operator. Without VAT.',
-    napFeeNote: 'Price according to the NAP: MOBI.E publishes no tariff for {ids}. The value is what the operator declares in the NAP, without VAT. It may be the operator fee only or already the no-contract price, with energy: the NAP does not say which.',
-    feeNote: 'Operator (CPO) fee, without VAT. Energy is billed separately by your supplier (CEME).',
+    adhocNote: 'No contract (ad hoc): what you pay at the charger without a supplier card. Energy is already included. Excluding VAT.',
+    directNote: 'Outside MOBI.E: the price per kWh already includes energy and is paid to the operator. Excluding VAT.',
+    napFeeNote: 'Price according to the NAP: MOBI.E publishes no tariff for {ids}. The value is what the operator declares in the NAP, excluding VAT. It may be the operator fee only or already the no-contract price, with energy: the NAP does not say which.',
+    feeNote: 'Operator (CPO) fee, excluding VAT. Energy is billed separately by your supplier (CEME).',
     tierFrom: 'after {m} min', tierTo: 'up to {m} min', napKw: 'NAP: {kw}',
     kwOsmNote: 'Where "NAP: …" appears, the power shown is OpenStreetMap\'s (read off the charger by the community), which is usually more accurate than what the operator declares on the NAP.',
     issue_tensao_placeholder: 'The voltage declared on the NAP is a placeholder (750 or 600 V), not the real one: {ids}.',
@@ -157,7 +157,7 @@
     mSrc: 'What each car gets, from the charger list by {who}; the model is the one the community mapped on OpenStreetMap. Manufacturer figures: the operator may cap the power.', mSrcLink: 'See the list',
     phSite: 'Photo of this site', phLoc: 'Photo of the location', phLocOf: 'Photo of the location {n}', phModel: 'Photo of a {m}, not of this charger', phBy: '{who}, {lic}', phTaken: 'taken on {d}',
     phLink: 'See photo on {src}', phAdd: 'Got a photo of this charger? Send it to olh\'o\'posto',
-    phMap: 'See the photo on the Panoramax map', phOop: 'Photos and static links for this charger on olh\'o\'posto',
+    phMap: 'See the photo on the Panoramax map', phOop: 'Photos and permanent links for this charger on olh\'o\'posto',
     cmTitle: 'Comments', cmNone: 'No comments yet.', cmWrite: 'Comment on olh\'o\'posto',
     cmAll: 'See all {n} comments and comment on olh\'o\'posto', cmSrc: 'Comments from people who use this charger, written and moderated on olh\'o\'posto.',
     fbTitle: 'Ratings and reports', fbNone: 'No ratings or recent reports yet.',
@@ -171,7 +171,7 @@
     fbTag_hardware_damaged: 'Damaged connector or screen', fbTag_bay_blocked: 'Bay blocked / poor access',
     fbTag_poor_amenities: 'Missing or poor amenities', fbTag_no_shelter: 'No shelter',
     fbTag_poor_lighting: 'Poor lighting at night',
-    phLocOop: 'Photos and static link for this location on olh\'o\'posto', phLocAdd: 'Got a photo of this location (the way in, the overview)? Send it to olh\'o\'posto',
+    phLocOop: 'Photos and permanent link for this location on olh\'o\'posto', phLocAdd: 'Got a photo of this location (the way in, the overview)? Send it to olh\'o\'posto',
     dUg: 'Underground car park', ugTxt: 'There may be no mobile signal inside: open the app or have the card at hand before you drive in.',
     ugOsm: '(OpenStreetMap)', ugNap: '(operator\'s description on the NAP)',
     dChk: 'Checked on site', chkTxt: 'by the OpenStreetMap community on {d}',
@@ -193,8 +193,8 @@
     locSa: 'Charging station', locShow: 'See the {n} chargers', locHide: 'Hide the chargers',
     locStalls: 'plus {n} charging bays the NAP does not publish (OpenStreetMap)', locLevel: 'level {l}',
     loOps: 'Operators here', loOp: 'Operator', loSites: 'Sites', loFree: 'Free', loKw: 'Up to (kW)', loFee: 'Operator fee', loHour: '1 h charging',
-    loDirect: 'single price, outside MOBI.E (see the site)', loNapfee: 'no MOBI.E tariff (see the site)', loFees: '{n} different fees',
-    loHourNote: '"1 h charging" is the operator fee alone, without VAT, for an hour plugged in at the socket\'s power, up to {ac} kW on AC and {dc} kW on DC (the car is the limit). Energy is paid separately to your supplier (CEME). Where sockets have different fees or power, it runs from the cheapest to the dearest.',
+    loDirect: 'single price, outside MOBI.E (see the charger)', loNapfee: 'no MOBI.E tariff (see the charger)', loFees: '{n} different fees',
+    loHourNote: '"1 h charging" is the operator fee alone, excluding VAT, for an hour plugged in at the socket\'s power, up to {ac} kW on AC and {dc} kW on DC (the car is the limit). Energy is paid separately to your supplier (CEME). Where sockets have different fees or power, it runs from the cheapest to the dearest.',
     loNear: 'Nearby', loNearLoc: '{n}: {k} sites, {m} m away', loNearSite: '{n}, {m} m away', loSee: 'View on OpenStreetMap',
     mHere: 'At this location:', mN: '{n} sites', mAll: 'See the whole location', mFree: '{a}/{n} free', mMore: 'and {n} more'
   });
@@ -259,7 +259,7 @@
     OP_WORDS.forEach(function (e) { if (k.indexOf(e[0]) >= 0) x += ' ' + e[1]; });
     return norm(label) + ' ' + x;
   }
-  // Every query word must match a word of the text as substring, or (4+ letters) within one typo.
+  // Every query word must match a word of the text as a substring, or (4+ letters) within one typo.
   function opMatch(q, text) {
     var ws = words(q), tw = text.split(/[^a-z0-9]+/).filter(Boolean);
     return ws.every(function (w) {

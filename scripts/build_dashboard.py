@@ -479,8 +479,12 @@ price_stats['kinds'] = price_kinds.stats(
     .rename(columns={'model_regime': 'regime', 'nap_price': 'nap'}).to_dict('records'))
 
 conn_total = sum(agg_conn.values())
+def _pt_num(v, total):
+    return f'{v:,}'.replace(',', '.'), f'{v/total*100:.1f}'.replace('.', ',')
+
+
 conn_line = ', '.join(
-    f'{html_md(k)} {v:,} ({v/conn_total*100:.1f}%)' for k, v in
+    f'{html_md(k)} {_pt_num(v, conn_total)[0]} ({_pt_num(v, conn_total)[1]}%)' for k, v in
     sorted(agg_conn.items(), key=lambda kv: -kv[1]))
 # ---- estatísticas calculadas para facts/errors (nada de números hardcoded) ----
 
@@ -721,21 +725,21 @@ FACTS_HTML = f"""
 <ul>
 <li><b>Escala:</b> {pt(n_sites)} locais, {pt(n_points)} pontos, {n_ops} operadores. Continente {pt(n_main)} ({p0(ratio(n_main, n_sites))}%), Madeira {pt(n_mad)}, Açores {pt(n_az)}.</li>
 <li><b>Concentração:</b> {_nm(top1)} ({pt(n_top1)}) + {_nm(top2)} ({pt(n_top2)}) = {p0(ratio(n_top1 + n_top2, n_sites))}% dos locais; top 5 operadores ≈ {p0(ratio(_top.head(5).sum(), n_sites))}% da rede.</li>
-<li><b>Lisboa domina:</b> {pt(lisboa)} locais em Lisboa ({p0(ratio(lisboa, n_sites))}%); top 10 concelhos ≈ {p0(ratio(top10_city, n_sites))}% dos locais. Forte enviesamento litoral.</li>
-<li><b>Potência:</b> mediana {median_kw} kW (AC), média {mean_kw} kW. DC (mode4) = {pt(n_mode4)} tomadas ({p0(ratio(n_mode4, n_conn_rows))}%). Ultra-rápido &ge;150 kW = {pt(ultra)} pontos ({p0(ratio(ultra, n_points))}%): Nível 1 AFIR 150-350 kW = {pt(u1)}, Nível 2 &ge;350 kW = {pt(u2)}.</li>
-<li><b>Ocupação instantânea:</b> {pt(n_charging)} em carregamento de {pt(n_active)} ativos ({p0(ratio(occ_overall, 100))}%). AC lento o mais ocupado: {pp1(occ_ac)}% vs DC fast 50-150 kW {pp1(occ_dc)}%.</li>
-<li><b>Dispersão por operador:</b> ocupação de {pp1(occ_min_v)}% ({_nm(op_min)}) a {pp1(occ_max_v)}% ({_nm(op_max)}) — sinal de desfasamento oferta/procura por rede.</li>
+<li><b>Lisboa domina:</b> {pt(lisboa)} locais em Lisboa ({p0(ratio(lisboa, n_sites))}%); top 10 concelhos ≈ {p0(ratio(top10_city, n_sites))}% dos locais. Forte concentração no litoral.</li>
+<li><b>Potência:</b> mediana {median_kw} kW (AC), média {mean_kw} kW. DC (mode4) = {pt(n_mode4)} tomadas ({p0(ratio(n_mode4, n_conn_rows))}%). Ultrarrápido &ge;150 kW = {pt(ultra)} pontos ({p0(ratio(ultra, n_points))}%): Nível 1 AFIR 150-350 kW = {pt(u1)}, Nível 2 &ge;350 kW = {pt(u2)}.</li>
+<li><b>Ocupação instantânea:</b> {pt(n_charging)} a carregar em {pt(n_active)} ativos ({p0(ratio(occ_overall, 100))}%). O AC lento é o mais ocupado: {pp1(occ_ac)}% vs DC rápido 50-150 kW {pp1(occ_dc)}%.</li>
+<li><b>Dispersão por operador:</b> ocupação de {pp1(occ_min_v)}% ({_nm(op_min)}) a {pp1(occ_max_v)}% ({_nm(op_max)}) — sinal de desajuste entre oferta e procura em cada rede.</li>
 <li><b>Energia verde:</b> {pt(n_green)} pontos ({p0(ratio(n_green, n_points))}%) marcados como energia verde.</li>
 <li><b>Tarifário OPC (uso do posto, não preço da energia):</b> 3 componentes (taxa fixa + €/kWh + €/min); a componente indexada a €/kWh vale em média ≈ {pt2(en_mean)} ({p0(en_zero_frac)}% a zero), variando muito por operador. A energia em si é faturada pelo CEME do condutor — só em ad-hoc/fora MOBI.E o OPC cobra o valor final do carregamento.</li>
 <li><b>Regime por posto (brands_accepted):</b> {pt(n_reg_mobie)} pontos com CEME e tarifa MOBI.E, {pt(n_reg_semtar)} com CEME mas sem tarifa no ficheiro MOBI.E, {pt(n_reg_semceme)} sem CEME (brands_accepted vazio). Nestes últimos o NAP traz um único valor (pricePerDeliveryUnit) sem política que o qualifique: mostrado com asterisco (*), significado não declarado.</li>
-<li><b>Saúde da rede no snapshot:</b> {pt(n_removed)} pontos 'removed' ({p0(ratio(n_removed, n_points))}%), {pt(n_oof)} 'outOfOrder' ({p0(ratio(n_oof, n_points))}%), {pt(n_unk)} 'unknown' ({p0(ratio(n_unk, n_points))}%) → ≈{p0(ratio(n_removed + n_oof + n_unk, n_points))}% não utilizável nesse momento.</li>
-<li><b>Connectors:</b> {conn_line} (em declínio, só em unidades multi-connector).</li>
+<li><b>Saúde da rede no retrato:</b> {pt(n_removed)} pontos 'removed' ({p0(ratio(n_removed, n_points))}%), {pt(n_oof)} 'outOfOrder' ({p0(ratio(n_oof, n_points))}%), {pt(n_unk)} 'unknown' ({p0(ratio(n_unk, n_points))}%) → ≈{p0(ratio(n_removed + n_oof + n_unk, n_points))}% não utilizável nesse momento.</li>
+<li><b>Conectores:</b> {conn_line} (em declínio, só em unidades com vários conectores).</li>
 <li><b>Setor público:</b> municípios operam como OPC (Cascais Próxima, EMEL, Loulé Concelho Global, Superguimarães, Santa Cruz).</li>
-<li><b>Registo OPC limpo:</b> os {n_codes_matched} códigos ativos resolvem para uma entidade (DGEG); {n_reg_matched}/{n_reg} combos código/operador com reconhecimento DGEG.</li>
-<li><b>CEMEs:</b> {pt(n_brands)} códigos de marca na rede vs {pt(n_dgeg_ceme)} registados DGEG; {n_both} códigos são simultaneamente OPC e CEME (espaço de código partilhado).</li>
+<li><b>Registo OPC limpo:</b> os {n_codes_matched} códigos ativos correspondem a uma entidade (DGEG); {n_reg_matched}/{n_reg} combinações código/operador com reconhecimento DGEG.</li>
+<li><b>CEMEs:</b> {pt(n_brands)} códigos de marca na rede vs {pt(n_dgeg_ceme)} registados na DGEG; {n_both} códigos são simultaneamente OPC e CEME (espaço de código partilhado).</li>
 {f'<li><b>Validação cruzada:</b> potência NAP vs MOBI.E concorda em {p1(ratio(n_pow_checked - n_pow_div, n_pow_checked))}% dos pontos (só {n_pow_div} divergem &gt;30%) — boa notícia para a fiabilidade geral.</li>' if n_pow_checked else ''}
-<li><b>Tesla (novidade no NAP):</b> {n_tesla_sites} sites / {n_tesla_pts} pontos Supercharger (CCS Combo2, até {tesla_max_kw if tesla_max_kw is not None else '?'} kW), com estado dinâmico mas ainda sem tarifário OPC na MOBI.E.</li>
-<li><b>Cross-check OSM (comunidade):</b> o dump Overpass do autor do mapa "Postos de Carregamento v2.1" cobre {pt(n_osm_cov)} sites NAP (~{p0(ratio(n_osm_cov, n_sites))}%); {n_osm_adhoc if n_osm_adhoc is not None else 0} têm pagamento ad-hoc por cartão no OSM não refletido no `auth_methods` do NAP.</li>
+<li><b>Tesla (novidade no NAP):</b> {n_tesla_sites} locais / {n_tesla_pts} pontos Supercharger (CCS Combo2, até {tesla_max_kw if tesla_max_kw is not None else '?'} kW), com estado dinâmico mas ainda sem tarifário OPC na MOBI.E.</li>
+<li><b>Cruzamento com o OSM (comunidade):</b> o dump Overpass do autor do mapa "Postos de Carregamento v2.1" cobre {pt(n_osm_cov)} locais do NAP (~{p0(ratio(n_osm_cov, n_sites))}%); {n_osm_adhoc if n_osm_adhoc is not None else 0} têm pagamento ad-hoc por cartão no OSM não refletido no <code>auth_methods</code> do NAP.</li>
 </ul>"""
 
 # Locais que o NAP publica sem <operator>; os deduzidos pelo código no EVSE
@@ -835,7 +839,7 @@ _hrows = ''.join(
     f'<td>{h["npts"]}</td><td>{_kw(h["total_kw"])}</td><td>{_kw(h["max_kw"])}</td></tr>'
     for h in _hubs)
 HUBS_HTML = f"""<div class="meta">{len(_st)} postos acima de {HUB_MIN_KW} kW (top {HUB_TOP} por potência total = soma dos máximos de cada ponto; não é potência simultânea).</div>
-<table><tr><th class="l">Site</th><th class="l">Nome</th><th class="l">Cidade</th><th class="l">Operador</th><th>pontos</th><th>kW total</th><th>kW máx/ponto</th></tr>
+<table><tr><th class="l">Local</th><th class="l">Nome</th><th class="l">Cidade</th><th class="l">Operador</th><th>pontos</th><th>kW total</th><th>kW máx/ponto</th></tr>
 {_hrows}</table>
 """ if _hubs else ''
 

@@ -4,7 +4,7 @@ Análise de dados da rede de carregamento de veículos elétricos em Portugal, a
 
 - Extrair e cruzar dados de várias fontes (NAP MOBI.E, tarifário OPC, registos DGEG, OSM/umap)
 - Construir um **site estático** (`site/`) para procurar postos e explorar a rede
-- Produzir uma **lista de factos interessantes** e uma **lista de erros reportáveis** aos donos dos dados
+- Produzir uma **lista de factos interessantes** e uma **lista de erros a reportar** aos donos dos dados
 
 ## Fontes de dados
 
@@ -21,15 +21,15 @@ Análise de dados da rede de carregamento de veículos elétricos em Portugal, a
 
 **Demo online:** <https://postos.ocarroeletrico.com/> (domínio próprio via CNAME; publicado por `.github/workflows/pages.yml`; dados da rede regenerados de 6 em 6 horas por `.github/workflows/refresh.yml`, últimas 24 h e histórico por posto de hora a hora em `hourly.yml`, e relatório semanal às segundas, 06:00 UTC).
 
-- **`site/`** — site estático de sete páginas principais (`index.html`, `confirmar.html`, `rede.html`, `explorar.html`, `operadores.html`, `estados.html`, `grupo.html`), mais páginas auxiliares (`privacidade.html`, `404.html`) e share pages (`/posto-*.html`, `/local-*.html` geradas no deploy), sem libs externas (exceto o mapa detalhado sob pedido), com os dados em `site/data/*.json` (pré-visualização local: `python3 -m http.server --directory site`; `file://` não funciona porque as páginas pedem o JSON). **Bilingue PT/EN**: mostra português a browsers em português e inglês aos restantes (botão PT|EN no canto superior direito grava a escolha; `?lang=pt|en` força uma língua); tema automático/claro/escuro e opções de visão (daltonismo, alto contraste) na engrenagem «Definições». Nos telemóveis, Procurar, Confirmar, Rede, Explorar e Operadores estão numa barra de separadores em baixo.
+- **`site/`** — site estático de sete páginas principais (`index.html`, `confirmar.html`, `rede.html`, `explorar.html`, `operadores.html`, `estados.html`, `grupo.html`), mais páginas auxiliares (`privacidade.html`, `404.html`) e páginas de partilha (`/posto-*.html`, `/local-*.html` geradas no deploy), sem bibliotecas externas (exceto o mapa detalhado, a pedido), com os dados em `site/data/*.json` (pré-visualização local: `python3 -m http.server --directory site`; `file://` não funciona porque as páginas pedem o JSON). **Bilingue PT/EN**: mostra português a browsers em português e inglês aos restantes (botão PT|EN no canto superior direito grava a escolha; `?lang=pt|en` força uma língua); tema automático/claro/escuro e opções de visão (daltonismo, alto contraste) na engrenagem «Definições». Nos telemóveis, Procurar, Confirmar, Rede, Explorar e Operadores estão numa barra de separadores em baixo.
 - **Procurar** (`index.html`): para quem carrega. Pesquisa por localidade, operador ou código, «Perto de mim» (geolocalização só no dispositivo), filtros rápidos, cartão por local com uma marca de estado por tomada, detalhe com tomadas, tarifas do operador, pagamento e ligações «Como chegar» (Google Maps, OpenStreetMap), e um mapa em canvas.
 - **Por confirmar** (`confirmar.html`): o que alguém pode ir ver no local, mapa primeiro: postos com dúvidas no OpenStreetMap (`fixme`) e possíveis postos novos do mapa «Caça aos Postos de Carregamento» de Alexandre Moleiro, com autorização dele. Cada cartão liga à página do posto no olh'o'posto, para comentários e fotos; quando o olh'o'posto ainda não tem página para ele (`oop` em falta), o cartão oferece só o envio da primeira foto, que a cria.
 - **Rede** (`rede.html`): estatísticas da comunidade (KPIs, novidades, gráficos de barras como tabelas, histórico, hubs, factos).
 - **Explorar** (`explorar.html`): filtros cruzados sobre todas as tomadas (operador, concelho, potência, ficha, região, preço, pagamento, estado), com estado ao vivo, mapa, taxas e evolução no tempo (do AmpereArchive).
-- **Operadores** (`operadores.html`): para os OPC. Relatório semanal de anomalias por operador (de `Agents-outputs/anomalias-results.md`), entradas e saídas de OPC e erros reportáveis.
+- **Operadores** (`operadores.html`): para os OPC. Relatório semanal de anomalias por operador (de `Agents-outputs/anomalias-results.md`), entradas e saídas de OPC e erros a reportar.
 - **O grupo** (`grupo.html`): os outros sites do grupo O Carro Elétrico, cada um com a sua mascote, a descrição e as ligações para o site e para o GitHub.
 - **`facts.md`** — factos interessantes da rede.
-- **`errors.md`** — erros reportáveis aos donos dos dados (inclui dúvidas da comunidade OSM/umap e divergências de operador/pagamento).
+- **`errors.md`** — erros a reportar aos donos dos dados (inclui dúvidas da comunidade OSM/umap e divergências de operador/pagamento).
 - **Dados para máquinas** — o modelo da rede, as últimas 24 h e o histórico por posto em JSON público; o guia de consumo está em [`docs/data-consumers.md`](docs/data-consumers.md).
 
 ## Como correr
@@ -44,7 +44,7 @@ venv/bin/pip install pandas lxml
 Pipeline (por ordem de dependência):
 
 ```bash
-bash scripts/fetch_data.sh           # baixa dados frescos das origens oficiais
+bash scripts/fetch_data.sh           # descarrega dados atualizados das fontes oficiais
 venv/bin/python scripts/nap_etl.py   # XML NAP -> CSVs estático/dinâmico
 venv/bin/python scripts/check_quality.py   # validação de qualidade
 venv/bin/python scripts/summary.py         # resumo numérico
@@ -57,7 +57,7 @@ venv/bin/python scripts/osm_umap.py          # cruza NAP com OSM/umap (comunidad
 venv/bin/python scripts/make_pt_outline.py   # gera assets/pt_outline.json (mapa)
 venv/bin/python scripts/tracker_sync.py  # tracker PCVE -> registo OPC + erros rotulados
 venv/bin/python scripts/tracker_checks.py # tracker + NAP -> errors.md item 13
-venv/bin/python scripts/ohmigo_dataset.py data data/ohmigo_chargers.json  # o modelo da rede (lêem-no o site e o ohmigo)
+venv/bin/python scripts/ohmigo_dataset.py data data/ohmigo_chargers.json  # o modelo da rede (leem-no o site e o ohmigo)
 bash scripts/fetch_charger_models.sh       # catálogo de modelos de carregadores (Google Doc público do Alexandre Moleiro)
 venv/bin/python scripts/hardware_checks.py # tensão DC do NAP vs equipamento instalado -> errors.md item 14
 venv/bin/python scripts/build_dashboard.py # gera site/, facts.md, errors.md
@@ -68,14 +68,14 @@ O `build_dashboard.py` lê todos os CSVs intermédios, grava os dados em `site/d
 
 ## Agentes automáticos
 
-As system prompts vivem em `Agents/` (uma por ficheiro `.md`) e os relatórios que produzem em `Agents-outputs/`. Detalhe em `Agents/AGENTS.md`.
+Os system prompts vivem em `Agents/` (um por ficheiro `.md`) e os relatórios que produzem em `Agents-outputs/`. Detalhe em `Agents/AGENTS.md`.
 
 Para correr o agente de anomalias (dados estáticos NAP → relatório por OPC), colar isto numa nova sessão do OpenCode com cwd na raiz do repo:
 
 ```text
-Segue estritamente a system prompt em Agents/anomalias.md e executa-a
+Segue estritamente o system prompt em Agents/anomalias.md e executa-o
 sobre os dados atuais. Escreve o relatório em
-Agents-outputs/anomalias-results.md no formato exato definido na prompt.
+Agents-outputs/anomalias-results.md no formato exato definido no prompt.
 ```
 
 Após adicionar ou editar um agente, validar o eval:
@@ -96,7 +96,7 @@ python3 scripts/check_agents.py
 | `scripts/dgeg_crossref.py` | Resolução de códigos OPC para entidades (fuzzy match) |
 | `scripts/nap_static_checks.py` | Regras só sobre o NAP estático -> `errors.md` item 8 (tensões placeholder, em falta ou impossíveis, falso trifásico) |
 | `scripts/hardware_checks.py` | Tensão DC do NAP vs equipamento instalado (tomada no OSM + modelo no catálogo da comunidade) -> `errors.md` item 14 |
-| `scripts/concelho_check.py` | Verificação de coordenadas vs limites concelho (CAOP) |
+| `scripts/concelho_check.py` | Verificação de coordenadas vs limites de concelho (CAOP) |
 | `scripts/osm_umap.py` | Cross-check com OSM/umap da comunidade (operadores, pagamento, dúvidas) |
 | `scripts/fetch_tracker.sh` | Descarrega o tracker de erros PCVE (sem credenciais na CI; URL em segredo) |
 | `scripts/tracker_sync.py` | Tracker xlsx -> registo OPC autoritativo + conjunto de erros rotulado |
@@ -118,17 +118,17 @@ python3 scripts/check_agents.py
 
 ## Dados intermédios (CSV)
 
-Tudo o que é descarregado ou derivado vive em `data/`, que é gitignored sem excepções. A raiz do repo fica só com código, docs e deliverables.
+Tudo o que é descarregado ou derivado vive em `data/`, que é gitignored sem exceções. A raiz do repo fica só com código, documentação e entregáveis.
 
 `sites`, `points`, `status`, `pricing` (saída NAP), `nap_opc_points` (NAP +tarifas), `nap_opc_registry` (código OPC→entidade), `mobie_tarifas`, `dgeg_*`.
 
-Do tracker de erros PCVE: `opc_registry_authority` (PartyId/PartyCode/nome, 99 CPO), `tracker_errors` (3153 defeitos rotulados) e `tracker_meta` (data+sha256). São sempre re-extraídos do xls de origem em cada corrida e **nunca versionados** — são dados de terceiros, sem licença de reutilização. Se o tracker não for buscado, o item 13 de `errors.md` simplesmente não é escrito. Ver `THIRD-PARTY-NOTICES.md`.
+Do tracker de erros PCVE: `opc_registry_authority` (PartyId/PartyCode/nome, 99 CPO), `tracker_errors` (3153 defeitos rotulados) e `tracker_meta` (data+sha256). São sempre re-extraídos do xlsx de origem em cada corrida e **nunca versionados** — são dados de terceiros, sem licença de reutilização. Se não for possível obter o tracker, o item 13 de `errors.md` simplesmente não é escrito. Ver `THIRD-PARTY-NOTICES.md`.
 
 O catálogo de modelos de carregadores (`data/charger_models.txt`, um Google Doc da comunidade) segue a mesma regra: descarregado em cada corrida, nunca versionado. Sem ele, o item 14 sai só com a tensão das tomadas no OSM.
 
 ## Notas de engenharia / armadilhas
 
-- A junção NAP↔MOBI.E usa `site_external_id` (= id MOBI.E) + o último segmento do `point_id` (tomada, normalizada a int). **Não** usar `point_external_id` cru: o formato `PT*op*[E]*reg*num*tom` é inconsistente (prefixo `E` colado, nº de segmentos variável).
+- A junção NAP↔MOBI.E usa `site_external_id` (= id MOBI.E) + o último segmento do `point_id` (tomada, normalizada como inteiro). **Não** usar `point_external_id` cru: o formato `PT*op*[E]*reg*num*tom` é inconsistente (prefixo `E` colado, nº de segmentos variável).
 - `brands_accepted` no NAP é a lista global de CEME por ponto, **não** um discriminador de operador.
 - `facilityLocation` vive no namespace `locationReferencing`, não em `locationExtension`.
 - Os CSVs estáticos são lidos com `dtype=str` para não perder zeros à esquerda.
@@ -142,7 +142,7 @@ Código próprio (`scripts/`, template, docs, análise): `PolyForm-Noncommercial
 - Uso não-comercial (particulares, hobby, investigação, ensino, entidades públicas/sem fins lucrativos): livre para usar, modificar e partilhar o código e o dashboard/site, com referência a <https://postos.ocarroeletrico.com/>.
 - Uso comercial: requer licença comercial separada, caso a caso. Contacto: [info@ocarroeletrico.com](mailto:info@ocarroeletrico.com) · [Messenger](https://m.me/OCarroEletricoDotCom).
 
-**Dados e schemas de terceiros não estão cobertos pela PolyForm** — ver `THIRD-PARTY-NOTICES.md`: NAP/MOBI.E (uso livre com menção de fonte, sem fins lucrativos; tarifário © MOBI.E), listas DGEG (idem), contorno CAOP © DGT (CC-BY 4.0), dados OSM © OpenStreetMap contributors (ODbL 1.0, share-alike) + mapas comunidade v2.1/Caça aos Postos, esquemas DATEX II © CEN. O `site/` é obra coletiva: o nosso código é PolyForm, os dados publicados mantêm as licenças originais (atribuição no footer + mapa).
+**Dados e schemas de terceiros não estão cobertos pela PolyForm** — ver `THIRD-PARTY-NOTICES.md`: NAP/MOBI.E (uso livre com menção de fonte, sem fins lucrativos; tarifário © MOBI.E), listas DGEG (idem), contorno CAOP © DGT (CC-BY 4.0), dados OSM © OpenStreetMap contributors (ODbL 1.0, share-alike) + mapas comunidade v2.1/Caça aos Postos, esquemas DATEX II © CEN. O `site/` é obra coletiva: o nosso código é PolyForm, os dados publicados mantêm as licenças originais (atribuição no rodapé e no mapa).
 
 ### O nome e a imagem ficam de fora
 

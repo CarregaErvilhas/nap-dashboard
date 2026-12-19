@@ -223,7 +223,7 @@
     return v;
   }
   function tag() { return el('span', { class: 'tag slow' }, icon(14), t('slowTag')); }
-  // Under the card's power: why its kW are not what they look.
+  // Under the card's power: why its kW are not what they seem.
   function small(st) { return !st ? null : st.how === 'share' ? t('slowBy2') : st.how === 'wait' && st.ccs === 1 ? t('slowOne') : null; }
 
   // ---- the box

@@ -3,10 +3,10 @@
 ## Junção NAP ↔ MOBI.E
 
 - **Chave da junção**: `site_external_id` (= `ID` do MOBI.E) + último segmento de `point_id` (a tomada, **normalizada como inteiro**: sem zeros à esquerda). Isto faz correspondência em 18 923 / 20 521 pontos (92,2%).
-- **NÃO juncionar por `point_external_id`.** O formato `PT*op*[E]*reg*num*tom` é pouco fiável: a parte da região tem por vezes o prefixo `E` colado (`ELSB` contra `LSB` do MOBI.E) e o número de segmentos varia (3–7). Analisar diretamente o `site_external_id`.
+- **NÃO fazer a junção por `point_external_id`.** O formato `PT*op*[E]*reg*num*tom` é pouco fiável: a parte da região tem por vezes o prefixo `E` colado (`ELSB` contra `LSB` do MOBI.E) e o número de segmentos varia (3–7). Analisar diretamente o `site_external_id`.
 - Os ids de tomada (EVSE) do MOBI.Data aparecem em vários formatos (`ABF-00011-01`, `PT-EDP-EABF-00008-1`, `ALM-90003-1`, só números): várias centenas são só números (`97`, `98`). O `UID_TOMADA` do `data/mobie_tarifas.csv` é reconstruído pelo `mobie_tariffs.py` como `<ID>-<tomada>-1`, exceto nos operadores que publicam só números (FCT, EPK, VIA, ACC, HGP: ver `tomada()` em `scripts/opc_tariffs.py`), que mantêm o id curto para o recurso por local; `opc_tariffs.py` (o join que o modelo da rede e o `mobie_join.py` partilham) pega no penúltimo segmento e normaliza como inteiro. Um id só de números entra como tomada e, se não casar, vale a tarifa do local quando todas as tomadas dele têm a mesma.
 - A tarifa tem várias linhas por (posto, tomada), e uma componente pode ter escalões (`€ 0 /min` + `€ 0.18 /min após 30 min`). O modelo da rede guarda todos; para as estatísticas, o `mobie_join.py` fica com a `REGULAR` quando exista (senão qualquer uma) e com o primeiro valor de cada componente.
-- As tarifas OPC do MOBI.E são a **taxa de utilização do posto, não o preço da energia**: `ENERGY` (€/kWh) é a componente de utilização indexada à energia — a energia em si é faturada pela CEME de quem carrega. Só os OPC ad-hoc ou fora do MOBI.E cobram o preço final completo. Nunca rotular `ENERGY` como "preço da energia" em texto de interface.
+- As tarifas OPC do MOBI.E são a **taxa de utilização do posto, não o preço da energia**: `ENERGY` (€/kWh) é a componente de utilização indexada à energia — a energia em si é faturada pelo CEME de quem carrega. Só os OPC ad-hoc ou fora do MOBI.E cobram o preço final completo. Nunca rotular `ENERGY` como "preço da energia" em texto de interface.
 
 - **Todos os preços do NAP são sem IVA**, também fora da MOBI.E (confirmado com o NAP), e os do ficheiro de tarifas da MOBI.E também (`AD_HOC_PAYMENT` incluído). O IVA depende da região (mais baixo na Madeira e nos Açores); quem o soma é o ohmigo.
 - `min_fee = 0` é comum e não é uma anomalia de preço.
@@ -49,7 +49,7 @@
 
 ## Tracker de erros PCVE (`pt-pcve-errors.xlsx`)
 
-- É um ficheiro **xlsx (Office) alojado no Google Drive, não uma Google Sheet nativa**: tanto a API Sheets como o `/spreadsheets/…/export?format=xlsx` falham com `400 failedPrecondition: must not be an Office file`. O `TRACKER_URL` usa o endpoint de export do Drive (`…export=download…`), que passa o bloqueio às runners do GitHub Actions.
+- É um ficheiro **xlsx (Office) alojado no Google Drive, não uma Google Sheet nativa**: tanto a API Sheets como o `/spreadsheets/…/export?format=xlsx` falham com `400 failedPrecondition: must not be an Office file`. O `TRACKER_URL` usa o endpoint de export do Drive (`…export=download…`), que passa o bloqueio aos runners do GitHub Actions.
 - `Error List`: cabeçalho na **linha 15**, dados a partir da **linha 16**, colunas **B..K**. A coluna B (`CPO`) é um `VLOOKUP` à aba `CPO`, por isso uma reescrita com openpyxl mantém a fórmula mas perde o valor em cache — o Excel/Sheets recalcula.
 - As abas `Error Stats` e `Error details` são tabelas dinâmicas **sem valores em cache**: leem-se como vazias até serem atualizadas no Excel/Sheets.
 - O vocabulário declarado de tipos de erro tem 11 entradas mas só 10 são usadas — `AFIR compliant` não tem linhas. Algumas linhas `DOUBT` não têm `Error type` (o texto foi parar a `Notes`), pelo que qualquer filtro sobre essa coluna as descarta em silêncio.

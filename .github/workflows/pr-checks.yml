@@ -4,7 +4,7 @@
 # `osm_umap.py` traz um dump Overpass — bater nos servidores oficiais a cada PR
 # não é aceitável. O que fica é o que apanha a classe de erro que rebenta em
 # runtime muito depois do merge: um caminho de dados no sítio errado, um typo
-# num path de workflow, um typo num script, uma excepção do .gitignore perdida.
+# num path de workflow, um typo num script, uma exceção do .gitignore perdida.
 #
 # Inclui também a validação do site/ commitado (o que o pages.yml publica sem
 # validação nenhuma): lista fechada de ficheiros, JSON, CSP e scripts das

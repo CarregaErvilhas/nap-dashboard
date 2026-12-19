@@ -32,7 +32,7 @@ TXT = {
                '→ a carregar', '→ outro', 'censurados'],
         'h3': '3. Ocupação por hora local (ocupada / disponível + ocupada; ocupada = a carregar ou em uso pela outra tomada)',
         'n3': ('Dia da semana × hora local de cada local (Lisboa, Açores, Madeira). Cada célula tem só {md} dia(s) por trás: '
-               'é preciso 2–3 semanas para ler padrões.'),
+               'são precisas 2 a 3 semanas para ler padrões.'),
         'days': ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'],
         'cur': {'DC': 'DC', 'AC': 'AC'},
         'h4': '4. Telemetria suspeita',

@@ -19,7 +19,7 @@ Quatro verificações:
      `data/opc_registry_authority.csv` e `data/tracker_meta.json` são sempre
      re-extraídos do xlsx de origem e nunca versionados: republicar a lista de
      erros de outrem não é coisa que este repo possa fazer. O check apanha
-     alguém a reintroduzir o ficheiro no índice ou a excepção no `.gitignore`.
+     alguém a reintroduzir o ficheiro no índice ou a exceção no `.gitignore`.
 
 Porquê não correr o pipeline todo no PR: `fetch_data.sh` são ~230 MB e o
 `osm_umap.py` traz um dump Overpass. Bater nos servidores oficiais a cada PR
@@ -35,7 +35,7 @@ import subprocess
 import sys
 
 # Ficheiros de dados que o pipeline descarrega ou deriva. Todos têm de estar em
-# data/ — a lista é a fonte de verdade; ao mover/renomear um, actualizar aqui.
+# data/ — a lista é a fonte de verdade; ao mover/renomear um, atualizar aqui.
 DATA_FILES = [
     # fontes
     'evChargingInfra_latest.xml', 'evActualStatus_latest.xml',
@@ -145,7 +145,7 @@ for wf in ('refresh.yml', 'agents.yml', 'pr-checks.yml', 'pages.yml', 'hourly.ym
 
 # --- D. dados de terceiros que vêm sempre da origem, nunca versionados -------
 # Testamos o índice com `git ls-files`, não `git check-ignore`: este último
-# reporta ficheiros JÁ versionados como "não ignorados", que é exactamente o
+# reporta ficheiros JÁ versionados como "não ignorados", que é exatamente o
 # caso proibido aqui.
 tracked = set(tracked_paths())
 for name, source in sorted(NOT_VERSIONED.items()):
@@ -154,7 +154,7 @@ for name, source in sorted(NOT_VERSIONED.items()):
         fail('D', f'{p} está versionado — é de terceiros e tem de vir '
                   f'sempre da origem ({source}), nunca copiado para o git')
     if f'!{p}' in GITIGNORE:
-        fail('D', f'.gitignore tem `!{p}` — essa excepção volta a pôr no git '
+        fail('D', f'.gitignore tem `!{p}` — essa exceção volta a pôr no git '
                   f'dados derivados de terceiros')
 
 # --- relatório --------------------------------------------------------------
