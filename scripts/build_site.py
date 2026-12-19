@@ -241,12 +241,12 @@ def structured_data(page, title, desc, canon):
             {'@type': 'ListItem', 'position': 1, 'name': 'Postos PT', 'item': SITE_URL + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': title, 'item': canon}]})
     if page == 'volta.html':
-        graph.append({'@type': 'WebApplication', 'name': 'Planear uma volta', 'alternateName': 'Plan a trip',
+        graph.append({'@type': 'WebApplication', 'name': 'Caça aos Postos', 'alternateName': 'Charger hunt',
                       'description': desc, 'url': canon, 'inLanguage': ['pt-PT', 'en'], 'publisher': org,
                       'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'isAccessibleForFree': True,
                       'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'},
                       'keywords': 'jogo ao ar livre, geocaching, caça ao tesouro, peddy-paper, passeio a pé, '
-                                  'carros elétricos, outdoor game, photo hunt, scavenger hunt'})
+                                  'carros elétricos, outdoor game, photo hunt, scavenger hunt, #caçaaospostos'})
     if page in ('rede.html', 'operadores.html'):
         graph.append({'@type': 'Dataset', 'name': title, 'description': desc, 'url': canon,
                       'inLanguage': ['pt-PT', 'en'], 'creator': org,
