@@ -65,7 +65,7 @@
     rd_dup_connector: 'Chave (site_id, point_id, connector_type) repetida.',
     rt_dc_800v_class: 'Classe de tensão DC errada para carros de 800 V',
     rd_dc_800v_class: 'NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V.',
-    rt_dc_placeholder_v: 'Tensão de reserva (750 V / 600 V) em conector DC',
+    rt_dc_placeholder_v: 'Tensão predefinida (750 V / 600 V) em conector DC',
     rd_dc_placeholder_v: 'Conector DC com 750 V ou 600 V (valor legado CHAdeMO).',
     rt_outside_pt: 'Coordenadas fora dos limites de Portugal',
     rd_outside_pt: 'Latitude/longitude fora dos retângulos do Continente, dos Açores e da Madeira.',

@@ -140,7 +140,7 @@ RULES = [
      'title': 'Classe de tensão DC errada para carros de 800 V',
      'rule': 'NAP e equipamento instalado (OSM/catálogo) em lados opostos de 500 V'},
     {'code': 'dc_placeholder_v', 'sev': 'ALTO', 'kind': 'sus', 'unit': 'conn', 'src': 'nap',
-     'title': 'Tensão de reserva (750 V / 600 V) em conector DC',
+     'title': 'Tensão predefinida (750 V / 600 V) em conector DC',
      'rule': 'Conector DC com `voltage` 750 V ou 600 V (valor legado CHAdeMO)'},
     {'code': 'outside_pt', 'sev': 'ALTO', 'kind': 'sus', 'unit': 'site', 'src': 'caop',
      'title': 'Coordenadas fora dos limites de Portugal',

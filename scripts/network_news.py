@@ -332,7 +332,7 @@ def main():
         bullets.append(f'- **Cidade em alta:** {_md_esc(cities[0])} com {pt_int(cities[1])} {_pl(cities[1], "estreia", "estreias")}.')
     ds, dp = len(cur_sites) - p_tot.get('sites', 0), len(per_point_max) - p_tot.get('points', 0)
     if ds or dp:
-        bullets.append(f'- **Balanço:** {"+" if ds >= 0 else ""}{pt_int(ds)} {_pl(abs(ds), "local", "locais")} ({pt_pct(abs(ds), p_tot.get("sites", 0))}%), '
+        bullets.append(f'- **Balanço:** {"+" if ds >= 0 else ""}{pt_int(ds)} {_pl(abs(ds), "local", "locais")} ({pt_pct(ds, p_tot.get("sites", 0))}%), '
                        f'{"+" if dp >= 0 else ""}{pt_int(dp)} {_pl(abs(dp), "ponto", "pontos")} face à semana anterior.')
     if not bullets:
         bullets.append('- **Semana calma:** sem estreias, saídas, movimentos de OPCs ou recordes.')
