@@ -356,6 +356,15 @@ def main():
     return 0
 
 
+def osm_address(tags):
+    """Best street/place address from OSM addr:* tags, or empty string."""
+    street = str(tags.get('addr:street') or tags.get('addr:place') or '').strip()
+    num = str(tags.get('addr:housenumber') or '').strip()
+    if street:
+        return f'{street}, {num}' if num else street
+    return str(tags.get('addr:suburb') or '').strip()
+
+
 def to_rows(units, sites, stall_codes=False):
     """The CSV rows of `units`, minus those with a code the NAP already has, and
     how many were dropped for it. `stall_codes`: also read the codes on the
@@ -393,10 +402,10 @@ def to_rows(units, sites, stall_codes=False):
         kw = max(kw_of(x) for x in tags)
         conns = set().union(*(conns_of(x) for x in tags))
         op = t.get('operator') or t.get('brand') or t.get('network') or ''
-        if not name or '?' in name:
+        if not name or '?' in name or CODE_RE.match(name.strip()) or name.strip() in codes:
             name = ''
         rows.append({
-            'ext': f"OSM-{s['type'][0]}{s['id']}", 'name': name, 'op': op,
+            'ext': f"OSM-{s['type'][0]}{s['id']}", 'name': name, 'addr': osm_address(t), 'op': op,
             'city': scity[near] if d[near] <= 3000 else '',
             'region': region(s['lon'], s['lat']), 'lat': round(s['lat'], 6), 'lon': round(s['lon'], 6),
             'lc': u['st'], 'npts': u['npts'], 'kw': kw, 'conns': '|'.join(sorted(conns)),

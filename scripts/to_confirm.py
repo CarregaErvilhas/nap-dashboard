@@ -32,7 +32,7 @@ import sys
 from collections import Counter, defaultdict
 from datetime import date
 
-from osm_planned import codes_of
+from osm_planned import CODE_RE, codes_of, osm_address
 
 MODEL = 'data/ohmigo_chargers.json'
 DUMP = 'data/umap_cache/todos.json'
@@ -291,8 +291,11 @@ def osm_rows(model, els):
         tasks, raw = asks(g['els'])
         # A code the NAP has is here only when its site is too far: a wrong `ref` (MATCH_M).
         codes = [c for c in codes_of(*(x['tags'].get(k) for x in g['els'] for k in ('ref', 'name'))) if c not in by_code]
+        raw_name = (e['tags'].get('name') or '').strip() or None
+        if raw_name and (CODE_RE.match(raw_name) or raw_name in codes):
+            raw_name = None
         row = {'id': f"OSM-{key[0]}{key.split('/')[1]}", 'el': key, 'life': state,
-               'name': e['tags'].get('name') or e['tags'].get('ref'), 'op': g['op'], 'city': n_site['city'] if d <= CITY_M else None,
+               'name': raw_name, 'address': osm_address(e['tags']) or None, 'op': g['op'], 'city': n_site['city'] if d <= CITY_M else None,
                'lat': e['ll'][0], 'lon': e['ll'][1], 'n': len(g['els']), 'kw': kw_of(g['els']), 'conns': [], 'codes': codes,
                'tasks': tasks, 'raw': raw, 'ts': last(g['els']), 'oop': next((open_on_osm[k] for k in (key, *g['keys']) if k in open_on_osm), None)}
         if here:
@@ -300,7 +303,7 @@ def osm_rows(model, els):
             row.update(city=here[0]['city'], oop=here[0]['id'])
             if len(here) > 1:   # one trip, but each has its own page there: the visitor says which
                 row['sites'] = [{'id': s['id'], 'code': s.get('code') or s['id']} for s in here]
-            if row['name'] in row['codes']:   # the code is shown anyway
+            if row.get('name') in row.get('codes', []):   # the code is shown anyway
                 row['name'] = here[0].get('address')
         rows.append(row)
     return rows
@@ -396,7 +399,7 @@ def to_confirm(rows, known=None):
         r['oop'] = page_id(r)
         out.append({
             'id': page_id(r), **({'osm': {'element': r['el']}} if r.get('el') else {}), 'lifecycle': 'unconfirmed',
-            'codes': r.get('codes', []), 'name': r.get('name') or r.get('lead', {}).get('place'), 'operator': r.get('op'),
+            'codes': r.get('codes', []), 'name': r.get('name') or r.get('lead', {}).get('place'), 'address': r.get('address'), 'operator': r.get('op'),
             'city': r.get('city'), 'region': REGIONS[r['region']], 'lat': r['lat'], 'lon': r['lon'],
             'npts': r.get('n'), 'kw': r.get('kw'), 'connectors': r.get('conns', []), 'notes': r['raw'],
             # A site being built on OSM within NEAR_M: maybe this one.

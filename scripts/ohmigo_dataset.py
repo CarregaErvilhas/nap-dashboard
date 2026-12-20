@@ -522,7 +522,7 @@ def planned_sites(path):
         out.append({
             'id': r.ext, 'osm': osm, 'lifecycle': r.lc,
             'codes': [c for c in r.codes.split('|') if c],
-            'name': r.name or None, 'operator': r.op or None, 'city': r.city or None,
+            'name': r.name or None, 'address': getattr(r, 'addr', '') or None, 'operator': r.op or None, 'city': r.city or None,
             'region': region(lat, lon), 'lat': lat, 'lon': lon,
             'npts': int(r.npts), 'kw': kw if kw else None,
             'connectors': [c for c in r.conns.split('|') if c],

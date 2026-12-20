@@ -167,6 +167,14 @@ class Rows(unittest.TestCase):
         got, = self.build(sites, dump, [self.PLANNED], [f])   # the site being built is not a row, but the lead knows it
         self.assertEqual((got['id'], got['by'], got['byM'], got['raw']), ('UMAP-ab', 'way/9', 11, ['Possível novo posto']))
 
+    def test_osm_address_is_kept_and_bare_code_is_not_used_as_name(self):
+        rows = self.build([site('A', 40, -8)], [
+            node(1, 40.1, -8, amenity='charging_station', name='AGD-00002', operator='EVCE',
+                 addr__street='Rua da República', addr__housenumber='5', fixme='Verificar se ainda existe')])
+        self.assertIsNone(rows[0].get('name'))
+        self.assertEqual(rows[0].get('address'), 'Rua da República, 5')
+        self.assertEqual(rows[0].get('codes'), ['AGD-00002'])
+
 
 class Feed(unittest.TestCase):
     def test_what_olhoposto_has_no_page_for(self):
