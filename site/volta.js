@@ -20,8 +20,14 @@ export const LEAD_CREDIT = {
 };
 
 // A question this close to a place without a photo is asked there: the same
-// charger often has one id in each file.
-const SAME_PLACE_KM = 0.06;
+// charger often has one id in each file. Only when no other place is nearly
+// as close: in a hub several stations can sit metres apart.
+const SAME_PLACE_KM = 0.02;
+const SAME_PLACE_NEAR_KM = 0.06;
+// A question that used to be attached to a nearby station under the old
+// 60 m rule, but now keeps its own stop. Shared v1 links name the station:
+// remember the old one so resume() still finds the question.
+const oldStation = new WeakMap();
 // stop: minutes to park or walk up, look and take a photo; ask: to answer.
 const MODES = {
   foot: { detour: 1.3, stop: 3, ask: 2, kmh: () => 4.5 },
@@ -61,17 +67,19 @@ export function missions(sites, confirm) {
   };
   const nearest = (at) => {
     const [y, x] = cell(at.lat, at.lon);
-    let best = null;
-    let d = SAME_PLACE_KM;
+    const near = [];
     for (let i = -1; i <= 1; i++) {
       for (let j = -1; j <= 1; j++) {
         for (const p of grid.get([y + i, x + j].join()) || []) {
           const km = kmBetween(at, p);
-          if (km <= d) { best = p; d = km; }
+          if (km <= SAME_PLACE_NEAR_KM) near.push([km, p]);
         }
       }
     }
-    return best;
+    near.sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1));
+    if (!near.length || near[0][0] > SAME_PLACE_KM) return null;
+    if (near.length > 1 && near[1][0] < near[0][0] * 2) return null;
+    return near[0][1];
   };
   const asked = (confirm && confirm.rows) || [];
   const rows = asked.filter((r) => isPoint(r) && Array.isArray(r.raw));
@@ -82,6 +90,7 @@ export function missions(sites, confirm) {
   const empty = new Set(rows.filter(isEmpty).map((r) => r.oop));
   const list = (sites && sites.sites) || [];
   let read = 0;
+  const sitePlaces = [];
   // The ones with a photo too: a question belongs to the same place before and
   // after its photo, or a shared trip would lose it.
   for (const s of list) {
@@ -90,14 +99,27 @@ export function missions(sites, confirm) {
     if (typeof id !== 'string' || !isPoint({ lat, lon })) continue;
     read++;
     const maybe = state === 'unconfirmed';
-    if (!(maybe && empty.has(id))) put({ id, lat, lon, name: name || null, photo: !photo, maybe, asks: [] });
+    if (!(maybe && empty.has(id))) sitePlaces.push(put({ id, lat, lon, name: name || null, photo: !photo, maybe, asks: [] }));
   }
   if (list.length && !read) throw new TypeError('sites');
+  const oldNearest = (at) => {
+    let best = null;
+    let d = SAME_PLACE_NEAR_KM;
+    for (const p of sitePlaces) {
+      const km = kmBetween(at, p);
+      if (km <= d) { best = p; d = km; }
+    }
+    return best;
+  };
   for (const r of rows) {
     const text = r.raw.filter(Boolean);
     if (!r.oop || !text.length || isEmpty(r)) continue;
-    const place = byId.get(r.oop) || nearest(r)
-      || put({ id: r.oop, lat: r.lat, lon: r.lon, name: null, photo: false, maybe: !!r.lead, asks: [] });
+    let place = byId.get(r.oop) || nearest(r);
+    if (!place) {
+      place = put({ id: r.oop, lat: r.lat, lon: r.lon, name: null, photo: false, maybe: !!r.lead, asks: [] });
+      const old = oldNearest(r);
+      if (old) oldStation.set(place, { id: old.id, lat: old.lat, lon: old.lon, name: old.name, maybe: old.maybe });
+    }
     place.name = place.name || r.name || (r.lead && r.lead.place) || r.city || null;
     place.asks.push({ id: r.oop, text, tasks: r.tasks || [], lead: !!r.lead, osm: r.el || null });
   }
@@ -194,16 +216,63 @@ export function plan(places, { start, mode, minutes, km, stops = LIMITS.stops, s
 }
 
 // A trip from its ids (a shared link, a reload): no start, so the first leg has
-// no length. `gone`: how many need nothing any more, or are unknown.
+// no length and there is no way back. `gone`: how many need nothing any more,
+// or are unknown.
 export function resume(places, { ids, mode }) {
+  if (!Object.hasOwn(MODES, mode)) throw new RangeError('mode');
   const m = MODES[mode];
   const byId = new Map(places.map((p) => [p.id, p]));
-  const found = ids.map((id) => byId.get(id)).filter(Boolean);
+  const legacy = new Map();
+  for (const p of places) {
+    const station = oldStation.get(p);
+    if (!station) continue;
+    const entry = legacy.get(station.id) || { station, places: [] };
+    entry.places.push(p);
+    legacy.set(station.id, entry);
+  }
+  const wanted = new Set(ids);
+  const found = [];
+  const seen = new Set();
+  let gone = 0;
+  for (const id of ids) {
+    if (seen.has(id)) continue;
+    const p = byId.get(id);
+    const old = legacy.get(id);
+    if (p) {
+      seen.add(p.id);
+      const asks = [...p.asks];
+      // Questions named explicitly in the link are their own stops; only
+      // recover the ones an older link lost when it named the station alone.
+      for (const q of old ? old.places : []) {
+        if (wanted.has(q.id) || seen.has(q.id)) continue;
+        seen.add(q.id);
+        for (const a of q.asks) if (!asks.some((x) => x.id === a.id)) asks.push(a);
+      }
+      found.push(asks.length === p.asks.length ? p : { ...p, asks });
+    } else if (old && old.places.some((q) => !wanted.has(q.id))) {
+      // The station is gone: one stop with the station's id keeps the old
+      // link writable (24 stops at most) and still resolves after a reload.
+      seen.add(id);
+      const asks = [];
+      for (const q of old.places) {
+        if (wanted.has(q.id) || seen.has(q.id)) continue;
+        seen.add(q.id);
+        for (const a of q.asks) if (!asks.some((x) => x.id === a.id)) asks.push(a);
+      }
+      const s = old.station;
+      found.push({ id, lat: s.lat, lon: s.lon, name: s.name, photo: false, maybe: !!s.maybe, asks });
+    } else {
+      gone++;
+    }
+  }
   const stops = found.map((p, i) => {
     const legKm = i ? kmBetween(found[i - 1], p) * m.detour : null;
     return { ...p, legKm, legMinutes: i ? (legKm / m.kmh(legKm)) * 60 : null, stopMinutes: m.stop + (p.asks.length ? m.ask : 0) };
   });
-  return { stops, gone: ids.length - found.length };
+  return {
+    stops, gone,
+    km: null, minutes: null, travelMinutes: null, backKm: null, backMinutes: null,
+  };
 }
 
 // 2-opt by time, never longer in km.
@@ -271,7 +340,14 @@ export function sendLinks(p, lang) {
 
 // The trip in a link: the stops and the way of travelling, never the start.
 const ID = /^[A-Za-z0-9_-]{3,64}$/;
-export const encodeTrip = (mode, stops) => `v1=${mode};${stops.map((s) => s.id).join(',')}`;
+export function encodeTrip(mode, stops) {
+  if (!Object.hasOwn(MODES, mode)) throw new RangeError('mode');
+  const ids = stops.map((s) => s?.id);
+  if (!ids.length || ids.length > LIMITS.stops || !ids.every((id) => typeof id === 'string' && ID.test(id))) {
+    throw new RangeError('stops');
+  }
+  return `v1=${mode};${ids.join(',')}`;
+}
 export function decodeTrip(hash) {
   const [, mode, ids] = /^#?v1=(foot|micro|car);([\w,-]+)$/.exec(hash || '') || [];
   const list = [...new Set((ids || '').split(','))].filter((id) => ID.test(id)).slice(0, LIMITS.stops);
