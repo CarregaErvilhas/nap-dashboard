@@ -26,7 +26,7 @@ SRC = 'assets/site'
 PAGES = ('index.html', 'rede.html', 'explorar.html', 'operadores.html', 'grupo.html', 'estados.html', 'confirmar.html', 'volta.html')
 # Copied as they are, from assets/site/ (or from brand/, see source()). privacidade/404/icons
 # live in assets/ and keep their names.
-STATIC = ('app.css', 'boot.js', 'common.js', 'find.js', 'posto.js', 'local.js', 'uso.js', 'energia.js', 'paragens.js', 'rede.js', 'operadores.js', 'estados.js', 'confirmar.js', 'confirmar.css', 'nominatim.js', 'volta-page.js',
+STATIC = ('app.css', 'boot.js', 'common.js', 'find.js', 'posto.js', 'local.js', 'uso.js', 'energia.js', 'paragens.js', 'rede.js', 'operadores.js', 'estados.js', 'confirmar.js', 'confirmar.css', 'volta-redirect.js',
           'explorar.js', 'explorar.css', 'grupo.js', 'grupo.css',
           # "Mapa detalhado" (mapa.mjs, loaded on demand) and the libraries it
           # imports, as published on npm; validate_site.VENDOR pins their sha256.
@@ -240,13 +240,6 @@ def structured_data(page, title, desc, canon):
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Postos PT', 'item': SITE_URL + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': title, 'item': canon}]})
-    if page == 'volta.html':
-        graph.append({'@type': 'WebApplication', 'name': 'Caça aos Postos', 'alternateName': 'Charger hunt',
-                      'description': desc, 'url': canon, 'inLanguage': ['pt-PT', 'en'], 'publisher': org,
-                      'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'isAccessibleForFree': True,
-                      'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'},
-                      'keywords': 'jogo ao ar livre, geocaching, caça ao tesouro, peddy-paper, passeio a pé, '
-                                  'trotinete, bicicleta, carros elétricos, outdoor game, photo hunt, scavenger hunt, #caçaaospostos'})
     if page in ('rede.html', 'operadores.html'):
         graph.append({'@type': 'Dataset', 'name': title, 'description': desc, 'url': canon,
                       'inLanguage': ['pt-PT', 'en'], 'creator': org,

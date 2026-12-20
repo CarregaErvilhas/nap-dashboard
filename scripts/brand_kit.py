@@ -20,8 +20,7 @@ except FileNotFoundError:
 if GROUP.get('schema') != 1:
     raise SystemExit(f'brand/group.json: schema {GROUP.get("schema")}, this build reads 1')
 
-FILES = (('install.js', 'vizinho.js', 'vizinho.css', 'license-bar.js', 'license-bar.css', 'group.json',
-          'volta.js', 'volta-ui.js', 'volta.css')
+FILES = (('install.js', 'vizinho.js', 'vizinho.css', 'license-bar.js', 'license-bar.css', 'group.json')
          + tuple(s['mascot']['file'] for s in GROUP['sites'])
          # The font's licence ships next to the font.
          + ('fonts/nunito-latin.woff2', 'fonts/OFL-Nunito.txt'))

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0d1322" media="(prefers-color-scheme: dark)">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- GitHub Pages não deixa definir cabeçalhos HTTP: a CSP vai em <meta>. Scripts e estilos só deste site; os pedidos a outro domínio são o estado ao vivo do AmpereArchive, os ficheiros horários em proximacentauri.ocarroeletrico.com, o olh'o'posto, só depois de carregar em «Mapa detalhado», o mapa base em maptiles.ocarroeletrico.com (o worker do MapLibre vem deste site) e, no «Caça aos Postos», o Nominatim do OpenStreetMap para uma terra ou morada escrita como ponto de partida.  Sem style inline: o mapa de calor usa classes h0..h100 e o JS só mexe no CSSOM. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://pictures.ocarroeletrico.com https://panoramax.ocarroeletrico.com; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://ohm-age.ocarroeletrico.com https://maptiles.ocarroeletrico.com https://nominatim.openstreetmap.org https://olhaoposto.ocarroeletrico.com https://proximacentauri.ocarroeletrico.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://pictures.ocarroeletrico.com https://panoramax.ocarroeletrico.com; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://ohm-age.ocarroeletrico.com https://maptiles.ocarroeletrico.com https://olhaoposto.ocarroeletrico.com https://proximacentauri.ocarroeletrico.com; base-uri 'none'; form-action 'none'">
 <meta name="nap-live-origin" content="https://ohm-age.ocarroeletrico.com">
 <meta name="nap-data-origin" content="https://proximacentauri.ocarroeletrico.com">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -20,15 +20,17 @@
 <link rel="stylesheet" href="vizinho.css">
 <link rel="stylesheet" href="license-bar.css">
 <script src="boot.js"></script>
-<title>Jogo ao ar livre: caça às fotos dos postos | Postos PT</title>
+<title>Cabo Solto — Caça aos Postos | Postos PT</title>
 <meta name="nap-page" content="volta">
-<meta name="description" content="Gostas de geocaching? Diz de onde sais e quanto tempo tens, e vai à caça das fotos que faltam aos postos de carregamento em Portugal. Grátis, a pé, de trotinete ou bicicleta, ou motorizado.">
-<link rel="canonical" href="https://postos.ocarroeletrico.com/volta.html">
+<meta name="robots" content="noindex">
+<meta name="description" content="O jogo Caça aos Postos mudou-se para o Cabo Solto (cabosolto.ocarroeletrico.com).">
+<meta http-equiv="refresh" content="0;url=https://cabosolto.ocarroeletrico.com/">
+<link rel="canonical" href="https://cabosolto.ocarroeletrico.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Postos PT">
-<meta property="og:title" content="Jogo ao ar livre: caça às fotos dos postos | Postos PT">
-<meta property="og:description" content="Gostas de geocaching? Diz de onde sais e quanto tempo tens, e vai à caça das fotos que faltam aos postos de carregamento em Portugal. Grátis, a pé, de trotinete ou bicicleta, ou motorizado.">
-<meta property="og:url" content="https://postos.ocarroeletrico.com/volta.html">
+<meta property="og:title" content="Cabo Solto — Caça aos Postos | Postos PT">
+<meta property="og:description" content="O jogo Caça aos Postos mudou-se para o Cabo Solto (cabosolto.ocarroeletrico.com).">
+<meta property="og:url" content="https://cabosolto.ocarroeletrico.com/">
 <meta property="og:locale" content="pt_PT">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:image" content="https://postos.ocarroeletrico.com/og.png?v=af59c84c3b">
@@ -37,13 +39,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mapa de Portugal continental com um ponto por posto de carregamento, ao lado do título «Postos de carregamento em Portugal».">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jogo ao ar livre: caça às fotos dos postos | Postos PT">
-<meta name="twitter:description" content="Gostas de geocaching? Diz de onde sais e quanto tempo tens, e vai à caça das fotos que faltam aos postos de carregamento em Portugal. Grátis, a pé, de trotinete ou bicicleta, ou motorizado.">
+<meta name="twitter:title" content="Cabo Solto — Caça aos Postos | Postos PT">
+<meta name="twitter:description" content="O jogo Caça aos Postos mudou-se para o Cabo Solto (cabosolto.ocarroeletrico.com).">
 <meta name="twitter:image" content="https://postos.ocarroeletrico.com/og.png?v=af59c84c3b">
 <meta name="twitter:image:alt" content="Mapa de Portugal continental com um ponto por posto de carregamento, ao lado do título «Postos de carregamento em Portugal».">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Postos PT", "item": "https://postos.ocarroeletrico.com/"}, {"@type": "ListItem", "position": 2, "name": "Jogo ao ar livre: caça às fotos dos postos | Postos PT", "item": "https://postos.ocarroeletrico.com/volta.html"}]}, {"@type": "WebApplication", "name": "Caça aos Postos", "alternateName": "Charger hunt", "description": "Gostas de geocaching? Diz de onde sais e quanto tempo tens, e vai à caça das fotos que faltam aos postos de carregamento em Portugal. Grátis, a pé, de trotinete ou bicicleta, ou motorizado.", "url": "https://postos.ocarroeletrico.com/volta.html", "inLanguage": ["pt-PT", "en"], "publisher": {"@type": "Organization", "name": "O Carro Elétrico", "url": "https://ocarroeletrico.com/"}, "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "keywords": "jogo ao ar livre, geocaching, caça ao tesouro, peddy-paper, passeio a pé, trotinete, bicicleta, carros elétricos, outdoor game, photo hunt, scavenger hunt, #caçaaospostos"}]}</script>
-<link rel="stylesheet" href="volta.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Postos PT", "item": "https://postos.ocarroeletrico.com/"}, {"@type": "ListItem", "position": 2, "name": "Cabo Solto — Caça aos Postos | Postos PT", "item": "https://cabosolto.ocarroeletrico.com/"}]}]}</script>
+<script src="volta-redirect.js"></script>
 </head>
 <body data-vizinho-defer>
 <a class="skip" href="#main"><span data-lang="pt">Saltar para o conteúdo</span><span data-lang="en">Skip to content</span></a>
@@ -98,18 +100,10 @@
 </nav>
 <main id="main" class="wrap">
   <div class="hero compact">
-    <h1 data-i18n="vtH1">Caça aos Postos</h1>
-    <p data-i18n="vtLead">Escolhemos postos perto de ti a que falta uma foto ou uma resposta. Vais, vês e contas.</p>
+    <h1>Cabo Solto — Caça aos Postos</h1>
+    <p><span data-lang="pt">A Caça aos Postos tem agora casa própria no Cabo Solto.</span><span data-lang="en">Caça aos Postos now lives at its own site, Cabo Solto.</span></p>
+    <p><a class="btn primary" href="https://cabosolto.ocarroeletrico.com/"><span data-lang="pt">Abrir Cabo Solto</span><span data-lang="en">Open Cabo Solto</span></a></p>
   </div>
-  <div id="volta"></div>
-  <section class="volta-how" aria-labelledby="howH">
-    <h2 id="howH" data-i18n="vtHowH">Como se joga</h2>
-    <p data-i18n="vtHow1">É um jogo ao ar livre, no espírito do geocaching: em vez de uma caixa escondida, procuras um posto de carregamento que ninguém fotografou ou sobre o qual há uma dúvida. Serve para um passeio a pé, uma volta de trotinete ou bicicleta, um peddy-paper em família ou uma tarde de carro.</p>
-    <p data-i18n="vtHow2">Escolhes o tempo, recebes a volta com as paragens por ordem e abres o caminho na tua app de mapas. No posto, tiras a foto e envia-la no olh'o'posto, com uma conta gratuita do OpenStreetMap. Cada foto aprovada dá pontos no ranking, e cada resposta a uma dúvida também, embora menos.</p>
-    <h2 data-i18n="vtChatH">Jogar com o teu assistente</h2>
-    <p><span data-i18n="vtChat">Preferes jogar a conversar? Junta o ohmigo, grátis para uso pessoal, ao teu assistente de IA (Claude, ChatGPT ou Grok) e pede-lhe uma volta. Ele diz-te a próxima paragem e o que falta lá, uma de cada vez.</span> <a data-i18n="vtChatGo" href="https://ohmigo.ocarroeletrico.com/#instalar">Instalar o ohmigo</a></p>
-  </section>
-  <noscript><p class="note">Esta página precisa de JavaScript. / This page needs JavaScript.</p></noscript>
 </main>
 <footer><div class="wrap">
   <nav class="foot-nav" aria-label="Ligações do site e do grupo" data-i18n-label="navFoot"><a href="grupo.html"><span data-lang="pt">O grupo</span><span data-lang="en">The group</span></a> <a href="https://ocarroeletrico.com/" target="_blank" rel="noopener">ocarroeletrico.com</a> <a href="https://ceme.ocarroeletrico.com/" target="_blank" rel="noopener"><span data-lang="pt">Comparador CEME</span><span data-lang="en">EV Tariff Comparison</span></a> <a href="https://ohmigo.ocarroeletrico.com/" target="_blank" rel="noopener">ohmigo</a> <a href="privacidade.html"><span data-lang="pt">Privacidade</span><span data-lang="en">Privacy</span></a> <a href="condicoes.html"><span data-lang="pt">Condições</span><span data-lang="en">Terms</span></a> <a href="https://ocarroeletrico.com/licenciamento/" target="_blank" rel="noopener" data-lang="pt">Licenciamento</a> <a href="https://ocarroeletrico.com/en/licensing/" target="_blank" rel="noopener" data-lang="en">Licensing</a> <a href="https://github.com/CarregaErvilhas/nap-dashboard" target="_blank" rel="noopener"><span data-lang="pt">Código no GitHub</span><span data-lang="en">Code on GitHub</span></a> <button class="linkbtn" type="button" data-install-open><span data-lang="pt">Instalar app</span><span data-lang="en">Install app</span></button></nav>
@@ -243,6 +237,5 @@
 <script src="install.js"></script>
 <script src="vizinho.js" data-site="nap" defer></script>
 <script src="license-bar.js" defer></script>
-<script type="module" src="volta-page.js"></script>
 </body>
 </html>
