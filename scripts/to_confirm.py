@@ -251,7 +251,7 @@ def osm_rows(model, els):
         used.update(ids)
         tasks, raw = asks(own)
         rows.append({'id': p['id'], 'el': ids[0], 'life': 'works' if p['lifecycle'] == 'construction' else 'planned',
-                     'name': p['name'], 'op': p['operator'], 'city': p['city'], 'lat': p['lat'], 'lon': p['lon'],
+                     'name': p['name'], 'address': p.get('address'), 'op': p['operator'], 'city': p['city'], 'lat': p['lat'], 'lon': p['lon'],
                      'n': p['npts'], 'kw': p['kw'], 'conns': p['connectors'], 'codes': p['codes'], 'tasks': tasks, 'raw': raw,
                      'ts': last(own), 'by': p.get('nap'), 'byM': p.get('napM'),
                      'oop': p['id'] if p['lifecycle'] == 'construction' else None})
@@ -291,8 +291,9 @@ def osm_rows(model, els):
         tasks, raw = asks(g['els'])
         # A code the NAP has is here only when its site is too far: a wrong `ref` (MATCH_M).
         codes = [c for c in codes_of(*(x['tags'].get(k) for x in g['els'] for k in ('ref', 'name'))) if c not in by_code]
-        raw_name = (e['tags'].get('name') or '').strip() or None
-        if raw_name and (CODE_RE.match(raw_name) or raw_name in codes):
+        raw_name = (e['tags'].get('name') or '').strip() or (e['tags'].get('ref') or '').strip() or None
+        code_cleared = bool(raw_name and (CODE_RE.match(raw_name) or raw_name in codes))
+        if code_cleared:
             raw_name = None
         row = {'id': f"OSM-{key[0]}{key.split('/')[1]}", 'el': key, 'life': state,
                'name': raw_name, 'address': osm_address(e['tags']) or None, 'op': g['op'], 'city': n_site['city'] if d <= CITY_M else None,
@@ -303,7 +304,7 @@ def osm_rows(model, els):
             row.update(city=here[0]['city'], oop=here[0]['id'])
             if len(here) > 1:   # one trip, but each has its own page there: the visitor says which
                 row['sites'] = [{'id': s['id'], 'code': s.get('code') or s['id']} for s in here]
-            if row.get('name') in row.get('codes', []):   # the code is shown anyway
+            if code_cleared or row.get('name') in row.get('codes', []):   # the code is shown anyway
                 row['name'] = here[0].get('address')
         rows.append(row)
     return rows

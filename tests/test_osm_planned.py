@@ -166,6 +166,8 @@ class ToRows(unittest.TestCase):
         self.assertEqual(df.name.tolist(), [''])
         self.assertEqual(df.addr.tolist(), ['Rua Principal, 12'])
         self.assertEqual(df.codes.tolist(), ['AGD-00036'])
+        df2, _ = self.rows({**OPEN, 'addr:street': '   ', 'addr:place': 'Aldeia'})
+        self.assertEqual(df2.addr.tolist(), ['Aldeia'])
 
 
 class Findings(unittest.TestCase):

@@ -358,7 +358,7 @@ def main():
 
 def osm_address(tags):
     """Best street/place address from OSM addr:* tags, or empty string."""
-    street = str(tags.get('addr:street') or tags.get('addr:place') or '').strip()
+    street = str(tags.get('addr:street') or '').strip() or str(tags.get('addr:place') or '').strip()
     num = str(tags.get('addr:housenumber') or '').strip()
     if street:
         return f'{street}, {num}' if num else street
