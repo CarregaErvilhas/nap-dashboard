@@ -17,9 +17,13 @@ N.addStrings({
   vtHow2: 'Pick a time, get a trip with the stops in order and open the way in your map app. At the charger, take the photo and send it on olh\'o\'posto with a free OpenStreetMap account. Every approved photo earns points in the ranking, and so does every answer to a question, though fewer.',
   vtChatH: 'Play with your assistant', vtChat: 'Rather play by chatting? Add ohmigo, free for personal use, to your AI assistant (Claude, ChatGPT or Grok) and ask it for a trip. It tells you the next stop and what is needed there, one at a time.', vtChatGo: 'Install ohmigo',
 });
+let lookup = 0;
 const volta = mount(document.getElementById('volta'), {
   lang: N.lang(), confirmUrl: 'data/confirmar.json',
-  geocode: (text, lang) => findPlace(text, { lang, current: () => true }),
+  geocode: (text, lang) => {
+    const mine = ++lookup;
+    return findPlace(text, { lang, current: () => mine === lookup });
+  },
 });
 N.onLang(() => volta.setLang(N.lang()));
 N.initChrome();
