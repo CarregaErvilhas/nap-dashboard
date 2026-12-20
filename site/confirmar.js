@@ -451,8 +451,14 @@
     });
     controls(); render();
   }
+  function syncPlay() {
+    var a = $('cacaPlay');
+    if (a) a.href = N.lang() === 'en' ? 'https://cabosolto.ocarroeletrico.com/en/' : 'https://cabosolto.ocarroeletrico.com/';
+  }
+  syncPlay();
   function repaint() { if (gl) gl.theme(isDark(), N.lang()); else draw(); }
   document.body.setAttribute('data-view', 'map');
+  N.onLang(syncPlay);
   N.onLang(words);
   var rt, small = phone();
   new ResizeObserver(function () {
