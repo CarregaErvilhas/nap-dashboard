@@ -161,6 +161,12 @@ class ToRows(unittest.TestCase):
         df, _ = self.rows({**OPEN, 'old_ref': 'PTL-00007'})
         self.assertEqual(df.codes.tolist(), ['PTL-00007'])
 
+    def test_address_is_extracted_and_bare_code_name_is_cleared(self):
+        df, _ = self.rows({**OPEN, 'name': 'AGD-00036', 'operator': 'DTE', 'addr:street': 'Rua Principal', 'addr:housenumber': '12'})
+        self.assertEqual(df.name.tolist(), [''])
+        self.assertEqual(df.addr.tolist(), ['Rua Principal, 12'])
+        self.assertEqual(df.codes.tolist(), ['AGD-00036'])
+
 
 class Findings(unittest.TestCase):
     """errors.md item 16: OSM text cannot bring its own Markdown into the report."""
