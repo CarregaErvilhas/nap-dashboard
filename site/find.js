@@ -1529,16 +1529,22 @@
     $('mWide').setAttribute('aria-pressed', String(on));
     if (gl) gl.resize(); else fitCanvas();
   }
-  function zoom(f, cx, cy) {
+  function zoom(f, cx, cy, to) {
     var w = view[2] - view[0], h = view[3] - view[1];
     cx = cx == null ? view[0] + w / 2 : cx; cy = cy == null ? view[1] + h / 2 : cy;
     var nw = Math.min(12, Math.max(0.02, w * f)), nh = nw * h / w, rx = (cx - view[0]) / w, ry = (cy - view[1]) / h;
     view = [cx - nw * rx, cy - nh * ry, cx + nw * (1 - rx), cy + nh * (1 - ry)];
+    if (to) {
+      var cv = $('map'), p = proj(cv);
+      var dlon = cx - (view[0] + (to.x - (cv.width - (view[2] - view[0]) * p.k * p.sc) / 2) / (p.k * p.sc));
+      var dlat = cy - (view[3] - (to.y - (cv.height - (view[3] - view[1]) * p.sc) / 2) / p.sc);
+      view = [view[0] + dlon, view[1] + dlat, view[2] + dlon, view[3] + dlat];
+    }
     drawMap(); viewMoved();
   }
   function initMap() {
     // Drag, pinch, wheel and tap.
-    var cv = $('map'), fingers = {}, drag = null, moved = false, raf = 0;
+    var cv = $('map'), fingers = {}, drag = null, start = null, moved = false, raf = 0;
     var at = function (e) { var b = cv.getBoundingClientRect(); return { x: (e.clientX - b.left) * cv.width / b.width, y: (e.clientY - b.top) * cv.height / b.height }; };
     var geo = function (q) {
       var p = proj(cv);
@@ -1549,24 +1555,26 @@
     cv.addEventListener('pointerdown', function (e) {
       try { cv.setPointerCapture(e.pointerId); } catch (_) {}
       fingers[e.pointerId] = at(e);
-      if (Object.keys(fingers).length === 1) { drag = fingers[e.pointerId]; moved = false; }
-      else { drag = null; moved = true; }
+      if (Object.keys(fingers).length === 1) { drag = start = fingers[e.pointerId]; moved = false; }
+      else { drag = start = null; moved = true; }
     });
     cv.addEventListener('pointermove', function (e) {
       var q = at(e), a = fingers[e.pointerId];
       if (!a) return;
       var ids = Object.keys(fingers);
       if (ids.length > 1) {
-        // Pinch: zoom around the midpoint of the two fingers.
+        // Pinch: zoom around the old midpoint and move that point to the new midpoint.
         var other = fingers[ids.filter(function (k) { return +k !== e.pointerId; })[0]];
+        var m0 = { x: (a.x + other.x) / 2, y: (a.y + other.y) / 2 };
+        var m1 = { x: (q.x + other.x) / 2, y: (q.y + other.y) / 2 };
         var d0 = Math.hypot(a.x - other.x, a.y - other.y), d1 = Math.hypot(q.x - other.x, q.y - other.y);
         fingers[e.pointerId] = q;
-        if (d0 > 0 && d1 > 0) { var c = geo({ x: (q.x + other.x) / 2, y: (q.y + other.y) / 2 }); zoom(d0 / d1, c[0], c[1]); }
+        if (d0 > 0 && d1 > 0) { var c = geo(m0); zoom(d0 / d1, c[0], c[1], m1); }
         return;
       }
       if (!drag) { drag = q; fingers[e.pointerId] = q; return; }
       var p = proj(cv), dx = (q.x - drag.x) / (p.sc * p.k), dy = (q.y - drag.y) / p.sc;
-      if (Math.abs(q.x - drag.x) + Math.abs(q.y - drag.y) > 6) moved = true;
+      if (start && Math.abs(q.x - start.x) + Math.abs(q.y - start.y) > 6) moved = true;
       view = [view[0] - dx, view[1] + dy, view[2] - dx, view[3] + dy]; drag = q; fingers[e.pointerId] = q;
       draw();
     });
@@ -1576,6 +1584,7 @@
       var rest = Object.keys(fingers);
       drag = rest.length === 1 ? fingers[rest[0]] : null;
       if (rest.length) return;
+      start = null;
       if (raf) { cancelAnimationFrame(raf); raf = 0; drawMap(); }
       if (moved) { viewMoved(); return; }
       if (!tap) return;
