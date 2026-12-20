@@ -1537,20 +1537,48 @@
     drawMap(); viewMoved();
   }
   function initMap() {
-    var cv = $('map'), drag = null, moved = false, raf = 0;
+    // Drag, pinch, wheel and tap.
+    var cv = $('map'), fingers = {}, drag = null, moved = false, raf = 0;
     var at = function (e) { var b = cv.getBoundingClientRect(); return { x: (e.clientX - b.left) * cv.width / b.width, y: (e.clientY - b.top) * cv.height / b.height }; };
-    cv.addEventListener('pointerdown', function (e) { drag = at(e); moved = false; cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', function (e) {
-      if (!drag) return;
-      var q = at(e), p = proj(cv), dx = (q.x - drag.x) / (p.sc * p.k), dy = (q.y - drag.y) / p.sc;
-      if (Math.abs(q.x - drag.x) + Math.abs(q.y - drag.y) > 6) moved = true;
-      view = [view[0] - dx, view[1] + dy, view[2] - dx, view[3] + dy]; drag = q;
-      if (!raf) raf = requestAnimationFrame(function () { raf = 0; drawMap(); });
+    var geo = function (q) {
+      var p = proj(cv);
+      return [view[0] + (q.x - (cv.width - (view[2] - view[0]) * p.k * p.sc) / 2) / (p.k * p.sc),
+        view[3] - (q.y - (cv.height - (view[3] - view[1]) * p.sc) / 2) / p.sc];
+    };
+    var draw = function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; drawMap(); }); };
+    cv.addEventListener('pointerdown', function (e) {
+      try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+      fingers[e.pointerId] = at(e);
+      if (Object.keys(fingers).length === 1) { drag = fingers[e.pointerId]; moved = false; }
+      else { drag = null; moved = true; }
     });
-    cv.addEventListener('pointerup', function (e) {
-      var q = at(e), p = proj(cv); drag = null;
+    cv.addEventListener('pointermove', function (e) {
+      var q = at(e), a = fingers[e.pointerId];
+      if (!a) return;
+      var ids = Object.keys(fingers);
+      if (ids.length > 1) {
+        // Pinch: zoom around the midpoint of the two fingers.
+        var other = fingers[ids.filter(function (k) { return +k !== e.pointerId; })[0]];
+        var d0 = Math.hypot(a.x - other.x, a.y - other.y), d1 = Math.hypot(q.x - other.x, q.y - other.y);
+        fingers[e.pointerId] = q;
+        if (d0 > 0 && d1 > 0) { var c = geo({ x: (q.x + other.x) / 2, y: (q.y + other.y) / 2 }); zoom(d0 / d1, c[0], c[1]); }
+        return;
+      }
+      if (!drag) { drag = q; fingers[e.pointerId] = q; return; }
+      var p = proj(cv), dx = (q.x - drag.x) / (p.sc * p.k), dy = (q.y - drag.y) / p.sc;
+      if (Math.abs(q.x - drag.x) + Math.abs(q.y - drag.y) > 6) moved = true;
+      view = [view[0] - dx, view[1] + dy, view[2] - dx, view[3] + dy]; drag = q; fingers[e.pointerId] = q;
+      draw();
+    });
+    var end = function (e, tap) {
+      var q = at(e);
+      delete fingers[e.pointerId];
+      var rest = Object.keys(fingers);
+      drag = rest.length === 1 ? fingers[rest[0]] : null;
+      if (rest.length) return;
       if (raf) { cancelAnimationFrame(raf); raf = 0; drawMap(); }
       if (moved) { viewMoved(); return; }
+      if (!tap) return;
       // The nearest mark drawn: a site within 26 px, a location marker within its ring.
       var best = null, bd = Infinity;
       marks.forEach(function (m) { var dx = m.x - q.x, dy = m.y - q.y, d = dx * dx + dy * dy, lim = m.loc ? m.R + 8 : 26; if (d < lim * lim && d < bd) { bd = d; best = m; } });
@@ -1561,11 +1589,12 @@
           if (hit) showSiteSheet(hit);
         } else { openExt = null; setView('list'); toggle(best.ext, true); }
       }
-    });
+    };
+    cv.addEventListener('pointerup', function (e) { end(e, true); });
+    cv.addEventListener('pointercancel', function (e) { end(e, false); });
     cv.addEventListener('wheel', function (e) {
-      e.preventDefault(); var q = at(e), p = proj(cv);
-      var lon = view[0] + (q.x - (cv.width - (view[2] - view[0]) * p.k * p.sc) / 2) / (p.k * p.sc), lat = view[3] - (q.y - (cv.height - (view[3] - view[1]) * p.sc) / 2) / p.sc;
-      zoom(e.deltaY > 0 ? 1.25 : 0.8, lon, lat);
+      e.preventDefault(); var q = geo(at(e));
+      zoom(e.deltaY > 0 ? 1.25 : 0.8, q[0], q[1]);
     }, { passive: false });
     $('zIn').addEventListener('click', function () { if (gl) gl.zoomBy(1); else zoom(0.6); });
     $('zOut').addEventListener('click', function () { if (gl) gl.zoomBy(-1); else zoom(1.6); });
