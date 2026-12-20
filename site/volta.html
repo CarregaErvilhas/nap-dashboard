@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#fbfaf5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1322" media="(prefers-color-scheme: dark)">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<!-- GitHub Pages não deixa definir cabeçalhos HTTP: a CSP vai em <meta>. Scripts e estilos só deste site; os pedidos a outro domínio são o estado ao vivo do AmpereArchive, os ficheiros horários em proximacentauri.ocarroeletrico.com, o olh'o'posto e, só depois de carregar em «Mapa detalhado», o mapa base em maptiles.ocarroeletrico.com (o worker do MapLibre vem deste site).  Sem style inline: o mapa de calor usa classes h0..h100 e o JS só mexe no CSSOM. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://pictures.ocarroeletrico.com https://panoramax.ocarroeletrico.com; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://ohm-age.ocarroeletrico.com https://maptiles.ocarroeletrico.com https://olhaoposto.ocarroeletrico.com https://proximacentauri.ocarroeletrico.com; base-uri 'none'; form-action 'none'">
+<!-- GitHub Pages não deixa definir cabeçalhos HTTP: a CSP vai em <meta>. Scripts e estilos só deste site; os pedidos a outro domínio são o estado ao vivo do AmpereArchive, os ficheiros horários em proximacentauri.ocarroeletrico.com, o olh'o'posto, só depois de carregar em «Mapa detalhado», o mapa base em maptiles.ocarroeletrico.com (o worker do MapLibre vem deste site) e, no «Caça aos Postos», o Nominatim do OpenStreetMap para uma terra ou morada escrita como ponto de partida.  Sem style inline: o mapa de calor usa classes h0..h100 e o JS só mexe no CSSOM. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://pictures.ocarroeletrico.com https://panoramax.ocarroeletrico.com; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://ohm-age.ocarroeletrico.com https://maptiles.ocarroeletrico.com https://nominatim.openstreetmap.org https://olhaoposto.ocarroeletrico.com https://proximacentauri.ocarroeletrico.com; base-uri 'none'; form-action 'none'">
 <meta name="nap-live-origin" content="https://ohm-age.ocarroeletrico.com">
 <meta name="nap-data-origin" content="https://proximacentauri.ocarroeletrico.com">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -22,12 +22,12 @@
 <script src="boot.js"></script>
 <title>Jogo ao ar livre: caça às fotos dos postos | Postos PT</title>
 <meta name="nap-page" content="volta">
-<meta name="description" content="Gostas de geocaching? Diz de onde sais e quanto tempo tens, e vai à caça das fotos que faltam aos postos de carregamento em Portugal. Grátis, a pé ou de carro.">
+<meta name="description" content="Gostas de geocaching? Diz de onde sais e quanto tempo tens, e vai à caça das fotos que faltam aos postos de carregamento em Portugal. Grátis, a pé, de trotinete ou bicicleta, ou motorizado.">
 <link rel="canonical" href="https://postos.ocarroeletrico.com/volta.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Postos PT">
 <meta property="og:title" content="Jogo ao ar livre: caça às fotos dos postos | Postos PT">
-<meta property="og:description" content="Gostas de geocaching? Diz de onde sais e quanto tempo tens, e vai à caça das fotos que faltam aos postos de carregamento em Portugal. Grátis, a pé ou de carro.">
+<meta property="og:description" content="Gostas de geocaching? Diz de onde sais e quanto tempo tens, e vai à caça das fotos que faltam aos postos de carregamento em Portugal. Grátis, a pé, de trotinete ou bicicleta, ou motorizado.">
 <meta property="og:url" content="https://postos.ocarroeletrico.com/volta.html">
 <meta property="og:locale" content="pt_PT">
 <meta property="og:locale:alternate" content="en_GB">
@@ -38,11 +38,11 @@
 <meta property="og:image:alt" content="Mapa de Portugal continental com um ponto por posto de carregamento, ao lado do título «Postos de carregamento em Portugal».">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jogo ao ar livre: caça às fotos dos postos | Postos PT">
-<meta name="twitter:description" content="Gostas de geocaching? Diz de onde sais e quanto tempo tens, e vai à caça das fotos que faltam aos postos de carregamento em Portugal. Grátis, a pé ou de carro.">
+<meta name="twitter:description" content="Gostas de geocaching? Diz de onde sais e quanto tempo tens, e vai à caça das fotos que faltam aos postos de carregamento em Portugal. Grátis, a pé, de trotinete ou bicicleta, ou motorizado.">
 <meta name="twitter:image" content="https://postos.ocarroeletrico.com/og.png?v=af59c84c3b">
 <meta name="twitter:image:alt" content="Mapa de Portugal continental com um ponto por posto de carregamento, ao lado do título «Postos de carregamento em Portugal».">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Postos PT", "item": "https://postos.ocarroeletrico.com/"}, {"@type": "ListItem", "position": 2, "name": "Jogo ao ar livre: caça às fotos dos postos | Postos PT", "item": "https://postos.ocarroeletrico.com/volta.html"}]}, {"@type": "WebApplication", "name": "Caça aos Postos", "alternateName": "Charger hunt", "description": "Gostas de geocaching? Diz de onde sais e quanto tempo tens, e vai à caça das fotos que faltam aos postos de carregamento em Portugal. Grátis, a pé ou de carro.", "url": "https://postos.ocarroeletrico.com/volta.html", "inLanguage": ["pt-PT", "en"], "publisher": {"@type": "Organization", "name": "O Carro Elétrico", "url": "https://ocarroeletrico.com/"}, "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "keywords": "jogo ao ar livre, geocaching, caça ao tesouro, peddy-paper, passeio a pé, carros elétricos, outdoor game, photo hunt, scavenger hunt, #caçaaospostos"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Postos PT", "item": "https://postos.ocarroeletrico.com/"}, {"@type": "ListItem", "position": 2, "name": "Jogo ao ar livre: caça às fotos dos postos | Postos PT", "item": "https://postos.ocarroeletrico.com/volta.html"}]}, {"@type": "WebApplication", "name": "Caça aos Postos", "alternateName": "Charger hunt", "description": "Gostas de geocaching? Diz de onde sais e quanto tempo tens, e vai à caça das fotos que faltam aos postos de carregamento em Portugal. Grátis, a pé, de trotinete ou bicicleta, ou motorizado.", "url": "https://postos.ocarroeletrico.com/volta.html", "inLanguage": ["pt-PT", "en"], "publisher": {"@type": "Organization", "name": "O Carro Elétrico", "url": "https://ocarroeletrico.com/"}, "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "keywords": "jogo ao ar livre, geocaching, caça ao tesouro, peddy-paper, passeio a pé, trotinete, bicicleta, carros elétricos, outdoor game, photo hunt, scavenger hunt, #caçaaospostos"}]}</script>
 <link rel="stylesheet" href="volta.css">
 </head>
 <body data-vizinho-defer>
@@ -104,7 +104,7 @@
   <div id="volta"></div>
   <section class="volta-how" aria-labelledby="howH">
     <h2 id="howH" data-i18n="vtHowH">Como se joga</h2>
-    <p data-i18n="vtHow1">É um jogo ao ar livre, no espírito do geocaching: em vez de uma caixa escondida, procuras um posto de carregamento que ninguém fotografou ou sobre o qual há uma dúvida. Serve para um passeio a pé, um peddy-paper em família ou uma tarde de carro.</p>
+    <p data-i18n="vtHow1">É um jogo ao ar livre, no espírito do geocaching: em vez de uma caixa escondida, procuras um posto de carregamento que ninguém fotografou ou sobre o qual há uma dúvida. Serve para um passeio a pé, uma volta de trotinete ou bicicleta, um peddy-paper em família ou uma tarde de carro.</p>
     <p data-i18n="vtHow2">Escolhes o tempo, recebes a volta com as paragens por ordem e abres o caminho na tua app de mapas. No posto, tiras a foto e envia-la no olh'o'posto, com uma conta gratuita do OpenStreetMap. Cada foto aprovada dá pontos no ranking, e cada resposta a uma dúvida também, embora menos.</p>
     <h2 data-i18n="vtChatH">Jogar com o teu assistente</h2>
     <p><span data-i18n="vtChat">Preferes jogar a conversar? Junta o ohmigo, grátis para uso pessoal, ao teu assistente de IA (Claude, ChatGPT ou Grok) e pede-lhe uma volta. Ele diz-te a próxima paragem e o que falta lá, uma de cada vez.</span> <a data-i18n="vtChatGo" href="https://ohmigo.ocarroeletrico.com/#instalar">Instalar o ohmigo</a></p>

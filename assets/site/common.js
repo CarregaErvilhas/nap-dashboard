@@ -195,10 +195,10 @@
     rede: ['The charging network in Portugal, in numbers', 'Statistics of the public EV charging network in Portugal: sites, sockets, operators, power, occupancy, reliability and what changed in the last 24 hours.'],
     estados: ['Socket statuses: what the NAP declares and how we read it', 'What each socket status on the NAP means (free, charging, out of order, unknown…), and why we show shared sockets and long unknown differently.'],
     confirmar: ['Unconfirmed EV chargers in Portugal, on the map', 'Map of EV chargers in Portugal that still need checking on site: open questions on OpenStreetMap and possible new chargers. If you are passing by, tell us what you saw.'],
-    volta: ['Outdoor game: EV charger photo hunt | Postos PT', 'Like geocaching? Say where you start and how long you have, and hunt for the photos EV chargers in Portugal are missing. Free, on foot or by car.'],
+    volta: ['Outdoor game: EV charger photo hunt | Postos PT', 'Like geocaching? Say where you start and how long you have, and hunt for the photos EV chargers in Portugal are missing. Free, on foot, on a scooter or bike, or motorised.'],
     operadores: ['For operators (CPOs): anomalies in the data published on the NAP', 'Weekly report of anomalies in the data each charging operator (CPO) publishes on the National Access Point: impossible power, addresses, voltages and reportable errors.'],
     grupo: ['The group: the other O Carro Elétrico sites | Postos PT', 'The sites of the O Carro Elétrico group, made by the same community with open code: the electric mobility guide, ohmigo, Voltaria, the EV Tariff Comparison, Postos PT, olh\'o\'posto, Panoramax and AmpereArchive.'],
-    privacidade: ['Privacy — Postos PT', 'What Postos PT keeps in your browser and what it does not collect: no cookies, no traffic analytics, requests to other domains only for live status and, when asked, the street map.'],
+    privacidade: ['Privacy — Postos PT', 'What Postos PT keeps in your browser and what it does not collect: no cookies, no traffic analytics, requests to other domains only for live status, olh\'o\'posto, the street map when asked and the search for a typed place.'],
     condicoes: ['Terms of service — Postos PT', 'Rules for using Postos PT and the public R2 data dumps (proximacentauri.ocarroeletrico.com): free for personal, non-commercial academic and non-profit use; commercial or heavy use requires a prior licence, with few exceptions.'],
     404: ['Page not found — Postos PT']
   };
