@@ -37,6 +37,7 @@ import html.parser
 import hashlib
 import json
 import os
+import pathlib
 import re
 import shutil
 import subprocess
@@ -491,6 +492,51 @@ console.log('applyLive OK');
 """
 
 
+NOMINATIM_PROBE = r"""
+import assert from 'node:assert/strict';
+import { findPlace, mayAsk, readDirectional } from %s;
+
+assert.equal(mayAsk('38.72N, 9.14W'), false);
+assert.deepEqual(readDirectional('38.72N, 9.14W'), { name: '', lat: 38.72, lon: -9.14, bbox: null });
+assert.deepEqual(readDirectional('38,72° N 9,14° O'), { name: '', lat: 38.72, lon: -9.14, bbox: null });
+assert.equal(readDirectional('38.72N, 9.14'), null);
+assert.equal(readDirectional('91N, 9W'), null);
+assert.equal(readDirectional('Lisboa'), null);
+assert.equal(mayAsk('Lisboa'), true);
+assert.equal(mayAsk('Rua 5 de Outubro'), true);
+
+const calls = [];
+const get = async (url, init) => {
+  calls.push({ at: Date.now(), url, init });
+  return { ok: true, status: 200, json: async () => [{ lat: '38.7', lon: '-9.1', display_name: 'Lisboa, Portugal' }] };
+};
+
+const local = await findPlace('38.72N, 9.14W', { lang: 'pt', current: () => true, get });
+assert.deepEqual(local, { name: '', lat: 38.72, lon: -9.14, bbox: null });
+assert.equal(await findPlace('91N, 9W', { lang: 'pt', current: () => true, get }), null);
+assert.equal(await findPlace('38.72N, 9.14', { lang: 'pt', current: () => true, get }), null);
+assert.equal(calls.length, 0);
+
+// A superseded lookup that has not been sent yet sends nothing.
+assert.equal(await findPlace('Porto', { lang: 'pt', current: () => false, get }), undefined);
+assert.equal(calls.length, 0);
+
+// Two calls at once still respect the one-request-a-second gap.
+const [a, b] = await Promise.all([
+  findPlace('Lisboa', { lang: 'pt', current: () => true, get }),
+  findPlace('Porto', { lang: 'pt', current: () => true, get }),
+]);
+assert.equal(a.name, 'Lisboa, Portugal');
+assert.equal(b.name, 'Lisboa, Portugal');
+assert.equal(calls.length, 2);
+assert.ok(calls[1].at - calls[0].at >= 1000, 'gap entre pedidos: ' + (calls[1].at - calls[0].at));
+assert.match(calls[0].url, /^https:\/\/nominatim\.openstreetmap\.org\/search\?.*countrycodes=pt/);
+assert.equal(calls[0].init.credentials, 'omit');
+assert.equal(calls[0].init.referrerPolicy, 'strict-origin');
+console.log('nominatim.js OK');
+"""
+
+
 def check_node(site, expected):
     if not shutil.which('node'):
         if os.environ.get('GITHUB_ACTIONS'):
@@ -535,6 +581,19 @@ def check_node(site, expected):
         fail(f'boot.js + common.js em node: {msg}')
     else:
         print(r.stdout.strip() or 'applyLive OK')
+    nom = os.path.join(site, 'nominatim.js')
+    if os.path.isfile(nom):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, 'nominatim_probe.mjs')
+            with open(path, 'w', encoding='utf-8') as fh:
+                fh.write(NOMINATIM_PROBE % json.dumps(pathlib.Path(nom).resolve().as_uri()))
+            r = subprocess.run(['node', path], capture_output=True, text=True, cwd=tmp)
+        if r.returncode != 0:
+            msg = next((ln.strip() for ln in r.stderr.splitlines() if re.match(r'\s*\w*Error\b', ln)),
+                       r.stderr.strip()[-600:])
+            fail(f'nominatim.js em node: {msg}')
+        else:
+            print(r.stdout.strip() or 'nominatim.js OK')
 
 
 # uso.js encontra o histórico de um posto em data/sites/<xx>.json.gz pelo mesmo
