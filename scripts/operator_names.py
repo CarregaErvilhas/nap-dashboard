@@ -55,9 +55,10 @@ def rows_of(path):
         return list(csv.DictReader(f))
 
 
-def new_in_sources(data='data'):
+def new_in_sources(data='data', skipped=None):
     """What each source calls an operator and the table does not know:
-    [(source, code or name)]. A source this run did not fetch is skipped."""
+    [(source, code or name)]. A source this run did not fetch is skipped.
+    If `skipped` is a list, sources that exist but failed to read/parse are appended."""
     out = []
     nap = {((r.get('operator_id') or '').strip(), (r.get('operator_name') or '').strip())
            for r in rows_of(f'{data}/nap_static_sites.csv')}
@@ -66,17 +67,28 @@ def new_in_sources(data='data'):
     # keeps names alone: without it here the history of that operator breaks.
     out += [(f'NAP (nome de `{i}`)', n) for i, n in sorted(nap)
             if n and i in operator_table.BY_ID and operator_table.find(n) is not operator_table.BY_ID[i]]
+    # A supplied name with no operator_id (e.g. lone site where filter checks find nothing).
+    out += [('NAP (nome sem `operatorId`)', n) for n in sorted({n for i, n in nap if n and not i})
+            if not operator_table.find(n)]
     try:
         stations = load_json(f'{data}/mobie_stations.json', 64 * MB)['stations']
         parties = {str(s.get('partyId') or '').strip() for s in stations} - {''}
+    except FileNotFoundError:
+        parties = set()
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         parties = set()
+        if skipped is not None:
+            skipped.append('mobie_stations.json')
     out += [('MOBI.E (`partyId`)', c) for c in sorted(parties - set(operator_table.BY_CODE))]
     try:
         sites = load_json(f'{data}/ohmigo_chargers.json', 128 * MB)['sites']
         names = Counter((s.get('osm') or {}).get('operator') for s in sites)
+    except FileNotFoundError:
+        names = Counter()
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         names = Counter()
+        if skipped is not None:
+            skipped.append('ohmigo_chargers.json')
     # One site alone may be a mapping slip; a name in use shows up on more.
     out += [('OSM (`operator`)', n) for n, c in sorted(names.items(), key=lambda x: str(x[0]))
             if n and c >= OSM_MIN and not operator_table.find(n) and operator_table.norm(n) not in REVIEWED_OSM]
@@ -164,7 +176,11 @@ def main():
     with open(SITES, encoding='utf-8') as f:
         sites = json.load(f)['sites']
     found = findings(sites, group_keys(sites))
-    new = new_in_sources()
+    skipped = []
+    new = new_in_sources(skipped=skipped)
+    if skipped:
+        print(f"::warning::operator_names: incomplete check, failed to read {', '.join(skipped)}")
+        raise SystemExit(2)
     text = report(*found, new)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(text)

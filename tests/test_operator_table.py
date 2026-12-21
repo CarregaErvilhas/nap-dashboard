@@ -69,12 +69,12 @@ class Table(unittest.TestCase):
     def test_rename_in_duckdb(self):
         con = duckdb.connect()
         con.execute("CREATE TABLE t (o VARCHAR)")
-        con.executemany("INSERT INTO t VALUES (?)", [['VVTE'], ['Via Verde Transição Energética, S.A.'], ['Grafia Nova'], ['Maksu'], [None]])
+        con.executemany("INSERT INTO t VALUES (?)", [['VVTE'], ['Via Verde Transição Energética, S.A.'], ['Grafia Nova'], ['Galp Electric'], ['Maksu'], [None]])
         con.execute("CREATE TABLE a (n VARCHAR, i VARCHAR)")
-        con.executemany("INSERT INTO a VALUES (?, ?)", [['Grafia Nova', 'VIAV'], ['Maksu', 'MAKS']])
+        con.executemany("INSERT INTO a VALUES (?, ?)", [['Grafia Nova', 'VIAV'], ['Galp Electric', 'GLPG'], ['Maksu', 'MAKS']])
         ot.rename(con, 't', 'o', 'SELECT n, i FROM a')
         self.assertEqual(con.execute('SELECT o, count(*) FROM t GROUP BY 1 ORDER BY 1 NULLS LAST').fetchall(),
-                         [('Maksu', 1), ('Via Verde', 3), (None, 1)])
+                         [('Galpgeste', 1), ('Maksu', 1), ('Via Verde', 3), (None, 1)])
 
     def test_public_adds_a_company_number_and_never_a_persons(self):
         with tempfile.TemporaryDirectory() as d:
