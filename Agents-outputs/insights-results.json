@@ -1,104 +1,105 @@
 {
   "schema": 1,
-  "date": "2026-12-14",
-  "snapshot": "2026-12-14T03:00:03.632Z",
-  "prev_snapshot": "2026-12-07T03:00:03.473Z",
-  "summary_pt": "A semana ficou marcada pela reativação em massa de locais do Continente, que regressaram com metadados incompletos, e pela correção de 103 casos de `ohm_over` na Galp Power. Mesmo assim, metade dos `ohm_over` da rede continua concentrada em apenas dois OPCs.",
-  "summary_en": "The week was defined by Continente's mass reactivation of sites, which came back with incomplete metadata, and by Galp Power's fix of 103 `ohm_over` cases. Even so, half of the network's `ohm_over` remains concentrated in just two OPCs.",
+  "date": "2026-12-21",
+  "snapshot": "2026-12-21T03:00:03.754Z",
+  "prev_snapshot": "2026-12-14T03:00:03.632Z",
+  "summary_pt": "A semana fechou com +29 locais e +107 tomadas, mas o maior movimento foi de limpeza: o Modelo Continente cortou 1082 casos de usage_missing e a rede só perdeu 982. As correções de tensão não eliminaram anomalias — deslocaram-nas para ohm_under (+160) e para a classe 800 V (+78), concentrada em dois modelos de hardware.",
+  "summary_en": "The week closed with +29 sites and +107 connectors, but the bigger move was cleanup: Modelo Continente cleared 1082 usage_missing cases while the whole network dropped only 982. Voltage fixes did not remove anomalies — they moved them into ohm_under (+160) and the 800 V class (+78), concentrated in two hardware models.",
   "insights": [
     {
-      "id": "cont-reativacao-sem-operador",
-      "kind": "network_shift",
+      "id": "800v-classe-por-hardware",
+      "kind": "pattern",
+      "impact": "high",
+      "opcs": [
+        "CONT",
+        "REPS",
+        "ATLA"
+      ],
+      "sites": [
+        "VIS-VIS-00021",
+        "REP-GRD-00012",
+        "REP-PRG-00002"
+      ],
+      "title_pt": "Classe 800 V errada segue o modelo de hardware, não o local",
+      "title_en": "Wrong 800 V class follows the hardware model, not the site",
+      "body_pt": "Das 554 tomadas com classe 800 V errada, 256 (46%) pertencem a apenas dois modelos: Alpitronic HYC_50 (174) e Volt-E ST36STAT (82). O erro acompanha o operador — Modelo Continente 247, REPSOL 82, Atlante 53 — e não o posto: em `VIS-VIS-00021` o NAP declara 500 V, o OSM 750 V e o hardware é Volt-E ST36STAT; em `REP-GRD-00012` e `REP-PRG-00002` o OSM indica 920 V com hardware por identificar. Ou seja, a classe parece inferida de tensões do OSM fora das gamas 400/500/800, não do modelo instalado. Ação: derivar a classe do modelo de hardware e normalizar 750/920 V antes de a regra disparar.",
+      "body_en": "Of the 554 connectors with a wrong 800 V class, 256 (46%) belong to just two models: Alpitronic HYC_50 (174) and Volt-E ST36STAT (82). The error tracks the operator — Modelo Continente 247, REPSOL 82, Atlante 53 — not the site: at `VIS-VIS-00021` NAP declares 500 V, OSM 750 V and the hardware is Volt-E ST36STAT; at `REP-GRD-00012` and `REP-PRG-00002` OSM says 920 V with hardware unidentified. The class looks inferred from out-of-range OSM voltages, not from the installed model. Action: derive the class from the hardware model and normalise 750/920 V before the rule fires.",
+      "evidence": "554 tomadas em classe 800 V errada; Alpitronic HYC_50 174 + Volt-E ST36STAT 82 = 256; CONT 247 · REPS 82"
+    },
+    {
+      "id": "correcoes-tensao-deslocam-erro",
+      "kind": "delta",
+      "impact": "high",
+      "opcs": [
+        "GLPP",
+        "HORZ",
+        "REPS",
+        "ATLA"
+      ],
+      "sites": [
+        "EVR-80003",
+        "PMS-00003",
+        "ABF-00035"
+      ],
+      "title_pt": "As correções de tensão deslocaram o erro em vez de o eliminar",
+      "title_en": "Voltage corrections moved the error instead of removing it",
+      "body_pt": "A regra dc_voltage_diff caiu 485 no total (2439 para 1954), mas ohm_under subiu 160 (3761 para 3921) e dc_800v_class subiu 78 (476 para 554). O padrão repete-se por OPC: Galp Power OPC perde 101 em dc_voltage_diff e ganha 66 em ohm_under, Powerdot perde 179 e ganha 14, REPSOL perde 35 e ganha 41 na classe 800 V. Em Galp Power OPC a correção cobre só cerca de 18% dos 568 casos anteriores (467 continuam), pelo que a descida não é limpeza: é a anomalia a mudar de regra. Ação: validar cada correção contra o valor físico do modelo antes de fechar o caso.",
+      "body_en": "The dc_voltage_diff rule fell by 485 overall (2439 to 1954), but ohm_under rose by 160 (3761 to 3921) and dc_800v_class rose by 78 (476 to 554). The pattern repeats per OPC: Galp Power OPC loses 101 in dc_voltage_diff and gains 66 in ohm_under, Powerdot loses 179 and gains 14, REPSOL loses 35 and gains 41 in the 800 V class. At Galp Power OPC the correction covers only about 18% of the previous 568 cases (467 remain), so the drop is not cleanup: the anomaly is switching rule. Action: check every correction against the model's physical rating before closing the case.",
+      "evidence": "dc_voltage_diff -485 (2439→1954) vs ohm_under +160 e dc_800v_class +78; GLPP -101/+66"
+    },
+    {
+      "id": "continente-limpeza-usage-missing",
+      "kind": "delta",
       "impact": "high",
       "opcs": [
         "CONT"
       ],
       "sites": [
-        "0001PR0032",
-        "0002PR0023",
-        "0004PR0010"
+        "E071PL0001",
+        "0001PR0013"
       ],
-      "title_pt": "Reativação em massa do Continente trouxe 143 locais sem operador declarado",
-      "title_en": "Continente's mass reactivation brought back 143 sites with no declared operator",
-      "body_pt": "A rede ganhou 307 locais reativados esta semana e o Continente explica a maior subida: +501 pontos suspensos e +136 importantes, com `0001PR0032` e `0002PR0023` entre os exemplos. O lote não veio limpo — `missing_operator` passou de 0 para 143 e `usage_missing` subiu 301, para 1239, no mesmo OPC. Isto aponta para um backfill incompleto na reativação e não para 143 postos novos sem dono, pelo que os 585 locais e 1239 pontos do CONT devem ser reauditados antes de tomar as contagens como definitivas.",
-      "body_en": "The network gained 307 reactivated sites this week and Continente drives the largest increase: +501 suspended and +136 important points, with `0001PR0032` and `0002PR0023` among the examples. The batch did not come back clean — `missing_operator` went from 0 to 143 and `usage_missing` rose by 301, to 1239, in the same OPC. That points to an incomplete backfill during reactivation rather than 143 new ownerless sites, so CONT's 585 sites and 1239 points should be re-audited before the counts are taken as final.",
-      "evidence": "307 locais reativados; CONT: sus 1199→1700 (+501), imp 284→420 (+136), missing_operator 0→143, usage_missing 938→1239 (+301)."
+      "title_pt": "Modelo Continente fechou 1082 casos de usage_missing, mas a rede só perdeu 982",
+      "title_en": "Modelo Continente closed 1082 usage_missing cases, but the network only lost 982",
+      "body_pt": "O Modelo Continente fechou 1082 casos de usage_missing (157 restantes) e baixou 777 itens suspeitos, mas a rede só perdeu 982 nessa regra: os restantes operadores acrescentaram cerca de 100. No mesmo OPC, outside_pt caiu de 36 para 1 (único caso `E071PL0001`) e prolonged_outage de 61 para 23. O ganho é real mas estreito: continuam 352 ohm_over em 1218 tomadas, 247 casos de classe 800 V e 60 vi_nonpositive (como `0001PR0013`), e entraram 64 locais novos. Ação: repetir o tratamento em ohm_over e vi_nonpositive antes de dar o OPC por limpo.",
+      "body_en": "Modelo Continente closed 1082 usage_missing cases (157 left) and cut 777 suspect items, but the network lost only 982 on that rule: the other operators added about 100. Within the same OPC, outside_pt fell from 36 to 1 (the single case `E071PL0001`) and prolonged_outage from 61 to 23. The gain is real but narrow: 352 ohm_over remain across 1218 connectors, plus 247 800 V class cases and 60 vi_nonpositive (such as `0001PR0013`), while 64 new sites came in. Action: repeat the same treatment on ohm_over and vi_nonpositive before calling the OPC clean.",
+      "evidence": "usage_missing CONT 1239→157 (-1082) vs rede -982; sus -777; outside_pt 36→1; 352 ohm_over"
     },
     {
-      "id": "glpp-correcao-ohm-over",
-      "kind": "delta",
-      "impact": "high",
+      "id": "crescimento-rede-lote-tsla",
+      "kind": "network_shift",
+      "impact": "medium",
       "opcs": [
-        "GLPP"
+        "TSLA",
+        "CONT"
       ],
       "sites": [
-        "LGS-00013"
+        "5d5e47d0-3f5c-41c7-ba6d-d1abae061aba",
+        "eddf8de0-ea2f-4d4a-90d4-f0e5639662a1"
       ],
-      "title_pt": "Galp Power cortou 103 casos de `ohm_over` e explica sozinho a melhoria da rede",
-      "title_en": "Galp Power cut 103 `ohm_over` cases and single-handedly explains the network's improvement",
-      "body_pt": "O `ohm_over` caiu 91 casos na rede esta semana, mas 103 dessa descida vêm apenas do Galp Power OPC (142 para 39); sem ele, o indicador teria subido 12. A limpeza arrastou também `name_fragmentation` (-11) e `mode_connector` (10 para 4), e os pontos importantes caíram de 149 para 45. Restam 39 casos e o `usage_missing` subiu 18, para 158, pelo que o modelo de correção merece ser replicado e a cauda fechada.",
-      "body_en": "`ohm_over` fell by 91 cases across the network this week, but 103 of that drop comes from Galp Power OPC alone (142 to 39); without it, the indicator would have risen by 12. The cleanup also pulled down `name_fragmentation` (-11) and `mode_connector` (10 to 4), and important points fell from 149 to 45. There are still 39 cases left and `usage_missing` rose by 18, to 158, so the fix is worth replicating and the tail worth closing.",
-      "evidence": "GLPP: ohm_over 142→39 (-103); rede 1675→1584 (-91); restantes OPCs +12; imp 149→45."
+      "title_pt": "A rede cresceu +29 locais e parte dos erros novos é só o lote a entrar",
+      "title_en": "The network grew by 29 sites and some new errors are just the incoming batch",
+      "body_pt": "A rede registou 64 estreias, 331 reativações e 65 saídas, fechando com +29 locais (0,3%) e +107 tomadas, e Lisboa somou 7 estreias. A maior entrada é `5d5e47d0-3f5c-41c7-ba6d-d1abae061aba` (Rio Tinto, TSLA) com 15 pontos e 3750 kW, ou seja 250 kW por ponto. Isso explica o salto de 56 itens suspeitos na Tesla com exatamente +27 em dc_voltage_diff, ohm_under e usage_missing: são pontos novos a entrar sem metadados preenchidos, não postos a degradar. Ação: marcar nos relatórios os erros que nascem com lote novo (como `eddf8de0-ea2f-4d4a-90d4-f0e5639662a1`, 40 pontos) para não os confundir com regressões.",
+      "body_en": "The network logged 64 launches, 331 reactivations and 65 exits, closing at +29 sites (0.3%) and +107 connectors, with Lisbon adding 7 launches. The largest entry is `5d5e47d0-3f5c-41c7-ba6d-d1abae061aba` (Rio Tinto, TSLA) with 15 points and 3750 kW, i.e. 250 kW per point. That explains Tesla's jump of 56 suspect items with exactly +27 in dc_voltage_diff, ohm_under and usage_missing: these are new points entering without metadata, not chargers degrading. Action: flag errors born with a new batch (such as `eddf8de0-ea2f-4d4a-90d4-f0e5639662a1`, 40 points) so they are not read as regressions.",
+      "evidence": "64 estreias + 331 reativações − 65 saídas → +29 locais/+107 tomadas; TSLA +27 nas três regras"
     },
     {
-      "id": "epks-atla-metade-ohm-over",
-      "kind": "pattern",
-      "impact": "high",
-      "opcs": [
-        "EPKS",
-        "ATLA"
-      ],
-      "sites": [
-        "LSB-01482",
-        "CSC-00518"
-      ],
-      "title_pt": "Dois OPCs concentram metade de todos os `ohm_over` da rede",
-      "title_en": "Two OPCs account for half of all `ohm_over` cases in the network",
-      "body_pt": "A Telpark tem 373 de 442 pontos em `ohm_over` (84%) e a Atlante 417 de 1392 (30%), somando 790 dos 1584 casos da rede. A taxa é cerca de 4 a 11 vezes a média nacional e acompanha o tamanho dos sites, como os 36 pontos de `LSB-01482`, o que sugere potência declarada por posto em vez de por tomada. Corrigir a convenção na origem destes dois OPCs limpa metade do indicador sem tocar em hardware.",
-      "body_en": "Telpark has 373 of 442 points in `ohm_over` (84%) and Atlante 417 of 1392 (30%), together 790 of the network's 1584 cases. That rate is about 4 to 11 times the national average and follows site size, such as the 36 points at `LSB-01482`, suggesting power declared per post rather than per socket. Fixing the convention at the source for these two OPCs clears half of the indicator without touching hardware.",
-      "evidence": "EPKS 373/442 (84%); ATLA 417/1392 (30%); 790/1584 = 50% do total; média da rede 1584/19990 pontos (7,9%)."
-    },
-    {
-      "id": "classe-800v-hyc50",
+      "id": "telemetria-flapping-amostras-pequenas",
       "kind": "driver_impact",
       "impact": "high",
       "opcs": [
-        "CONT",
-        "ATLA",
-        "REPS",
         "GLPP",
-        "EDPC"
-      ],
-      "sites": [
-        "0001PR0035",
-        "AVR-00111"
-      ],
-      "title_pt": "476 pontos com classe de 800 V errada, 170 deles em carregadores Alpitronic HYC_50",
-      "title_en": "476 points with the wrong 800 V class, 170 of them on Alpitronic HYC_50 chargers",
-      "body_pt": "A classe de 800 V está errada em 476 pontos; o Continente pesa 229 e o modelo Alpitronic HYC_50, sozinho, 170. Os restantes concentram-se na Atlante (49), Repsol (43), Galp Power (30) e EDP Comercial (27), com casos de tensão NAP de 400–500 V contra 1000 V no OSM. Para quem filtra HPC por compatibilidade de 800 V isto esconde postos aptos, e um mapa por modelo, começando pelo HYC_50, resolve 36% dos casos.",
-      "body_en": "The 800 V class is wrong on 476 points; Continente accounts for 229 and the Alpitronic HYC_50 model alone for 170. The rest are concentrated in Atlante (49), Repsol (43), Galp Power (30) and EDP Comercial (27), with cases where NAP tension is 400–500 V against 1000 V in OSM. For anyone filtering HPC by 800 V compatibility this hides capable sites, and a per-model map starting with the HYC_50 fixes 36% of the cases.",
-      "evidence": "476 casos; CONT 229 (48%); Alpitronic HYC_50 170 (36%); ATLA 49, REPS 43, GLPP 30, EDPC 27."
-    },
-    {
-      "id": "potencia-kw-w",
-      "kind": "long_tail",
-      "impact": "medium",
-      "opcs": [
-        "ENBL",
-        "SEGM",
-        "CEPS",
-        "ECOI",
+        "GLPG",
         "EMEL"
       ],
       "sites": [],
-      "title_pt": "`available_charging_power` mistura kW e W e acompanha tensões impossíveis",
-      "title_en": "`available_charging_power` mixes kW and W and comes with impossible tensions",
-      "body_pt": "Em 350 registos, 332 parecem estar em kW e 18 na ordem dos W (≥1000), com ENBL (61), SEGM (56), CEPS (31), ECOI (29) e EMEL (28) à frente. A mesma confusão de unidades aparece em tensões raras como 800250 V (1 caso) e 300000 V (2), impossíveis num posto real. É um sinal claro para uma regra determinística de normalização antes de qualquer ranking de potência ou de tensão.",
-      "body_en": "Of 350 records, 332 appear to be in kW and 18 in the W range (≥1000), led by ENBL (61), SEGM (56), CEPS (31), ECOI (29) and EMEL (28). The same unit confusion shows up in rare tensions such as 800250 V (1 case) and 300000 V (2), impossible in a real charger. That is a clear signal for a deterministic normalisation rule before any power or tension ranking.",
-      "evidence": "350 registos; 332 <1000 (kW) e 18 ≥1000 (W); picos de 800250 V (1) e 300000 V (2)."
+      "title_pt": "Disponibilidade pouco fiável: flapping na Galp e amostras de 5 a 8 pontos",
+      "title_en": "Unreliable uptime: Galp flapping and 5-to-8-point samples",
+      "body_pt": "Com 594 de 672 horas observadas (804 falhas e 78 h em falta), a disponibilidade só é comparável em operadores com muitos pontos: EPOCH, Galp Gest e Goldenergy surgem a 100% em baixo com 5, 6 e 8 pontos, e a EMEL a 66,7% com 6 pontos — amostras pequenas demais para ranking. O sinal robusto é o flapping: Galp Power OPC tem 130 pontos a oscilar entre estados em 3291 (3,9%) e Galpgeste 29 em 298 (9,7%), o que inflaciona leituras de indisponibilidade em quem tem volume. Do outro lado, a GREEN CHARGE tem mediana de reparação de 10182 minutos (cerca de 7 dias) mas apenas 6 casos fechados. Ação: publicar disponibilidade com n mínimo e separar flapping de avaria real.",
+      "body_en": "With 594 of 672 hours observed (804 gaps, 78 h missing), uptime is only comparable for operators with many points: EPOCH, Galp Gest and Goldenergy show 100% down on 5, 6 and 8 points, and EMEL 66.7% on 6 points — samples too small to rank. The robust signal is flapping: Galp Power OPC has 130 points oscillating between states out of 3291 (3.9%) and Galpgeste 29 out of 298 (9.7%), which inflates downtime readings for the largest fleets. On the other side, GREEN CHARGE has a median repair time of 10182 minutes (about 7 days) but only 6 closed cases. Action: publish uptime with a minimum n and separate flapping from real faults.",
+      "evidence": "594,1/671,9 h observadas; GLPP 130/3291 flappers; GREEN CHARGE mediana 10182 min (6 fechados)"
     },
     {
-      "id": "rapidos-sem-cartao-declarado",
+      "id": "metadados-por-validar",
       "kind": "long_tail",
       "impact": "medium",
       "opcs": [
@@ -107,16 +108,17 @@
         "GLPG",
         "MLTR",
         "EMEL",
-        "MOON",
         "ECOI",
-        "TRUE"
+        "MOON",
+        "TRUE",
+        "CONT"
       ],
       "sites": [],
-      "title_pt": "Todos os postos rápidos de oito OPCs aparecem sem autenticação bancária declarada",
-      "title_en": "Every fast site of eight OPCs appears without declared card authentication",
-      "body_pt": "O briefing mostra 724 de 724 sites rápidos da Galp Power sem cartão declarado, 156 de 156 na Repsol, 110 de 110 na Galpgeste e 59 de 59 na Mobiletric, num total de mais de mil postos. Uma ausência de 100% em redes tão distintas é mais provável ser campo por publicar do que uma limitação real do serviço. Confirmar `authentication` e `payment` no NAP evita que filtros de cartão excluam postos que na prática o aceitam.",
-      "body_en": "The brief shows 724 of 724 Galp Power fast sites without a declared card, 156 of 156 at Repsol, 110 of 110 at Galpgeste and 59 of 59 at Mobiletric, more than a thousand sites in total. A 100% absence across such different networks is more likely an unpublished field than a real service limitation. Confirming `authentication` and `payment` in NAP prevents card filters from excluding sites that in practice accept one.",
-      "evidence": "GLPP 724/724; REPS 156/156; GLPG 110/110; MLTR 59/59; também EMEL 18, MOON 16, ECOI 15 e TRUE 11, todos sem cartão declarado."
+      "title_pt": "Campos declarados sem validação: 1119 postos rápidos \"sem cartão\" e potências em W",
+      "title_en": "Unvalidated declared fields: 1119 fast sites \"without card\" and power in W",
+      "body_pt": "Em oito OPCs, 100% dos postos rápidos aparecem sem autenticação por cartão declarada: 729/729 na Galp Power OPC, 161/161 na REPSOL, 113/113 na Galpgeste, 59/59 na Mobiletric, num total de 1119. Uma taxa de 100% em todos é sinal de campo por preencher, não de ausência real de cartão, pelo que não deve ser publicada como facto. O mesmo defeito de validação aparece noutros campos: 18 de 1409 linhas de potência estão em W (>=1000), há tensões declaradas de 800250 V e 300000 V, e 45 casos de dc_placeholder_v em 7 OPCs. Ação: regras de plausibilidade (potência < 1000 kW, tensão em {400, 500, 800}, cartão obrigatório em posto rápido) para separar \"não declarado\" de \"não tem\".",
+      "body_en": "In eight OPCs, 100% of fast sites appear without declared card authentication: 729/729 at Galp Power OPC, 161/161 at REPSOL, 113/113 at Galpgeste, 59/59 at Mobiletric, 1119 in total. A 100% rate across all of them means the field is unfilled, not that cards are really unsupported, so it must not be published as fact. The same validation gap shows elsewhere: 18 of 1409 power rows are in W (>=1000), declared voltages of 800250 V and 300000 V exist, and there are 45 dc_placeholder_v cases across 7 OPCs. Action: plausibility rules (power < 1000 kW, voltage in {400, 500, 800}, card required at fast sites) to separate \"not declared\" from \"not supported\".",
+      "evidence": "1119/1119 postos rápidos sem cartão declarado (8 OPCs); 18/1409 potências em W; 45 dc_placeholder_v"
     }
   ],
   "model": "opencode/deepseek-v4.1-flash-free"
