@@ -595,7 +595,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 scripts/operator_names.py
+          rc=0
+          python3 scripts/operator_names.py || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            echo "::warning::operator_names incomplete (exit $rc); keeping existing issue state"
+            exit 0
+          fi
           report=data/operator_names.md
           title="Operadores por juntar no filtro do Procurar"
           open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --app github-actions \

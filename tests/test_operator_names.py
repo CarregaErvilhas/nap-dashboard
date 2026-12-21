@@ -123,6 +123,21 @@ class Sources(unittest.TestCase):
         text = on.report({}, {}, [], new)
         self.assertIn('- NAP (nome de `VIAV`): `Outro Nome`\n', text)
 
+    def test_unknown_nap_name_without_operator_id_is_reported(self):
+        self.csv('nap_static_sites.csv', ['operator_id', 'operator_name'],
+                 ['', 'Marca Nova'], ['', 'VVTE'])
+        new = on.new_in_sources(self.d)
+        self.assertEqual(new, [('NAP (nome sem `operatorId`)', 'Marca Nova')])
+
+    def test_malformed_json_source_is_marked_skipped(self):
+        with open(os.path.join(self.d, 'mobie_stations.json'), 'w', encoding='utf-8') as f:
+            f.write('{not json')
+        with open(os.path.join(self.d, 'ohmigo_chargers.json'), 'w', encoding='utf-8') as f:
+            json.dump({'wrong': []}, f)
+        skipped = []
+        self.assertEqual(on.new_in_sources(self.d, skipped=skipped), [])
+        self.assertEqual(skipped, ['mobie_stations.json', 'ohmigo_chargers.json'])
+
     def test_the_tracker_never_reaches_the_report(self):
         self.csv('opc_registry_authority.csv', ['party_id', 'party_code', 'cpo_name'], ['VIA', 'VIAV', 'Nome do tracker'])
         self.assertEqual(on.new_in_sources(self.d), [])

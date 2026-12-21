@@ -81,14 +81,14 @@ def group_key(name, site=None):
 
 def rename(con, table, column, attrs=None):
     """In a DuckDB table, every name in `column` becomes the operator's label.
-    `attrs`: a query of (name, operatorId) pairs, for names not in the table."""
+    `attrs`: a query of (name, operatorId) pairs; a single known ID wins over the name."""
     ids = {}
     for name, oid in con.execute(attrs).fetchall() if attrs else ():
         ids.setdefault(name, set()).add(oid)
     pairs = []
     for (name,) in con.execute(f'SELECT DISTINCT {column} FROM {table} WHERE {column} IS NOT NULL').fetchall():
         known = {i for i in ids.get(name, ()) if i in BY_ID}
-        new = label(name) if find(name) else label(name, known.pop()) if len(known) == 1 else name
+        new = label(name, known.pop()) if len(known) == 1 else label(name) if find(name) else name
         if new != name:
             pairs.append((name, new))
     con.execute('CREATE OR REPLACE TEMP TABLE op_labels (old VARCHAR, new VARCHAR)')

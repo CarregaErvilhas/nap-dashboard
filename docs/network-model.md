@@ -30,7 +30,8 @@ Who each `sites[].operatorId` is, one row per operator, from `assets/site/operat
 
 - `id` (the NAP `operatorId`), `code` (3 letters: the prefix of the site ids and MOBI.E's `partyId`) and `name` (what Postos PT shows).
 - `also`: the other names in use, today or in the archive, from the NAP, OSM and DGEG. To find an operator by what someone typed, match `name`, `also`, `legal`, `id` and `code`, without case, accents, punctuation or legal suffixes.
-- `legal` and `nif`: the company and its tax number, from DGEG's list. Absent when DGEG has no clear match.
+- `legal`: the company name kept in the operator table (taken from DGEG's list), retained even when the DGEG CSV is absent or has no match in the current run. Does not confirm a current DGEG match.
+- `nif`: the company's tax number (starting with 5, 6 or 9), added only when `legal` matches an entry in the current run's DGEG CSV (`dgeg_opc.csv`). Absent otherwise.
 - `group`: companies people look for as one ("REMO / Mota-Engil"). Join them in a filter or a search, never in prices or statistics: they are different companies with their own fees.
 
 A site's own `operator` keeps the NAP's spelling; where the NAP publishes none it is the one inferred from the EVSE ids (`operatorSrc: 'evse'`, above). An `operatorId` can be missing here for a while when it is new: fall back to the site's `operator`. Additive, so no `SCHEMA` bump.
