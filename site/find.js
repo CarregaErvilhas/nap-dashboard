@@ -211,133 +211,11 @@
   // been asked for (or opened) they stay, until «Limpar filtros».
   var showAll = false;
   var $ = function (id) { return document.getElementById(id); };
-  // <operator-names> scripts/operator_names.py runs this block as it is: keep it free of the DOM.
   var norm = function (s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
-
-  // The NAP spells one operator many ways ("Atlante Infra Portugal, S.A" / "... S.A." / "Atlante"):
-  // Procurar's filter has one entry per operator and shows the commonest spelling.
-  // One row per operator: its NAP codes (the site id's prefix and the operatorId), the name
-  // its key comes from, and every other name in use: the NAP's older and legal ones, and the
-  // brand in OSM (sites under construction), which without it is an entry of its own, with
-  // nothing in service. Case, accents, punctuation and legal suffixes don't matter.
-  // The names are the NAP's and OSM's, matched on the same site; never the tracker's.
-  var OPERATORS = [
-    ['ACC ACCI', 'Acciona', 'Acciona Recarga Portugal'],
-    ['ALF ALFA', 'Alfa Energia'],
-    ['ATL ATLA', 'Atlante', 'Atlante Portugal', 'Atlante Infra Portugal'],
-    ['AUC AUCH', 'Auchan'],
-    ['BBG BBGE', 'Morenergy', 'BBG Energia'],
-    ['BEL BELM', 'Blk Mobility', 'Bel Mobility'],
-    ['BLU BLUE', 'Bluecharge'],
-    ['BRI BRIG', 'Brightcity'],
-    ['CAP CAPW', 'Capwatt Services', 'CapWatt'],
-    ['CEV CEVE', 'CEVE'],
-    ['CGG CARG', 'Cargga Inteligente'],
-    ['CIR CIRC', 'Circuitos Energy Solutions', 'Circuitos de Inovação'],
-    ['CME CMEL', 'CME'],
-    ['CNT CONT', 'Continente', 'Modelo Continente Hipermercados'],
-    ['CON CONM', 'ConectaMais'],
-    ['CPS CEPS', 'Moeve', 'Cepsa'],
-    ['CSC CSCP', 'Cascais Próxima'],
-    ['DTE DTEI', 'DTE', 'DTE Instalações Especiais'],
-    ['ECI ECOI', 'Ecoinside', 'Ecoinside - Soluções em Ecoeficiência e Sustentabilidade'],
-    ['EDP EDPC', 'EDP Comercial', 'EDP'],
-    ['EGR EVGR', 'Green Evolut'],
-    ['EMA EMAC', 'EMACOM', 'EMACOM - Telecomunicações da Madeira'],
-    ['EML EMEL', 'EMEL', 'EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M.'],
-    ['EMT EMOB', 'Emobtec', 'Emobtec - Tec. Mobilidade Elétrica'],
-    ['ENB ENBL', 'Enable Mobility Solutions'],
-    ['EPK EPKS', 'Telpark'],
-    ['EPO EPOC', 'EPOCH'],
-    ['EVA EVAE', 'EVAZ Energy'],
-    ['EVC EVCE', 'EVCE Power / Mobismart', 'EVCE'],
-    ['EVI EVIO', 'EVIO', 'EVIO - Electrical Mobility'],
-    ['EVP EVPW', 'EVpower', 'EV Power', 'EVpower, Charging Solutions'],
-    ['EZC EZC3', 'EZ-Charg3'],
-    ['EZU EZUR', 'Ezu Energia'],
-    ['FAC FACT', 'FactorENERGIA', 'Factor Energia'],
-    ['FCT FCTO', 'Iberdrola / bp pulse', 'Fast Charging Together', 'Charging Together'],
-    ['FRI FRIO', 'Distrifrio Supermercados'],
-    ['FRR FRTR', 'Frontrow'],
-    ['GEN GENJ', 'Generation Journey'],
-    ['GLD GOLD', 'Goldenergy', 'Gold Energy'],
-    ['GLG GLPG', 'Galpgeste', 'Galp Gest'],
-    // "Galp Electric" is OSM's brand for Galp Power and Galpgeste alike: without the company, the larger one.
-    ['GLP GLPP', 'Galp Power', 'Galp Power OPC', 'Galp Electric'],
-    ['GRC GRCA', 'GRCAPP'],
-    ['GRN GREE', 'Green Charge', 'Green Charge - Mobilidade Elétrica'],
-    ['GSF GASF', 'Gasfomento', 'Gasfomento - Sistemas e Instalações de Gás'],
-    ['HEX HEXA', 'Hexagonal Ocean'],
-    ['HGP HIGH', 'High Green Power'],
-    ['HLX HELX', 'Helexia II', 'Helexia II Energy Services'],
-    ['HRZ HORZ', 'Powerdot', 'Horizon Distance'],
-    ['IBD IBRD', 'Iberdrola', 'Iberdrola Clientes Portugal'],
-    ['IHM IHOM', 'iHome'],
-    ['IMG IMAG', 'Image4all', 'Image4all - Eficiência Energética, Comunicação e Imagem'],
-    ['INT BINT', 'Bluint'],
-    ['IOY IONY', 'IONITY', 'IONITY GmbH'],
-    ['IVP INVP', 'Intervilapraia'],
-    ['KLS KLCS', 'KLC', 'KLC Serviços'],
-    ['KPM KPMS', 'KPM', 'KPM Serviços de Engenheria, Unip'],
-    ['LCG LOUL', 'Loulé Concelho Global', 'Loulé Concelho Global, EM'],
-    ['LOG LOGI', 'uCharge', 'Logical Gravity'],
-    ['LUZ LUSI', 'Lusiadaenergia', 'Luzigás'],
-    ['MEO MEOE', 'MEO', 'MEO Energia', 'MEO Energia - Comercialização de Energia'],
-    ['MLT MLTR', 'Galp / Mobiletric', 'Mobiletric'],
-    ['MOA MOBA', 'MOBI A', 'Mobel', 'MOBI A - Mobilidade e Ambiente'],
-    ['MOB MOBI', 'MOBI.E'],
-    ['MOO MOON', 'MOON'],
-    // One group moving from the Renewing brand to REMO: many MOT sites already carry REMO.
-    ['MOT MOTA REM REMO', 'REMO / Mota-Engil', 'REMO', 'Mota-Engil Renewing', 'Mota Engil II'],
-    ['NEU NEUR', 'Neureifen', 'Neureifen - Electric Mobility'],
-    ['NRG NRGS', 'Original Sunenergy', 'NRG'],
-    ['PAC PACO', 'PACORP'],
-    ['PAR PARI', 'Parinox Energia'],
-    ['PLG PLUG', 'e-Plug', 'Plug'],
-    ['PQT PQTJ', 'Parques Tejo', 'Parques Tejo, E.M.'],
-    ['PRI PRIO', 'Prio.E', 'Prio.E Mobility Solutions'],
-    ['PRP PROP', 'Propel', 'Propel - Produtos de Petróleo'],
-    ['PTE PTER', 'Petrotermica Energia'],
-    ['REP REPS', 'Repsol', 'Repsol Portuguesa', 'Repso1 Portuguesa'],
-    ['SAR SARE', 'Superareosa', 'Superareosa Supermercados'],
-    ['SCR SCRZ', 'Município de Santa Cruz'],
-    ['SDB SDBR', 'SodiBraga', 'SodiBraga - Supermercados'],
-    ['SEG SEGM', 'Segma', 'SEGMA - Serviços de Engenharia Gestão e Manutenção'],
-    ['SFF SFAF', 'Superfafe', 'Superfafe - Supermercados'],
-    ['SGM SGMR', 'Superguimarães', 'Superguimarães - Supermercados'],
-    ['SLV SILV', 'Silver Ridge', 'SR Energy', 'Silver Ridge - Asset Management'],
-    ['SLX SOLX', 'SOLX'],
-    ['TRK TRUE', 'WOWPLUG', 'True Kare'],
-    ['TSL TSLA', 'Tesla'],
-    ['VEI VEIM', 'Veimonte'],
-    ['VIA VIAV', 'Via Verde', 'VVTE', 'Via Verde Transição Energética'],
-    ['VIS VISA', 'Visacasa', 'Visacasa - Serviços de Assistência e Manutenção Global'],
-    ['WEN WENE', 'Wenea Services', 'Wenea Services Spain S.L.'],
-    ['ZUN ZUND ZUP ZUNP', 'Zunder', 'Zunder Portugal', 'Grupo Easycharger, SL']
-  ];
-  // Where the commonest spelling is not the name people look for.
-  var OP_LABEL = { continente: 'Continente', zunder: 'Zunder', remomotaengil: 'REMO / Mota-Engil' };
-  function opNorm(n) {
-    return norm(n).replace(/[^a-z0-9]+/g, ' ').replace(/\b(lda|s a|sa|ltd|unipessoal|sociedade)\b/g, ' ').replace(/ /g, '');  // "HighGreenPower" = "High Green Power"
-  }
-  var OP_BY_NAME = new Map(), OP_BY_CODE = new Map(), OP_ALSO = new Map();
-  OPERATORS.forEach(function (r) {
-    var k = opNorm(r[1]);
-    r[0].split(' ').forEach(function (c) { OP_BY_CODE.set(c, k); });
-    r.slice(1).forEach(function (n) { OP_BY_NAME.set(opNorm(n), k); });
-    OP_ALSO.set(k, r.join(' '));
-  });
-  // The name first; one that is not in the table goes by the site's NAP code, so an operator
-  // that changes its spelling stays in its entry. Sites the NAP publishes with no operator
-  // already carry the one their EVSE code gives (nap_etl.py, site_operator.py). Only an id with
-  // operator and municipality (VIA-OER-00285, VIA-MOBI-CSC-00188) gives a code: in CNT-00012 the CNT may be
-  // Continente or Cantanhede, so a new name there stays apart and is reported.
-  function opOf(s) {
-    if (!s.op) return '';
-    var k = opNorm(s.op);
-    return OP_BY_NAME.get(k) || OP_BY_CODE.get((/^([A-Z]{3})-(?:MOBI-)?[A-Z]{3}-\d/.exec(s.oop || '') || [])[1]) || k;
-  }
-  // </operator-names>
+  // One filter entry per operator, whatever the NAP or OSM call it (operators.js). Sites the
+  // NAP publishes with no operator already carry the one their EVSE code gives
+  // (nap_etl.py, site_operator.py), so `op` is the whole story.
+  var OPS = window.NAP_OPS;
   // Words people type for an operator that the NAP name does not contain.
   var OP_WORDS = [['tesla', 'suc supercharger supercharging destination'],
                   ['continente', 'plug charge plugandcharge pnc cnt modelo'],
@@ -409,7 +287,7 @@
       if (F.card && s.pay.indexOf('Multibanco/contactless') < 0) return false;
       if (F.wc && s.wc !== 'yes' && s.wc !== 'limited') return false;
       if (F.conn.length && !F.conn.some(function (c) { return s.conns.indexOf(c) >= 0; })) return false;
-      if (F.op.length && F.op.indexOf(s._g) < 0) return false;
+      if (F.op.length && F.op.indexOf(s._g.key) < 0) return false;
       if (F.region.length && F.region.indexOf(s.region) < 0) return false;
       if (F.dcv.length && !F.dcv.some(function (c) { return (s.dcv || []).indexOf(c) >= 0; })) return false;
       if (F.free && !freeCount(s)) return false;
@@ -1785,13 +1663,13 @@
     $('fMcsLi').hidden = !S.some(function (s) { return s.conns.indexOf('MCS') >= 0; });
     // One entry per operator group; the label is the commonest spelling in the data, and
     // the search box finds it by any of them.
-    var cnt = {}, spell = {};
-    S.forEach(function (s) { var k = s._g, n = s.op || OP_LABEL[k]; if (!k || !n) return; (cnt[k] = cnt[k] || {})[n] = (cnt[k][n] || 0) + 1; });
+    var cnt = {}, grp = {}, spell = {};
+    S.forEach(function (s) { var k = s._g.key, n = s.op; if (!k) return; grp[k] = s._g; (cnt[k] = cnt[k] || {})[n] = (cnt[k][n] || 0) + 1; });
     opGroup = {};
     Object.keys(cnt).forEach(function (k) {
       var names = Object.keys(cnt[k]).sort(function (a, b) { return cnt[k][b] - cnt[k][a] || a.length - b.length; });
-      spell[k] = names.concat(OP_LABEL[k] || [], OP_ALSO.get(k) || []).join(' ');
-      opGroup[k] = OP_LABEL[k] || names[0].replace(/\s+/g, ' ').trim();
+      spell[k] = names.concat(grp[k].names, grp[k].codes).join(' ');
+      opGroup[k] = grp[k].label || names[0].replace(/\s+/g, ' ').trim();
     });
     multi('fOp', 'op', Object.keys(opGroup).sort(function (a, b) { return opGroup[a].localeCompare(opGroup[b], 'pt'); }).map(function (k) { return [k, opGroup[k], spell[k]]; }), true);
     multi('fRegion', 'region', uniq(S.map(function (s) { return s.region; })).map(function (v) { return [v, t('rg_' + v)]; }));
@@ -1923,7 +1801,7 @@
       legend();
       // A location's name finds its sites, also the ones named only by their code.
       var ln = function (k) { var L = k && LOCS[k]; return L ? [L.n, L.en, L.a].filter(Boolean).join(' ') : ''; };
-      S.forEach(function (s) { s._g = opOf(s); s._k = norm([s.name, s.ext, s.city, s.op || s._g, s.osm_op, ln(s.sa)].concat(s.hw || [], s.old || [], s.codes || []).join(' ')); });
+      S.forEach(function (s) { s._g = OPS.group(s.op, s.oop); s._k = norm([s.name, s.ext, s.city, s.op, s._g.names, s.osm_op, ln(s.sa)].concat(s.hw || [], s.old || [], s.codes || []).join(' ')); });
       searchOn(true);
       options(); filter();
       if (linked) {

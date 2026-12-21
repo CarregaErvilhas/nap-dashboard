@@ -433,12 +433,12 @@ class SitesAtTest(unittest.TestCase):
         cont = json.dumps(dict(loc, operatorId='CONT', operatorName='Cont'))
         rows = [(T(0), 'D', 'added', cont), (T(0), 'D2', 'added', cont)]             # dadores
         rows += [(T(310), 'C%d' % i, 'added', json.dumps(loc)) for i in range(3)]
-        # publica-o com outro nome: conta no nome do operatorId, como os deduzidos
+        # publica-o com outro nome: conta no do operatorId (operator_table.py), como os deduzidos
         rows += [(T(320), 'C0', 'added', json.dumps(dict(loc, operatorId='CONT', operatorName='Cont SA')))]
         points = [(T(0), 'D/1', 'added', 'PT*CNT*E0*1'), (T(0), 'D2/1', 'added', 'PT*CNT*E9*1')]
         points += [(T(310), 'C%d/1' % i, 'added', 'PT*CNT*E%d*1' % (i + 1)) for i in range(3)]
         r = self.run_sites_at(rows, points, days=150, bulk_min=3)
-        self.assertEqual(r['bulk'], [{'day': '2025-11-07', 'op': 'Cont', 'n': 3}])
+        self.assertEqual(r['bulk'], [{'day': '2025-11-07', 'op': 'Continente', 'n': 3}])
 
     def test_empty_table(self):
         import archive_stats

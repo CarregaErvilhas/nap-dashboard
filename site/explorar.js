@@ -96,6 +96,8 @@
   var RATIO = { occ: 1, down: 1, fee: 1, adhoc: 1, direct: 1 }, MIN_N = 10, TOP = 10;
   // The price metrics, one per kind of price (N.prices): a mean never mixes kinds.
   var PRICE_OF = { fee: 'opc', adhoc: 'adhoc', direct: 'direct' }, feeKind = 'opc';
+  // One name per operator, whatever the NAP calls it: the history keeps the names of its day.
+  var OPS = window.NAP_OPS, OPS_NAME = function (n) { return OPS.name(n); };
   var P = [], V = {}, F = {}, metric = 'n', A = null, liveRes = null, snapshot = '';
   var siteInfo = new Map(), outline = null, H = null, open = {}, query = {};
   DIMS.forEach(function (d) { F[d] = new Set(); V[d] = []; });
@@ -104,7 +106,7 @@
   function prep(points) {
     P = points;
     P.forEach(function (p, i) {
-      V.op[i] = [p.operator_name || '_'];
+      V.op[i] = [OPS.name(p.operator_name) || '_'];
       V.city[i] = [p.city || '_'];
       V.pw[i] = [p.pw_class || '_'];
       V.conn[i] = p.connectors ? String(p.connectors).split('|') : ['_'];
@@ -183,7 +185,7 @@
     if (m && METRICS.indexOf(m) >= 0) metric = m;
     DIMS.forEach(function (d) {
       var raw = qs.get(d);
-      if (raw) raw.split('~').forEach(function (x) { if (x) F[d].add(x); });
+      if (raw) raw.split('~').forEach(function (x) { if (x) F[d].add(d === 'op' ? OPS.name(x) : x); });
     });
   }
   function writeHash() {
@@ -314,7 +316,7 @@
     var m = new Map();
     A.sel.forEach(function (p) {
       var s = m.get(p.site_external_id);
-      if (!s) m.set(p.site_external_id, s = { ext: p.site_external_id, city: p.city, op: p.operator_name, n: 0, kw: 0, free: 0, chg: 0, down: 0 });
+      if (!s) m.set(p.site_external_id, s = { ext: p.site_external_id, city: p.city, op: OPS.name(p.operator_name), n: 0, kw: 0, free: 0, chg: 0, down: 0 });
       s.n++; s.kw += p.kw || 0;
       if (p.status === 'available') s.free++; else if (p.status === 'charging' || p.status === 'shared') s.chg++;
       else if (p.status === 'outOfOrder' || p.status === 'inoperative') s.down++;
@@ -533,7 +535,7 @@
     if (!H || !H.daily || !H.daily.days.length) { $('tend').hidden = true; return; }
     $('tend').hidden = false;
     var opIx = new Set(), pwIx = new Set(), rgIx = new Set();
-    H.ops.forEach(function (o, i) { if (F.op.has(o)) opIx.add(i); });
+    H.ops.forEach(function (o, i) { if (F.op.has(OPS.name(o))) opIx.add(i); });
     H.pw.forEach(function (c, i) { if (F.pw.has(c)) pwIx.add(i); });
     H.regions.forEach(function (r, i) { if (F.region.has(r)) rgIx.add(i); });
     var okOp = function (i) { return !F.op.size || opIx.has(i); }, okPw = function (i) { return !F.pw.size || pwIx.has(i); }, okRg = function (i) { return !F.region.size || rgIx.has(i); };
@@ -623,7 +625,7 @@
     if (!Yr || !Yr.months || Yr.months.length < 2) { $('anos').hidden = true; return; }
     $('anos').hidden = false;
     var pick = function (list, f) { var s = new Set(); list.forEach(function (v, i) { if (f.has(v)) s.add(i); }); return s; };
-    var opIx = pick(Yr.ops, F.op), pwIx = pick(Yr.pw, F.pw), rgIx = pick(Yr.regions, F.region);
+    var opIx = pick(Yr.ops.map(OPS_NAME), F.op), pwIx = pick(Yr.pw, F.pw), rgIx = pick(Yr.regions, F.region);
     var okOp = function (i) { return !F.op.size || opIx.has(i); }, okPw = function (i) { return !F.pw.size || pwIx.has(i); }, okRg = function (i) { return !F.region.size || rgIx.has(i); };
     var nm = Yr.months.length, M = Yr.meta, zero = function () { return new Array(nm).fill(0); };
     var sum = function (block, keys, ok) {

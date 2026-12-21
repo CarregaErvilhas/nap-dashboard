@@ -48,7 +48,7 @@
     sessOut: '{n} sockets are left out: the plug does not match the power class, or the NAP declares none.',
     sessAc0: 'AC below 22 kW', sessAc1: 'AC 22 kW or more', sessDc1: 'DC 22–50 kW', sessDc2: 'DC 50–150 kW', sessDc3: 'DC 150–350 kW', sessDc4: 'DC 350 kW or more'
   });
-  var D = null, liveRes = null, PTS = null, sessKind = 'opc';
+  var D = null, liveRes = null, PTS = null, sessKind = 'opc', OPS = window.NAP_OPS;
   var $ = function (id) { return document.getElementById(id); };
 
   // rows: [[label, number|null, labelNode?]]
@@ -395,7 +395,7 @@
     D.status_pw = sw;
     D.occ_pw = D.occ_pw.map(function (x) { var a = P.filter(function (p) { return p.pw_class === x.c; });
       return { c: x.c, occ: occ(a), charging: a.filter(function (p) { return isBusy(p.status); }).length, active: a.filter(function (p) { return isAct(p.status); }).length }; });
-    D.occ_op = D.occ_op.map(function (x) { return { op: x.op, pts: x.pts, occ: occ(P.filter(function (p) { return p.operator_name === x.op; })) }; });
+    D.occ_op = D.occ_op.map(function (x) { return { op: x.op, pts: x.pts, occ: occ(P.filter(function (p) { return OPS.name(p.operator_name) === OPS.name(x.op); })) }; });
     var o = occ(P);
     if (o != null) {
       D.kpis.forEach(function (k) { if (/^Occupancy/.test(k.t)) { k.t = 'Occupancy (live)'; k.v = o.toFixed(1) + '%'; } });

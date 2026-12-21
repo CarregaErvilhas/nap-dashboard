@@ -54,6 +54,7 @@ class Net24h(unittest.TestCase):
             (ts(-30), 'site', 'B', 'added', 'b1', site('Velho', 'Op Dois', 'Porto')),
             (ts(-30), 'point', 'B/1', 'added', 'q1', point(50)),
             (ts(-30), 'site', 'F', 'added', 'f1', site('Pisca', 'Op Um')),
+            (ts(-30), 'site', 'G', 'added', 'g1', site('Praça', 'Atlante')),
             # na janela
             (ts(2), 'site', 'C', 'added', 'c1', site('Novo', 'Op Tres', 'Faro')),
             (ts(2), 'point', 'C/1', 'added', 'r1', point(150)),
@@ -62,6 +63,8 @@ class Net24h(unittest.TestCase):
             (ts(2), 'point', 'A/3', 'added', 'p3', point(11)),
             (ts(2), 'point', 'A/2', 'changed', 'p2b', point(11)),
             (ts(2), 'site', 'A', 'changed', 'a2', site('Mercado', 'Op Quatro')),
+            # outra grafia do mesmo operador: não é uma mudança de operador
+            (ts(3), 'site', 'G', 'changed', 'g2', site('Praça', 'Atlante Infra Portugal, S.A')),
             # sai e volta na janela: não é notícia
             (ts(3), 'site', 'F', 'removed', None, None),
             (ts(5), 'site', 'F', 'added', 'f1', site('Pisca', 'Op Um')),
