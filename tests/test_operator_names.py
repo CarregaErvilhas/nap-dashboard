@@ -136,7 +136,7 @@ class Sources(unittest.TestCase):
             json.dump({'wrong': []}, f)
         skipped = []
         self.assertEqual(on.new_in_sources(self.d, skipped=skipped), [])
-        self.assertEqual(skipped, ['mobie_stations.json', 'ohmigo_chargers.json'])
+        self.assertEqual(skipped, ['data/mobie_stations.json', 'data/ohmigo_chargers.json'])
 
     def test_the_tracker_never_reaches_the_report(self):
         self.csv('opc_registry_authority.csv', ['party_id', 'party_code', 'cpo_name'], ['VIA', 'VIAV', 'Nome do tracker'])
