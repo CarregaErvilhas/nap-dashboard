@@ -78,7 +78,7 @@ def new_in_sources(data='data', skipped=None):
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         parties = set()
         if skipped is not None:
-            skipped.append('mobie_stations.json')
+            skipped.append('data/mobie_stations.json')
     out += [('MOBI.E (`partyId`)', c) for c in sorted(parties - set(operator_table.BY_CODE))]
     try:
         sites = load_json(f'{data}/ohmigo_chargers.json', 128 * MB)['sites']
@@ -88,7 +88,7 @@ def new_in_sources(data='data', skipped=None):
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         names = Counter()
         if skipped is not None:
-            skipped.append('ohmigo_chargers.json')
+            skipped.append('data/ohmigo_chargers.json')
     # One site alone may be a mapping slip; a name in use shows up on more.
     out += [('OSM (`operator`)', n) for n, c in sorted(names.items(), key=lambda x: str(x[0]))
             if n and c >= OSM_MIN and not operator_table.find(n) and operator_table.norm(n) not in REVIEWED_OSM]
