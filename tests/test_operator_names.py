@@ -2,8 +2,10 @@
 
 Run with `venv/bin/python -m unittest discover -s tests`.
 """
+import json
 import os
 import shutil
+import subprocess
 import sys
 import unittest
 
@@ -40,6 +42,30 @@ class OperatorNames(unittest.TestCase):
         self.assertEqual(on.group_keys(sites, os.path.join(ROOT, on.FIND_JS)),
                          ['motaengilrenewing'] * 2 + ['galppower'] * 2)
         self.assertEqual(self.find(*sites), ({}, {}, []))
+
+    def test_osm_names_proven_by_the_nap_code(self):
+        sites = [nap('WOWPLUG', 'TRK-1'), osm('True Kare'), nap('uCharge', 'LOG-1'), osm('Logical Gravity'),
+                 nap('Iberdrola | BP Pulse', 'FCT-1'), osm('Fast Charging Together'),
+                 nap('Zunder', 'ZUN-1'), nap('Zunder Portugal', 'ZUP-1')]
+        keys = on.group_keys(sites, os.path.join(ROOT, on.FIND_JS))
+        self.assertEqual(keys[::2], keys[1::2])
+        self.assertEqual(self.find(*sites), ({}, {}, []))
+
+    def test_a_new_spelling_goes_by_the_nap_code(self):
+        sites = [nap('Via Verde Transição Energética, S.A.', 'VIA-1'), nap('VVTE', 'VIA-2'),
+                 nap('Nome Novo, S.A.', 'VIA-3')]
+        self.assertEqual(on.group_keys(sites, os.path.join(ROOT, on.FIND_JS)), ['viaverde'] * 3)
+
+    def test_table_has_no_code_or_name_twice(self):
+        with open(os.path.join(ROOT, on.FIND_JS), encoding='utf-8') as f:
+            block = f.read().split('// <operator-names>')[1].split('\n', 1)[1].split('// </operator-names>')[0]
+        js = block + """
+          var codes = OPERATORS.flatMap(r => r[0].split(' '));
+          var names = OPERATORS.flatMap(r => Array.from(new Set(r.slice(1).map(opNorm))));
+          var twice = a => a.filter((x, i) => a.indexOf(x) !== i);
+          process.stdout.write(JSON.stringify([twice(codes), twice(names), codes.length > 0]));"""
+        r = subprocess.run(['node', '-e', js], capture_output=True, encoding='utf-8', check=True)
+        self.assertEqual(json.loads(r.stdout), [[], [], True])
 
     def test_renamed_operator_keeps_its_code(self):
         split, _, _ = self.find(nap('Velha Marca', 'XYZ-1'), nap('Nova Marca, Lda', 'XYZ-2'))
