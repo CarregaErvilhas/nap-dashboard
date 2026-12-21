@@ -37,10 +37,10 @@ class OperatorNames(unittest.TestCase):
         self.assertEqual(self.find(*sites), ({}, {}, []))
 
     def test_osm_names_join_their_nap_operator(self):
-        sites = [nap('Mota-Engil Renewing', 'MOT-1'), osm('Mota Engil II'),
+        sites = [nap('Mota-Engil Renewing', 'MOT-1'), osm('Mota Engil II'), nap('REMO', 'REM-1'), osm('REMO'),
                  nap('Galp Power OPC', 'GLP-1'), osm('Galp Electric')]
         self.assertEqual(on.group_keys(sites, os.path.join(ROOT, on.FIND_JS)),
-                         ['motaengilrenewing'] * 2 + ['galppower'] * 2)
+                         ['remomotaengil'] * 4 + ['galppower'] * 2)
         self.assertEqual(self.find(*sites), ({}, {}, []))
 
     def test_osm_names_proven_by_the_nap_code(self):
