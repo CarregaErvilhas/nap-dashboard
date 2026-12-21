@@ -158,7 +158,7 @@ class Rows(unittest.TestCase):
         rows = self.build([site('A', 41, -8, code='AAA-00002')], [
             node(1, 40.1, -8, amenity='charging_station', name='Aldi', ref='MOBI-ABC-00114/155', fixme='x'),
             node(2, 42, -8, amenity='charging_station', ref='AAA-00002', fixme='x')])   # that one is 100 km away
-        self.assertEqual([r.get('codes') for r in rows], [['ABC-00114', 'ABC-00155'], None])
+        self.assertEqual([r.get('codes') for r in rows], [['MOBI-ABC-00114', 'MOBI-ABC-00155'], None])
 
     def test_a_lead_next_to_a_site_being_built_says_so(self):
         f = {'id': 'ab', 'geometry': {'type': 'Point', 'coordinates': [-8, 40.0001]}, 'properties': {'name': 'Possível novo posto'}}

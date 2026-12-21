@@ -60,7 +60,7 @@ def mall():
     geometria, mais um lugar sem código) e um posto CapWatt solto."""
     fx = Fixture()
     fx.place('way/100', 'mall', square(38.75, -9.19, 0.002), 'Centro Comercial X')
-    fx.area(200, square(38.7495, -9.1905, 0.0002), ref='MOBI-LSB-00001;LSB-00002', level='-1')
+    fx.area(200, square(38.7495, -9.1905, 0.0002), ref='LSB-00001;LSB-00002', level='-1')
     fx.area(300, square(38.7505, -9.1895, 0.0002))
     fx.node(38.7505, -9.1895, man_made='charge_point', ref='LSB-00003')
     fx.node(38.7506, -9.1895, man_made='charge_point', ref='LSB-00004')
@@ -129,10 +129,18 @@ class StationAreas(unittest.TestCase):
         fx.area(400, square(40.0, -8.0, 0.0002), ref='PRT-00001;PRT-00002')
         fx.node(40.0, -8.0, man_made='charge_point', ref='PRT-00001')
         fx.node(40.0001, -8.0, man_made='charge_point', ref='PRT-00002')
-        fx.node(40.0001, -8.0001, man_made='charge_point', ref='MOBI-PRT-00050')
+        fx.node(40.0001, -8.0001, man_made='charge_point', ref='PRT-00050')
         r = fx.build([site('S1', 'PRT-00001', 40.0, -8.0), site('S2', 'PRT-00002', 40.0, -8.0)],
                      planned=[{'id': 'OSM-n1', 'codes': ['PRT-00050'], 'lat': 40.0001, 'lon': -8.0001}])
         self.assertEqual(r['findings']['areas'], [])
+
+
+class MobiCode(unittest.TestCase):
+    def test_an_area_does_not_take_the_site_without_mobi(self):
+        # MOBI-ALM-00018 e ALM-00018 são postos diferentes.
+        lookup = station_areas.Lookup([site('GLP-ALM-00018', 'ALM-00018', 38.66, -9.2)])
+        self.assertIsNone(lookup('MOBI-ALM-00018'))
+        self.assertEqual(lookup('ALM-00018')['id'], 'GLP-ALM-00018')
 
 
 class NoHubs(unittest.TestCase):

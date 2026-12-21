@@ -259,7 +259,7 @@ def osm_rows(model, els):
     def site_at(key, e):
         s = by_el.get(key)
         for c in re.split(r'[;, ]+', e['tags'].get('ref') or ''):
-            s = s or by_code.get(c) or by_code.get(c.removeprefix('MOBI-'))
+            s = s or by_code.get(c)
         return s if s and dist_m(e['ll'], (s['lat'], s['lon'])) <= MATCH_M else None
 
     groups = []

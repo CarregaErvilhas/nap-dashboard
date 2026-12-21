@@ -33,7 +33,8 @@ class Codes(unittest.TestCase):
 
     def test_ref_and_name_together_without_repeats(self):
         self.assertEqual(codes_of('ALM-00114', 'Posto ALM-00114/155'), ['ALM-00114', 'ALM-00155'])
-        self.assertEqual(codes_of('MOBI-CHV-00002', ''), ['CHV-00002'])
+        self.assertEqual(codes_of('MOBI-CHV-00002', ''), ['MOBI-CHV-00002'])
+        self.assertEqual(codes_of('MOBI-CHV-00002/3'), ['MOBI-CHV-00002', 'MOBI-CHV-00003'])
 
     def test_text_without_a_code(self):
         self.assertEqual(codes_of('', None, 'Supercharger Leiria', 'A-1234', 'ABC-123456'), [])
@@ -136,7 +137,7 @@ class NotInNap(unittest.TestCase):
 
 
 class ToRows(unittest.TestCase):
-    """The NAP codes that drop a site: MOBI- on either side, and old_ref expanded."""
+    """The NAP codes that drop a site: as written, and old_ref expanded."""
 
     SITES = pd.DataFrame({'site_id': ['X-1', 'X-2'], 'external_id': ['MOBI-CHV-00002', 'ALM-00155'],
                           'latitude': ['41.0', '38.0'], 'longitude': ['-8.0', '-9.0'], 'city': ['Chaves', 'Almada']})
@@ -146,9 +147,10 @@ class ToRows(unittest.TestCase):
         stalls = [node(10 + i, 39.5, -8.5, man_made='charge_point', **t) for i, t in enumerate(stall_tags)]
         return to_rows([unit(site, 'operating', stalls, 1)], self.SITES, stall_codes=stall_codes)
 
-    def test_mobi_prefix_on_the_nap_side(self):
-        df, skipped = self.rows({**OPEN, 'ref': 'CHV-00002'})
-        self.assertEqual((len(df), skipped), (0, 1))
+    def test_mobi_is_part_of_the_code(self):
+        # The NAP has MOBI-CHV-00002 and ALM-00155: neither is the other form's site.
+        for ref, skipped in (('MOBI-CHV-00002', 1), ('CHV-00002', 0), ('ALM-00155', 1), ('MOBI-ALM-00155', 0)):
+            self.assertEqual(self.rows({**OPEN, 'ref': ref})[1], skipped, ref)
 
     def test_old_ref_is_expanded(self):
         df, skipped = self.rows(OPEN, [{'old_ref': 'ALM-00114/155'}])
