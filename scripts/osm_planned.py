@@ -249,6 +249,39 @@ def not_in_nap(rows, sites):
             if r['osm']['element'] not in taken and not taken.intersection(r['osm'].get('stalls', []))]
 
 
+def _refs(tags, *keys):
+    """The codes of `keys` as written (Continente's 0001PL0003), and the MOBI.E ones expanded."""
+    raw = [r.strip() for k in keys for r in str(tags.get(k) or '').split(';') if r.strip()]
+    return list(dict.fromkeys(raw + codes_of(*raw)))
+
+
+def removed_elements(items):
+    """The chargers OSM says were taken away (`removed:`), with the codes they had.
+
+    An element that also has a charger in any other state is not one: a charger was
+    put there again. Nor is one whose codes are all on another node now: it was drawn
+    anew, not taken away. An area does not count: its `ref` lists every code of the
+    place, and keeps those of chargers long gone."""
+    kinds = (('amenity', 'charging_station'), ('man_made', 'charge_point'))
+    states = ('', 'disused:', 'construction:', 'planned:', 'proposed:')
+    gone, still = [], set()
+    for i in items:
+        t = i['tags']
+        if any(t.get(p + k) == v for p in states for k, v in kinds):
+            if i['type'] == 'node':
+                still.update(_refs(t, 'ref'))
+        elif any(t.get('removed:' + k) == v for k, v in kinds):
+            gone.append(i)
+    out = []
+    for i in gone:
+        had = _refs(i['tags'], 'ref', 'old_ref', 'removed:ref')
+        codes = [c for c in had if c not in still]
+        if had and not codes:
+            continue
+        out.append({'osm': {'element': element(i)}, 'codes': codes, 'lat': round(i['lat'], 6), 'lon': round(i['lon'], 6)})
+    return out
+
+
 def operating_findings_md(rows, path=FINDINGS_OPERATING):
     """O item 16 do errors.md: os postos que o OSM dá como ao serviço e o NAP não
     publica (`rows`, o `operating` do modelo). Os que têm código MOBI.E saíram do

@@ -573,6 +573,11 @@ if operating is not None:
     print(f'{len(operating)} postos ao serviço no OSM e fora do NAP '
           f'({sum(1 for p in operating if p.get("access") == "customers")} só para clientes, '
           f'{sum(1 for p in operating if p["codes"])} com código MOBI.E que o NAP não publica)')
+# Retirados do local, segundo o OSM (`removed:`): o olh'o'posto di-lo na página
+# dos postos que saíram do NAP. Sem o dump a chave fica de fora.
+if os.path.exists(osm_planned.DUMP):
+    out['removed'] = osm_planned.removed_elements(osm_planned.load())
+    print(f'{len(out["removed"])} carregadores retirados do local, segundo o OSM')
 # Estações (scripts/station_areas.py, docs/network-model.md#stationareas). Aqui, e não
 # num passo à parte, porque precisa das posições finais (as do OSM). Sem o dump
 # do Overpass ou sem os lugares do Geofabrik a chave fica de fora: quem lê

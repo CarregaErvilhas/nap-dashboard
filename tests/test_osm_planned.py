@@ -11,7 +11,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
-from osm_planned import codes_of, in_service_units, not_in_nap, operating_findings_md, to_rows, unit  # noqa: E402
+from osm_planned import codes_of, in_service_units, not_in_nap, operating_findings_md, removed_elements, to_rows, unit  # noqa: E402
 import pandas as pd  # noqa: E402
 import tempfile  # noqa: E402
 
@@ -198,6 +198,33 @@ class Findings(unittest.TestCase):
             with open(path, encoding='utf-8') as fh:
                 text = fh.read()
         self.assertIn('| Linha 1 Linha 2 |', text)
+
+
+class Removed(unittest.TestCase):
+    @staticmethod
+    def el(n, **tags):
+        return {'type': 'node', 'id': n, 'lat': 41.0, 'lon': -8.0, 'tags': {k.replace('__', ':'): v for k, v in tags.items()}}
+
+    def test_a_removed_charge_point_keeps_the_codes_it_had(self):
+        got = removed_elements([self.el(1, removed__man_made='charge_point', old_ref='0001PL0003'),
+                                self.el(2, removed__amenity='charging_station', ref='ALM-00114/155'),
+                                self.el(3, removed__man_made='charge_point')])
+        self.assertEqual(got[0], {'osm': {'element': 'node/1'}, 'codes': ['0001PL0003'], 'lat': 41.0, 'lon': -8.0})
+        self.assertEqual(got[1]['codes'], ['ALM-00114/155', 'ALM-00114', 'ALM-00155'])
+        self.assertEqual(got[2]['codes'], [])
+
+    def test_the_ref_of_an_area_does_not_keep_a_charger(self):
+        # Continente Matosinhos: the area still listed the code of the one taken away.
+        area = {**self.el(9, amenity='charging_station', ref='0001PL0003;0001PL0011'), 'type': 'way'}
+        got = removed_elements([area, self.el(1, removed__man_made='charge_point', old_ref='0001PL0003')])
+        self.assertEqual([r['codes'] for r in got], [['0001PL0003']])
+
+    def test_a_charger_there_again_or_drawn_anew_is_not_removed(self):
+        got = removed_elements([self.el(1, removed__man_made='charge_point', man_made='charge_point'),
+                                self.el(2, removed__man_made='charge_point', old_ref='A1'),
+                                self.el(3, man_made='charge_point', ref='A1'),
+                                self.el(4, disused__man_made='charge_point', ref='A2')])
+        self.assertEqual(got, [])
 
 
 if __name__ == '__main__':
