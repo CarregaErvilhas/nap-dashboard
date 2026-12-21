@@ -214,34 +214,128 @@
   // <operator-names> scripts/operator_names.py runs this block as it is: keep it free of the DOM.
   var norm = function (s) { return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
 
-  // The NAP spells one operator many ways ("Atlante Infra Portugal, S.A" / "... S.A." / "Atlante").
-  // Group by name without accents, punctuation and legal suffixes; show the commonest spelling.
-  // OSM (sites under construction) uses the brand where the NAP has the legal name: without the
-  // alias the brand is an entry of its own, with nothing in service under it.
-  var OP_ALIAS = {
-    atlante: 'atlante infra portugal', 'atlante portugal': 'atlante infra portugal', 'galp gest': 'galpgeste',
-    'galp power opc': 'galp power', 'modelo continente hipermercados': 'continente', edp: 'edp comercial',
-    'repsol portuguesa': 'repsol', 'ionity gmbh': 'ionity', 'prio e mobility solutions': 'prio e', cepsa: 'moeve',
-    'dte instalacoes especiais': 'dte', 'helexia ii energy services': 'helexia ii', 'klc servicos': 'klc',
-    'wenea services spain s l': 'wenea services', 'emacom telecomunicacoes da madeira': 'emacom',
-    'ecoinside solucoes em ecoeficiencia e sustentabilidade': 'ecoinside',
-    'segma servicos de engenharia gestao e manutencao': 'segma',
-    'emel empresa municipal de mobilidade e estacionamento de lisboa e m': 'emel',
-    'loule concelho global em': 'loule concelho global', 'acciona recarga portugal': 'acciona',
-    mobiletric: 'galp mobiletric', 'circuitos de inovacao': 'circuitos energy solutions', 'bbg energia': 'morenergy',
-    'mota engil ii': 'mota engil renewing',
-    // OSM's brand for Galp Power and Galpgeste alike: without the company, the larger one.
-    'galp electric': 'galp power'
-  };
+  // The NAP spells one operator many ways ("Atlante Infra Portugal, S.A" / "... S.A." / "Atlante"):
+  // Procurar's filter has one entry per operator and shows the commonest spelling.
+  // One row per operator: its NAP codes (the site id's prefix and the operatorId), the name
+  // its key comes from, and every other name in use: the NAP's older and legal ones, and the
+  // brand in OSM (sites under construction), which without it is an entry of its own, with
+  // nothing in service. Case, accents, punctuation and legal suffixes don't matter.
+  // The names are the NAP's and OSM's, matched on the same site; never the tracker's.
+  var OPERATORS = [
+    ['ACC ACCI', 'Acciona', 'Acciona Recarga Portugal'],
+    ['ALF ALFA', 'Alfa Energia'],
+    ['ATL ATLA', 'Atlante', 'Atlante Portugal', 'Atlante Infra Portugal'],
+    ['AUC AUCH', 'Auchan'],
+    ['BBG BBGE', 'Morenergy', 'BBG Energia'],
+    ['BEL BELM', 'Blk Mobility', 'Bel Mobility'],
+    ['BLU BLUE', 'Bluecharge'],
+    ['BRI BRIG', 'Brightcity'],
+    ['CAP CAPW', 'Capwatt Services', 'CapWatt'],
+    ['CEV CEVE', 'CEVE'],
+    ['CGG CARG', 'Cargga Inteligente'],
+    ['CIR CIRC', 'Circuitos Energy Solutions', 'Circuitos de Inovação'],
+    ['CME CMEL', 'CME'],
+    ['CNT CONT', 'Continente', 'Modelo Continente Hipermercados'],
+    ['CON CONM', 'ConectaMais'],
+    ['CPS CEPS', 'Moeve', 'Cepsa'],
+    ['CSC CSCP', 'Cascais Próxima'],
+    ['DTE DTEI', 'DTE', 'DTE Instalações Especiais'],
+    ['ECI ECOI', 'Ecoinside', 'Ecoinside - Soluções em Ecoeficiência e Sustentabilidade'],
+    ['EDP EDPC', 'EDP Comercial', 'EDP'],
+    ['EGR EVGR', 'Green Evolut'],
+    ['EMA EMAC', 'EMACOM', 'EMACOM - Telecomunicações da Madeira'],
+    ['EML EMEL', 'EMEL', 'EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M.'],
+    ['EMT EMOB', 'Emobtec', 'Emobtec - Tec. Mobilidade Elétrica'],
+    ['ENB ENBL', 'Enable Mobility Solutions'],
+    ['EPK EPKS', 'Telpark'],
+    ['EPO EPOC', 'EPOCH'],
+    ['EVA EVAE', 'EVAZ Energy'],
+    ['EVC EVCE', 'EVCE Power / Mobismart', 'EVCE'],
+    ['EVI EVIO', 'EVIO', 'EVIO - Electrical Mobility'],
+    ['EVP EVPW', 'EVpower', 'EV Power', 'EVpower, Charging Solutions'],
+    ['EZC EZC3', 'EZ-Charg3'],
+    ['EZU EZUR', 'Ezu Energia'],
+    ['FAC FACT', 'FactorENERGIA', 'Factor Energia'],
+    ['FCT FCTO', 'Iberdrola / bp pulse', 'Fast Charging Together', 'Charging Together'],
+    ['FRI FRIO', 'Distrifrio Supermercados'],
+    ['FRR FRTR', 'Frontrow'],
+    ['GEN GENJ', 'Generation Journey'],
+    ['GLD GOLD', 'Goldenergy', 'Gold Energy'],
+    ['GLG GLPG', 'Galpgeste', 'Galp Gest'],
+    // "Galp Electric" is OSM's brand for Galp Power and Galpgeste alike: without the company, the larger one.
+    ['GLP GLPP', 'Galp Power', 'Galp Power OPC', 'Galp Electric'],
+    ['GRC GRCA', 'GRCAPP'],
+    ['GRN GREE', 'Green Charge', 'Green Charge - Mobilidade Elétrica'],
+    ['GSF GASF', 'Gasfomento', 'Gasfomento - Sistemas e Instalações de Gás'],
+    ['HEX HEXA', 'Hexagonal Ocean'],
+    ['HGP HIGH', 'High Green Power'],
+    ['HLX HELX', 'Helexia II', 'Helexia II Energy Services'],
+    ['HRZ HORZ', 'Powerdot', 'Horizon Distance'],
+    ['IBD IBRD', 'Iberdrola', 'Iberdrola Clientes Portugal'],
+    ['IHM IHOM', 'iHome'],
+    ['IMG IMAG', 'Image4all', 'Image4all - Eficiência Energética, Comunicação e Imagem'],
+    ['INT BINT', 'Bluint'],
+    ['IOY IONY', 'IONITY', 'IONITY GmbH'],
+    ['IVP INVP', 'Intervilapraia'],
+    ['KLS KLCS', 'KLC', 'KLC Serviços'],
+    ['KPM KPMS', 'KPM', 'KPM Serviços de Engenheria, Unip'],
+    ['LCG LOUL', 'Loulé Concelho Global', 'Loulé Concelho Global, EM'],
+    ['LOG LOGI', 'uCharge', 'Logical Gravity'],
+    ['LUZ LUSI', 'Lusiadaenergia', 'Luzigás'],
+    ['MEO MEOE', 'MEO', 'MEO Energia', 'MEO Energia - Comercialização de Energia'],
+    ['MLT MLTR', 'Galp / Mobiletric', 'Mobiletric'],
+    ['MOA MOBA', 'MOBI A', 'Mobel', 'MOBI A - Mobilidade e Ambiente'],
+    ['MOB MOBI', 'MOBI.E'],
+    ['MOO MOON', 'MOON'],
+    ['MOT MOTA', 'Mota-Engil Renewing', 'Mota Engil II'],
+    ['NEU NEUR', 'Neureifen', 'Neureifen - Electric Mobility'],
+    ['NRG NRGS', 'Original Sunenergy', 'NRG'],
+    ['PAC PACO', 'PACORP'],
+    ['PAR PARI', 'Parinox Energia'],
+    ['PLG PLUG', 'e-Plug', 'Plug'],
+    ['PQT PQTJ', 'Parques Tejo', 'Parques Tejo, E.M.'],
+    ['PRI PRIO', 'Prio.E', 'Prio.E Mobility Solutions'],
+    ['PRP PROP', 'Propel', 'Propel - Produtos de Petróleo'],
+    ['PTE PTER', 'Petrotermica Energia'],
+    ['REM REMO', 'REMO'],
+    ['REP REPS', 'Repsol', 'Repsol Portuguesa', 'Repso1 Portuguesa'],
+    ['SAR SARE', 'Superareosa', 'Superareosa Supermercados'],
+    ['SCR SCRZ', 'Município de Santa Cruz'],
+    ['SDB SDBR', 'SodiBraga', 'SodiBraga - Supermercados'],
+    ['SEG SEGM', 'Segma', 'SEGMA - Serviços de Engenharia Gestão e Manutenção'],
+    ['SFF SFAF', 'Superfafe', 'Superfafe - Supermercados'],
+    ['SGM SGMR', 'Superguimarães', 'Superguimarães - Supermercados'],
+    ['SLV SILV', 'Silver Ridge', 'SR Energy', 'Silver Ridge - Asset Management'],
+    ['SLX SOLX', 'SOLX'],
+    ['TRK TRUE', 'WOWPLUG', 'True Kare'],
+    ['TSL TSLA', 'Tesla'],
+    ['VEI VEIM', 'Veimonte'],
+    ['VIA VIAV', 'Via Verde', 'VVTE', 'Via Verde Transição Energética'],
+    ['VIS VISA', 'Visacasa', 'Visacasa - Serviços de Assistência e Manutenção Global'],
+    ['WEN WENE', 'Wenea Services', 'Wenea Services Spain S.L.'],
+    ['ZUN ZUND ZUP ZUNP', 'Zunder', 'Zunder Portugal', 'Grupo Easycharger, SL']
+  ];
   // Where the commonest spelling is not the name people look for.
-  var OP_LABEL = { continente: 'Continente' };
-  function opKey(n) {
-    var k = norm(n).replace(/[^a-z0-9]+/g, ' ').replace(/\b(lda|s a|sa|ltd|unipessoal|sociedade)\b/g, ' ').replace(/\s+/g, ' ').trim();
-    return (OP_ALIAS[k] || k).replace(/ /g, '');  // "HighGreenPower" = "High Green Power"
+  var OP_LABEL = { continente: 'Continente', zunder: 'Zunder' };
+  function opNorm(n) {
+    return norm(n).replace(/[^a-z0-9]+/g, ' ').replace(/\b(lda|s a|sa|ltd|unipessoal|sociedade)\b/g, ' ').replace(/ /g, '');  // "HighGreenPower" = "High Green Power"
   }
-  // Sites the NAP publishes with no operator already carry the one their EVSE code
-  // gives (nap_etl.py, site_operator.py), so `op` is the whole story.
-  function opOf(s) { return s.op ? opKey(s.op) : ''; }
+  var OP_BY_NAME = new Map(), OP_BY_CODE = new Map(), OP_ALSO = new Map();
+  OPERATORS.forEach(function (r) {
+    var k = opNorm(r[1]);
+    r[0].split(' ').forEach(function (c) { OP_BY_CODE.set(c, k); });
+    r.slice(1).forEach(function (n) { OP_BY_NAME.set(opNorm(n), k); });
+    OP_ALSO.set(k, r.join(' '));
+  });
+  // The name first; one that is not in the table goes by the site's NAP code, so an operator
+  // that changes its spelling stays in its entry. Sites the NAP publishes with no operator
+  // already carry the one their EVSE code gives (nap_etl.py, site_operator.py): without a
+  // name the code is not enough, as Cantanhede's sites start with Continente's CNT.
+  function opOf(s) {
+    if (!s.op) return '';
+    var k = opNorm(s.op);
+    return OP_BY_NAME.get(k) || OP_BY_CODE.get(String(s.oop || '').split('-')[0]) || k;
+  }
   // </operator-names>
   // Words people type for an operator that the NAP name does not contain.
   var OP_WORDS = [['tesla', 'suc supercharger supercharging destination'],
@@ -1695,7 +1789,7 @@
     opGroup = {};
     Object.keys(cnt).forEach(function (k) {
       var names = Object.keys(cnt[k]).sort(function (a, b) { return cnt[k][b] - cnt[k][a] || a.length - b.length; });
-      spell[k] = names.concat(OP_LABEL[k] || []).join(' ');
+      spell[k] = names.concat(OP_LABEL[k] || [], OP_ALSO.get(k) || []).join(' ');
       opGroup[k] = OP_LABEL[k] || names[0].replace(/\s+/g, ' ').trim();
     });
     multi('fOp', 'op', Object.keys(opGroup).sort(function (a, b) { return opGroup[a].localeCompare(opGroup[b], 'pt'); }).map(function (k) { return [k, opGroup[k], spell[k]]; }), true);

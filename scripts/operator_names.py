@@ -2,8 +2,8 @@
 """Operators that Procurar's filter splits or leaves empty (docs/pipeline.md).
 
 The NAP and OSM write one operator in several ways, and find.js groups them by
-name with a list of aliases. A new or renamed operator is not on that list, so
-its sites end up under an entry of their own. Groups the sites with find.js's
+name and NAP code with a table (OPERATORS). An operator that is not in it may end
+up under more than one entry. Groups the sites with find.js's
 own code and reports what a person has to decide. Finding cases is not an error:
 the exit code is 0, and refresh.yml turns the report into an issue.
 
@@ -23,10 +23,7 @@ OUT = 'data/operator_names.md'
 # Entries (find.js keys) with nothing in the NAP that were checked: no NAP
 # operator is the same company. The reason is for whoever reads this next.
 REVIEWED = {
-    'chargingtogether': 'only under construction, no namesake in the NAP',
     'gaprei': 'only under construction, no namesake in the NAP',
-    'logicalgravity': 'only under construction, no namesake in the NAP',
-    'truekare': 'only under construction, no namesake in the NAP',
     'unknown': 'what OSM has where nobody knows the operator',
 }
 # NAP codes that really are several operators: code -> the entries (find.js keys)
@@ -94,7 +91,7 @@ def report(split, empty, orphan):
     if not (split or empty or orphan):
         return ''
     out = ['Operadores novos ou renomeados que o filtro «Operador» do Procurar não junta. '
-           'Se for o mesmo operador, acrescentar o nome a `OP_ALIAS` em `assets/site/find.js`; '
+           'Se for o mesmo operador, acrescentar o nome ou o código à linha dele em `OPERATORS`, em `assets/site/find.js`; '
            'se não for, a `REVIEWED` (ou `REVIEWED_SPLIT`, para um código com vários operadores) '
            'em `scripts/operator_names.py`, com o motivo.']
     if split:
