@@ -33,7 +33,7 @@ Who each `sites[].operatorId` is, one row per operator, from `assets/site/operat
 - `legal` and `nif`: the company and its tax number, from DGEG's list. Absent when DGEG has no clear match.
 - `group`: companies people look for as one ("REMO / Mota-Engil"). Join them in a filter or a search, never in prices or statistics: they are different companies with their own fees.
 
-A site's own `operator` stays as the NAP publishes it. An `operatorId` can be missing here for a while when it is new: fall back to the site's `operator`. Additive, so no `SCHEMA` bump.
+A site's own `operator` keeps the NAP's spelling; where the NAP publishes none it is the one inferred from the EVSE ids (`operatorSrc: 'evse'`, above). An `operatorId` can be missing here for a while when it is new: fall back to the site's `operator`. Additive, so no `SCHEMA` bump.
 
 ## Joining OSM to the NAP
 
