@@ -53,8 +53,13 @@ class OperatorNames(unittest.TestCase):
 
     def test_a_new_spelling_goes_by_the_nap_code(self):
         sites = [nap('Via Verde Transição Energética, S.A.', 'VIA-1'), nap('VVTE', 'VIA-2'),
-                 nap('Nome Novo, S.A.', 'VIA-3')]
+                 nap('Nome Novo, S.A.', 'VIA-OER-00003')]
         self.assertEqual(on.group_keys(sites, os.path.join(ROOT, on.FIND_JS)), ['viaverde'] * 3)
+
+    def test_a_code_that_may_be_a_municipality_joins_nothing(self):
+        sites = [nap('Modelo Continente Hipermercados, S.A.', 'CNT-0001PL0001'), nap('Outro Operador', 'CNT-00012')]
+        self.assertEqual(on.group_keys(sites, os.path.join(ROOT, on.FIND_JS)), ['continente', 'outrooperador'])
+        self.assertEqual(self.find(*sites)[0], {'CNT': ['Modelo Continente Hipermercados, S.A.', 'Outro Operador']})
 
     def test_table_has_no_code_or_name_twice(self):
         with open(os.path.join(ROOT, on.FIND_JS), encoding='utf-8') as f:

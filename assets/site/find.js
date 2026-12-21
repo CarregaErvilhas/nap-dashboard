@@ -329,12 +329,13 @@
   });
   // The name first; one that is not in the table goes by the site's NAP code, so an operator
   // that changes its spelling stays in its entry. Sites the NAP publishes with no operator
-  // already carry the one their EVSE code gives (nap_etl.py, site_operator.py): without a
-  // name the code is not enough, as Cantanhede's sites start with Continente's CNT.
+  // already carry the one their EVSE code gives (nap_etl.py, site_operator.py). Only an id with
+  // operator and municipality (VIA-OER-00285) gives a code: in CNT-00012 the CNT may be
+  // Continente or Cantanhede, so a new name there stays apart and is reported.
   function opOf(s) {
     if (!s.op) return '';
     var k = opNorm(s.op);
-    return OP_BY_NAME.get(k) || OP_BY_CODE.get(String(s.oop || '').split('-')[0]) || k;
+    return OP_BY_NAME.get(k) || OP_BY_CODE.get((/^([A-Z]{3})-[A-Z]{3}-\d/.exec(s.oop || '') || [])[1]) || k;
   }
   // </operator-names>
   // Words people type for an operator that the NAP name does not contain.
