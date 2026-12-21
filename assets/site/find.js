@@ -287,7 +287,8 @@
     ['MOA MOBA', 'MOBI A', 'Mobel', 'MOBI A - Mobilidade e Ambiente'],
     ['MOB MOBI', 'MOBI.E'],
     ['MOO MOON', 'MOON'],
-    ['MOT MOTA', 'Mota-Engil Renewing', 'Mota Engil II'],
+    // One group moving from the Renewing brand to REMO: many MOT sites already carry REMO.
+    ['MOT MOTA REM REMO', 'REMO / Mota-Engil', 'REMO', 'Mota-Engil Renewing', 'Mota Engil II'],
     ['NEU NEUR', 'Neureifen', 'Neureifen - Electric Mobility'],
     ['NRG NRGS', 'Original Sunenergy', 'NRG'],
     ['PAC PACO', 'PACORP'],
@@ -297,7 +298,6 @@
     ['PRI PRIO', 'Prio.E', 'Prio.E Mobility Solutions'],
     ['PRP PROP', 'Propel', 'Propel - Produtos de Petróleo'],
     ['PTE PTER', 'Petrotermica Energia'],
-    ['REM REMO', 'REMO'],
     ['REP REPS', 'Repsol', 'Repsol Portuguesa', 'Repso1 Portuguesa'],
     ['SAR SARE', 'Superareosa', 'Superareosa Supermercados'],
     ['SCR SCRZ', 'Município de Santa Cruz'],
@@ -316,7 +316,7 @@
     ['ZUN ZUND ZUP ZUNP', 'Zunder', 'Zunder Portugal', 'Grupo Easycharger, SL']
   ];
   // Where the commonest spelling is not the name people look for.
-  var OP_LABEL = { continente: 'Continente', zunder: 'Zunder' };
+  var OP_LABEL = { continente: 'Continente', zunder: 'Zunder', remomotaengil: 'REMO / Mota-Engil' };
   function opNorm(n) {
     return norm(n).replace(/[^a-z0-9]+/g, ' ').replace(/\b(lda|s a|sa|ltd|unipessoal|sociedade)\b/g, ' ').replace(/ /g, '');  // "HighGreenPower" = "High Green Power"
   }
