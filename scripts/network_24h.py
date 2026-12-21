@@ -39,6 +39,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from archive_history import ARCHIVE_EPOCH, PATH_RE, _get, from_manifest  # noqa: E402
+import operator_table  # noqa: E402
 import site_operator  # noqa: E402
 import socket_states  # noqa: E402
 
@@ -242,8 +243,9 @@ def compute(con, start, end):
             n, kw = site_pts(sid, 'before')
             out['sites_removed'].append(dict(info, n=n, kw=kw))
         elif r['before'] and r['now'] and r['changed']:
-            o0, o1 = (r['a0'] or {}).get('operatorName'), (r['a1'] or {}).get('operatorName')
-            if o0 and o1 and o0.strip().casefold() != o1.strip().casefold():
+            # Outra grafia do mesmo operador não é uma mudança de operador.
+            (o0, i0), (o1, i1) = (((r[a] or {}).get('operatorName'), (r[a] or {}).get('operatorId')) for a in ('a0', 'a1'))
+            if o0 and o1 and operator_table.key(o0, i0) != operator_table.key(o1, i1):
                 out['op_changes'].append(dict(site_info(sid), **{'from': o0, 'to': o1}))
 
     # Tomadas novas/saídas em locais que já existiam e continuam; potência.

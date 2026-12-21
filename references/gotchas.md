@@ -43,7 +43,7 @@
 
 ## Identidade de operador (`operator_id` não é uma chave de OPC)
 
-- **Nunca agrupar só pelo `operator_id` do NAP.** Há 21 ids com mais do que um `operator_name` (3448 sites; só a `ATLA` tem 7 grafias em 598 sites) e 3 operadores publicam com o `PartyCode` do registo em vez do `PartyId` (`BBGE`, `CIRC`, `CONT`).
+- **Nunca agrupar nem comparar operadores pelo `operator_name`**: usar a tabela `assets/site/operators.js` (`scripts/operator_table.py`, ver docs/pipeline.md, "Operator names"). Nem o `operator_id` sozinho é uma chave de OPC no tracker: há 21 ids com mais do que um `operator_name` (3448 sites; só a `ATLA` tem 7 grafias em 598 sites) e 3 operadores publicam com o `PartyCode` do registo em vez do `PartyId` (`BBGE`, `CIRC`, `CONT`).
 - **O `CONT` é uma desatribuição genuína**: o NAP publica 450 sites como "Modelo Continente Hipermercados, S.A." — o adquirente — enquanto o CPO é a `CNT` "Continente Plug & Charge". É também por isso que o cruzamento de assets precisa de `CNT-0002PL0012` e de `0002PL0012`: o prefixo ora aparece, ora não.
 - A tabela autoritativa `PartyId | PartyCode | nome` vem do tracker de erros PCVE (`data/opc_registry_authority.csv`, via `scripts/tracker_sync.py`). O `scripts/tracker_checks.py` resolve um operador pelo `operator_name` (exato e depois por contenção, para variantes da forma legal como "Acciona Recarga Portugal" contra "ACCIONA RECARGA PORTUGAL,UNIPESSOAL LDA") — logo um operador que se renomeie deixa de resolver até o tracker acompanhar. É uma limitação da fonte, não um defeito a tapar com correspondência difusa.
 

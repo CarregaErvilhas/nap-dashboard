@@ -22,6 +22,7 @@ import build_site
 import motorway_stops
 from md_safe import facts_md, html_md
 import nap_static_checks
+import operator_table
 from opc_anomalies import expected_power as _ohm_expected
 from network_news import md_inline as _md_inline
 import osm_tags
@@ -133,7 +134,11 @@ pts['status'] = [
 # By site_id: a site with no externalIdentifier of its own has none (nap_etl).
 site_map = S.set_index('site_id')
 pts['city'] = pts['site_id'].map(site_map['city'])
-pts['operator_name'] = pts['operator_id'].map(S.drop_duplicates('operator_id').set_index('operator_id')['operator_name'])
+# Um operador, um nome, seja qual for a grafia de cada posto (operator_table.py):
+# pelo operator_name do NAP, a Atlante aparecia duas vezes nos 15 maiores. As
+# fichas dos postos (sites.json) ficam com o nome que o NAP publica.
+S['op_label'] = [operator_table.label(n, i) for n, i in zip(S.operator_name, S.operator_id)]
+pts['operator_name'] = pts['operator_id'].map(S.drop_duplicates('operator_id').set_index('operator_id')['op_label'])
 pts['region'] = pts['site_id'].map(site_map['region'])
 opc_cols = OPC[PK + ['opc_operador', 'opc_tipo_posto', 'ENERGY', 'TIME', 'FLAT', 'regime', 'NAP_UNICO']]
 pts = pts.merge(opc_cols, on=PK, how='left')
@@ -429,8 +434,7 @@ occupancy_overall = (active.status == 'charging').mean() * 100
 
 agg_status = pts.status.value_counts().to_dict()
 agg_region = S.region.value_counts().to_dict()
-agg_op_sites = S.groupby('operator_name')['external_id'].count().sort_values(ascending=False).head(15)
-op_names = S.drop_duplicates('operator_id').set_index('operator_id')['operator_name']
+agg_op_sites = S.groupby('op_label')['external_id'].count().sort_values(ascending=False).head(15)
 agg_op_pts = pts.operator_name.value_counts().head(15)
 agg_pw = pts.pw_class.value_counts().to_dict()
 agg_conn = P.connector_type.map(lambda t: CONN_NAMES.get(t, t)).value_counts().to_dict()
@@ -443,7 +447,7 @@ for c in ['AC slow (<22kW)', 'AC/DC 22-50kW', 'DC fast 50-150kW', 'DC ultra 150-
     agg_occ_pw.append({'c': c, 'occ': round((act.status == 'charging').mean() * 100, 1) if len(act) else None,
                        'charging': int((a.status == 'charging').sum()), 'active': int(len(act))})
 agg_op_occ = []
-for op in pts.operator_name.value_counts().head(15).index:
+for op in agg_op_pts.index:
     a = pts[pts.operator_name == op]
     act = a[a.status.isin(['charging', 'available'])]
     agg_op_occ.append({'op': op, 'pts': int(len(a)),
@@ -943,7 +947,7 @@ _ops = {}
 for _s in _model_sites:
     if not _s.get('models'):
         continue
-    o = _ops.setdefault(_s.get('operator') or '?', {'n': 0, 'm': {}})
+    o = _ops.setdefault(operator_table.label(_s.get('operator'), _s.get('operatorId')) or '?', {'n': 0, 'm': {}})
     o['n'] += 1
     for _m in _s['models']:
         o['m'][_m['name']] = o['m'].get(_m['name'], 0) + 1

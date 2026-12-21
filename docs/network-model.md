@@ -24,6 +24,17 @@ Nothing from the PCVE tracker goes into the model: it is a third party's data wi
 
 Where OSM agrees with the NAP, the point lists those fields in `osmSame` (`["a", "v"]`), so ohmigo can tell a value confirmed on the charger from one only the operator declared (a DC socket's current decides the power a 400 V car gets).
 
+## `operators`
+
+Who each `sites[].operatorId` is, one row per operator, from `assets/site/operators.js` (`operator_table.public()`):
+
+- `id` (the NAP `operatorId`), `code` (3 letters: the prefix of the site ids and MOBI.E's `partyId`) and `name` (what Postos PT shows).
+- `also`: the other names in use, today or in the archive, from the NAP, OSM and DGEG. To find an operator by what someone typed, match `name`, `also`, `legal`, `id` and `code`, without case, accents, punctuation or legal suffixes.
+- `legal` and `nif`: the company and its tax number, from DGEG's list. Absent when DGEG has no clear match.
+- `group`: companies people look for as one ("REMO / Mota-Engil"). Join them in a filter or a search, never in prices or statistics: they are different companies with their own fees.
+
+A site's own `operator` stays as the NAP publishes it. An `operatorId` can be missing here for a while when it is new: fall back to the site's `operator`. Additive, so no `SCHEMA` bump.
+
 ## Joining OSM to the NAP
 
 All joined from the Overpass dump in `data/umap_cache/todos.json` by `ref` = NAP `external_id` (any code form, so Continente's `0001PL0002` joins too; ≤1 km from the NAP point, or farther in the right concelho, below). A `MOBI-` prefix on the OSM `ref` is dropped only when the ref as written is not a NAP code (`osm_tags.nap_code`): some NAP sites really are `MOBI-XXX-00000`, some next to a `XXX-00000`, and stripping it always left them unmatched. An element whose `ref` is no NAP code (missing, a typo like `MLG-00022`, a bay number like `1A`) joins by its `ref:EU:EVSE` instead: each socket id (`PT*EDP*E*MGL*00022*1`, `evse_key`) names its NAP point and so its site (`osm_tags.evse_sites`; an id the NAP gives two sites is dropped). The `ref` wins when both are there.

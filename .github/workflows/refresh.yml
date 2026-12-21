@@ -74,7 +74,7 @@ env:
   OSM_SOURCE: ${{ vars.OSM_SOURCE }}
   SITE_FILES: >-
     index.html rede.html explorar.html operadores.html grupo.html estados.html confirmar.html volta.html privacidade.html condicoes.html 404.html
-    app.css vizinho.css license-bar.css boot.js common.js install.js vizinho.js license-bar.js group.json find.js posto.js local.js uso.js energia.js paragens.js rede.js operadores.js estados.js confirmar.js confirmar.css volta-redirect.js explorar.js explorar.css grupo.js grupo.css
+    app.css vizinho.css license-bar.css boot.js common.js install.js vizinho.js license-bar.js group.json operators.js find.js posto.js local.js uso.js energia.js paragens.js rede.js operadores.js estados.js confirmar.js confirmar.css volta-redirect.js explorar.js explorar.css grupo.js grupo.css
     grupo/carro.svg grupo/ohmigo.svg grupo/voltaria.svg grupo/ceme.svg grupo/nap.svg grupo/oop.svg grupo/cabosolto.svg grupo/pano.svg grupo/ampere.svg
     fonts/nunito-latin.woff2 fonts/OFL-Nunito.txt
     mapa.mjs vendor/maplibre/maplibre-gl.mjs vendor/maplibre/maplibre-gl-worker.mjs

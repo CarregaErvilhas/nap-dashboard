@@ -10,6 +10,7 @@ Portuguese EV charging network: pipeline (`scripts/`) → network model + static
 | `assets/`, `site/`, front end, map | [docs/site.md](docs/site.md) |
 | AmpereArchive, last 24 h, per-site usage | [docs/archive.md](docs/archive.md) |
 | `.github/workflows/`, secrets, deploy | [docs/workflows.md](docs/workflows.md) |
+| operator names, codes and groups: one table, `assets/site/operators.js` | [docs/pipeline.md](docs/pipeline.md) |
 | NAP/MOBI.E joins, prices, operator ids, tracker xlsx | [references/gotchas.md](references/gotchas.md) |
 | open work | [docs/plan.md](docs/plan.md) |
 

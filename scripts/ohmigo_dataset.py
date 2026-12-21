@@ -68,6 +68,7 @@ import motorway_stops
 import osm_places
 from charger_photos import usable_index
 import osm_planned
+import operator_table
 from opc_tariffs import Tariffs, has_ceme, regime
 import price_kinds
 from osm_tags import OSM_NUMBERS, evse_key, evse_sites, osm_by_code, osm_for_point, resolve, sane_osm, takes_turns
@@ -488,6 +489,8 @@ except (OSError, ValueError, KeyError) as e:
 out = {
     'schema': SCHEMA,
     'generatedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+    # Who each sites[].operatorId is: names, codes, company and group (docs/network-model.md).
+    'operators': operator_table.public(f'{DATA}/dgeg_opc.csv'),
     'sites': [s for s in sites.values() if s['points']],
 }
 

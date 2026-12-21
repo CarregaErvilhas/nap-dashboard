@@ -76,6 +76,7 @@ Top-level keys:
 | --- | --- | --- |
 | `schema` | integer | `2` today |
 | `generatedAt` | ISO 8601 UTC string | Build time, not a NAP timestamp |
+| `operators` | array? | Who each `sites[].operatorId` is: names, codes, company and group ([network-model.md](network-model.md#operators)). Absent in older models |
 | `sites` | array | One record per NAP site with at least one socket |
 | `planned` | array? | OSM says planned/under construction and the NAP lacks it; absent when OSM was not read |
 | `operating` | array? | OSM says operating and no NAP site has it; absent when OSM was not read |

@@ -23,6 +23,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import operator_table  # noqa: E402
 import site_operator  # noqa: E402
 import socket_states  # noqa: E402
 
@@ -186,6 +187,10 @@ FROM (SELECT DISTINCT site_id, point_id FROM spans) k
 LEFT JOIN s USING (site_id) LEFT JOIN p USING (site_id, point_id);
 """
 
+# Os nomes que o arquivo tem, com o operatorId que os publicou (operator_table.rename).
+OPERATORS_SQL = """SELECT DISTINCT json_extract_string(attrs, '$.operatorName'), json_extract_string(attrs, '$.operatorId')
+FROM static_versions WHERE kind = 'site' AND json_extract_string(attrs, '$.operatorName') IS NOT NULL"""
+
 
 def build(con, start_cap=None, end_cap=None, gap_min=GAP_MIN):
     """Cria as tabelas temporárias comuns. Devolve o bloco de cobertura."""
@@ -213,6 +218,8 @@ def build(con, start_cap=None, end_cap=None, gap_min=GAP_MIN):
     fill_operators(con)
     con.execute("""UPDATE sockets SET operator = e.operator FROM site_op_evse e
                    WHERE sockets.site_id = e.site_id AND sockets.operator = '(sem OPC)'""")
+    # Um nome por operador: o arquivo guarda a grafia de cada posto e de cada época.
+    operator_table.rename(con, 'sockets', 'operator', OPERATORS_SQL)
     # A telemetria suspeita (parada, oscila com unknown) é sobre o que o
     # operador declara: os mesmos spans, sem os estados relidos.
     spans_sql = next(x for x in part2.split(';') if 'TEMP TABLE spans AS' in x)
@@ -626,6 +633,7 @@ def sites_at(con, days=GROWTH_DAYS, bulk_min=BULK_MIN):
           LEFT JOIN site_op_evse e ON e.site_id = last.key
         ) f
         WHERE site_moves.key = f.key AND site_moves.o IS NULL AND f.op IS NOT NULL""")
+    operator_table.rename(con, 'site_moves', 'o', OPERATORS_SQL)
     bulk = con.execute("""
         SELECT d, o, count(*) FILTER (WHERE first) - count(*) FILTER (WHERE move = 'out') AS n
         FROM site_moves
