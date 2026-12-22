@@ -285,19 +285,6 @@ def km(lat1, lon1, lat2, lon2):
     return 2 * 6371 * math.asin(math.sqrt(a))
 
 
-def nap_code(ref, codes):
-    """O código do NAP a que um `ref` do OSM se refere.
-
-    O OSM escreve muitas vezes `MOBI-LSB-00001` por `LSB-00001`, mas há locais
-    do NAP cujo código tem mesmo o prefixo (`MOBI-CHV-00002`), às vezes ao lado
-    de outro sem ele (`CHV-00002`). Por isso primeiro o ref tal como está, só
-    depois sem `MOBI-`."""
-    ref = ref.strip()
-    if ref in codes or not ref.startswith('MOBI-'):
-        return ref
-    return ref[5:]
-
-
 # Um posto que o OSM dá como desativado ou em obra continua a ser o elemento
 # desse local (o "Ver no OSM" abre-o), mas as tags dele não descrevem o posto
 # de hoje: não entram em mais nada.
@@ -367,7 +354,9 @@ def osm_by_code(sites_by_code, dump=OSM_DUMP, evse_to_code=None, far_ok=None):
             at = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else (None, None)
         if at[0] is None:
             continue
-        refs = [nap_code(r, sites_by_code) for r in str(t.get('ref', '')).split(';') if r.strip()]
+        # O `ref` tal como está: MOBI- faz parte do código. MOBI-ALM-00018 e
+        # ALM-00018 são postos diferentes, muitas vezes de operadores diferentes.
+        refs = [r.strip() for r in str(t.get('ref', '')).split(';') if r.strip()]
         if evse_to_code and not any(r in sites_by_code for r in refs):
             refs = sorted({evse_to_code[k] for k in map(evse_key, str(t.get('ref:EU:EVSE', '')).split(';'))
                            if k in evse_to_code})
@@ -419,7 +408,7 @@ def osm_by_code(sites_by_code, dump=OSM_DUMP, evse_to_code=None, far_ok=None):
                 if is_point and len(keys) >= 2:
                     units.setdefault(code, []).append(keys)
             for r in str(t.get('old_ref', '')).split(';'):
-                r = nap_code(r, sites_by_code)
+                r = r.strip()
                 # Um código antigo que hoje é de outro local apontaria para o
                 # posto errado: fica de fora.
                 if r and r != code and r not in sites_by_code:

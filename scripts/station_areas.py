@@ -91,9 +91,9 @@ def is_charger(tags):
 
 
 class Lookup:
-    """O posto do modelo de um código do OSM: o código MOBI.E (com ou sem o
-    prefixo MOBI-) ou o id do NAP (o dos Tesla). Um código de dois postos não
-    serve a nenhum."""
+    """O posto do modelo de um código do OSM: o código MOBI.E tal como está
+    (MOBI- faz parte dele) ou o id do NAP (o dos Tesla). Um código de dois
+    postos não serve a nenhum."""
 
     def __init__(self, sites):
         self.by = {}
@@ -103,10 +103,7 @@ class Lookup:
                     self.by[k] = None if k in self.by and self.by[k] is not s else s
 
     def __call__(self, ref):
-        for k in (ref, ref[5:] if ref.startswith('MOBI-') else None):
-            if k and self.by.get(k):
-                return self.by[k]
-        return None
+        return self.by.get(ref)
 
 
 def load_manual(path):
@@ -173,7 +170,7 @@ def station_areas(els, lookup, planned_codes=frozenset()):
                 # Um código com a forma dos da MOBI.E que não existe no modelo:
                 # um posto que o NAP não publica, ou uma gralha. Vai para as
                 # discordâncias, e conta como lugar (o carregador está lá).
-                typo = ([r for r in refs if NAP_CODE.match(r) and r.removeprefix('MOBI-') not in planned_codes]
+                typo = ([r for r in refs if NAP_CODE.match(r) and r not in planned_codes]
                         if not hit and state == 'active' else [])
                 unknown.update(typo)
                 coded = coded or bool(hit or typo)
@@ -245,7 +242,7 @@ def build(sites, todos_path=TODOS, places_path=PLACES, manual_path=MANUAL, plann
     # --- Estações ----------------------------------------------------------
     # Os códigos dos postos em construção (osm_planned.py): ainda não estão no
     # NAP por estarem em obra, não por gralha.
-    pcodes = {c.removeprefix('MOBI-') for p in planned or [] for c in p.get('codes', [])}
+    pcodes = {c for p in planned or [] for c in p.get('codes', [])}
     raw = station_areas(els, lookup, pcodes)
     findings = [a for a in raw if a['missing'] or a['extra'] or a['unknown']]
     # Um posto em duas áreas (áreas sobrepostas): fica na que o tem no `ref`,
