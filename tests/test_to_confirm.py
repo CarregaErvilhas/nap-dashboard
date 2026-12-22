@@ -254,6 +254,27 @@ class LeadIds(unittest.TestCase):
         # The same for a page merged into another: it left the list, but its id still answers.
         self.assertEqual(self.ids([self.lead('new')], {'AAA-00001': (40.0, -8.0)}, before), {'new': self.OLD})
 
+    def test_a_merged_page_is_not_swapped_for_one_beside_it(self):
+        # OLD left the list (merged) and still answers; OTHER is a lead that is gone.
+        before = [self.lead('x', oop=self.OLD)]
+        self.assertEqual(self.ids([self.lead('x')], {self.OTHER: (40.0, -8.0)}, before), {'x': self.OLD})
+
+    def test_a_lead_that_comes_back_does_not_share_its_old_page(self):
+        x, y = self.lead('x'), self.lead('y')
+        ids = self.ids([x, y], None, [self.lead('y', oop=tc.new_id(x))])
+        self.assertEqual(ids['y'], tc.new_id(x))
+        self.assertRegex(ids['x'], r'^CNF-[0-9a-f]{10}$')
+        self.assertNotEqual(ids['x'], ids['y'])
+
+    def test_the_newest_published_list_counts(self):
+        old, new = ({'generated': f'2026-12-{d}T06:00:00+00:00', 'rows': [self.lead(d)]} for d in ('20', '21'))
+        self.assertEqual(tc.newest(old, new), new['rows'])
+        self.assertEqual(tc.newest(None, old), old['rows'])
+        self.assertEqual(tc.newest(None, None), [])
+        for bad in ({'generated': 'x', 'rows': [None]}, {'generated': 'x', 'rows': [{'id': 'UMAP-x'}]}, {'rows': []}, [], None):
+            with self.assertRaises((KeyError, TypeError)):
+                tc.checked(bad)
+
     def test_the_feed_and_the_page_get_the_same_id(self):
         row = self.lead('x', raw=['x'], region='mainland')
         [out] = tc.to_confirm([row], None, {row['id']: self.OLD})

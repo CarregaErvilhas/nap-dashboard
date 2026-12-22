@@ -389,12 +389,23 @@ def fetched(url, read):
         return None
 
 
-def published_rows(path=PUBLISHED):
+def checked(published):
+    """The published list, or an error when it is not one."""
+    return {'generated': published['generated'], 'rows': [r for r in published['rows'] if (r['id'], r['lat'], r['lon'])]}
+
+
+def committed(path=PUBLISHED):
     try:
         with open(path, encoding='utf-8') as fh:
-            return list(json.load(fh)['rows'])
+            return checked(json.load(fh))
     except (OSError, ValueError, KeyError, TypeError):
-        return []
+        return None
+
+
+def newest(*published):
+    """The rows of the last list. The site can be behind git: leads whose author took
+    them out must not come back from an older copy."""
+    return max((p for p in published if p), key=lambda p: str(p['generated']), default={'rows': []})['rows']
 
 
 REGIONS = {'mainland': 'CONT', 'madeira': 'MAD', 'azores': 'AZO'}
@@ -431,6 +442,11 @@ def lead_ids(leads, pages, before):
         for _, _, page, r in near:
             give(r, page)
 
+    # One that is not its umap id's own was a page once, so when olh'o'posto no longer lists
+    # it, it was merged and still answers. The other kind may never have been made.
+    for r in leads:
+        if had.get(r['id']) != new_id(r):
+            give(r, had.get(r['id']))
     if pages is not None:
         made = {i: ll for i, ll in pages.items() if LEAD_ID.fullmatch(i)}
         for of in (lambda r: had.get(r['id']), new_id):
@@ -443,6 +459,7 @@ def lead_ids(leads, pages, before):
     by_spot({r['oop']: (r['lat'], r['lon']) for r in last})
     for r in leads:
         give(r, new_id(r))
+        give(r, new_id({**r, 'id': r['id'] + '#2'}))   # its own went to another lead
     return ids
 
 
@@ -485,7 +502,7 @@ def main():
     with open(DUMP, encoding='utf-8') as fh:
         dump = json.load(fh)['elements']
     features = umap_features()
-    before = fetched(PUBLISHED_URL, lambda d: list(d['rows'])) or published_rows()
+    before = newest(fetched(PUBLISHED_URL, checked), committed())
     pages = fetched(PAGES_URL, lambda d: {str(s[0]): (float(s[1]), float(s[2])) for s in d['sites']}) or None
     data = build(model, dump, features or ())
     if features is None:
