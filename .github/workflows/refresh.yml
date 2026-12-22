@@ -903,7 +903,7 @@ jobs:
           aws s3 cp "$RUNNER_TEMP/chargers.json.gz" s3://proximacentauri/chargers.json \
             --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
             --content-encoding gzip --content-type application/json \
-            --cache-control "public, max-age=300, s-maxage=900" \
+            --cache-control "public, max-age=300, s-maxage=60" \
             --metadata "model-hash=$MODEL_HASH,inputs-at=$INPUTS_AT${OSM_SEQ:+,osm-seq=$OSM_SEQ}" --only-show-errors
           echo "chargers.json enviado"
       # Pelo CDN, como os consumidores o leem: cabeçalhos, CORS e o 304 do ETag.
@@ -980,6 +980,11 @@ jobs:
           private-key: ${{ secrets.DISPATCH_APP_PRIVATE_KEY }}
           repositories: OlhaOPosto
           permission-actions: write
+      # O CDN pode ter guardado o modelo anterior pouco antes do upload: o import
+      # só arranca passado o s-maxage do chargers.json (publish_r2), senão lia-o.
+      - name: Wait for the CDN copy to expire
+        if: steps.check.outputs.ok == 'true'
+        run: sleep 60
       - name: Trigger import-stations.yml
         if: steps.check.outputs.ok == 'true'
         env:
