@@ -123,6 +123,17 @@ class Rows(unittest.TestCase):
             node(3, 42, -8, amenity='charging_station', ref='AAA-00002', fixme='x')])
         self.assertEqual([r.get('nap') for r in rows], ['OPC-AAA-00001', 'OPC-AAA-00002', None])
 
+    def test_a_bay_number_as_ref_leaves_it_to_the_socket_ids(self):
+        nap = [{**site('IOY-ETR-00026', 40, -8, 'way/9', 'ETR-00026'), 'points': [{'id': '1', 'evse': 'PT*IOY*E*ETR*00026*01'}]},
+               {**site('IOY-ETR-00027', 40, -8.001, code='ETR-00027'), 'points': [{'id': '1', 'evse': 'PT*IOY*E*ETR*00027*01'}]}]
+        def nap_of(lat=40, **tags):
+            row, = self.build(nap, [node(1, lat, -8, man_made='charge_point', fixme='x', **tags)])
+            return row.get('nap')
+        self.assertEqual(nap_of(ref='73;74', ref__EU__EVSE='PT*IOY*E*ETR*00026*1;PT*IOY*E*ETR*00026*2'), 'IOY-ETR-00026')
+        self.assertEqual(nap_of(ref='ETR-00027', ref__EU__EVSE='PT*IOY*E*ETR*00026*1'), 'IOY-ETR-00027')   # the code wins
+        self.assertIsNone(nap_of(ref='73;74', ref__EU__EVSE='PT*IOY*E*ETR*00099*1'))
+        self.assertIsNone(nap_of(41, ref='73;74', ref__EU__EVSE='PT*IOY*E*ETR*00026*1'))   # 100 km away
+
     PLANNED = {'id': 'OSM-w9', 'osm': {'element': 'way/9', 'stalls': ['node/1']}, 'lifecycle': 'construction', 'codes': [], 'name': None,
                'operator': 'unknown', 'city': 'Coimbra', 'lat': 40, 'lon': -8, 'npts': 1, 'kw': None, 'connectors': []}
 
