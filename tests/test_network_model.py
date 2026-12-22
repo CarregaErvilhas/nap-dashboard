@@ -153,7 +153,7 @@ class OsmElement(unittest.TestCase):
         got = self.element([
             {'type': 'node', 'id': 1, 'lat': 38.7, 'lon': -9.1, 'tags': {'amenity': 'charging_station', 'ref': 'A;B'}},
             {'type': 'node', 'id': 3, 'lat': 38.7, 'lon': -9.1},
-            {'type': 'way', 'id': 9, 'nodes': [3], 'tags': {'amenity': 'charging_station', 'ref': 'MOBI-A'}},
+            {'type': 'way', 'id': 9, 'nodes': [3], 'tags': {'amenity': 'charging_station', 'ref': 'A'}},
         ])
         self.assertEqual(got, {'A': 'way/9'})
 
@@ -166,14 +166,24 @@ class OsmElement(unittest.TestCase):
 
     def test_mobi_prefix(self):
         # MOBI-CHV-00002 é um código do NAP, ao lado de um CHV-00002: cada ref
-        # vai para o seu; MOBI-AVR-00011 só existe sem o prefixo.
+        # vai para o seu; MOBI-AVR-00011 não é o AVR-00011.
         sites = {c: {'lat': 38.7, 'lon': -9.1} for c in ('MOBI-CHV-00002', 'CHV-00002', 'AVR-00011')}
         got = self.element([
             {'type': 'node', 'id': 1, 'lat': 38.7, 'lon': -9.1, 'tags': {'amenity': 'charging_station', 'ref': 'MOBI-CHV-00002'}},
             {'type': 'node', 'id': 2, 'lat': 38.7, 'lon': -9.1, 'tags': {'amenity': 'charging_station', 'ref': 'CHV-00002'}},
             {'type': 'node', 'id': 3, 'lat': 38.7, 'lon': -9.1, 'tags': {'amenity': 'charging_station', 'ref': 'MOBI-AVR-00011'}},
         ], sites)
-        self.assertEqual(got, {'MOBI-CHV-00002': 'node/1', 'CHV-00002': 'node/2', 'AVR-00011': 'node/3'})
+        self.assertEqual(got, {'MOBI-CHV-00002': 'node/1', 'CHV-00002': 'node/2'})
+
+    def test_a_mobi_site_does_not_vote_on_the_one_without_mobi(self):
+        # Almada: a Powerdot tem dois elementos e a Galp um, no mesmo concelho.
+        els = [{'type': 'node', 'id': i, 'lat': 38.7, 'lon': -9.1, 'tags': {**kind, 'ref': ref, 'operator': op}}
+               for i, kind, ref, op in ((1, {'amenity': 'charging_station'}, 'ALM-00018', 'Galp Power'),
+                                        (2, {'amenity': 'charging_station'}, 'MOBI-ALM-00018', 'Powerdot'),
+                                        (3, {'man_made': 'charge_point'}, 'MOBI-ALM-00018', 'Powerdot'))]
+        got = self.tags(els, {'ALM-00018': {'lat': 38.7, 'lon': -9.1}}, far_ok=lambda *a: True)
+        self.assertEqual({c: (o['operator'], o['element']) for c, o in got.items()},
+                         {'ALM-00018': ('Galp Power', 'node/1')})
 
     def test_evse_when_the_ref_is_not_a_nap_code(self):
         evse = evse_sites([('PT*EDP*E*LSB*00001*1', 'A'), ('PT*EDP*E*LSB*00002*1', 'B')])

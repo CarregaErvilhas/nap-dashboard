@@ -255,11 +255,12 @@
   // sites by the code without it (PTM-00031). Pasted ids and the Rede's links
   // must still find the site. What is left must look like a code (letters and
   // digits): PTM-00031 is already bare, and 00031 would match every *-00031.
-  function bare(w) { var m = /^[a-z]{2,4}-([a-z0-9-]+)$/.exec(w); return m && /[a-z]/.test(m[1]) && /\d/.test(m[1]) ? m[1] : null; }
+  // MOBI- is no operator's prefix but part of the code: MOBI-ALM-00018 is not ALM-00018.
+  function bare(w) { var m = /^(?!mobi-)[a-z]{2,4}-([a-z0-9-]+)$/.exec(w); return m && /[a-z]/.test(m[1]) && /\d/.test(m[1]) ? m[1] : null; }
   // One key for a code however it is written: with or without the operator's
-  // prefix (EDP-PTM-00031) or MOBI-. For the codes the community wrote on a site
+  // prefix (EDP-PTM-00031). For the codes the community wrote on a site
   // under construction (`codes`) and the NAP site ids of the last 24 h.
-  function codeKey(c) { var n = norm(c).trim().replace(/^mobi-/, ''); return bare(n) || n; }
+  function codeKey(c) { var n = norm(c).trim(); return bare(n) || n; }
   // A socket's EVSE id names its site too: PT*EDP*EAGD*00009*1, PT-EDP-EAGD-00009-1
   // or PTEDPEAGD000091 is site AGD-00009 (country, operator, an "E" glued to the
   // site code or as its own segment, then the socket, which may be left off).

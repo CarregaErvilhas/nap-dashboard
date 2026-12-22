@@ -33,6 +33,7 @@ from collections import Counter, defaultdict
 from datetime import date
 
 from osm_planned import CODE_RE, codes_of, osm_address
+from osm_tags import evse_key, evse_sites
 
 MODEL = 'data/ohmigo_chargers.json'
 DUMP = 'data/umap_cache/todos.json'
@@ -240,6 +241,8 @@ def osm_rows(model, els):
     near = Near(sites)
     by_el = {s['osm']['element']: s for s in sites if (s.get('osm') or {}).get('element')}
     by_code = {s['code']: s for s in sites if s.get('code')}
+    by_id = {s['id']: s for s in sites}
+    by_evse = evse_sites((p['evse'], s['id']) for s in sites for p in s.get('points') or [] if p.get('evse'))
     # `oop`: the id of the site's page on olh'o'posto. It has the NAP's sites, the ones
     # being built (not the planned ones) and the ones in service that only OSM has.
     open_on_osm = {el: o['id'] for o in model.get('operating') or [] for el in (o['osm']['element'], *o['osm'].get('stalls', ()))}
@@ -259,7 +262,11 @@ def osm_rows(model, els):
     def site_at(key, e):
         s = by_el.get(key)
         for c in re.split(r'[;, ]+', e['tags'].get('ref') or ''):
-            s = s or by_code.get(c) or by_code.get(c.removeprefix('MOBI-'))
+            s = s or by_code.get(c)
+        # A `ref` that is no NAP code (bay numbers, "73;74"): the sockets' ids say
+        # which site it is, as in the model (osm_tags.osm_by_code).
+        for k in map(evse_key, re.split(r'[;, ]+', e['tags'].get('ref:EU:EVSE') or '')):
+            s = s or by_id.get(by_evse.get(k))
         return s if s and dist_m(e['ll'], (s['lat'], s['lon'])) <= MATCH_M else None
 
     groups = []

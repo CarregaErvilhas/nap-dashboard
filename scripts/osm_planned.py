@@ -55,7 +55,7 @@ CODE_RE = re.compile(r'^(?:MOBI-)?[A-Z]{3}-\d{4,5}$')
 # A NAP code anywhere in a text, with what mappers append to it: "/86" (another
 # code, replacing the last digits: SXL-00085/86) and "…39" or "...39" (a range,
 # inclusive: MLD-00036…39).
-CODE_IN_TEXT = re.compile(r'(?<![A-Za-z0-9])(?:MOBI-)?([A-Z]{3})-(\d{4,5})((?:\s*(?:/|…|\.{2,3})\s*\d{1,5})*)(?![\d])')
+CODE_IN_TEXT = re.compile(r'(?<![A-Za-z0-9])((?:MOBI-)?[A-Z]{3})-(\d{4,5})((?:\s*(?:/|…|\.{2,3})\s*\d{1,5})*)(?![\d])')
 CODE_TAIL = re.compile(r'(/|…|\.{2,3})\s*(\d{1,5})')
 MAX_RANGE = 20   # a longer range is a typo or a whole street: keep only its first code
 LIFE = (('construction', 'construction'), ('planned', 'planned'), ('proposed', 'planned'))
@@ -65,7 +65,8 @@ SOCKETS = {'type2_combo': 'CCS', 'type2': 'T2', 'type2_cable': 'T2',
 
 
 def codes_of(*texts):
-    """The NAP codes in `texts` (ref values, names), in order, without MOBI-.
+    """The NAP codes in `texts` (ref values, names), in order, as written: MOBI- is part
+    of the code (MOBI-ALM-00018 and ALM-00018 are different sites).
 
     'ALM-00114/155' -> ALM-00114, ALM-00155; 'GDM-00074/75/76' -> three codes;
     'MLD-00036…39' -> 36 to 39. A ref like 'A;B' is two texts' worth of codes.
@@ -369,9 +370,7 @@ def to_rows(units, sites, stall_codes=False):
     """The CSV rows of `units`, minus those with a code the NAP already has, and
     how many were dropped for it. `stall_codes`: also read the codes on the
     stalls (a station in service is often coded only on its charge_points)."""
-    # The NAP also has codes with MOBI- (MOBI-CHV-00002): with or without, both ways.
     ext = set(sites.external_id.dropna())
-    ext |= {e[5:] for e in ext if e.startswith('MOBI-')}
     slat = pd.to_numeric(sites.latitude, errors='coerce').to_numpy()
     slon = pd.to_numeric(sites.longitude, errors='coerce').to_numpy()
     scity = sites.city.fillna('').to_numpy()
@@ -381,9 +380,7 @@ def to_rows(units, sites, stall_codes=False):
         t = s['tags']
         own = [t] + (u['stalls'] if stall_codes else [])
         refs = [x.strip() for x_t in own for k in ('ref', 'old_ref') for x in str(x_t.get(k, '')).split(';')]
-        # O NAP também tem códigos com MOBI- (MOBI-CHV-00002): vale com ou sem.
         refs = [r for r in refs if CODE_RE.match(r)]
-        refs += [r[5:] for r in refs if r.startswith('MOBI-')]
         name = t.get('name') or ''
         # old_ref too, expanded like ref (ALM-00114/155): to drop a site the NAP
         # has, and, for one in service, to name a code the NAP dropped.
