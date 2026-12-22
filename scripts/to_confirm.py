@@ -16,7 +16,8 @@ Both sources write free text, in two spellings and with typos ("Possívle",
 the text as it was written, always published beside them.
 
 Reads data/ohmigo_chargers.json (the network model), data/umap_cache/todos.json (the
-OSM copy) and the umap layer that osm_umap.py cached. Writes data/to_confirm.json,
+OSM copy) and the umap layer that osm_umap.py cached; from the web, olh'o'posto's
+pages and the list this site has now, for the ids of the leads (lead_ids). Writes data/to_confirm.json,
 which build_site.py copies to site/data/confirmar.json. Shape: docs/pipeline.md.
 Adds `toConfirm` to the network model: the sites of the page that olh'o'posto has no
 page for yet, for its import (docs/network-model.md).
@@ -24,6 +25,7 @@ page for yet, for its import (docs/network-model.md).
     venv/bin/python scripts/to_confirm.py
 """
 import hashlib
+import http.client
 import json
 import math
 import os
@@ -32,6 +34,7 @@ import sys
 from collections import Counter, defaultdict
 from datetime import date
 
+import charger_photos
 from osm_planned import CODE_RE, codes_of, osm_address
 from osm_tags import evse_key, evse_sites
 
@@ -40,10 +43,13 @@ DUMP = 'data/umap_cache/todos.json'
 CACHE = 'data/umap_cache'   # osm_umap.py: map_<map>.json and datalayer_<map>_<layer>.json
 CACA_MAP = 1386222
 LEADS_LAYER = 'ddeacf80-cc0c-4d1a-8739-79e8a28b89fc'   # "Possíveis novos postos", the one we have permission for
-PUBLISHED = 'site/data/confirmar.json'
+PUBLISHED = 'site/data/confirmar.json'   # the weekly copy in git
+PUBLISHED_URL = 'https://postos.ocarroeletrico.com/data/confirmar.json'
+PAGES_URL = 'https://olhaoposto.ocarroeletrico.com/api/v1/sites'
 OUT = 'data/to_confirm.json'
 CLUSTER_M = 40    # doubts this close, of one operator, are one site
 MATCH_M = 1000    # past this, a shared code is a wrong `ref`
+SAME_M = 5        # a lead this close to a page made for one is that lead
 NEAR_M = 50       # a lead this close to a site being built on OSM is probably it
 CITY_M = 8000
 
@@ -374,39 +380,103 @@ def umap_features(cache=CACHE):
         return None
 
 
-def published_rows(path=PUBLISHED):
+def fetched(url, read):
+    """`read` of the JSON at `url`, or None when it does not answer or is not what we expect."""
+    try:
+        return read(json.loads(charger_photos.get(url)))
+    except (OSError, ValueError, KeyError, TypeError, IndexError, http.client.HTTPException) as e:
+        print(f'aviso: {url} sem resposta que sirva ({e!r})', file=sys.stderr)
+        return None
+
+
+def checked(published):
+    """The published list, or an error when it is not one."""
+    return {'generated': published['generated'], 'rows': [r for r in published['rows'] if (r['id'], r['lat'], r['lon'])]}
+
+
+def committed(path=PUBLISHED):
     try:
         with open(path, encoding='utf-8') as fh:
-            return list(json.load(fh)['rows'])
+            return checked(json.load(fh))
     except (OSError, ValueError, KeyError, TypeError):
-        return []
+        return None
 
 
-def published_leads(path=PUBLISHED):
-    return [r for r in published_rows(path) if r.get('src') == 'umap']
+def newest(*published):
+    """The rows of the last list. The site can be behind git: leads whose author took
+    them out must not come back from an older copy."""
+    return max((p for p in published if p), key=lambda p: str(p['generated']), default={'rows': []})['rows']
 
 
 REGIONS = {'mainland': 'CONT', 'madeira': 'MAD', 'azores': 'AZO'}
 
 
-def page_id(row):
-    """The id of the site's page on olh'o'posto, for good: photos and comments hang on it.
-    The OSM element, as in `planned`; a lead has none, and takes one from its umap id."""
+LEAD_ID = re.compile(r'CNF-[0-9a-f]{10}')
+
+
+def new_id(row):
+    """The id of a page olh'o'posto has yet to make: the OSM element, as in `planned`;
+    a lead has none, and takes one from its umap id."""
     return row['id'] if row['src'] == 'osm' else 'CNF-' + hashlib.sha256(row['id'].encode()).hexdigest()[:10]
 
 
-def to_confirm(rows, known=None):
+def lead_ids(leads, pages, before):
+    """The page each lead has on olh'o'posto, for good: photos and comments hang on its id.
+
+    umap's id cannot say it alone: the map can get new ones for every point at once. So a
+    lead keeps the page it had in the last run, or the one made for its umap id, or the
+    one at its spot; only then is it a new one. No page goes to two leads.
+    `pages`: {id: (lat, lon)} of olh'o'posto, None when it did not answer. `before`: the
+    last published rows, the only ones to know a page that was merged into another."""
+    last = [r for r in before if r.get('src') == 'umap' and LEAD_ID.fullmatch(str(r.get('oop')))]
+    had = {r['id']: r['oop'] for r in last}
+    ids = {}
+
+    def give(row, page):
+        if row['id'] not in ids and page and page not in ids.values():
+            ids[row['id']] = page
+
+    def by_spot(at):
+        near = sorted((d, r['id'], page, r) for r in leads if r['id'] not in ids
+                      for page, ll in at.items() if (d := dist_m((r['lat'], r['lon']), ll)) <= SAME_M)
+        for _, _, page, r in near:
+            give(r, page)
+
+    # One that is not its umap id's own was a page once, so when olh'o'posto no longer lists
+    # it, it was merged and still answers. The other kind may never have been made.
+    for r in leads:
+        if had.get(r['id']) != new_id(r):
+            give(r, had.get(r['id']))
+    if pages is not None:
+        made = {i: ll for i, ll in pages.items() if LEAD_ID.fullmatch(i)}
+        for of in (lambda r: had.get(r['id']), new_id):
+            for r in leads:
+                if of(r) in made:
+                    give(r, of(r))
+        by_spot(made)
+    for r in leads:
+        give(r, had.get(r['id']))
+    by_spot({r['oop']: (r['lat'], r['lon']) for r in last})
+    for r in leads:
+        give(r, new_id(r))
+        give(r, new_id({**r, 'id': r['id'] + '#2'}))   # its own went to another lead
+    return ids
+
+
+def to_confirm(rows, known=None, leads=None):
     """The model's `toConfirm`: the rows no other list of it has, shaped as `planned`.
     olh'o'posto makes their pages from it, so from here on every row has its `oop`.
+    `leads`: the ids of lead_ids().
     `known`: in a run that publishes no `toConfirm`, only the pages olh'o'posto already
     has; a row new to this run gets no `oop` (the page offers to create its page instead)."""
     out = []
     for r in rows:
-        if r.get('oop') or (known is not None and page_id(r) not in known):
+        page = (leads or {}).get(r['id']) or new_id(r)
+        if r.get('oop') or (known is not None and page not in known):
             continue
-        r['oop'] = page_id(r)
+        r['oop'] = page
         out.append({
-            'id': page_id(r), **({'osm': {'element': r['el']}} if r.get('el') else {}), 'lifecycle': 'unconfirmed',
+            'id': page, **({'osm': {'element': r['el']}} if r.get('el') else {}), 'lifecycle': 'unconfirmed',
             'codes': r.get('codes', []), 'name': r.get('name') or r.get('lead', {}).get('place'), 'address': r.get('address'), 'operator': r.get('op'),
             'city': r.get('city'), 'region': REGIONS[r['region']], 'lat': r['lat'], 'lon': r['lon'],
             'npts': r.get('n'), 'kw': r.get('kw'), 'connectors': r.get('conns', []), 'notes': r['raw'],
@@ -432,14 +502,17 @@ def main():
     with open(DUMP, encoding='utf-8') as fh:
         dump = json.load(fh)['elements']
     features = umap_features()
+    before = newest(fetched(PUBLISHED_URL, checked), committed())
+    pages = fetched(PAGES_URL, lambda d: {str(s[0]): (float(s[1]), float(s[2])) for s in d['sites']}) or None
     data = build(model, dump, features or ())
     if features is None:
-        data['rows'] += published_leads()
+        data['rows'] += [{k: v for k, v in r.items() if k != 'oop'} for r in before if r.get('src') == 'umap']
     rows = data['rows']
+    leads = lead_ids([r for r in rows if r['src'] == 'umap'], pages, before)
     # Without the leads of this run the key stays out: a reader keeps what it had.
     model.pop('toConfirm', None)
     # Without the leads, no `toConfirm`: only the pages an earlier list made.
-    unlisted = to_confirm(rows, None if features is not None else {r.get('oop') for r in published_rows()})
+    unlisted = to_confirm(rows, None if features is not None else {r.get('oop') for r in before} | set(pages or ()), leads)
     if features is not None:
         model['toConfirm'] = unlisted
     save(MODEL, model)
@@ -448,6 +521,8 @@ def main():
     print(f'{OUT}: {n["osm"]} postos com dúvidas no OSM '
           f'({sum(1 for r in rows if r.get("life") == "works")} em construção), {n["umap"]} pistas do umap; '
           f'{sum(1 for r in rows if r.get("tasks") == ["details"])} dúvidas por classificar')
+    if pages is not None:
+        print(f"pistas com página no olh'o'posto: {len(set(leads.values()) & set(pages))} de {len(leads)}")
     return 0
 
 
