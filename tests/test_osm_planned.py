@@ -226,6 +226,12 @@ class Removed(unittest.TestCase):
             got = removed_elements([self.el(1, removed__man_made='charge_point', ref=ref)])
             self.assertEqual(got[0]['codes'], ref.split('/'))
 
+    def test_text_beside_a_code_does_not_keep_it_removed(self):
+        live = self.el(2, man_made='charge_point', ref='ALM-00114')
+        old = lambda ref: self.el(1, removed__man_made='charge_point', ref=ref)
+        self.assertEqual(removed_elements([old('Posto ALM-00114'), live]), [])
+        self.assertEqual(removed_elements([old('Posto 7'), live])[0]['codes'], ['Posto 7'])
+
     def test_a_grouped_ref_split_over_new_nodes_is_not_removed(self):
         old = self.el(1, removed__man_made='charge_point', ref='ALM-00114/155')
         new = [self.el(2, man_made='charge_point', ref='ALM-00114'), self.el(3, man_made='charge_point', ref='ALM-00155')]

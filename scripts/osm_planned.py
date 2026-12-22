@@ -252,11 +252,8 @@ def not_in_nap(rows, sites):
 
 def _refs(tags, *keys):
     """The codes of `keys`: the MOBI.E ones one by one, the rest as written (Continente's 0001PL0003)."""
-    out = []
-    for r in (r.strip() for k in keys for r in str(tags.get(k) or '').split(';')):
-        # "ALM-00114/155" is only its codes. What is more than codes stays too, whole.
-        out += ([r] if CODE_IN_TEXT.sub('', r).strip(' /,') else []) + codes_of(r)
-    return list(dict.fromkeys(out))
+    raw = [r.strip() for k in keys for r in str(tags.get(k) or '').split(';') if r.strip()]
+    return list(dict.fromkeys(c for r in raw for c in codes_of(r) or [r]))
 
 
 def removed_elements(items):

@@ -574,10 +574,16 @@ if operating is not None:
           f'({sum(1 for p in operating if p.get("access") == "customers")} só para clientes, '
           f'{sum(1 for p in operating if p["codes"])} com código MOBI.E que o NAP não publica)')
 # Retirados do local, segundo o OSM (`removed:`): o olh'o'posto di-lo na página
-# dos postos que saíram do NAP. Sem o dump a chave fica de fora.
-_dump = f'{DATA}/umap_cache/todos.json'
+# dos postos que saíram do NAP. Sem o dump, ou sem nenhum, a chave fica de fora: o
+# dump de recurso (osm_umap.py) não traz os `removed:`, e uma lista vazia apagava as marcas.
+_dump, _removed = f'{DATA}/umap_cache/todos.json', []
 if os.path.exists(_dump):
-    out['removed'] = osm_planned.removed_elements(osm_planned.load(_dump))
+    try:
+        _removed = osm_planned.removed_elements(osm_planned.load(_dump))
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print(f'aviso: retirados do OSM por ler ({e})')
+if _removed:
+    out['removed'] = _removed
     print(f'{len(out["removed"])} carregadores retirados do local, segundo o OSM')
 # Estações (scripts/station_areas.py, docs/network-model.md#stationareas). Aqui, e não
 # num passo à parte, porque precisa das posições finais (as do OSM). Sem o dump
