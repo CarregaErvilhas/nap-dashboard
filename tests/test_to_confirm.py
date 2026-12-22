@@ -215,6 +215,51 @@ class Feed(unittest.TestCase):
         self.assertEqual([r.get('oop') for r in rows], ['OSM-n1', None])
 
 
+class LeadIds(unittest.TestCase):
+    """Photos and comments hang on a lead's page: its id must outlive umap's."""
+    OLD, OTHER = 'CNF-00000000aa', 'CNF-00000000bb'
+
+    @staticmethod
+    def lead(uid, lat=40.0, lon=-8.0, **extra):
+        return {'src': 'umap', 'id': f'UMAP-{uid}', 'lat': lat, 'lon': lon, **extra}
+
+    def ids(self, leads, pages, before=()):
+        return {k[5:]: v for k, v in tc.lead_ids(leads, pages, before).items()}
+
+    def test_new_umap_ids_keep_the_pages(self):
+        pages = {self.OLD: (40.0, -8.0), self.OTHER: (40.00002, -8.0), 'OSM-n1': (41.0, -8.0)}
+        leads = [self.lead('x', 40.000018), self.lead('y', 40.000001), self.lead('z', 41.0)]
+        # As it happened: the last run already published the new ids, which have no page.
+        before = [self.lead('x', 40.000018, oop=tc.new_id(leads[0]))]
+        self.assertEqual(self.ids(leads, pages, before), {'x': self.OTHER, 'y': self.OLD, 'z': tc.new_id(leads[2])})
+
+    def test_a_lead_that_moves_keeps_its_page(self):
+        moved = self.lead('x', 40.01)
+        # Its umap id says it, or the last run does when that id is not the page's own.
+        self.assertEqual(self.ids([moved], {tc.new_id(moved): (40.0, -8.0)}), {'x': tc.new_id(moved)})
+        self.assertEqual(self.ids([moved], {self.OLD: (40.0, -8.0)}, [self.lead('x', oop=self.OLD)]), {'x': self.OLD})
+
+    def test_one_page_is_never_two_leads(self):
+        near = [self.lead('x', 40.00001), self.lead('y', 40.00002)]
+        self.assertEqual(self.ids(near, {self.OLD: (40.0, -8.0)}), {'x': self.OLD, 'y': tc.new_id(near[1])})
+
+    def test_another_place_is_a_new_page(self):
+        far = self.lead('x', 40.0001)   # 11 m
+        self.assertEqual(self.ids([far], {self.OLD: (40.0, -8.0)}), {'x': tc.new_id(far)})
+
+    def test_without_olhoposto_the_last_run_says_it(self):
+        before = [self.lead('old', oop=self.OLD), {'src': 'osm', 'id': 'OSM-n1', 'oop': 'OSM-n1', 'lat': 40.0, 'lon': -8.0}]
+        self.assertEqual(self.ids([self.lead('old', 40.01)], None, before), {'old': self.OLD})
+        self.assertEqual(self.ids([self.lead('new')], None, before), {'new': self.OLD})
+        # The same for a page merged into another: it left the list, but its id still answers.
+        self.assertEqual(self.ids([self.lead('new')], {'AAA-00001': (40.0, -8.0)}, before), {'new': self.OLD})
+
+    def test_the_feed_and_the_page_get_the_same_id(self):
+        row = self.lead('x', raw=['x'], region='mainland')
+        [out] = tc.to_confirm([row], None, {row['id']: self.OLD})
+        self.assertEqual((out['id'], row['oop']), (self.OLD, self.OLD))
+
+
 class Layers(unittest.TestCase):
     def test_only_the_leads_layer_while_the_map_has_it(self):
         leads = f'datalayer_1386222_{tc.LEADS_LAYER}.json'
