@@ -139,8 +139,8 @@ def conns_of(tags):
     return out
 
 
-def load():
-    els = load_json(DUMP)['elements']
+def load(path=None):
+    els = load_json(path or DUMP)['elements']
     nodes = {e['id']: (e['lat'], e['lon']) for e in els if e['type'] == 'node' and 'lat' in e}
     items = []
     for e in els:
@@ -248,6 +248,39 @@ def not_in_nap(rows, sites):
     taken = {(s.get('osm') or {}).get('element') for s in sites} - {None}
     return [r for r in rows
             if r['osm']['element'] not in taken and not taken.intersection(r['osm'].get('stalls', []))]
+
+
+def _refs(tags, *keys):
+    """The codes of `keys`: the MOBI.E ones one by one, the rest as written (Continente's 0001PL0003)."""
+    raw = [r.strip() for k in keys for r in str(tags.get(k) or '').split(';') if r.strip()]
+    return list(dict.fromkeys(c for r in raw for c in codes_of(r) or [r]))
+
+
+def removed_elements(items):
+    """The chargers OSM says were taken away (`removed:`), with the codes they had.
+
+    An element that also has a charger in any other state is not one: a charger was
+    put there again. Nor is one whose codes are all on another node now: it was drawn
+    anew, not taken away. An area does not count: its `ref` lists every code of the
+    place, and keeps those of chargers long gone."""
+    kinds = (('amenity', 'charging_station'), ('man_made', 'charge_point'))
+    states = ('', 'disused:', 'construction:', 'planned:', 'proposed:')
+    gone, still = [], set()
+    for i in items:
+        t = i['tags']
+        if any(t.get(p + k) == v for p in states for k, v in kinds):
+            if i['type'] == 'node':
+                still.update(_refs(t, 'ref'))
+        elif any(t.get('removed:' + k) == v for k, v in kinds):
+            gone.append(i)
+    out = []
+    for i in gone:
+        had = _refs(i['tags'], 'ref', 'old_ref', 'removed:ref')
+        codes = [c for c in had if c not in still]
+        if had and not codes:
+            continue
+        out.append({'osm': {'element': element(i)}, 'codes': codes, 'lat': round(i['lat'], 6), 'lon': round(i['lon'], 6)})
+    return out
 
 
 def operating_findings_md(rows, path=FINDINGS_OPERATING):

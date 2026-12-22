@@ -64,7 +64,7 @@ curl -sS https://proximacentauri.ocarroeletrico.com/data/sites/07.json.gz \
 
 - `chargers.json` has a top-level integer `schema`; each shard has `v`. The producer bumps the model's `SCHEMA` only on an incompatible change. Additive fields do **not** bump it.
 - Readers must ignore unknown fields. Never fail because a field you did not expect appeared.
-- Optional blocks are omitted when the producer had no data for them, and omitted is **not** the same as empty. For the network blocks (`planned`, `operating`, `toConfirm`, `stationAreas`, `motorwayStops`), absent means "no new information this run": a reader keeps what it had. An empty list `[]` means "there are none". `modelsSource` and `historySource` are simply absent when there is no credit or window to publish.
+- Optional blocks are omitted when the producer had no data for them, and omitted is **not** the same as empty. For the network blocks (`planned`, `operating`, `toConfirm`, `removed`, `stationAreas`, `motorwayStops`), absent means "no new information this run": a reader keeps what it had. An empty list `[]` means "there are none" (`removed` is never empty). `modelsSource` and `historySource` are simply absent when there is no credit or window to publish.
 - There is no formal deprecation window. The `schema`/`v` value is the signal; the producer's history is in this repository's git log.
 - Do not scrape the HTML pages for data. They are bilingual, visual and change often; the JSON files are the interface.
 
@@ -81,6 +81,7 @@ Top-level keys:
 | `planned` | array? | OSM says planned/under construction and the NAP lacks it; absent when OSM was not read |
 | `operating` | array? | OSM says operating and no NAP site has it; absent when OSM was not read |
 | `toConfirm` | array? | Places that may have a charger, to check on site ([network-model.md](network-model.md#toconfirm)); never a place to charge |
+| `removed` | array? | Chargers OSM says were taken away ([network-model.md](network-model.md#removed)); absent, never `[]`, when OSM was not read or has none |
 | `stationAreas` | array? | Grouping of sites inside one station area |
 | `motorwayStops` | array? | Motorway service areas, one per side, with alternatives |
 | `modelsSource` | object? | Credit for the charger-model catalogue |
