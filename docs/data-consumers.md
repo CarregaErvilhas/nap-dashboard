@@ -38,7 +38,7 @@ curl -sS https://proximacentauri.ocarroeletrico.com/data/sites/07.json.gz \
 - `GET`/`HEAD` from any origin: CORS is `*` and `ETag` is exposed. No authentication, no API key.
 - `/chargers.json` and `/changes.json` are JSON. When the client accepts gzip the response is gzip-encoded (`Content-Encoding: gzip`, `Content-Type: application/json`); without `Accept-Encoding` the same JSON is sent plain.
 - `/data/sites/<xx>.json.gz` is always gzip bytes: `Content-Type: application/gzip`, **no** `Content-Encoding`. The HTTP client does not decompress it for you.
-- `Cache-Control`: `public, max-age=300, s-maxage=900` for the model, `public, max-age=300, s-maxage=600` for the changes list, and `public, max-age=600, s-maxage=1800` for the shards.
+- `Cache-Control`: `public, max-age=300, s-maxage=60` for the model, `public, max-age=300, s-maxage=600` for the changes list, and `public, max-age=600, s-maxage=1800` for the shards.
 - Keep the `ETag` and send it as `If-None-Match`: an unchanged file answers `304 Not Modified` with no body. The CDN ignores query strings in its cache key, so `?v=123` does not bust the cache; the `ETag` is the supported way to revalidate.
 - The custom domain requires TLS 1.3.
 
