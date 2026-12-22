@@ -139,8 +139,8 @@ def conns_of(tags):
     return out
 
 
-def load():
-    els = load_json(DUMP)['elements']
+def load(path=None):
+    els = load_json(path or DUMP)['elements']
     nodes = {e['id']: (e['lat'], e['lon']) for e in els if e['type'] == 'node' and 'lat' in e}
     items = []
     for e in els:
@@ -251,13 +251,12 @@ def not_in_nap(rows, sites):
 
 
 def _refs(tags, *keys):
-    """The codes of `keys` as written (Continente's 0001PL0003), and the MOBI.E ones expanded.
-
-    MOBI- is part of the code: MOBI-ALM-00018 and ALM-00018 are different sites."""
-    raw = [r.strip() for k in keys for r in str(tags.get(k) or '').split(';') if r.strip()]
-    pre = 'MOBI-'
-    more = [pre + c.removeprefix(pre) if r.startswith(pre) else c for r in raw for c in codes_of(r)]
-    return list(dict.fromkeys(raw + more))
+    """The codes of `keys`: the MOBI.E ones one by one, the rest as written (Continente's 0001PL0003)."""
+    out = []
+    for r in (r.strip() for k in keys for r in str(tags.get(k) or '').split(';')):
+        # "ALM-00114/155" is only its codes. What is more than codes stays too, whole.
+        out += ([r] if CODE_IN_TEXT.sub('', r).strip(' /,') else []) + codes_of(r)
+    return list(dict.fromkeys(out))
 
 
 def removed_elements(items):

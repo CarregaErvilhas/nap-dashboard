@@ -212,7 +212,7 @@ class Removed(unittest.TestCase):
                                 self.el(2, removed__amenity='charging_station', ref='ALM-00114/155'),
                                 self.el(3, removed__man_made='charge_point')])
         self.assertEqual(got[0], {'osm': {'element': 'node/1'}, 'codes': ['0001PL0003'], 'lat': 41.0, 'lon': -8.0})
-        self.assertEqual(got[1]['codes'], ['ALM-00114/155', 'ALM-00114', 'ALM-00155'])
+        self.assertEqual(got[1]['codes'], ['ALM-00114', 'ALM-00155'])
         self.assertEqual(got[2]['codes'], [])
 
     def test_mobi_is_part_of_the_code(self):
@@ -220,7 +220,17 @@ class Removed(unittest.TestCase):
                                 self.el(2, removed__man_made='charge_point', ref='ALM-00020'),
                                 self.el(3, man_made='charge_point', ref='MOBI-ALM-00020')])
         self.assertEqual([r['codes'] for r in got],
-                         [['MOBI-ALM-00018/19', 'MOBI-ALM-00018', 'MOBI-ALM-00019'], ['ALM-00020']])
+                         [['MOBI-ALM-00018', 'MOBI-ALM-00019'], ['ALM-00020']])
+        # Each code has its own prefix.
+        for ref in ('MOBI-ALM-00018/ALM-00020', 'ALM-00018/MOBI-ALM-00020'):
+            got = removed_elements([self.el(1, removed__man_made='charge_point', ref=ref)])
+            self.assertEqual(got[0]['codes'], ref.split('/'))
+
+    def test_a_grouped_ref_split_over_new_nodes_is_not_removed(self):
+        old = self.el(1, removed__man_made='charge_point', ref='ALM-00114/155')
+        new = [self.el(2, man_made='charge_point', ref='ALM-00114'), self.el(3, man_made='charge_point', ref='ALM-00155')]
+        self.assertEqual(removed_elements([old, *new]), [])
+        self.assertEqual(removed_elements([old, new[0]])[0]['codes'], ['ALM-00155'])
 
     def test_the_ref_of_an_area_does_not_keep_a_charger(self):
         # Continente Matosinhos: the area still listed the code of the one taken away.
