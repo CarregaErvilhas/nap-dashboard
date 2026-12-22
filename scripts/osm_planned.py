@@ -250,9 +250,13 @@ def not_in_nap(rows, sites):
 
 
 def _refs(tags, *keys):
-    """The codes of `keys` as written (Continente's 0001PL0003), and the MOBI.E ones expanded."""
+    """The codes of `keys` as written (Continente's 0001PL0003), and the MOBI.E ones expanded.
+
+    MOBI- is part of the code: MOBI-ALM-00018 and ALM-00018 are different sites."""
     raw = [r.strip() for k in keys for r in str(tags.get(k) or '').split(';') if r.strip()]
-    return list(dict.fromkeys(raw + codes_of(*raw)))
+    pre = 'MOBI-'
+    more = [pre + c.removeprefix(pre) if r.startswith(pre) else c for r in raw for c in codes_of(r)]
+    return list(dict.fromkeys(raw + more))
 
 
 def removed_elements(items):

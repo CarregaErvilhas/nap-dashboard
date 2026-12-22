@@ -213,6 +213,13 @@ class Removed(unittest.TestCase):
         self.assertEqual(got[1]['codes'], ['ALM-00114/155', 'ALM-00114', 'ALM-00155'])
         self.assertEqual(got[2]['codes'], [])
 
+    def test_mobi_is_part_of_the_code(self):
+        got = removed_elements([self.el(1, removed__man_made='charge_point', ref='MOBI-ALM-00018/19'),
+                                self.el(2, removed__man_made='charge_point', ref='ALM-00020'),
+                                self.el(3, man_made='charge_point', ref='MOBI-ALM-00020')])
+        self.assertEqual([r['codes'] for r in got],
+                         [['MOBI-ALM-00018/19', 'MOBI-ALM-00018', 'MOBI-ALM-00019'], ['ALM-00020']])
+
     def test_the_ref_of_an_area_does_not_keep_a_charger(self):
         # Continente Matosinhos: the area still listed the code of the one taken away.
         area = {**self.el(9, amenity='charging_station', ref='0001PL0003;0001PL0011'), 'type': 'way'}
