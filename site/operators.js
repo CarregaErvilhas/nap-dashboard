@@ -75,7 +75,7 @@
     {"id": "MEOE", "code": "MEO", "name": "MEO", "also": ["MEO Energia", "MEO Energia - Comercialização de Energia"], "legal": "Meo Energia – Comercialização de Energia, S.A."},
     {"id": "MLTR", "code": "MLT", "name": "Galp | Mobiletric", "also": ["Mobiletric"]},
     {"id": "MOBA", "code": "MOA", "name": "MOBI A", "also": ["Mobel", "MOBI A - Mobilidade e Ambiente"], "legal": "Mobi A - Mobilidade e Ambiente, Lda"},
-    {"id": "MOBI", "code": "MOB", "name": "MOBI.E"},
+    {"id": "MOBI", "code": "MOB", "name": "MOBI.E", "also": ["DPC"]},
     {"id": "MOON", "code": "MOO", "name": "MOON", "also": ["MoonPowerPortugal", "MOO", "Siva - Sociedade de Importação de Veículos Automóveis", "Siva - Sociedade de Importação de Veículos Automóveis / (sub-CEME da Iberdola)"], "legal": "Siva - Sociedade De Importação De Veículos Automóveis, S.A."},
     {"id": "MOTA", "code": "MOT", "name": "Mota-Engil Renewing", "also": ["Mota Engil II"], "legal": "Mota–Engil Renewing, S.A.", "group": "REMO / Mota-Engil"},
     {"id": "NEUR", "code": "NEU", "name": "Neureifen", "also": ["Neureifen - Electric Mobility"], "legal": "Neureifen - Electric Mobility, Lda"},
