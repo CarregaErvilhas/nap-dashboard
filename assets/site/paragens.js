@@ -385,7 +385,7 @@
       last = road;
       return el('tr', null,
         el('td', { class: 'l' }, road ? el('span', { class: 'shield' + (first ? '' : ' sr') }, road) : '—'),
-        el('th', { scope: 'row', class: 'l' }, el('a', { href: 'index.html?posto=' + encodeURIComponent(g[0].sites[0]) }, g[0].name)),
+        el('th', { scope: 'row', class: 'l' }, el('a', { href: N.pageHref('index') + '?posto=' + encodeURIComponent(g[0].sites[0]) }, g[0].name)),
         el('td', { class: 'l muted' }, g.length > 1 ? t('dirBoth') : t('dir' + g[0].heading)),
         el('td', { class: 'l' }, uniq(g.map(has)).join('; ')),
         el('td', null, el('b', null, worst ? dur(worst) : '—')),

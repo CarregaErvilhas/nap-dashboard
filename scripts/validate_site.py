@@ -60,7 +60,7 @@ def fail(msg):
 
 
 def expected_files():
-    files = set(build_site.PAGES) | set(build_site.STATIC) | set(build_site.EXTRA) | set(build_site.CHROME_EXTRA)
+    files = set(build_site.PAGES) | set(build_site.PAGES_EN) | set(build_site.STATIC) | set(build_site.EXTRA) | set(build_site.CHROME_EXTRA)
     files |= {'data/' + f for f in site_data.FILES}
     files.add('data/opc.json')
     files.add('data/' + build_site.HISTORY)
@@ -233,7 +233,7 @@ def check_pages(site, expected):
         with open(p, encoding='utf-8') as fh:
             text = fh.read()
         s = scan(text)
-        strict = rel in build_site.PAGES or rel in build_site.CHROME_EXTRA
+        strict = rel in build_site.PAGES + build_site.PAGES_EN + build_site.CHROME_EXTRA
         for tag, attr in s.handlers:
             fail(f'{rel}: atributo {attr}= em <{tag}> (handler inline)')
         for tag, attr, v in s.bad_urls:

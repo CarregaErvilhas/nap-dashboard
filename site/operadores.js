@@ -230,7 +230,7 @@
   }
 
   function siteHref(site, oop) {
-    return './?posto=' + encodeURIComponent(oop || site);
+    return N.pageHref('index') + '?posto=' + encodeURIComponent(oop || site);
   }
 
   function renderInsights() {
@@ -252,7 +252,7 @@
         chips.push(el('button', { type: 'button', class: 'chip chip-op', onclick: function () { pick(oid, true); } }, oid));
       });
       (x.sites || []).forEach(function (sid) {
-        chips.push(el('a', { class: 'chip chip-link', href: './?posto=' + encodeURIComponent(sid) }, sid + ' →'));
+        chips.push(el('a', { class: 'chip chip-link', href: N.pageHref('index') + '?posto=' + encodeURIComponent(sid) }, sid + ' →'));
       });
       return el('article', { class: 'insight' },
         el('div', { class: 'insight-head' },

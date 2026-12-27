@@ -330,7 +330,7 @@
       el('thead', null, el('tr', null, ['sName', 'sCity', 'sN', 'sKw', 'sFree'].map(function (k, i) { return el('th', { scope: 'col', class: i < 2 ? 'l' : null }, t(k)); }))),
       el('tbody', null, top.map(function (s) {
         var info = siteInfo.get(s.ext), name = info && info.name && info.name !== s.ext ? info.name : s.ext;
-        return el('tr', null, el('th', { scope: 'row', class: 'l' }, el('a', { href: 'index.html?q=' + encodeURIComponent(s.ext), title: t('xOpenFind', { v: s.ext }) }, name),
+        return el('tr', null, el('th', { scope: 'row', class: 'l' }, el('a', { href: N.pageHref('index') + '?q=' + encodeURIComponent(s.ext), title: t('xOpenFind', { v: s.ext }) }, name),
           el('span', { class: 'muted small xop' }, s.op)), el('td', { class: 'l' }, s.city), el('td', null, N.nf(s.n)), el('td', null, N.nf(s.kw)), el('td', null, N.nf(s.free)));
       }))));
   }
@@ -389,7 +389,7 @@
       tip(e, m && [m.p.name || m.p.s.ext, m.p.s.op, N.nf(m.p.s.n) + ' ' + t('m_n').toLowerCase() + ', ' + N.nf(m.p.s.kw) + ' kW', t('st_' + m.st)]);
     });
     cv.addEventListener('mouseleave', function () { tip(); });
-    cv.addEventListener('click', function (e) { var m = mapHit(e); if (m) location.href = 'index.html?q=' + encodeURIComponent(m.p.s.ext); });
+    cv.addEventListener('click', function (e) { var m = mapHit(e); if (m) location.href = N.pageHref('index') + '?q=' + encodeURIComponent(m.p.s.ext); });
   }
 
   // ---------------------------------------------------------------- charts

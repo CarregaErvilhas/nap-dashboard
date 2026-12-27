@@ -8,7 +8,7 @@
   // Alexandre Moleiro's list of charger models (scripts/charger_models.py): the credit links it.
   var MODELS_DOC = 'https://docs.google.com/document/d/1SyhISXEaZiAPYuRLQ9dA2OtFrwysFm01Yei11qTLQLw';
   N.addStrings({
-    findH1: 'Onde carregar, e se está livre agora',
+    findH1: 'Postos de carregamento em Portugal, e se estão livres agora',
     findLead: 'Todos os postos públicos de Portugal, com o estado que o operador declara, a potência, as tomadas e como se paga.',
     qLabel: 'Localidade, operador, nome ou código do posto', qPh: 'Localidade, operador ou código', near: 'Perto de mim',
     quick: 'Filtros rápidos', fFree: 'Livre agora', fFast: '50 kW+', fUltra: '150 kW+',
@@ -103,7 +103,7 @@
     loNear: 'Perto daqui', loNearLoc: '{n}: {k} postos, a {m} m', loNearSite: '{n}, a {m} m', loSee: 'Ver no OpenStreetMap',
     mHere: 'Neste local:', mN: '{n} postos', mAll: 'Ver o local todo', mFree: '{a}/{n} livres', mMore: 'e mais {n}'
   }, {
-    findH1: 'Where to charge, and whether it is free now',
+    findH1: 'EV charging stations in Portugal, and whether they are free now',
     findLead: 'Every public charger in Portugal, with the status the operator declares, power, plugs and how to pay.',
     qLabel: 'Town, operator, name or charger code', qPh: 'Town, operator or code', near: 'Near me',
     quick: 'Quick filters', fFree: 'Free now', fFast: '50 kW+', fUltra: '150 kW+',

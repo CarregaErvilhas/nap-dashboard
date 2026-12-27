@@ -311,7 +311,7 @@
     box.appendChild(charts);
     box.appendChild(el('div', { class: 'ukey small' }, KEYS.map(function (k) { return el('span', null, el('i', { class: 'u-' + k }), t(NAME[k])); }).concat(
       el('span', null, el('i', { class: 'una' }), t('uNa')),
-      el('a', { class: 'uinfo', href: 'estados.html' + (N.lang() === 'en' ? '?lang=en' : ''), title: t('uStates') }, el('span', { 'aria-hidden': 'true' }, 'ⓘ '), t('uStates')))));
+      el('a', { class: 'uinfo', href: N.pageHref('estados'), title: t('uStates') }, el('span', { 'aria-hidden': 'true' }, 'ⓘ '), t('uStates')))));
     if (st.per === 'max' && anySample) box.appendChild(el('p', { class: 'small muted' }, t('uSampled')));
     var hid = st.sock === 'all' ? ids : [st.sock];
     box.appendChild(el('h4', null, st.sock === 'all' ? t('uHeat') : t('uHeatOne', { id: name(st.sock) })));
@@ -357,7 +357,7 @@
     box.appendChild(el('div', { class: 'ucharts' }, chart(pd, 170, true, summary(pd.b))));
     box.appendChild(el('div', { class: 'ukey small' }, KEYS.map(function (k) { return el('span', null, el('i', { class: 'u-' + k }), t(NAME[k])); }).concat(
       el('span', null, el('i', { class: 'una' }), t('uNa')),
-      el('a', { class: 'uinfo', href: 'estados.html' + (N.lang() === 'en' ? '?lang=en' : ''), title: t('uStates') }, el('span', { 'aria-hidden': 'true' }, 'ⓘ '), t('uStates')))));
+      el('a', { class: 'uinfo', href: N.pageHref('estados'), title: t('uStates') }, el('span', { 'aria-hidden': 'true' }, 'ⓘ '), t('uStates')))));
     if (st.per === 'max' && pd.sampled.some(Boolean)) box.appendChild(el('p', { class: 'small muted' }, t('uSampled')));
     box.appendChild(el('h4', null, t('uHeat')));
     heat(box, doc, pick('w'));
