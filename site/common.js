@@ -190,7 +190,7 @@
   // The Portuguese title and description are in each page's HTML (the build reads
   // them for the link previews); the English ones are here, by <meta nap-page>.
   var HEAD_EN = {
-    index: ['Postos PT — EV charging map of Portugal', 'Find electric vehicle chargers in Portugal: whether they are free now, power, plugs, ways to pay and operator fee. Official data from the National Access Point.'],
+    index: ['Map of EV charging stations in Portugal | Postos PT', 'Map of the EV charging stations in Portugal: see whether they are free now, power, plugs, ways to pay and operator fee. Official data from the National Access Point.'],
     explorar: ['Explore the charging network in Portugal', 'Filter the public EV charging network in Portugal by operator, municipality, power, plug, status and payment, and see live occupancy and how it changed over time.'],
     rede: ['The charging network in Portugal, in numbers', 'Statistics of the public EV charging network in Portugal: sites, sockets, operators, power, occupancy, reliability and what changed in the last 24 hours.'],
     estados: ['Socket statuses: what the NAP declares and how we read it', 'What each socket status on the NAP means (free, charging, out of order, unknown…), and why we show shared sockets and long unknown differently.'],
@@ -202,6 +202,10 @@
     condicoes: ['Terms of service — Postos PT', 'Rules for using Postos PT and the public R2 data dumps (proximacentauri.ocarroeletrico.com): free for personal, non-commercial academic and non-profit use; commercial or heavy use requires a prior licence, with few exceptions.'],
     404: ['Page not found — Postos PT']
   };
+  // The English address of each page. scripts/build_site.py reads this line and
+  // HEAD_EN to write those pages; privacidade and condicoes have both languages.
+  var PAGE_EN = { index: 'en.html', explorar: 'explore.html', rede: 'network.html', estados: 'statuses.html', confirmar: 'unconfirmed.html', operadores: 'operators.html', grupo: 'group.html' };
+  function pageHref(name) { return lang() === 'en' && PAGE_EN[name] || name + '.html'; }
   var headPt = null;
   function syncHead() {
     var page = document.querySelector('meta[name="nap-page"]'), en = page && HEAD_EN[page.getAttribute('content')];
@@ -221,6 +225,17 @@
       var page = /^(?!https?:)([^?#]+\.html)(?:\?lang=(?:pt|en))?$/i.exec(a.getAttribute('href'));
       if (page) a.setAttribute('href', page[1] + '?lang=' + chosen);
     });
+  }
+  // PT chosen on an English page: go to the Portuguese one, or the next link
+  // would bring English back. A charger or location open there stays open.
+  function goPt() {
+    var alt = document.querySelector('link[rel="alternate"][hreflang="pt-PT"]');
+    if (!alt) return false;
+    var q = new URLSearchParams(location.search), own = /^\/(posto|local)-(.+)\.html$/.exec(location.pathname);
+    q.delete('lang');
+    if (own) q.set(own[1], own[2]);
+    location.href = new URL(alt.href).pathname + (q.toString() ? '?' + q : '') + location.hash;
+    return true;
   }
   function refresh() { syncHead(); applyI18n(); syncTools(); syncLangLinks(); listeners.forEach(function (fn) { fn(); }); }
 
@@ -269,6 +284,7 @@
       b.addEventListener('click', function () {
         var kv = b.getAttribute('data-set').split(':');
         A.set(kv[0], kv[1]);
+        if (kv[0] === 'lang' && kv[1] === 'pt' && A.pageEn && goPt()) return;
         refresh();
       });
     });
@@ -444,7 +460,7 @@
   // operators publish UUIDs or bare numbers there. Older points.json has no evse.
   function sockId(p) { return p.evse || p.point_id; }
 
-  window.NAP = { t: t, sockId: sockId, addStrings: addStrings, lang: lang, nf: nf, eur: eur, fee: fee, prices: prices, priceText: priceText, sessionCost: sessionCost, PRICE_KINDS: PRICE_KINDS, when: when, el: el, add: add, clear: clear, md: md,
+  window.NAP = { t: t, sockId: sockId, addStrings: addStrings, lang: lang, pageHref: pageHref, nf: nf, eur: eur, fee: fee, prices: prices, priceText: priceText, sessionCost: sessionCost, PRICE_KINDS: PRICE_KINDS, when: when, el: el, add: add, clear: clear, md: md,
     status: status, pwLabel: pwLabel, PW: PW, STATUSES: STATUSES, onLang: onLang, initChrome: initChrome, syncState: refresh,
     applyI18n: applyI18n, load: load, fetchLive: fetchLive, applyLive: applyLive, isLive: isLive, sharedPass: sharedPass, liveNote: liveNote, fetchJson: fetchJson, fetchData: fetchData };
 })();

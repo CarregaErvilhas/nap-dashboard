@@ -24,6 +24,28 @@ import site_data
 
 SRC = 'assets/site'
 PAGES = ('index.html', 'rede.html', 'explorar.html', 'operadores.html', 'grupo.html', 'estados.html', 'confirmar.html', 'volta.html')
+
+
+# The English version of a page is a file of its own, for the search engines: same
+# page, <html lang="en">, English title, description and links. The front end puts
+# the text in English, as after the toggle. At the root and not in en/: the app's
+# paths are relative. Names, titles and descriptions are read from common.js.
+def _page_en():
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with open(os.path.join(root, SRC, 'common.js'), encoding='utf-8') as fh:
+        js = fh.read()
+    names = re.search(r'var PAGE_EN = \{([^}]*)\};', js)
+    names = dict(re.findall(r"(\w+): '([\w-]+\.html)'", names.group(1) if names else ''))
+    text = r"'((?:[^'\\]|\\.)*)'"
+    heads = {k: tuple(re.sub(r'\\(.)', r'\1', v) for v in (title, desc)) for k, title, desc in
+             re.findall(rf'^    (\w+): \[{text}, {text}\]', js, re.M)}
+    if not names or names.keys() - heads.keys():
+        raise SystemExit('common.js: PAGE_EN ou HEAD_EN mudou de forma; ver _page_en()')
+    return {f'{k}.html': (name, *heads[k]) for k, name in names.items()}
+
+
+PAGE_EN = _page_en()  # 'rede.html' -> ('network.html', title, description)
+PAGES_EN = tuple(v[0] for v in PAGE_EN.values())
 # Copied as they are, from assets/site/ (or from brand/, see source()). privacidade/404/icons
 # live in assets/ and keep their names.
 STATIC = ('app.css', 'boot.js', 'common.js', 'operators.js', 'find.js', 'posto.js', 'local.js', 'uso.js', 'energia.js', 'paragens.js', 'rede.js', 'operadores.js', 'estados.js', 'confirmar.js', 'confirmar.css', 'volta-redirect.js',
@@ -222,14 +244,35 @@ SITE_URL = 'https://postos.ocarroeletrico.com'
 OG_IMAGE = 'assets/og.png'  # scripts/make_og_image.py
 OG_ALT = ('Mapa de Portugal continental com um ponto por posto de carregamento, ao lado do título '
           '«Postos de carregamento em Portugal».')
+OG_ALT_EN = ('Map of mainland Portugal with a dot per charging station, next to the title '
+             '«Postos de carregamento em Portugal» (charging stations in Portugal).')
 
 
-def structured_data(page, title, desc, canon):
+def page_url(name):
+    return f'{SITE_URL}/' if name == 'index.html' else f'{SITE_URL}/{name}'
+
+
+def english_page(tmpl, page):
+    """The English file of a rendered page, before social_tags()."""
+    name, title, desc = PAGE_EN[page]
+    for rx, new in ((r'<html lang="pt-PT">', '<html lang="en">'),
+                    (r'<title>[^<]*</title>', f'<title>{html_esc.escape(title, quote=False)}</title>'),
+                    (r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{html_esc.escape(desc)}">'),
+                    (r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{page_url(name)}">')):
+        tmpl, n = re.subn(rx, lambda m, new=new: new, tmpl, count=1)
+        if not n:
+            raise SystemExit(f'{page}: sem {rx}, preciso dele para {name}')
+    # privacidade and condicoes have both languages in one file: say which.
+    return re.sub(r'href="(\w+\.html)(?:\?lang=en)?(?=[#"])',
+                  lambda m: f'href="{PAGE_EN[m.group(1)][0]}' if m.group(1) in PAGE_EN else f'href="{m.group(1)}?lang=en', tmpl)
+
+
+def structured_data(page, title, desc, canon, en=False):
     """schema.org JSON-LD for the page (a data block: the CSP's script-src does not run it).
 
     The home is a WebSite + Organization; Rede and Operadores are a Dataset (about the NAP, which
     stays the source: no licence is claimed here, THIRD-PARTY-NOTICES.md has them); every page
-    but the home has a BreadcrumbList."""
+    but the home has a BreadcrumbList. `page` is the Portuguese file, also for its English version."""
     org = {'@type': 'Organization', 'name': 'O Carro Elétrico', 'url': 'https://ocarroeletrico.com/'}
     graph = []
     if page == 'index.html':
@@ -238,20 +281,21 @@ def structured_data(page, title, desc, canon):
         graph.append(dict(org, **{'@id': 'https://ocarroeletrico.com/#org'}))
     else:
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': 'Postos PT', 'item': SITE_URL + '/'},
+            {'@type': 'ListItem', 'position': 1, 'name': 'Postos PT',
+             'item': page_url(PAGE_EN['index.html'][0] if en else 'index.html')},
             {'@type': 'ListItem', 'position': 2, 'name': title, 'item': canon}]})
     if page in ('rede.html', 'operadores.html'):
         graph.append({'@type': 'Dataset', 'name': title, 'description': desc, 'url': canon,
                       'inLanguage': ['pt-PT', 'en'], 'creator': org,
                       'temporalCoverage': 'P1W',
-                      'spatialCoverage': {'@type': 'Country', 'name': 'Portugal'}})
+                      'spatialCoverage': {'@type': 'Place', 'name': 'Portugal'}})
     doc = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)
     doc = doc.replace('<', '\\u003c').replace('&', '\\u0026')  # nothing can close the block
     return ('<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">\n'
             f'<script type="application/ld+json">{doc}</script>')
 
 
-def social_tags(tmpl, page=''):
+def social_tags(tmpl, page='', en=False):
     """The Open Graph and X tags for a link preview, from the page's own title, description
     and canonical URL, put right after the canonical link.
 
@@ -268,15 +312,19 @@ def social_tags(tmpl, page=''):
     canon = one(r'<link rel="canonical" href="([^"]*)">')
     with open(OG_IMAGE, 'rb') as fh:
         img = f'{SITE_URL}/og.png?v={hashlib.sha256(fh.read()).hexdigest()[:10]}'
-    alt = html_esc.escape(OG_ALT)
+    alt = html_esc.escape(OG_ALT_EN if en else OG_ALT)
+    locales = ('en_GB', 'pt_PT') if en else ('pt_PT', 'en_GB')
+    # Each language version lists both: a one-way hreflang is ignored.
+    langs = [('pt-PT', page), ('en', PAGE_EN[page][0]), ('x-default', page)] if page in PAGE_EN else []
     tags = '\n'.join((
+        *(f'<link rel="alternate" hreflang="{code}" href="{page_url(name)}">' for code, name in langs),
         '<meta property="og:type" content="website">',
         '<meta property="og:site_name" content="Postos PT">',
         f'<meta property="og:title" content="{title}">',
         f'<meta property="og:description" content="{desc}">',
         f'<meta property="og:url" content="{canon.group(1)}">',
-        '<meta property="og:locale" content="pt_PT">',
-        '<meta property="og:locale:alternate" content="en_GB">',
+        f'<meta property="og:locale" content="{locales[0]}">',
+        f'<meta property="og:locale:alternate" content="{locales[1]}">',
         f'<meta property="og:image" content="{img}">',
         '<meta property="og:image:type" content="image/png">',
         '<meta property="og:image:width" content="1200">',
@@ -288,7 +336,7 @@ def social_tags(tmpl, page=''):
         f'<meta name="twitter:image" content="{img}">',
         f'<meta name="twitter:image:alt" content="{alt}">',
     ))
-    tags += '\n' + structured_data(page, html_esc.unescape(title), html_esc.unescape(desc), canon.group(1))
+    tags += '\n' + structured_data(page, html_esc.unescape(title), html_esc.unescape(desc), canon.group(1), en)
     return tmpl[:canon.end()] + '\n' + tags + tmpl[canon.end():]
 
 
@@ -338,12 +386,15 @@ def render(data, outdir='site', archive_url=None):
         tmpl = tmpl.replace('<!--SNAPSHOT-->', snap)
         if page == 'grupo.html':
             tmpl = brand_kit.fill_group_page(tmpl)
-        tmpl = social_tags(tmpl, page)
+        out = {page: social_tags(tmpl, page)}
+        if page in PAGE_EN:
+            out[PAGE_EN[page][0]] = social_tags(english_page(tmpl, page), page, en=True)
         left = re.findall(r'<!--(?:PANEL:\w+|SNAPSHOT|CHROME:\w+|GROUP:\w+)-->', tmpl)
         if left:
             raise SystemExit(f'{page}: marcadores por substituir: {left}')
-        with open(os.path.join(outdir, page), 'w', encoding='utf-8') as fh:
-            fh.write(tmpl)
+        for name, text in out.items():
+            with open(os.path.join(outdir, name), 'w', encoding='utf-8') as fh:
+                fh.write(text)
 
     for page in CHROME_EXTRA:
         with open(os.path.join('assets', page), encoding='utf-8') as fh:

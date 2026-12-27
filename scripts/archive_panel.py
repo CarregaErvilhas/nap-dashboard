@@ -62,7 +62,7 @@ TXT = {
         'n1': ('Time in <code>outOfOrder</code>/<code>inoperative</code>, or in <code>unknown</code> for 24 h or more, '
                'over each socket\'s observed time. A shared socket in use by the other one (a site that charges one at a '
                'time) does not count: it has its own column. '
-               'CPOs with at least {mp} sockets, top {top}. <a href="estados.html?lang=en">What each status means</a>.'),
+               'CPOs with at least {mp} sockets, top {top}. <a href="statuses.html">What each status means</a>.'),
         'c1': ['CPO', 'sockets', '% out of order', 'of which <code>unknown</code> ≥ 24 h', '% <code>unknown</code> &lt; 24 h',
                '% in use by the other socket'],
         'h2': '2. Time to repair (median, closed episodes)',

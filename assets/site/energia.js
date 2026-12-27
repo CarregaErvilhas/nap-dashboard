@@ -111,7 +111,7 @@
         el('thead', null, el('tr', null, [['#'], [t('enColSite'), 'l'], [t('enColOp'), 'l'], [t('enColCity'), 'l'], [t('enColMwh')], [t('enColSess')]].map(function (h) { return el('th', { scope: 'col', class: h[1] || null }, h[0]); }))),
         el('tbody', null, rows.map(function (r, i) {
           return el('tr', null, el('td', null, String(i + 1)),
-            el('th', { scope: 'row', class: 'l' }, el('a', { href: 'index.html?posto=' + encodeURIComponent(r[0]) }, r[1] || r[0]),
+            el('th', { scope: 'row', class: 'l' }, el('a', { href: N.pageHref('index') + '?posto=' + encodeURIComponent(r[0]) }, r[1] || r[0]),
               scope === 'all' && r[8] === 'fora' ? [' ', el('span', { class: 'tag' }, t('enFora1'))] : null),
             el('td', { class: 'l' }, r[2] || t('enNoOp')), el('td', { class: 'l' }, r[3] || '—'),
             el('td', null, el('b', null, mwh(r[4])), ' ', el('span', { class: 'muted small' }, '(' + mwh(r[5]) + '–' + mwh(r[6]) + ')')),
@@ -210,7 +210,7 @@
     var chips = el('p', { class: 'enrank' });
     var per = el('p', { class: 'small' });
     var note = el('p', { class: 'small muted' }, t('enBlockNote', { d: '28' }), ' ',
-      el('a', { href: 'rede.html' + (N.lang() === 'en' ? '?lang=en' : '') + '#energia' }, t('enBlockHow')));
+      el('a', { href: N.pageHref('rede') + '#energia' }, t('enBlockHow')));
     var box = el('div', { class: 'enblock' }, el('h4', null, t('enBlockTitle')),
       el('p', { class: 'enbig' }, t('enBig', { v: energy30(e[0]) })),
       el('p', { class: 'small' }, t('enRange', { lo: energy30(e[1]), hi: energy30(e[2]) }), ' · ', t('enSessDay', { s: N.nf(e[3] / 10, e[3] < 100 ? 1 : 0) })),
@@ -219,7 +219,7 @@
       var M = d && d.energy_site;
       if (!M) return;
       N.clear(note).appendChild(document.createTextNode(t('enBlockNote', { d: N.nf(M.days, 0) }) + ' '));
-      note.appendChild(el('a', { href: 'rede.html' + (N.lang() === 'en' ? '?lang=en' : '') + '#energia' }, t('enBlockHow')));
+      note.appendChild(el('a', { href: N.pageHref('rede') + '#energia' }, t('enBlockHow')));
       if (e[7] && M.cls && M.cls[e[7]] != null && e[6] != null)
         per.appendChild(document.createTextNode(t('enPerSock', { k: N.nf(e[6]), c: t('cls_' + e[7]), m: N.nf(M.cls[e[7]], 0) })));
       N.add(chips, [el('span', { class: 'tag' }, t('enRankAll', { r: N.nf(e[4]) })), ' ',
