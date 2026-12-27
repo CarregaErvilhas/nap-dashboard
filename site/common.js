@@ -232,7 +232,10 @@
     var alt = document.querySelector('link[rel="alternate"][hreflang="pt-PT"]');
     if (!alt) return false;
     var q = new URLSearchParams(location.search), own = /^\/(posto|local)-(.+)\.html$/.exec(location.pathname);
-    q.delete('lang');
+    // Without localStorage the choice travels in the address.
+    var kept = false;
+    try { kept = localStorage.getItem('nap-lang') === 'pt'; } catch (e) {}
+    if (kept) q.delete('lang'); else q.set('lang', 'pt');
     if (own) q.set(own[1], own[2]);
     location.href = new URL(alt.href).pathname + (q.toString() ? '?' + q : '') + location.hash;
     return true;
