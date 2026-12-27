@@ -1,6 +1,9 @@
 """The English files build_site.py writes next to each page, for the search engines."""
+import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import unittest
 
@@ -41,6 +44,26 @@ class EnglishPages(unittest.TestCase):
         for en in build_site.PAGES_EN:
             left = set(re.findall(r'href="(\w+\.html)', read('site', en))) & set(build_site.PAGE_EN)
             self.assertEqual(left, set(), en)
+
+    @unittest.skipUnless(shutil.which('node'), 'node not installed')
+    def test_links_follow_the_language(self):
+        """Those in the HTML too, and those built once: the address says the language."""
+        js = read('assets', 'site', 'common.js')
+        code = js[js.index('  var PAGE_EN = '):js.index('  var headPt = null;')] + js[js.index('  function syncPageLinks()'):js.index('  function syncLangLinks()')]
+        run = """
+          var now, lang = function () { return now; };
+          var links = %s.map(function (h) { return { h: h, getAttribute: function () { return this.h; }, setAttribute: function (_, v) { this.h = v; } }; });
+          var document = { querySelectorAll: function () { return links; } };
+          %s
+          var out = ['en', 'pt'].map(function (l) { now = l; syncPageLinks(); return links.map(function (a) { return a.h; }); });
+          console.log(JSON.stringify(out));
+        """
+        same = ['https://ocarroeletrico.com/index.html', 'data/latest.json', '#hubs', 'volta.html']
+        pt = ['index.html?q=Lisboa', 'rede.html#energia', 'estados.html', 'condicoes.html#dados', *same]
+        en = ['en.html?q=Lisboa', 'network.html#energia', 'statuses.html', 'condicoes.html?lang=en#dados', *same]
+        start = [*pt[:2], 'estados.html?lang=en', *pt[3:]]
+        done = subprocess.run(['node', '-e', run % (json.dumps(start), code)], capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(done.stdout), [en, pt])
 
     def test_the_sitemap_lists_them(self):
         """pages.yml writes the sitemap by hand; a redirect does not belong there."""

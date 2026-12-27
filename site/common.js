@@ -216,6 +216,16 @@
     document.title = use[0];
     if (desc && use[1]) desc.setAttribute('content', use[1]);
   }
+  // Links in the HTML, or built once, follow the language too: without
+  // localStorage the next page only knows it from its own address.
+  function syncPageLinks() {
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var m = /^([a-z]+\.html)(\?[^#]*)?(#.*)?$/.exec(a.getAttribute('href'));
+      if (!m) return;
+      if (/^(privacidade|condicoes)\.html$/.test(m[1])) { a.setAttribute('href', m[1] + (lang() === 'en' ? '?lang=en' : '') + (m[3] || '')); return; }
+      for (var name in PAGE_EN) if (m[1] === name + '.html' || m[1] === PAGE_EN[name]) a.setAttribute('href', pageHref(name) + (m[2] || '').replace(/^\?lang=(pt|en)$/, '') + (m[3] || ''));
+    });
+  }
   function syncLangLinks() {
     var q = typeof location !== 'undefined' && /[?&]lang=(pt|en)\b/.exec(location.search || '');
     if (!q) return;
@@ -240,7 +250,7 @@
     location.href = new URL(alt.href).pathname + (q.toString() ? '?' + q : '') + location.hash;
     return true;
   }
-  function refresh() { syncHead(); applyI18n(); syncTools(); syncLangLinks(); listeners.forEach(function (fn) { fn(); }); }
+  function refresh() { syncHead(); applyI18n(); syncTools(); syncPageLinks(); syncLangLinks(); listeners.forEach(function (fn) { fn(); }); }
 
   function syncTools() {
     document.querySelectorAll('[data-set]').forEach(function (b) {
