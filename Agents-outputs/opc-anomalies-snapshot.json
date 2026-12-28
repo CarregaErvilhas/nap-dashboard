@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-21",
-  "snapshot": "2026-12-21T03:00:03.754Z",
+  "date": "2026-12-28",
+  "snapshot": "2026-12-28T03:00:03.271Z",
   "sources": [
     "nap",
     "hardware",
@@ -9,54 +9,54 @@
     "archive"
   ],
   "totals": {
-    "sites": 9024,
-    "points": 20096,
-    "conns": 20139,
+    "sites": 9089,
+    "points": 20240,
+    "conns": 20283,
     "opcs": 92,
-    "imp": 1621,
-    "sus": 9616
+    "imp": 1625,
+    "sus": 9803
   },
   "opcs": {
     "ATLA": {
       "name": "Atlante",
-      "sites": 606,
-      "points": 1396,
+      "sites": 610,
+      "points": 1404,
       "imp": 417,
-      "sus": 962,
+      "sus": 1047,
       "by_rule": {
         "ohm_over": 417,
         "mode_connector": 2,
-        "dc_800v_class": 75,
+        "dc_800v_class": 76,
         "dc_placeholder_v": 27,
-        "ohm_under": 186,
+        "ohm_under": 188,
         "plug_cap_dc": 8,
         "fake_3p": 6,
         "format_mode": 2,
         "caop_concelho": 1,
-        "prolonged_outage": 20,
-        "name_fragmentation": 126,
-        "usage_missing": 53,
+        "prolonged_outage": 22,
+        "name_fragmentation": 211,
+        "usage_missing": 55,
         "postcode_format": 1,
-        "dc_voltage_diff": 537
+        "dc_voltage_diff": 534
       }
     },
     "CONT": {
       "name": "Modelo Continente Hipermercados, S.A.",
-      "sites": 564,
-      "points": 1218,
-      "imp": 412,
-      "sus": 923,
+      "sites": 571,
+      "points": 1234,
+      "imp": 414,
+      "sus": 944,
       "by_rule": {
         "ohm_over": 352,
-        "vi_nonpositive": 60,
-        "dc_800v_class": 247,
+        "vi_nonpositive": 62,
+        "dc_800v_class": 253,
         "outside_pt": 1,
-        "ohm_under": 290,
-        "dc_missing_v": 60,
-        "prolonged_outage": 23,
-        "missing_operator": 165,
-        "usage_missing": 157,
-        "postcode_format": 35
+        "ohm_under": 294,
+        "dc_missing_v": 62,
+        "prolonged_outage": 14,
+        "missing_operator": 172,
+        "usage_missing": 173,
+        "postcode_format": 29
       }
     },
     "EPKS": {
@@ -79,7 +79,7 @@
       "sites": 235,
       "points": 608,
       "imp": 192,
-      "sus": 439,
+      "sus": 437,
       "by_rule": {
         "ohm_over": 192,
         "mode_connector": 1,
@@ -87,11 +87,11 @@
         "dc_placeholder_v": 8,
         "ohm_under": 25,
         "caop_concelho": 1,
-        "prolonged_outage": 21,
+        "prolonged_outage": 17,
         "emi3_suffix": 2,
         "name_fragmentation": 23,
         "usage_missing": 27,
-        "dc_voltage_diff": 267
+        "dc_voltage_diff": 268
       }
     },
     "TRUE": {
@@ -99,34 +99,48 @@
       "sites": 796,
       "points": 1593,
       "imp": 64,
-      "sus": 109,
+      "sus": 110,
       "by_rule": {
         "ohm_over": 64,
         "dc_800v_class": 3,
         "ohm_under": 10,
         "caop_concelho": 1,
-        "prolonged_outage": 7,
+        "prolonged_outage": 8,
         "usage_missing": 76,
         "dc_voltage_diff": 12
       }
     },
+    "EMEL": {
+      "name": "EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.",
+      "sites": 97,
+      "points": 212,
+      "imp": 38,
+      "sus": 46,
+      "by_rule": {
+        "ohm_over": 38,
+        "caop_concelho": 6,
+        "prolonged_outage": 13,
+        "name_fragmentation": 3,
+        "usage_missing": 26
+      }
+    },
     "HORZ": {
       "name": "Powerdot, S.A",
-      "sites": 813,
-      "points": 2232,
+      "sites": 822,
+      "points": 2253,
       "imp": 36,
-      "sus": 692,
+      "sus": 714,
       "by_rule": {
         "ohm_over": 35,
         "voltage_impossible": 1,
         "dc_800v_class": 11,
         "dc_placeholder_v": 1,
-        "ohm_under": 470,
+        "ohm_under": 474,
         "caop_concelho": 11,
-        "prolonged_outage": 16,
-        "usage_missing": 146,
+        "prolonged_outage": 19,
+        "usage_missing": 163,
         "metadata_missing": 3,
-        "dc_voltage_diff": 123
+        "dc_voltage_diff": 125
       }
     },
     "HEXA": {
@@ -140,59 +154,45 @@
         "name_fragmentation": 2
       }
     },
-    "EMEL": {
-      "name": "EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.",
-      "sites": 94,
-      "points": 206,
-      "imp": 32,
-      "sus": 42,
+    "EDPC": {
+      "name": "EDP Comercial",
+      "sites": 1696,
+      "points": 3565,
+      "imp": 11,
+      "sus": 1045,
       "by_rule": {
-        "ohm_over": 32,
-        "caop_concelho": 6,
-        "prolonged_outage": 9,
-        "name_fragmentation": 3,
-        "usage_missing": 26
+        "ohm_over": 11,
+        "dc_800v_class": 23,
+        "caop_district": 3,
+        "ohm_under": 807,
+        "fake_3p": 4,
+        "caop_concelho": 23,
+        "prolonged_outage": 138,
+        "usage_missing": 118,
+        "dc_voltage_diff": 9
       }
     },
     "GLPP": {
       "name": "Galp Power OPC",
-      "sites": 1665,
-      "points": 3554,
-      "imp": 13,
-      "sus": 1369,
+      "sites": 1676,
+      "points": 3577,
+      "imp": 10,
+      "sus": 1386,
       "by_rule": {
-        "ohm_over": 9,
+        "ohm_over": 6,
         "mode_connector": 1,
         "dup_connector": 1,
-        "dc_800v_class": 25,
+        "dc_800v_class": 26,
         "caop_district": 1,
-        "ohm_under": 562,
+        "ohm_under": 570,
         "fake_3p": 6,
         "format_mode": 2,
         "caop_concelho": 8,
-        "prolonged_outage": 94,
-        "name_fragmentation": 110,
-        "usage_missing": 190,
+        "prolonged_outage": 102,
+        "name_fragmentation": 108,
+        "usage_missing": 211,
         "postcode_format": 3,
-        "dc_voltage_diff": 467
-      }
-    },
-    "EDPC": {
-      "name": "EDP Comercial",
-      "sites": 1686,
-      "points": 3539,
-      "imp": 13,
-      "sus": 1009,
-      "by_rule": {
-        "ohm_over": 13,
-        "dc_800v_class": 31,
-        "caop_district": 3,
-        "ohm_under": 767,
-        "fake_3p": 4,
-        "caop_concelho": 23,
-        "prolonged_outage": 136,
-        "usage_missing": 108,
-        "dc_voltage_diff": 9
+        "dc_voltage_diff": 449
       }
     },
     "TSLA": {
@@ -247,6 +247,21 @@
         "dc_voltage_diff": 1
       }
     },
+    "MLTR": {
+      "name": "Galp | Mobiletric",
+      "sites": 108,
+      "points": 222,
+      "imp": 3,
+      "sus": 53,
+      "by_rule": {
+        "ohm_over": 3,
+        "ohm_under": 18,
+        "caop_concelho": 1,
+        "prolonged_outage": 11,
+        "name_fragmentation": 13,
+        "dc_voltage_diff": 11
+      }
+    },
     "NRGS": {
       "name": "Original Sunenergy, Lda",
       "sites": 7,
@@ -264,32 +279,17 @@
       "sites": 63,
       "points": 157,
       "imp": 2,
-      "sus": 58,
+      "sus": 57,
       "by_rule": {
         "ohm_over": 2,
         "dc_800v_class": 2,
         "ohm_under": 25,
         "fake_3p": 1,
         "caop_concelho": 2,
-        "prolonged_outage": 4,
+        "prolonged_outage": 3,
         "name_fragmentation": 2,
         "usage_missing": 16,
         "dc_voltage_diff": 8
-      }
-    },
-    "MLTR": {
-      "name": "Galp | Mobiletric",
-      "sites": 108,
-      "points": 222,
-      "imp": 2,
-      "sus": 50,
-      "by_rule": {
-        "ohm_over": 2,
-        "ohm_under": 18,
-        "caop_concelho": 1,
-        "prolonged_outage": 11,
-        "name_fragmentation": 10,
-        "dc_voltage_diff": 11
       }
     },
     "GOLD": {
@@ -328,20 +328,20 @@
       }
     },
     "FCTO": {
-      "name": "Iberdrola | BP Pulse",
-      "sites": 352,
-      "points": 823,
+      "name": "Iberdrola | bp pulse",
+      "sites": 356,
+      "points": 832,
       "imp": 1,
-      "sus": 1410,
+      "sus": 1402,
       "by_rule": {
         "mode_connector": 1,
         "plug_cap_ac": 1,
-        "ohm_under": 430,
+        "ohm_under": 438,
         "plug_cap_dc": 26,
-        "prolonged_outage": 15,
-        "emi3_suffix": 823,
-        "name_fragmentation": 28,
-        "usage_missing": 162
+        "prolonged_outage": 16,
+        "emi3_suffix": 832,
+        "name_fragmentation": 7,
+        "usage_missing": 171
       }
     },
     "KLCS": {
@@ -349,15 +349,16 @@
       "sites": 93,
       "points": 114,
       "imp": 1,
-      "sus": 32,
+      "sus": 31,
       "by_rule": {
         "ohm_over": 1,
         "ohm_under": 2,
         "fake_3p": 1,
         "caop_concelho": 1,
-        "prolonged_outage": 13,
+        "prolonged_outage": 11,
         "emi3_suffix": 1,
-        "usage_missing": 15
+        "usage_missing": 15,
+        "dc_voltage_diff": 1
       }
     },
     "EVIO": {
@@ -392,26 +393,26 @@
       "sites": 163,
       "points": 296,
       "imp": 0,
-      "sus": 261,
+      "sus": 263,
       "by_rule": {
         "dc_800v_class": 6,
         "dc_placeholder_v": 4,
-        "ohm_under": 138,
+        "ohm_under": 141,
         "caop_concelho": 4,
-        "prolonged_outage": 2,
+        "prolonged_outage": 1,
         "usage_missing": 2,
         "dc_voltage_diff": 111
       }
     },
     "MOTA": {
       "name": "Mota-Engil Renewing",
-      "sites": 218,
-      "points": 398,
+      "sites": 226,
+      "points": 413,
       "imp": 0,
-      "sus": 250,
+      "sus": 258,
       "by_rule": {
         "dc_800v_class": 4,
-        "ohm_under": 202,
+        "ohm_under": 210,
         "caop_concelho": 1,
         "prolonged_outage": 15,
         "usage_missing": 31,
@@ -423,11 +424,11 @@
       "sites": 242,
       "points": 465,
       "imp": 0,
-      "sus": 225,
+      "sus": 228,
       "by_rule": {
         "dc_800v_class": 11,
         "ohm_under": 182,
-        "prolonged_outage": 13,
+        "prolonged_outage": 16,
         "usage_missing": 19,
         "dc_voltage_diff": 15
       }
@@ -439,10 +440,11 @@
       "imp": 0,
       "sus": 143,
       "by_rule": {
-        "dc_800v_class": 7,
-        "ohm_under": 61,
-        "prolonged_outage": 9,
-        "dc_voltage_diff": 66
+        "dc_800v_class": 5,
+        "ohm_under": 63,
+        "prolonged_outage": 8,
+        "name_fragmentation": 3,
+        "dc_voltage_diff": 64
       }
     },
     "DTEI": {
@@ -450,12 +452,11 @@
       "sites": 87,
       "points": 205,
       "imp": 0,
-      "sus": 93,
+      "sus": 92,
       "by_rule": {
         "dc_800v_class": 1,
         "dc_placeholder_v": 1,
         "ohm_under": 46,
-        "prolonged_outage": 1,
         "usage_missing": 18,
         "dc_voltage_diff": 33
       }
@@ -465,12 +466,24 @@
       "sites": 197,
       "points": 392,
       "imp": 0,
-      "sus": 51,
+      "sus": 50,
       "by_rule": {
         "dc_800v_class": 3,
         "ohm_under": 15,
-        "prolonged_outage": 1,
         "usage_missing": 36
+      }
+    },
+    "REMO": {
+      "name": "REMO",
+      "sites": 18,
+      "points": 44,
+      "imp": 0,
+      "sus": 46,
+      "by_rule": {
+        "dc_800v_class": 1,
+        "ohm_under": 44,
+        "caop_concelho": 1,
+        "usage_missing": 6
       }
     },
     "IONY": {
@@ -478,35 +491,22 @@
       "sites": 20,
       "points": 112,
       "imp": 0,
-      "sus": 49,
+      "sus": 43,
       "by_rule": {
         "postcode_format": 9,
-        "dc_voltage_diff": 40
-      }
-    },
-    "REMO": {
-      "name": "REMO",
-      "sites": 17,
-      "points": 40,
-      "imp": 0,
-      "sus": 42,
-      "by_rule": {
-        "dc_800v_class": 1,
-        "ohm_under": 40,
-        "caop_concelho": 1,
-        "usage_missing": 2
+        "dc_voltage_diff": 34
       }
     },
     "ENBL": {
       "name": "Enable Mobility Solutions, S.A.",
-      "sites": 28,
-      "points": 61,
+      "sites": 29,
+      "points": 63,
       "imp": 0,
-      "sus": 34,
+      "sus": 36,
       "by_rule": {
         "dc_800v_class": 4,
         "dc_placeholder_v": 2,
-        "ohm_under": 28,
+        "ohm_under": 30,
         "usage_missing": 2
       }
     },
@@ -515,11 +515,11 @@
       "sites": 22,
       "points": 41,
       "imp": 0,
-      "sus": 31,
+      "sus": 32,
       "by_rule": {
         "dc_800v_class": 2,
         "ohm_under": 23,
-        "prolonged_outage": 5,
+        "prolonged_outage": 6,
         "dc_voltage_diff": 1
       }
     },
@@ -560,17 +560,6 @@
         "usage_missing": 14
       }
     },
-    "SEGM": {
-      "name": "SEGMA - Serviços de Engenharia Gestão e Manutenção Lda",
-      "sites": 73,
-      "points": 134,
-      "imp": 0,
-      "sus": 17,
-      "by_rule": {
-        "prolonged_outage": 3,
-        "name_fragmentation": 14
-      }
-    },
     "HIGH": {
       "name": "HighGreenPower",
       "sites": 39,
@@ -583,17 +572,15 @@
         "postcode_format": 1
       }
     },
-    "LOUL": {
-      "name": "Loulé Concelho Global, EM",
-      "sites": 33,
-      "points": 70,
+    "SEGM": {
+      "name": "SEGMA - Serviços de Engenharia Gestão e Manutenção Lda",
+      "sites": 74,
+      "points": 136,
       "imp": 0,
       "sus": 16,
       "by_rule": {
-        "ohm_under": 3,
-        "prolonged_outage": 7,
-        "name_fragmentation": 5,
-        "dc_voltage_diff": 1
+        "prolonged_outage": 3,
+        "name_fragmentation": 14
       }
     },
     "LOGI": {
@@ -601,11 +588,36 @@
       "sites": 26,
       "points": 35,
       "imp": 0,
-      "sus": 13,
+      "sus": 14,
       "by_rule": {
         "dc_800v_class": 1,
         "ohm_under": 2,
-        "prolonged_outage": 10
+        "prolonged_outage": 11
+      }
+    },
+    "LOUL": {
+      "name": "Loulé Concelho Global, EM",
+      "sites": 33,
+      "points": 70,
+      "imp": 0,
+      "sus": 14,
+      "by_rule": {
+        "ohm_under": 3,
+        "prolonged_outage": 6,
+        "name_fragmentation": 5,
+        "dc_voltage_diff": 1
+      }
+    },
+    "LUSI": {
+      "name": "LUSIADAENERGIA, S.A.",
+      "sites": 18,
+      "points": 32,
+      "imp": 0,
+      "sus": 14,
+      "by_rule": {
+        "dc_800v_class": 2,
+        "ohm_under": 3,
+        "usage_missing": 10
       }
     },
     "VEIM": {
@@ -626,10 +638,10 @@
       "sites": 22,
       "points": 46,
       "imp": 0,
-      "sus": 10,
+      "sus": 9,
       "by_rule": {
         "dc_800v_class": 1,
-        "prolonged_outage": 9
+        "prolonged_outage": 8
       }
     },
     "GREE": {
@@ -637,9 +649,9 @@
       "sites": 16,
       "points": 17,
       "imp": 0,
-      "sus": 10,
+      "sus": 9,
       "by_rule": {
-        "prolonged_outage": 10,
+        "prolonged_outage": 9,
         "name_fragmentation": 1
       }
     },
@@ -655,25 +667,14 @@
         "usage_missing": 2
       }
     },
-    "LUSI": {
-      "name": "LUSIADAENERGIA, S.A.",
-      "sites": 16,
-      "points": 28,
-      "imp": 0,
-      "sus": 8,
-      "by_rule": {
-        "ohm_under": 2,
-        "usage_missing": 6
-      }
-    },
     "PLUG": {
       "name": "e-Plug, Lda",
       "sites": 31,
       "points": 62,
       "imp": 0,
-      "sus": 8,
+      "sus": 7,
       "by_rule": {
-        "prolonged_outage": 8
+        "prolonged_outage": 7
       }
     },
     "CAPW": {
@@ -757,7 +758,7 @@
       }
     },
     "MOBI": {
-      "name": "MOBIE",
+      "name": "DPC",
       "sites": 6,
       "points": 11,
       "imp": 0,
@@ -781,16 +782,6 @@
       "name": "Cargga Inteligente",
       "sites": 6,
       "points": 12,
-      "imp": 0,
-      "sus": 3,
-      "by_rule": {
-        "prolonged_outage": 3
-      }
-    },
-    "FACT": {
-      "name": "FactorENERGIA",
-      "sites": 38,
-      "points": 76,
       "imp": 0,
       "sus": 3,
       "by_rule": {
@@ -821,8 +812,8 @@
     },
     "BINT": {
       "name": "Bluint",
-      "sites": 2,
-      "points": 4,
+      "sites": 6,
+      "points": 12,
       "imp": 0,
       "sus": 2,
       "by_rule": {
@@ -859,6 +850,16 @@
         "prolonged_outage": 2
       }
     },
+    "FACT": {
+      "name": "FactorENERGIA",
+      "sites": 38,
+      "points": 76,
+      "imp": 0,
+      "sus": 2,
+      "by_rule": {
+        "prolonged_outage": 2
+      }
+    },
     "INVP": {
       "name": "Intervilapraia",
       "sites": 1,
@@ -868,16 +869,6 @@
       "by_rule": {
         "dc_800v_class": 1,
         "dc_voltage_diff": 1
-      }
-    },
-    "MOBA": {
-      "name": "MOBI A - Mobilidade e Ambiente, Lda",
-      "sites": 5,
-      "points": 10,
-      "imp": 0,
-      "sus": 2,
-      "by_rule": {
-        "prolonged_outage": 2
       }
     },
     "PQTJ": {
@@ -1099,6 +1090,14 @@
       "name": "MEO Energia - Comercialização de Energia, SA",
       "sites": 1,
       "points": 2,
+      "imp": 0,
+      "sus": 0,
+      "by_rule": {}
+    },
+    "MOBA": {
+      "name": "MOBI A - Mobilidade e Ambiente, Lda",
+      "sites": 5,
+      "points": 10,
       "imp": 0,
       "sus": 0,
       "by_rule": {}
