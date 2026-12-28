@@ -1,61 +1,61 @@
-# Destaques da semana — Postos PT (2026-12-21)
+# Destaques da semana — Postos PT (2026-12-28)
 
-Snapshot: `2026-12-21T03:00:03.754Z` · Modelo: `opencode/deepseek-v4.1-flash-free`
+Snapshot: `2026-12-28T03:00:03.271Z` · Modelo: `opencode/deepseek-v4.1-flash-free`
 
 ## Resumo (PT)
 
-A semana fechou com +29 locais e +107 tomadas, mas o maior movimento foi de limpeza: o Modelo Continente cortou 1082 casos de usage_missing e a rede só perdeu 982. As correções de tensão não eliminaram anomalias — deslocaram-nas para ohm_under (+160) e para a classe 800 V (+78), concentrada em dois modelos de hardware.
+A semana é marcada pelo salto de name_fragmentation no Atlante (+85, para 211) e por subidas de ohm_under (+86) e usage_missing (+83); 554 pontos continuam com classe 800 V errada e o Continente concentra os 172 missing_operator da rede.
 
 ## Summary (EN)
 
-The week closed with +29 sites and +107 connectors, but the bigger move was cleanup: Modelo Continente cleared 1082 usage_missing cases while the whole network dropped only 982. Voltage fixes did not remove anomalies — they moved them into ohm_under (+160) and the 800 V class (+78), concentrated in two hardware models.
+The week is marked by a jump in name fragmentation at Atlante (+85, to 211) and rises in ohm_under (+86) and usage_missing (+83); 554 points still have the wrong 800 V class and Continente accounts for all 172 missing_operator cases network-wide.
 
 ## Insights
 
-### [HIGH] Classe 800 V errada segue o modelo de hardware, não o local (Padrão sistémico)
-*Wrong 800 V class follows the hardware model, not the site (Systemic pattern)*
+### [HIGH] Atlante: nomes fragmentados sobem +85 e ohm_over chega a 417 pontos (Padrão sistémico)
+*Atlante: name fragmentation jumps +85 and ohm_over reaches 417 points (Systemic pattern)*
 
-- **OPCs:** `CONT`, `REPS`, `ATLA` · **Sites:** `VIS-VIS-00021`, `REP-GRD-00012`, `REP-PRG-00002`
-- **PT:** Das 554 tomadas com classe 800 V errada, 256 (46%) pertencem a apenas dois modelos: Alpitronic HYC_50 (174) e Volt-E ST36STAT (82). O erro acompanha o operador — Modelo Continente 247, REPSOL 82, Atlante 53 — e não o posto: em `VIS-VIS-00021` o NAP declara 500 V, o OSM 750 V e o hardware é Volt-E ST36STAT; em `REP-GRD-00012` e `REP-PRG-00002` o OSM indica 920 V com hardware por identificar. Ou seja, a classe parece inferida de tensões do OSM fora das gamas 400/500/800, não do modelo instalado. Ação: derivar a classe do modelo de hardware e normalizar 750/920 V antes de a regra disparar.
-- **EN:** Of the 554 connectors with a wrong 800 V class, 256 (46%) belong to just two models: Alpitronic HYC_50 (174) and Volt-E ST36STAT (82). The error tracks the operator — Modelo Continente 247, REPSOL 82, Atlante 53 — not the site: at `VIS-VIS-00021` NAP declares 500 V, OSM 750 V and the hardware is Volt-E ST36STAT; at `REP-GRD-00012` and `REP-PRG-00002` OSM says 920 V with hardware unidentified. The class looks inferred from out-of-range OSM voltages, not from the installed model. Action: derive the class from the hardware model and normalise 750/920 V before the rule fires.
-- **Evidência:** 554 tomadas em classe 800 V errada; Alpitronic HYC_50 174 + Volt-E ST36STAT 82 = 256; CONT 247 · REPS 82
+- **OPCs:** `ATLA` · **Sites:** `CSC-00518`, `ALR-80001`
+- **PT:** O Atlante (`ATLA`) registou +85 ocorrências de name_fragmentation numa semana, passando para 211, a maior regressão do briefing. Ao mesmo tempo, 417 dos 1404 pontos do OPC continuam em ohm_over crítico, com exemplos como `CSC-00518` e `ALR-80001`. O padrão aponta para variantes de nomenclatura e valores de resistência fora de norma em áreas distintas, não para avarias isoladas.
+- **EN:** Atlante (`ATLA`) recorded +85 name_fragmentation occurrences in one week, rising to 211, the largest regression in the briefing. At the same time, 417 of the OPC's 1404 points remain in critical ohm_over, with examples such as `CSC-00518` and `ALR-80001`. The pattern points to naming variants and out-of-spec resistance values across different areas, not isolated faults.
+- **Evidência:** ATLA: name_fragmentation +85 (211 total); ohm_over 417/1404; examples CSC-00518 and ALR-80001.
 
-### [HIGH] As correções de tensão deslocaram o erro em vez de o eliminar (Evolução semanal)
-*Voltage corrections moved the error instead of removing it (Week-over-week)*
+### [HIGH] Continente concentra todos os 172 erros missing_operator da rede (Padrão sistémico)
+*Continente accounts for all 172 missing_operator errors network-wide (Systemic pattern)*
 
-- **OPCs:** `GLPP`, `HORZ`, `REPS`, `ATLA` · **Sites:** `EVR-80003`, `PMS-00003`, `ABF-00035`
-- **PT:** A regra dc_voltage_diff caiu 485 no total (2439 para 1954), mas ohm_under subiu 160 (3761 para 3921) e dc_800v_class subiu 78 (476 para 554). O padrão repete-se por OPC: Galp Power OPC perde 101 em dc_voltage_diff e ganha 66 em ohm_under, Powerdot perde 179 e ganha 14, REPSOL perde 35 e ganha 41 na classe 800 V. Em Galp Power OPC a correção cobre só cerca de 18% dos 568 casos anteriores (467 continuam), pelo que a descida não é limpeza: é a anomalia a mudar de regra. Ação: validar cada correção contra o valor físico do modelo antes de fechar o caso.
-- **EN:** The dc_voltage_diff rule fell by 485 overall (2439 to 1954), but ohm_under rose by 160 (3761 to 3921) and dc_800v_class rose by 78 (476 to 554). The pattern repeats per OPC: Galp Power OPC loses 101 in dc_voltage_diff and gains 66 in ohm_under, Powerdot loses 179 and gains 14, REPSOL loses 35 and gains 41 in the 800 V class. At Galp Power OPC the correction covers only about 18% of the previous 568 cases (467 remain), so the drop is not cleanup: the anomaly is switching rule. Action: check every correction against the model's physical rating before closing the case.
-- **Evidência:** dc_voltage_diff -485 (2439→1954) vs ohm_under +160 e dc_800v_class +78; GLPP -101/+66
+- **OPCs:** `CONT` · **Sites:** `0001PL0011`, `0001PR0013`, `E071PL0001`
+- **PT:** O Continente (`CONT`) é o único OPC com missing_operator no briefing: 172 ocorrências, mais 7 do que na semana anterior. O usage_missing subiu +16 para 173 e o ohm_over mantém 352 dos 1234 pontos, enquanto `E071PL0001` aparece como o único caso outside_pt. A combinação sugere um template de importação incompleto que afeta metadados de operador e utilização em lote.
+- **EN:** Continente (`CONT`) is the only OPC with missing_operator in the briefing: 172 occurrences, 7 more than the previous week. usage_missing rose by 16 to 173 and ohm_over still affects 352 of 1234 points, while `E071PL0001` is the sole outside_pt case. The combination points to an incomplete import template affecting operator and usage metadata in bulk.
+- **Evidência:** CONT: missing_operator 172/172 network-wide (+7); usage_missing 173 (+16); ohm_over 352/1234; outside_pt at E071PL0001.
 
-### [HIGH] Modelo Continente fechou 1082 casos de usage_missing, mas a rede só perdeu 982 (Evolução semanal)
-*Modelo Continente closed 1082 usage_missing cases, but the network only lost 982 (Week-over-week)*
+### [HIGH] 554 pontos com classe 800 V errada; Continente e REPSOL lideram (Impacto no condutor)
+*554 points with wrong 800 V class; Continente and REPSOL lead (Driver impact)*
 
-- **OPCs:** `CONT` · **Sites:** `E071PL0001`, `0001PR0013`
-- **PT:** O Modelo Continente fechou 1082 casos de usage_missing (157 restantes) e baixou 777 itens suspeitos, mas a rede só perdeu 982 nessa regra: os restantes operadores acrescentaram cerca de 100. No mesmo OPC, outside_pt caiu de 36 para 1 (único caso `E071PL0001`) e prolonged_outage de 61 para 23. O ganho é real mas estreito: continuam 352 ohm_over em 1218 tomadas, 247 casos de classe 800 V e 60 vi_nonpositive (como `0001PR0013`), e entraram 64 locais novos. Ação: repetir o tratamento em ohm_over e vi_nonpositive antes de dar o OPC por limpo.
-- **EN:** Modelo Continente closed 1082 usage_missing cases (157 left) and cut 777 suspect items, but the network lost only 982 on that rule: the other operators added about 100. Within the same OPC, outside_pt fell from 36 to 1 (the single case `E071PL0001`) and prolonged_outage from 61 to 23. The gain is real but narrow: 352 ohm_over remain across 1218 connectors, plus 247 800 V class cases and 60 vi_nonpositive (such as `0001PR0013`), while 64 new sites came in. Action: repeat the same treatment on ohm_over and vi_nonpositive before calling the OPC clean.
-- **Evidência:** usage_missing CONT 1239→157 (-1082) vs rede -982; sus -777; outside_pt 36→1; 352 ohm_over
+- **OPCs:** `CONT`, `REPS` · **Sites:** `VIS-VIS-00021`, `REP-CSC-00077`, `REP-ABF-00035`
+- **PT:** O briefing identifica 554 pontos com classe 800 V errada, 253 no Continente e 82 na REPSOL; o Alpitronic HYC_50 (176) e o Volt-E ST36STAT (83) são os modelos mais afetados. Em `VIS-VIS-00021` o NAP indica 500 V contra 750 V no OSM, e em `REP-CSC-00077` são 400 V contra 750 V, ambos com equipamento Volt-E. Para condutores de veículos de 800 V, a classificação errada pode levar a esperas ou carregamentos abaixo da potência esperada em `REP-ABF-00035` e noutros postos do lote.
+- **EN:** The briefing identifies 554 points with the wrong 800 V class, 253 at Continente and 82 at REPSOL; Alpitronic HYC_50 (176) and Volt-E ST36STAT (83) are the most affected models. At `VIS-VIS-00021` NAP reports 500 V against 750 V in OSM, and at `REP-CSC-00077` it is 400 V against 750 V, both with Volt-E equipment. For drivers of 800 V vehicles, the wrong classification can mean queues or charging below expected power at `REP-ABF-00035` and other sites in the batch.
+- **Evidência:** hardware_800v: 554 total; CONT 253; REPSOL 82; Alpitronic HYC_50 176; Volt-E ST36STAT 83; VIS-VIS-00021 500 V vs 750 V.
 
-### [MEDIUM] A rede cresceu +29 locais e parte dos erros novos é só o lote a entrar (Mudança na rede)
-*The network grew by 29 sites and some new errors are just the incoming batch (Network shift)*
+### [MEDIUM] available_charging_power mistura kW e W em 18 registos (Sinal emergente)
+*available_charging_power mixes kW and W in 18 records (Emerging signal)*
 
-- **OPCs:** `TSLA`, `CONT` · **Sites:** `5d5e47d0-3f5c-41c7-ba6d-d1abae061aba`, `eddf8de0-ea2f-4d4a-90d4-f0e5639662a1`
-- **PT:** A rede registou 64 estreias, 331 reativações e 65 saídas, fechando com +29 locais (0,3%) e +107 tomadas, e Lisboa somou 7 estreias. A maior entrada é `5d5e47d0-3f5c-41c7-ba6d-d1abae061aba` (Rio Tinto, TSLA) com 15 pontos e 3750 kW, ou seja 250 kW por ponto. Isso explica o salto de 56 itens suspeitos na Tesla com exatamente +27 em dc_voltage_diff, ohm_under e usage_missing: são pontos novos a entrar sem metadados preenchidos, não postos a degradar. Ação: marcar nos relatórios os erros que nascem com lote novo (como `eddf8de0-ea2f-4d4a-90d4-f0e5639662a1`, 40 pontos) para não os confundir com regressões.
-- **EN:** The network logged 64 launches, 331 reactivations and 65 exits, closing at +29 sites (0.3%) and +107 connectors, with Lisbon adding 7 launches. The largest entry is `5d5e47d0-3f5c-41c7-ba6d-d1abae061aba` (Rio Tinto, TSLA) with 15 points and 3750 kW, i.e. 250 kW per point. That explains Tesla's jump of 56 suspect items with exactly +27 in dc_voltage_diff, ohm_under and usage_missing: these are new points entering without metadata, not chargers degrading. Action: flag errors born with a new batch (such as `eddf8de0-ea2f-4d4a-90d4-f0e5639662a1`, 40 points) so they are not read as regressions.
-- **Evidência:** 64 estreias + 331 reativações − 65 saídas → +29 locais/+107 tomadas; TSLA +27 nas três regras
+- **OPCs:** `CONT`, `ENBL`, `SEGM`, `EMEL`, `CEPS` · **Sites:** —
+- **PT:** Dos 1428 registos de available_charging_power, 1410 estão abaixo de 1000 (leitura em kW) e 18 aparecem como ≥1000 (leitura em W), com o Continente a concentrar 1059 linhas e ainda ENBL (63), SEGM (58), EMEL (34) e CEPS (31). O briefing registou também tensões raras como 800250 V, 300000 V e 925 V, sem explicação física plausível. Estes casos pedem uma regra determinística de normalização de unidades e validação de tensão, para evitar comparações erradas de potência disponível.
+- **EN:** Of 1428 available_charging_power records, 1410 are below 1000 (kW reading) and 18 appear as ≥1000 (W reading), with Continente holding 1059 rows plus ENBL (63), SEGM (58), EMEL (34) and CEPS (31). The briefing also recorded rare voltages such as 800250 V, 300000 V and 925 V, with no plausible physical explanation. These cases call for a deterministic unit-normalisation and voltage-validation rule to avoid wrong available-power comparisons.
+- **Evidência:** long_tail.available_charging_power: 1428 rows, 1410 kW-like, 18 W-like ≥1000; CONT 1059; rare voltages 800250 V, 300000 V, 925 V.
 
-### [HIGH] Disponibilidade pouco fiável: flapping na Galp e amostras de 5 a 8 pontos (Impacto no condutor)
-*Unreliable uptime: Galp flapping and 5-to-8-point samples (Driver impact)*
+### [MEDIUM] Postos rápidos sem autenticação bancária declarada: Galp Power 738/738 (Impacto no condutor)
+*Fast sites without declared bank-card auth: Galp Power 738/738 (Driver impact)*
 
-- **OPCs:** `GLPP`, `GLPG`, `EMEL` · **Sites:** —
-- **PT:** Com 594 de 672 horas observadas (804 falhas e 78 h em falta), a disponibilidade só é comparável em operadores com muitos pontos: EPOCH, Galp Gest e Goldenergy surgem a 100% em baixo com 5, 6 e 8 pontos, e a EMEL a 66,7% com 6 pontos — amostras pequenas demais para ranking. O sinal robusto é o flapping: Galp Power OPC tem 130 pontos a oscilar entre estados em 3291 (3,9%) e Galpgeste 29 em 298 (9,7%), o que inflaciona leituras de indisponibilidade em quem tem volume. Do outro lado, a GREEN CHARGE tem mediana de reparação de 10182 minutos (cerca de 7 dias) mas apenas 6 casos fechados. Ação: publicar disponibilidade com n mínimo e separar flapping de avaria real.
-- **EN:** With 594 of 672 hours observed (804 gaps, 78 h missing), uptime is only comparable for operators with many points: EPOCH, Galp Gest and Goldenergy show 100% down on 5, 6 and 8 points, and EMEL 66.7% on 6 points — samples too small to rank. The robust signal is flapping: Galp Power OPC has 130 points oscillating between states out of 3291 (3.9%) and Galpgeste 29 out of 298 (9.7%), which inflates downtime readings for the largest fleets. On the other side, GREEN CHARGE has a median repair time of 10182 minutes (about 7 days) but only 6 closed cases. Action: publish uptime with a minimum n and separate flapping from real faults.
-- **Evidência:** 594,1/671,9 h observadas; GLPP 130/3291 flappers; GREEN CHARGE mediana 10182 min (6 fechados)
+- **OPCs:** `GLPP`, `REPS`, `GLPG`, `MLTR`, `EMEL`, `ECOI`, `MOON`, `TRUE` · **Sites:** —
+- **PT:** No long_tail, todos os 738 postos rápidos do Galp Power (`GLPP`) surgem sem autenticação bancária declarada, tal como 161/161 da REPSOL e 114/114 da GLPG. O padrão repete-se em MLTR (59/59), EMEL (18/18), ECOI (15/15), MOON (13/13) e TRUE (11/11). A ausência do campo pode significar apenas metadados em falta, mas para o condutor é um sinal de que pode não conseguir pagar sem app ou cartão do OPC.
+- **EN:** In long_tail, all 738 Galp Power (`GLPP`) fast sites appear without declared bank-card authentication, as do 161/161 at REPSOL and 114/114 at GLPG. The pattern repeats at MLTR (59/59), EMEL (18/18), ECOI (15/15), MOON (13/13) and TRUE (11/11). The missing field may only mean incomplete metadata, but for drivers it signals they may not be able to pay without the OPC's app or card.
+- **Evidência:** long_tail.fast_sites_no_bank_card_auth: GLPP 738/738, REPS 161/161, GLPG 114/114, MLTR 59/59, EMEL 18/18, ECOI 15/15, MOON 13/13, TRUE 11/11.
 
-### [MEDIUM] Campos declarados sem validação: 1119 postos rápidos "sem cartão" e potências em W (Sinal emergente)
-*Unvalidated declared fields: 1119 fast sites "without card" and power in W (Emerging signal)*
+### [MEDIUM] Crescimento semanal vem sobretudo de 329 reativações, não de 56 estreias (Mudança na rede)
+*Weekly growth comes mainly from 329 reactivations, not 56 new sites (Network shift)*
 
-- **OPCs:** `GLPP`, `REPS`, `GLPG`, `MLTR`, `EMEL`, `ECOI`, `MOON`, `TRUE`, `CONT` · **Sites:** —
-- **PT:** Em oito OPCs, 100% dos postos rápidos aparecem sem autenticação por cartão declarada: 729/729 na Galp Power OPC, 161/161 na REPSOL, 113/113 na Galpgeste, 59/59 na Mobiletric, num total de 1119. Uma taxa de 100% em todos é sinal de campo por preencher, não de ausência real de cartão, pelo que não deve ser publicada como facto. O mesmo defeito de validação aparece noutros campos: 18 de 1409 linhas de potência estão em W (>=1000), há tensões declaradas de 800250 V e 300000 V, e 45 casos de dc_placeholder_v em 7 OPCs. Ação: regras de plausibilidade (potência < 1000 kW, tensão em {400, 500, 800}, cartão obrigatório em posto rápido) para separar "não declarado" de "não tem".
-- **EN:** In eight OPCs, 100% of fast sites appear without declared card authentication: 729/729 at Galp Power OPC, 161/161 at REPSOL, 113/113 at Galpgeste, 59/59 at Mobiletric, 1119 in total. A 100% rate across all of them means the field is unfilled, not that cards are really unsupported, so it must not be published as fact. The same validation gap shows elsewhere: 18 of 1409 power rows are in W (>=1000), declared voltages of 800250 V and 300000 V exist, and there are 45 dc_placeholder_v cases across 7 OPCs. Action: plausibility rules (power < 1000 kW, voltage in {400, 500, 800}, card required at fast sites) to separate "not declared" from "not supported".
-- **Evidência:** 1119/1119 postos rápidos sem cartão declarado (8 OPCs); 18/1409 potências em W; 45 dc_placeholder_v
+- **OPCs:** `CONT`, `MOTA`, `EDPC`, `FCTO`, `HORZ`, `PRIO` · **Sites:** `ODV-00067`
+- **PT:** A rede ganhou 65 locais (+0,7%) e 144 pontos, mas o salto vem sobretudo de 329 locais reativados contra 56 novas estreias; saíram 2 locais. Lisboa lidera com 7 estreias e a maior abertura é `ODV-00067` (Odivelas, HORZ), com 4 pontos e 800 kW. O balanço sugere que a expansão semanal depende mais de recuperar postos inativos do que de novos projetos.
+- **EN:** The network gained 65 sites (+0.7%) and 144 points, but the jump comes mainly from 329 reactivated sites versus 56 new openings; 2 sites left. Lisbon leads with 7 openings and the largest is `ODV-00067` (Odivelas, HORZ), with 4 points and 800 kW. The balance suggests weekly expansion depends more on recovering inactive sites than on new projects.
+- **Evidência:** network_news: 56 new sites, 329 reactivated, 2 exited; net +65 sites (+0.7%), +144 points; ODV-00067 4 points 800 kW.
