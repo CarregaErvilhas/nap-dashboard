@@ -10,6 +10,12 @@ name: Weekly insights agent
 #            ficheiros como artifact.
 #   publish  num runner novo, com checkout novo. Copia do artifact só os
 #            dois ficheiros fechados em Agents-outputs/ e faz push com a App.
+#
+# E um job app, que entra na App "nap-dashboard push" e mais nada: se a
+# configuração estiver partida, vê-se logo e não só depois do agente. Não há
+# chave privada: a App tem uma política de workload federation que confia neste
+# ficheiro, em main, para workflow_run e workflow_dispatch. Mudar o nome do
+# ficheiro ou juntar um evento obriga a mudar a política.
 on:
   workflow_run:
     workflows: ["Network refresh"]
@@ -58,6 +64,19 @@ jobs:
             echo "::notice::a corrida $RUN_ID não fez o job publish (o gate saltou-a): sem agente"
           fi
           echo "run=$ok" >> "$GITHUB_OUTPUT"
+
+  app:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.display_title == 'Weekly report' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write # para entrar na App
+    steps:
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.PUSH_APP_CLIENT_ID }}
+          repositories: nap-dashboard
+          permission-contents: write
 
   agent:
     needs: check
@@ -276,6 +295,7 @@ jobs:
       contents: read
       issues: write
       actions: read
+      id-token: write # para entrar na App
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -311,10 +331,9 @@ jobs:
             --output-md "$src/Agents-outputs/insights-results.md"
       - name: Push token (GitHub App)
         id: push-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.PUSH_APP_CLIENT_ID }}
-          private-key: ${{ secrets.PUSH_APP_PRIVATE_KEY }}
           repositories: nap-dashboard
           permission-contents: write
       - name: Commit + push dos insights
@@ -324,7 +343,7 @@ jobs:
         run: |
           set -uo pipefail
           if [ -z "${PUSH_TOKEN:-}" ]; then
-            echo "FAIL: token da App vazio (PUSH_APP_CLIENT_ID / PUSH_APP_PRIVATE_KEY)." >&2
+            echo "FAIL: token da App vazio (PUSH_APP_CLIENT_ID / política de workload federation)." >&2
             exit 1
           fi
           src="$RUNNER_TEMP/agent"

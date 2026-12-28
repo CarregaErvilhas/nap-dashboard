@@ -56,7 +56,7 @@ do `chargers.json` sem o `generatedAt` com o do ponteiro
 Pages em modo `osm_only` corre quando esse hash ou o do `sites.json` (sem o
 estado ao vivo, `siteHash` no mesmo ponteiro) muda. O do modelo decide o
 dispatch do import do olh'o'posto (job
-`oop`, com a App `DISPATCH_APP_CLIENT_ID`/`DISPATCH_APP_PRIVATE_KEY`; sem ela,
+`oop`, com a App da variável `DISPATCH_APP_CLIENT_ID`, por OIDC; sem ela,
 o `import-stations.yml` corre de hora a hora às `:23` via `gh-dispatch`). Em
 `Network data` (4×/dia) e `Weekly report`, o deploy do Pages corre sempre que o
 `refresh` passa, independente do R2.
