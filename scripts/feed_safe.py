@@ -2,6 +2,7 @@
 read with a size limit: a file far bigger than any real one is refused with
 a clear error instead of filling the runner's memory. The limits are loose on
 purpose, several times the real sizes."""
+import http.client
 import json
 import os
 import zlib
@@ -21,6 +22,18 @@ def read_capped(path, max_bytes):
         raise TooBig(f'{path}: {size} bytes, more than {max_bytes}')
     with open(path, 'rb') as fh:
         return fh.read(max_bytes + 1)
+
+
+def read_http_capped(resp, url, max_bytes):
+    """Read up to `max_bytes` from an HTTP response; TooBig past the limit,
+    http.client.IncompleteRead if unread declared Content-Length bytes remain."""
+    body = resp.read(max_bytes + 1)
+    if len(body) > max_bytes:
+        raise TooBig(f'{url}: response exceeds {max_bytes} bytes')
+    remaining = getattr(resp, 'length', None)
+    if isinstance(remaining, int) and not isinstance(remaining, bool) and remaining > 0:
+        raise http.client.IncompleteRead(body, remaining)
+    return body
 
 
 def gunzip_capped(raw, max_bytes):

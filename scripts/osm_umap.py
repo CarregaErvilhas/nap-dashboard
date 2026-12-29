@@ -25,6 +25,7 @@ Writes:
   data/osm_umap_findings.md    errors.md fragment (item 12): community-doubt flags
                           close to live NAP sites + operator/payment divergence
 """
+import http.client
 import json
 import os
 import re
@@ -36,7 +37,7 @@ import urllib.request
 
 import numpy as np
 import pandas as pd
-from feed_safe import load_json
+from feed_safe import load_json, read_http_capped
 from geo import haversine_km, haversine_km_np
 from md_safe import md_cell, md_code
 
@@ -87,9 +88,7 @@ def fetch(url, name, ttl=0, stale_ok=False, retries=3, max_bytes=MAX_HTTP_BYTES)
                                                        'Accept': 'application/json'})
             try:
                 with urllib.request.urlopen(req, timeout=120) as r:
-                    raw = r.read(max_bytes + 1)
-                    if len(raw) > max_bytes:
-                        raise ValueError(f'{url}: resposta passa de {max_bytes} bytes')
+                    raw = read_http_capped(r, url, max_bytes)
                 break
             except urllib.error.HTTPError as e:
                 last = e
@@ -101,7 +100,7 @@ def fetch(url, name, ttl=0, stale_ok=False, retries=3, max_bytes=MAX_HTTP_BYTES)
                     time.sleep(_retry_delay(e, attempt))
                     continue
                 raise
-            except (urllib.error.URLError, TimeoutError, OSError) as e:
+            except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError) as e:
                 last = e
                 if attempt + 1 < retries:
                     time.sleep(5 * (attempt + 1))
@@ -110,7 +109,7 @@ def fetch(url, name, ttl=0, stale_ok=False, retries=3, max_bytes=MAX_HTTP_BYTES)
         if raw is None:
             raise last
         data = json.loads(raw)
-    except (OSError, ValueError) as e:
+    except (http.client.HTTPException, OSError, ValueError) as e:
         if stale_ok and os.path.exists(path):
             print(f'aviso: {url} falhou ({e}); uso a cópia de {path}', file=sys.stderr)
             with open(path, encoding='utf-8') as fh:
@@ -173,7 +172,7 @@ def caca_features():
     `doubt`: never worth failing the pipeline (and the network model) over."""
     try:
         return _caca_features()
-    except (OSError, ValueError, KeyError) as e:
+    except (http.client.HTTPException, OSError, ValueError, KeyError) as e:
         print(f'aviso: sem a Caça aos Postos nesta corrida (umap: {e})', file=sys.stderr)
         return None
 

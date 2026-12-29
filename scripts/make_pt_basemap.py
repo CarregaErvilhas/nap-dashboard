@@ -10,6 +10,7 @@ for preciso refrescar (as estradas e localidades quase não mudam):
 
     python3 scripts/make_pt_basemap.py
 """
+import http.client
 import json
 import os
 import sys
@@ -18,6 +19,9 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from feed_safe import read_http_capped  # noqa: E402
 
 OUT = 'assets/pt_basemap.json'
 CACHE = 'data/umap_cache'
@@ -68,9 +72,7 @@ def fetch(name, query, retries=3, max_bytes=MAX_HTTP_BYTES):
         req = urllib.request.Request(API, data=body, headers={'User-Agent': UA})
         try:
             with urllib.request.urlopen(req, timeout=400) as r:
-                raw = r.read(max_bytes + 1)
-                if len(raw) > max_bytes:
-                    raise ValueError(f'{API}: resposta passa de {max_bytes} bytes')
+                raw = read_http_capped(r, API, max_bytes)
             break
         except urllib.error.HTTPError as e:
             last = e
@@ -82,7 +84,7 @@ def fetch(name, query, retries=3, max_bytes=MAX_HTTP_BYTES):
                 time.sleep(_retry_delay(e, attempt))
                 continue
             raise
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError) as e:
             last = e
             if attempt + 1 < retries:
                 time.sleep(5 * (attempt + 1))

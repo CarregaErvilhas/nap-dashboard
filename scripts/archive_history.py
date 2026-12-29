@@ -31,6 +31,7 @@ Os estados são os que os operadores declaram ao NAP, não medições. Dados NAP
 import argparse
 import concurrent.futures
 import datetime
+import http.client
 import json
 import os
 import re
@@ -42,6 +43,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import archive_stats  # noqa: E402
 import energy_model  # noqa: E402
+from feed_safe import read_http_capped  # noqa: E402
 
 COUNTRY_RE = re.compile(r'^[A-Z]{2}$')
 # 1.º dia do coletor ao vivo. Só serve para adivinhar nomes quando não há
@@ -71,10 +73,7 @@ def _get(url, timeout=60, retries=3, max_bytes=MAX_HTTP_BYTES):
         req = urllib.request.Request(url, headers={'User-Agent': UA})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                body = r.read(max_bytes + 1)
-                if len(body) > max_bytes:
-                    raise ValueError(f'{url}: resposta passa de {max_bytes} bytes')
-                return body
+                return read_http_capped(r, url, max_bytes)
         except urllib.error.HTTPError as e:
             last = e
             try:
@@ -87,7 +86,7 @@ def _get(url, timeout=60, retries=3, max_bytes=MAX_HTTP_BYTES):
                 time.sleep(_retry_delay(e, attempt))
                 continue
             raise  # 403 & c. = bloqueio ou erro, nunca "não existe" (não pode ir para .missing)
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError) as e:
             last = e
             if attempt + 1 < retries:
                 time.sleep(2 * (attempt + 1))
@@ -110,7 +109,7 @@ def from_manifest(base, country, get=_get):
     depender da forma exata (`{"files": [...]}` hoje)."""
     try:
         raw = get(f'{base}/v1/{country}/manifest.json')
-    except (urllib.error.URLError, OSError, ValueError) as e:
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as e:
         print(f'aviso: manifest de {country} inacessível ({e}); a adivinhar os nomes das horas', file=sys.stderr)
         return None   # sem manifest adivinha os nomes; se o arquivo todo falhar, os ficheiros também falham
     if raw is None:
@@ -172,7 +171,7 @@ def sync(base, country, cache, first_day, now=None, workers=8, get=_get):
         p, end = item
         try:
             body = get(f'{base}/{p}')
-        except (urllib.error.URLError, OSError) as e:
+        except (urllib.error.URLError, http.client.HTTPException, OSError) as e:
             return p, end, e
         if body is None:
             return p, end, False
