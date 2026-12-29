@@ -3,18 +3,10 @@
 Output: data/nap_opc_registry.csv  (one row per MOBI.E OPC code active in the network)
 """
 import difflib
-import re
 import sys
-import unicodedata
 import pandas as pd
 import operator_table
-
-
-def norm(s):
-    s = str(s or '').lower().strip()
-    s = unicodedata.normalize('NFD', s)
-    s = ''.join(c for c in s if not unicodedata.combining(c))
-    return re.sub(r'[^a-z0-9]+', '', s)
+from text_norm import norm_ascii as norm
 
 
 dgeg = pd.read_csv('data/dgeg_opc.csv', dtype=str)

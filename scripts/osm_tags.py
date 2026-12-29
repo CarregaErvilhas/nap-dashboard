@@ -11,6 +11,7 @@ import re
 import urllib.parse
 from collections import Counter
 from feed_safe import load_json
+from geo import haversine_km
 
 # --- OpenStreetMap ------------------------------------------------------------
 # O dump Overpass do autor do mapa "Postos de Carregamento v2.1" (ver
@@ -279,10 +280,7 @@ def check_date(tags):
 
 
 def km(lat1, lon1, lat2, lon2):
-    p = math.pi / 180
-    a = (math.sin((lat2 - lat1) * p / 2) ** 2
-         + math.cos(lat1 * p) * math.cos(lat2 * p) * math.sin((lon2 - lon1) * p / 2) ** 2)
-    return 2 * 6371 * math.asin(math.sqrt(a))
+    return haversine_km(lat1, lon1, lat2, lon2)
 
 
 # Um posto que o OSM dá como desativado ou em obra continua a ser o elemento

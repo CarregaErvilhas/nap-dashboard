@@ -49,6 +49,7 @@ from collections import Counter, defaultdict
 
 import pandas as pd
 from md_safe import md_cell, md_code
+from text_norm import norm_key as norm
 
 REGISTRY_CSV = 'data/opc_registry_authority.csv'
 ERRORS_CSV = 'data/tracker_errors.csv'
@@ -56,10 +57,6 @@ META_JSON = 'data/tracker_meta.json'
 OUT_CSV = 'data/tracker_findings.csv'
 OUT_MD = 'data/tracker_findings.md'
 ERRORS_ITEM = 13  # errors.md item number
-
-
-def norm(s):
-    return re.sub(r'[^a-z0-9]', '', str(s).lower())
 
 
 def asset_variants(asset, party_id):

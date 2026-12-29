@@ -1131,7 +1131,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Weekly report: $(date -u +%F)" \
+          git commit -q -s -m "Weekly report: $(date -u +%F)" \
             || { echo "FAIL: commit falhou" >&2; exit 1; }
           #
           # Autenticação pelo header HTTP, não pela URL do remote: assim o

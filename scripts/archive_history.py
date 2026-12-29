@@ -35,6 +35,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -52,17 +53,47 @@ FETCH_TABLES = ('status_events', 'snapshots', 'polls', 'static_versions')
 FULL_HISTORY = ('static_versions',)
 MISSING_AFTER = datetime.timedelta(minutes=15)
 UA = 'nap-dashboard-archive-history (+https://github.com/CarregaErvilhas/nap-dashboard)'
+MAX_HTTP_BYTES = 64 * 1024 * 1024
+RETRYABLE_HTTP = (429, 500, 502, 503, 504)
 
 
-def _get(url, timeout=60):
-    req = urllib.request.Request(url, headers={'User-Agent': UA})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.read()
-    except urllib.error.HTTPError as e:
-        if e.code == 404:  # hora sem linhas: o ficheiro não existe
-            return None
-        raise  # 403 & c. = bloqueio ou erro, nunca "não existe" (não pode ir para .missing)
+def _retry_delay(err, attempt):
+    if isinstance(err, urllib.error.HTTPError) and err.code == 429:
+        ra = err.headers.get('Retry-After') if err.headers else None
+        if ra and ra.isdigit():
+            return min(max(int(ra), 1), 60)
+    return 2 * (attempt + 1)
+
+
+def _get(url, timeout=60, retries=3, max_bytes=MAX_HTTP_BYTES):
+    last = None
+    for attempt in range(retries):
+        req = urllib.request.Request(url, headers={'User-Agent': UA})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                body = r.read(max_bytes + 1)
+                if len(body) > max_bytes:
+                    raise ValueError(f'{url}: resposta passa de {max_bytes} bytes')
+                return body
+        except urllib.error.HTTPError as e:
+            last = e
+            try:
+                e.close()
+            except Exception:
+                pass
+            if e.code == 404:  # hora sem linhas: o ficheiro não existe
+                return None
+            if e.code in RETRYABLE_HTTP and attempt + 1 < retries:
+                time.sleep(_retry_delay(e, attempt))
+                continue
+            raise  # 403 & c. = bloqueio ou erro, nunca "não existe" (não pode ir para .missing)
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            last = e
+            if attempt + 1 < retries:
+                time.sleep(2 * (attempt + 1))
+                continue
+            raise
+    raise last
 
 
 def rel_path(country, table, day, hour):
@@ -79,13 +110,15 @@ def from_manifest(base, country, get=_get):
     depender da forma exata (`{"files": [...]}` hoje)."""
     try:
         raw = get(f'{base}/v1/{country}/manifest.json')
-    except (urllib.error.URLError, OSError):
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        print(f'aviso: manifest de {country} inacessível ({e}); a adivinhar os nomes das horas', file=sys.stderr)
         return None   # sem manifest adivinha os nomes; se o arquivo todo falhar, os ficheiros também falham
     if raw is None:
         return None
     try:
         text = json.dumps(json.loads(raw))
-    except ValueError:
+    except ValueError as e:
+        print(f'aviso: manifest de {country} ilegível ({e}); a adivinhar os nomes das horas', file=sys.stderr)
         return None
     return sorted({m.group(0) for m in PATH_RE.finditer(text) if m.group(1) == country})
 

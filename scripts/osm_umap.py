@@ -26,16 +26,18 @@ Writes:
                           close to live NAP sites + operator/payment divergence
 """
 import json
-import math
 import os
 import re
 import sys
+import tempfile
 import time
+import urllib.error
 import urllib.request
 
 import numpy as np
 import pandas as pd
 from feed_safe import load_json
+from geo import haversine_km, haversine_km_np
 from md_safe import md_cell, md_code
 
 CACHE = 'data/umap_cache'
@@ -44,27 +46,77 @@ OSM_RAW = 'https://raw.githubusercontent.com/avataranedotas/umap_postos/main/Tod
 USER_AGENT = 'nap-dashboard/1.0 (data cross-reference)'
 CODE_RE = re.compile(r'^(?:MOBI-)?[A-Z]{3}-\d{4,5}$')
 ADHOC_KEYS = ('creditCard', 'debitCard', 'nfc', 'pinpad')
+MAX_HTTP_BYTES = 64 * 1024 * 1024
+RETRYABLE_HTTP = (429, 500, 502, 503, 504)
 
 
-def fetch(url, name, ttl=0, stale_ok=False):
+def _retry_delay(err, attempt):
+    if isinstance(err, urllib.error.HTTPError) and err.code == 429:
+        ra = err.headers.get('Retry-After') if err.headers else None
+        if ra and ra.isdigit():
+            return min(max(int(ra), 1), 60)
+    return 5 * (attempt + 1)
+
+
+def _atomic_write(path, data, mode='wb', encoding=None):
+    d = os.path.dirname(path) or '.'
+    os.makedirs(d, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=d, prefix='.osm_umap.')
+    try:
+        with os.fdopen(fd, mode, encoding=encoding) as fh:
+            fh.write(data)
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
+def fetch(url, name, ttl=0, stale_ok=False, retries=3, max_bytes=MAX_HTTP_BYTES):
     """stale_ok: when the download fails, the last copy in the cache will do."""
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, name)
     if ttl and os.path.exists(path) and (time.time() - os.path.getmtime(path)) < ttl:
-        return json.load(open(path))
-    req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT,
-                                               'Accept': 'application/json'})
+        with open(path, encoding='utf-8') as fh:
+            return json.load(fh)
+    last = None
+    raw = None
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            raw = r.read()
+        for attempt in range(retries):
+            req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT,
+                                                       'Accept': 'application/json'})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    raw = r.read(max_bytes + 1)
+                    if len(raw) > max_bytes:
+                        raise ValueError(f'{url}: resposta passa de {max_bytes} bytes')
+                break
+            except urllib.error.HTTPError as e:
+                last = e
+                try:
+                    e.close()
+                except Exception:
+                    pass
+                if e.code in RETRYABLE_HTTP and attempt + 1 < retries:
+                    time.sleep(_retry_delay(e, attempt))
+                    continue
+                raise
+            except (urllib.error.URLError, TimeoutError, OSError) as e:
+                last = e
+                if attempt + 1 < retries:
+                    time.sleep(5 * (attempt + 1))
+                    continue
+                raise
+        if raw is None:
+            raise last
         data = json.loads(raw)
     except (OSError, ValueError) as e:
         if stale_ok and os.path.exists(path):
             print(f'aviso: {url} falhou ({e}); uso a cópia de {path}', file=sys.stderr)
-            return json.load(open(path))
+            with open(path, encoding='utf-8') as fh:
+                return json.load(fh)
         raise
-    with open(path, 'wb') as fh:
-        fh.write(raw)
+    _atomic_write(path, raw, mode='wb')
     return data
 
 
@@ -76,15 +128,6 @@ def map_settings(mid):
 def datalayer(mid, pk):
     return fetch(f'https://umap.openstreetmap.fr/en/datalayer/{mid}/{pk}/',
                  f'datalayer_{mid}_{pk}.json', stale_ok=True)
-
-
-def haversine(lon1, lat1, lon2, lat2):
-    r = 6371.0
-    p1, p2 = np.radians(lat1), np.radians(lat2)
-    dp = np.radians(lat2 - lat1)
-    dl = np.radians(lon2 - lon1)
-    a = np.sin(dp / 2) ** 2 + np.cos(p1) * np.cos(p2) * np.sin(dl / 2) ** 2
-    return 2 * r * np.arcsin(np.sqrt(a))
 
 
 def osm_raw_features():
@@ -169,7 +212,7 @@ def main():
         t = f['tags']
         for code in hits:
             site = smap.loc[code]
-            dist = haversine(f['lon'], f['lat'], float(site.longitude), float(site.latitude))
+            dist = haversine_km(f['lat'], f['lon'], float(site.latitude), float(site.longitude))
             rows.append({
                 'code': code,
                 'osm_ref': refs,
@@ -236,7 +279,7 @@ def main():
     feats = caca_features()
     for f in feats or []:
         name = f['note']
-        d = haversine(f['lon'], f['lat'], slon, slat)
+        d = haversine_km_np(f['lat'], f['lon'], slat, slon)
         j = int(np.argmin(d))
         nl = name.lower()
         cat = 'other'
@@ -297,8 +340,7 @@ def main():
         lines.append('')
     lines.append(f'Cobertura OSM (dump do autor do mapa v2.1): **{v.code.nunique()} sites NAP** ({v.code.nunique()*100//len(sites)}%) com código MOBI.E; {int((single.dist_km > 0.15).sum())} divergências de localização >150 m em correspondências de código único.')
     lines.append('')
-    with open('data/osm_umap_findings.md', 'w') as fh:
-        fh.write('\n'.join(lines))
+    _atomic_write('data/osm_umap_findings.md', '\n'.join(lines), mode='w', encoding='utf-8')
 
     print(f'OSM raw: {len(v)} matches across {v.code.nunique()} NAP sites')
     print(f'Caça: {len(c)} points ({c.cat.value_counts().to_dict()})')
