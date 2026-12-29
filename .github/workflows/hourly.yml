@@ -170,7 +170,8 @@ jobs:
       - name: Build
         env:
           AMPERE_ARCHIVE_URL: ${{ vars.AMPERE_ARCHIVE_URL }}
-        run: python3 scripts/site_history.py ${{ inputs.all && '--all' || '' }}
+          ALL_FLAG: ${{ inputs.all && '--all' || '' }}
+        run: python3 scripts/site_history.py $ALL_FLAG
       # data/site_history só tem sites/: é o que o publish_r2 envia. O estado
       # vai noutro artifact, abaixo.
       - name: Publish (artifact)

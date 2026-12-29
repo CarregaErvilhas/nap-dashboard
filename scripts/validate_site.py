@@ -750,8 +750,8 @@ def price_probe(site):
         with open(os.path.join(site, 'data', 'points.json'), encoding='utf-8') as fh:
             pts = json.load(fh)['points']
         cases += [{k: p.get(k) for k in ('regime', 'fees', 'nap', 'nap_fees')} for p in pts[::37]]
-    except (OSError, ValueError, KeyError):
-        pass
+    except (OSError, ValueError, KeyError) as e:
+        print(f'aviso: price_probe sem amostra de points.json ({e})', file=sys.stderr)
     return PRICE_PROBE % json.dumps([{'p': p, 'want': price_kinds.kinds(p)} for p in cases])
 
 

@@ -251,12 +251,14 @@ jobs:
           print(f"AGENT OK (servido por {served_by})")
           EOF
       - name: Stage insights for publish
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           out="$RUNNER_TEMP/publish"
           mkdir -p "$out/Agents-outputs" "$out/data"
           cp Agents-outputs/insights-results.json "$out/Agents-outputs/insights-results.json"
           cp Agents-outputs/insights-results.md "$out/Agents-outputs/insights-results.md"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -f data/insights-brief.json ]; then
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -f data/insights-brief.json ]; then
             cp data/insights-brief.json "$out/data/insights-brief.json"
             for f in data/nap_static_sites.csv data/nap_static_points.csv; do
               if [ -f "$f" ]; then cp "$f" "$out/$f"; fi
@@ -313,10 +315,12 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
       - name: Re-validate insights on clean main checkout
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
           src="$RUNNER_TEMP/agent"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             brief="$src/data/insights-brief.json"
             static="$src/data"
           else
@@ -367,7 +371,7 @@ jobs:
           SRC="$(meta src)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Weekly insights: $(date -u +%F) (${SERVED_BY}, ${SRC})" \
+          git commit -q -s -m "Weekly insights: $(date -u +%F) (${SERVED_BY}, ${SRC})" \
             || { echo "FAIL: commit falhou" >&2; exit 1; }
           AUTH="$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 | tr -d '\n')"
           export GIT_CONFIG_COUNT=1

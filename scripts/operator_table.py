@@ -9,7 +9,7 @@ import csv
 import json
 import os
 import re
-import unicodedata
+from text_norm import norm_legal_name as norm
 
 TABLE_JS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'site', 'operators.js')
 
@@ -21,14 +21,6 @@ def load(path=TABLE_JS):
     if not m:
         raise SystemExit(f'{path}: no <operators> block')
     return json.loads(m.group(1))
-
-
-def norm(name):
-    """What two spellings of one name have in common: operators.js norm()."""
-    s = unicodedata.normalize('NFD', str(name or ''))
-    s = re.sub('[\u0300-\u036f]', '', s).lower()
-    s = re.sub(r'[^a-z0-9]+', ' ', s)
-    return re.sub(r'\b(lda|s a|sa|ltd|unipessoal|sociedade)\b', ' ', s).replace(' ', '')
 
 
 ROWS = load()

@@ -17,11 +17,11 @@ Writes:
                           district, wrong concelho) tables with distances
 """
 import json
-import math
 import os
 import urllib.request
 
 import pandas as pd
+from geo import haversine_km
 
 CAOP_DIR = 'data/caop_cache'
 CAOP_FILES = [
@@ -103,15 +103,6 @@ def centroid(ring):
         return None
     a /= 2.0
     return (cx / (6.0 * a), cy / (6.0 * a))
-
-
-def haversine(lon1, lat1, lon2, lat2):
-    r = 6371.0
-    p1, p2 = math.radians(lat1), math.radians(lat2)
-    dp = math.radians(lat2 - lat1)
-    dl = math.radians(lon2 - lon1)
-    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 2 * r * math.asin(math.sqrt(a))
 
 
 def muncode(site_id):
@@ -236,11 +227,13 @@ def main():
         lambda g: g.groupby(['conc_real', 'dist_real']).size().idxmax(), include_groups=False)
     df['conc_code'] = df.mcode.map(loc_mode.apply(lambda x: x[0]))
     df['dist_code'] = df.mcode.map(loc_mode.apply(lambda x: x[1]))
-    df['km'] = df.apply(
-        lambda r: round(haversine(float(r.longitude), float(r.latitude),
-                                  *centroids[(r.conc_code, r.dist_code)]), 0)
-        if (r.conc_code, r.dist_code) in centroids
-        and centroids[(r.conc_code, r.dist_code)] else None, axis=1)
+    def _dist_to_centroid(r):
+        c = centroids.get((r.conc_code, r.dist_code))
+        if not c:
+            return None
+        return round(haversine_km(float(r.latitude), float(r.longitude), c[1], c[0]), 0)
+
+    df['km'] = df.apply(_dist_to_centroid, axis=1)
     df = df.sort_values(['mcode', 'site_id']).reset_index(drop=True)
 
     df.to_csv('data/concelho_check.csv', index=False)

@@ -28,6 +28,7 @@ import json
 import re
 import sys
 from collections import Counter
+from text_norm import norm_key as norm
 
 CATALOG = 'data/charger_models.txt'
 AUTHOR = 'Alexandre Moleiro'
@@ -234,11 +235,6 @@ def parse(text):
 
 
 # --- Emparelhar o `hardware` do OSM com o catálogo ---------------------------
-
-def norm(s):
-    """Só letras e algarismos, minúsculas: "Alpitronic HYC_300" = "alpitronic.HYC300"."""
-    return re.sub(r'[^a-z0-9]', '', str(s).lower())
-
 
 # Marcas escritas de outra maneira no OSM ou no documento.
 BRAND_ALIAS = {'enso': 'ensto', 'zerova': 'hellonext', 'magnumcap': 'magnumcap'}

@@ -55,6 +55,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.15"
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
 
       # Sem estado (primeira vez, bucket novo) o 404 é o sinal para fazer
       # bootstrap. Qualquer outra falha do R2 trava.

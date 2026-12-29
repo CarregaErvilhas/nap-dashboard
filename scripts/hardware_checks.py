@@ -57,6 +57,7 @@ import sys
 from collections import Counter, defaultdict
 
 import charger_models
+from text_norm import norm_key as norm
 
 MODEL = 'data/ohmigo_chargers.json'
 CATALOG = 'data/charger_models.txt'
@@ -81,11 +82,6 @@ TITLES = {
 # Ionity Dispenser 350kW") que não fazem parte do nome do modelo.
 _LEAD = re.compile(r'^(?:\d+\s*x?\s+)?(?:power\s+cabinet|cabinet|power\s+unit|dispensador|dispenser)?\s*',
                    re.I)
-
-
-def norm(s):
-    """"Alpitronic HYC_300" e "Alpitronic.HYC300" dão a mesma chave."""
-    return re.sub(r'[^a-z0-9]', '', (s or '').lower())
 
 
 def parse_catalog(text):

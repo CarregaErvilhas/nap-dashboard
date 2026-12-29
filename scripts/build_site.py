@@ -177,8 +177,8 @@ def write_opc_json(outdir='site', report_path=OPC_REPORT, insights_path=INSIGHTS
                     'summary_en': ins.get('summary_en'),
                     'insights': ins.get('insights'),
                 }
-        except (OSError, ValueError):
-            pass
+        except (OSError, ValueError) as e:
+            print(f'aviso: insights ignorados ({insights_path}: {e})', file=sys.stderr)
 
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     _dump_capped(base, dst)

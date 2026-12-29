@@ -49,7 +49,7 @@ import json
 import os
 import statistics
 import sys
-import urllib.request
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import archive_history  # noqa: E402
@@ -464,12 +464,18 @@ def download(url, country, dest, log=print):
         if os.path.exists(out) and os.path.getsize(out):
             return 0
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        req = urllib.request.Request(f'{base}/{p}', headers={'User-Agent': archive_history.UA})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            data = r.read()
-        with open(out + '.tmp', 'wb') as fh:
-            fh.write(data)
-        os.replace(out + '.tmp', out)
+        data = archive_history._get(f'{base}/{p}', timeout=120)
+        if data is None:
+            raise FileNotFoundError(f'{base}/{p}')
+        fd, tmp = tempfile.mkstemp(dir=os.path.dirname(out) or '.', prefix='.years.')
+        try:
+            with os.fdopen(fd, 'wb') as fh:
+                fh.write(data)
+            os.replace(tmp, out)
+        except BaseException:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+            raise
         return 1
     with concurrent.futures.ThreadPoolExecutor(8) as ex:
         new = sum(ex.map(get, paths))
@@ -508,13 +514,22 @@ def main():
             pts = json.load(fh)['points']
         with open(os.path.join(os.path.dirname(a.points), 'stats.json'), encoding='utf-8') as fh:
             folded = fold_model(state, pts, json.load(fh).get('snapshot'))
-    except (OSError, ValueError, KeyError):
-        pass
+    except (OSError, ValueError, KeyError) as e:
+        print(f'aviso: fold_model ignorado ({a.points}: {e})', file=sys.stderr)
     if state['through'] == before and not folded:
         print(f'explore_years: nada de novo depois de {before}')
         return
-    with open(a.state, 'w', encoding='utf-8') as fh:
-        json.dump(state, fh, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    state_dir = os.path.dirname(a.state) or '.'
+    os.makedirs(state_dir, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=state_dir, prefix='.years.')
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as fh:
+            json.dump(state, fh, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+        os.replace(tmp, a.state)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
     print(f"  wrote {a.state}: {len(state['months'])} meses até {state['through']}, {os.path.getsize(a.state) // 1024} KB")
 
 
