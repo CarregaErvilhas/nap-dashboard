@@ -42,6 +42,7 @@ import numpy as np
 import pandas as pd
 from md_safe import md_code
 from feed_safe import load_json
+from osm_tags import operator_of
 
 DUMP = 'data/umap_cache/todos.json'
 OUT = 'data/osm_planned.csv'
@@ -431,7 +432,7 @@ def to_rows(units, sites, stall_codes=False):
         tags = [t] + u['stalls']
         kw = max(kw_of(x) for x in tags)
         conns = set().union(*(conns_of(x) for x in tags))
-        op = t.get('operator') or t.get('brand') or t.get('network') or ''
+        op = operator_of(t) or ''
         if not name or '?' in name or CODE_RE.match(name.strip()) or name.strip() in codes:
             name = ''
         rows.append({

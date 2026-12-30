@@ -106,6 +106,10 @@ class Rows(unittest.TestCase):
         self.assertEqual([r.get('n') for r in rows], [2, 1])
         self.assertEqual((rows[0]['tasks'], rows[0]['raw'], rows[0]['ts']), (['exists'], ['Verificar se ainda existe'], '2026-02-01'))
 
+    def test_unknown_is_no_operator(self):
+        rows = self.build([site('OPC-AAA-00001', 40, -8)], [node(1, 40.1, -8.1, man_made='charge_point', operator='unknown', fixme='Verificar')])
+        self.assertEqual([r.get('op') for r in rows], [None])
+
     def test_a_site_partly_being_built_is_being_built(self):
         rows = self.build([site('A', 40, -8)], [
             node(1, 40.1, -8.1, amenity='charging_station', operator='X', fixme='Verificar obras'),

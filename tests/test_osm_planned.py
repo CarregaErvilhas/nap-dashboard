@@ -163,6 +163,12 @@ class ToRows(unittest.TestCase):
         df, _ = self.rows({**OPEN, 'old_ref': 'PTL-00007'})
         self.assertEqual(df.codes.tolist(), ['PTL-00007'])
 
+    def test_unknown_is_no_operator(self):
+        for tags, op in (({'operator': 'unknown'}, ''), ({'operator': ' Unknown '}, ''), ({}, ''),
+                         ({'operator': 'unknown', 'brand': 'Galp'}, 'Galp'), ({'operator': 'EDP', 'network': 'Mobi.e'}, 'EDP'),
+                         ({'network': 'Mobi.e'}, 'Mobi.e')):
+            self.assertEqual(self.rows({**OPEN, **tags})[0].op.tolist(), [op], tags)
+
     def test_address_is_extracted_and_bare_code_name_is_cleared(self):
         df, _ = self.rows({**OPEN, 'name': 'AGD-00036', 'operator': 'DTE', 'addr:street': 'Rua Principal', 'addr:housenumber': '12'})
         self.assertEqual(df.name.tolist(), [''])
