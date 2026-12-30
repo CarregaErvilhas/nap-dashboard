@@ -28,6 +28,7 @@ import json
 import math
 import os
 import sys
+from collections import Counter
 
 import pandas as pd
 
@@ -41,7 +42,7 @@ CSVS = ('data/nap_static_sites.csv', 'data/nap_static_points.csv',
 OUT = 'data/private_sites.json'
 KEPT = 'private_tags'     # where a private element's tags go, so a second run still finds them
 MARK = 'privateDropped'   # on the dump, once done: osm_umap.py then never downloads it over this
-MIN_CODE = 6
+MIN_CODE = 6              # characters of a ref: under this it is a number, not a code
 MIN_MATCHED = 0.5         # of the NAP sites, with OSM tags: under this the dump is broken
 
 PREFIXES = ('', *(f'{p}:' for p in dict.fromkeys((*OSM_LIFECYCLE, *(k for k, _ in LIFE)))))
@@ -67,6 +68,32 @@ def keys_of(tags):
     return [k for k in map(evse_key, str(tags.get('ref:EU:EVSE', '')).split(';')) if k]
 
 
+def place(e, xy):
+    """(lat, lon) of an element, the middle of a way; None without coordinates."""
+    pts = [(e['lat'], e['lon'])] if 'lat' in e else [xy[n] for n in e.get('nodes', []) if n in xy]
+    return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None
+
+
+def left_nap(els, xy, known):
+    """The private codes on OSM that the NAP does not have (any more), and where:
+    {code: [(lat, lon)]} of the chargers that say so. Private is what most of the
+    chargers with the code and an `access` say, as in the model; one without
+    `access` says nothing against it. A short ref is the number of the bay or of the
+    post, not a code."""
+    says, at = {}, {}
+    for e in els:
+        t = e.get('tags') or {}
+        if not t.get('access') or not is_charger(t):
+            continue
+        for r in refs_of(t):
+            if r in known or len(r) < MIN_CODE:
+                continue
+            says.setdefault(r, Counter())[t['access']] += 1
+            if t['access'] == 'private' and place(e, xy):
+                at.setdefault(r, []).append(place(e, xy))
+    return {r: at.get(r, []) for r, n in says.items() if n['private'] > max((c for a, c in n.items() if a != 'private'), default=0)}
+
+
 def matcher(by_code, xy, far_ok=None):
     """matches(code, element): whether osm_by_code gives this element to that site,
     by where it is. A code with no site of its own there (on two of them) counts."""
@@ -74,10 +101,10 @@ def matcher(by_code, xy, far_ok=None):
         site = by_code.get(code)
         if not site:
             return True
-        pts = [(e['lat'], e['lon'])] if 'lat' in e else [xy[n] for n in e.get('nodes', []) if n in xy]
-        if not pts:
+        at = place(e, xy)
+        if not at:
             return False
-        lat, lon = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        lat, lon = at
         return km(lat, lon, site['lat'], site['lon']) <= OSM_MAX_KM or bool(far_ok and far_ok(code, lat, lon))
     return matches
 
@@ -113,30 +140,33 @@ def drop_elements(els, codes, evses, known, matches=lambda code, e: True):
     charge points of a private area (children), and the ones that are only of private
     sites (`codes`; by `evses`, socket -> code of every NAP site, only when the `ref`
     is no NAP code, `known`). Only the sites an element really is of count (`matches`):
-    a wrong `ref` far away does not hide it. Without tags no step reads them; the nodes
-    stay, they draw the ways. Returns the ids of the ones that are private on their own,
-    and the codes only they have that the NAP does not."""
+    a wrong `ref` far away does not hide it. One without `access` whose codes are all
+    private and not in the NAP (left_nap) goes too, beside the one that says so.
+    Without tags no step reads them; the nodes stay, they draw the ways. Returns the
+    ids of the ones that are private by OSM alone, and those codes."""
     xy = {e['id']: (e['lat'], e['lon']) for e in els if e['type'] == 'node' and 'lat' in e}
     kids = {id(e) for e in children(els, xy, known, evses)}
-    ids, gone, still = [], set(), set()
+    left = left_nap(els, xy, known)
+    ids = []
+
+    def beside(e, t):
+        refs = [r for r in refs_of(t) if len(r) >= MIN_CODE]
+        at = place(e, xy)
+        return bool(refs and at and not t.get('access')) and all(
+            any(km(*at, *p) <= OSM_MAX_KM for p in left.get(r, ())) for r in refs)
     for e in els:
         t = e.get('tags') or {}
         if not is_charger(t):
             continue
-        private = t.get('access') == 'private' or id(e) in kids
+        private = t.get('access') == 'private' or id(e) in kids or beside(e, t)
         if private and e['type'] in ('node', 'way'):
             ids.append(f"OSM-{element(e)[0]}{e['id']}")
-        refs = refs_of(t)
-        nap = [r for r in refs if r in known]
+        nap = [r for r in refs_of(t) if r in known]
         of = nap or [evses.get(k) for k in keys_of(t)]
         of = [c for c in of if c is None or matches(c, e)]
         if private or (of and all(c in codes for c in of)):
             e[KEPT] = e.pop('tags')
-            gone.update(refs)
-        else:
-            still.update(refs)
-    # A short one is the number of the bay or of the post, not a code.
-    return ids, {r for r in gone - still - known if len(r) >= MIN_CODE}
+    return ids, set(left)
 
 
 def save_json(path, data):

@@ -123,6 +123,21 @@ class Drop(unittest.TestCase):
         self.run_it()
         self.assertEqual(dp.private(f'{self.d}/data')['codes'], ['LSB-00001', 'LSB-00040'])
 
+    def test_a_charge_point_without_access_does_not_open_a_code(self):
+        # Node 1 (private) and node 4 (no `access`) share LSB-00001, and the site leaves the NAP.
+        path = f'{self.d}/data/nap_static_sites.csv'
+        sites = pd.read_csv(path)
+        sites[sites.external_id != 'LSB-00001'].to_csv(path, index=False)
+        self.els += [node(50, 41.0, man_made='charge_point', ref='LSB-00001')]   # the same ref, far away
+        self.run_it()
+        out = dp.private(f'{self.d}/data')
+        self.assertEqual((out['sites'], out['codes']), ([], ['LSB-00001']))
+        self.assertIn('EDP-LSB-00001', private_sites.load(f'{self.d}/{dp.OUT}'))
+        self.assertIn('OSM-n4', out['ids'])
+        left = [e['id'] for e in self.dump()['elements'] if e.get('tags')]
+        self.assertNotIn(4, left)
+        self.assertIn(50, left)
+
     def test_without_osm_data_it_fails_and_touches_no_csv(self):
         self.assertEqual(self.run_it([]), 1)
         self.assertEqual(len(pd.read_csv(f'{self.d}/data/nap_static_sites.csv')), 3)
