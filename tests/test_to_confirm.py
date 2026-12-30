@@ -223,6 +223,19 @@ class Feed(unittest.TestCase):
         # Photos and comments hang on this id: it must never change.
         self.assertEqual((b['id'], b['name'], b['near'], 'osm' in b), ('CNF-e7554b239a', 'Aldi', 'way/9', False))
 
+    def test_every_row_is_a_question_on_its_stations(self):
+        raw = {'raw': ['x'], 'lat': 40, 'lon': -8, 'region': 'mainland'}
+        rows = [{**raw, 'src': 'umap', 'id': 'UMAP-ab', 'lead': {'found': 'empty'}},
+                {**raw, 'src': 'osm', 'id': 'OSM-n1', 'oop': 'B', 'tasks': ['card'], 'raw': ['TPA?', 'y'], 'access': 'customers',
+                 'sites': [{'id': 'B', 'code': 'B1'}, {'id': 'A', 'code': 'A1'}]},
+                {**raw, 'src': 'osm', 'id': 'OSM-n2', 'tasks': ['exists']}]
+        tc.to_confirm(rows)
+        want = [{'stations': ['B', 'A'], 'text': ['TPA?', 'y'], 'tasks': ['card']},
+                {'stations': [rows[0]['oop']], 'text': ['x'], 'tasks': [], 'lead': True, 'empty': True},
+                {'stations': ['OSM-n2'], 'text': ['x'], 'tasks': ['exists']}]
+        self.assertEqual(tc.questions(rows), want)
+        self.assertEqual(tc.questions(rows[::-1]), want)   # another order is no change to publish
+
     def test_a_run_without_the_umap_gives_no_page_it_does_not_publish(self):
         raw = {'raw': ['x'], 'lat': 40, 'lon': -8, 'region': 'mainland', 'src': 'osm', 'tasks': ['exists']}
         rows = [{**raw, 'id': 'OSM-n1', 'el': 'node/1'}, {**raw, 'id': 'OSM-n2', 'el': 'node/2'}]
