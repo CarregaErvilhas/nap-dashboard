@@ -74,6 +74,7 @@ import operator_table
 from opc_tariffs import Tariffs, has_ceme, regime
 import price_kinds
 from osm_tags import OSM_NUMBERS, evse_key, evse_sites, osm_by_code, osm_for_point, resolve, sane_osm, takes_turns
+from pay_facts import pay_asks
 
 # Sobe quando o formato do JSON mudar de forma incompatível; o ohmigo recusa
 # versões que não conhece em vez de ler dados errados.
@@ -294,6 +295,10 @@ print(f'{moved} locais na posição do OSM em vez da do NAP')
 for code, tags in osm.items():
     site = by_code[code]
     site['osm'] = tags
+    # Perguntas em aberto sobre como se paga (terminal, QR code). Um `cards` false
+    # é o valor por omissão no OSM: nenhum terminal conhecido (pay_facts.py).
+    if asks := pay_asks(tags.get('fixme')):
+        tags['payAsks'] = asks
     # O que o OSM diz de cada tomada (kW, V, A), lido na chapa pela comunidade:
     # costuma estar mais certo do que o NAP (750/600 V de reserva em DC, ou
     # potências acima do que V×I permite), por isso substitui-o (resolve(),

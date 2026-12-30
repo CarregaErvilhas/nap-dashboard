@@ -232,12 +232,12 @@
     omHow: 'Modelo: o fabricante e o modelo no OpenStreetMap, ligados à lista de modelos de carregadores do Alexandre Moleiro.', omList: 'Ver a lista',
     cardH: 'Pagar com cartão bancário nos postos de 50 kW ou mais',
     cardLead: 'O regulamento europeu AFIR obriga os postos de 50 kW ou mais instalados desde 13 de abril de 2024 a aceitar cartão bancário, com leitor ou sem contacto, e os mais antigos na rede rodoviária transeuropeia (RTE-T) a partir de 1 de janeiro de 2027. O NAP não diz quando cada posto foi instalado nem se fica na RTE-T: estes números não dizem quem cumpre.',
-    cardSrc: 'Fonte', cardYes: 'aceita', cardNo: 'não aceita', cardUnk: 'não diz', cardNap: 'NAP (o operador)', cardOsm: 'OpenStreetMap (a comunidade)',
+    cardSrc: 'Fonte', cardYes: 'indica cartão / tem terminal', cardNo: 'sem terminal conhecido', cardUnk: 'não diz', cardNap: 'NAP (o operador)', cardOsm: 'OpenStreetMap (a comunidade)',
     cardSites: '{n} locais com pelo menos um posto de 50 kW ou mais.',
-    cardDisagree: 'As duas fontes discordam em {a} locais: em {b} o NAP diz que aceita e o OpenStreetMap que não, em {c} o OpenStreetMap diz que aceita e o NAP não o declara.',
-    cardNapNote: 'O NAP só lista os meios que o local aceita: sem cartão na lista, não diz que não aceita.',
-    cardOpsH: 'Por operador, os {n} com mais locais de 50 kW ou mais', colOp: 'Operador', colFast: 'locais', colNapYes: 'NAP: aceita', colOsmYes: 'OSM: aceita', colOsmNo: 'OSM: não aceita',
-    cardHow: 'No NAP conta o cartão de crédito ou de débito (creditCard, debitCard) nos meios de autenticação do local; nfc e pinpad sozinhos não dizem que o cartão é bancário. No OpenStreetMap, a etiqueta payment:cards.'
+    cardDisagree: 'As duas fontes discordam em {a} locais: em {b} o NAP indica cartão e o OpenStreetMap não tem terminal conhecido, em {c} o OpenStreetMap diz que há terminal e o NAP não indica cartão.',
+    cardNapNote: 'O NAP não distingue o terminal multibanco do QR code: quando indica cartão, tanto pode ser num leitor no posto como num site aberto no telemóvel. Sem cartão na lista, não diz que não aceita.',
+    cardOpsH: 'Por operador, os {n} com mais locais de 50 kW ou mais', colOp: 'Operador', colFast: 'locais', colNapYes: 'NAP: indica cartão', colOsmYes: 'OSM: tem terminal', colOsmNo: 'OSM: sem terminal conhecido',
+    cardHow: 'No NAP conta o cartão de crédito ou de débito (creditCard, debitCard) nos meios de autenticação do local; nfc e pinpad sozinhos não dizem que o cartão é bancário. No OpenStreetMap, a etiqueta payment:cards: "no" é o valor por omissão, até alguém confirmar no local, e "yes" pode vir do que o operador declara no NAP.'
   }, {
     sConc: 'Municipalities', hConc: 'Municipalities',
     concNote: 'The municipality the charger is in, from the coordinates the operator publishes and the official boundaries (CAOP, Direção-Geral do Território). It can differ from the town written in the NAP, which is what the 15-municipality chart uses.',
@@ -260,12 +260,12 @@
     omHow: 'Model: the make and model on OpenStreetMap, joined to Alexandre Moleiro\'s list of charger models.', omList: 'See the list',
     cardH: 'Paying by bank card at chargers of 50 kW or more',
     cardLead: 'The EU AFIR regulation requires chargers of 50 kW or more installed since 13 April 2024 to take bank cards, with a reader or contactless, and older ones on the trans-European road network (TEN-T) from 1 January 2027. The NAP does not say when each charger was installed or whether it is on the TEN-T: these numbers do not say who complies.',
-    cardSrc: 'Source', cardYes: 'accepts', cardNo: 'does not', cardUnk: 'does not say', cardNap: 'NAP (the operator)', cardOsm: 'OpenStreetMap (the community)',
+    cardSrc: 'Source', cardYes: 'lists cards / has a terminal', cardNo: 'no known terminal', cardUnk: 'does not say', cardNap: 'NAP (the operator)', cardOsm: 'OpenStreetMap (the community)',
     cardSites: '{n} sites with at least one charger of 50 kW or more.',
-    cardDisagree: 'The two sources disagree on {a} sites: on {b} the NAP says cards work and OpenStreetMap says they do not, on {c} OpenStreetMap says they work and the NAP does not declare it.',
-    cardNapNote: 'The NAP only lists the methods a site takes: no card in the list does not mean cards are refused.',
-    cardOpsH: 'By operator, the {n} with most sites of 50 kW or more', colOp: 'Operator', colFast: 'sites', colNapYes: 'NAP: accepts', colOsmYes: 'OSM: accepts', colOsmNo: 'OSM: does not',
-    cardHow: 'In the NAP, a credit or debit card (creditCard, debitCard) among the site\'s authentication methods; nfc and pinpad alone do not say the card is a bank card. In OpenStreetMap, the payment:cards tag.'
+    cardDisagree: 'The two sources disagree on {a} sites: on {b} the NAP lists cards and OpenStreetMap has no known terminal, on {c} OpenStreetMap has a terminal and the NAP lists no card.',
+    cardNapNote: 'The NAP does not tell a card terminal from a QR code: when it lists cards, that can be a reader at the charger or a website opened on your phone. No card in the list does not mean cards are refused.',
+    cardOpsH: 'By operator, the {n} with most sites of 50 kW or more', colOp: 'Operator', colFast: 'sites', colNapYes: 'NAP: lists cards', colOsmYes: 'OSM: has a terminal', colOsmNo: 'OSM: no known terminal',
+    cardHow: 'In the NAP, a credit or debit card (creditCard, debitCard) among the site\'s authentication methods; nfc and pinpad alone do not say the card is a bank card. In OpenStreetMap, the payment:cards tag: "no" is the default until someone checks on site, and "yes" can come from what the operator declares on the NAP.'
   });
   var growthView = 'abs', growthBy = 'p', GROWTH_TOP = 15, GROWTH_PCT_MIN = 10;
   var cols = function (keys) { return el('thead', null, el('tr', null, keys.map(function (k) { return el('th', { scope: 'col' }, t(k)); }))); };
