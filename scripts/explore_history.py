@@ -25,6 +25,9 @@ página filtra no navegador por operador, classe de potência e região:
 Uso (da raiz do repo; precisa de `duckdb`):
     python3 scripts/explore_history.py [--root data/archive_cache] [--output data/explore_history.json]
 
+Precisa de data/private_sites.json (scripts/drop_private.py, a seguir ao ETL): sem
+saber que postos são privados, não calcula nada. Ver docs/archive.md.
+
 Os estados são os que os operadores declaram ao NAP, não medições. Dados NAP
 (IMT / MOBI.E) via AmpereArchive (não oficial): citar a fonte, sem fins lucrativos.
 """

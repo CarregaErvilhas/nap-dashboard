@@ -162,8 +162,9 @@ def drop_elements(els, codes, evses, known, matches=lambda code, e: True):
         if private and e['type'] in ('node', 'way'):
             ids.append(f"OSM-{element(e)[0]}{e['id']}")
         nap = [r for r in refs_of(t) if r in known]
-        of = nap or [evses.get(k) for k in keys_of(t)]
-        of = [c for c in of if c is None or matches(c, e)]
+        # A socket the NAP does not have says nothing, as in the model.
+        of = nap or [evses[k] for k in keys_of(t) if k in evses]
+        of = [c for c in of if matches(c, e)]
         if private or (of and all(c in codes for c in of)):
             e[KEPT] = e.pop('tags')
     return ids, set(left)

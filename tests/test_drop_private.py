@@ -96,6 +96,15 @@ class Drop(unittest.TestCase):
         self.run_it()
         self.assertIn(12, [e['id'] for e in self.dump()['elements'] if e.get('tags')])
 
+    def test_a_socket_the_nap_does_not_have_does_not_keep_a_charger(self):
+        ev = 'PT*EDP*E*LSB-0000{}*1'.format
+        self.els += [node(13, 38.70, **{**ST, 'ref:EU:EVSE': f'{ev(1)};{ev(8)}'}),   # of the private site, and one unknown
+                     node(14, 38.70, **{**ST, 'ref:EU:EVSE': ev(8)}),                # only the unknown one
+                     node(15, 38.71, **{**ST, 'ref:EU:EVSE': f'{ev(1)};{ev(2)}'})]   # also of a public site
+        self.run_it()
+        left = [e['id'] for e in self.dump()['elements'] if e.get('tags')]
+        self.assertEqual([i in left for i in (13, 14, 15)], [False, True, True])
+
     def test_a_code_twice_counts_only_the_sites_with_coordinates(self):
         path = f'{self.d}/data/nap_static_sites.csv'
         pd.concat([pd.read_csv(path), pd.DataFrame([{'site_id': 'GLP-LSB-00001', 'external_id': 'LSB-00001'}])]).to_csv(path, index=False)

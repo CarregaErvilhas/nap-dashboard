@@ -15,7 +15,12 @@ O que o NAP declara fica no arquivo como está; os consumidores leem-no assim, e
 
 `scripts/archive_history.py` lê o Parquet do [AmpereArchive](https://github.com/CarregaErvilhas/AmpereArchive) com DuckDB e escreve `data/archive_stats.json`; o `build_dashboard.py` mostra-o no painel "Histórico" (`scripts/archive_panel.py`, PT+EN) e esconde-o quando o ficheiro não existe. Cálculos em `scripts/archive_stats.py`, testes em `tests/`:
 ```bash
-venv/bin/pip install duckdb
+venv/bin/pip install -r requirements.txt
+# Uma vez, para data/private_sites.json: os postos privados ficam fora de todas as contas.
+bash scripts/fetch_data.sh
+venv/bin/python scripts/nap_etl.py data/evChargingInfra_latest.xml data/evActualStatus_latest.xml data
+venv/bin/python scripts/concelho_check.py
+venv/bin/python scripts/drop_private.py                # descarrega o dump do OSM, se faltar
 venv/bin/python scripts/archive_history.py --url https://ohm-age.ocarroeletrico.com   # ou AMPERE_ARCHIVE_URL
 venv/bin/python -m unittest discover -s tests
 ```

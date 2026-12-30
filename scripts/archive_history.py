@@ -25,6 +25,9 @@ Fontes (uma das duas):
 Uso (da raiz do repo; precisa de `duckdb`):
     python3 scripts/archive_history.py [--url URL | --root DIR] [--days 28] [--output data/archive_stats.json]
 
+Precisa de data/private_sites.json (scripts/drop_private.py, a seguir ao ETL): sem
+saber que postos são privados, não calcula nada. Ver docs/archive.md.
+
 Os estados são os que os operadores declaram ao NAP, não medições. Dados NAP
 (IMT / MOBI.E) via AmpereArchive (não oficial): citar a fonte, sem fins lucrativos.
 """
@@ -272,6 +275,7 @@ def main(argv=None):
         ap.error(f'país inválido: {a.country}')
     if not a.url and not a.root:
         ap.error('falta --url (ou AMPERE_ARCHIVE_URL) ou --root')
+    private = private_sites.load()   # antes de descarregar: sem ele não há stats
     end = None
     if a.end:
         end = datetime.datetime.fromisoformat(a.end.replace('Z', '+00:00'))
@@ -290,7 +294,6 @@ def main(argv=None):
         print(f'archive_history: {new} ficheiros novos, {cached} já conhecidos (em cache ou sem linhas), {absent} sem ficheiro')
         root = a.cache
     con = connect(a.s3_endpoint)
-    private = private_sites.load()
     archive_stats.load_views(con, root, a.country, private)
     res = archive_stats.compute(con, start_cap=start, end_cap=end, min_points=a.min_points,
                                 stale_days=a.stale_days, flips_per_day=a.flips_per_day)
