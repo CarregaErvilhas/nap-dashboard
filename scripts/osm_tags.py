@@ -49,6 +49,8 @@ OSM_SOCKET = {'type2': 'T2', 'type2_cable': 'T2', 'tesla_destination': 'T2',
 # payment:<isto>=yes no OSM = paga-se com cartão bancário no posto.
 OSM_CARDS = {'cards', 'credit_cards', 'debit_cards', 'contactless', 'visa',
              'mastercard', 'maestro', 'visa_electron', 'american_express'}
+# payment:qr_code (ou authentication:qr_code) = lê-se um QR code para ativar e pagar.
+OSM_QR = {'qr_code'}
 RE_NUM = re.compile(r'\d+(?:[.,]\d+)?')
 
 
@@ -412,7 +414,7 @@ def osm_by_code(sites_by_code, dump=OSM_DUMP, evse_to_code=None, far_ok=None):
                 if r and r != code and r not in sites_by_code:
                     old_refs.setdefault(code, set()).add(r)
             if t.get('fixme', '').strip():
-                fixmes.setdefault(code, set()).add(t['fixme'].strip()[:200])
+                fixmes.setdefault(code, set()).add(t['fixme'].strip())
             for r in photo_refs(t):
                 if r not in photos.setdefault(code, []):
                     photos[code].append(r)
@@ -435,15 +437,18 @@ def osm_by_code(sites_by_code, dump=OSM_DUMP, evse_to_code=None, far_ok=None):
                     c['station'] = max(c['station'], cap)
     out = {}
     for code, fields in votes.items():
-        o, yes, cards = {}, set(), None
+        o, yes, cards, qr = {}, set(), None, None
         for f, c in fields.items():
             grp, _, method = f.partition(':')
             if grp in ('payment', 'authentication') and method:
                 v = c.most_common(1)[0][0]
                 if v:
                     yes.add(method)
+                # Terminal e QR code: basta um dos postos do local ter.
                 if method in OSM_CARDS:
-                    cards = v or bool(cards)
+                    cards = bool(c[True] or cards)
+                if method in OSM_QR:
+                    qr = bool(c[True] or qr)
             else:
                 o[f] = c.most_common(1)[0][0]
         # Como se paga/autentica, junto (app, membership_card, cards...): só os
@@ -451,8 +456,12 @@ def osm_by_code(sites_by_code, dump=OSM_DUMP, evse_to_code=None, far_ok=None):
         # quando o OSM diz se há terminal de cartão bancário, ausente se não diz.
         if yes:
             o['payment'] = sorted(yes)
+        # `qr` é igual, para o QR code. São coisas diferentes: um "não" num deles
+        # nada diz do outro.
         if cards is not None:
             o['cards'] = cards
+        if qr is not None:
+            o['qr'] = qr
         out[code] = o
     # Todos os carregadores do local, o mais comum primeiro: uma estação com
     # Alpitronic e Efacec mostra os dois. "Alpitronic" sozinho sai quando outro
@@ -469,7 +478,11 @@ def osm_by_code(sites_by_code, dump=OSM_DUMP, evse_to_code=None, far_ok=None):
     for code, refs in old_refs.items():
         out.setdefault(code, {})['oldRefs'] = sorted(refs)[:10]
     for code, notes in fixmes.items():
-        out.setdefault(code, {})['fixme'] = sorted(notes)[:5]
+        o = out.setdefault(code, {})
+        o['fixme'] = sorted({n[:200] for n in notes})[:5]   # o que se mostra
+        # Inteiras, para se saber o que perguntam (pay_facts.pay_asks). Não se
+        # publicam: o ohmigo_dataset.py tira-as.
+        o['fixmeFull'] = sorted(notes)
     for code, ids in evse.items():
         out.setdefault(code, {})['evse'] = ids
     for code, refs in photos.items():

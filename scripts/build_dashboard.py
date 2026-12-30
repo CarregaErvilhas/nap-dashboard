@@ -27,6 +27,7 @@ import operator_table
 from opc_anomalies import expected_power as _ohm_expected
 from network_news import md_inline as _md_inline
 import osm_tags
+import pay_facts
 import price_kinds
 import private_sites
 import territory_stats
@@ -229,12 +230,18 @@ if caca is not None:
         if r['cat'] != 'other':
             caca_by_site.setdefault(r['near_site'], []).append(f"{r['cat']}: {r['note'][:100]}")
 
-def site_pay(r):
+# Terminal, QR code and paying without a contract come from the network model, as in
+# ohmigo (pay_facts.py says why the NAP's card methods are no terminal); the rest
+# from osm_umap.py. The card key is an id, kept for the filters and shared links:
+# the pages show it as "Terminal multibanco".
+def site_pay(r, f):
     out = []
     if str(r.get('pay_app')) == 'yes':
         out.append('App')
-    if str(r.get('pay_cards')) == 'yes':
+    if f.get('tpa') == 'yes':
         out.append('Multibanco/contactless')
+    if f.get('qr') == 'yes':
+        out.append('QR code')
     if str(r.get('pay_cash')) == 'yes':
         out.append('Dinheiro')
     if str(r.get('pay_member')) == 'yes':
@@ -243,10 +250,9 @@ def site_pay(r):
         out.append('Sem autenticação')
     return out
 
-pay_by_site = {}
-if osm is not None:
-    for _, r in osm.iterrows():
-        pay_by_site[r.code] = site_pay(r)
+pay_facts_by_site = {c: pay_facts.facts(s) for c, s in model_by_code.items()}
+_osm_pay = {r.code: r for _, r in osm.iterrows()} if osm is not None else {}
+pay_by_site = {c: site_pay(_osm_pay.get(c, {}), pay_facts_by_site.get(c, {})) for c in {*pay_facts_by_site, *_osm_pay}}
 pts['pay'] = pts['site_external_id'].map(pay_by_site).apply(lambda v: v if isinstance(v, list) else [])
 
 # Every charger make and model mapped on OSM at the site (["Alpitronic HYC_150",
@@ -315,6 +321,8 @@ for _, s in S.iterrows():
         'conns': site_conn.get(ext, []),
         'pay': pay_by_site.get(ext, []),
         'dcv': site_dcv.get(ext, []),
+        # tpa, qr: 'yes' | 'no' (none known) | 'ask' (to confirm), nc: pays without a contract
+        **pay_facts_by_site.get(ext, {}),
     }
     # The position is the network model's: OSM's, mapped on site, whenever the
     # site is linked to an OSM element. Past OSM_DIVERGE_KM from what the NAP
@@ -954,10 +962,11 @@ op_models = [[op, o['n'], sorted(o['m'].items(), key=lambda kv: (-kv[1], kv[0]))
 card_pay = None
 _fs = S[S.site_id.isin(_fast_sites)]
 if len(_fs):
-    _osm_cards = osm.set_index('code').pay_cards.to_dict() if osm is not None else {}
+    # OSM's tag as it is, the default "no" included: the page says what it means.
     card_pay = territory_stats.card_pay(
-        [(r.site_id, r.operator_name, r.auth_methods, _osm_cards.get(r.external_id)) for r in _fs.itertuples()])
-    card_pay['osm'] = osm is not None
+        [(r.site_id, r.operator_name, r.auth_methods, {True: 'yes', False: 'no'}.get(((model_by_code.get(r.external_id) or {}).get('osm') or {}).get('cards'))) for r in _fs.itertuples()])
+    # From the model, as the counts: data/osm_umap.csv is optional and says nothing here.
+    card_pay['osm'] = any((s.get('osm') or {}).get('cards') is not None for s in _model_sites)
 
 data = {
     'snapshot': snapshot,

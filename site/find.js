@@ -13,7 +13,7 @@
     qLabel: 'Localidade, operador, nome ou código do posto', qPh: 'Localidade, operador ou código', near: 'Perto de mim',
     quick: 'Filtros rápidos', fFree: 'Livre agora', fFast: '50 kW+', fUltra: '150 kW+',
     fMcs: 'MCS (pesados)', fMcsTitle: 'Megawatt Charging System: a ficha dos veículos pesados elétricos (camiões e autocarros), até 3,75 MW. Mostra também os locais ainda em construção.',
-    fCard: 'Cartão bancário', more: 'Mais filtros', conn: 'Tomada', op: 'Operador', region: 'Região', dcv: 'Tensão DC', any: 'Qualquer', opSearch: 'Procurar operador…', opNone: 'Nenhum operador encontrado.', selN: '{n} selecionados', active1: '1 ativo', activeN: '{n} ativos',
+    fCard: 'Terminal multibanco', fCardTitle: 'Tem um leitor de cartões no posto, segundo o OpenStreetMap. Pagar por QR code não conta.', more: 'Mais filtros', conn: 'Tomada', op: 'Operador', region: 'Região', dcv: 'Tensão DC', any: 'Qualquer', opSearch: 'Procurar operador…', opNone: 'Nenhum operador encontrado.', selN: '{n} selecionados', active1: '1 ativo', activeN: '{n} ativos',
     dcv800: 'Para carros 800 V (mais de 500 V)', dcv400: 'Para carros 400 V (até 500 V)', dcvUnk: 'Tensão não declarada',
     dcvHelp: 'Tensão máxima dos conectores DC do posto (a do OpenStreetMap quando corrige a declarada no NAP). Acima de 500 V é onde um carro de 800 V carrega à potência máxima; um carro de 400 V carrega em qualquer um.',
     loadRetryMsg: 'Não foi possível carregar os dados. Verifica a ligação e tenta de novo.', retry: 'Tentar de novo',
@@ -46,7 +46,10 @@
     issue_tensao_em_falta: 'Tomada DC sem tensão declarada no NAP, por isso não se sabe se um carro de 800 V carrega aqui à potência máxima: {ids}.',
     issue_tensao_impossivel: 'Tensão declarada no NAP acima de 1500 V, o que nenhum carregador tem (provável erro de unidade): {ids}.',
     dOp: 'Operador', dCode: 'Código', dPay: 'Pagamento',
-    dPayNone: 'sem informação da comunidade', dOsm: 'No OpenStreetMap', dHw: 'Carregador', dHws: 'Carregadores',
+    dPayNone: 'sem informação da comunidade',
+    payNo: 'Sem terminal multibanco conhecido.', payPhone: 'Sem contrato, deve pagar-se no telemóvel (QR code ou site).',
+    payHow: 'Aceita pagamento sem contrato; falta saber se é num terminal ou no telemóvel.',
+    payAskTpa: 'Por confirmar: tem terminal multibanco?', payAskQr: 'Por confirmar: aceita QR code?', payTell: 'Já lá foste? Responde no olh’o’posto', dOsm: 'No OpenStreetMap', dHw: 'Carregador', dHws: 'Carregadores',
     dShared: 'Potência partilhada', sharedTxt: 'até {kw} kW no total por carregador: com outro carro ligado, cada um recebe menos (OpenStreetMap)',
     dOld: 'Código antigo', dWc: 'Cadeira de rodas', wc_yes: 'acessível', wc_limited: 'acesso limitado', wc_no: 'não acessível', dFixme: 'Por confirmar no OpenStreetMap', fixmeTell: '(confirmaste? diz no grupo do Telegram)',
     fWc: 'Cadeira de rodas', fWcTitle: 'Só os postos que o operador ou a comunidade confirmaram. A maioria não tem esta informação, o que não quer dizer que não seja acessível.', wcNote: 'Cadeira de rodas: o filtro só mostra postos confirmados. Sem informação não quer dizer inacessível.', dAccess: 'Acesso', dFee: 'Estacionamento pago',
@@ -108,7 +111,7 @@
     qLabel: 'Town, operator, name or charger code', qPh: 'Town, operator or code', near: 'Near me',
     quick: 'Quick filters', fFree: 'Free now', fFast: '50 kW+', fUltra: '150 kW+',
     fMcs: 'MCS (heavy vehicles)', fMcsTitle: 'Megawatt Charging System: the plug for heavy electric vehicles (trucks and buses), up to 3.75 MW. Also shows sites still under construction.',
-    fCard: 'Bank card', more: 'More filters', conn: 'Plug', op: 'Operator', region: 'Region', dcv: 'DC voltage', any: 'Any', opSearch: 'Search operators…', opNone: 'No operator found.', selN: '{n} selected', active1: '1 active', activeN: '{n} active',
+    fCard: 'Card terminal', fCardTitle: 'Has a bank card reader at the charger, according to OpenStreetMap. Paying by QR code does not count.', more: 'More filters', conn: 'Plug', op: 'Operator', region: 'Region', dcv: 'DC voltage', any: 'Any', opSearch: 'Search operators…', opNone: 'No operator found.', selN: '{n} selected', active1: '1 active', activeN: '{n} active',
     dcv800: 'For 800 V cars (over 500 V)', dcv400: 'For 400 V cars (up to 500 V)', dcvUnk: 'Voltage not declared',
     dcvHelp: 'Maximum voltage of the site’s DC connectors (OpenStreetMap’s where it corrects the one declared on the NAP). Over 500 V is where an 800 V car charges at full power; a 400 V car charges on either.',
     loadRetryMsg: 'Could not load the data. Check your connection and try again.', retry: 'Try again',
@@ -141,7 +144,10 @@
     issue_tensao_em_falta: 'DC socket with no voltage declared on the NAP, so there is no telling whether an 800 V car charges here at full power: {ids}.',
     issue_tensao_impossivel: 'The voltage declared on the NAP is above 1500 V, which no charger has (likely a unit error): {ids}.',
     dOp: 'Operator', dCode: 'Code', dPay: 'Payment',
-    dPayNone: 'no community information', dOsm: 'On OpenStreetMap', dHw: 'Charger', dHws: 'Chargers',
+    dPayNone: 'no community information',
+    payNo: 'No known bank card terminal.', payPhone: 'Without a contract, you probably pay on your phone (QR code or website).',
+    payHow: 'Takes payment without a contract; whether at a terminal or on your phone is not known yet.',
+    payAskTpa: 'To confirm: does it have a bank card terminal?', payAskQr: 'To confirm: does it take a QR code?', payTell: 'Been there? Answer on olh’o’posto', dOsm: 'On OpenStreetMap', dHw: 'Charger', dHws: 'Chargers',
     dShared: 'Shared power', sharedTxt: 'up to {kw} kW in total per charger: with another car plugged in, each gets less (OpenStreetMap)',
     dOld: 'Old code', dWc: 'Wheelchair', wc_yes: 'accessible', wc_limited: 'limited access', wc_no: 'not accessible', dFixme: 'To be confirmed on OpenStreetMap', fixmeTell: '(checked it? tell the Telegram group)',
     fWc: 'Wheelchair', fWcTitle: 'Only the chargers the operator or the community confirmed. Most have no information, which does not mean they are not accessible.', wcNote: 'Wheelchair: the filter shows only confirmed chargers. No information does not mean not accessible.', dAccess: 'Access', dFee: 'Paid parking',
@@ -630,6 +636,18 @@
   // Plain text: el() makes text nodes, CSS keeps the line breaks. Any error,
   // or olh'o'posto not knowing the site, and the section goes away.
   var COMMENTS_SHOWN = 3;
+  // How you pay: what OpenStreetMap has seen, then what is missing. A terminal and a
+  // QR code are different facts (scripts/pay_facts.py), and an open question ('ask') is
+  // shown as one. A 'no' is "none known": it is OpenStreetMap's default. The answer goes to the site's page on olh'o'posto.
+  function payText(s) {
+    var ask = [s.tpa === 'ask' ? t('payAskTpa') : null, s.qr === 'ask' ? t('payAskQr') : null].filter(Boolean);
+    var line = s.tpa === 'no' ? t('payNo') + (s.nc && s.qr !== 'yes' ? ' ' + t('payPhone') : '')
+      : !s.tpa && s.nc && s.qr !== 'yes' ? t('payHow') : null;
+    return [s.pay.length ? s.pay.map(function (p) { return t('pay_' + p); }).join(', ') : line || ask.length ? null : t('dPayNone'),
+      line ? el('p', { class: 'small' }, line) : null,
+      ask.length ? el('p', { class: 'small' }, ask.join(' ') + ' ', s.oop ? ext(OOP + (N.lang() === 'en' ? '/en/stations/' : '/postos/') + encodeURIComponent(s.oop) + '#comentarios', t('payTell')) : null) : null];
+  }
+
   function comments(s) {
     var page = OOP + (N.lang() === 'en' ? '/en/stations/' : '/postos/') + encodeURIComponent(s.oop) + '#comentarios';
     var box = el('div', { class: 'comments', hidden: true });
@@ -777,7 +795,7 @@
     var dl = el('dl', null,
       el('dt', null, t('dOp')), el('dd', null, s.op || '—'),
       el('dt', null, t('dCode')), el('dd', null, el('code', null, s.ext)),
-      el('dt', null, t('dPay')), el('dd', null, s.lc ? '—' : s.pay.length ? s.pay.map(function (p) { return t('pay_' + p); }).join(', ') : t('dPayNone')));
+      el('dt', null, t('dPay')), el('dd', null, s.lc ? '—' : payText(s)));
     if (s.osm_op || s.osm_access || s.osm_fee) {
       N.add(dl, [el('dt', null, t('dOsm')), el('dd', null, [s.osm_op, s.osm_access ? t('dAccess') + ': ' + s.osm_access : null,
         s.osm_fee ? t('dFee') + ': ' + s.osm_fee : null].filter(Boolean).join('; '))]);

@@ -19,7 +19,7 @@
     n1: '1 posto', nN: '{n} postos', inView: ' nesta zona', none: 'Nada por confirmar aqui. Afasta o mapa ou limpa a pesquisa.', fail: 'Não foi possível carregar os postos. Verifica a ligação e recarrega a página.',
     cfView: 'Vista', toList: 'Lista', toMap: 'Mapa', upTo: 'até', km: '{d} km',
     q_exists: 'Ainda existe?', q_service: 'Está a funcionar?', q_works: 'Há obras, ou já há posto?', q_spot: 'Qual é o local exato?', q_floor: 'Em que piso está?',
-    q_card: 'Aceita cartão bancário?', q_mobie: 'Aceita cartões MOBI.E?', q_terminal: 'O terminal de pagamento funciona?', q_qr: 'Ativa-se por código QR?', q_start: 'Como se ativa?', q_price: 'Qual é o preço?',
+    q_card: 'Tem terminal multibanco?', q_mobie: 'Aceita cartões MOBI.E?', q_terminal: 'O terminal multibanco funciona?', q_qr: 'Ativa-se e paga-se por QR code?', q_start: 'Como se ativa?', q_price: 'Qual é o preço?',
     q_sockets: 'Que tomadas tem, e quantas?', q_power: 'Qual é a potência?', q_current: 'Qual é a corrente máxima?', q_voltage: 'Qual é a tensão máxima?', q_model: 'Qual é a marca e o modelo?',
     q_operator: 'Quem é o operador?', q_access: 'O acesso é público?', q_hours: 'Qual é o horário?', q_code: 'Qual é o código do posto?', q_parking: 'O estacionamento é pago?', q_details: 'Faltam detalhes.',
     qLead: 'Há aqui posto ou obras?', qEmpty: 'Nada no local a {d}. Já há alguma coisa?', qWorks: 'Havia obras a {d}. Já abriu?', qWorksNd: 'Há obras. Já abriu?',
@@ -45,7 +45,7 @@
     n1: '1 charger', nN: '{n} chargers', inView: ' in this area', none: 'Nothing unconfirmed here. Zoom out or clear the search.', fail: 'The chargers could not be loaded. Check your connection and reload the page.',
     cfView: 'View', toList: 'List', toMap: 'Map', upTo: 'up to', km: '{d} km',
     q_exists: 'Is it still there?', q_service: 'Is it working?', q_works: 'Is there building work, or a charger already?', q_spot: 'Where exactly is it?', q_floor: 'Which floor is it on?',
-    q_card: 'Does it take bank cards?', q_mobie: 'Does it take MOBI.E cards?', q_terminal: 'Does the payment terminal work?', q_qr: 'Can you start it with a QR code?', q_start: 'How do you start it?', q_price: 'What is the price?',
+    q_card: 'Does it have a bank card terminal?', q_mobie: 'Does it take MOBI.E cards?', q_terminal: 'Does the bank card terminal work?', q_qr: 'Can you start it and pay with a QR code?', q_start: 'How do you start it?', q_price: 'What is the price?',
     q_sockets: 'Which sockets, and how many?', q_power: 'What is its power?', q_current: 'What is its maximum current?', q_voltage: 'What is its maximum voltage?', q_model: 'What make and model is it?',
     q_operator: 'Who is the operator?', q_access: 'Is it open to the public?', q_hours: 'What are its hours?', q_code: 'What is its code?', q_parking: 'Is parking paid?', q_details: 'Details are missing.',
     qLead: 'Is there a charger here, or building work?', qEmpty: 'Nothing there on {d}. Anything now?', qWorks: 'There was building work on {d}. Is it open yet?', qWorksNd: 'It is being built. Is it open yet?',
@@ -62,7 +62,7 @@
   var $ = function (i) { return document.getElementById(i); };
   var KINDS = ['doubt', 'lead'], GROUPS = ['exists', 'place', 'pay', 'tech', 'access'], CONN = { T2: 'Type2', CHADEMO: 'CHAdeMO' };
   var VIEWS = { mainland: [-9.75, 36.85, -6.0, 42.25], madeira: [-17.4, 32.35, -16.15, 33.2], azores: [-31.5, 36.8, -24.8, 39.85] };
-  var PAGE = 20, rows = [], byId = {}, result = [], listed = [], groupOf = {}, hasLeads = false, failed = false;
+  var PAGE = 20, rows = [], byId = {}, result = [], listed = [], groupOf = {}, hints = {}, hasLeads = false, failed = false;
   var F = { doubt: true, lead: true, group: null, unseen: false, q: '' };
   var openId = null, pin = null, here = null, shown = PAGE, moved = false, view = VIEWS.mainland.slice();
   var norm = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
@@ -108,6 +108,11 @@
     var L = r.lead;
     if (L) return [L.found === 'empty' ? t(L.seen ? 'qEmpty' : 'qLead', { d: L.seen && day(L.seen) }) : L.found === 'works' ? t(L.seen ? 'qWorks' : 'qWorksNd', { d: L.seen && day(L.seen) }) : t('qLead')];
     return r.tasks.map(function (k) { return t('q_' + k); });
+  }
+  // What to look for, each text once: they come with the data (HINTS, scripts/to_confirm.py).
+  function hintsOf(r) {
+    return (r.tasks || []).map(function (k) { return hints[k] && hints[k][N.lang()]; })
+      .filter(function (x, i, all) { return x && all.indexOf(x) === i; });
   }
   function where(r) { return [r.lead && r.lead.place, r.city, r.op].filter(Boolean).join(', '); }
   function age(r) { return r.lead ? t('fromMap') : r.ts ? t('edited', { d: day(r.ts) }) : null; }
@@ -163,6 +168,7 @@
       r.raw ? [el('h3', null, t('dRaw')), r.raw.map(function (x) { return el('blockquote', { class: 'small muted', lang: 'pt' }, '«' + x + '»'); })] : null,
       el('h3', null, t('been')),
       el('p', { class: 'small muted' }, (r.picked || r.oop ? '' : t('noPage') + ' ') + t(r.lead ? 'beenMap' : 'beenOsm')),
+      hintsOf(r).map(function (x) { return el('p', { class: 'small' }, x); }),
       // Several NAP sites in one card, each with its own page on olh'o'posto.
       r.sites ? el('label', { class: 'small which' }, t('which'), el('select', { onchange: function (e) { r.picked = e.target.value; fill(); } },
         r.sites.map(function (s) { return el('option', { value: s.id, selected: s.id === (r.picked || r.oop) ? '' : null }, s.code); }))) : null,
@@ -480,7 +486,7 @@
     draw();
   }).catch(function () {});
   N.load('confirmar').then(function (d) {
-    rows = d.rows; groupOf = d.groups; hasLeads = rows.some(function (r) { return r.src === 'umap'; });
+    rows = d.rows; groupOf = d.groups; hints = d.hints || {}; hasLeads = rows.some(function (r) { return r.src === 'umap'; });
     rows.forEach(function (r) {
       if (r.src === 'umap' && !r.lead) r.lead = {};
       byId[r.id] = r;

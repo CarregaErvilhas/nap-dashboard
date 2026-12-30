@@ -205,6 +205,13 @@ class Rows(unittest.TestCase):
 
 
 class Feed(unittest.TestCase):
+    def test_hints_go_with_the_data(self):
+        got = tc.build({'sites': [site('A', 40, -8)]}, [])['hints']
+        self.assertLessEqual({'card', 'terminal', 'qr'}, set(got))
+        self.assertLessEqual(set(got), set(tc.GROUP))
+        for code, h in got.items():
+            self.assertEqual(sorted(k for k, v in h.items() if v), ['en', 'pt'], code)
+
     def test_what_olhoposto_has_no_page_for(self):
         raw = {'raw': ['x'], 'lat': 40, 'lon': -8, 'region': 'mainland'}
         rows = [{**raw, 'src': 'osm', 'id': 'OSM-n1', 'el': 'node/1', 'oop': 'A', 'tasks': ['exists']},

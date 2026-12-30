@@ -79,6 +79,16 @@ TASKS = (
     ('parking', 'access', r'estacionamento'),
 )
 GROUP = {code: group for code, group, _ in TASKS} | {'details': 'tech'}
+# What to tell whoever answers, where the question alone gets the wrong answer: "takes
+# bank cards?" gets a yes from who paid on a website. Published in the file (`hints`), so
+# this page, Cabo Solto (web and Android) and the MCP servers show it without a copy.
+_PAY = {
+    'pt': 'Diz o que viste: um terminal multibanco (leitor de cartões no posto), um QR code, ou os dois. '
+          'Escrever os dados do cartão num site, depois de ler o QR code, não conta como terminal.',
+    'en': 'Say what you saw: a bank card terminal (a card reader at the charger), a QR code, or both. '
+          'Typing your card into a website after scanning the QR code does not count as a terminal.',
+}
+HINTS = {'card': _PAY, 'terminal': _PAY, 'qr': _PAY}
 _TASKS = [(code, re.compile(rx, re.I)) for code, _, rx in TASKS]
 
 
@@ -369,7 +379,7 @@ def build(model, dump, features=()):
     osm = osm_rows(model, elements(dump))
     rows = [finish(r, 'osm') for r in osm if r['tasks']]
     rows += [finish(r, 'umap') for r in umap_rows(features, model, [r for r in osm if r.get('life') == 'works'])]
-    return {'generated': model.get('generatedAt'), 'groups': GROUP, 'rows': rows}
+    return {'generated': model.get('generatedAt'), 'groups': GROUP, 'hints': HINTS, 'rows': rows}
 
 
 def umap_features(cache=CACHE):

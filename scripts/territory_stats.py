@@ -4,8 +4,8 @@ the pipeline; build_dashboard.py feeds them the CSVs.
 
 - coverage(): which of the 308 CAOP concelhos have a site, and which have no
   fast charger (a socket of 50 kW or more, as the NAP declares it).
-- card_pay(): at the sites with a fast charger, whether a bank card works,
-  according to the NAP (`auth_methods`) and to OpenStreetMap (`payment:cards`),
+- card_pay(): at the sites with a fast charger, whether the NAP lists a bank card
+  (`auth_methods`) and whether OpenStreetMap has a terminal there (`payment:cards`),
   side by side and never merged: the two disagree on hundreds of sites.
 
 The concelho is CAOP's (point in polygon on the NAP coordinates,
@@ -113,8 +113,8 @@ def nap_card(auth_methods):
 
 def card_pay(rows, top=15):
     """rows: [(site_id, operator, auth_methods, osm_cards)] for the fast sites only,
-    osm_cards = OSM `payment:cards` ('yes' | 'no' | None when OSM says nothing or
-    has no element for the site).
+    osm_cards = OSM `payment:cards` ('yes' | 'no', where "no" is the mappers' default:
+    none known | None when OSM says nothing or has no element for the site).
 
     Returns {n, nap, osm_yes, osm_no, osm_none, either, nap_only, osm_only,
     ops: [[operator, n, nap, osm_yes, osm_no]]} (the `top` operators by fast
