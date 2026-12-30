@@ -37,7 +37,7 @@ from datetime import date
 
 import charger_photos
 from osm_planned import CODE_RE, codes_of, osm_address
-from osm_tags import evse_key, evse_sites
+from osm_tags import evse_key, evse_sites, operator_of
 
 MODEL = 'data/ohmigo_chargers.json'
 DUMP = 'data/umap_cache/todos.json'
@@ -299,7 +299,7 @@ def osm_rows(model, els):
         if key in used or not e['tags'].get('fixme'):
             continue
         s = site_at(key, e)
-        op = e['tags'].get('operator') or e['tags'].get('brand') or e['tags'].get('network')
+        op = operator_of(e['tags'])
         for g in groups:
             # One trip answers both: the same NAP site, or the same operator's next bay
             # (a station is often several NAP sites, one per charger).

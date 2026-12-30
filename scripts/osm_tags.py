@@ -146,6 +146,17 @@ def site_name(nap_name, code, osm_name):
     return osm_name or nap_name
 
 
+def operator_of(tags):
+    """Quem opera o posto, segundo o OSM: `operator`, senão `brand`, senão
+    `network`; None se nenhum o disser. `unknown` é o que os mapeadores escrevem
+    quando ninguém sabe: não é o nome de ninguém."""
+    for k in ('operator', 'brand', 'network'):
+        v = (tags.get(k) or '').strip()
+        if v and v.lower() != 'unknown':
+            return v
+    return None
+
+
 def evse_key(x):
     """Id EVSE comparável entre o OSM e o NAP: só letras e algarismos, e o
     número da tomada sem zeros à esquerda (PT*EDP*E*LSB*90050*01 = ...*1)."""

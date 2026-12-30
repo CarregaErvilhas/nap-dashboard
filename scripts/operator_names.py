@@ -27,7 +27,6 @@ OUT = 'data/operator_names.md'
 # operator is the same company. The reason is for whoever reads this next.
 REVIEWED = {
     'gaprei': 'only under construction, no namesake in the NAP',
-    'unknown': 'what OSM has where nobody knows the operator',
 }
 # NAP codes that really are several operators: code -> the entries (their keys)
 # checked. Another name under the same code is reported again.
