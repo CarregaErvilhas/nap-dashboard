@@ -929,6 +929,8 @@ if _ccf is not None and _conc is not None:
         _conc_rows, _ccf[['site_id', 'conc_real', 'dist_real']].itertuples(index=False, name=None), _fast_sites)
     # A year of the archive, located the same way (archive_history.py -> sites_at).
     if _hist and _hist.get('sites_at'):
+        _private = set(_model.get('private', []))
+        _hist['sites_at']['sites'] = [r for r in _hist['sites_at']['sites'] if r[0] not in _private]
         try:
             import concelho_check
             territory['growth'] = territory_stats.growth(

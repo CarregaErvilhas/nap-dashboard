@@ -178,6 +178,14 @@ class Rows(unittest.TestCase):
         got, = self.build(sites, dump, [self.PLANNED], [f])   # the site being built is not a row, but the lead knows it
         self.assertEqual((got['id'], got['by'], got['byM'], got['raw']), ('UMAP-ab', 'way/9', 11, ['Possível novo posto']))
 
+    def test_only_for_customers_is_said_on_the_page_and_in_the_feed(self):
+        nap = [{**site('A', 40, -8, 'node/1'), 'osm': {'element': 'node/1', 'access': 'customers'}},
+               {**site('B', 41, -8, 'node/2'), 'osm': {'element': 'node/2', 'access': 'yes'}}]
+        rows = self.build(nap, [node(1, 40, -8, amenity='charging_station', fixme='x'), node(2, 41, -8, amenity='charging_station', fixme='x', access='customers'),
+                                node(3, 42, -8, amenity='charging_station', fixme='x', access='customers'), node(4, 43, -8, amenity='charging_station', fixme='x')])
+        self.assertEqual([r.get('access') for r in rows], ['customers', None, 'customers', None])   # the model's word counts first
+        self.assertEqual({r['id']: r.get('access') for r in tc.to_confirm(rows)}, {'OSM-n3': 'customers', 'OSM-n4': None})
+
     def test_osm_address_is_kept_and_bare_code_is_not_used_as_name(self):
         rows = self.build([site('A', 40, -8, code='AAA-00001')], [
             node(1, 40.1, -8, amenity='charging_station', name='AGD-00002', operator='EVCE',

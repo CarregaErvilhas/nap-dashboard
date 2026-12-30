@@ -226,6 +226,14 @@ def last(els):
     return max((e['ts'] for e in els if e['ts']), default=None)
 
 
+def customers_only(els, sites=()):
+    """'customers' when the NAP sites say so (the model's `osm.access`), or without
+    any, the elements; else None. The trip game (Cabo Solto) and olh'o'posto leave them out."""
+    said = [(s.get('osm') or {}).get('access') for s in sites] or [e['tags'].get('access') for e in els]
+    said = [a for a in said if a]
+    return 'customers' if said and all(a == 'customers' for a in said) else None
+
+
 def kw_of(els):
     v = [float(x.replace(',', '.')) for e in els for k, t in e['tags'].items()
          if re.match(r'socket:\w+:output$', k) for x in re.findall(r'(?<![\d.,])(\d+(?:[.,]\d+)?) ?kW', t)]
@@ -262,7 +270,7 @@ def osm_rows(model, els):
         rows.append({'id': p['id'], 'el': ids[0], 'life': 'works' if p['lifecycle'] == 'construction' else 'planned',
                      'name': p['name'], 'address': p.get('address'), 'op': p['operator'], 'city': p['city'], 'lat': p['lat'], 'lon': p['lon'],
                      'n': p['npts'], 'kw': p['kw'], 'conns': p['connectors'], 'codes': p['codes'], 'tasks': tasks, 'raw': raw,
-                     'ts': last(own), 'by': p.get('nap'), 'byM': p.get('napM'),
+                     'access': customers_only(own), 'ts': last(own), 'by': p.get('nap'), 'byM': p.get('napM'),
                      'oop': p['id'] if p['lifecycle'] == 'construction' else None})
 
     def site_at(key, e):
@@ -311,7 +319,7 @@ def osm_rows(model, els):
         row = {'id': f"OSM-{key[0]}{key.split('/')[1]}", 'el': key, 'life': state,
                'name': raw_name, 'address': osm_address(e['tags']) or None, 'op': g['op'], 'city': n_site['city'] if d <= CITY_M else None,
                'lat': e['ll'][0], 'lon': e['ll'][1], 'n': len(g['els']), 'kw': kw_of(g['els']), 'conns': [], 'codes': codes,
-               'tasks': tasks, 'raw': raw, 'ts': last(g['els']), 'oop': next((open_on_osm[k] for k in (key, *g['keys']) if k in open_on_osm), None)}
+               'tasks': tasks, 'raw': raw, 'access': customers_only(g['els'], here), 'ts': last(g['els']), 'oop': next((open_on_osm[k] for k in (key, *g['keys']) if k in open_on_osm), None)}
         if here:
             row.update({k: v for k, v in site_fields(here).items() if v})
             row.update(city=here[0]['city'], oop=here[0]['id'])
@@ -480,6 +488,7 @@ def to_confirm(rows, known=None, leads=None):
             'codes': r.get('codes', []), 'name': r.get('name') or r.get('lead', {}).get('place'), 'address': r.get('address'), 'operator': r.get('op'),
             'city': r.get('city'), 'region': REGIONS[r['region']], 'lat': r['lat'], 'lon': r['lon'],
             'npts': r.get('n'), 'kw': r.get('kw'), 'connectors': r.get('conns', []), 'notes': r['raw'],
+            **({'access': r['access']} if r.get('access') else {}),
             # A site being built on OSM within NEAR_M: maybe this one.
             **({'near': r['by']} if r['src'] == 'umap' and r.get('by') else {})})
     return out

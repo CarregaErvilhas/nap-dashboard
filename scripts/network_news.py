@@ -32,6 +32,7 @@ import site_operator  # noqa: E402
 SITES = 'data/nap_static_sites.csv'
 POINTS = 'data/nap_static_points.csv'
 STATUS = 'data/nap_dynamic_status.csv'
+PRIVATE = 'data/private_sites.json'
 CENSUS = 'network-census.json'
 NEWS = 'novidades.md'
 
@@ -122,6 +123,29 @@ def _write_atomic(path, text):
     with open(tmp, 'w', encoding='utf-8') as f:
         f.write(text)
     os.replace(tmp, path)
+
+
+def private_codes(path=PRIVATE):
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding='utf-8') as f:
+        return {s['code'] for s in json.load(f)['sites']}
+
+
+def drop_codes(sites, opcs, totals, codes):
+    """Takes the private sites (drop_private.py) out of last week's census too: they
+    did not leave the network, so they are no news."""
+    for code in codes & set(sites):
+        d = sites.pop(code)
+        n = d.get('npts') or 0
+        for box, k in ((totals, 'sites'), (opcs.get(d.get('op')), 'sites')):
+            if box and box.get(k):
+                box[k] -= 1
+        for box in (totals, opcs.get(d.get('op'))):
+            if box and box.get('points'):
+                box['points'] -= n
+        if (opcs.get(d.get('op')) or {}).get('sites') == 0:
+            del opcs[d['op']]
 
 
 def main():
@@ -238,6 +262,11 @@ def main():
             f'A partir da próxima semana há diffs.\n')
         print(f'baseline escrita: {CENSUS} ({len(cur_sites)} locais)')
         return 0
+    # Um recorde de um posto privado passa a ser o de agora, sem ser notícia.
+    private = private_codes()
+    for k, old in (prev.get('records') or {}).items():
+        if old.get('site') in private and k in census['records']:
+            prev['records'][k] = {**census['records'][k], 'since': day}
     # Preserva a data de cada recorde; só atualiza o que for batido.
     for k, v in census['records'].items():
         old = (prev.get('records') or {}).get(k, {})
@@ -246,6 +275,7 @@ def main():
     p_sites = prev.get('sites', {})
     p_opcs = prev.get('opcs', {})
     p_tot = prev.get('totals', {})
+    drop_codes(p_sites, p_opcs, p_tot, private)
     prev_day = prev.get('snapshot_date', '?')
 
     entered = sorted(e for e, d in cur_sites.items()

@@ -184,6 +184,28 @@ def locator(items):
     return locate
 
 
+def code_guard(by_code, path='data/concelho_check.csv'):
+    """far_ok for osm_tags.osm_by_code: an OSM element far from the NAP point counts
+    when it lies in the concelho of the site's code (main(): the commonest
+    concelho of the sites with that code), so a typo in an OSM ref can't move a
+    site to another charger. `by_code`: code -> {'id': site_id}. None without the
+    CAOP polygons or that CSV: then the 1 km limit holds."""
+    try:
+        # With the district: Lagoa and Calheta are two concelhos each.
+        exp = {sid: (conc, dist) for sid, conc, dist in pd.read_csv(path, dtype=str, keep_default_na=False)
+               [['site_id', 'conc_code', 'dist_code']].itertuples(index=False)}
+        locate = locator(load_concelhos())
+    except Exception as e:  # sem CAOP ou sem o CSV: fica o limite de 1 km
+        print(f'aviso: sem concelhos ({e}); só valem elementos OSM a menos de 1 km')
+        return None
+
+    def far_ok(code, lat, lon):
+        site = by_code.get(code)
+        hit = locate(lon, lat) if site else None
+        return bool(hit) and tuple(hit[:2]) == exp.get(site['id'])
+    return far_ok
+
+
 def write_concelhos(items, path='data/concelhos.csv'):
     """Every concelho, with or without chargers: the denominator for "concelhos
     sem carregador" (data/concelho_check.csv only has the ones with a site)."""

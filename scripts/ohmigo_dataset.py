@@ -62,6 +62,8 @@ from datetime import datetime, timezone
 import pandas as pd
 
 import charger_models
+import concelho_check
+import drop_private
 import nap_static_checks
 import station_areas
 import motorway_stops
@@ -272,32 +274,10 @@ for site in sites.values():
     by_code[site['code']] = None if site['code'] in by_code else site
 
 
-def concelho_guard():
-    """far_ok for osm_by_code: an OSM element far from the NAP point counts when
-    it lies in the concelho of the site's code (concelho_check.py: the commonest
-    concelho of the sites with that code), so a typo in an OSM ref can't move a
-    site to another charger. None without the CAOP polygons or that CSV: then
-    the 1 km limit holds."""
-    try:
-        import concelho_check
-        exp = dict(pd.read_csv(f'{DATA}/concelho_check.csv', dtype=str, keep_default_na=False)
-                   [['site_id', 'conc_code']].itertuples(index=False))
-        locate = concelho_check.locator(concelho_check.load_concelhos())
-    except Exception as e:  # sem CAOP ou sem o CSV: fica o limite de 1 km
-        print(f'aviso: sem concelhos ({e}); só valem elementos OSM a menos de 1 km')
-        return None
-
-    def far_ok(code, lat, lon):
-        site = by_code.get(code)
-        hit = locate(lon, lat) if site else None
-        return bool(hit) and hit[0] == exp.get(site['id'])
-    return far_ok
-
-
 osm = osm_by_code({c: s for c, s in by_code.items() if s and isinstance(c, str)},
                   f'{DATA}/umap_cache/todos.json',
                   evse_sites(zip(P.point_external_id, P.site_external_id)),
-                  far_ok=concelho_guard())
+                  far_ok=concelho_check.code_guard(by_code, f'{DATA}/concelho_check.csv'))
 # A posição: a do OSM, mapeada no local pela comunidade, ganha sempre à que o
 # NAP declara (o NAP tem postos no mar e noutros concelhos). A do NAP fica em
 # napLat/napLon quando é diferente.
@@ -492,7 +472,13 @@ out = {
     # Who each sites[].operatorId is: names, codes, company and group (docs/network-model.md).
     'operators': operator_table.public(f'{DATA}/dgeg_opc.csv'),
     'sites': [s for s in sites.values() if s['points']],
+    # What drop_private.py took out: only ids, so a reader that had one knows why it went.
+    'private': drop_private.private(DATA)['ids'],
 }
+# Não pode acontecer (drop_private.py tira-os antes): se acontecer, nada se publica.
+leaked = [s['id'] for s in out['sites'] if (s.get('osm') or {}).get('access') == 'private']
+if leaked:
+    sys.exit(f'FAIL: {len(leaked)} locais de acesso privado no modelo: {", ".join(leaked[:10])}')
 
 
 def planned_sites(path):
@@ -535,7 +521,7 @@ def planned_sites(path):
         if r.nap:
             out[-1]['nap'] = r.nap
             out[-1]['napM'] = int(r.nap_m)
-        if r.lc == 'operating' and getattr(r, 'access', ''):
+        if getattr(r, 'access', '') and (r.lc == 'operating' or r.access == 'customers'):
             out[-1]['access'] = r.access
     return out
 

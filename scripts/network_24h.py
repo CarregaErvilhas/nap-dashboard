@@ -48,6 +48,7 @@ UP = ('available', 'charging')
 TABLES = ('status_events', 'fee_events', 'polls', 'snapshots', 'static_versions')
 GAP_MIN = 15
 WINDOW_H = 24
+MODEL_URL = 'https://proximacentauri.ocarroeletrico.com/chargers.json'
 SCHEMA = 1
 
 
@@ -115,6 +116,16 @@ def fetch(base, paths, cache, get=_get, workers=8):
         return sum(ex.map(one, paths))
 
 
+def private_ids(get=_get, url=MODEL_URL):
+    """The private sites (drop_private.py), from the published network model: the
+    archive has every site the NAP publishes. It raises when the model can't be
+    read: better an hour old than with them in."""
+    body = get(url)
+    if not body:
+        raise OSError(f'{url}: sem resposta')
+    return frozenset(json.loads(body).get('private') or ())
+
+
 def load_views(con, root, country='PT'):
     base = os.path.join(root, 'v1', f'country={country}')
     for t in TABLES:
@@ -168,7 +179,11 @@ def _fees(js):
     return sorted(out, key=lambda f: (f['policy'], f['eur']))
 
 
-def compute(con, start, end):
+PER_SITE = ('sites_added', 'sites_removed', 'points_added', 'points_removed', 'op_changes', 'power_changes',
+            'fees', 'down', 'up')
+
+
+def compute(con, start, end, private=frozenset()):
     p = [start, end]
     # Cobertura: o maior intervalo sem leitura boa do estado.
     reads = [r[0] for r in con.execute(
@@ -219,8 +234,7 @@ def compute(con, start, end):
         return {'site': sid, 'name': a.get('name') or None, 'city': a.get('city') or None,
                 'op': a.get('operatorName') or (inferred.get(sid) or (None, None))[1]}
 
-    out = {'sites_added': [], 'sites_removed': [], 'points_added': [], 'points_removed': [],
-           'op_changes': [], 'power_changes': [], 'fees': [], 'down': [], 'up': []}
+    out = {k: [] for k in PER_SITE}
 
     # Tomadas por local (no início e no fim), para os locais novos/saídos.
     by_site = {}
@@ -324,6 +338,7 @@ def compute(con, start, end):
 
     # Mais tomadas primeiro; no estado, a mudança mais recente primeiro.
     for k, v in out.items():
+        v[:] = [x for x in v if x['site'] not in private]
         v.sort(key=lambda x: (-(x.get('n') or 0), x['site']))
         if k in ('down', 'up'):
             v.sort(key=lambda x: x['t'], reverse=True)
@@ -360,7 +375,7 @@ def main(argv=None):
     con = duckdb.connect()
     con.execute("SET TimeZone = 'UTC'")
     load_views(con, a.cache, a.country)
-    res = compute(con, start, end)
+    res = compute(con, start, end, private_ids())
     res['generated'] = iso(datetime.datetime.now(datetime.timezone.utc))
     res['source'] = 'NAP (IMT / MOBI.E) via AmpereArchive (não oficial)'
     os.makedirs(os.path.dirname(a.output) or '.', exist_ok=True)

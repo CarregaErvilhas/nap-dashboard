@@ -132,6 +132,12 @@ class Net24h(unittest.TestCase):
         self.assertEqual(f[0]['n'], 2)
         self.assertEqual(f[0]['to'], [{'policy': 'pricePerDeliveryUnit', 'eur': 0.25}])
 
+    def test_a_private_site_is_in_no_list(self):
+        r = self.n.compute(self.c, START, END, {'A', 'C'})
+        self.assertNotIn('A', json.dumps([[x['site'] for x in r[k]] for k in self.n.PER_SITE]))
+        self.assertEqual(r['sites_added'], [])
+        self.assertEqual((r['totals']['down'], r['totals']['up'], r['totals']['points_added']), (0, 1, 0))
+
     def test_gap(self):
         self.assertGreaterEqual(self.r['gap_min'], 60)
         self.assertLess(self.r['gap_min'], 70)
