@@ -965,7 +965,7 @@ if len(_fs):
     # OSM's tag as it is, the default "no" included: the page says what it means.
     card_pay = territory_stats.card_pay(
         [(r.site_id, r.operator_name, r.auth_methods, {True: 'yes', False: 'no'}.get(((model_by_code.get(r.external_id) or {}).get('osm') or {}).get('cards'))) for r in _fs.itertuples()])
-    # From the model, as the counts: osm_umap.csv is optional and says nothing here.
+    # From the model, as the counts: data/osm_umap.csv is optional and says nothing here.
     card_pay['osm'] = any((s.get('osm') or {}).get('cards') is not None for s in _model_sites)
 
 data = {
