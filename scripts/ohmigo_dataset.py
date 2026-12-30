@@ -297,7 +297,7 @@ for code, tags in osm.items():
     site['osm'] = tags
     # Perguntas em aberto sobre como se paga (terminal, QR code). Um `cards` false
     # é o valor por omissão no OSM: nenhum terminal conhecido (pay_facts.py).
-    if asks := pay_asks(tags.get('fixme')):
+    if asks := pay_asks(tags.pop('fixmeFull', None)):
         tags['payAsks'] = asks
     # O que o OSM diz de cada tomada (kW, V, A), lido na chapa pela comunidade:
     # costuma estar mais certo do que o NAP (750/600 V de reserva em DC, ou

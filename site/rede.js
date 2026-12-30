@@ -237,7 +237,7 @@
     cardDisagree: 'As duas fontes não batem certo em {a} locais: em {b} o NAP indica cartão e o OpenStreetMap está marcado sem terminal conhecido, em {c} o OpenStreetMap indica terminal e o NAP não indica cartão.',
     cardNapNote: 'O NAP não distingue o terminal multibanco do QR code: quando indica cartão, tanto pode ser num leitor no posto como num site aberto no telemóvel. Sem cartão na lista, não diz que não aceita.',
     cardOpsH: 'Por operador, os {n} com mais locais de 50 kW ou mais', colOp: 'Operador', colFast: 'locais', colNapYes: 'NAP: indica cartão', colOsmYes: 'OSM: indica terminal', colOsmNo: 'OSM: sem terminal conhecido',
-    cardHow: 'No NAP conta o cartão de crédito ou de débito (creditCard, debitCard) nos meios de autenticação do local; nfc e pinpad sozinhos não dizem que o cartão é bancário. No OpenStreetMap, a etiqueta payment:cards: "no" é o valor por omissão, até alguém confirmar no local, e "yes" pode vir do que o operador declara no NAP.'
+    cardHow: 'No NAP conta o cartão de crédito ou de débito (creditCard, debitCard) nos meios de autenticação do local; nfc e pinpad sozinhos não dizem que o cartão é bancário. No OpenStreetMap, a etiqueta payment:cards ou outra de cartão bancário (contactless, visa, mastercard…): basta uma dizer "yes" num dos postos do local. O "no" é o valor por omissão, até alguém confirmar no local, e "yes" pode vir do que o operador declara no NAP.'
   }, {
     sConc: 'Municipalities', hConc: 'Municipalities',
     concNote: 'The municipality the charger is in, from the coordinates the operator publishes and the official boundaries (CAOP, Direção-Geral do Território). It can differ from the town written in the NAP, which is what the 15-municipality chart uses.',
@@ -265,7 +265,7 @@
     cardDisagree: 'The two sources do not match on {a} sites: on {b} the NAP lists cards and OpenStreetMap is tagged with no known terminal, on {c} OpenStreetMap lists a terminal and the NAP lists no card.',
     cardNapNote: 'The NAP does not tell a card terminal from a QR code: when it lists cards, that can be a reader at the charger or a website opened on your phone. No card in the list does not mean cards are refused.',
     cardOpsH: 'By operator, the {n} with most sites of 50 kW or more', colOp: 'Operator', colFast: 'sites', colNapYes: 'NAP: lists cards', colOsmYes: 'OSM: lists a terminal', colOsmNo: 'OSM: no known terminal',
-    cardHow: 'In the NAP, a credit or debit card (creditCard, debitCard) among the site\'s authentication methods; nfc and pinpad alone do not say the card is a bank card. In OpenStreetMap, the payment:cards tag: "no" is the default until someone checks on site, and "yes" can come from what the operator declares on the NAP.'
+    cardHow: 'In the NAP, a credit or debit card (creditCard, debitCard) among the site\'s authentication methods; nfc and pinpad alone do not say the card is a bank card. In OpenStreetMap, the payment:cards tag or another bank card one (contactless, visa, mastercard…): a single "yes" at one of the site\'s chargers is enough. "no" is the default until someone checks on site, and "yes" can come from what the operator declares on the NAP.'
   });
   var growthView = 'abs', growthBy = 'p', GROWTH_TOP = 15, GROWTH_PCT_MIN = 10;
   var cols = function (keys) { return el('thead', null, el('tr', null, keys.map(function (k) { return el('th', { scope: 'col' }, t(k)); }))); };

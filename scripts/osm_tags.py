@@ -414,7 +414,7 @@ def osm_by_code(sites_by_code, dump=OSM_DUMP, evse_to_code=None, far_ok=None):
                 if r and r != code and r not in sites_by_code:
                     old_refs.setdefault(code, set()).add(r)
             if t.get('fixme', '').strip():
-                fixmes.setdefault(code, set()).add(t['fixme'].strip()[:200])
+                fixmes.setdefault(code, set()).add(t['fixme'].strip())
             for r in photo_refs(t):
                 if r not in photos.setdefault(code, []):
                     photos[code].append(r)
@@ -478,7 +478,11 @@ def osm_by_code(sites_by_code, dump=OSM_DUMP, evse_to_code=None, far_ok=None):
     for code, refs in old_refs.items():
         out.setdefault(code, {})['oldRefs'] = sorted(refs)[:10]
     for code, notes in fixmes.items():
-        out.setdefault(code, {})['fixme'] = sorted(notes)[:5]
+        o = out.setdefault(code, {})
+        o['fixme'] = sorted({n[:200] for n in notes})[:5]   # o que se mostra
+        # Inteiras, para se saber o que perguntam (pay_facts.pay_asks). Não se
+        # publicam: o ohmigo_dataset.py tira-as.
+        o['fixmeFull'] = sorted(notes)
     for code, ids in evse.items():
         out.setdefault(code, {})['evse'] = ids
     for code, refs in photos.items():

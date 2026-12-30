@@ -79,6 +79,12 @@ class Tags(unittest.TestCase):
         self.assertIs(self.tags({'payment:qr_code': 'no'})['qr'], False)
         self.assertNotIn('qr', self.tags({'payment:cards': 'yes'}))
 
+    def test_a_question_past_what_is_shown_still_counts(self):
+        long = 'Verificar o acesso ao parque. ' * 7 + 'Verificar se aceita activação do posto por QR Code'
+        got = self.tags({'payment:qr_code': 'no', 'fixme': long}, *({'fixme': f'A{i} verificar potência'} for i in range(6)))
+        self.assertEqual((len(got['fixme']), max(map(len, got['fixme']))), (5, 21))
+        self.assertEqual(pay_asks(got['fixmeFull']), ['qr'])
+
     def test_one_charger_with_a_terminal_is_enough(self):
         got = self.tags({'payment:cards': 'no'}, {'payment:cards': 'no'}, {'payment:cards': 'yes'})
         self.assertIs(got['cards'], True)
