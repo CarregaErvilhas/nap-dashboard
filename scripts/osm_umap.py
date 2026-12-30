@@ -129,8 +129,8 @@ def datalayer(mid, pk):
                  f'datalayer_{mid}_{pk}.json', stale_ok=True)
 
 
-def osm_raw_features():
-    """Return list of dicts: {refs, lon, lat, tags} from the OSM JSON.
+def load_dump():
+    """The OSM dump, {elements: [...]}, as it comes from its source.
 
     The dump comes from OSM_SOURCE: 'local' (default) uses
     data/umap_cache/todos.json, which refresh.yml fills with our own PT OSM
@@ -140,11 +140,18 @@ def osm_raw_features():
     path = os.path.join(CACHE, 'todos.json')
     src = (os.environ.get('OSM_SOURCE') or 'local').strip()
     if src == 'alexandre':
-        o = fetch(OSM_RAW, 'todos.json', ttl=0)
-    elif os.path.exists(path) and time.time() - os.path.getmtime(path) < 86400:
-        o = load_json(path)
-    else:
-        o = fetch(OSM_RAW, 'todos.json', ttl=86400)
+        return fetch(OSM_RAW, 'todos.json', ttl=0)
+    if os.path.exists(path) and time.time() - os.path.getmtime(path) < 86400:
+        return load_json(path)
+    return fetch(OSM_RAW, 'todos.json', ttl=86400)
+
+
+def osm_raw_features():
+    """Return list of dicts: {refs, lon, lat, tags} from the OSM dump that
+    drop_private.py left without the private chargers."""
+    o = load_json(os.path.join(CACHE, 'todos.json'))
+    if not o.get('privateDropped'):
+        sys.exit('FAIL: data/umap_cache/todos.json ainda com os postos privados: corre primeiro scripts/drop_private.py')
     els = o['elements']
     node_xy = {e['id']: (e['lon'], e['lat']) for e in els if e['type'] == 'node' and e.get('lat')}
     out = []

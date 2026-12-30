@@ -25,7 +25,7 @@
     qLead: 'Há aqui posto ou obras?', qEmpty: 'Nada no local a {d}. Já há alguma coisa?', qWorks: 'Havia obras a {d}. Já abriu?', qWorksNd: 'Há obras. Já abriu?',
     tPost: 'Posto {op}', tNoOp: 'Posto sem operador conhecido', tLead: 'Possível posto novo', tFast: 'Possível posto rápido', tSlow: 'Possível posto lento', tTesla: 'Possível Supercharger da Tesla',
     works: 'Em construção no OSM', planned: 'Planeado no OSM', disused: 'Desativado no OSM', edited: 'Última edição no OSM: {d}', fromMap: 'Do mapa Caça aos Postos',
-    go: 'Como chegar', onMap: 'Ver no mapa', street: 'Mapa detalhado', dCode: 'Código', dSockets: 'Tomadas', dNap: 'No NAP', yes: 'Sim, já publicado', no: 'Não', dBeside: 'Já lá há', dCoord: 'Coordenadas', dRaw: 'Nota original',
+    go: 'Como chegar', onMap: 'Ver no mapa', street: 'Mapa detalhado', dCode: 'Código', dSockets: 'Tomadas', dNap: 'No NAP', yes: 'Sim, já publicado', no: 'Não', dBeside: 'Já lá há', customers: 'Só para clientes', dCoord: 'Coordenadas', dRaw: 'Nota original',
     byNap: 'Há um posto do NAP a {m} m ({id}): vê se não é o mesmo.', byWorks: 'O OSM tem um posto em construção a {m} m: pode ser este.',
     been: 'Já lá foste?', beenOsm: 'Quando a dúvida for resolvida no OSM, o posto sai desta lista.', beenMap: 'Conta no grupo, para o mapa se atualizar.', noPage: 'Se lá houver posto ou obras, envia uma foto: cria a página dele no olh\'o\'posto.',
     which: 'Comentário e foto sobre o posto:', comment: 'Comentar no olh\'o\'posto', photo: 'Enviar foto', osm: 'Ver/editar no OSM', telegram: 'Contar no Telegram',
@@ -51,7 +51,7 @@
     qLead: 'Is there a charger here, or building work?', qEmpty: 'Nothing there on {d}. Anything now?', qWorks: 'There was building work on {d}. Is it open yet?', qWorksNd: 'It is being built. Is it open yet?',
     tPost: '{op} charger', tNoOp: 'Charger with no known operator', tLead: 'Possible new charger', tFast: 'Possible fast charger', tSlow: 'Possible slow charger', tTesla: 'Possible Tesla Supercharger',
     works: 'Under construction on OSM', planned: 'Planned on OSM', disused: 'Disused on OSM', edited: 'Last edited on OSM: {d}', fromMap: 'From the Caça aos Postos map',
-    go: 'Directions', onMap: 'Show on map', street: 'Detailed map', dCode: 'Code', dSockets: 'Sockets', dNap: 'On the NAP', yes: 'Yes, already listed', no: 'No', dBeside: 'Already there', dCoord: 'Coordinates', dRaw: 'Original note',
+    go: 'Directions', onMap: 'Show on map', street: 'Detailed map', dCode: 'Code', dSockets: 'Sockets', dNap: 'On the NAP', yes: 'Yes, already listed', no: 'No', dBeside: 'Already there', customers: 'Customers only', dCoord: 'Coordinates', dRaw: 'Original note',
     byNap: 'There is a NAP charger {m} m away ({id}): check it is not the same one.', byWorks: 'OSM has a charger under construction {m} m away: it may be this one.',
     been: 'Been there?', beenOsm: 'Once the question is settled on OSM, the charger leaves this list.', beenMap: 'Tell the group, so the map gets updated.', noPage: 'If there is a charger or building work there, send a photo: it creates its page on olh\'o\'posto.',
     which: 'Comment and photo about charger:', comment: 'Comment on olh\'o\'posto', photo: 'Send a photo', osm: 'View/edit on OSM', telegram: 'Tell the Telegram group',
@@ -125,7 +125,8 @@
         here ? el('span', { class: 'kw' }, t('km', { d: nf(r.km, r.km < 10 ? 1 : 0) })) : r.kw ? el('span', { class: 'kw' }, nf(r.kw, 1) + ' kW', el('small', null, t('upTo'))) : null,
         el('span', { class: 'where' }, where(r)),
         el('span', { class: 'ask' }, svg(mark(r)), el('span', null, asks(r).map(function (a, i) { return [i ? el('br') : null, a]; }))),
-        r.life ? el('span', { class: 'line' }, el('span', { class: 'tag' }, t(r.life))) : null,
+        r.life || r.access === 'customers' ? el('span', { class: 'line' }, r.life ? el('span', { class: 'tag' }, t(r.life)) : null,
+          r.access === 'customers' ? el('span', { class: 'tag warn' }, t('customers')) : null) : null,
         el('span', { class: 'age' }, age(r))));
     if (open) li.appendChild(detail(r, id));
     return li;

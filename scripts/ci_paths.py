@@ -53,7 +53,7 @@ DATA_FILES = [
     'osm_umap.csv', 'osm_caca.csv', 'osm_planned.csv', 'osm_operating.csv', 'osm_umap_findings.md',
     'opc_registry_authority.csv', 'tracker_errors.csv', 'tracker_meta.json',
     'tracker_findings.md', 'tracker_findings.csv',
-    'ohmigo_chargers.json',
+    'ohmigo_chargers.json', 'private_sites.json',
     'charger_models.txt', 'hardware_findings.csv', 'hardware_findings.md', 'photos.json',
     'site_history.json', 'energy_sessions.parquet',
     'station_area_findings.md', 'osm_operating_findings.md', 'to_confirm.json',

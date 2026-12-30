@@ -214,6 +214,17 @@ class ArchiveStatsTest(unittest.TestCase):
         self.assertEqual((w['sites_added'], w['points_added'], w['points_removed']), (0, 1, 1))
         self.assertEqual((w['kw_added'], w['kw_removed']), (150.0, 22.0))   # removida: kW da versão anterior
 
+    def test_a_private_site_is_in_no_count(self):
+        import private_sites
+        con = self.st.connect()
+        self.st.load_views(con, self.tmp.name, 'PT', private_sites.Private(['S1']))
+        left = con.execute("""SELECT DISTINCT split_part(key, '/', 1) FROM static_versions UNION SELECT site_id FROM snapshots
+                               UNION SELECT site_id FROM status_events ORDER BY 1""").fetchall()
+        self.assertNotIn(('S1',), left)
+        self.assertIn(('S2',), left)
+        self.assertEqual(self.st.build(con)['regions'].get('mainland', 0), self.cov['regions']['mainland'] - 2)
+        self.assertGreater(con.execute('SELECT count(*) FROM polls').fetchone()[0], 0)
+
     def test_compute_flags_not_ready(self):
         import archive_stats
         con = archive_stats.connect()

@@ -49,7 +49,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from archive_history import PATH_RE, from_manifest  # noqa: E402
 from archive_stats import DOWN, NOT_OBSERVED  # noqa: E402
 import socket_states  # noqa: E402
-from network_24h import fetch  # noqa: E402
+from network_24h import fetch, private_ids  # noqa: E402
 
 SAMPLE_MIN = 5
 SHARDS = 256
@@ -334,7 +334,7 @@ def days_to_do(meta, available, start=None):
     return [d for d in sorted(available) if (not start or d >= start) and (d not in meta['days'] or d in redo)]
 
 
-def run(con, root, state, out, country='PT', start=None, log=print):
+def run(con, root, state, out, country='PT', start=None, log=print, private=frozenset()):
     check_country(country)
     days = {t: {d.split('=', 1)[1] for d in (os.listdir(f'{root}/table={t}') if os.path.isdir(f'{root}/table={t}') else [])}
             for t in TABLES}
@@ -439,6 +439,8 @@ def run(con, root, state, out, country='PT', start=None, log=print):
         res.append(round(reads / hours, 1) if hours else 0)
 
     shards, win = build_sites(con, cells_glob, months_glob, open_ms, idmap, months, until)
+    # Os de acesso privado (drop_private.py) ficam no estado, mas não se publicam.
+    shards = {k: [x for x in v if x[0] not in private] for k, v in shards.items()}
     sites_dir = os.path.join(out, 'sites')
     if os.path.isdir(sites_dir):
         shutil.rmtree(sites_dir)
@@ -508,7 +510,7 @@ def main(argv=None):
             ap.error('falta --url (ou AMPERE_ARCHIVE_URL) ou --root')
         root, start = sync(a.url.rstrip('/'), a.country, a.cache, a.state, a.all)
     con = duckdb.connect()
-    run(con, root, a.state, a.out, a.country, start)
+    run(con, root, a.state, a.out, a.country, start, private=frozenset() if a.root else private_ids())
 
 
 if __name__ == '__main__':

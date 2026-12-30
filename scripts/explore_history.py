@@ -25,6 +25,9 @@ página filtra no navegador por operador, classe de potência e região:
 Uso (da raiz do repo; precisa de `duckdb`):
     python3 scripts/explore_history.py [--root data/archive_cache] [--output data/explore_history.json]
 
+Precisa de data/private_sites.json (scripts/drop_private.py, a seguir ao ETL): sem
+saber que postos são privados, não calcula nada. Ver docs/archive.md.
+
 Os estados são os que os operadores declaram ao NAP, não medições. Dados NAP
 (IMT / MOBI.E) via AmpereArchive (não oficial): citar a fonte, sem fins lucrativos.
 """
@@ -36,6 +39,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import archive_stats  # noqa: E402
+import private_sites  # noqa: E402
 
 # As classes do build_dashboard.pw_class, pela mesma ordem do common.js (N.PW).
 PW = ['AC slow (<22kW)', 'AC/DC 22-50kW', 'DC fast 50-150kW', 'DC ultra 150-350kW', 'DC ultra (>=350kW)']
@@ -202,7 +206,7 @@ def main():
     ap.add_argument('--output', default='data/explore_history.json')
     a = ap.parse_args()
     con = archive_stats.connect()
-    archive_stats.load_views(con, a.root, a.country)
+    archive_stats.load_views(con, a.root, a.country, private_sites.load())
     res = compute(con, a.hours_days)
     if res is None:
         sys.exit('explore_history: sem dados no arquivo (janela vazia)')

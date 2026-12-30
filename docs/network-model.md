@@ -112,7 +112,13 @@ The leads are Alexandre Moleiro's work, with his permission for the group's site
 
 ## `operating`
 
-Top-level `operating`, beside `planned` (additive, no `SCHEMA` bump): the sites OSM maps as open and in service that no NAP site has, by code or by OSM element (the site's or one of its stalls'). Same shape as `planned`, with `lifecycle` `operating` and `access` (`yes` | `customers`). The rule and how the NAP ones are dropped are in [pipeline.md](pipeline.md#planned-sites-osm_plannedpy). They work, says OSM, but have no price and no live status: chargers outside MOBI.E the NAP never published (Continente, a Tesla Supercharger), hotel and shop chargers for customers, and MOBI.E chargers the NAP dropped (`codes` then names the old code). olh'o'posto imports them so they can take photos, and merges one into its NAP site when a NAP site is matched to its element or a stall, or carries one of its codes. The key is left out when `osm_planned.py` did not run; `[]` means there are none.
+Top-level `operating`, beside `planned` (additive, no `SCHEMA` bump): the sites OSM maps as open and in service that no NAP site has, by code or by OSM element (the site's or one of its stalls'). Same shape as `planned`, with `lifecycle` `operating` and `access` (`yes` | `customers`; `planned` has it only when `customers`). The rule and how the NAP ones are dropped are in [pipeline.md](pipeline.md#planned-sites-osm_plannedpy). They work, says OSM, but have no price and no live status: chargers outside MOBI.E the NAP never published (Continente, a Tesla Supercharger), hotel and shop chargers for customers, and MOBI.E chargers the NAP dropped (`codes` then names the old code). olh'o'posto imports them so they can take photos, and merges one into its NAP site when a NAP site is matched to its element or a stall, or carries one of its codes. The key is left out when `osm_planned.py` did not run; `[]` means there are none.
+
+## `private`
+
+Top-level `private` (additive, no `SCHEMA` bump): the ids of the chargers OSM maps with `access=private`, NAP sites (`EDP-LSB-00001`) and OSM elements (`OSM-n123`) alike. Nothing else of them is in the model, the site, the statistics, the error lists or the hourly files: `scripts/drop_private.py` takes them out of the inputs right after the ETL. `privateCodes` are their codes, plus those of private chargers on OSM that the NAP dropped: the archive still has those sites, and older ids without the operator prefix, so its readers check both (`scripts/private_sites.py`). The ids are there so a reader that had one can tell it turned private from having left the NAP. Never show them. `[]` means there are none; the key is always there, because without the OSM dump the run fails.
+
+`access=customers` stays: `osm.access` on a site, `access` on `planned`, `operating` and `toConfirm`. Postos PT and ohmigo show those; olh'o'posto and Cabo Solto leave them out of their maps and lists.
 
 ## `removed`
 

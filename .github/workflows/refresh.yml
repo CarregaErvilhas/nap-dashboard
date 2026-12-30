@@ -317,6 +317,14 @@ jobs:
         run: bash scripts/fetch_data.sh
       - name: ETL
         run: python scripts/nap_etl.py data/evChargingInfra_latest.xml data/evActualStatus_latest.xml data
+      # Os postos que o OSM dá como privados (access=private) saem já aqui dos CSV e
+      # do dump do OSM: nenhum passo a seguir os vê. Falha sem o dump, e nada se
+      # publica. O concelho_check.py antes, para ligar os postos longe do ponto do
+      # NAP como o modelo faz; volta a correr adiante, já sem eles.
+      - name: Drop private chargers
+        run: |
+          python scripts/concelho_check.py
+          python scripts/drop_private.py
       # Diff semanal da rede (novidades.md + network-census.json): compara com o
       # censo commitado (HEAD) antes do build pôr o painel de novidades no site.
       - name: Network news (weekly diff)
@@ -406,6 +414,12 @@ jobs:
         env:
           AMPERE_ARCHIVE_URL: ${{ vars.AMPERE_ARCHIVE_URL }}
         run: |
+          # Estatísticas restauradas da cache e feitas com outros postos privados
+          # saem já: se o cálculo falhar adiante, o site fica sem o painel em vez
+          # de as publicar. O histórico por posto fica: só entra nos locais do modelo.
+          if ! python scripts/private_sites.py data/archive_stats.json; then
+            rm -f data/archive_stats.json data/explore_history.json data/energy_sessions.parquet
+          fi
           if [ -z "$AMPERE_ARCHIVE_URL" ]; then
             echo "::notice::AMPERE_ARCHIVE_URL vazio: dashboard sem painel histórico"
             exit 0

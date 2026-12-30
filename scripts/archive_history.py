@@ -25,6 +25,9 @@ Fontes (uma das duas):
 Uso (da raiz do repo; precisa de `duckdb`):
     python3 scripts/archive_history.py [--url URL | --root DIR] [--days 28] [--output data/archive_stats.json]
 
+Precisa de data/private_sites.json (scripts/drop_private.py, a seguir ao ETL): sem
+saber que postos são privados, não calcula nada. Ver docs/archive.md.
+
 Os estados são os que os operadores declaram ao NAP, não medições. Dados NAP
 (IMT / MOBI.E) via AmpereArchive (não oficial): citar a fonte, sem fins lucrativos.
 """
@@ -43,6 +46,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import archive_stats  # noqa: E402
 import energy_model  # noqa: E402
+import private_sites  # noqa: E402
 from feed_safe import read_http_capped  # noqa: E402
 
 COUNTRY_RE = re.compile(r'^[A-Z]{2}$')
@@ -271,6 +275,7 @@ def main(argv=None):
         ap.error(f'país inválido: {a.country}')
     if not a.url and not a.root:
         ap.error('falta --url (ou AMPERE_ARCHIVE_URL) ou --root')
+    private = private_sites.load()   # antes de descarregar: sem ele não há stats
     end = None
     if a.end:
         end = datetime.datetime.fromisoformat(a.end.replace('Z', '+00:00'))
@@ -289,13 +294,14 @@ def main(argv=None):
         print(f'archive_history: {new} ficheiros novos, {cached} já conhecidos (em cache ou sem linhas), {absent} sem ficheiro')
         root = a.cache
     con = connect(a.s3_endpoint)
-    archive_stats.load_views(con, root, a.country)
+    archive_stats.load_views(con, root, a.country, private)
     res = archive_stats.compute(con, start_cap=start, end_cap=end, min_points=a.min_points,
                                 stale_days=a.stale_days, flips_per_day=a.flips_per_day)
     if res is None:
         print('archive_history: sem dados de estado na janela', file=sys.stderr)
         return 1
     res['country'] = a.country
+    res['private'] = private.key()   # refresh.yml: não reutilizar com outros privados
     res['source'] = 'NAP (IMT / MOBI.E) via AmpereArchive (não oficial)'
     path = a.output
     # As sessões são desta corrida ou nenhumas: apagar as antigas antes de

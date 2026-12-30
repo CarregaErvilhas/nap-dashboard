@@ -62,19 +62,27 @@ def table_glob(root, country, table):
     return f"{root.rstrip('/')}/v1/country={country}/table={table}/*/*.parquet"
 
 
-def load_views(con, root, country):
-    """Cria as quatro vistas a partir de `root` (pasta local ou s3://)."""
+def load_views(con, root, country, private=()):
+    """Cria as quatro vistas a partir de `root` (pasta local ou s3://), sem os
+    locais em `private` (private_sites.Private): nenhuma conta os vê."""
     local = '://' not in root
+    # Uma VIEW não aceita parâmetros: literais SQL com as plicas escapadas.
+    q = lambda x: "'" + x.replace("'", "''") + "'"
     for t in TABLES:
         pat = table_glob(root, country, t)
         if local and not _glob.glob(pat):
             con.execute(f"CREATE OR REPLACE TABLE {t} ({EMPTY[t]})")
             continue
         cols = ', '.join(c.split()[0] for c in EMPTY[t].split(', '))
-        # Uma VIEW não aceita parâmetros: literais SQL com as plicas escapadas.
-        q = lambda x: "'" + x.replace("'", "''") + "'"
-        con.execute(f"CREATE OR REPLACE VIEW {t} AS SELECT {cols} "
-                    f"FROM read_parquet({q(pat)}, union_by_name=true) WHERE country = {q(country)}")
+        view = (f"CREATE OR REPLACE VIEW {t} AS SELECT {cols} "
+                f"FROM read_parquet({q(pat)}, union_by_name=true) WHERE country = {q(country)}")
+        con.execute(view)
+        site = {'polls': None, 'static_versions': "split_part(key, '/', 1)"}.get(t, 'site_id')
+        if not private or not site:
+            continue
+        out = [s for s, in con.execute(f'SELECT DISTINCT {site} FROM {t}').fetchall() if s in private]
+        if out:
+            con.execute(f"{view} AND {site} NOT IN ({', '.join(map(q, out))})")
 
 
 def _iso(epoch):
