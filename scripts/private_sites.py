@@ -3,7 +3,7 @@ read the archive (it has every site the NAP ever published). Stdlib only.
 
 Usage: python scripts/private_sites.py data/archive_stats.json
 Succeeds when those statistics were made without the sites that are private now
-(refresh.yml reuses them only then).
+(refresh.yml deletes them otherwise, before it computes new ones).
 """
 import hashlib
 import json

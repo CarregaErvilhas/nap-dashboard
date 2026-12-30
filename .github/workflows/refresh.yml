@@ -414,14 +414,19 @@ jobs:
         env:
           AMPERE_ARCHIVE_URL: ${{ vars.AMPERE_ARCHIVE_URL }}
         run: |
+          # Estatísticas restauradas da cache e feitas com outros postos privados
+          # saem já: se o cálculo falhar adiante, o site fica sem o painel em vez
+          # de as publicar. O histórico por posto fica: só entra nos locais do modelo.
+          if ! python scripts/private_sites.py data/archive_stats.json; then
+            rm -f data/archive_stats.json data/explore_history.json data/energy_sessions.parquet
+          fi
           if [ -z "$AMPERE_ARCHIVE_URL" ]; then
             echo "::notice::AMPERE_ARCHIVE_URL vazio: dashboard sem painel histórico"
             exit 0
           fi
           if [ "${OSM_ONLY:-false}" = "true" ] && [ "${REPORT:-false}" != "true" ] \
              && [ -s data/site_history.json ] && [ -s data/archive_stats.json ] \
-             && [ -s data/explore_history.json ] && [ -s data/energy_sessions.parquet ] \
-             && python scripts/private_sites.py data/archive_stats.json; then
+             && [ -s data/explore_history.json ] && [ -s data/energy_sessions.parquet ]; then
             echo "osm_only: a reutilizar as estatísticas do arquivo em cache"
             exit 0
           fi
