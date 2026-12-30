@@ -19,8 +19,9 @@ Reads data/ohmigo_chargers.json (the network model), data/umap_cache/todos.json 
 OSM copy) and the umap layer that osm_umap.py cached; from the web, olh'o'posto's
 pages and the list this site has now, for the ids of the leads (lead_ids). Writes data/to_confirm.json,
 which build_site.py copies to site/data/confirmar.json. Shape: docs/pipeline.md.
-Adds `toConfirm` to the network model: the sites of the page that olh'o'posto has no
-page for yet, for its import (docs/network-model.md).
+Adds to the network model, for olh'o'posto's import (docs/network-model.md): `toConfirm`,
+the sites of the page that it has no page for yet, and `questions`, what is asked about
+each station. It keeps them on the station and makes the trip game's list from them.
 
     venv/bin/python scripts/to_confirm.py
 """
@@ -80,8 +81,8 @@ TASKS = (
 )
 GROUP = {code: group for code, group, _ in TASKS} | {'details': 'tech'}
 # What to tell whoever answers, where the question alone gets the wrong answer: "takes
-# bank cards?" gets a yes from who paid on a website. Published in the file (`hints`), so
-# this page, Cabo Solto (web and Android) and the MCP servers show it without a copy.
+# bank cards?" gets a yes from who paid on a website. Published in the file (`hints`)
+# and in the model (`questionHints`), so every reader shows it without a copy.
 _PAY = {
     'pt': 'Diz o que viste: um terminal multibanco (leitor de cartões no posto), um QR code, ou os dois. '
           'Escrever os dados do cartão num site, depois de ler o QR code, não conta como terminal.',
@@ -504,6 +505,18 @@ def to_confirm(rows, known=None, leads=None):
     return out
 
 
+def questions(rows):
+    """The model's `questions`: what each row asks, on the stations it is about (the ids of
+    their pages, the main one first). Nothing is left out: `customers` is on the station,
+    and `empty` says that someone went to see a lead and there was nothing."""
+    return sorted(({
+        'stations': [r['oop'], *(s['id'] for s in r.get('sites', ()) if s['id'] != r['oop'])],
+        'text': r['raw'], 'tasks': r.get('tasks', []),
+        **({'lead': True} if r['src'] == 'umap' else {}),
+        **({'empty': True} if r.get('lead', {}).get('found') == 'empty' else {}),
+    } for r in rows if r.get('oop')), key=lambda q: (q['stations'], q['text']))   # the same questions, the same file
+
+
 def save(path, data):
     with open(path + '.tmp', 'w', encoding='utf-8') as fh:
         json.dump(data, fh, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
@@ -528,12 +541,13 @@ def main():
         data['rows'] += [{k: v for k, v in r.items() if k != 'oop'} for r in before if r.get('src') == 'umap']
     rows = data['rows']
     leads = lead_ids([r for r in rows if r['src'] == 'umap'], pages, before)
-    # Without the leads of this run the key stays out: a reader keeps what it had.
-    model.pop('toConfirm', None)
+    # Without the leads of this run the keys stay out: a reader keeps what it had.
+    for k in ('toConfirm', 'questions', 'questionHints'):
+        model.pop(k, None)
     # Without the leads, no `toConfirm`: only the pages an earlier list made.
     unlisted = to_confirm(rows, None if features is not None else {r.get('oop') for r in before} | set(pages or ()), leads)
     if features is not None:
-        model['toConfirm'] = unlisted
+        model.update(toConfirm=unlisted, questions=questions(rows), questionHints=HINTS)
     save(MODEL, model)
     save(OUT, data)
     n = Counter(r['src'] for r in rows)
