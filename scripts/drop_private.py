@@ -5,8 +5,8 @@ is no use to a driver, even when the operator publishes it on the NAP. This runs
 right after nap_etl.py and rewrites the inputs of every later step, so the
 model, the pages, the statistics and the error lists never see one:
 
-  data/nap_static_sites.csv, nap_static_points.csv,
-  data/nap_dynamic_status.csv, nap_dynamic_pricing.csv   without those sites
+  data/nap_static_sites.csv, data/nap_static_points.csv,
+  data/nap_dynamic_status.csv, data/nap_dynamic_pricing.csv   without those sites
   data/umap_cache/todos.json                             their elements lose their tags
 
 A NAP site is private when that is the `access` the model would give it
@@ -33,8 +33,9 @@ from concelho_check import code_guard  # noqa: E402
 from osm_planned import LIFE, element  # noqa: E402
 from osm_tags import OSM_LIFECYCLE, evse_key, evse_sites, osm_by_code  # noqa: E402
 
-CSVS = ('nap_static_sites.csv', 'nap_static_points.csv', 'nap_dynamic_status.csv', 'nap_dynamic_pricing.csv')
-OUT = 'private_sites.json'
+CSVS = ('data/nap_static_sites.csv', 'data/nap_static_points.csv',
+        'data/nap_dynamic_status.csv', 'data/nap_dynamic_pricing.csv')
+OUT = 'data/private_sites.json'
 KEPT = 'private_tags'     # where a private element's tags go, so a second run still finds them
 MARK = 'privateDropped'   # on the dump, once done: osm_umap.py then never downloads it over this
 MIN_MATCHED = 0.5         # of the NAP sites, with OSM tags: under this the dump is broken
@@ -84,12 +85,12 @@ def save_json(path, data):
     os.replace(path + '.tmp', path)
 
 
-def main(data='data', load_dump=None):
+def main(root='.', load_dump=None):
     if load_dump is None:
         from osm_umap import load_dump
-    dump_path = f'{data}/umap_cache/todos.json'
-    sites = pd.read_csv(f'{data}/nap_static_sites.csv', dtype=str)
-    points = pd.read_csv(f'{data}/nap_static_points.csv', dtype=str)
+    dump_path = f'{root}/data/umap_cache/todos.json'
+    sites = pd.read_csv(f'{root}/data/nap_static_sites.csv', dtype=str)
+    points = pd.read_csv(f'{root}/data/nap_static_points.csv', dtype=str)
     dump = load_dump()
     restore(dump['elements'])
     save_json(dump_path, dump)
@@ -103,7 +104,7 @@ def main(data='data', load_dump=None):
         except (TypeError, ValueError):
             continue
     evse_of = evse_sites(zip(points.point_external_id, points.site_external_id))
-    osm = osm_by_code(by_code, dump_path, evse_of, far_ok=code_guard(by_code, f'{data}/concelho_check.csv'))
+    osm = osm_by_code(by_code, dump_path, evse_of, far_ok=code_guard(by_code, f'{root}/data/concelho_check.csv'))
     if len(osm) < MIN_MATCHED * len(by_code):
         print(f'FAIL: só {len(osm)} de {len(by_code)} locais do NAP com dados do OSM: '
               'não se sabe quais são privados', file=sys.stderr)
@@ -117,18 +118,18 @@ def main(data='data', load_dump=None):
     dump[MARK] = True
     save_json(dump_path, dump)
     for name in CSVS:
-        df = pd.read_csv(f'{data}/{name}', dtype=str, keep_default_na=False)
-        df[~df.site_id.isin(gone)].to_csv(f'{data}/{name}.tmp', index=False)
-        os.replace(f'{data}/{name}.tmp', f'{data}/{name}')
-    save_json(f'{data}/{OUT}', {'sites': [{'id': by_code[c]['id'], 'code': c} for c in sorted(codes)],
+        df = pd.read_csv(f'{root}/{name}', dtype=str, keep_default_na=False)
+        df[~df.site_id.isin(gone)].to_csv(f'{root}/{name}.tmp', index=False)
+        os.replace(f'{root}/{name}.tmp', f'{root}/{name}')
+    save_json(f'{root}/{OUT}', {'sites': [{'id': by_code[c]['id'], 'code': c} for c in sorted(codes)],
                                 'ids': sorted(gone) + sorted(osm_ids)})
     print(f'{len(gone)} locais do NAP de acesso privado fora de tudo, {len(osm_ids)} elementos privados no OSM')
     return 0
 
 
 def private(data='data'):
-    """What main() wrote. Raises without it: a step after it must not run alone."""
-    with open(f'{data}/{OUT}', encoding='utf-8') as fh:
+    """What main() wrote, from the data folder. Raises without it: a step after it must not run alone."""
+    with open(f'{data}/{os.path.basename(OUT)}', encoding='utf-8') as fh:
         return json.load(fh)
 
 

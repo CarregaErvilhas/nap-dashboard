@@ -26,7 +26,7 @@ class Drop(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.d = tmp.name
-        os.makedirs(f'{self.d}/umap_cache')
+        os.makedirs(f'{self.d}/data/umap_cache')
         self.els = [
             node(1, 38.70, **ST, ref='LSB-00001', access='private'),
             node(2, 38.71, **ST, ref='LSB-00002', access='customers'),
@@ -44,17 +44,17 @@ class Drop(unittest.TestCase):
     def etl(self):
         lat = {'LSB-00001': 38.70, 'LSB-00002': 38.71, 'LSB-00003': 38.72}
         pd.DataFrame([{'site_id': f'EDP-{c}', 'external_id': c, 'latitude': lat[c], 'longitude': -9.0} for c in self.CODES]
-                     ).to_csv(f'{self.d}/nap_static_sites.csv', index=False)
+                     ).to_csv(f'{self.d}/data/nap_static_sites.csv', index=False)
         pd.DataFrame([{'point_id': '1', 'point_external_id': f'PT*EDP*E*{c}*1', 'site_id': f'EDP-{c}', 'site_external_id': c}
-                      for c in self.CODES]).to_csv(f'{self.d}/nap_static_points.csv', index=False)
+                      for c in self.CODES]).to_csv(f'{self.d}/data/nap_static_points.csv', index=False)
         for n in ('nap_dynamic_status.csv', 'nap_dynamic_pricing.csv'):
-            pd.DataFrame([{'point_id': '1', 'site_id': f'EDP-{c}'} for c in self.CODES]).to_csv(f'{self.d}/{n}', index=False)
+            pd.DataFrame([{'point_id': '1', 'site_id': f'EDP-{c}'} for c in self.CODES]).to_csv(f'{self.d}/data/{n}', index=False)
 
     def run_it(self, els=None):
         return dp.main(self.d, load_dump=lambda: {'elements': self.els if els is None else els})
 
     def dump(self):
-        with open(f'{self.d}/umap_cache/todos.json') as fh:
+        with open(f'{self.d}/data/umap_cache/todos.json') as fh:
             return json.load(fh)
 
     def test_out_of_every_input(self):
@@ -62,26 +62,26 @@ class Drop(unittest.TestCase):
         for n in dp.CSVS:
             self.assertEqual(sorted(pd.read_csv(f'{self.d}/{n}').site_id), ['EDP-LSB-00002', 'EDP-LSB-00003'], n)
         self.assertEqual([e['id'] for e in self.dump()['elements'] if e.get('tags')], [2, 3, 6, 8, 9])
-        self.assertEqual(dp.private(self.d), {'sites': [{'id': 'EDP-LSB-00001', 'code': 'LSB-00001'}],
+        self.assertEqual(dp.private(f'{self.d}/data'), {'sites': [{'id': 'EDP-LSB-00001', 'code': 'LSB-00001'}],
                                               'ids': ['EDP-LSB-00001', 'OSM-n1', 'OSM-n5', 'OSM-n7']})
 
     def test_a_second_run_over_its_own_dump_finds_them_again(self):
         self.run_it()
-        first = dp.private(self.d)
+        first = dp.private(f'{self.d}/data')
         self.etl()
         self.assertEqual(self.run_it(self.dump()['elements']), 0)
-        self.assertEqual(dp.private(self.d), first)
+        self.assertEqual(dp.private(f'{self.d}/data'), first)
 
     def test_one_that_opens_comes_back(self):
         self.run_it()
         self.etl()
         els = [node(1, 38.70, **ST, ref='LSB-00001', access='yes'), *self.els[1:3]]
         self.assertEqual(self.run_it(els), 0)
-        self.assertEqual(dp.private(self.d)['ids'], [])
-        self.assertEqual(len(pd.read_csv(f'{self.d}/nap_static_sites.csv')), 3)
+        self.assertEqual(dp.private(f'{self.d}/data')['ids'], [])
+        self.assertEqual(len(pd.read_csv(f'{self.d}/data/nap_static_sites.csv')), 3)
 
     def test_a_charger_also_of_a_code_on_two_sites_stays(self):
-        path = f'{self.d}/nap_static_sites.csv'
+        path = f'{self.d}/data/nap_static_sites.csv'
         twice = [{'site_id': f'{op}-LSB-00009', 'external_id': 'LSB-00009', 'latitude': 38.70, 'longitude': -9.0}
                  for op in ('EDP', 'GLP')]
         pd.concat([pd.read_csv(path), pd.DataFrame(twice)]).to_csv(path, index=False)
@@ -91,7 +91,7 @@ class Drop(unittest.TestCase):
 
     def test_without_osm_data_it_fails_and_touches_no_csv(self):
         self.assertEqual(self.run_it([]), 1)
-        self.assertEqual(len(pd.read_csv(f'{self.d}/nap_static_sites.csv')), 3)
+        self.assertEqual(len(pd.read_csv(f'{self.d}/data/nap_static_sites.csv')), 3)
         self.assertFalse(os.path.exists(f'{self.d}/{dp.OUT}'))
 
 
