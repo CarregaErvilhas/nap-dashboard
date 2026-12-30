@@ -466,6 +466,7 @@ try:
 except (OSError, ValueError, KeyError) as e:
     print(f'aviso: sem histórico por posto ({DATA}/site_history.json: {e})')
 
+_private = drop_private.private(DATA)
 out = {
     'schema': SCHEMA,
     'generatedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
@@ -473,7 +474,9 @@ out = {
     'operators': operator_table.public(f'{DATA}/dgeg_opc.csv'),
     'sites': [s for s in sites.values() if s['points']],
     # What drop_private.py took out: only ids, so a reader that had one knows why it went.
-    'private': drop_private.private(DATA)['ids'],
+    'private': _private['ids'],
+    # Their codes, and those of private chargers the NAP dropped: the archive has them.
+    'privateCodes': _private['codes'],
 }
 # Não pode acontecer (drop_private.py tira-os antes): se acontecer, nada se publica.
 leaked = [s['id'] for s in out['sites'] if (s.get('osm') or {}).get('access') == 'private']

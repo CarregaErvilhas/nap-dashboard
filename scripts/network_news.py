@@ -129,7 +129,7 @@ def private_codes(path=PRIVATE):
     if not os.path.exists(path):
         return set()
     with open(path, encoding='utf-8') as f:
-        return {s['code'] for s in json.load(f)['sites']}
+        return set(json.load(f)['codes'])
 
 
 def drop_codes(sites, opcs, totals, codes):

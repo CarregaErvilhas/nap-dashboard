@@ -28,6 +28,7 @@ from opc_anomalies import expected_power as _ohm_expected
 from network_news import md_inline as _md_inline
 import osm_tags
 import price_kinds
+import private_sites
 import territory_stats
 
 S = pd.read_csv('data/nap_static_sites.csv', dtype=str)
@@ -929,7 +930,7 @@ if _ccf is not None and _conc is not None:
         _conc_rows, _ccf[['site_id', 'conc_real', 'dist_real']].itertuples(index=False, name=None), _fast_sites)
     # A year of the archive, located the same way (archive_history.py -> sites_at).
     if _hist and _hist.get('sites_at'):
-        _private = set(_model.get('private', []))
+        _private = private_sites.of_model(_model)
         _hist['sites_at']['sites'] = [r for r in _hist['sites_at']['sites'] if r[0] not in _private]
         try:
             import concelho_check

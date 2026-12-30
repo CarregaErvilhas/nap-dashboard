@@ -13,9 +13,11 @@ A NAP site is private when that is the `access` the model would give it
 (osm_tags.osm_by_code: the commonest value of its elements). `customers` stays:
 those are open to the customers of the place, and Postos PT shows them.
 
-It writes data/private_sites.json, `{sites: [{id, code}], ids: [...]}`. `ids` (the
-NAP ids and the `OSM-n123` ones) is the model's `private`: a reader that had one of
-them can tell "it is private" from "it left the NAP".
+It writes data/private_sites.json, `{sites: [{id, code}], ids: [...], codes: [...]}`.
+`ids` (the NAP ids and the `OSM-n123` ones) is the model's `private`: a reader that
+had one of them can tell "it is private" from "it left the NAP". `codes` (the model's
+`privateCodes`) are their codes, plus those of the private chargers on OSM that the
+NAP no longer has: the archive still does (private_sites.py).
 
 Without the OSM dump nobody knows what is private, so it fails, and the run
 publishes nothing.
@@ -23,21 +25,23 @@ publishes nothing.
 Usage: python scripts/drop_private.py   (after concelho_check.py)
 """
 import json
+import math
 import os
 import sys
 
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from concelho_check import code_guard  # noqa: E402
-from osm_planned import LIFE, element  # noqa: E402
-from osm_tags import OSM_LIFECYCLE, evse_key, evse_sites, osm_by_code  # noqa: E402
+from concelho_check import code_guard, pip  # noqa: E402
+from osm_planned import LIFE, element, same_network  # noqa: E402
+from osm_tags import OSM_LIFECYCLE, OSM_MAX_KM, evse_key, evse_sites, km, osm_by_code  # noqa: E402
 
 CSVS = ('data/nap_static_sites.csv', 'data/nap_static_points.csv',
         'data/nap_dynamic_status.csv', 'data/nap_dynamic_pricing.csv')
 OUT = 'data/private_sites.json'
 KEPT = 'private_tags'     # where a private element's tags go, so a second run still finds them
 MARK = 'privateDropped'   # on the dump, once done: osm_umap.py then never downloads it over this
+MIN_CODE = 6
 MIN_MATCHED = 0.5         # of the NAP sites, with OSM tags: under this the dump is broken
 
 PREFIXES = ('', *(f'{p}:' for p in dict.fromkeys((*OSM_LIFECYCLE, *(k for k, _ in LIFE)))))
@@ -55,25 +59,84 @@ def restore(els):
             e['tags'] = e.pop(KEPT)
 
 
-def drop_elements(els, codes, evses, known):
-    """Takes the tags off the private chargers in `els`: the ones that say so, and the
-    ones that are only of private sites (`codes`; by `evses` only when the `ref` is no
-    NAP code, `known`). Without tags no step reads them; the nodes stay, they draw the ways.
-    Returns the ids of the ones that say they are private."""
-    ids = []
+def refs_of(tags):
+    return [r.strip() for r in str(tags.get('ref', '')).split(';') if r.strip()]
+
+
+def keys_of(tags):
+    return [k for k in map(evse_key, str(tags.get('ref:EU:EVSE', '')).split(';')) if k]
+
+
+def matcher(by_code, xy, far_ok=None):
+    """matches(code, element): whether osm_by_code gives this element to that site,
+    by where it is. A code with no site of its own there (on two of them) counts."""
+    def matches(code, e):
+        site = by_code.get(code)
+        if not site:
+            return True
+        pts = [(e['lat'], e['lon'])] if 'lat' in e else [xy[n] for n in e.get('nodes', []) if n in xy]
+        if not pts:
+            return False
+        lat, lon = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        return km(lat, lon, site['lat'], site['lon']) <= OSM_MAX_KM or bool(far_ok and far_ok(code, lat, lon))
+    return matches
+
+
+def children(els, xy, known, evse_known):
+    """The charge points of the private station areas that say nothing of their own: on
+    the outline of the area or inside it, of the same network, without `access` and
+    without a code or socket of the NAP. Being near is not enough."""
+    areas = []
+    for e in els:
+        t = e.get('tags') or {}
+        if e['type'] == 'way' and t.get('access') == 'private' and is_charger(t):
+            ring = [(xy[n][1], xy[n][0]) for n in e.get('nodes', []) if n in xy]
+            if ring:
+                areas.append((e, set(e['nodes']), ring))
+    out = []
+    for e in els if areas else []:
+        t = e.get('tags') or {}
+        if e['type'] != 'node' or 'lat' not in e or t.get('access') or not is_charger(t):
+            continue
+        if any(t.get(f'{p}amenity') == 'charging_station' for p in PREFIXES):
+            continue
+        if any(r in known for r in refs_of(t)) or any(k in evse_known for k in keys_of(t)):
+            continue
+        if any((e['id'] in nodes or pip(e['lon'], e['lat'], ring)) and same_network(a['tags'], t)
+               for a, nodes, ring in areas):
+            out.append(e)
+    return out
+
+
+def drop_elements(els, codes, evses, known, matches=lambda code, e: True):
+    """Takes the tags off the private chargers in `els`: the ones that say so, the
+    charge points of a private area (children), and the ones that are only of private
+    sites (`codes`; by `evses`, socket -> code of every NAP site, only when the `ref`
+    is no NAP code, `known`). Only the sites an element really is of count (`matches`):
+    a wrong `ref` far away does not hide it. Without tags no step reads them; the nodes
+    stay, they draw the ways. Returns the ids of the ones that are private on their own,
+    and the codes only they have that the NAP does not."""
+    xy = {e['id']: (e['lat'], e['lon']) for e in els if e['type'] == 'node' and 'lat' in e}
+    kids = {id(e) for e in children(els, xy, known, evses)}
+    ids, gone, still = [], set(), set()
     for e in els:
         t = e.get('tags') or {}
         if not is_charger(t):
             continue
-        private = t.get('access') == 'private'
+        private = t.get('access') == 'private' or id(e) in kids
         if private and e['type'] in ('node', 'way'):
             ids.append(f"OSM-{element(e)[0]}{e['id']}")
-        refs = [r.strip() for r in str(t.get('ref', '')).split(';') if r.strip()]
-        keys = [k for k in map(evse_key, str(t.get('ref:EU:EVSE', '')).split(';')) if k]
+        refs = refs_of(t)
         nap = [r for r in refs if r in known]
-        if private or (all(r in codes for r in nap) if nap else keys and all(k in evses for k in keys)):
+        of = nap or [evses.get(k) for k in keys_of(t)]
+        of = [c for c in of if c is None or matches(c, e)]
+        if private or (of and all(c in codes for c in of)):
             e[KEPT] = e.pop('tags')
-    return ids
+            gone.update(refs)
+        else:
+            still.update(refs)
+    # A short one is the number of the bay or of the post, not a code.
+    return ids, {r for r in gone - still - known if len(r) >= MIN_CODE}
 
 
 def save_json(path, data):
@@ -95,16 +158,20 @@ def main(root='.', load_dump=None):
     restore(dump['elements'])
     save_json(dump_path, dump)
 
-    # A code on two sites is nobody's, as in the model.
-    coded = sites.dropna(subset=['external_id']).drop_duplicates('external_id', keep=False)
+    # A code on two sites is nobody's, as in the model, which leaves out first the
+    # sites without coordinates.
     by_code = {}
-    for r in coded.itertuples():
+    for r in sites.dropna(subset=['external_id']).itertuples():
         try:
-            by_code[r.external_id] = {'id': r.site_id, 'lat': float(r.latitude), 'lon': float(r.longitude)}
+            lat, lon = float(r.latitude), float(r.longitude)
         except (TypeError, ValueError):
             continue
+        if math.isfinite(lat) and math.isfinite(lon):
+            by_code[r.external_id] = None if r.external_id in by_code else {'id': r.site_id, 'lat': lat, 'lon': lon}
+    by_code = {c: s for c, s in by_code.items() if s}
     evse_of = evse_sites(zip(points.point_external_id, points.site_external_id))
-    osm = osm_by_code(by_code, dump_path, evse_of, far_ok=code_guard(by_code, f'{root}/data/concelho_check.csv'))
+    far_ok = code_guard(by_code, f'{root}/data/concelho_check.csv')
+    osm = osm_by_code(by_code, dump_path, evse_of, far_ok=far_ok)
     if len(osm) < MIN_MATCHED * len(by_code):
         print(f'FAIL: só {len(osm)} de {len(by_code)} locais do NAP com dados do OSM: '
               'não se sabe quais são privados', file=sys.stderr)
@@ -113,8 +180,9 @@ def main(root='.', load_dump=None):
     gone = {by_code[c]['id'] for c in codes}
 
     # `known` has the codes on two sites too: a charger that is also of one of them stays.
-    osm_ids = drop_elements(dump['elements'], codes, {k for k, c in evse_of.items() if c in codes},
-                            set(sites.external_id.dropna()))
+    xy = {e['id']: (e['lat'], e['lon']) for e in dump['elements'] if e['type'] == 'node' and 'lat' in e}
+    osm_ids, left = drop_elements(dump['elements'], codes, evse_of, set(sites.external_id.dropna()),
+                                  matcher(by_code, xy, far_ok))
     dump[MARK] = True
     save_json(dump_path, dump)
     for name in CSVS:
@@ -122,7 +190,7 @@ def main(root='.', load_dump=None):
         df[~df.site_id.isin(gone)].to_csv(f'{root}/{name}.tmp', index=False)
         os.replace(f'{root}/{name}.tmp', f'{root}/{name}')
     save_json(f'{root}/{OUT}', {'sites': [{'id': by_code[c]['id'], 'code': c} for c in sorted(codes)],
-                                'ids': sorted(gone) + sorted(osm_ids)})
+                                'ids': sorted(gone) + sorted(osm_ids), 'codes': sorted(codes | left)})
     print(f'{len(gone)} locais do NAP de acesso privado fora de tudo, {len(osm_ids)} elementos privados no OSM')
     return 0
 

@@ -36,6 +36,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import archive_stats  # noqa: E402
+import private_sites  # noqa: E402
 
 # As classes do build_dashboard.pw_class, pela mesma ordem do common.js (N.PW).
 PW = ['AC slow (<22kW)', 'AC/DC 22-50kW', 'DC fast 50-150kW', 'DC ultra 150-350kW', 'DC ultra (>=350kW)']
@@ -202,7 +203,7 @@ def main():
     ap.add_argument('--output', default='data/explore_history.json')
     a = ap.parse_args()
     con = archive_stats.connect()
-    archive_stats.load_views(con, a.root, a.country)
+    archive_stats.load_views(con, a.root, a.country, private_sites.load())
     res = compute(con, a.hours_days)
     if res is None:
         sys.exit('explore_history: sem dados no arquivo (janela vazia)')

@@ -116,7 +116,7 @@ Top-level `operating`, beside `planned` (additive, no `SCHEMA` bump): the sites 
 
 ## `private`
 
-Top-level `private` (additive, no `SCHEMA` bump): the ids of the chargers OSM maps with `access=private`, NAP sites (`EDP-LSB-00001`) and OSM elements (`OSM-n123`) alike. Nothing else of them is in the model, the site, the statistics, the error lists or the hourly files: `scripts/drop_private.py` takes them out of the inputs right after the ETL. The ids are there so a reader that had one can tell it turned private from having left the NAP. Never show them. `[]` means there are none; the key is always there, because without the OSM dump the run fails.
+Top-level `private` (additive, no `SCHEMA` bump): the ids of the chargers OSM maps with `access=private`, NAP sites (`EDP-LSB-00001`) and OSM elements (`OSM-n123`) alike. Nothing else of them is in the model, the site, the statistics, the error lists or the hourly files: `scripts/drop_private.py` takes them out of the inputs right after the ETL. `privateCodes` are their codes, plus those of private chargers on OSM that the NAP dropped: the archive still has those sites, and older ids without the operator prefix, so its readers check both (`scripts/private_sites.py`). The ids are there so a reader that had one can tell it turned private from having left the NAP. Never show them. `[]` means there are none; the key is always there, because without the OSM dump the run fails.
 
 `access=customers` stays: `osm.access` on a site, `access` on `planned`, `operating` and `toConfirm`. Postos PT and ohmigo show those; olh'o'posto and Cabo Solto leave them out of their maps and lists.
 

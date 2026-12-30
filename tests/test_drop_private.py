@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 import drop_private as dp  # noqa: E402
 import network_24h  # noqa: E402
 import network_news  # noqa: E402
+import private_sites  # noqa: E402
 
 ST = {'amenity': 'charging_station'}
 
@@ -63,7 +64,8 @@ class Drop(unittest.TestCase):
             self.assertEqual(sorted(pd.read_csv(f'{self.d}/{n}').site_id), ['EDP-LSB-00002', 'EDP-LSB-00003'], n)
         self.assertEqual([e['id'] for e in self.dump()['elements'] if e.get('tags')], [2, 3, 6, 8, 9])
         self.assertEqual(dp.private(f'{self.d}/data'), {'sites': [{'id': 'EDP-LSB-00001', 'code': 'LSB-00001'}],
-                                              'ids': ['EDP-LSB-00001', 'OSM-n1', 'OSM-n5', 'OSM-n7']})
+                                              'ids': ['EDP-LSB-00001', 'OSM-n1', 'OSM-n5', 'OSM-n7'],
+                                              'codes': ['LSB-00001']})
 
     def test_a_second_run_over_its_own_dump_finds_them_again(self):
         self.run_it()
@@ -89,6 +91,38 @@ class Drop(unittest.TestCase):
         self.assertEqual(self.run_it(), 0)
         self.assertIn(11, [e['id'] for e in self.dump()['elements'] if e.get('tags')])
 
+    def test_a_wrong_ref_far_away_does_not_hide_a_charger(self):
+        self.els.append(node(12, 41.0, **ST, ref='LSB-00001', fixme='x'))
+        self.run_it()
+        self.assertIn(12, [e['id'] for e in self.dump()['elements'] if e.get('tags')])
+
+    def test_a_code_twice_counts_only_the_sites_with_coordinates(self):
+        path = f'{self.d}/data/nap_static_sites.csv'
+        pd.concat([pd.read_csv(path), pd.DataFrame([{'site_id': 'GLP-LSB-00001', 'external_id': 'LSB-00001'}])]).to_csv(path, index=False)
+        self.run_it()
+        self.assertNotIn('EDP-LSB-00001', list(pd.read_csv(path).site_id))
+
+    def test_the_charge_points_of_a_private_area_go_with_it(self):
+        cp = {'construction:man_made': 'charge_point'}
+        corners = [node(20 + i, lat) for i, lat in enumerate((38.80, 38.80, 38.81, 38.81))]
+        for n, lon in zip(corners, (-9.00, -9.01, -9.01, -9.00)):
+            n['lon'] = lon
+        mid = {'lon': -9.005}
+        self.els += [*corners, {'type': 'way', 'id': 30, 'nodes': [20, 21, 22, 23, 20], 'tags': {**ST, 'access': 'private', 'operator': 'X'}},
+                     {**node(31, 38.805, **cp, fixme='x'), **mid},
+                     {**node(32, 38.805, **cp, access='customers'), **mid},      # says it is open to some
+                     {**node(33, 38.805, **cp, operator='Y'), **mid},            # another network's
+                     {**node(34, 38.805, **cp, ref='LSB-00003'), **mid},         # a public site of the NAP
+                     {**node(35, 38.8101, **cp), **mid}]                         # beside it, not in it
+        self.run_it()
+        self.assertEqual([e['id'] for e in self.dump()['elements'] if e.get('tags') and e['id'] > 30], [32, 33, 34, 35])
+        self.assertIn('OSM-n31', dp.private(f'{self.d}/data')['ids'])
+
+    def test_a_private_charger_the_nap_dropped_keeps_its_code(self):
+        self.els += [node(40, 38.9, **ST, ref='LSB-00040;LSB-00041', access='private'), node(41, 38.9, **ST, ref='LSB-00041', access='yes')]
+        self.run_it()
+        self.assertEqual(dp.private(f'{self.d}/data')['codes'], ['LSB-00001', 'LSB-00040'])
+
     def test_without_osm_data_it_fails_and_touches_no_csv(self):
         self.assertEqual(self.run_it([]), 1)
         self.assertEqual(len(pd.read_csv(f'{self.d}/data/nap_static_sites.csv')), 3)
@@ -104,10 +138,19 @@ class Readers(unittest.TestCase):
         self.assertEqual((list(sites), opcs, total), (['B'], {'GLP': {'sites': 1, 'points': 3}}, {'sites': 1, 'points': 3}))
 
     def test_the_hourly_job_reads_the_ids_from_the_model_or_stops(self):
-        self.assertEqual(network_24h.private_ids(lambda u: b'{"private":["A"]}'), {'A'})
-        self.assertEqual(network_24h.private_ids(lambda u: b'{"sites":[]}'), frozenset())   # an older model
+        p = network_24h.private_ids(lambda u: b'{"private":["A"],"privateCodes":["LSB-00001"]}')
+        self.assertEqual([x in p for x in ('A', 'EDP-LSB-00001', 'B')], [True, True, False])
+        self.assertNotIn('A', network_24h.private_ids(lambda u: b'{"sites":[]}'))   # an older model
         with self.assertRaises(OSError):
             network_24h.private_ids(lambda u: None)
+
+    def test_by_code_also_the_ids_of_the_archive(self):
+        p = private_sites.Private(['GLP-GDM-00060', 'OSM-n1'], ['GDM-00060', 'MOBI-FIG-00002'])
+        for sid, want in {'GLP-GDM-00060': True, 'GDM-00060': True, 'EDP-GDM-00060': True, 'MOBI-FIG-00002': True, 'GLP-MOBI-FIG-00002': True,
+                          'MOBI-GDM-00060': False, 'GLP-MOBI-GDM-00060': False, 'FIG-00002': False, 'EDP-FIG-00002': False, 'GLP-GDM-0006': False}.items():
+            self.assertEqual(sid in p, want, sid)
+        self.assertEqual(p.key(), private_sites.Private(['GLP-GDM-00060', 'OSM-n2'], ['MOBI-FIG-00002', 'GDM-00060']).key())
+        self.assertNotEqual(p.key(), private_sites.Private(['GLP-GDM-00060'], ['GDM-00060']).key())
 
 
 if __name__ == '__main__':

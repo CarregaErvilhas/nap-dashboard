@@ -420,7 +420,8 @@ jobs:
           fi
           if [ "${OSM_ONLY:-false}" = "true" ] && [ "${REPORT:-false}" != "true" ] \
              && [ -s data/site_history.json ] && [ -s data/archive_stats.json ] \
-             && [ -s data/explore_history.json ] && [ -s data/energy_sessions.parquet ]; then
+             && [ -s data/explore_history.json ] && [ -s data/energy_sessions.parquet ] \
+             && python scripts/private_sites.py data/archive_stats.json; then
             echo "osm_only: a reutilizar as estatísticas do arquivo em cache"
             exit 0
           fi

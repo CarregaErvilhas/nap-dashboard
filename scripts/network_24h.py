@@ -40,6 +40,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from archive_history import ARCHIVE_EPOCH, PATH_RE, _get, from_manifest  # noqa: E402
 import operator_table  # noqa: E402
+import private_sites  # noqa: E402
 import site_operator  # noqa: E402
 import socket_states  # noqa: E402
 
@@ -119,11 +120,12 @@ def fetch(base, paths, cache, get=_get, workers=8):
 def private_ids(get=_get, url=MODEL_URL):
     """The private sites (drop_private.py), from the published network model: the
     archive has every site the NAP publishes. It raises when the model can't be
-    read: better an hour old than with them in."""
+    read: better an hour old than with them in. Also by code (private_sites.Private):
+    one that left the NAP is still private."""
     body = get(url)
     if not body:
         raise OSError(f'{url}: sem resposta')
-    return frozenset(json.loads(body).get('private') or ())
+    return private_sites.of_model(json.loads(body))
 
 
 def load_views(con, root, country='PT'):
