@@ -76,3 +76,17 @@ def clip_text(value, max_len):
     if len(value) <= max_len:
         return value
     return value[:max_len].rstrip() or None
+
+
+def fit_text(value, max_len):
+    """Keep a structured third-party string only when it fits within `max_len`.
+
+    Used for encoded schedules, URLs, phones and token lists where truncating
+    mid-value would corrupt syntax or meaning."""
+    if not isinstance(value, str) or not value:
+        return None
+    if '\x00' in value:
+        value = value.replace('\x00', '')
+        if not value:
+            return None
+    return value if len(value) <= max_len else None

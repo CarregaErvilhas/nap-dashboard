@@ -11,7 +11,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
 import archive_status  # noqa: E402
-from feed_safe import TooBig, clip_text, gunzip_capped, load_json  # noqa: E402
+from feed_safe import TooBig, clip_text, fit_text, gunzip_capped, load_json  # noqa: E402
 from md_safe import facts_md, html_md, md_cell, md_code  # noqa: E402
 
 
@@ -348,7 +348,13 @@ class TextFieldBounds(unittest.TestCase):
         self.assertIsNone(clip_text(None, 10))
         self.assertIsNone(clip_text(float('nan'), 10))
 
-    def test_nap_etl_bounds_oversized_free_text_fields(self):
+        self.assertEqual(fit_text('Mo-Fr 08:00-20:00', 400), 'Mo-Fr 08:00-20:00')
+        self.assertIsNone(fit_text('Mo-Fr 08:00-20:00', 10))
+        self.assertEqual(fit_text('a\x00b', 10), 'ab')
+        self.assertIsNone(fit_text('', 10))
+        self.assertIsNone(fit_text(None, 10))
+
+    def test_nap_etl_bounds_oversized_free_text_and_omits_oversized_schedule(self):
         import contextlib
         import io
         import nap_etl
@@ -360,6 +366,24 @@ class TextFieldBounds(unittest.TestCase):
         big_op = 'O' * 5000
         big_web = 'https://example.invalid/' + 'w' * 5000
         big_phone = '+351' + '9' * 500
+        # Valid 7-day schedule with 5 distinct time ranges per day (~450 chars > 400).
+        days = ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')
+        periods = []
+        for idx, day in enumerate(days):
+            slots = []
+            for slot in range(5):
+                h0 = 8 + slot * 2
+                m0 = idx * 5
+                slots.append(
+                    f'<com:recurringTimePeriodOfDay>'
+                    f'<com:startTimeOfPeriod>{h0:02d}:{m0:02d}:00.000</com:startTimeOfPeriod>'
+                    f'<com:endTimeOfPeriod>{h0 + 1:02d}:{m0 + 5:02d}:00.000</com:endTimeOfPeriod>'
+                    f'</com:recurringTimePeriodOfDay>'
+                )
+            periods.append(
+                f'<com:validPeriod>{"".join(slots)}'
+                f'<com:applicableDay>{day}</com:applicableDay></com:validPeriod>'
+            )
         xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <d2:payload xmlns:d2="http://datex2.eu/schema/3/d2Payload"
             xmlns:ei="http://datex2.eu/schema/3/energyInfrastructure"
@@ -390,6 +414,7 @@ class TextFieldBounds(unittest.TestCase):
         <fac:linkToGeneralInformation>{big_web}</fac:linkToGeneralInformation>
         <fac:telephoneNumber>{big_phone}</fac:telephoneNumber>
       </fac:operator>
+      <fac:operatingHours>{''.join(periods)}</fac:operatingHours>
     </ei:energyInfrastructureSite>
   </ei:energyInfrastructureTable>
 </d2:payload>"""
@@ -407,11 +432,12 @@ class TextFieldBounds(unittest.TestCase):
         self.assertEqual(len(row[7]), 200)   # city
         self.assertEqual(len(row[9]), 300)   # addr_line
         self.assertEqual(len(row[14]), 200)  # op_name
-        self.assertEqual(len(row[15]), 300)  # op_web
-        self.assertEqual(len(row[16]), 120)  # op_phone
+        self.assertIsNone(row[15])           # op_web omitted rather than broken
+        self.assertIsNone(row[16])           # op_phone omitted rather than broken
+        self.assertIsNone(row[21])           # hours omitted rather than truncated mid-rule
         self.assertEqual(len(row[22]), 300)  # loc_desc
 
-    def test_osm_tags_bounds_oversized_text_tags(self):
+    def test_osm_tags_bounds_oversized_text_and_omits_oversized_opening_hours(self):
         from osm_tags import osm_by_code
 
         dump = {'elements': [{
@@ -421,7 +447,7 @@ class TextFieldBounds(unittest.TestCase):
                 'ref': 'LSB-00001',
                 'name': 'X' * 5000,
                 'operator': 'Y' * 5000,
-                'opening_hours': 'Mo-Fr 08:00-20:00; ' * 100,
+                'opening_hours': 'Mo-Fr 08:00-20:00; ' * 30,
             },
         }]}
         with tempfile.NamedTemporaryFile('w', suffix='.json', encoding='utf-8', delete=False) as fh:
@@ -433,7 +459,7 @@ class TextFieldBounds(unittest.TestCase):
             os.unlink(path)
         self.assertEqual(len(got['LSB-00001']['name']), 200)
         self.assertEqual(len(got['LSB-00001']['operator']), 200)
-        self.assertLessEqual(len(got['LSB-00001']['openingHours']), 400)
+        self.assertNotIn('openingHours', got['LSB-00001'])
 
 
 if __name__ == '__main__':

@@ -64,7 +64,7 @@ import pandas as pd
 import charger_models
 import concelho_check
 import drop_private
-from feed_safe import clip_text
+from feed_safe import clip_text, fit_text
 import nap_static_checks
 import station_areas
 import motorway_stops
@@ -186,8 +186,8 @@ for s in S.itertuples(index=False):
         # O operator_id do NAP (ex. IONY, HORZ, ATLA) é a chave estável para o
         # ohmigo saber que operadores vendem também diretamente (app,
         # subscrição). O nome não serve: a Atlante aparece com 7 grafias.
-        'operatorId': text(s.operator_id, 64),
-        'website': text(s.operator_website, 300),
+        'operatorId': fit_text(s.operator_id, 64),
+        'website': fit_text(s.operator_website, 300),
         # Como se pode pagar/autenticar no local (DATEX II
         # authenticationAndIdentificationMethods): apps, rfid, creditCard,
         # debitCard, nfc, pinpad, website. Cartão/pinpad/nfc = dá para pagar
@@ -203,18 +203,19 @@ for s in S.itertuples(index=False):
         # Shopping"): o ohmigo pesquisa-o, como o nome do OSM.
         'name': text(s.name, 200),
         # Horário na sintaxe opening_hours do OSM ('24/7', 'Mo-Su 09:00-21:00'),
-        # convertido pelo nap_etl.py.
-        'hours': text(getattr(s, 'operating_hours', None), 400),
+        # convertido pelo nap_etl.py. Um horário acima do limite sai omitido
+        # (nunca cortado a meio de uma regra).
+        'hours': fit_text(getattr(s, 'operating_hours', None), 400),
         # "Parque Coberto - Piso -1".
         'locationDescription': text(getattr(s, 'location_description', None), 300),
         # Telefone do operador: para quando o posto não arranca.
-        'phone': text(s.operator_phone, 120),
+        'phone': fit_text(s.operator_phone, 120),
         # DATEX II accessibility, como o operador o declara ("disabilityAccessible").
         # Quase ninguém o publica; o OSM `wheelchair` completa.
-        'accessibility': text(getattr(s, 'accessibility', None), 200),
+        'accessibility': fit_text(getattr(s, 'accessibility', None), 200),
         # 'evse' quando o NAP não publicou o operador e o nap_etl.py o deduziu
         # pelo código no id EVSE (site_operator.py). Ausente = publicado.
-        'operatorSrc': 'evse' if text(getattr(s, 'operator_src', None), 32) == 'evse' else None,
+        'operatorSrc': 'evse' if fit_text(getattr(s, 'operator_src', None), 32) == 'evse' else None,
     }
     sites[s.site_id].update({k: v for k, v in extra.items() if v and v != s.external_id})
 

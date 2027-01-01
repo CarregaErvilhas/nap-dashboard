@@ -10,7 +10,7 @@ import math
 import re
 import urllib.parse
 from collections import Counter
-from feed_safe import clip_text, load_json
+from feed_safe import clip_text, fit_text, load_json
 from geo import haversine_km
 
 # --- OpenStreetMap ------------------------------------------------------------
@@ -392,7 +392,12 @@ def osm_by_code(sites_by_code, dump=OSM_DUMP, evse_to_code=None, far_ok=None):
                 v = t.get(tag)
                 if not isinstance(v, str) or not v.strip() or (tag == 'name' and CODE_NAME.match(v)):
                     continue
-                v = clip_text(v, 400 if field == 'openingHours' else 200)
+                if field == 'openingHours':
+                    v = fit_text(v, 400)
+                elif field in ('phone', 'email'):
+                    v = fit_text(v, 120 if field == 'phone' else 200)
+                else:
+                    v = clip_text(v, 200)
                 if v:
                     votes.setdefault(code, {}).setdefault(field, Counter())[v] += 1
             hw = hardware_label(t.get('manufacturer'), t.get('model'))

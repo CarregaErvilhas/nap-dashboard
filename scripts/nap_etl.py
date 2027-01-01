@@ -10,7 +10,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from feed_safe import clip_text  # noqa: E402
+from feed_safe import clip_text, fit_text  # noqa: E402
 from xml_safe import safe_iterparse  # noqa: E402
 import site_operator  # noqa: E402
 
@@ -189,13 +189,13 @@ def parse_static(path):
         if op is not None:
             op_id = text_of(op, 'nationalOrganisationNumber', F)
             op_name = clip_text(value_of(op.find(q(F, 'name'))), 200)
-            op_web = clip_text(text_of(op, 'linkToGeneralInformation', F), 300)
-            op_phone = clip_text(text_of(op, 'telephoneNumber', F), 120)
+            op_web = fit_text(text_of(op, 'linkToGeneralInformation', F), 300)
+            op_phone = fit_text(text_of(op, 'telephoneNumber', F), 120)
 
-        hours = clip_text(operating_hours(next(elem.iter(q(F, 'operatingHours')), None)), 400)
+        hours = fit_text(operating_hours(next(elem.iter(q(F, 'operatingHours')), None)), 400)
         # DATEX II accessibility (wheelChairAccessible, disabilityAccessible...):
         # quase nenhum operador o publica, mas é a fonte oficial.
-        access = clip_text('|'.join(sorted({(x.text or '').strip() for x in elem.iter(q(F, 'accessibility')) if (x.text or '').strip()})), 200) or ''
+        access = fit_text('|'.join(sorted({(x.text or '').strip() for x in elem.iter(q(F, 'accessibility')) if (x.text or '').strip()})), 200) or ''
         applicable_vehicles = all_texts(elem, 'applicableForVehicles', EI)
         auth_methods = []
         stations = elem.findall(EI_T + 'energyInfrastructureStation')
