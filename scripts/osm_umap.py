@@ -46,6 +46,10 @@ CACA_MAP = 1386222        # Caça aos Postos de Carregamento
 OSM_RAW = 'https://raw.githubusercontent.com/avataranedotas/umap_postos/main/Todos.json'
 USER_AGENT = 'nap-dashboard/1.0 (data cross-reference)'
 CODE_RE = re.compile(r'^(?:MOBI-)?[A-Z]{3}-\d{4,5}$')
+_MAP_ID_RE = re.compile(r'^[0-9]+$')
+_LAYER_ID_RE = re.compile(
+    r'^(?:[0-9]+|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$'
+)
 ADHOC_KEYS = ('creditCard', 'debitCard', 'nfc', 'pinpad')
 MAX_HTTP_BYTES = 64 * 1024 * 1024
 RETRYABLE_HTTP = (429, 500, 502, 503, 504)
@@ -73,10 +77,34 @@ def _atomic_write(path, data, mode='wb', encoding=None):
         raise
 
 
+def _safe_id(value, pattern, kind):
+    if isinstance(value, bool) or not isinstance(value, (int, str)):
+        raise ValueError(f'id de {kind} inválido: {value!r}')
+    s = str(value)
+    if not pattern.fullmatch(s):
+        raise ValueError(f'id de {kind} inválido: {value!r}')
+    return s
+
+
+def _cache_path(name):
+    if (not isinstance(name, str) or not name or name in ('.', '..')
+            or '\x00' in name or '/' in name or '\\' in name
+            or os.path.basename(name) != name):
+        raise ValueError(f'nome de ficheiro de cache inválido: {name!r}')
+    os.makedirs(CACHE, exist_ok=True)
+    root = os.path.realpath(CACHE)
+    joined = os.path.join(root, name)
+    if os.path.islink(joined):
+        raise ValueError(f'caminho de cache é symlink: {name!r}')
+    path = os.path.realpath(joined)
+    if os.path.commonpath([root, path]) != root or path == root:
+        raise ValueError(f'caminho de cache fora de {CACHE}: {name!r}')
+    return path
+
+
 def fetch(url, name, ttl=0, stale_ok=False, retries=3, max_bytes=MAX_HTTP_BYTES):
     """stale_ok: when the download fails, the last copy in the cache will do."""
-    os.makedirs(CACHE, exist_ok=True)
-    path = os.path.join(CACHE, name)
+    path = _cache_path(name)
     if ttl and os.path.exists(path) and (time.time() - os.path.getmtime(path)) < ttl:
         with open(path, encoding='utf-8') as fh:
             return json.load(fh)
@@ -120,11 +148,14 @@ def fetch(url, name, ttl=0, stale_ok=False, retries=3, max_bytes=MAX_HTTP_BYTES)
 
 
 def map_settings(mid):
+    mid = _safe_id(mid, _MAP_ID_RE, 'mapa')
     return fetch(f'https://umap.openstreetmap.fr/en/map/{mid}/geojson/',
                  f'map_{mid}.json', stale_ok=True)
 
 
 def datalayer(mid, pk):
+    mid = _safe_id(mid, _MAP_ID_RE, 'mapa')
+    pk = _safe_id(pk, _LAYER_ID_RE, 'datalayer')
     return fetch(f'https://umap.openstreetmap.fr/en/datalayer/{mid}/{pk}/',
                  f'datalayer_{mid}_{pk}.json', stale_ok=True)
 
@@ -187,8 +218,16 @@ def caca_features():
 def _caca_features():
     settings = map_settings(CACA_MAP)
     out = []
-    for dl in settings['properties'].get('datalayers', []):
-        data = datalayer(CACA_MAP, dl['id'])
+    for dl in settings['properties'].get('datalayers', []) or []:
+        if not isinstance(dl, dict):
+            print(f'aviso: camada umap ignorada (entrada inválida): {dl!r}', file=sys.stderr)
+            continue
+        try:
+            pk = _safe_id(dl.get('id'), _LAYER_ID_RE, 'datalayer')
+        except ValueError as e:
+            print(f'aviso: camada umap ignorada ({e})', file=sys.stderr)
+            continue
+        data = datalayer(CACA_MAP, pk)
         for f in data.get('features', []):
             g = f.get('geometry') or {}
             coords = g.get('coordinates') if g.get('type') == 'Point' else None

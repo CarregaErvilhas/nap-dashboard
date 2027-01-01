@@ -10,6 +10,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from feed_safe import clip_text  # noqa: E402
 from xml_safe import safe_iterparse  # noqa: E402
 import site_operator  # noqa: E402
 
@@ -146,7 +147,7 @@ def parse_static(path):
         sid = elem.get('id')
         # The site's own, not the first one inside it (a point's).
         ext_id = first_pt_text(elem.find(q(F, 'externalIdentifier')))
-        name = value_of(elem.find(q(F, 'name')))
+        name = clip_text(value_of(elem.find(q(F, 'name'))), 200)
         last_updated = text_of(elem, 'lastUpdated', F)
 
         # location
@@ -163,14 +164,14 @@ def parse_static(path):
                 addr = fl.find(q(LE, 'address'))
                 if addr is not None:
                     postcode = first_pt_text(addr.find(q(LE, 'postcode')))
-                    city = value_of(addr.find(q(LE, 'city')))
+                    city = clip_text(value_of(addr.find(q(LE, 'city'))), 200)
                     country = first_pt_text(addr.find(q(LE, 'countryCode')))
                     for al in addr.findall(q(LE, 'addressLine')):
                         if text_of(al, 'type', LE) == 'street':
-                            addr_line = value_of(al)
+                            addr_line = clip_text(value_of(al), 300)
                             break
             # "Parque Coberto - Piso -1": onde fica o posto dentro do parque.
-            loc_desc = value_pt(loc.find('.//' + q(LR, 'locationDescription')))
+            loc_desc = clip_text(value_pt(loc.find('.//' + q(LR, 'locationDescription'))), 300)
             # NUTS
             for na in loc.findall('.//' + q(LR, 'namedArea')):
                 nutscode = text_of(na, 'nutsCode', LR)
@@ -187,14 +188,14 @@ def parse_static(path):
         op_id = op_name = op_web = op_phone = None
         if op is not None:
             op_id = text_of(op, 'nationalOrganisationNumber', F)
-            op_name = value_of(op.find(q(F, 'name')))
-            op_web = text_of(op, 'linkToGeneralInformation', F)
-            op_phone = text_of(op, 'telephoneNumber', F)
+            op_name = clip_text(value_of(op.find(q(F, 'name'))), 200)
+            op_web = clip_text(text_of(op, 'linkToGeneralInformation', F), 300)
+            op_phone = clip_text(text_of(op, 'telephoneNumber', F), 120)
 
-        hours = operating_hours(next(elem.iter(q(F, 'operatingHours')), None))
+        hours = clip_text(operating_hours(next(elem.iter(q(F, 'operatingHours')), None)), 400)
         # DATEX II accessibility (wheelChairAccessible, disabilityAccessible...):
         # quase nenhum operador o publica, mas é a fonte oficial.
-        access = '|'.join(sorted({(x.text or '').strip() for x in elem.iter(q(F, 'accessibility')) if (x.text or '').strip()}))
+        access = clip_text('|'.join(sorted({(x.text or '').strip() for x in elem.iter(q(F, 'accessibility')) if (x.text or '').strip()})), 200) or ''
         applicable_vehicles = all_texts(elem, 'applicableForVehicles', EI)
         auth_methods = []
         stations = elem.findall(EI_T + 'energyInfrastructureStation')
