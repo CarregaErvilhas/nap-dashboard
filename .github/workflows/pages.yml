@@ -141,7 +141,7 @@ jobs:
           if [ -n "$bad" ]; then echo "::error::public/ tem links ou ficheiros especiais: $bad"; exit 1; fi
           big=$(find public -type f -size +25M | head -5)
           if [ -n "$big" ]; then echo "::error::public/ tem ficheiros acima de 25 MB: $big"; exit 1; fi
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: public
           # Sem isto o .well-known/ (começa por ponto) ficava fora do site.
