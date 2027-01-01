@@ -4,14 +4,14 @@ Portuguese EV charging network: pipeline (`scripts/`) → network model + static
 
 | Read before touching | |
 | --- | --- |
-| fetching, pipeline scripts and order, guards, tracker | [docs/pipeline.md](docs/pipeline.md), [references/gotchas.md](references/gotchas.md) |
+| fetching, pipeline scripts and order, guards | [docs/pipeline.md](docs/pipeline.md), [references/gotchas.md](references/gotchas.md) |
 | `ohmigo_dataset.py`, `chargers.json`, OSM joins | [docs/network-model.md](docs/network-model.md), [references/gotchas.md](references/gotchas.md#openstreetmap) |
 | publishing a data file, its JSON shape, `llms.txt` | [docs/data-consumers.md](docs/data-consumers.md) |
 | `assets/`, `site/`, front end, map | [docs/site.md](docs/site.md) |
 | AmpereArchive, last 24 h, per-site usage | [docs/archive.md](docs/archive.md) |
 | `.github/workflows/`, secrets, deploy | [docs/workflows.md](docs/workflows.md) |
 | operator names, codes and groups: one table, `assets/site/operators.js` | [docs/pipeline.md](docs/pipeline.md) |
-| NAP/MOBI.E joins, prices, operator ids, tracker xlsx | [references/gotchas.md](references/gotchas.md) |
+| NAP/MOBI.E joins, prices, operator ids | [references/gotchas.md](references/gotchas.md) |
 | open work | [docs/plan.md](docs/plan.md) |
 
 ## Environment
@@ -29,7 +29,7 @@ python3 -m http.server --directory site      # preview (file:// does not work)
 Edit `assets/site/`, never `site/` by hand. After any change to `assets/site/*`, `build_dashboard.py` or `build_site.py`, rebuild `site/` and commit it, then validate: `pages.yml` does not rebuild on an assets-only merge.
 
 ## Never
-- **Tracker data** (third party, no reuse licence, public repo): no `data/tracker_*.csv`, `data/opc_registry_authority.csv` or `data/tracker_meta.json` in git; no copy of the tracker, of its per-row data or of the cross-check's output (its verdicts live in a private repo, not here); nothing of it in the network model; its URL or file id only in the `TRACKER_URL` secret.
+- **PCVE error tracker** (third party, no reuse licence, public repo): not used here. No data, URL or file id of it in git, and nothing of it in the network model.
 - **No data files in git or at the root.** Moving or renaming a data file means updating `DATA_FILES` in `scripts/ci_paths.py`. `data/charger_models.txt` is never committed: use only its numbers (no photos or logos), credited with its link.
 - **Front end:** third-party text only as text nodes (`el()`/`md()`), never `innerHTML`; no inline `<script>`, no `style` attributes, don't loosen the CSP in `_head.html`; a new request or `localStorage` key goes into `assets/privacidade.html` (PT and EN).
 - **NaN/Inf → null** before the JSON dump (`clean()`); a new fixed PT string in the pre-rendered panels needs a MAP entry in `dashboard_i18n.py`.

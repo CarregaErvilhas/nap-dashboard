@@ -43,18 +43,12 @@
 
 ## Identidade de operador (`operator_id` não é uma chave de OPC)
 
-- **Nunca agrupar nem comparar operadores pelo `operator_name`**: usar a tabela `assets/site/operators.js` (`scripts/operator_table.py`, ver docs/pipeline.md, "Operator names"). Nem o `operator_id` sozinho é uma chave de OPC no tracker: há 21 ids com mais do que um `operator_name` (3448 sites; só a `ATLA` tem 7 grafias em 598 sites) e 3 operadores publicam com o `PartyCode` do registo em vez do `PartyId` (`BBGE`, `CIRC`, `CONT`).
+- **Nunca agrupar nem comparar operadores pelo `operator_name`**: usar a tabela `assets/site/operators.js` (`scripts/operator_table.py`, ver docs/pipeline.md, "Operator names"). Nem o `operator_id` sozinho é uma chave de OPC: há 21 ids com mais do que um `operator_name` (3448 sites; só a `ATLA` tem 7 grafias em 598 sites) e 3 operadores publicam com o código (PartyCode) em vez do `PartyId` (`BBGE`, `CIRC`, `CONT`).
 - **O `CONT` é uma desatribuição genuína**: o NAP publica 450 sites como "Modelo Continente Hipermercados, S.A." — o adquirente — enquanto o CPO é a `CNT` "Continente Plug & Charge". É também por isso que o cruzamento de assets precisa de `CNT-0002PL0012` e de `0002PL0012`: o prefixo ora aparece, ora não.
-- A tabela autoritativa `PartyId | PartyCode | nome` vem do tracker de erros PCVE (`data/opc_registry_authority.csv`, via `scripts/tracker_sync.py`). O `scripts/tracker_checks.py` resolve um operador pelo `operator_name` (exato e depois por contenção, para variantes da forma legal como "Acciona Recarga Portugal" contra "ACCIONA RECARGA PORTUGAL,UNIPESSOAL LDA") — logo um operador que se renomeie deixa de resolver até o tracker acompanhar. É uma limitação da fonte, não um defeito a tapar com correspondência difusa.
 
-## Tracker de erros PCVE (`pt-pcve-errors.xlsx`)
+## Preços: outliers
 
-- É um ficheiro **xlsx (Office) alojado no Google Drive, não uma Google Sheet nativa**: tanto a API Sheets como o `/spreadsheets/…/export?format=xlsx` falham com `400 failedPrecondition: must not be an Office file`. O `TRACKER_URL` usa o endpoint de export do Drive (`…export=download…`), que passa o bloqueio aos runners do GitHub Actions.
-- `Error List`: cabeçalho na **linha 15**, dados a partir da **linha 16**, colunas **B..K**. A coluna B (`CPO`) é um `VLOOKUP` à aba `CPO`, por isso uma reescrita com openpyxl mantém a fórmula mas perde o valor em cache — o Excel/Sheets recalcula.
-- As abas `Error Stats` e `Error details` são tabelas dinâmicas **sem valores em cache**: leem-se como vazias até serem atualizadas no Excel/Sheets.
-- O vocabulário declarado de tipos de erro tem 11 entradas mas só 10 são usadas — `AFIR compliant` não tem linhas. Algumas linhas `DOUBT` não têm `Error type` (o texto foi parar a `Notes`), pelo que qualquer filtro sobre essa coluna as descarta em silêncio.
-- Usar como **conjunto rotulado**: associa cada defeito real ao valor que o dono considera correto. É isso que torna uma regra de anomalia fundamentada em vez de especulativa — por exemplo, 171 linhas de `750 V → 500 V` justificam a verificação das tensões placeholder, e 199 linhas de `mode3AC3p → mode2AC1p` justificam a verificação do trifásico (ambas em `scripts/nap_static_checks.py`, que corre mesmo sem o tracker).
-- O que refuta: **os preços não são uma boa fonte de outliers**. O `min_fee` vai de 0 a 3,0 sem valores absurdos desde que a classe dos `97,561 €/min` foi corrigida, pelo que uma banda global dá zero achados e uma banda por operador (>10× a mediana do operador) dá mais de 1300 falsos positivos. `min_fee = 0` cobre 46% das linhas de preço e **não** é uma anomalia.
+- **Os preços não são uma boa fonte de outliers**. O `min_fee` vai de 0 a 3,0 sem valores absurdos desde que a classe dos `97,561 €/min` foi corrigida, pelo que uma banda global dá zero achados e uma banda por operador (>10× a mediana do operador) dá mais de 1300 falsos positivos. `min_fee = 0` cobre 46% das linhas de preço e **não** é uma anomalia.
 
 ## OpenStreetMap
 

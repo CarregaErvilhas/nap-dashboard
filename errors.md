@@ -25,7 +25,7 @@ Só NUTS1 (PT1/PT2/PT3) no estático; sem NUTS2/NUTS3, que o esquema DATEX II su
 918 tomadas com ids só numéricos ('97', '98'…), fora de qualquer formato; mistura de formatos com e sem prefixo PT-/operador e com e sem zero à esquerda no número da tomada.
 
 ## 8. Tensões placeholder, em falta ou impossíveis e falso trifásico (NAP estático)
-45 tomadas DC declaram 750 V ou 600 V, valores de reserva da era CHAdeMO; 22 tomadas declaradas mode3AC3p têm tensão monofásica e menos de 11 kW, quando um trifásico real tem pelo menos 12 kW. Os próprios operadores já assinalaram ambas as classes como erro no tracker PCVE (171 e 199 linhas). Mais 62 tomadas DC sem tensão declarada e 3 acima de 1500 V, o limite da baixa tensão em DC. Lista por tomada em errors.md, secções 8a a 8d.
+45 tomadas DC declaram 750 V ou 600 V, valores de reserva da era CHAdeMO; 22 tomadas declaradas mode3AC3p têm tensão monofásica e menos de 11 kW, quando um trifásico real tem pelo menos 12 kW. Mais 62 tomadas DC sem tensão declarada e 3 acima de 1500 V, o limite da baixa tensão em DC. Lista por tomada em errors.md, secções 8a a 8d.
 
 ## 9. Preços anómalos
 Taxa fixa até 2,50 €/carga; no NAP dinâmico pricePerChargingTime até 1,54 €/min (12 pontos &gt;1 €/min, provável erro de unidade €/min vs €/hora); energia a 0 €/kWh combinada com taxa fixa &gt;0 em 1.949 pontos (suspeito de dados incompletos).
@@ -43,46 +43,46 @@ O mapa "Caça aos Postos de Carregamento" (umap, OSM) lista pontos onde a comuni
 
 | severidade | point_id | evidência |
 |---|---|---|
-| ALTO | `BCL-00020-01` | BCL-00020 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `PLM-00011-02` | PLM-00011 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `GRD-00019-02` | GRD-00019 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `SAT-00002-01` | SAT-00002 / chademo: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `SAT-00002-02` | SAT-00002 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `VNP-00002-01` | VNP-00002 / chademo: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `VNP-00002-02` | VNP-00002 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `TNV-00008-02` | TNV-00008 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `ODV-00012-02` | ODV-00012 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `AVR-00046-02` | AVR-00046 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `BNV-00008-01` | BNV-00008 / chademo: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `BNV-00008-02` | BNV-00008 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `LSB-00651-01` | LSB-00651 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `VIS-00087-02` | VIS-00087 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `VNF-00041-02` | VNF-00041 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `AMD-00095-01` | AMD-00095 / chademo: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `AMD-00095-02` | AMD-00095 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `AMD-00096-01` | AMD-00096 / chademo: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `AMD-00096-02` | AMD-00096 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `ARC-00006-01` | ARC-00006 / chademo: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `ARC-00006-02` | ARC-00006 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `OER-00192-02` | OER-00192 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `PTG-00021-02` | PTG-00021 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `BGC-00017-01` | BGC-00017 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `BGC-00017-02` | BGC-00017 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `BGC-00018-01` | BGC-00018 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `BGC-00018-02` | BGC-00018 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `BRG-00118-02` | BRG-00118 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `TRF-00016-02` | TRF-00016 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `AMD-00104-01` | AMD-00104 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `VVR-00004-01` | VVR-00004 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `VVR-00004-02` | VVR-00004 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `VVR-00005-01` | VVR-00005 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `VVR-00005-02` | VVR-00005 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `TND-00011-01` | TND-00011 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `TND-00011-02` | TND-00011 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `TND-00012-01` | TND-00012 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `TND-00012-02` | TND-00012 / iec62196T2COMBO: 600 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `ALD-00012-02` | ALD-00012 / iec62196T2COMBO: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
-| ALTO | `SNT-00187-01` | SNT-00187 / chademo: 750 V (classe histórica no tracker: 171 linhas 750→500 V) |
+| ALTO | `BCL-00020-01` | BCL-00020 / iec62196T2COMBO: 750 V |
+| ALTO | `PLM-00011-02` | PLM-00011 / iec62196T2COMBO: 750 V |
+| ALTO | `GRD-00019-02` | GRD-00019 / iec62196T2COMBO: 750 V |
+| ALTO | `SAT-00002-01` | SAT-00002 / chademo: 750 V |
+| ALTO | `SAT-00002-02` | SAT-00002 / iec62196T2COMBO: 750 V |
+| ALTO | `VNP-00002-01` | VNP-00002 / chademo: 750 V |
+| ALTO | `VNP-00002-02` | VNP-00002 / iec62196T2COMBO: 750 V |
+| ALTO | `TNV-00008-02` | TNV-00008 / iec62196T2COMBO: 750 V |
+| ALTO | `ODV-00012-02` | ODV-00012 / iec62196T2COMBO: 750 V |
+| ALTO | `AVR-00046-02` | AVR-00046 / iec62196T2COMBO: 750 V |
+| ALTO | `BNV-00008-01` | BNV-00008 / chademo: 750 V |
+| ALTO | `BNV-00008-02` | BNV-00008 / iec62196T2COMBO: 750 V |
+| ALTO | `LSB-00651-01` | LSB-00651 / iec62196T2COMBO: 750 V |
+| ALTO | `VIS-00087-02` | VIS-00087 / iec62196T2COMBO: 750 V |
+| ALTO | `VNF-00041-02` | VNF-00041 / iec62196T2COMBO: 750 V |
+| ALTO | `AMD-00095-01` | AMD-00095 / chademo: 750 V |
+| ALTO | `AMD-00095-02` | AMD-00095 / iec62196T2COMBO: 750 V |
+| ALTO | `AMD-00096-01` | AMD-00096 / chademo: 750 V |
+| ALTO | `AMD-00096-02` | AMD-00096 / iec62196T2COMBO: 750 V |
+| ALTO | `ARC-00006-01` | ARC-00006 / chademo: 750 V |
+| ALTO | `ARC-00006-02` | ARC-00006 / iec62196T2COMBO: 750 V |
+| ALTO | `OER-00192-02` | OER-00192 / iec62196T2COMBO: 750 V |
+| ALTO | `PTG-00021-02` | PTG-00021 / iec62196T2COMBO: 750 V |
+| ALTO | `BGC-00017-01` | BGC-00017 / iec62196T2COMBO: 600 V |
+| ALTO | `BGC-00017-02` | BGC-00017 / iec62196T2COMBO: 600 V |
+| ALTO | `BGC-00018-01` | BGC-00018 / iec62196T2COMBO: 600 V |
+| ALTO | `BGC-00018-02` | BGC-00018 / iec62196T2COMBO: 600 V |
+| ALTO | `BRG-00118-02` | BRG-00118 / iec62196T2COMBO: 750 V |
+| ALTO | `TRF-00016-02` | TRF-00016 / iec62196T2COMBO: 750 V |
+| ALTO | `AMD-00104-01` | AMD-00104 / iec62196T2COMBO: 750 V |
+| ALTO | `VVR-00004-01` | VVR-00004 / iec62196T2COMBO: 600 V |
+| ALTO | `VVR-00004-02` | VVR-00004 / iec62196T2COMBO: 600 V |
+| ALTO | `VVR-00005-01` | VVR-00005 / iec62196T2COMBO: 600 V |
+| ALTO | `VVR-00005-02` | VVR-00005 / iec62196T2COMBO: 600 V |
+| ALTO | `TND-00011-01` | TND-00011 / iec62196T2COMBO: 600 V |
+| ALTO | `TND-00011-02` | TND-00011 / iec62196T2COMBO: 600 V |
+| ALTO | `TND-00012-01` | TND-00012 / iec62196T2COMBO: 600 V |
+| ALTO | `TND-00012-02` | TND-00012 / iec62196T2COMBO: 600 V |
+| ALTO | `ALD-00012-02` | ALD-00012 / iec62196T2COMBO: 750 V |
+| ALTO | `SNT-00187-01` | SNT-00187 / chademo: 750 V |
 
 _(+5 linhas em `data/nap_static_findings.csv`)_
 
@@ -90,28 +90,28 @@ _(+5 linhas em `data/nap_static_findings.csv`)_
 
 | severidade | point_id | evidência |
 |---|---|---|
-| MÉDIO | `RMZ-00004-02` | RMZ-00004 / ECOI: 7400 W a 240 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `LSB-00273-1` | LSB-00273 / CIRC: 7400 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `PVL-00005-1` | PVL-00005 / EVCE: 3700 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `ALR-80001-01` | ALR-80001 / ATLA: 8000 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `ALR-80001-02` | ALR-80001 / ATLA: 8000 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `EPS-90001-01` | EPS-90001 / EDPC: 3700 W a 240 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `EPS-90001-02` | EPS-90001 / EDPC: 3700 W a 240 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `LSB-00954-01` | LSB-00954 / GLPP: 3700 W a 240 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `LSB-00954-02` | LSB-00954 / GLPP: 3700 W a 240 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `LSB-00955-01` | LSB-00955 / GLPP: 3700 W a 240 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `LSB-00955-02` | LSB-00955 / GLPP: 3700 W a 240 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `LSB-00956-01` | LSB-00956 / GLPP: 3700 W a 240 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `LSB-00956-02` | LSB-00956 / GLPP: 3700 W a 240 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `CSC-00511-01` | CSC-00511 / ATLA: 7400 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `CSC-00511-02` | CSC-00511 / ATLA: 7400 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `CSC-00512-01` | CSC-00512 / EDPC: 3700 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `CSC-00513-01` | CSC-00513 / EDPC: 3700 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `CSC-00519-01` | CSC-00519 / ATLA: 7400 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `CSC-00519-02` | CSC-00519 / ATLA: 7400 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `PRT-00364-1` | PRT-00364 / EVIO: 7400 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `PRT-00365-1` | PRT-00365 / EVIO: 7400 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
-| MÉDIO | `331` | LSB-01565 / KLCS: 7400 W a 230 V — trifásico real exige >=12 kW (classe histórica no tracker: 199 linhas) |
+| MÉDIO | `RMZ-00004-02` | RMZ-00004 / ECOI: 7400 W a 240 V — trifásico real exige >=12 kW |
+| MÉDIO | `LSB-00273-1` | LSB-00273 / CIRC: 7400 W a 230 V — trifásico real exige >=12 kW |
+| MÉDIO | `PVL-00005-1` | PVL-00005 / EVCE: 3700 W a 230 V — trifásico real exige >=12 kW |
+| MÉDIO | `ALR-80001-01` | ALR-80001 / ATLA: 8000 W a 230 V — trifásico real exige >=12 kW |
+| MÉDIO | `ALR-80001-02` | ALR-80001 / ATLA: 8000 W a 230 V — trifásico real exige >=12 kW |
+| MÉDIO | `EPS-90001-01` | EPS-90001 / EDPC: 3700 W a 240 V — trifásico real exige >=12 kW |
+| MÉDIO | `EPS-90001-02` | EPS-90001 / EDPC: 3700 W a 240 V — trifásico real exige >=12 kW |
+| MÉDIO | `LSB-00954-01` | LSB-00954 / GLPP: 3700 W a 240 V — trifásico real exige >=12 kW |
+| MÉDIO | `LSB-00954-02` | LSB-00954 / GLPP: 3700 W a 240 V — trifásico real exige >=12 kW |
+| MÉDIO | `LSB-00955-01` | LSB-00955 / GLPP: 3700 W a 240 V — trifásico real exige >=12 kW |
+| MÉDIO | `LSB-00955-02` | LSB-00955 / GLPP: 3700 W a 240 V — trifásico real exige >=12 kW |
+| MÉDIO | `LSB-00956-01` | LSB-00956 / GLPP: 3700 W a 240 V — trifásico real exige >=12 kW |
+| MÉDIO | `LSB-00956-02` | LSB-00956 / GLPP: 3700 W a 240 V — trifásico real exige >=12 kW |
+| MÉDIO | `CSC-00511-01` | CSC-00511 / ATLA: 7400 W a 230 V — trifásico real exige >=12 kW |
+| MÉDIO | `CSC-00511-02` | CSC-00511 / ATLA: 7400 W a 230 V — trifásico real exige >=12 kW |
+| MÉDIO | `CSC-00512-01` | CSC-00512 / EDPC: 3700 W a 230 V — trifásico real exige >=12 kW |
+| MÉDIO | `CSC-00513-01` | CSC-00513 / EDPC: 3700 W a 230 V — trifásico real exige >=12 kW |
+| MÉDIO | `CSC-00519-01` | CSC-00519 / ATLA: 7400 W a 230 V — trifásico real exige >=12 kW |
+| MÉDIO | `CSC-00519-02` | CSC-00519 / ATLA: 7400 W a 230 V — trifásico real exige >=12 kW |
+| MÉDIO | `PRT-00364-1` | PRT-00364 / EVIO: 7400 W a 230 V — trifásico real exige >=12 kW |
+| MÉDIO | `PRT-00365-1` | PRT-00365 / EVIO: 7400 W a 230 V — trifásico real exige >=12 kW |
+| MÉDIO | `331` | LSB-01565 / KLCS: 7400 W a 230 V — trifásico real exige >=12 kW |
 
 ### 8c. [MÉDIO] Conectores DC sem tensão declarada (62)
 
@@ -318,65 +318,6 @@ Operador: **1645** sites com correspondência código-a-código têm operador OS
 | 6 | Original Sunenergy, Lda | NRG |
 
 Cobertura OSM (dump do autor do mapa v2.1): **8187 sites NAP** (90%) com código MOBI.E; 31 divergências de localização >150 m em correspondências de código único.
-## 13. Tracker de erros PCVE (cross-check externo)
-
-O tracker de erros dos operadores (`pt-pcve-errors.xlsx`) é a única fonte atual da identidade dos OPC (PartyId/PartyCode) e a única lista positiva de assets que o operador declarou removidos. Sincronizado em 2026-12-28; 99 CPO, 2582 erros reportados. Gerado por `scripts/tracker_checks.py` a partir de `data/opc_registry_authority.csv`/`data/tracker_errors.csv`.
-
-### 13a. [MÉDIO] Operadores NAP sem PartyId no tracker (10)
-
-| severidade | identificador | evidência |
-|---|---|---|
-| MÉDIO | `CEPS` | 38 sites, nome «Moeve» não corresponde a nenhum CPO do tracker |
-| MÉDIO | `CEVE` | 4 sites, nome «CEVE» não corresponde a nenhum CPO do tracker |
-| MÉDIO | `CIRC` | 12 sites, nome «Circuitos Energy Solutions, Lda.» não corresponde a nenhum CPO do tracker |
-| MÉDIO | `CONT` | 571 sites, nome «Modelo Continente Hipermercados, S.A.» não corresponde a nenhum CPO do tracker |
-| MÉDIO | `KLCS` | 93 sites, nome «KLC» não corresponde a nenhum CPO do tracker |
-| MÉDIO | `MLTR` | 108 sites, nome «Galp \| Mobiletric» não corresponde a nenhum CPO do tracker |
-| MÉDIO | `MOBI` | 6 sites, nome «DPC» não corresponde a nenhum CPO do tracker |
-| MÉDIO | `MOON` | 22 sites, nome «MOON» não corresponde a nenhum CPO do tracker |
-| MÉDIO | `REMO` | 18 sites, nome «REMO» não corresponde a nenhum CPO do tracker |
-| MÉDIO | `ZUNP` | 13 sites, nome «Zunder Portugal» não corresponde a nenhum CPO do tracker |
-
-### 13b. [BAIXO] operator_id com vários nomes (21)
-
-| severidade | identificador | evidência |
-|---|---|---|
-| BAIXO | `ACCI` | 16 sites, 2 grafias: ACCIONA (15) / Acciona Recarga Portugal (1) — canónico no tracker: «ACCIONA RECARGA PORTUGAL,UNIPESSOAL LDA» |
-| BAIXO | `ATLA` | 610 sites, 6 grafias: Atlante (399) / Atlante Infra Portugal, S.A (196) / Atlante Portugal (8) / Atlante Infra Portugal S.A. (5) / Atlante Infra Portugal S.a. (1) / Atlante Infra Portugal S.a (1) — canónico no tracker: «Atlante Infra Portugal, S.A» |
-| BAIXO | `BBGE` | 4 sites, 2 grafias: Morenergy (3) / BBG Energia Unipessoal, Lda (1) — canónico no tracker: «Morenergy» |
-| BAIXO | `CAPW` | 14 sites, 2 grafias: Capwatt Services (8) / Capwatt Services, S.A. (6) — canónico no tracker: «Capwatt Services» |
-| BAIXO | `CIRC` | 12 sites, 2 grafias: Circuitos Energy Solutions, Lda. (10) / Circuitos de Inovação (2) |
-| BAIXO | `CSCP` | 8 sites, 2 grafias: Cascais Proxima (6) / Cascais Próxima (2) — canónico no tracker: «Cascais Proxima» |
-| BAIXO | `ECOI` | 63 sites, 2 grafias: Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda (61) / ECOINSIDE (2) — canónico no tracker: «Ecoinside - Soluções em Ecoeficiência e Sustentabilidade Lda» |
-| BAIXO | `EMEL` | 97 sites, 2 grafias: EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A. (94) / EMEL (3) — canónico no tracker: «EMEL - Empresa Municipal de Mobilidade e Estacionamento de Lisboa, E.M., S.A.» |
-| BAIXO | `FCTO` | 356 sites, 2 grafias: Iberdrola \| bp pulse (349) / Iberdrola \| BP Pulse (7) — canónico no tracker: «Iberdrola bp pulse» |
-| BAIXO | `GENJ` | 21 sites, 2 grafias: Generation Journey Lda (20) / Generation Journey (1) — canónico no tracker: «Generation Journey Lda» |
-| BAIXO | `GLPG` | 116 sites, 2 grafias: Galpgeste (113) / Galp Gest (3) — canónico no tracker: «Galpgeste» |
-| BAIXO | `GLPP` | 1676 sites, 2 grafias: Galp Power OPC (1568) / Galp Power (108) — canónico no tracker: «Galp Power OPC» |
-| BAIXO | `GOLD` | 11 sites, 2 grafias: Gold Energy (9) / Goldenergy (2) — canónico no tracker: «Gold Energy» |
-| BAIXO | `GREE` | 16 sites, 2 grafias: GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA (15) / Green Charge - Mobilidade Eletrica (1) — canónico no tracker: «GREEN CHARGE - MOBILIDADE ELÉTRICA, LDA» |
-| BAIXO | `HEXA` | 38 sites, 2 grafias: HEXAGONAL OCEAN, LDA (36) / Hexagonal Ocean (2) — canónico no tracker: «HEXAGONAL OCEAN, LDA» |
-| BAIXO | `HIGH` | 39 sites, 2 grafias: HighGreenPower (24) / High Green Power, Unipessoal Lda. (15) — canónico no tracker: «HighGreenPower» |
-| BAIXO | `LOUL` | 33 sites, 2 grafias: Loulé Concelho Global, EM (28) / Loulé Concelho Global (5) — canónico no tracker: «Loulé Concelho Global, EM» |
-| BAIXO | `MLTR` | 108 sites, 2 grafias: Galp \| Mobiletric (95) / Mobiletric (13) |
-| BAIXO | `REPS` | 235 sites, 2 grafias: REPSOL Portuguesa Lda (212) / REPSOL PORTUGUESA LDA (23) — canónico no tracker: «REPSOL Portuguesa Lda» |
-| BAIXO | `SEGM` | 74 sites, 3 grafias: SEGMA - Serviços de Engenharia Gestão e Manutenção Lda (60) / Segma (9) / SEGMA – Serviços de Engenharia Gestão e Manutenção Lda (5) — canónico no tracker: «SEGMA - Serviços de Engenharia Gestão e Manutenção Lda» |
-| BAIXO | `VIAV` | 12 sites, 2 grafias: Via Verde Transição Energética, S.A. (11) / VVTE (1) — canónico no tracker: «Via Verde Transição Energética, S.A.» |
-
-### 13c. [BAIXO] NAP publica com o PartyCode em vez do PartyId (10)
-
-| severidade | identificador | evidência |
-|---|---|---|
-| BAIXO | `CEPS` | operator\_id=«CEPS» é o party\_code do CPO CPS («Cepsa Portuguesa Petroleos»), cujo PartyId é CPS; nome publicado «Moeve» (38 sites) |
-| BAIXO | `CEVE` | operator\_id=«CEVE» é o party\_code do CPO CEV («CEVE - Cooperativa Eléctrica do Vale D’Este C.R.L.»), cujo PartyId é CEV; nome publicado «CEVE» (4 sites) |
-| BAIXO | `CIRC` | operator\_id=«CIRC» é o party\_code do CPO CIR («Circuitos de Inovação»), cujo PartyId é CIR; nome publicado «Circuitos Energy Solutions, Lda.» (12 sites) |
-| BAIXO | `CONT` | operator\_id=«CONT» é o party\_code do CPO CNT («Continente Plug & Charge»), cujo PartyId é CNT; nome publicado «Modelo Continente Hipermercados, S.A.» (571 sites) |
-| BAIXO | `KLCS` | operator\_id=«KLCS» é o party\_code do CPO KLS («Kilometer Low Cost II Serviços, SA»), cujo PartyId é KLS; nome publicado «KLC» (93 sites) |
-| BAIXO | `MLTR` | operator\_id=«MLTR» é o party\_code do CPO MLT («Mobiletric, LDA»), cujo PartyId é MLT; nome publicado «Galp \| Mobiletric» (108 sites) |
-| BAIXO | `MOBI` | operator\_id=«MOBI» é o party\_code do CPO MOB («MOBIE»), cujo PartyId é MOB; nome publicado «DPC» (6 sites) |
-| BAIXO | `MOON` | operator\_id=«MOON» é o party\_code do CPO MOO («Siva - Sociedade de Importação de Veículos Automóveis / (sub-CEME da Iberdola)»), cujo PartyId é MOO; nome publicado «MOON» (22 sites) |
-| BAIXO | `REMO` | operator\_id=«REMO» é o party\_code do CPO REM («MOTA-ENGIL REMO CHARGING S.A»), cujo PartyId é REM; nome publicado «REMO» (18 sites) |
-| BAIXO | `ZUNP` | operator\_id=«ZUNP» é o party\_code do CPO ZUP («Zunder - Grupo Easycharger, SL»), cujo PartyId é ZUP; nome publicado «Zunder Portugal» (13 sites) |
 ## 14. Tensão DC declarada vs equipamento instalado (OSM + catálogo de modelos)
 
 Compara a tensão máxima que o NAP declara em cada tomada DC com o equipamento que lá está: a tensão da tomada no OpenStreetMap (muitas vezes lida na chapa pela comunidade) e a tensão nominal do modelo de carregador mapeado no OSM (`manufacturer` + `model`), segundo o catálogo "Modelos de Carregadores usados em Portugal" que o Alexandre Moleiro mantém (só nas fichas CCS). Só entra quando nada do equipamento confirma o NAP. A classe é a do filtro "Tensão DC" do site e do ohmigo: acima de 500 V um carro de 800 V carrega à potência máxima, até 500 V não. Tensões em falta ou acima de 1500 V estão no item 8.

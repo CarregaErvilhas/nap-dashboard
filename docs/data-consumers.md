@@ -295,7 +295,6 @@ Do not set `Accept-Encoding` by hand in a browser (it is a forbidden header); `D
 | `sites.json` | One record per site for search, filters and the map |
 | `points.json` | One record per socket, for the detail view |
 | `stats.json` | KPIs and chart data for the Network page |
-| `opc.json` | Operator aggregates |
 | `panels.json` | Pre-rendered PT/EN text blocks |
 | `history.json` | Explore time series |
 | `years.json` | Monthly aggregate |

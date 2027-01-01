@@ -104,7 +104,6 @@ class Sources(unittest.TestCase):
 
     def test_nothing_fetched_is_nothing_to_review(self):
         self.assertEqual(on.new_in_sources(self.d), [])
-        self.assertEqual(on.not_in_tracker(self.d), [])
 
     def test_known_operators_are_not_reported(self):
         self.csv('nap_static_sites.csv', ['operator_id', 'operator_name'], ['VIAV', 'VVTE'], ['', ''])
@@ -137,13 +136,6 @@ class Sources(unittest.TestCase):
         skipped = []
         self.assertEqual(on.new_in_sources(self.d, skipped=skipped), [])
         self.assertEqual(skipped, ['data/mobie_stations.json', 'data/ohmigo_chargers.json'])
-
-    def test_the_tracker_never_reaches_the_report(self):
-        self.csv('opc_registry_authority.csv', ['party_id', 'party_code', 'cpo_name'], ['VIA', 'VIAV', 'Nome do tracker'])
-        self.assertEqual(on.new_in_sources(self.d), [])
-        missing = on.not_in_tracker(self.d)
-        self.assertNotIn('VIAV', missing)
-        self.assertEqual(set(missing) - set(on.operator_table.BY_ID), set())
 
 
 if __name__ == '__main__':

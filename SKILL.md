@@ -2,8 +2,7 @@
 name: nap-mobie-portugal-ev
 description: >-
   Analyse Portugal's public EV charging network from official open data: NAP MOBI.E
-  (DATEX II 3.3 static + dynamic), MOBI.E OPC tariffs, DGEG operator registries
-  and the PCVE error tracker. Produces a static multi-page site (site/),
+  (DATEX II 3.3 static + dynamic), MOBI.E OPC tariffs and DGEG operator registries. Produces a static multi-page site (site/),
   a facts list and a reportable-errors list. Use when the user asks to analyse,
   aggregate, join, map, visualise, audit data quality of, or build a dashboard for
   the Portuguese EV charging network / "rede de carregamento" / NAP MOBI.E / OPC
@@ -23,7 +22,7 @@ The skill always pulls **fresh data from the official origins** — never rely o
 1. **Fetch** fresh NAP XMLs, MOBI.E tariff CSV and DGEG pages.
 2. **ETL** the two DATEX II XMLs (streaming) into clean CSVs.
 3. **Join** NAP points ↔ MOBI.E OPC tariffs (the non-obvious part — see Gotchas).
-4. **Resolve** OPC/CEME codes → entities via DGEG registries (OPC identity: the PCVE tracker's PartyId).
+4. **Resolve** OPC/CEME codes → entities via DGEG registries.
 5. **Validate** physical/schema sanity and cross-source consistency.
 6. **Build** the site + facts + reportable errors.
 
@@ -43,7 +42,6 @@ The current numbers (sites, points, operators, tariff match, power agreement, V�
 
 ```bash
 bash scripts/fetch_data.sh                    # fresh data from origins (see references/data-sources.md)
-bash scripts/fetch_tracker.sh                 # PCVE error tracker -> data/pt_pcve_errors.xlsx
 venv/bin/python scripts/nap_etl.py            # XML -> data/nap_static_sites.csv, data/nap_static_points.csv,
                                               #        data/nap_dynamic_status.csv, data/nap_dynamic_pricing.csv
 venv/bin/python scripts/check_quality.py      # enums + V×I sanity + coords
@@ -52,20 +50,16 @@ venv/bin/python scripts/mobie_join.py         # NAP ↔ MOBI.E tariffs -> data/n
 venv/bin/python scripts/dgeg_lists.py         # DGEG pages -> data/dgeg_opc.csv, data/dgeg_ceme.csv
 venv/bin/python scripts/dgeg_crossref.py      # OPC codes -> entities -> data/nap_opc_registry.csv
 venv/bin/python scripts/nap_static_checks.py  # NAP-only rules -> data/nap_static_findings.md (errors.md item 8)
-venv/bin/python scripts/tracker_sync.py       # PCVE tracker xlsx -> derived CSVs (never versioned)
-venv/bin/python scripts/tracker_checks.py     # tracker + NAP -> data/tracker_findings.md (errors.md item 13)
 venv/bin/python scripts/osm_umap.py           # OSM dump -> data/umap_cache/ (the model's `osm` blocks)
 venv/bin/python scripts/ohmigo_dataset.py data data/ohmigo_chargers.json  # the network model (site + ohmigo read it)
 venv/bin/python scripts/build_dashboard.py    # -> site/, facts.md, errors.md
 python3 scripts/model_parity.py               # site/data agrees with the network model
 ```
 
-`fetch_tracker.sh` / `tracker_sync.py` need the tracker to be fetched: nothing derived from it is versioned, so without the xlsx there is no cross-check and errors.md simply has no tracker item. That is deliberate — a frozen copy of somebody else's error list would go stale silently. Never fails the run.
-
 Outputs to give the user:
 - `site/` — preview with `python3 -m http.server --directory site` (`file://` does not work: the pages fetch JSON)
 - `facts.md` — interesting facts
-- `errors.md` — reportable data errors, numbered; the last item is the PCVE tracker cross-check (only present when the tracker was fetched — do not hard-code a total, it goes stale)
+- `errors.md` — reportable data errors, numbered (do not hard-code a total, it goes stale)
 
 ## Data sources
 
@@ -74,7 +68,6 @@ Outputs to give the user:
 - **NAP dynamic**: `https://pgm.mobie.pt/integration/nap/evActualStatus`
 - **OPC tariff**: `https://data.mobie.pt/data/tariffs.json` + `https://data.mobie.pt/data/stations.json` (MOBI.Data JSON, converted to `data/mobie_tarifas.csv` by `scripts/mobie_tariffs.py`)
 - **DGEG**: OPC-com-reconhecimento-previo and CEME-registados pages
-- **PCVE error tracker**: `pt-pcve-errors.xlsx`, the data owners' own error list per operator/asset. Not public API — fetched by `scripts/fetch_tracker.sh` (anonymous link download; no URL is committed, it lives in the `TRACKER_URL` secret). Gives the authoritative OPC table and the only labelled defect set.
 
 ## Non-obvious stuff (read `references/gotchas.md` in full before analysing)
 
@@ -96,7 +89,7 @@ It checks that the JSON parses and matches the schema, `node --check` on every s
 
 ## PR checks
 
-`.github/workflows/pr-checks.yml` runs on every PR to `main`: ~1 s, no network, no dependencies. `scripts/ci_paths.py` asserts that (A) no data file sits in the repo root, (B) every reference to a data file is `data/`-prefixed, (C) every `scripts/*` cited in a workflow exists, (D) the tracker's derived files are NOT tracked. Plus `compileall` and `bash -n`. It also runs `scripts/validate_site.py` on the committed `site/` (the artifact `pages.yml` publishes unchecked): JSON and schema, JS syntax, no inline scripts, CSP, no `innerHTML`-style sinks.
+`.github/workflows/pr-checks.yml` runs on every PR to `main`: ~1 s, no network, no dependencies. `scripts/ci_paths.py` asserts that (A) no data file sits in the repo root, (B) every reference to a data file is `data/`-prefixed, (C) every `scripts/*` cited in a workflow exists, (D) the charger-model catalogue is NOT tracked. Plus `compileall` and `bash -n`. It also runs `scripts/validate_site.py` on the committed `site/` (the artifact `pages.yml` publishes unchecked): JSON and schema, JS syntax, no inline scripts, CSP, no `innerHTML`-style sinks.
 
 It deliberately does **not** run the full pipeline (`fetch_data.sh` is ~230 MB and `osm_umap.py` pulls an Overpass dump — don't hammer the official sources on every PR); `refresh.yml` (four runs a day) is the real integration test. A second job runs `unittest` (~2.5 s) with `duckdb`, `pandas` and `lxml` from PyPI (`requirements.txt`). When you move or rename a data file, update `DATA_FILES` in `scripts/ci_paths.py`.
 
@@ -105,8 +98,8 @@ It deliberately does **not** run the full pipeline (`fetch_data.sh` is ~230 MB a
 - `scripts/` — the pipeline
 - `assets/` — `site/` (pages, partials, CSS, JS), `schemas/*.xsd` (DATEX II 3.3 © CEN; ver `assets/schemas/README.md`) (`brand/` holds fonts/mascots/install.js, copied into `site/fonts/` and `site/grupo/` by `build_site.py`)
 - `references/` — `data-sources.md`, `gotchas.md`
-- `data/` — every fetched or derived file (raw XMLs, CSVs, the tracker xlsx, `umap_cache/`, `caop_cache/`), gitignored. Scripts still run from the repo root and read `data/…` relative to it.
-- Repo root = code, docs and deliverables only (`site/`, `facts.md`, `errors.md`, `novidades.md`, `network-census.json`, `assets/`, `Agents-outputs/`)
+- `data/` — every fetched or derived file (raw XMLs, CSVs, `umap_cache/`, `caop_cache/`), gitignored. Scripts still run from the repo root and read `data/…` relative to it.
+- Repo root = code, docs and deliverables only (`site/`, `facts.md`, `errors.md`, `novidades.md`, `network-census.json`, `assets/`)
 
 ## When NOT to use
 

@@ -62,7 +62,6 @@ def fail(msg):
 def expected_files():
     files = set(build_site.PAGES) | set(build_site.PAGES_EN) | set(build_site.STATIC) | set(build_site.EXTRA) | set(build_site.CHROME_EXTRA)
     files |= {'data/' + f for f in site_data.FILES}
-    files.add('data/opc.json')
     files.add('data/' + build_site.HISTORY)
     files.add('data/' + build_site.YEARS)
     files.add('data/' + build_site.CONFIRM)
@@ -117,7 +116,7 @@ def _no_constant(name):
 
 def check_data(site):
     ok = True
-    for name in list(site_data.FILES) + ['opc.json', build_site.CONFIRM] + list(build_site.DATA_COPY.values()):
+    for name in list(site_data.FILES) + [build_site.CONFIRM] + list(build_site.DATA_COPY.values()):
         p = os.path.join(site, 'data', name)
         if not os.path.isfile(p):
             ok = False

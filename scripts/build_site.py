@@ -109,120 +109,6 @@ def write_optional(outdir, src, name, empty):
 
 
 PANELS = ('news', 'facts', 'errs', 'hubs', 'hist')
-OPC_REPORT = 'data/opc_report.json'
-INSIGHTS_REPORT = 'Agents-outputs/insights-results.json'
-REPO_BLOB = 'https://github.com/CarregaErvilhas/nap-dashboard/blob/main'
-REPORT_URL = f'{REPO_BLOB}/Agents-outputs/anomalias-results.md'
-EVIDENCE_URL = f'{REPO_BLOB}/Agents-outputs/anomalias-evidence.csv'
-DETAILS_URL = f'{REPO_BLOB}/Agents-outputs/anomalias-details.md'
-
-
-def write_opc_json(outdir='site', report_path=OPC_REPORT, insights_path=INSIGHTS_REPORT):
-    """Build `site/data/opc.json` from deterministic report + weekly insights.
-
-    The published `insights` block in `site/data/opc.json` is carried forward on every
-    rebuild, with or without a fresh report. When `data/opc_report.json` is absent (e.g.
-    `python3 scripts/build_site.py` running without CSVs) the whole existing file is kept.
-    A valid `Agents-outputs/insights-results.json` replaces the block; an absent,
-    unreadable or empty one leaves it untouched (never withdraws it).
-    """
-    dst = os.path.join(outdir, 'data', 'opc.json')
-    prior_insights = None
-    if os.path.exists(dst):
-        try:
-            with open(dst, encoding='utf-8') as fh:
-                prior = json.load(fh)
-            if isinstance(prior, dict):
-                prior_insights = prior.get('insights')
-        except (OSError, ValueError):
-            prior_insights = None
-    base = None
-    if os.path.exists(report_path):
-        with open(report_path, encoding='utf-8') as fh:
-            base = json.load(fh)
-    elif os.path.exists(dst):
-        try:
-            with open(dst, encoding='utf-8') as fh:
-                base = json.load(fh)
-        except (OSError, ValueError):
-            base = None
-    if not isinstance(base, dict):
-        base = {
-            'schema': 2,
-            'date': None,
-            'snapshot': None,
-            'sources': [],
-            'url': REPORT_URL,
-            'evidence_url': EVIDENCE_URL,
-            'details_url': DETAILS_URL,
-            'churn': {'since': None, 'items': []},
-            'opcs': [],
-        }
-
-    if prior_insights:
-        base['insights'] = prior_insights
-
-    # A missing, unreadable or empty insights file means "no update": whatever the page
-    # already carries stays. Only a valid insights file replaces the block.
-    if os.path.exists(insights_path):
-        try:
-            with open(insights_path, encoding='utf-8') as fh:
-                ins = json.load(fh)
-            if isinstance(ins, dict) and ins.get('insights'):
-                base['insights'] = {
-                    'date': ins.get('date'),
-                    'snapshot': ins.get('snapshot'),
-                    'model': ins.get('model'),
-                    'summary_pt': ins.get('summary_pt'),
-                    'summary_en': ins.get('summary_en'),
-                    'insights': ins.get('insights'),
-                }
-        except (OSError, ValueError) as e:
-            print(f'aviso: insights ignorados ({insights_path}: {e})', file=sys.stderr)
-
-    os.makedirs(os.path.dirname(dst), exist_ok=True)
-    _dump_capped(base, dst)
-    return base
-
-
-OPC_MAX_BYTES = 15_000_000  # stage_network.py rejects any data member over 20 MB for the whole site
-
-
-def _dump_capped(base, dst, max_bytes=None):
-    """Write `base`, thinning per-rule samples (8 -> 3 -> 0) until it fits the byte budget.
-
-    The OPC payload is optional for the site; it must never make the whole network artifact
-    unstageable, so the samples degrade first and a warning says so."""
-    limit = OPC_MAX_BYTES if max_bytes is None else max_bytes
-
-    def dump(doc):
-        return json.dumps(doc, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
-
-    text = dump(base)
-    for keep in (3, 0):
-        if len(text.encode('utf-8')) <= limit:
-            break
-        print(f'::warning::opc.json over {limit} bytes: keeping {keep} samples per rule', file=sys.stderr)
-        for o in base.get('opcs') or []:
-            for f in o.get('findings') or []:
-                f['samples'] = (f.get('samples') or [])[:keep]
-        text = dump(base)
-    # Samples alone may not be enough: drop the findings, then the OPC list. The file
-    # stays valid JSON (validate_site needs it) and always fits, so it never blocks staging.
-    for step in ('findings', 'opcs'):
-        if len(text.encode('utf-8')) <= limit:
-            break
-        print(f'::warning::opc.json still over {limit} bytes: dropping {step}', file=sys.stderr)
-        if step == 'findings':
-            for o in base.get('opcs') or []:
-                o['findings'] = []
-            base['findings_omitted'] = True  # the page shows "—", not 0 findings
-        else:
-            base['opcs'] = []
-        base['truncated'] = True
-        text = dump(base)
-    with open(dst, 'w', encoding='utf-8') as fh:
-        fh.write(text)
 
 
 def _panel(data, name):
@@ -342,7 +228,6 @@ def social_tags(tmpl, page='', en=False):
 
 def render(data, outdir='site', archive_url=None):
     sizes = site_data.write(data, outdir)
-    write_opc_json(outdir)
     write_optional(outdir, HISTORY_SRC, HISTORY, HISTORY_EMPTY)
     write_optional(outdir, CONFIRM_SRC, CONFIRM, CONFIRM_EMPTY)
     for src, name in DATA_COPY.items():

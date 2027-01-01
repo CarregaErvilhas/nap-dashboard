@@ -16,7 +16,7 @@ mesmo operador:
 - `fill_archive`: o AmpereArchive (archive_stats.py, explore_years.py), que
   guarda o NAP tal como veio.
 - `infer` direto: network_24h.py.
-Quem verifica a qualidade do NAP (opc_anomalies.py, o item 4b do errors.md)
+Quem verifica a qualidade do NAP (o item 4b do errors.md)
 olha para `operator_src`: a falha continua a ser do NAP.
 """
 

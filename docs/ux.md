@@ -77,9 +77,9 @@ Open the card → **Partilhar** (next to Como chegar, at the top). **2 taps.**
 
 Rede has no filters (its row of buttons jumps between sections), so there is no Filtros button there.
 
-### F9. Operator: my anomalies this week
+### F9. Operator: errors in the official data
 
-**Operadores** tab → pick the operator. **2 taps.**
+**Operadores** tab. **1 tap.**
 
 ### F11. Check a charger on the way (Por confirmar)
 

@@ -49,7 +49,7 @@ Under Settings → Variables and Secrets of the Worker:
 
 The key doesn't expire. To rotate it, generate a new one in the App's settings, replace the secret, then delete the old one there. Deleting a key is also how a leaked one is revoked.
 
-GitHub grants the Actions permission per repository, not per workflow. The table limits what this Worker does, not what the App can do: whoever holds the key, or can merge code into the Worker, can start any dispatchable workflow there (including the weekly report and `agents.yml`, which commit through their own credentials), cancel, re-run or disable workflows, and delete runs, artifacts and caches. The App can't push.
+GitHub grants the Actions permission per repository, not per workflow. The table limits what this Worker does, not what the App can do: whoever holds the key, or can merge code into the Worker, can start any dispatchable workflow there (including the weekly report, which commits through its own credentials), cancel, re-run or disable workflows, and delete runs, artifacts and caches. The App can't push.
 
 ## Failures
 

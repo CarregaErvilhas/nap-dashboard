@@ -15,7 +15,6 @@ Analysis of Portugal's EV charging network from official public data sources. Th
 | MOBI.Data OPC tariff | Per-point tariffs (€/kWh, €/min, flat fee) | `data/mobie_tariffs.json` + `data/mobie_stations.json` → `data/mobie_tarifas.csv` |
 | DGEG | Recognised OPC and CEME lists | `data/dgeg_opc.csv`, `data/dgeg_ceme.csv` |
 | OSM/umap (community) | Overpass dump of the "Postos de Carregamento v2.1" map + "Caça aos Postos" umap | `data/umap_cache/`, `data/osm_umap.csv` |
-| PCVE error tracker | Defects reported by the data owners, per operator/asset | `data/pt_pcve_errors.xlsx` (see note below) |
 
 ## Results
 
@@ -26,7 +25,7 @@ Analysis of Portugal's EV charging network from official public data sources. Th
 - **Unconfirmed** (`confirmar.html`): what someone can go and check on site, map first: chargers with open doubts in OpenStreetMap (`fixme`) and possible new chargers from the “Caça aos Postos de Carregamento” map by Alexandre Moleiro, used with his permission. Each card links to the charger’s page on olh'o'posto, for comments and photos; when olh'o'posto has no page for it yet (no `oop`), the card only offers sending the first photo, which creates it.
 - **Network** (`rede.html`): community statistics (KPIs, news, bar charts as tables, history, hubs, facts).
 - **Explore** (`explorar.html`): cross-filters over every socket (operator, municipality, power, plug, region, price, payment, status), with live status, a map, fees and trends over time (from the AmpereArchive).
-- **Operators** (`operadores.html`): for the OPCs. Weekly anomaly report per operator (from `Agents-outputs/anomalias-results.md`), OPC churn and reportable errors.
+- **Operators** (`operadores.html`): for the OPCs. Reportable errors in the official data.
 - **The group** (`grupo.html`): the other sites of the O Carro Elétrico group, each with its mascot, a description and links to the site and to GitHub.
 - **`facts.md`** — interesting facts about the network.
 - **`errors.md`** — errors worth reporting to the data owners (includes community OSM/umap doubts and operator/payment divergences).
@@ -55,8 +54,6 @@ venv/bin/python scripts/nap_static_checks.py # placeholder/missing/impossible vo
 venv/bin/python scripts/concelho_check.py    # validate coordinates vs CAOP concelho
 venv/bin/python scripts/osm_umap.py          # cross-reference NAP with OSM/umap (community)
 venv/bin/python scripts/make_pt_outline.py   # generate assets/pt_outline.json (map)
-venv/bin/python scripts/tracker_sync.py  # PCVE tracker -> OPC registry + labelled errors
-venv/bin/python scripts/tracker_checks.py # tracker + NAP -> errors.md item 13
 venv/bin/python scripts/ohmigo_dataset.py data data/ohmigo_chargers.json  # the network model (read by the site and ohmigo)
 bash scripts/fetch_charger_models.sh       # community catalogue of charger models (public Google Doc URL in the script)
 venv/bin/python scripts/hardware_checks.py # NAP DC voltage vs installed equipment -> errors.md item 14
@@ -65,24 +62,6 @@ python3 scripts/model_parity.py            # the site shows what the model says
 ```
 
 `build_dashboard.py` reads all intermediate CSVs, writes the data to `site/data/*.json` and renders the pages from `assets/site/` into `site/` (via `scripts/site_data.py` and `scripts/build_site.py`). To re-render the pages without the CSVs, from the committed `site/data`: `python3 scripts/build_site.py`. `scripts/validate_site.py` validates the result.
-
-## Automated agents
-
-System prompts live in `Agents/` (one `.md` file each) and the reports they produce in `Agents-outputs/`. See `Agents/AGENTS.md` for details.
-
-To run the anomaly agent (static NAP data → per-OPC report), paste this into a new OpenCode session with cwd at the repo root:
-
-```text
-Follow strictly the system prompt in Agents/anomalias.md and execute it
-on the current data. Write the report to
-Agents-outputs/anomalias-results.md in the exact format defined in the prompt.
-```
-
-After adding or editing an agent, validate the eval:
-
-```bash
-python3 scripts/check_agents.py
-```
 
 ## Main files
 
@@ -98,9 +77,6 @@ python3 scripts/check_agents.py
 | `scripts/hardware_checks.py` | NAP DC voltage vs installed equipment (socket on OSM + model in the community catalogue) -> `errors.md` item 14 |
 | `scripts/concelho_check.py` | Coordinate validation vs CAOP concelho boundaries |
 | `scripts/osm_umap.py` | Community OSM/umap cross-check (operators, payment, doubts) |
-| `scripts/fetch_tracker.sh` | Downloads the PCVE error tracker (no CI credentials; URL kept in a secret) |
-| `scripts/tracker_sync.py` | Tracker xlsx -> authoritative OPC registry + labelled defect set |
-| `scripts/tracker_checks.py` | Tracker + NAP cross-check -> `errors.md` item 13 (OPC identity, removed assets) |
 | `scripts/make_pt_outline.py` | Portugal outline for the SVG map (from CAOP) |
 | `scripts/check_quality.py` | Physical/schema sanity checks |
 | `scripts/build_dashboard.py` | Computes the data and generates `site/` + facts/errors |
@@ -122,9 +98,7 @@ Everything fetched or derived lives in `data/`, which is gitignored without exce
 
 `sites`, `points`, `status`, `pricing` (NAP output), `nap_opc_points` (NAP +tariffs), `nap_opc_registry` (OPC code→entity), `mobie_tarifas`, `dgeg_*`.
 
-From the PCVE error tracker: `opc_registry_authority` (PartyId/PartyCode/name, 99 CPOs), `tracker_errors` (3153 labelled defects) and `tracker_meta` (date+sha256). These are always re-extracted from the source xlsx on each run and **never versioned** — they are third-party data with no reuse licence. If the tracker cannot be fetched, errors.md simply has no tracker item. See `THIRD-PARTY-NOTICES.md`.
-
-The charger-model catalogue (`data/charger_models.txt`, a community Google Doc) follows the same rule: fetched on every run and never versioned. Without it, item 14 falls back to socket voltages from OSM alone.
+The charger-model catalogue (`data/charger_models.txt`, a community Google Doc) is third-party data: fetched on every run and never versioned. Without it, item 14 falls back to socket voltages from OSM alone.
 
 ## Engineering notes / pitfalls
 

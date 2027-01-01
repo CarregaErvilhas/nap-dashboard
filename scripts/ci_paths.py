@@ -15,11 +15,10 @@ Quatro verificações:
      antigo depois de uma refactorização.
   C. **Scripts referenciados existem** — cada `scripts/*.py` / `*.sh` citado num
      workflow está no disco (apanha typos e renomeações a meio).
-  D. **Derivados do tracker fora do git** — `data/tracker_errors.csv`,
-     `data/opc_registry_authority.csv` e `data/tracker_meta.json` são sempre
-     re-extraídos do xlsx de origem e nunca versionados: republicar a lista de
-     erros de outrem não é coisa que este repo possa fazer. O check apanha
-     alguém a reintroduzir o ficheiro no índice ou a exceção no `.gitignore`.
+  D. **Dados de terceiros sem licença fora do git** — o catálogo de modelos de
+     carregadores (`NOT_VERSIONED`) é lido da origem em cada corrida e nunca
+     versionado. O check apanha alguém a reintroduzir o ficheiro no índice ou
+     a exceção no `.gitignore`.
 
 Porquê não correr o pipeline todo no PR: `fetch_data.sh` são ~230 MB e o
 `osm_umap.py` traz um dump Overpass. Bater nos servidores oficiais a cada PR
@@ -42,17 +41,13 @@ DATA_FILES = [
     'archiveStatus_latest.json.gz', 'archive_stats.json', 'explore_history.json',
     'mobie_tarifas.csv', 'mobie_tariffs.json', 'mobie_stations.json',
     'dgeg_opc.html', 'dgeg_ceme.html', 'dgeg_opc.csv', 'dgeg_ceme.csv',
-    'pt_pcve_errors.xlsx',
     # derivados
     'nap_static_sites.csv', 'nap_static_points.csv',
     'nap_static_findings.csv', 'nap_static_findings.md',
     'nap_dynamic_status.csv', 'nap_dynamic_pricing.csv',
     'nap_opc_registry.csv', 'nap_opc_points.csv', 'nap_opc_join_report.txt',
-    'opc_report.json', 'insights-brief.json', 'data-provenance.json',
     'concelho_check.csv', 'concelhos.csv', 'concelho_mismatches.md',
     'osm_umap.csv', 'osm_caca.csv', 'osm_planned.csv', 'osm_operating.csv', 'osm_umap_findings.md',
-    'opc_registry_authority.csv', 'tracker_errors.csv', 'tracker_meta.json',
-    'tracker_findings.md', 'tracker_findings.csv',
     'ohmigo_chargers.json', 'private_sites.json',
     'charger_models.txt', 'hardware_findings.csv', 'hardware_findings.md', 'photos.json',
     'site_history.json', 'energy_sessions.parquet',
@@ -60,25 +55,17 @@ DATA_FILES = [
 ]
 CACHE_DIRS = ['umap_cache', 'caop_cache']
 
-# Ficheiros derivados do tracker. NÃO são versionados: são sempre re-extraídos
-# do xlsx de origem (fetch_tracker.sh -> tracker_sync.py). Versioná-los seria
-# republicar a lista de erros de outrem sem licença, e envelheceria em silêncio.
-TRACKER_DERIVED = {
-    'opc_registry_authority.csv', 'tracker_errors.csv', 'tracker_meta.json',
-}
-# O que nunca vai para o git, e de onde vem em cada corrida: os derivados do
-# tracker (de outrem, sem licença de reutilização) e o catálogo de modelos de
-# carregadores (público, mas lido fresco em cada corrida: uma cópia no git
-# ficava velha sem ninguém dar por isso).
-NOT_VERSIONED = {**{n: 'fetch_tracker.sh + tracker_sync.py' for n in TRACKER_DERIVED},
-                 'charger_models.txt': 'fetch_charger_models.sh'}
+# O que nunca vai para o git, e de onde vem em cada corrida: o catálogo de
+# modelos de carregadores (público, mas lido fresco em cada corrida: uma cópia
+# no git ficava velha sem ninguém dar por isso).
+NOT_VERSIONED = {'charger_models.txt': 'fetch_charger_models.sh'}
 
 # Onde se procuram referências soltas (B). O site/ (gerado) não entra: os
-# seus site/data/*.json (stats, panels, sites, points, outline, opc) são
+# seus site/data/*.json (stats, panels, sites, points, outline) são
 # entregáveis do site, não ficheiros do pipeline, e nenhum nome coincide com
 # DATA_FILES; o validate_site.py é que os verifica. O próprio .gitignore e o ficheiro que
 # declara a lista ficam de fora para não se auto-apontar.
-SCAN_DIRS = ['scripts', '.github', 'references', 'Agents', 'assets']
+SCAN_DIRS = ['scripts', '.github', 'references', 'assets']
 SCAN_FILES = ['AGENTS.md', 'CLAUDE.md', 'README.md', 'README.en.md', 'SKILL.md',
               'THIRD-PARTY-NOTICES.md']
 SKIP_NAMES = {'.gitignore', 'ci_paths.py'}
@@ -132,7 +119,7 @@ for path in tracked_paths():
             fail('B', f'{path}:{lineno}: referência sem prefixo data/ — {line.strip()[:90]}')
 
 # --- C. scripts referenciados pelos workflows existem -----------------------
-for wf in ('refresh.yml', 'agents.yml', 'pr-checks.yml', 'pages.yml', 'hourly.yml',
+for wf in ('refresh.yml', 'pr-checks.yml', 'pages.yml', 'hourly.yml',
            'osm-watch.yml', 'healthz.yml', 'basemap-tiles.yml'):
     p = os.path.join('.github', 'workflows', wf)
     if not os.path.exists(p):

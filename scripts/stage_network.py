@@ -21,7 +21,7 @@ import sys
 import zipfile
 
 DATA = ('stats', 'panels', 'sites', 'points', 'outline', 'history', 'years')
-OPTIONAL_DATA = ('opc', 'confirmar')
+OPTIONAL_DATA = ('confirmar',)
 MAX_DATA = 20_000_000
 
 
