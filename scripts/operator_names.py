@@ -98,15 +98,6 @@ def new_in_sources(data='data', skipped=None):
     return out
 
 
-def not_in_tracker(data='data'):
-    """The table's ids that the PCVE tracker's CPO tab has under neither code.
-    Only our own ids leave this function: the tracker's data is not ours to
-    publish, so this goes to the run's log and not to the issue."""
-    known = {(r.get(k) or '').strip() for r in rows_of(f'{data}/opc_registry_authority.csv')
-             for k in ('party_id', 'party_code')} - {''}
-    return [r['id'] for r in operator_table.ROWS if not known & {r['id'], r['code']}] if known else []
-
-
 def first_word(name):
     w = re.findall(r'\w+', name.lower())
     return w[0] if w and len(w[0]) >= 3 and w[0] not in GENERIC else None
@@ -184,9 +175,6 @@ def main():
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(text)
     n = sum(map(len, found)) + len(new)
-    missing = not_in_tracker()
-    if missing:
-        print('operator_names: not in the tracker under either code: ' + ', '.join(missing))
     print(f'::warning::operator_names: {n} case(s) to review, see {OUT}' if n else 'operator_names OK')
 
 

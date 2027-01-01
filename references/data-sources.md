@@ -38,28 +38,11 @@ Nota: as duas tabelas têm **nomes de coluna diferentes** (OPC: Entidade/ Valida
 
 Licença: termos do sítio da DGEG — uso livre com menção da fonte, sem uso comercial contra o interesse público; a propriedade intelectual pertence à DGEG. Manter a atribuição no rodapé.
 
-## Tracker de erros PCVE — `pt-pcve-errors.xlsx`
-
-A lista de erros dos próprios donos dos dados: defeitos reais por operador e por asset, com o valor que cada dono considera correto, o estado (`TO FIX`/`FIXED`/`DOUBT`) e as datas de pedido e de correção. Duas coisas saem daqui (`scripts/tracker_sync.py`):
-
-- `data/opc_registry_authority.csv` — a aba `CPO` (`PartyId | PartyCode | nome`). A única fonte **atual** de identidade de OPC.
-- `data/tracker_errors.csv` — a `Error List` normalizada, com uma `notes_class` agrupada. O único conjunto rotulado do projeto: um defeito real *e* o valor correto, que é o que torna uma nova regra de anomalia fundamentada em vez de especulativa.
-
-Descarregado por `scripts/fetch_tracker.sh`, que na CI não precisa de credenciais (o ficheiro é partilhado pelo seu dono como "qualquer pessoa com a ligação") e localmente recorre ao `gog`. **Não é versionado nenhum URL nem identificador de ficheiro**: este repo é público, por isso o ponteiro vive no segredo `TRACKER_URL` — ver `.gitignore` e `AGENTS.md`. Nenhum dos ficheiros derivados é versionado; são sempre re-extraídos do xls de origem.
-
-Armadilhas (verificadas):
-
-- É um ficheiro **xlsx (Office) alojado no Google Drive, não uma Google Sheet nativa**. O `TRACKER_URL` usa o endpoint de export do Drive (`…export=download…`), que é o que passa o bloqueio aos runners do GitHub Actions. A API Sheets e o `/spreadsheets/…/export?format=xlsx` rejeitam um ficheiro Office com `400 failedPrecondition: must not be an Office file`.
-- O cabeçalho da `Error List` está na linha 15, os dados começam na linha 16; colunas B..K. A coluna B (`CPO`) é um `VLOOKUP` à aba `CPO`, pelo que depois de uma reescrita a leitura com `data_only` devolve vazios até o Excel/Sheets recalcular.
-- As abas `Error Stats` e `Error details` são tabelas dinâmicas **sem valores em cache** — leem-se como vazias até serem atualizadas no Excel/Sheets.
-- O vocabulário declarado de tipos de erro tem 11 entradas mas só 10 são usadas: `AFIR compliant` não tem uma única linha.
-- Algumas linhas (todas `DOUBT`) não têm `Error type` — a descrição foi escrita em `Notes` ("Check HW amperage"), pelo que qualquer filtro sobre `Error type` as descarta em silêncio.
-
 ## Catálogo de modelos de carregadores (comunidade)
 
 Um Google Doc, "Modelos de Carregadores usados em Portugal", que um membro da comunidade mantém a partir de fichas técnicas e fotografias das chapas: uma secção por variante de modelo, `§.Marca.Modelo_com_traços`, com a potência (`120kW total`) e a tensão e corrente máximas DC (`1000V 200A`; `125/400A` é CHAdeMO/CCS). Os modelos só AC não têm linha de tensão. Não diz que carregador está em que posto: isso vem das tags `manufacturer`/`model` do OSM.
 
-Lê-o o `scripts/hardware_checks.py` (errors.md item 14), descarregado em cada corrida por `scripts/fetch_charger_models.sh` a partir do export público em texto (`…/export?format=txt`; o URL está no próprio script). Como o tracker, é de terceiros e sem licença de reutilização, e nunca é versionado (`data/charger_models.txt`).
+Lê-o o `scripts/hardware_checks.py` (errors.md item 14), descarregado em cada corrida por `scripts/fetch_charger_models.sh` a partir do export público em texto (`…/export?format=txt`; o URL está no próprio script). É de terceiros e sem licença de reutilização, e nunca é versionado (`data/charger_models.txt`).
 
 Armadilhas:
 

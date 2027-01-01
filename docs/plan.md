@@ -10,4 +10,4 @@ Open work only. Remove an item when it is done.
   - `postos-transformacao-distribuicao`: every MV/LV secondary substation with coordinates, kVA and peak use band (`nivel_utilizacao`). Closest thing to the service connection ("ramal") of a hub: the nearest ones to each location.
   A small JSON keyed by code (built in the pipeline, quarterly), read by the popup and by the location detail; the tiles stay as they are. E-REDES's own page uses restricted datasets with a key embedded in the page: don't use them.
 
-- **PR check coverage.** Run `build_dashboard.py` on fixtures. It needs a versioned sample of the NAP CSVs, which raises the same third-party republication question as `data/tracker_errors.csv` (see `THIRD-PARTY-NOTICES.md`), so it waits for a decision.
+- **PR check coverage.** Run `build_dashboard.py` on fixtures. It needs a versioned sample of the NAP CSVs, which raises a third-party republication question (see `THIRD-PARTY-NOTICES.md`), so it waits for a decision.

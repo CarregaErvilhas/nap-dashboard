@@ -19,17 +19,17 @@
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="vizinho.css">
 <script src="boot.js"></script>
-<title>For operators (CPOs): anomalies in the data published on the NAP</title>
+<title>For operators (CPOs): errors in the data published on the NAP</title>
 <meta name="nap-page" content="operadores">
-<meta name="description" content="Weekly report of anomalies in the data each charging operator (CPO) publishes on the National Access Point: impossible power, addresses, voltages and reportable errors.">
+<meta name="description" content="Reportable errors in the official data of the charging network in Portugal (NAP, MOBI.E, DGEG), with examples, for charging operators (CPOs) and the data owners.">
 <link rel="canonical" href="https://postos.ocarroeletrico.com/operators.html">
 <link rel="alternate" hreflang="pt-PT" href="https://postos.ocarroeletrico.com/operadores.html">
 <link rel="alternate" hreflang="en" href="https://postos.ocarroeletrico.com/operators.html">
 <link rel="alternate" hreflang="x-default" href="https://postos.ocarroeletrico.com/operadores.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Postos PT">
-<meta property="og:title" content="For operators (CPOs): anomalies in the data published on the NAP">
-<meta property="og:description" content="Weekly report of anomalies in the data each charging operator (CPO) publishes on the National Access Point: impossible power, addresses, voltages and reportable errors.">
+<meta property="og:title" content="For operators (CPOs): errors in the data published on the NAP">
+<meta property="og:description" content="Reportable errors in the official data of the charging network in Portugal (NAP, MOBI.E, DGEG), with examples, for charging operators (CPOs) and the data owners.">
 <meta property="og:url" content="https://postos.ocarroeletrico.com/operators.html">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="pt_PT">
@@ -39,12 +39,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Map of mainland Portugal with a dot per charging station, next to the title «Postos de carregamento em Portugal» (charging stations in Portugal).">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="For operators (CPOs): anomalies in the data published on the NAP">
-<meta name="twitter:description" content="Weekly report of anomalies in the data each charging operator (CPO) publishes on the National Access Point: impossible power, addresses, voltages and reportable errors.">
+<meta name="twitter:title" content="For operators (CPOs): errors in the data published on the NAP">
+<meta name="twitter:description" content="Reportable errors in the official data of the charging network in Portugal (NAP, MOBI.E, DGEG), with examples, for charging operators (CPOs) and the data owners.">
 <meta name="twitter:image" content="https://postos.ocarroeletrico.com/og.png?v=af59c84c3b">
 <meta name="twitter:image:alt" content="Map of mainland Portugal with a dot per charging station, next to the title «Postos de carregamento em Portugal» (charging stations in Portugal).">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Postos PT", "item": "https://postos.ocarroeletrico.com/en.html"}, {"@type": "ListItem", "position": 2, "name": "For operators (CPOs): anomalies in the data published on the NAP", "item": "https://postos.ocarroeletrico.com/operators.html"}]}, {"@type": "Dataset", "name": "For operators (CPOs): anomalies in the data published on the NAP", "description": "Weekly report of anomalies in the data each charging operator (CPO) publishes on the National Access Point: impossible power, addresses, voltages and reportable errors.", "url": "https://postos.ocarroeletrico.com/operators.html", "inLanguage": ["pt-PT", "en"], "creator": {"@type": "Organization", "name": "O Carro Elétrico", "url": "https://ocarroeletrico.com/"}, "temporalCoverage": "P1W", "spatialCoverage": {"@type": "Place", "name": "Portugal"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Postos PT", "item": "https://postos.ocarroeletrico.com/en.html"}, {"@type": "ListItem", "position": 2, "name": "For operators (CPOs): errors in the data published on the NAP", "item": "https://postos.ocarroeletrico.com/operators.html"}]}, {"@type": "Dataset", "name": "For operators (CPOs): errors in the data published on the NAP", "description": "Reportable errors in the official data of the charging network in Portugal (NAP, MOBI.E, DGEG), with examples, for charging operators (CPOs) and the data owners.", "url": "https://postos.ocarroeletrico.com/operators.html", "inLanguage": ["pt-PT", "en"], "creator": {"@type": "Organization", "name": "O Carro Elétrico", "url": "https://ocarroeletrico.com/"}, "temporalCoverage": "P1W", "spatialCoverage": {"@type": "Place", "name": "Portugal"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main"><span data-lang="pt">Saltar para o conteúdo</span><span data-lang="en">Skip to content</span></a>
@@ -99,29 +99,11 @@
 </nav>
 <main id="main" class="wrap">
   <div class="hero">
-    <h1 data-i18n="opsH1">O que os teus dados dizem no NAP</h1>
-    <p data-i18n="opsLead">Escolhe o operador para ver as anomalias encontradas esta semana nos dados que publica, com a regra de cada uma e o que afeta.</p>
+    <h1 data-i18n="opsH1">Erros nos dados publicados no NAP</h1>
+    <p data-i18n="opsLead">Os erros que encontrámos nos dados oficiais da rede, com exemplos reais, para quem os publica os poder corrigir.</p>
   </div>
   <p class="note" data-lang="pt"><strong>És operador?</strong> Usa esta página e os dados dela sem custos nem licença para corrigires o que a tua rede publica no NAP. Fora dos casos gratuitos das <a href="condicoes.html?lang=en">condições de utilização</a>, o uso comercial precisa de licença, e o uso intensivo também, mesmo sem fins comerciais (<a href="https://ocarroeletrico.com/licenciamento/" target="_blank" rel="noopener">licenciamento</a>).</p>
   <p class="note" data-lang="en"><strong>Are you an operator?</strong> Use this page and its data at no cost and without a licence to fix what your network publishes on the NAP. Outside the free cases in the <a href="condicoes.html?lang=en">terms of service</a>, commercial use needs a licence, and so does heavy use, even if non-commercial (<a href="https://ocarroeletrico.com/en/licensing/" target="_blank" rel="noopener">licensing</a>).</p>
-  <section class="block" id="destaques" hidden aria-labelledby="hIns"><h2 id="hIns" data-i18n="hIns">Destaques da semana</h2>
-    <p class="note" id="insNote"></p>
-    <div id="insView" class="mt12"></div>
-  </section>
-  <section class="block" id="escolher" aria-labelledby="hPick"><h2 id="hPick" data-i18n="hPick">Anomalias por operador</h2>
-    <p class="note" id="repNote" data-i18n="loading">A carregar…</p>
-    <div class="card mt12 op-bar">
-      <label class="field" for="opSel"><span data-i18n="pickLabel">Operador (código e nome)</span>
-        <select id="opSel"><option value="" data-i18n="pickAll">Todos: ver a tabela resumo</option></select></label>
-      <label class="field" for="srcSel"><span data-i18n="srcLabel">Fonte</span>
-        <select id="srcSel"><option value="" data-i18n="srcAll">Todas as fontes</option></select></label>
-    </div>
-    <div id="opView" class="mt16" tabindex="-1"></div>
-  </section>
-  <section class="block" id="mudancas" hidden aria-labelledby="hChurn"><h2 id="hChurn" data-i18n="hChurn">Entradas, saídas e mudanças de operadores</h2>
-    <p class="note" id="churnNote"></p>
-    <div id="churnView" class="mt12"></div>
-  </section>
   <section class="block panel" id="erros" data-panel="errs" aria-labelledby="hErrs"><h2 id="hErrs" data-i18n="hErrs">Erros reportáveis nos dados oficiais</h2>
     <p class="muted" data-i18n="errsNote">Problemas de toda a rede, para quem gere os dados (NAP, MOBI.E, DGEG). A lista completa por tomada está no errors.md.</p>
     <ol lang="pt-PT" data-lang="pt">
@@ -159,7 +141,7 @@
 </li>
 <li>
   <div class="head">8. Tensões placeholder, em falta ou impossíveis e falso trifásico (NAP estático)</div>
-  <div class="meta">45 tomadas DC declaram 750 V ou 600 V, valores de reserva da era CHAdeMO; 22 tomadas declaradas <code>mode3AC3p</code> têm tensão monofásica e menos de 11 kW, quando um trifásico real tem pelo menos 12 kW. Os próprios operadores já assinalaram ambas as classes como erro no tracker PCVE (171 e 199 linhas). Mais 62 tomadas DC sem tensão declarada e 3 acima de 1500 V, o limite da baixa tensão em DC. Lista por tomada em errors.md, secções 8a a 8d.</div>
+  <div class="meta">45 tomadas DC declaram 750 V ou 600 V, valores de reserva da era CHAdeMO; 22 tomadas declaradas <code>mode3AC3p</code> têm tensão monofásica e menos de 11 kW, quando um trifásico real tem pelo menos 12 kW. Mais 62 tomadas DC sem tensão declarada e 3 acima de 1500 V, o limite da baixa tensão em DC. Lista por tomada em errors.md, secções 8a a 8d.</div>
 </li>
 <li>
   <div class="head">9. Preços anómalos</div>
@@ -212,7 +194,7 @@
 </li>
 <li>
   <div class="head">8. Placeholder, missing or impossible voltages and fake three-phase (static NAP)</div>
-  <div class="meta">45 DC sockets declare 750 V or 600 V, CHAdeMO-era placeholder values; 22 sockets declared <code>mode3AC3p</code> have single-phase voltage and under 11 kW, while real three-phase is at least 12 kW. Operators themselves have already flagged both classes as errors in the PCVE tracker (171 and 199 rows). Plus 62 DC sockets with no declared voltage and 3 above 1500 V, the limit of low voltage in DC. Per-socket list in errors.md, sections 8a to 8d.</div>
+  <div class="meta">45 DC sockets declare 750 V or 600 V, CHAdeMO-era placeholder values; 22 sockets declared <code>mode3AC3p</code> have single-phase voltage and under 11 kW, while real three-phase is at least 12 kW. Plus 62 DC sockets with no declared voltage and 3 above 1500 V, the limit of low voltage in DC. Per-socket list in errors.md, sections 8a to 8d.</div>
 </li>
 <li>
   <div class="head">9. Anomalous prices</div>

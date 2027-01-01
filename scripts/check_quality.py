@@ -10,7 +10,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xml_safe import safe_parse_xml  # noqa: E402
-from opc_anomalies import expected_power as _ohm_expected  # noqa: E402
+from ohm import expected_power as _ohm_expected  # noqa: E402
 
 XS = 'http://www.w3.org/2001/XMLSchema'
 

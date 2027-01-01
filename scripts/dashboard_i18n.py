@@ -1,6 +1,6 @@
 """PT->EN translation for the dashboard's pre-rendered HTML blobs.
 
-Single source of truth for the English version of facts/errors/anomalias/hubs/
+Single source of truth for the English version of facts/errors/hubs/
 churn/news panels. Used by `build_dashboard.py`.
 
 Approach: the PT blobs are generated exactly as before; this module maps every
@@ -138,8 +138,8 @@ MAP = [
      '8. Placeholder, missing or impossible voltages and fake three-phase (static NAP)'),
     (' tomadas DC declaram 750 V ou 600 V, valores de reserva da era CHAdeMO; ',
      ' DC sockets declare 750 V or 600 V, CHAdeMO-era placeholder values; '),
-    (' tomadas declaradas <code>mode3AC3p</code> têm tensão monofásica e menos de 11 kW, quando um trifásico real tem pelo menos 12 kW. Os próprios operadores já assinalaram ambas as classes como erro no tracker PCVE (171 e 199 linhas). Mais ',
-     ' sockets declared <code>mode3AC3p</code> have single-phase voltage and under 11 kW, while real three-phase is at least 12 kW. Operators themselves have already flagged both classes as errors in the PCVE tracker (171 and 199 rows). Plus '),
+    (' tomadas declaradas <code>mode3AC3p</code> têm tensão monofásica e menos de 11 kW, quando um trifásico real tem pelo menos 12 kW. Mais ',
+     ' sockets declared <code>mode3AC3p</code> have single-phase voltage and under 11 kW, while real three-phase is at least 12 kW. Plus '),
     (' tomadas DC sem tensão declarada e ', ' DC sockets with no declared voltage and '),
     (' acima de 1500 V, o limite da baixa tensão em DC. Lista por tomada em errors.md, secções 8a a 8d.',
      ' above 1500 V, the limit of low voltage in DC. Per-socket list in errors.md, sections 8a to 8d.'),

@@ -2,38 +2,20 @@
 <html lang="pt-PT">
 <head>
 <!--CHROME:head-->
-<title>Para operadores (OPC): anomalias nos dados publicados no NAP</title>
+<title>Para operadores (OPC): erros nos dados publicados no NAP</title>
 <meta name="nap-page" content="operadores">
-<meta name="description" content="Relatório semanal de anomalias nos dados que cada operador de postos de carregamento (OPC) publica no Ponto de Acesso Nacional: potências impossíveis, moradas, tensões e erros reportáveis.">
+<meta name="description" content="Erros reportáveis nos dados oficiais da rede de carregamento em Portugal (NAP, MOBI.E, DGEG), com exemplos, para os operadores (OPC) e para quem gere os dados.">
 <link rel="canonical" href="https://postos.ocarroeletrico.com/operadores.html">
 </head>
 <body>
 <!--CHROME:header-->
 <main id="main" class="wrap">
   <div class="hero">
-    <h1 data-i18n="opsH1">O que os teus dados dizem no NAP</h1>
-    <p data-i18n="opsLead">Escolhe o operador para ver as anomalias encontradas esta semana nos dados que publica, com a regra de cada uma e o que afeta.</p>
+    <h1 data-i18n="opsH1">Erros nos dados publicados no NAP</h1>
+    <p data-i18n="opsLead">Os erros que encontrámos nos dados oficiais da rede, com exemplos reais, para quem os publica os poder corrigir.</p>
   </div>
   <p class="note" data-lang="pt"><strong>És operador?</strong> Usa esta página e os dados dela sem custos nem licença para corrigires o que a tua rede publica no NAP. Fora dos casos gratuitos das <a href="condicoes.html">condições de utilização</a>, o uso comercial precisa de licença, e o uso intensivo também, mesmo sem fins comerciais (<a href="https://ocarroeletrico.com/licenciamento/" target="_blank" rel="noopener">licenciamento</a>).</p>
   <p class="note" data-lang="en"><strong>Are you an operator?</strong> Use this page and its data at no cost and without a licence to fix what your network publishes on the NAP. Outside the free cases in the <a href="condicoes.html">terms of service</a>, commercial use needs a licence, and so does heavy use, even if non-commercial (<a href="https://ocarroeletrico.com/en/licensing/" target="_blank" rel="noopener">licensing</a>).</p>
-  <section class="block" id="destaques" hidden aria-labelledby="hIns"><h2 id="hIns" data-i18n="hIns">Destaques da semana</h2>
-    <p class="note" id="insNote"></p>
-    <div id="insView" class="mt12"></div>
-  </section>
-  <section class="block" id="escolher" aria-labelledby="hPick"><h2 id="hPick" data-i18n="hPick">Anomalias por operador</h2>
-    <p class="note" id="repNote" data-i18n="loading">A carregar…</p>
-    <div class="card mt12 op-bar">
-      <label class="field" for="opSel"><span data-i18n="pickLabel">Operador (código e nome)</span>
-        <select id="opSel"><option value="" data-i18n="pickAll">Todos: ver a tabela resumo</option></select></label>
-      <label class="field" for="srcSel"><span data-i18n="srcLabel">Fonte</span>
-        <select id="srcSel"><option value="" data-i18n="srcAll">Todas as fontes</option></select></label>
-    </div>
-    <div id="opView" class="mt16" tabindex="-1"></div>
-  </section>
-  <section class="block" id="mudancas" hidden aria-labelledby="hChurn"><h2 id="hChurn" data-i18n="hChurn">Entradas, saídas e mudanças de operadores</h2>
-    <p class="note" id="churnNote"></p>
-    <div id="churnView" class="mt12"></div>
-  </section>
   <section class="block panel" id="erros" data-panel="errs" aria-labelledby="hErrs"><h2 id="hErrs" data-i18n="hErrs">Erros reportáveis nos dados oficiais</h2>
     <p class="muted" data-i18n="errsNote">Problemas de toda a rede, para quem gere os dados (NAP, MOBI.E, DGEG). A lista completa por tomada está no errors.md.</p>
     <!--PANEL:errs-->

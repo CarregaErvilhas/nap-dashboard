@@ -15,7 +15,6 @@ Análise de dados da rede de carregamento de veículos elétricos em Portugal, a
 | MOBI.Data tarifário OPC | Tarifas por ponto (€/kWh, €/min, taxa fixa) | `data/mobie_tariffs.json` + `data/mobie_stations.json` → `data/mobie_tarifas.csv` |
 | DGEG | Listas de OPC e CEME reconhecidos | `data/dgeg_opc.csv`, `data/dgeg_ceme.csv` |
 | OSM/umap (comunidade) | Dump Overpass do mapa "Postos de Carregamento v2.1" + umap "Caça aos Postos" | `data/umap_cache/`, `data/osm_umap.csv` |
-| Tracker de erros PCVE | Erros reportados pelos donos dos dados, por operador/asset | `data/pt_pcve_errors.xlsx` (ver nota abaixo) |
 
 ## Resultados
 
@@ -26,7 +25,7 @@ Análise de dados da rede de carregamento de veículos elétricos em Portugal, a
 - **Por confirmar** (`confirmar.html`): o que alguém pode ir ver no local, mapa primeiro: postos com dúvidas no OpenStreetMap (`fixme`) e possíveis postos novos do mapa «Caça aos Postos de Carregamento» de Alexandre Moleiro, com autorização dele. Cada cartão liga à página do posto no olh'o'posto, para comentários e fotos; quando o olh'o'posto ainda não tem página para ele (`oop` em falta), o cartão oferece só o envio da primeira foto, que a cria.
 - **Rede** (`rede.html`): estatísticas da comunidade (KPIs, novidades, gráficos de barras como tabelas, histórico, hubs, factos).
 - **Explorar** (`explorar.html`): filtros cruzados sobre todas as tomadas (operador, concelho, potência, ficha, região, preço, pagamento, estado), com estado ao vivo, mapa, taxas e evolução no tempo (do AmpereArchive).
-- **Operadores** (`operadores.html`): para os OPC. Relatório semanal de anomalias por operador (de `Agents-outputs/anomalias-results.md`), entradas e saídas de OPC e erros a reportar.
+- **Operadores** (`operadores.html`): para os OPC. Erros a reportar nos dados oficiais.
 - **O grupo** (`grupo.html`): os outros sites do grupo O Carro Elétrico, cada um com a sua mascote, a descrição e as ligações para o site e para o GitHub.
 - **`facts.md`** — factos interessantes da rede.
 - **`errors.md`** — erros a reportar aos donos dos dados (inclui dúvidas da comunidade OSM/umap e divergências de operador/pagamento).
@@ -55,8 +54,6 @@ venv/bin/python scripts/nap_static_checks.py # tensões placeholder/em falta/imp
 venv/bin/python scripts/concelho_check.py    # valida coordenadas vs concelho CAOP
 venv/bin/python scripts/osm_umap.py          # cruza NAP com OSM/umap (comunidade)
 venv/bin/python scripts/make_pt_outline.py   # gera assets/pt_outline.json (mapa)
-venv/bin/python scripts/tracker_sync.py  # tracker PCVE -> registo OPC + erros rotulados
-venv/bin/python scripts/tracker_checks.py # tracker + NAP -> errors.md item 13
 venv/bin/python scripts/ohmigo_dataset.py data data/ohmigo_chargers.json  # o modelo da rede (leem-no o site e o ohmigo)
 bash scripts/fetch_charger_models.sh       # catálogo de modelos de carregadores (Google Doc público do Alexandre Moleiro)
 venv/bin/python scripts/hardware_checks.py # tensão DC do NAP vs equipamento instalado -> errors.md item 14
@@ -65,24 +62,6 @@ python3 scripts/model_parity.py            # o site mostra o que o modelo diz
 ```
 
 O `build_dashboard.py` lê todos os CSVs intermédios, grava os dados em `site/data/*.json` e renderiza as páginas de `assets/site/` para `site/` (via `scripts/site_data.py` e `scripts/build_site.py`). Para voltar a renderizar as páginas sem os CSVs, a partir do `site/data` commitado: `python3 scripts/build_site.py`. `scripts/validate_site.py` valida o resultado.
-
-## Agentes automáticos
-
-Os system prompts vivem em `Agents/` (um por ficheiro `.md`) e os relatórios que produzem em `Agents-outputs/`. Detalhe em `Agents/AGENTS.md`.
-
-Para correr o agente de anomalias (dados estáticos NAP → relatório por OPC), colar isto numa nova sessão do OpenCode com cwd na raiz do repo:
-
-```text
-Segue estritamente o system prompt em Agents/anomalias.md e executa-o
-sobre os dados atuais. Escreve o relatório em
-Agents-outputs/anomalias-results.md no formato exato definido no prompt.
-```
-
-Após adicionar ou editar um agente, validar o eval:
-
-```bash
-python3 scripts/check_agents.py
-```
 
 ## Ficheiros principais
 
@@ -98,9 +77,6 @@ python3 scripts/check_agents.py
 | `scripts/hardware_checks.py` | Tensão DC do NAP vs equipamento instalado (tomada no OSM + modelo no catálogo da comunidade) -> `errors.md` item 14 |
 | `scripts/concelho_check.py` | Verificação de coordenadas vs limites de concelho (CAOP) |
 | `scripts/osm_umap.py` | Cross-check com OSM/umap da comunidade (operadores, pagamento, dúvidas) |
-| `scripts/fetch_tracker.sh` | Descarrega o tracker de erros PCVE (sem credenciais na CI; URL em segredo) |
-| `scripts/tracker_sync.py` | Tracker xlsx -> registo OPC autoritativo + conjunto de erros rotulado |
-| `scripts/tracker_checks.py` | Cruza tracker + NAP -> `errors.md` item 13 (identidade de OPC, assets removidos) |
 | `scripts/make_pt_outline.py` | Contorno de Portugal para o mapa SVG (a partir do CAOP) |
 | `scripts/check_quality.py` | Validações de sanidade física e de schema |
 | `scripts/build_dashboard.py` | Calcula os dados e gera `site/` + factos/erros |
@@ -122,9 +98,7 @@ Tudo o que é descarregado ou derivado vive em `data/`, que é gitignored sem ex
 
 `sites`, `points`, `status`, `pricing` (saída NAP), `nap_opc_points` (NAP +tarifas), `nap_opc_registry` (código OPC→entidade), `mobie_tarifas`, `dgeg_*`.
 
-Do tracker de erros PCVE: `opc_registry_authority` (PartyId/PartyCode/nome, 99 CPO), `tracker_errors` (3153 defeitos rotulados) e `tracker_meta` (data+sha256). São sempre re-extraídos do xlsx de origem em cada corrida e **nunca versionados** — são dados de terceiros, sem licença de reutilização. Se não for possível obter o tracker, o item 13 de `errors.md` simplesmente não é escrito. Ver `THIRD-PARTY-NOTICES.md`.
-
-O catálogo de modelos de carregadores (`data/charger_models.txt`, um Google Doc da comunidade) segue a mesma regra: descarregado em cada corrida, nunca versionado. Sem ele, o item 14 sai só com a tensão das tomadas no OSM.
+O catálogo de modelos de carregadores (`data/charger_models.txt`, um Google Doc da comunidade) é de terceiros: descarregado em cada corrida, nunca versionado. Sem ele, o item 14 sai só com a tensão das tomadas no OSM.
 
 ## Notas de engenharia / armadilhas
 

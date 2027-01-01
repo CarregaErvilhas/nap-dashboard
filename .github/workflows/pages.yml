@@ -25,7 +25,6 @@ on:
       - "facts.md"
       - "errors.md"
       - "novidades.md"
-      - "Agents-outputs/insights-results.json"
       - ".github/workflows/pages.yml"
 
 permissions:

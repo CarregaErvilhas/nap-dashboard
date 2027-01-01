@@ -1,4 +1,4 @@
-"""Third-party text (NAP, OSM, umap, the operator tracker) in the public
+"""Third-party text (NAP, OSM, umap) in the public
 Markdown reports: escaped where it lands, so a name like `[x](https://...)`
 or a stray `|` stays text and never becomes a link, markup or a new column.
 network_news.py has its own copy of the same rules for the news page."""

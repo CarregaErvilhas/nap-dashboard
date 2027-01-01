@@ -8,20 +8,14 @@ __pycache__/
 # Everything fetched from a source or derived by the pipeline lives in data/.
 # The repo root keeps only code, docs and the deliverables (site/, which is
 # tracked, facts.md, errors.md, novidades.md,
-# network-census.json, assets/, scripts/, Agents/, Agents-outputs/).
+# network-census.json, assets/, scripts/).
 # `data/*` below is anchored to the root: site/data/ stays tracked.
 #
-# Populate it with:  bash scripts/fetch_tracker.sh && bash scripts/fetch_data.sh
+# Populate it with:  bash scripts/fetch_data.sh
 #                    venv/bin/python scripts/nap_etl.py \
 #                        data/evChargingInfra_latest.xml data/evActualStatus_latest.xml data
 data/*
 !data/.gitkeep
-
-# The tracker's derived files (opc_registry_authority.csv, tracker_errors.csv,
-# tracker_meta.json) are NOT versioned either: they are always re-extracted from
-# the source xlsx by scripts/tracker_sync.py. A versioned copy of somebody
-# else's error list is third-party data this repo has no licence to republish,
-# and it would also go stale silently.
 
 # Stray exploratory OSM analyses (one-off debris, see scripts/osm_umap.py)
 caca_analysis.csv

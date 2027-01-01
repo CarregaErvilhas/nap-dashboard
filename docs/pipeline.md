@@ -21,11 +21,10 @@ The order `refresh.yml` runs (if this list and the workflow disagree, the workfl
 2. `network_news.py` (weekly report)
 3. `check_quality.py`, `summary.py`, `mobie_join.py`, `dgeg_lists.py`, `dgeg_crossref.py`
 4. `nap_static_checks.py`, `concelho_check.py`, `osm_umap.py`, `osm_planned.py`
-5. `fetch_tracker.sh`, `tracker_sync.py`, `tracker_checks.py` (weekly report)
-6. `archive_history.py`, `explore_history.py`, `explore_years.py` (optional)
-7. `fetch_charger_models.sh`, `charger_photos.py`, `osm_places.py`, `motorway_stops.py`
-8. `ohmigo_dataset.py` (the network model + `station_areas.py`), `hardware_checks.py`, `opc_anomalies.py` (`--write-reports` on weekly report, plus `insights_brief.py`), `build_dashboard.py` (renders `site/` via `build_site.py`)
-9. `pipeline_guard.py`, `model_parity.py`, `validate_site.py`, `operator_names.py` (warns, never blocks)
+5. `archive_history.py`, `explore_history.py`, `explore_years.py` (optional)
+6. `fetch_charger_models.sh`, `charger_photos.py`, `osm_places.py`, `motorway_stops.py`
+7. `ohmigo_dataset.py` (the network model + `station_areas.py`), `hardware_checks.py`, `build_dashboard.py` (renders `site/` via `build_site.py`)
+8. `pipeline_guard.py`, `model_parity.py`, `validate_site.py`, `operator_names.py` (warns, never blocks)
 
 In deploy/hourly workflows: `stage_network.py`, `share_pages.py`, `pick_artifact.sh` (`pages.yml`), `network_24h.py` and `site_history.py` (`hourly.yml`), `archive_stats.py`, `explore_history.py`, `explore_years.py`. `make_pt_outline.py` runs by hand, only when `assets/pt_outline.json` is missing.
 
@@ -33,7 +32,7 @@ In deploy/hourly workflows: `stage_network.py`, `share_pages.py`, `pick_artifact
 
 ## What `build_dashboard.py` writes
 
-`scripts/build_dashboard.py` reads the network model for everything it shows per socket and per site in "Procurar" (see [network-model.md](network-model.md)), and the intermediate CSVs + `data/osm_umap.csv`/`data/osm_caca.csv`/`assets/pt_outline.json`, computes the `data` dict and writes `facts.md`, `errors.md` and the site: it calls `build_site.render(clean(data), 'site', AMPERE_ARCHIVE_URL)`, which splits the payload into `site/data/{stats,panels,sites,points,outline,opc}.json` (`scripts/site_data.py`, lossless) and renders the pages from `assets/site/`. It appends `data/nap_static_findings.md` (written by `scripts/nap_static_checks.py`), `data/concelho_mismatches.md` (written by `concelho_check.py`), `data/osm_umap_findings.md` (written by `scripts/osm_umap.py`), `data/tracker_findings.md` (written by `scripts/tracker_checks.py`) and `data/hardware_findings.md` (written by `scripts/hardware_checks.py`) to `errors.md` when present.
+`scripts/build_dashboard.py` reads the network model for everything it shows per socket and per site in "Procurar" (see [network-model.md](network-model.md)), and the intermediate CSVs + `data/osm_umap.csv`/`data/osm_caca.csv`/`assets/pt_outline.json`, computes the `data` dict and writes `facts.md`, `errors.md` and the site: it calls `build_site.render(clean(data), 'site', AMPERE_ARCHIVE_URL)`, which splits the payload into `site/data/{stats,panels,sites,points,outline}.json` (`scripts/site_data.py`, lossless) and renders the pages from `assets/site/`. It appends `data/nap_static_findings.md` (written by `scripts/nap_static_checks.py`), `data/concelho_mismatches.md` (written by `concelho_check.py`), `data/osm_umap_findings.md` (written by `scripts/osm_umap.py`) and `data/hardware_findings.md` (written by `scripts/hardware_checks.py`) to `errors.md` when present.
 
 `python3 scripts/build_site.py` re-renders the pages from the committed `site/data` without the CSVs (use it to ship a front-end change between weekly refreshes).
 
@@ -45,11 +44,11 @@ In deploy/hourly workflows: `stage_network.py`, `share_pages.py`, `pick_artifact
 
 **Operator names.** Every source names the operators (OPC) its own way, so there is one table, `assets/site/operators.js`: a row per NAP `operatorId` with its 3-letter code (the site ids' prefix, the same as MOBI.E's `partyId`), the name the site shows, every other name in use, the company as DGEG lists it and, for companies people look for as one (REMO / Mota-Engil), the group. The pages run that file, the pipeline reads the same rows with `scripts/operator_table.py`, and `ohmigo_dataset.py` publishes them in the model (`operators`, [network-model.md](network-model.md#operators)). Procurar's filter joins groups; Rede, Explorar, Histórico and the last 24 h keep each operator apart, under one name. Never group or compare raw operator names: use `operator_table.label()`/`key()` or `NAP_OPS.name()`.
 
-`scripts/operator_names.py` checks the table against what the run read: a NAP `operatorId` or name, a MOBI.E `partyId` or an OSM `operator` (on 3 or more NAP sites) it does not know, a company that left DGEG's list, plus what Procurar's filter would split (one NAP code under two entries), leave empty (an entry with only sites that are not in the NAP) or miss (NAP sites with no operator). It never blocks a publish: `refresh.yml` keeps one issue open while there are cases, comments when the list changes and closes it when it is empty. To settle a case, add the name to the operator's `also`, or a new row; when it is no operator, or really another one, add it to `REVIEWED`, `REVIEWED_SPLIT` or `REVIEWED_OSM` in the script, with the reason. `osm_op` in `sites.json` shows what OSM calls the sites of each code. Operators the PCVE tracker has under neither code go to the run's log only, by our id: its names never enter the table or the issue.
+`scripts/operator_names.py` checks the table against what the run read: a NAP `operatorId` or name, a MOBI.E `partyId` or an OSM `operator` (on 3 or more NAP sites) it does not know, a company that left DGEG's list, plus what Procurar's filter would split (one NAP code under two entries), leave empty (an entry with only sites that are not in the NAP) or miss (NAP sites with no operator). It never blocks a publish: `refresh.yml` keeps one issue open while there are cases, comments when the list changes and closes it when it is empty. To settle a case, add the name to the operator's `also`, or a new row; when it is no operator, or really another one, add it to `REVIEWED`, `REVIEWED_SPLIT` or `REVIEWED_OSM` in the script, with the reason. `osm_op` in `sites.json` shows what OSM calls the sites of each code.
 
 ## NAP-only rules (`nap_static_checks.py`)
 
-`scripts/nap_static_checks.py` runs the rules on the static NAP alone. Two were mined from the tracker's classes: 750/600 V on a DC connector (legacy placeholder; tracker class 750 → 500 V) and `mode3AC3p` with single-phase voltage and < 11 kW (tracker class `mode3AC3p` → `mode2AC1p`). Two need no adjudication: a DC connector with no voltage, and a voltage above 1500 V, where low voltage ends for DC. They live outside `tracker_checks.py` so they still run when the tracker fetch fails. Writes `data/nap_static_findings.csv` + `.md` (errors.md item 8, subsections 8a–8d, one fixed letter per rule); `build_dashboard.py` imports `findings()` for the item-8 counts.
+`scripts/nap_static_checks.py` runs the rules on the static NAP alone. Four rules: 750/600 V on a DC connector (legacy placeholder), `mode3AC3p` with single-phase voltage and < 11 kW, a DC connector with no voltage, and a voltage above 1500 V, where low voltage ends for DC. Writes `data/nap_static_findings.csv` + `.md` (errors.md item 8, subsections 8a–8d, one fixed letter per rule); `build_dashboard.py` imports `findings()` for the item-8 counts.
 
 ## Declared voltage vs installed equipment (`hardware_checks.py`)
 
@@ -94,24 +93,6 @@ Both sources are free text. `tasks` and `lead` are what we understood, as codes 
 
 `scripts/make_pt_outline.py` builds `assets/pt_outline.json` (decimated PT outline for the site map **plus per-district/island labels** — `{outline: {region: [rings]}, districts: {region: {name: [lon, lat]}}}`) from the CAOP concelho polygons in `data/caop_cache/`. Mainland labels use the CAOP `Distrito` attribute (18), Madeira/Açores fall back to island name (`Ilha`/`ILHA`, 2+9). Run it once when the outline asset is missing; the JSON is committed.
 
-## PCVE tracker cross-check
-
-`scripts/tracker_sync.py` + `scripts/tracker_checks.py` cross-check the NAP snapshot against the **PCVE error tracker** (`pt-pcve-errors.xlsx`), the data owners' own error list per operator/asset. Refresh cycle:
-
-```bash
-bash scripts/fetch_tracker.sh                # TRACKER_URL, or gog, or skip
-venv/bin/python scripts/tracker_sync.py     # xlsx -> data/tracker_*.csv (derivados, fora do git)
-venv/bin/python scripts/tracker_checks.py   # CSVs + NAP -> findings
-```
-
-- `fetch_tracker.sh` has two strategies, neither of which may fail the pipeline: `TRACKER_URL` (anonymous download — **what CI uses**, since the file's owner shares it as "anyone with the link", so no credentials are needed), then `gog` (authenticated Drive download, for when link sharing is off — local only). Nothing is versioned: if both fail, `tracker_sync.py` skips and `tracker_checks.py` warns, so errors.md simply has **no** tracker item for that run. `nap-dashboard` is a **public** repo, so keep that URL in the `TRACKER_URL` repo secret, never as a literal in the workflow — otherwise the repo publishes a permanent pointer to the data owners' file. Set the secret to the shareable download URL of the xlsx.
-- **Google blocks other endpoints from the runners.** The tracker is an **xlsx (Office file) hosted on Google Drive**, not a native Google Sheet, and `TRACKER_URL` is Drive's export download endpoint (`…export=download…`): that is what gets past the block on GitHub-hosted runners. The Sheets API and `/spreadsheets/…/export?format=xlsx` reject an Office file with `400 failedPrecondition: must not be an Office file`. `fetch_tracker.sh` reports the HTTP status when a fetch fails (`HTTP 403`/`429` = blocked or rate-limited, `200` + non-ZIP = Drive interstitial). Do not work around a failure by committing a copy of the tracker.
-- `data/tracker_meta.json` carries `synced_at` + the xlsx `sha256` on every run, so errors.md item 13 always states which version of the tracker it came from.
-- Deciding which `TO FIX` rows are now fixed in the NAP is **not done here**: it lives in a private cross-check repository (which uses this repo's `scripts/nap_etl.py` at a pinned commit). It covers Voltage, Amperage, Power, Charge mode, Plug type, Location (≤10 m FIXED / ≤30 m POSSIBLE), Payment info and Register, and its verdicts are only *candidates* for the owners to flip to `FIXED`. The old `tracker_fixed.py` was removed to avoid two copies of the same cross-check. **Never republish its output (or any per-row tracker data) in this public repo**: the tracker has no reuse licence.
-- Products: `data/opc_registry_authority.csv` (the only *current* OPC identity table — `PartyId | PartyCode | name`) and `data/tracker_errors.csv` (the project's only labelled/ground-truth set: real defects with the value the owner considers correct, plus `notes_class`).
-- `tracker_checks.py` writes `data/tracker_findings.md`/`.csv` (errors.md item 13). Rules: OPC sem PartyId resolúvel, PartyCode em vez de PartyId (e.g. BBGE, CIRC, CONT), nomes fragmentados, assets declarados removidos ainda publicados; the counts are in the generated file. The NAP-only rules mined from the tracker (placeholder DC voltages; `mode3AC3p` without three-phase power) are in `scripts/nap_static_checks.py`, errors.md item 8. The rules are mined from the tracker's own classes (750→500 V, `mode3AC3p`→`mode2AC1p`), which is what makes them non-speculative.
-- Known limits: OPC identity resolves by `operator_name`, so an operator that renames itself drops out until the tracker catches up; `min_fee = 0` is common in the pricing rows, so zero is **not** a pricing anomaly.
-
 ## Build and preview
 
 ```bash
@@ -124,10 +105,8 @@ After editing `assets/site/*` or `scripts/build_dashboard.py`/`build_site.py`, *
 
 ## Deliverables
 
-- `site/` — the static site (preview: `python3 -m http.server --directory site`), including `site/data/{stats,panels,sites,points,outline,opc,history,years,changes}.json`
+- `site/` — the static site (preview: `python3 -m http.server --directory site`), including `site/data/{stats,panels,sites,points,outline,history,years,changes}.json`
 - `facts.md` — interesting facts
 - `novidades.md` — weekly network news (new/removed sites, OPC moves, power records; panel on "Rede", EN via `dashboard_i18n.MAP`) with `network-census.json` (committed state for next week's diff)
-- `errors.md` — reportable data errors, numbered, for the data owners; the last item is the tracker cross-check, appended from `data/tracker_findings.md` when the tracker was fetched (don't hard-code the total, it changes)
-- `Agents-outputs/anomalias-results.md` — resumo determinístico das anomalias por OPC (`scripts/opc_anomalies.py --write-reports`), com evidência completa em `Agents-outputs/anomalias-evidence.csv` e `Agents-outputs/anomalias-details.md`
-- `Agents-outputs/insights-results.md` — destaques editoriais semanais gerados pelo agente `Agents/insights.md` a partir de `data/insights-brief.json` e validados por `scripts/validate_insights.py`
+- `errors.md` — reportable data errors, numbered, for the data owners (don't hard-code the total, it changes; the numbers are fixed, and 13 is not in use)
 - `chargers.json` on R2 (`https://proximacentauri.ocarroeletrico.com`, with `changes.json` and `data/sites/*.json.gz`; the only public copy) — the ohmigo dataset (see [network-model.md](network-model.md)). `pages.yml` serves `site/` as the web root plus `/posto-*.html` and `/local-*.html` share pages, a `/dashboard.html` redirect to `/`, `robots.txt`, `sitemap.xml` and `/.well-known/security.txt` (RFC 9116; `Expires` 180 days from each deploy).

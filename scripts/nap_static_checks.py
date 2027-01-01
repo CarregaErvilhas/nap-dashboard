@@ -8,19 +8,13 @@ Outputs:  data/nap_static_findings.csv one row per finding (machine)
           data/nap_static_findings.md  fragment appended to errors.md by
                                        build_dashboard.py (items 8a/8b)
 
-These rules used to live in tracker_checks.py, which returns early when the
-PCVE tracker could not be fetched, so they vanished from errors.md on every run
-where Google blocked the download. They only read the NAP. The first two come
-from the tracker: both classes were already adjudicated by real operators,
-which is what makes them findings and not guesses. The other two need no
-adjudication: a value that is missing, or one no charger can have.
+They only read the NAP.
 
   tensao_placeholder  750 V / 600 V on a DC connector: legacy CHAdeMO-era
-                      placeholder values (tracker: 171 rows of 750 -> 500 V).
+                      placeholder values.
   trifasico_sem_3p    charging_mode mode3AC3p with single-phase voltage and
                       < 11 kW declared. A real three-phase point is >= 12 kW
-                      (230 V x 32 A x sqrt3). Tracker: 199 rows of
-                      mode3AC3p -> mode2AC1p.
+                      (230 V x 32 A x sqrt3).
   tensao_em_falta     a DC connector with no voltage. Without it nobody can
                       tell whether an 800 V car charges at full power there
                       (the site's "Tensão DC" filter and ohmigo split at 500 V).
@@ -49,8 +43,6 @@ DC_CONNECTORS = ('chademo', 'iec62196t1combo', 'iec62196t2combo',
 PLACEHOLDER_VOLTAGES = (750, 600)
 # Low voltage ends at 1500 V DC (Low Voltage Directive 2014/35/EU, art. 1).
 MAX_DC_VOLTAGE = 1500
-LEGACY_CLASS_ROWS = 171   # tracker history: 750 -> 500 V
-MODE3_CLASS_ROWS = 199    # tracker history: mode3AC3p -> mode2AC1p
 
 # The order is also the subsection letter (8a, 8b...): fixed, so a link to
 # "8c" keeps pointing at the same rule in a week with no 8a.
@@ -84,8 +76,7 @@ def findings(points):
         rows.append({
             'check': 'tensao_placeholder', 'severity': SEVERITY['tensao_placeholder'],
             'entity': str(r.point_id), 'site': str(r.site_external_id),
-            'detail': f"{r.site_external_id} / {r.connector_type}: {int(r.V)} V "
-                      f"(classe histórica no tracker: {LEGACY_CLASS_ROWS} linhas 750→500 V)"})
+            'detail': f"{r.site_external_id} / {r.connector_type}: {int(r.V)} V"})
 
     m = ((p.charging_mode == 'mode3AC3p') & p.V.isin([230, 240])
          & p.W.between(1, 10_999))
@@ -94,8 +85,7 @@ def findings(points):
             'check': 'trifasico_sem_3p', 'severity': SEVERITY['trifasico_sem_3p'],
             'entity': str(r.point_id), 'site': str(r.site_external_id),
             'detail': f"{r.site_external_id} / {r.operator_id}: {int(r.W)} W a "
-                      f"{int(r.V)} V — trifásico real exige >=12 kW "
-                      f"(classe histórica no tracker: {MODE3_CLASS_ROWS} linhas)"})
+                      f"{int(r.V)} V — trifásico real exige >=12 kW"})
 
     dc = p.connector_type.map(is_dc)
     for _, r in p[dc & ~(p.V > 0)].iterrows():

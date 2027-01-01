@@ -24,7 +24,7 @@ import motorway_stops
 from md_safe import facts_md, html_md
 import nap_static_checks
 import operator_table
-from opc_anomalies import expected_power as _ohm_expected
+from ohm import expected_power as _ohm_expected
 from network_news import md_inline as _md_inline
 import osm_tags
 import pay_facts
@@ -619,7 +619,7 @@ n_both = len(brands_all & opc_codes)
 _ceme = _fsafe('data/dgeg_ceme.csv', dtype=str)
 n_dgeg_ceme = len(_ceme) if _ceme is not None else None
 
-# física (lei de Ohm) — mesma fórmula do opc_anomalies.py / check_quality.py
+# física (lei de Ohm) — mesma fórmula do check_quality.py (ohm.py)
 _Pc = P.dropna(subset=['voltage', 'max_current', 'max_power_w']).copy()
 _Pc['_expected'] = [_ohm_expected(_r.voltage, _r.max_current, _r.charging_mode)
                     for _r in _Pc.itertuples(index=False)]
@@ -793,7 +793,7 @@ ERRS_HTML = f"""
 </li>
 <li>
   <div class="head">8. Tensões placeholder, em falta ou impossíveis e falso trifásico (NAP estático)</div>
-  <div class="meta">{pt(n_placeholder_v)} tomadas DC declaram 750 V ou 600 V, valores de reserva da era CHAdeMO; {pt(n_fake_3p)} tomadas declaradas <code>mode3AC3p</code> têm tensão monofásica e menos de 11 kW, quando um trifásico real tem pelo menos 12 kW. Os próprios operadores já assinalaram ambas as classes como erro no tracker PCVE (171 e 199 linhas). Mais {pt(n_dc_no_v)} tomadas DC sem tensão declarada e {pt(n_v_impossible)} acima de 1500 V, o limite da baixa tensão em DC. Lista por tomada em errors.md, secções 8a a 8d.</div>
+  <div class="meta">{pt(n_placeholder_v)} tomadas DC declaram 750 V ou 600 V, valores de reserva da era CHAdeMO; {pt(n_fake_3p)} tomadas declaradas <code>mode3AC3p</code> têm tensão monofásica e menos de 11 kW, quando um trifásico real tem pelo menos 12 kW. Mais {pt(n_dc_no_v)} tomadas DC sem tensão declarada e {pt(n_v_impossible)} acima de 1500 V, o limite da baixa tensão em DC. Lista por tomada em errors.md, secções 8a a 8d.</div>
 </li>
 <li>
   <div class="head">9. Preços anómalos</div>
@@ -886,9 +886,6 @@ with open('errors.md', 'w') as fh:
             fh.write(frag.read())
     if os.path.exists('data/osm_umap_findings.md'):
         with open('data/osm_umap_findings.md') as frag:
-            fh.write(frag.read())
-    if os.path.exists('data/tracker_findings.md'):
-        with open('data/tracker_findings.md') as frag:
             fh.write(frag.read())
     if os.path.exists('data/hardware_findings.md'):
         with open('data/hardware_findings.md') as frag:
