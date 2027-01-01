@@ -60,3 +60,33 @@ def gunzip_capped(raw, max_bytes):
 def load_json(path, max_bytes=256 * MB):
     """json.load with a size limit (ValueError, like a bad file, past it)."""
     return json.loads(read_capped(path, max_bytes))
+
+
+def clip_text(value, max_len):
+    """Cap a third-party free-text string at `max_len` characters.
+
+    Normal strings within the limit pass through unchanged so real data does
+    not churn; non-strings, empty strings and NUL-only values return None."""
+    if not isinstance(value, str) or not value:
+        return None
+    if '\x00' in value:
+        value = value.replace('\x00', '')
+        if not value:
+            return None
+    if len(value) <= max_len:
+        return value
+    return value[:max_len].rstrip() or None
+
+
+def fit_text(value, max_len):
+    """Keep a structured third-party string only when it fits within `max_len`.
+
+    Used for encoded schedules, URLs, phones and token lists where truncating
+    mid-value would corrupt syntax or meaning."""
+    if not isinstance(value, str) or not value:
+        return None
+    if '\x00' in value:
+        value = value.replace('\x00', '')
+        if not value:
+            return None
+    return value if len(value) <= max_len else None

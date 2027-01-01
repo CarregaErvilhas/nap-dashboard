@@ -11,7 +11,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 
 import archive_status  # noqa: E402
-from feed_safe import TooBig, gunzip_capped, load_json  # noqa: E402
+from feed_safe import TooBig, clip_text, fit_text, gunzip_capped, load_json  # noqa: E402
 from md_safe import facts_md, html_md, md_cell, md_code  # noqa: E402
 
 
@@ -247,6 +247,219 @@ class HttpCappedSafety(unittest.TestCase):
                 self.assertEqual(mock_open.call_count, 1)
             self.assertFalse(os.path.exists(os.path.join(cache, 'big.json')))
             self.assertEqual(mock_sleep.call_count, 2)
+
+    def test_osm_umap_rejects_path_traversal_and_skips_bad_datalayer_id(self):
+        import contextlib
+        import io
+        from unittest.mock import patch
+        try:
+            import osm_umap
+        except ImportError:
+            self.skipTest('needs numpy/pandas')
+
+        with tempfile.TemporaryDirectory() as root:
+            cache = os.path.join(root, 'umap_cache')
+            os.makedirs(cache)
+            todos = os.path.join(cache, 'todos.json')
+            with open(todos, 'w', encoding='utf-8') as fh:
+                fh.write('{"privateDropped": true, "elements": []}')
+            escape_target = os.path.join(root, 'outside.json')
+            symlink = os.path.join(cache, 'link.json')
+            os.symlink(escape_target, symlink)
+
+            with patch.object(osm_umap, 'CACHE', cache):
+                # Direct fetch rejects traversal, separators, NUL and symlinks leaving CACHE.
+                for bad_name in ('../outside.json', '../../todos.json', 'sub/file.json',
+                                 'sub\\file.json', '..', '.', '', 'a\x00b.json', 'link.json'):
+                    with self.assertRaises(ValueError, msg=bad_name):
+                        osm_umap.fetch('https://x/bad.json', bad_name, stale_ok=True)
+
+                # Direct map_settings / datalayer reject non-int/non-UUID ids before any HTTP call.
+                with patch.object(osm_umap.urllib.request, 'urlopen') as mock_open:
+                    for bad_pk in ('../../todos', '../../../../deep', '123/456', '..\\todos',
+                                   '', None, True, ['1'], 'not-a-uuid'):
+                        with self.assertRaises(ValueError, msg=repr(bad_pk)):
+                            osm_umap.datalayer(osm_umap.CACA_MAP, bad_pk)
+                    for bad_mid in ('../1', 'abc', True, None):
+                        with self.assertRaises(ValueError, msg=repr(bad_mid)):
+                            osm_umap.map_settings(bad_mid)
+                    mock_open.assert_not_called()
+
+                # _caca_features skips malicious datalayer ids without overwriting todos.json
+                # and still loads valid UUID and integer layers into CACHE.
+                valid_uuid = 'ddeacf80-cc0c-4d1a-8739-79e8a28b89fc'
+                settings_body = json.dumps({
+                    'type': 'FeatureCollection',
+                    'properties': {'datalayers': [
+                        {'id': '../../todos'},
+                        {'id': '../../../../outside'},
+                        {'id': valid_uuid},
+                        {'id': 42},
+                    ]},
+                    'features': [],
+                }).encode()
+                layer_uuid = json.dumps({
+                    'type': 'FeatureCollection',
+                    'features': [{'id': 'p1', 'geometry': {'type': 'Point', 'coordinates': [-9.1, 38.7]},
+                                  'properties': {'name': 'Nada no local'}}],
+                }).encode()
+                layer_int = json.dumps({
+                    'type': 'FeatureCollection',
+                    'features': [{'id': 'p2', 'geometry': {'type': 'Point', 'coordinates': [-8.6, 41.1]},
+                                  'properties': {'name': 'Obra'}}],
+                }).encode()
+
+                urls = []
+                def fake_open(req, timeout=120):
+                    urls.append(req.full_url)
+                    if '/map/' in req.full_url:
+                        return self._FakeResp(settings_body, length=0)
+                    if valid_uuid in req.full_url:
+                        return self._FakeResp(layer_uuid, length=0)
+                    if '/42/' in req.full_url:
+                        return self._FakeResp(layer_int, length=0)
+                    raise AssertionError(f'unexpected URL: {req.full_url}')
+
+                stderr = io.StringIO()
+                with patch.object(osm_umap.urllib.request, 'urlopen', side_effect=fake_open), \
+                        contextlib.redirect_stderr(stderr):
+                    pts = osm_umap._caca_features()
+
+                self.assertEqual([p['id'] for p in pts], ['p1', 'p2'])
+                self.assertEqual(len(urls), 3)
+                self.assertFalse(os.path.exists(escape_target))
+                with open(todos, encoding='utf-8') as fh:
+                    self.assertEqual(json.load(fh), {'privateDropped': True, 'elements': []})
+                self.assertTrue(os.path.exists(os.path.join(cache, f'datalayer_{osm_umap.CACA_MAP}_{valid_uuid}.json')))
+                self.assertTrue(os.path.exists(os.path.join(cache, f'datalayer_{osm_umap.CACA_MAP}_42.json')))
+                self.assertIn('camada umap ignorada', stderr.getvalue())
+
+
+class TextFieldBounds(unittest.TestCase):
+    def test_clip_text_keeps_normal_text_and_caps_oversized(self):
+        self.assertEqual(clip_text('Posto Central', 200), 'Posto Central')
+        self.assertEqual(clip_text('a' * 200, 200), 'a' * 200)
+        self.assertEqual(clip_text('a' * 250, 200), 'a' * 200)
+        self.assertEqual(clip_text('abc   ' + ' ' * 50, 5), 'abc')
+        self.assertIsNone(clip_text(' ' * 50, 10))
+        self.assertEqual(clip_text('a\x00b', 10), 'ab')
+        self.assertIsNone(clip_text('\x00\x00', 10))
+        self.assertIsNone(clip_text('', 10))
+        self.assertIsNone(clip_text(None, 10))
+        self.assertIsNone(clip_text(float('nan'), 10))
+
+        self.assertEqual(fit_text('Mo-Fr 08:00-20:00', 400), 'Mo-Fr 08:00-20:00')
+        self.assertIsNone(fit_text('Mo-Fr 08:00-20:00', 10))
+        self.assertEqual(fit_text('a\x00b', 10), 'ab')
+        self.assertIsNone(fit_text('', 10))
+        self.assertIsNone(fit_text(None, 10))
+
+    def test_nap_etl_bounds_oversized_free_text_and_omits_oversized_schedule(self):
+        import contextlib
+        import io
+        import nap_etl
+
+        big_name = 'N' * 5000
+        big_city = 'C' * 5000
+        big_addr = 'A' * 5000
+        big_desc = 'D' * 5000
+        big_op = 'O' * 5000
+        big_web = 'https://example.invalid/' + 'w' * 5000
+        big_phone = '+351' + '9' * 500
+        # Valid 7-day schedule with 5 distinct time ranges per day (~450 chars > 400).
+        days = ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')
+        periods = []
+        for idx, day in enumerate(days):
+            slots = []
+            for slot in range(5):
+                h0 = 8 + slot * 2
+                m0 = idx * 5
+                slots.append(
+                    f'<com:recurringTimePeriodOfDay>'
+                    f'<com:startTimeOfPeriod>{h0:02d}:{m0:02d}:00.000</com:startTimeOfPeriod>'
+                    f'<com:endTimeOfPeriod>{h0 + 1:02d}:{m0 + 5:02d}:00.000</com:endTimeOfPeriod>'
+                    f'</com:recurringTimePeriodOfDay>'
+                )
+            periods.append(
+                f'<com:validPeriod>{"".join(slots)}'
+                f'<com:applicableDay>{day}</com:applicableDay></com:validPeriod>'
+            )
+        xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<d2:payload xmlns:d2="http://datex2.eu/schema/3/d2Payload"
+            xmlns:ei="http://datex2.eu/schema/3/energyInfrastructure"
+            xmlns:fac="http://datex2.eu/schema/3/facilities"
+            xmlns:loc="http://datex2.eu/schema/3/locationReferencing"
+            xmlns:locx="http://datex2.eu/schema/3/locationExtension"
+            xmlns:com="http://datex2.eu/schema/3/common">
+  <ei:energyInfrastructureTable>
+    <ei:energyInfrastructureSite id="S1">
+      <fac:externalIdentifier>LSB-00001</fac:externalIdentifier>
+      <fac:name><com:values><com:value lang="pt">{big_name}</com:value></com:values></fac:name>
+      <fac:locationReference>
+        <loc:pointCoordinates><loc:latitude>38.7</loc:latitude><loc:longitude>-9.1</loc:longitude></loc:pointCoordinates>
+        <loc:facilityLocation>
+          <locx:address>
+            <locx:city><com:values><com:value lang="pt">{big_city}</com:value></com:values></locx:city>
+            <locx:addressLine>
+              <locx:type>street</locx:type>
+              <com:values><com:value lang="pt">{big_addr}</com:value></com:values>
+            </locx:addressLine>
+          </locx:address>
+        </loc:facilityLocation>
+        <loc:locationDescription><com:values><com:value lang="pt">{big_desc}</com:value></com:values></loc:locationDescription>
+      </fac:locationReference>
+      <fac:operator>
+        <fac:nationalOrganisationNumber>EDPC</fac:nationalOrganisationNumber>
+        <fac:name><com:values><com:value lang="pt">{big_op}</com:value></com:values></fac:name>
+        <fac:linkToGeneralInformation>{big_web}</fac:linkToGeneralInformation>
+        <fac:telephoneNumber>{big_phone}</fac:telephoneNumber>
+      </fac:operator>
+      <fac:operatingHours>{''.join(periods)}</fac:operatingHours>
+    </ei:energyInfrastructureSite>
+  </ei:energyInfrastructureTable>
+</d2:payload>"""
+        with tempfile.NamedTemporaryFile('w', suffix='.xml', encoding='utf-8', delete=False) as fh:
+            fh.write(xml)
+            path = fh.name
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                sites, _ = nap_etl.parse_static(path)
+        finally:
+            os.unlink(path)
+        self.assertEqual(len(sites), 1)
+        row = sites[0]
+        self.assertEqual(len(row[2]), 200)   # name
+        self.assertEqual(len(row[7]), 200)   # city
+        self.assertEqual(len(row[9]), 300)   # addr_line
+        self.assertEqual(len(row[14]), 200)  # op_name
+        self.assertIsNone(row[15])           # op_web omitted rather than broken
+        self.assertIsNone(row[16])           # op_phone omitted rather than broken
+        self.assertIsNone(row[21])           # hours omitted rather than truncated mid-rule
+        self.assertEqual(len(row[22]), 300)  # loc_desc
+
+    def test_osm_tags_bounds_oversized_text_and_omits_oversized_opening_hours(self):
+        from osm_tags import osm_by_code
+
+        dump = {'elements': [{
+            'type': 'node', 'id': 1, 'lat': 38.7, 'lon': -9.1,
+            'tags': {
+                'amenity': 'charging_station',
+                'ref': 'LSB-00001',
+                'name': 'X' * 5000,
+                'operator': 'Y' * 5000,
+                'opening_hours': 'Mo-Fr 08:00-20:00; ' * 30,
+            },
+        }]}
+        with tempfile.NamedTemporaryFile('w', suffix='.json', encoding='utf-8', delete=False) as fh:
+            json.dump(dump, fh)
+            path = fh.name
+        try:
+            got = osm_by_code({'LSB-00001': {'lat': 38.7, 'lon': -9.1}}, path)
+        finally:
+            os.unlink(path)
+        self.assertEqual(len(got['LSB-00001']['name']), 200)
+        self.assertEqual(len(got['LSB-00001']['operator']), 200)
+        self.assertNotIn('openingHours', got['LSB-00001'])
 
 
 if __name__ == '__main__':

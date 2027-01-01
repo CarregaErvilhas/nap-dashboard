@@ -64,6 +64,7 @@ import pandas as pd
 import charger_models
 import concelho_check
 import drop_private
+from feed_safe import clip_text, fit_text
 import nap_static_checks
 import station_areas
 import motorway_stops
@@ -169,8 +170,8 @@ def nint(x):
     return round(v) if v and v > 0 else None
 
 
-def text(x):
-    return x if isinstance(x, str) else None
+def text(x, max_len=300):
+    return clip_text(x, max_len)
 
 
 sites = {}
@@ -180,13 +181,13 @@ for s in S.itertuples(index=False):
         continue
     sites[s.site_id] = {
         'id': s.site_id, 'code': s.external_id, 'lat': round(lat, 6), 'lon': round(lon, 6),
-        'region': region(lat, lon), 'city': text(s.city), 'address': text(s.address_line),
-        'operator': text(s.operator_name),
+        'region': region(lat, lon), 'city': text(s.city, 200), 'address': text(s.address_line, 300),
+        'operator': text(s.operator_name, 200),
         # O operator_id do NAP (ex. IONY, HORZ, ATLA) é a chave estável para o
         # ohmigo saber que operadores vendem também diretamente (app,
         # subscrição). O nome não serve: a Atlante aparece com 7 grafias.
-        'operatorId': text(s.operator_id),
-        'website': text(s.operator_website),
+        'operatorId': fit_text(s.operator_id, 64),
+        'website': fit_text(s.operator_website, 300),
         # Como se pode pagar/autenticar no local (DATEX II
         # authenticationAndIdentificationMethods): apps, rfid, creditCard,
         # debitCard, nfc, pinpad, website. Cartão/pinpad/nfc = dá para pagar
@@ -200,20 +201,21 @@ for s in S.itertuples(index=False):
     extra = {
         # O nome que o operador dá ao local ("Auchan Cascais", "Alameda
         # Shopping"): o ohmigo pesquisa-o, como o nome do OSM.
-        'name': text(s.name),
+        'name': text(s.name, 200),
         # Horário na sintaxe opening_hours do OSM ('24/7', 'Mo-Su 09:00-21:00'),
-        # convertido pelo nap_etl.py.
-        'hours': text(getattr(s, 'operating_hours', None)),
+        # convertido pelo nap_etl.py. Um horário acima do limite sai omitido
+        # (nunca cortado a meio de uma regra).
+        'hours': fit_text(getattr(s, 'operating_hours', None), 400),
         # "Parque Coberto - Piso -1".
-        'locationDescription': text(getattr(s, 'location_description', None)),
+        'locationDescription': text(getattr(s, 'location_description', None), 300),
         # Telefone do operador: para quando o posto não arranca.
-        'phone': text(s.operator_phone),
+        'phone': fit_text(s.operator_phone, 120),
         # DATEX II accessibility, como o operador o declara ("disabilityAccessible").
         # Quase ninguém o publica; o OSM `wheelchair` completa.
-        'accessibility': text(getattr(s, 'accessibility', None)),
+        'accessibility': fit_text(getattr(s, 'accessibility', None), 200),
         # 'evse' quando o NAP não publicou o operador e o nap_etl.py o deduziu
         # pelo código no id EVSE (site_operator.py). Ausente = publicado.
-        'operatorSrc': 'evse' if text(getattr(s, 'operator_src', None)) == 'evse' else None,
+        'operatorSrc': 'evse' if fit_text(getattr(s, 'operator_src', None), 32) == 'evse' else None,
     }
     sites[s.site_id].update({k: v for k, v in extra.items() if v and v != s.external_id})
 
@@ -519,7 +521,7 @@ def planned_sites(path):
         out.append({
             'id': r.ext, 'osm': osm, 'lifecycle': r.lc,
             'codes': [c for c in r.codes.split('|') if c],
-            'name': r.name or None, 'address': getattr(r, 'addr', '') or None, 'operator': r.op or None, 'city': r.city or None,
+            'name': text(r.name, 200), 'address': text(getattr(r, 'addr', ''), 300), 'operator': text(r.op, 200), 'city': text(r.city, 200),
             'region': region(lat, lon), 'lat': lat, 'lon': lon,
             'npts': int(r.npts), 'kw': kw if kw else None,
             'connectors': [c for c in r.conns.split('|') if c],
