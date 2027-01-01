@@ -606,7 +606,7 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/network"
           mkdir -p "$out/data" "$out/ohmigo"
-          for n in stats panels sites points outline history years opc confirmar; do
+          for n in stats panels sites points outline history years confirmar; do
             cp -- "site/data/$n.json" "$out/data/$n.json"
           done
           cp -- data/ohmigo_chargers.json "$out/ohmigo/chargers.json"

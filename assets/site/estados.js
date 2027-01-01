@@ -72,7 +72,8 @@
     ['INOPERATIVE', 'inoperative'], ['BLOCKED', 'blocked'], ['RESERVED', null], ['UNKNOWN', 'unknown'],
     ['PLANNED', 'planned'], ['REMOVED', 'removed']];
 
-  var OP_NAMES = {};
+  var OP_NAMES = {};   // by the NAP code's 3-letter prefix
+  window.NAP_OPS.table.forEach(function (o) { OP_NAMES[o.code] = o.name; });
   function list() {
     var body = ROWS.map(function (r) {
       var key = r[1] || 'reserved';
@@ -120,9 +121,5 @@
   var ST = null;
   N.onLang(function () { render(ST); });
   N.initChrome();
-  N.load('opc').then(function (r) {
-    (r && r.opcs || []).forEach(function (o) { if (o.id && o.name) OP_NAMES[o.id] = o.name; });
-    if (ST) render(ST);
-  }).catch(function () {});
   N.load('stats').then(function (d) { ST = d && d.states; render(ST); }).catch(function () { render(null); });
 })();
