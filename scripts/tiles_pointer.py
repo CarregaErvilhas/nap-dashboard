@@ -1,11 +1,12 @@
 """Muda uma chave do current.json do mapa detalhado sem perder as outras.
 
 O current.json do R2 `basemap` (https://maptiles.ocarroeletrico.com/current.json,
-nunca guardado em cache) diz ao mapa.mjs que ficheiros ler: `pmtiles` (o mapa
-base) e `power` (a camada «Rede elétrica»). Os dois jobs do basemap-tiles.yml
-escrevem-no um a seguir ao outro; cada um lê o que está no bucket, muda só as
-suas chaves e volta a escrevê-lo. Sem isto, o mapa base de um mês apagava o
-ponteiro da rede elétrica (ou ao contrário).
+nunca guardado em cache) diz aos clientes que ficheiros ler: `pmtiles` (o mapa
+base), `power` (a camada «Rede elétrica») e `streets` (ruas e água z14 leves,
+com `streetsBytes` e `streetsSha256` para download offline nas apps Android).
+Os jobs do basemap-tiles.yml escrevem-no um a seguir ao outro; cada um lê o que
+está no bucket, muda só as suas chaves e volta a escrevê-lo. Sem isto, o mapa
+base de um mês apagava o ponteiro da rede elétrica ou das ruas (ou ao contrário).
 
 Recusa um ponteiro sem `pmtiles` válido: sem ele o mapa detalhado não abre.
 
@@ -24,7 +25,11 @@ PATTERNS = {
     'pmtiles': re.compile(r'^portugal-\d{8}\.pmtiles$'),
     'build': re.compile(r'^\d{8}\.pmtiles$'),
     'power': re.compile(r'^power-\d{8}(-\d+-\d+)?\.pmtiles$'),
+    'streets': re.compile(r'^streets-\d{8}(-\d+-\d+)?\.pmtiles$'),
+    'streetsBytes': re.compile(r'^[1-9]\d*$'),
+    'streetsSha256': re.compile(r'^[0-9a-f]{64}$'),
 }
+INT_KEYS = {'streetsBytes'}
 
 
 def merge(current, pairs):
@@ -35,7 +40,7 @@ def merge(current, pairs):
             raise ValueError('chave desconhecida: %r' % pair)
         if not PATTERNS[key].match(value):
             raise ValueError('valor inesperado para %s: %r' % (key, value))
-        out[key] = value
+        out[key] = int(value) if key in INT_KEYS else value
     if not PATTERNS['pmtiles'].match(out.get('pmtiles', '')):
         raise ValueError('current.json sem pmtiles válido: o mapa detalhado não abriria')
     return out
