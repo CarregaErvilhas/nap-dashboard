@@ -132,14 +132,25 @@ def encode_dir(entries: list[tuple[int, int, int, int]]) -> bytes:
     return gzip.compress(bytes(out), compresslevel=9, mtime=0)
 
 
-def zoom_of_tile_id(tid: int) -> int:
-    acc = 0
-    for z in range(0, 27):
-        cnt = 1 << (2 * z)
-        if tid < acc + cnt:
-            return z
-        acc += cnt
-    raise ValueError(f"tile_id fora de gama: {tid}")
+def zoom_range(zoom: int) -> tuple[int, int]:
+    """Intervalo semi-aberto [start, end) dos TileIDs Hilbert de `zoom`."""
+    start = ((1 << (2 * zoom)) - 1) // 3
+    end = start + (1 << (2 * zoom))
+    return start, end
+
+
+def clip_runs_to_zoom(
+    entries: list[tuple[int, int, int, int]], zoom: int
+) -> list[tuple[int, int, int, int]]:
+    """Interseta cada run [tid, tid + run) com o intervalo de `zoom`."""
+    z_start, z_end = zoom_range(zoom)
+    clipped: list[tuple[int, int, int, int]] = []
+    for tid, run, length, off in entries:
+        lo = max(tid, z_start)
+        hi = min(tid + run, z_end)
+        if lo < hi:
+            clipped.append((lo, hi - lo, length, off))
+    return clipped
 
 
 def parse_mvt_value_string(val_bytes: bytes) -> str | None:
@@ -412,7 +423,7 @@ def build_streets_archive(
             else:
                 raw_entries.append((tid, run, length, off))
 
-        target_entries = [(tid, run, length, off) for tid, run, length, off in raw_entries if zoom_of_tile_id(tid) == zoom]
+        target_entries = clip_runs_to_zoom(raw_entries, zoom)
         if not target_entries:
             raise ValueError(f"nenhum tile no zoom {zoom}")
 

@@ -100,7 +100,12 @@ jobs:
           cur_streets=$(python3 -c 'import json,sys; d=json.loads(sys.argv[1]); print(d.get("streets","") if isinstance(d,dict) else "")' "$meta" || true)
           echo "current=$cur" >> "$GITHUB_OUTPUT"
           echo "current_streets=$cur_streets" >> "$GITHUB_OUTPUT"
-          echo "build $key; publicado: ${cur:-nenhum}; streets: ${cur_streets:-nenhum}"
+          build_streets=true
+          case "$cur_streets" in
+            "streets-$day.pmtiles"|"streets-$day-"*) build_streets=false ;;
+          esac
+          echo "build_streets=$build_streets" >> "$GITHUB_OUTPUT"
+          echo "build $key; publicado: ${cur:-nenhum}; streets: ${cur_streets:-nenhum} (rebuild: $build_streets)"
 
       - name: Extract Portugal (z0-14)
         if: steps.build.outputs.current != steps.build.outputs.out || inputs.force
@@ -182,7 +187,7 @@ jobs:
 
       - name: Build lightweight streets archive (z14 roads + water)
         id: streets
-        if: steps.build.outputs.current_streets != steps.build.outputs.streets_out || inputs.force
+        if: steps.build.outputs.build_streets == 'true' || inputs.force
         env:
           OUT_FILE: ${{ steps.build.outputs.out }}
           STREETS_OUT: ${{ steps.build.outputs.streets_out }}
@@ -206,7 +211,7 @@ jobs:
 
       - name: Upload streets archive and switch current.json
         id: up_streets
-        if: steps.build.outputs.current_streets != steps.build.outputs.streets_out || inputs.force
+        if: steps.build.outputs.build_streets == 'true' || inputs.force
         env:
           STREETS_OUT: ${{ steps.build.outputs.streets_out }}
           STREETS_BYTES: ${{ steps.streets.outputs.bytes }}
@@ -236,7 +241,7 @@ jobs:
           curl -fsS https://maptiles.ocarroeletrico.com/current.json
 
       - name: Keep the live and the previous streets archive
-        if: steps.build.outputs.current_streets != steps.build.outputs.streets_out || inputs.force
+        if: steps.build.outputs.build_streets == 'true' || inputs.force
         env:
           OUT_FILE: ${{ steps.up_streets.outputs.key }}
           PREV_FILE: ${{ steps.up_streets.outputs.prev }}

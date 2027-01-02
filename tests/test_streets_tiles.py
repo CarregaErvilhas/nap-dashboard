@@ -195,6 +195,19 @@ class ArchiveBuildTests(unittest.TestCase):
                 self.assertEqual(entries[1][:2], (_z14_id(1), 2))
 
 
+    def test_clips_runs_crossing_zoom_boundary(self):
+        z14_start, z14_end = st.zoom_range(14)
+        entries = [
+            (z14_start - 1, 2, 100, 0),   # crosses z13 -> z14: keep only z14_start (len 1)
+            (z14_end - 2, 4, 200, 100),   # crosses z14 -> z15: keep only z14_end - 2 (len 2)
+            (z14_start - 5, 3, 50, 300),  # strictly z13: dropped
+        ]
+        self.assertEqual(
+            st.clip_runs_to_zoom(entries, 14),
+            [(z14_start, 1, 100, 0), (z14_end - 2, 2, 200, 100)],
+        )
+
+
 class StreetsPointerTests(unittest.TestCase):
     CUR = {'pmtiles': 'portugal-20261209.pmtiles', 'build': '20261209.pmtiles', 'power': 'power-20261208.pmtiles'}
 
