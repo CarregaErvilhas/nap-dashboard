@@ -61,7 +61,12 @@ STATIC = ('app.css', 'boot.js', 'common.js', 'operators.js', 'find.js', 'posto.j
           *brand_kit.FILES)
 EXTRA = ('favicon.svg', 'favicon.ico',
          'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
-         'llms.txt', 'og.png', 'site.webmanifest')
+         'llms.txt', 'og.png', 'site.webmanifest',
+         # Android App Links: proves to Android that com.ocarroeletrico.app may
+         # open posto-<id>.html links (autoVerify in the app's manifest).
+         # Fingerprint of the carro release key; update it here and in the
+         # Android repo's docs/station-deep-links.md if the key ever changes.
+         '.well-known/assetlinks.json')
 CHROME_EXTRA = ('privacidade.html', 'condicoes.html', '404.html')
 # A barra diz que os operadores precisam de licença; nesta página, para
 # corrigirem os seus dados, não precisam.
@@ -239,7 +244,9 @@ def render(data, outdir='site', archive_url=None):
     for rel in EXTRA:
         src = os.path.join('assets', rel)
         if os.path.exists(src):
-            shutil.copyfile(src, os.path.join(outdir, rel))
+            dst = os.path.join(outdir, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copyfile(src, dst)
     # common.js writes the date in the page's language; the day alone is the no-script text.
     iso = html_esc.escape(str(data.get('snapshot', '')))
     # Without a publication time the snapshot is a sentence, shown whole.

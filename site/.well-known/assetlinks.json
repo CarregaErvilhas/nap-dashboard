@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.ocarroeletrico.app",
+    "sha256_cert_fingerprints": [
+      "8E:9F:0D:FF:E4:79:2E:18:89:68:36:BE:71:7B:C4:B4:C1:7D:41:16:D1:B1:0E:9F:5A:DA:51:B0:81:68:15:07"
+    ]
+  }
+}]
