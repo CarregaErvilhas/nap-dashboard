@@ -11,6 +11,11 @@ name: Mapa base (tiles)
 # partes de dois meses. Ficam os dois mais recentes; o anterior serve quem
 # ainda tem o ponteiro antigo.
 #
+# No mesmo job `tiles`, scripts/streets_tiles.py gera um arquivo leve só com
+# `roads` (vias rodoviárias) e `water` (polígonos) no zoom 14,
+# streets-AAAAMMDD.pmtiles (~31 MiB), com `streetsBytes` e `streetsSha256` em
+# current.json para download offline opcional nas apps Android.
+#
 # O job `power` faz a camada «Rede elétrica» do mesmo mapa: os elementos
 # power=* do OpenStreetMap (extrato de Portugal da Geofabrik, com as ilhas),
 # filtrados pelo osmium, passados por scripts/power_tiles.py (camadas, zoom
@@ -47,6 +52,8 @@ env:
   BUCKET: basemap
   MAX_BYTES: "480000000"   # abaixo dos 512 MB que o CDN guarda
   MIN_BYTES: "150000000"   # um extrato vazio ou cortado não chega aqui
+  STREETS_MIN_BYTES: "15000000"
+  STREETS_MAX_BYTES: "120000000"
   POWER_MIN_BYTES: "10000000"
   POWER_MAX_BYTES: "200000000"
   GEOFABRIK: https://download.geofabrik.de/europe
@@ -84,11 +91,21 @@ jobs:
           test -n "$R2_ACCOUNT_ID" && test -n "$AWS_ACCESS_KEY_ID" || { echo "::error::faltam R2_ACCOUNT_ID / R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY"; exit 1; }
           key=$(curl -fsSL https://build-metadata.protomaps.dev/builds.json | python3 -c 'import json,sys; print(json.load(sys.stdin)[-1]["key"])')
           [[ "$key" =~ ^[0-9]{8}\.pmtiles$ ]] || { echo "::error::build inesperado: $key"; exit 1; }
+          day="${key%.pmtiles}"
           echo "key=$key" >> "$GITHUB_OUTPUT"
-          echo "out=portugal-${key%.pmtiles}.pmtiles" >> "$GITHUB_OUTPUT"
-          cur=$(curl -fsS https://maptiles.ocarroeletrico.com/current.json | python3 -c 'import json,sys; print(json.load(sys.stdin).get("pmtiles",""))' || true)
+          echo "out=portugal-$day.pmtiles" >> "$GITHUB_OUTPUT"
+          echo "streets_out=streets-$day.pmtiles" >> "$GITHUB_OUTPUT"
+          meta=$(curl -fsS https://maptiles.ocarroeletrico.com/current.json || echo '{}')
+          cur=$(python3 -c 'import json,sys; d=json.loads(sys.argv[1]); print(d.get("pmtiles","") if isinstance(d,dict) else "")' "$meta" || true)
+          cur_streets=$(python3 -c 'import json,sys; d=json.loads(sys.argv[1]); print(d.get("streets","") if isinstance(d,dict) else "")' "$meta" || true)
           echo "current=$cur" >> "$GITHUB_OUTPUT"
-          echo "build $key; publicado: ${cur:-nenhum}"
+          echo "current_streets=$cur_streets" >> "$GITHUB_OUTPUT"
+          build_streets=true
+          case "$cur_streets" in
+            "streets-$day.pmtiles"|"streets-$day-"*) build_streets=false ;;
+          esac
+          echo "build_streets=$build_streets" >> "$GITHUB_OUTPUT"
+          echo "build $key; publicado: ${cur:-nenhum}; streets: ${cur_streets:-nenhum} (rebuild: $build_streets)"
 
       - name: Extract Portugal (z0-14)
         if: steps.build.outputs.current != steps.build.outputs.out || inputs.force
@@ -163,6 +180,82 @@ jobs:
           keys=$(aws s3api list-objects-v2 --bucket "$BUCKET" --prefix portugal- --endpoint-url "$ep" \
             --query 'Contents[].Key' --output text)
           tr '\t' '\n' <<<"$keys" | { grep -E '^portugal-[0-9]{8}\.pmtiles$' || true; } \
+            | { grep -vxF -e "$OUT_FILE" -e "${PREV_FILE:-$OUT_FILE}" -e "${CDN_FILE:-$OUT_FILE}" || true; } | while read -r k; do
+              echo "apagar $k"
+              aws s3 rm "s3://$BUCKET/$k" --endpoint-url "$ep" --only-show-errors
+            done
+
+      - name: Build lightweight streets archive (z14 roads + water)
+        id: streets
+        if: steps.build.outputs.build_streets == 'true' || inputs.force
+        env:
+          OUT_FILE: ${{ steps.build.outputs.out }}
+          STREETS_OUT: ${{ steps.build.outputs.streets_out }}
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          # Na primeira ativação (quando o portugal-AAAAMMDD.pmtiles já está no ar),
+          # descarrega-o do CDN em vez de re-extrair do planeta do Protomaps.
+          if [ ! -f "data/$OUT_FILE" ]; then
+            curl -fsSL -o "data/$OUT_FILE" "https://maptiles.ocarroeletrico.com/$OUT_FILE"
+          fi
+          python3 scripts/streets_tiles.py "data/$OUT_FILE" "data/$STREETS_OUT"
+          "$RUNNER_TEMP/pmtiles" verify "data/$STREETS_OUT"
+          size=$(stat -c %s "data/$STREETS_OUT")
+          sha=$(sha256sum "data/$STREETS_OUT" | cut -d' ' -f1)
+          echo "streets tamanho: $size bytes; sha256: $sha"
+          [ "$size" -ge "$STREETS_MIN_BYTES" ] || { echo "::error::streets pequeno demais ($size)"; exit 1; }
+          [ "$size" -le "$STREETS_MAX_BYTES" ] || { echo "::error::streets acima de $STREETS_MAX_BYTES"; exit 1; }
+          echo "bytes=$size" >> "$GITHUB_OUTPUT"
+          echo "sha256=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Upload streets archive and switch current.json
+        id: up_streets
+        if: steps.build.outputs.build_streets == 'true' || inputs.force
+        env:
+          STREETS_OUT: ${{ steps.build.outputs.streets_out }}
+          STREETS_BYTES: ${{ steps.streets.outputs.bytes }}
+          STREETS_SHA256: ${{ steps.streets.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          out="$STREETS_OUT"
+          if err=$(aws s3api head-object --bucket "$BUCKET" --key "$out" --endpoint-url "$ep" 2>&1 >/dev/null); then
+            out="${STREETS_OUT%.pmtiles}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.pmtiles"
+          else
+            echo "$err" | grep -qE '\(404\)|Not Found' || { echo "$err"; exit 1; }
+          fi
+          echo "key=$out" >> "$GITHUB_OUTPUT"
+          aws s3 cp "data/$STREETS_OUT" "s3://$BUCKET/$out" --endpoint-url "$ep" \
+            --content-type application/octet-stream --cache-control "public, max-age=2592000, immutable" --only-show-errors
+          h=$(curl -fsS -r 0-126 -o /dev/null -D - -H 'Origin: https://postos.ocarroeletrico.com' "https://maptiles.ocarroeletrico.com/$out" | tr -d '\r')
+          echo "$h"
+          echo "$h" | grep -qE '^HTTP/[0-9.]+ 206' || { echo "::error::sem pedido parcial (206) para streets"; exit 1; }
+          echo "$h" | grep -qiE '^access-control-allow-origin: (\*|https://postos\.ocarroeletrico\.com)$' || { echo "::error::CORS não deixa ler streets"; exit 1; }
+          echo "$h" | grep -i '^access-control-expose-headers:' | grep -qi etag || { echo "::error::ETag não exposto para streets"; exit 1; }
+          aws s3 cp "s3://$BUCKET/current.json" data/current.json --endpoint-url "$ep" --only-show-errors
+          echo "prev=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("streets","") if isinstance(d,dict) else "")' data/current.json 2>/dev/null || true)" >> "$GITHUB_OUTPUT"
+          python3 scripts/tiles_pointer.py data/current.json "streets=$out" "streetsBytes=$STREETS_BYTES" "streetsSha256=$STREETS_SHA256"
+          aws s3 cp data/current.json "s3://$BUCKET/current.json" --endpoint-url "$ep" \
+            --content-type application/json --cache-control no-store --only-show-errors
+          curl -fsS https://maptiles.ocarroeletrico.com/current.json
+
+      - name: Keep the live and the previous streets archive
+        if: steps.build.outputs.build_streets == 'true' || inputs.force
+        env:
+          OUT_FILE: ${{ steps.up_streets.outputs.key }}
+          PREV_FILE: ${{ steps.up_streets.outputs.prev }}
+          CDN_FILE: ${{ steps.build.outputs.current_streets }}
+        run: |
+          set -euo pipefail
+          ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          if ! printf '%s\n' "$PREV_FILE" "$CDN_FILE" | grep -qE '^streets-[0-9]{8}(-[0-9]+-[0-9]+)?\.pmtiles$'; then
+            echo "::notice::ficheiro streets anterior desconhecido (primeira vez ou ponteiro perdido): nada se apaga"
+            exit 0
+          fi
+          keys=$(aws s3api list-objects-v2 --bucket "$BUCKET" --prefix streets- --endpoint-url "$ep" \
+            --query 'Contents[].Key' --output text)
+          tr '\t' '\n' <<<"$keys" | { grep -E '^streets-[0-9]{8}(-[0-9]+-[0-9]+)?\.pmtiles$' || true; } \
             | { grep -vxF -e "$OUT_FILE" -e "${PREV_FILE:-$OUT_FILE}" -e "${CDN_FILE:-$OUT_FILE}" || true; } | while read -r k; do
               echo "apagar $k"
               aws s3 rm "s3://$BUCKET/$k" --endpoint-url "$ep" --only-show-errors
